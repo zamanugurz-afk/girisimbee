@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { BrandWordmark } from '@/components/girisimco/brand-wordmark';
+import { GirisimbeeLogo } from '@/components/girisimco/logo';
 import { BRAND_NAME } from '@/features/shared/constants/brand';
 
 export const metadata: Metadata = {
@@ -26,13 +26,8 @@ export default function MaintenancePage() {
       />
 
       <div className="relative z-10 mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-6 py-16 text-center sm:px-8">
-        <div className="mb-8 inline-flex items-center gap-3">
-          <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-md ring-1 ring-black/[0.04]">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white font-black text-xl shadow-xs">
-              G
-            </span>
-          </span>
-          <BrandWordmark className="text-3xl font-extrabold tracking-tight sm:text-4xl" />
+        <div className="mb-8 inline-flex items-center justify-center">
+          <GirisimbeeLogo size="xl" />
         </div>
 
         <p className="mb-4 inline-flex items-center rounded-full bg-emerald-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-emerald-700 border border-emerald-500/20">
