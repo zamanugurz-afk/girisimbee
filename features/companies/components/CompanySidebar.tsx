@@ -23,6 +23,21 @@ interface CompanySidebarProps {
   slug: string;
 }
 
+interface SidebarItem {
+  id: string;
+  label: string;
+  href: string;
+  icon: any;
+  active: boolean;
+  external?: boolean;
+  badge?: string;
+}
+
+interface SidebarSection {
+  title: string;
+  items: SidebarItem[];
+}
+
 export function CompanySidebar({ slug }: CompanySidebarProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -31,7 +46,7 @@ export function CompanySidebar({ slug }: CompanySidebarProps) {
   const isOverview = pathname === `/company/${slug}/dashboard` && !searchParams.get('tab');
   const isSettings = pathname === `/company/${slug}/settings`;
 
-  const SECTIONS = [
+  const SECTIONS: SidebarSection[] = [
     {
       title: 'ŞİRKET YÖNETİMİ',
       items: [

@@ -152,9 +152,9 @@ export function CompanyDashboardView({ slug }: CompanyDashboardViewProps) {
           <div className="rounded-2xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 shadow-xs overflow-hidden">
             {/* Kapak Görseli / Üst Zemin */}
             <div className="relative h-20 w-full bg-gradient-to-r from-emerald-600/20 via-emerald-500/15 to-teal-500/20 border-b border-slate-100 dark:border-zinc-800 overflow-hidden">
-              {company.coverImageUrl && (
+              {(company.coverImageUrl || company.coverUrl) && (
                 <Image
-                  src={company.coverImageUrl}
+                  src={company.coverImageUrl || company.coverUrl || ''}
                   alt={company.name}
                   fill
                   className="object-cover"

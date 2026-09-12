@@ -9,7 +9,7 @@ import {
 } from './overpass-poi.service';
 import { calculateDistanceMeters, resolveDemographicProfile } from '@/features/radar/lib/spatial-calculator';
 import { TURKEY_POPULAR_DISTRICTS } from '@/features/radar/config/radar.config';
-import type { RadarCategoryKey } from '@/types/radar.types';
+import type { RadarCategoryKey, CompetitorPoi } from '@/types/radar.types';
 
 const SNAPSHOT_DIR = path.join(process.cwd(), 'data', 'radar');
 const SNAPSHOT_FILE = path.join(SNAPSHOT_DIR, 'radar-daily-snapshot.json');

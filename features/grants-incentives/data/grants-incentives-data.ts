@@ -529,7 +529,7 @@ const DEFAULT_NACE_MAPPING: Record<
   {
     name: string;
     emoji: string;
-    category: 'Finans & Hizmet' | 'Yeme - İçme' | 'Kişisel Bakım & Sağlık' | 'Perakende & Zanaat';
+    category: 'Finans & Hizmet' | 'Yeme - İçme' | 'Kişisel Bakım & Sağlık' | 'Perakende & Zanaat' | 'Otomotiv & Sanayi';
     nace: string;
     desc: string;
     isAdvanced?: boolean;

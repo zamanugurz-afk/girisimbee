@@ -13,7 +13,7 @@ interface SectorRawConfig {
   id: string;
   name: string;
   emoji: string;
-  categoryGroup: 'Finans & Hizmet' | 'Yeme - İçme' | 'Kişisel Bakım & Sağlık' | 'Perakende & Zanaat';
+  categoryGroup: SectorLegalRoadmap['categoryGroup'];
   statutoryCapital: number;
   statutoryDescription: string;
   legalRef: string;
@@ -469,7 +469,7 @@ export const LEGAL_APPLICATION_ROADMAPS: Record<string, SectorLegalRoadmap> = {
 interface SectorMeta {
   name: string;
   emoji: string;
-  category: 'Finans & Hizmet' | 'Yeme - İçme' | 'Kişisel Bakım & Sağlık' | 'Perakende & Zanaat';
+  category: 'Finans & Hizmet' | 'Yeme - İçme' | 'Kişisel Bakım & Sağlık' | 'Perakende & Zanaat' | 'Otomotiv & Sanayi';
   capital: number;
   cost: number;
   days: string;

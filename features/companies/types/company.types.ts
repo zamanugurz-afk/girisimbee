@@ -18,6 +18,7 @@ export interface Company extends Timestamps, SoftDeletable {
   slug: string;
   logoUrl: string | null;
   coverUrl: string | null;
+  coverImageUrl?: string | null;
   description: string | null;
   website: string | null;
   linkedInUrl: string | null;

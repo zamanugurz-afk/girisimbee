@@ -86,14 +86,17 @@ export const GET = withAuth(async (ctx) => {
 
       if (!iErr && inserted) {
         // Also register ownership in members table
-        await supabase
-          .from('marketplace_company_members')
-          .insert({
-            company_id: companyId,
-            user_id: ctx.userId,
-            role: 'owner',
-          })
-          .catch(() => undefined);
+        try {
+          await supabase
+            .from('marketplace_company_members')
+            .insert({
+              company_id: companyId,
+              user_id: ctx.userId,
+              role: 'owner',
+            });
+        } catch {
+          // ignore
+        }
 
         return ok({
           companies: [
@@ -123,7 +126,7 @@ export const GET = withAuth(async (ctx) => {
 });
 
 export const POST = withAuth(async (ctx, request) => {
-  const body = await parseJsonBody(request);
+  const body = ((await parseJsonBody(request)) || {}) as Record<string, any>;
   const name = String(body.name || '').trim();
   if (!name) {
     throw new Error('Şirket adı zorunludur.');
@@ -174,14 +177,17 @@ export const POST = withAuth(async (ctx, request) => {
     throw new Error(createErr?.message || 'Şirket oluşturulamadı.');
   }
 
-  await supabase
-    .from('marketplace_company_members')
-    .insert({
-      company_id: companyId,
-      user_id: ctx.userId,
-      role: 'owner',
-    })
-    .catch(() => undefined);
+  try {
+    await supabase
+      .from('marketplace_company_members')
+      .insert({
+        company_id: companyId,
+        user_id: ctx.userId,
+        role: 'owner',
+      });
+  } catch {
+    // ignore
+  }
 
   return created({
     company: {
