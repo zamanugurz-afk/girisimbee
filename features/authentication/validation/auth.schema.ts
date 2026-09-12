@@ -34,13 +34,13 @@ export const registerSchema = z
       .min(8, 'Şifre en az 8 karakter olmalı.')
       .max(128, 'Şifre en fazla 128 karakter olabilir.'),
     confirmPassword: z.string(),
-    acceptTerms: requiredConsent('Kullanıcı sözleşmesini kabul etmelisiniz.'),
-    acceptKvkk: requiredConsent('KVKK aydınlatma metnini okuduğunuzu onaylayın (bilgilendirme).'),
-    acceptPrivacy: requiredConsent('Gizlilik politikasını kabul etmelisiniz.'),
-    acceptCookies: requiredConsent('Çerez politikasını okuduğunuzu onaylayın.'),
-    consentCommercial: z.boolean(),
-    consentSms: z.boolean(),
-    consentEmail: z.boolean(),
+    acceptTerms: requiredConsent('Kullanıcı sözleşmesini ve gizlilik politikasını kabul etmelisiniz.'),
+    acceptKvkk: z.boolean().default(true),
+    acceptPrivacy: z.boolean().default(true),
+    acceptCookies: z.boolean().default(true),
+    consentCommercial: z.boolean().default(false),
+    consentSms: z.boolean().default(false),
+    consentEmail: z.boolean().default(false),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: 'Şifreler eşleşmiyor.',

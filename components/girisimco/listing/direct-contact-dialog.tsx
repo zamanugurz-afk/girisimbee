@@ -192,10 +192,15 @@ export function DirectContactDialog({
           )}
         </div>
 
-        {/* Alt Güvenlik Bildirimi */}
-        <div className="flex items-center justify-center gap-1.5 pt-2 border-t border-slate-100 dark:border-zinc-800/80 text-[11px] text-slate-400 dark:text-zinc-500 text-center">
-          <ShieldCheck className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
-          <span>Girişimbee güvencesiyle iletişim bilgileri anında açıktır.</span>
+        {/* Alt Güvenlik ve KVKK Bildirimi */}
+        <div className="flex flex-col items-center justify-center gap-1 pt-2.5 border-t border-slate-100 dark:border-zinc-800/80 text-[11px] text-slate-400 dark:text-zinc-500 text-center leading-normal">
+          <div className="flex items-center gap-1.5 font-medium text-slate-600 dark:text-zinc-300">
+            <ShieldCheck className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+            <span>Girişimbee Güvenli İletişim Güvencesi</span>
+          </div>
+          <span className="text-[10px] text-muted-foreground">
+            İletişim bilgileri KVKK md. 5/2 (Sözleşmenin ifası) kapsamında ilan sahibiyle doğrudan temas amacıyla sunulmaktadır.
+          </span>
         </div>
       </DialogContent>
     </Dialog>

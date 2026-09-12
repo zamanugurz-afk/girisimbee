@@ -36,6 +36,8 @@ export const MOCK_ACCOUNT_PANEL_SETTINGS: AccountPanelSettingsData = {
     favoriteNotifications: true,
     emailNotifications: true,
     smsNotifications: false,
+    commercialEmailNotifications: false,
+    commercialSmsNotifications: false,
   },
   privacy: {
     emailVisible: false,

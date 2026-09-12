@@ -64,12 +64,12 @@ export function RegisterForm() {
       displayName,
       consents: {
         acceptTerms: values.acceptTerms,
-        acceptKvkk: values.acceptKvkk,
-        acceptPrivacy: values.acceptPrivacy,
-        acceptCookies: values.acceptCookies,
+        acceptKvkk: true,
+        acceptPrivacy: values.acceptTerms,
+        acceptCookies: true,
         consentCommercial: values.consentCommercial,
-        consentSms: values.consentSms,
-        consentEmail: values.consentEmail,
+        consentSms: values.consentCommercial ? (values.consentSms || (!values.consentEmail && !values.consentSms)) : false,
+        consentEmail: values.consentCommercial ? (values.consentEmail || (!values.consentEmail && !values.consentSms)) : false,
       },
     });
     setSubmitting(false);
@@ -203,70 +203,73 @@ export function RegisterForm() {
           )}
         />
 
-        <div className="space-y-3 rounded-lg border border-border/80 bg-muted/10 p-4">
-          <p className="text-sm font-medium text-foreground">Zorunlu yasal adımlar</p>
+        {/* 1. Zorunlu Yasal Koşullar (Kullanıcı Sözleşmesi & Gizlilik) */}
+        <div className="space-y-2.5 rounded-xl border border-slate-200/80 bg-slate-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
+          <div className="flex items-center justify-between">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+              Yasal Koşullar ve Sözleşmeler
+            </p>
+            <span className="rounded bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-600 dark:text-amber-400 border border-amber-500/20">
+              Zorunlu
+            </span>
+          </div>
+
           <ConsentField
             control={form.control}
             name="acceptTerms"
             label={
-              <>
-                <LegalDocLink href={LEGAL_ROUTES.terms}>Kullanıcı sözleşmesi</LegalDocLink>
-                ni okudum ve kabul ediyorum.
-              </>
+              <span className="text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                <LegalDocLink href={LEGAL_ROUTES.terms}>Kullanıcı Sözleşmesi</LegalDocLink>’ni ve{' '}
+                <LegalDocLink href={LEGAL_ROUTES.privacy}>Gizlilik Politikası</LegalDocLink>’nı okudum, kabul ediyorum.
+              </span>
             }
           />
-          <ConsentField
-            control={form.control}
-            name="acceptKvkk"
-            label={
-              <>
-                <LegalDocLink href={LEGAL_ROUTES.kvkk}>KVKK aydınlatma metni</LegalDocLink>
-                ni okudum (bilgilendirme; açık rıza değildir).
-              </>
-            }
-          />
-          <ConsentField
-            control={form.control}
-            name="acceptPrivacy"
-            label={
-              <>
-                <LegalDocLink href={LEGAL_ROUTES.privacy}>Gizlilik politikası</LegalDocLink>
-                nı okudum ve kabul ediyorum.
-              </>
-            }
-          />
-          <ConsentField
-            control={form.control}
-            name="acceptCookies"
-            label={
-              <>
-                <LegalDocLink href={LEGAL_ROUTES.cookies}>Çerez politikası</LegalDocLink>
-                nı okudum. Tercihlerimi sonradan yönetebilirim.
-              </>
-            }
-          />
+
+          <p className="text-[11px] leading-normal text-muted-foreground pl-7">
+            Kişisel verilerinizin işlenmesine ilişkin detaylı bilgilere{' '}
+            <LegalDocLink href={LEGAL_ROUTES.kvkk}>KVKK Aydınlatma Metni</LegalDocLink> ve{' '}
+            <LegalDocLink href={LEGAL_ROUTES.cookies}>Çerez Politikası</LegalDocLink> üzerinden dilediğiniz an ulaşabilirsiniz. (KVKK md. 10 uyarınca aydınlatma bilgilendirme amaçlıdır; açık rıza yerine geçmez).
+          </p>
         </div>
 
-        <div className="space-y-3 rounded-lg border border-border/80 bg-muted/10 p-4">
-          <p className="text-sm font-medium text-foreground">İsteğe bağlı izinler</p>
-          <p className="text-xs text-muted-foreground">
-            Ticari ileti gönderimi İYS yapılandırılana kadar kapalıdır; izin kaydı tutulabilir.
-          </p>
+        {/* 2. İsteğe Bağlı İzinli Pazarlama & Ticari Elektronik İleti (ETK & İYS Uyumlu) */}
+        <div className="space-y-3 rounded-xl border border-emerald-500/30 bg-emerald-50/30 p-4 dark:border-emerald-800/40 dark:bg-emerald-950/20">
+          <div className="flex items-center justify-between">
+            <p className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+              İzinli Pazarlama & Ticari İleti (İYS)
+            </p>
+            <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              İsteğe Bağlı
+            </span>
+          </div>
+
           <ConsentField
             control={form.control}
             name="consentCommercial"
-            label="Ticari elektronik ileti izni veriyorum (geri çekilebilir)."
+            label={
+              <span className="text-xs font-medium leading-relaxed text-slate-800 dark:text-slate-100">
+                Girişimbee tarafından yeni iş fırsatları, yatırım duyuruları, bülten ve kampanyalardan haberdar olmak amacıyla tarafıma ticari elektronik ileti gönderilmesini kabul ediyorum.
+              </span>
+            }
           />
-          <ConsentField
-            control={form.control}
-            name="consentSms"
-            label="SMS ile bilgilendirme izni veriyorum (geri çekilebilir)."
-          />
-          <ConsentField
-            control={form.control}
-            name="consentEmail"
-            label="E-posta ile bilgilendirme izni veriyorum (geri çekilebilir)."
-          />
+
+          {/* İletişim Kanalları */}
+          <div className="grid grid-cols-2 gap-2 pl-7 pt-1">
+            <ConsentField
+              control={form.control}
+              name="consentEmail"
+              label={<span className="text-xs text-slate-700 dark:text-slate-300">E-posta ile Bilgilendirme</span>}
+            />
+            <ConsentField
+              control={form.control}
+              name="consentSms"
+              label={<span className="text-xs text-slate-700 dark:text-slate-300">SMS ile Bilgilendirme</span>}
+            />
+          </div>
+
+          <p className="text-[11px] leading-normal text-slate-500 dark:text-zinc-400 pl-7">
+            6563 sayılı ETK ve İleti Yönetim Sistemi (İYS) mevzuatı uyarınca verdiğiniz izni dilediğiniz zaman Kullanıcı Paneli &gt; Ayarlar ekranından veya iletilerdeki ret bağlantısından ücretsiz olarak geri alabilirsiniz.
+          </p>
         </div>
 
         <Button

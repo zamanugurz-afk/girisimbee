@@ -11,6 +11,8 @@ export interface AccountNotificationSettingsState {
   favoriteNotifications: boolean;
   emailNotifications: boolean;
   smsNotifications: boolean;
+  commercialEmailNotifications?: boolean;
+  commercialSmsNotifications?: boolean;
 }
 
 export interface AccountPrivacySettingsState {

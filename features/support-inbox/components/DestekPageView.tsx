@@ -26,6 +26,8 @@ import {
   type SupportInquirySubject,
 } from '@/features/support-inbox/types/support-inquiry.types';
 import { AUTH_ROUTES } from '@/features/authentication/constants/routes';
+import { LEGAL_ROUTES } from '@/features/authentication/constants/legal-routes';
+import { LegalDocLink } from '@/features/authentication/components/legal-doc-link';
 
 const emptyForm = {
   fullName: '',
@@ -173,6 +175,15 @@ export function DestekPageView() {
                 placeholder="Sorununuzu veya talebinizi kısaca yazın…"
               />
             </div>
+            {/* KVKK Aydınlatma Bilgilendirmesi */}
+            <div className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/50">
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Bu formu ileterek paylaştığınız kişisel verileriniz (ad, e-posta, telefon ve mesaj), destek talebinizin incelenmesi ve tarafınıza geri dönüş sağlanması amacıyla{' '}
+                <LegalDocLink href={LEGAL_ROUTES.kvkk}>KVKK Aydınlatma Metni</LegalDocLink> ve{' '}
+                <LegalDocLink href={LEGAL_ROUTES.privacy}>Gizlilik Politikası</LegalDocLink> kapsamında işlenmektedir.
+              </p>
+            </div>
+
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
                 <Mail className="h-3.5 w-3.5" aria-hidden />
