@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   Briefcase,
   Handshake,
@@ -333,79 +332,70 @@ export function PlatformHero({ className }: { className?: string }) {
         <div className="grid w-full items-center gap-4 py-2 sm:py-3 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1.2fr)_auto] lg:gap-8 lg:py-2.5">
           {/* SOL SÜTUN: 4 ADIMLI DİNAMİK HERO SLIDER ALANI */}
           <div className="flex max-w-[36rem] flex-col justify-center">
-            {/* Dinamik Başlık, Açıklama ve Butonlar (Animasyonlu Geçiş) */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeSlide.id}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.28, ease: 'easeOut' }}
-                className="space-y-4"
-              >
-                {/* Başlık */}
-                <h1 className="font-display text-[2rem] font-extrabold leading-[1.1] tracking-tight text-[#0B1220] dark:text-foreground sm:text-[2.4rem] lg:text-[2.75rem] min-h-[5.5rem] sm:min-h-[6rem] lg:min-h-[6.5rem]">
-                  {activeSlide.titlePrefix}
-                  <span className={getHighlightColor(activeSlide.id)}>
-                    {activeSlide.titleHighlight}
-                  </span>
-                  <br />
-                  {activeSlide.titleSuffix}
-                </h1>
+            {/* Dinamik Başlık, Açıklama ve Butonlar (Garantili Görünüm & Kesintisiz CSS Geçişi) */}
+            <div key={activeSlide.id} className="space-y-4 animate-in fade-in-50 duration-300">
+              {/* Başlık */}
+              <h1 className="font-display text-[2rem] font-extrabold leading-[1.1] tracking-tight text-[#0B1220] dark:text-foreground sm:text-[2.4rem] lg:text-[2.75rem] min-h-[5.5rem] sm:min-h-[6rem] lg:min-h-[6.5rem]">
+                {activeSlide.titlePrefix}
+                <span className={getHighlightColor(activeSlide.id)}>
+                  {activeSlide.titleHighlight}
+                </span>
+                <br />
+                {activeSlide.titleSuffix}
+              </h1>
 
-                {/* Açıklama Kutusu */}
-                <div
+              {/* Açıklama Kutusu */}
+              <div
+                className={cn(
+                  'max-w-[34rem] border-l-2 pl-4 sm:pl-4.5 min-h-[4.5rem] flex items-center',
+                  getBorderColor(activeSlide.id),
+                )}
+              >
+                <p className="text-[14.5px] leading-[1.6] text-[#475569] dark:text-zinc-300 sm:text-[15.5px]">
+                  {activeSlide.description}
+                </p>
+              </div>
+
+              {/* Aksiyon Butonları */}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Button
+                  asChild
                   className={cn(
-                    'max-w-[34rem] border-l-2 pl-4 sm:pl-4.5 min-h-[4.5rem] flex items-center',
-                    getBorderColor(activeSlide.id),
+                    'h-10 gap-2 rounded-xl px-5 text-sm font-semibold transition-all duration-200',
+                    activeSlide.primaryBtn.style,
                   )}
                 >
-                  <p className="text-[14.5px] leading-[1.6] text-[#475569] dark:text-zinc-300 sm:text-[15.5px]">
-                    {activeSlide.description}
-                  </p>
-                </div>
-
-                {/* Aksiyon Butonları */}
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <Button
-                    asChild
-                    className={cn(
-                      'h-10 gap-2 rounded-xl px-5 text-sm font-semibold transition-all duration-200',
-                      activeSlide.primaryBtn.style,
-                    )}
+                  <Link
+                    href={activeSlide.primaryBtn.href}
+                    onClick={(e) =>
+                      handleSmoothScroll(
+                        e,
+                        activeSlide.primaryBtn.href,
+                        activeSlide.targetScrollId,
+                      )
+                    }
                   >
-                    <Link
-                      href={activeSlide.primaryBtn.href}
-                      onClick={(e) =>
-                        handleSmoothScroll(
-                          e,
-                          activeSlide.primaryBtn.href,
-                          activeSlide.targetScrollId,
-                        )
-                      }
-                    >
-                      {renderIcon(activeSlide.primaryBtn.icon)}
-                      {activeSlide.primaryBtn.label}
-                    </Link>
-                  </Button>
+                    {renderIcon(activeSlide.primaryBtn.icon)}
+                    {activeSlide.primaryBtn.label}
+                  </Link>
+                </Button>
 
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="h-10 rounded-xl border-[#D5D8E0] bg-white px-5 text-sm font-semibold shadow-none hover:bg-[#F7F8FA] dark:bg-card dark:border-zinc-700"
+                <Button
+                  asChild
+                  variant="outline"
+                  className="h-10 rounded-xl border-[#D5D8E0] bg-white px-5 text-sm font-semibold shadow-none hover:bg-[#F7F8FA] dark:bg-card dark:border-zinc-700"
+                >
+                  <Link
+                    href={activeSlide.secondaryBtn.href}
+                    onClick={(e) =>
+                      handleSmoothScroll(e, activeSlide.secondaryBtn.href)
+                    }
                   >
-                    <Link
-                      href={activeSlide.secondaryBtn.href}
-                      onClick={(e) =>
-                        handleSmoothScroll(e, activeSlide.secondaryBtn.href)
-                      }
-                    >
-                      {activeSlide.secondaryBtn.label}
-                    </Link>
-                  </Button>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+                    {activeSlide.secondaryBtn.label}
+                  </Link>
+                </Button>
+              </div>
+            </div>
 
             {/* 3. Alt İlerleme Çubuğu & Slayt Göstergeleri (Progress Dots) */}
             <div className="flex items-center gap-2 pt-5">
