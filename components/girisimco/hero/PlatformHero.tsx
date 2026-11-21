@@ -40,6 +40,17 @@ export interface HeroSlide {
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
+    id: 'investment',
+    badge: '🚀 Yatırım & Fonlar',
+    badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60',
+    titlePrefix: 'Girişimini Büyüt, ',
+    titleHighlight: 'Melek Yatırımcılarla',
+    titleSuffix: ' Buluş.',
+    description: 'Erken aşama girişimlerden Seri A turlarına kadar doğrulanmış melek yatırımcılar, fon tezleri ve sermaye ortakları tek çatı altında.',
+    primaryBtn: { label: 'Yatırımcıları Keşfet', href: '/kategori/yatirim-yap', icon: 'Landmark', style: 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs' },
+    secondaryBtn: { label: 'Yatırım Arayanlar', href: '/kategori/yatirim-ara' },
+  },
+  {
     id: 'career',
     badge: '💼 Yetenek & Kariyer',
     badgeColor: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800/60',
@@ -204,7 +215,7 @@ function ModulePill({
         >
           <item.Icon className={cn('h-3.5 w-3.5', item.iconClass)} strokeWidth={2} />
         </span>
-        <span className="block font-display text-[13px] font-bold leading-none text-[#0B1220] transition-colors dark:text-foreground group-hover:text-amber-600 dark:group-hover:text-amber-400 truncate">
+        <span className="block font-display text-[13px] font-bold leading-none text-[#0B1220] transition-colors dark:text-foreground group-hover:text-amber-600 dark:group-hover:text-amber-400 whitespace-nowrap sm:truncate">
           {item.title}
         </span>
       </div>
@@ -265,6 +276,8 @@ export function PlatformHero({ className }: { className?: string }) {
   // Renk Sınıfları Eşleşmesi
   const getHighlightColor = (id: string) => {
     switch (id) {
+      case 'investment':
+        return 'text-emerald-600 dark:text-emerald-400';
       case 'career':
         return 'text-indigo-600 dark:text-indigo-400';
       case 'market-partnership':
@@ -282,6 +295,8 @@ export function PlatformHero({ className }: { className?: string }) {
 
   const getBorderColor = (id: string) => {
     switch (id) {
+      case 'investment':
+        return 'border-emerald-500/70';
       case 'career':
         return 'border-indigo-500/70';
       case 'market-partnership':
@@ -447,13 +462,13 @@ export function PlatformHero({ className }: { className?: string }) {
       </div>
 
       {/* MOBİL VE TABLET İÇİN ALT MODÜL KARTLARI */}
-      <div className="relative border-t border-[#EEF0F4] px-5 pb-2 pt-2 xl:hidden lg:px-8">
+      <div className="relative border-t border-[#EEF0F4] dark:border-zinc-800 px-4 pb-2.5 pt-2 xl:hidden lg:px-8">
         <ul
-          className="mx-auto grid max-w-[1280px] grid-cols-2 gap-1.5 sm:grid-cols-3"
+          className="flex gap-2 overflow-x-auto no-scrollbar sm:grid sm:grid-cols-3 max-w-[1280px] mx-auto py-0.5"
           aria-label="Platform modülleri ve asistanlar"
         >
           {HERO_SIDEBAR_MODULES.map((item) => (
-            <li key={item.id}>
+            <li key={item.id} className="shrink-0 sm:shrink">
               <ModulePill item={item} onNavigate={handleSmoothScroll} />
             </li>
           ))}

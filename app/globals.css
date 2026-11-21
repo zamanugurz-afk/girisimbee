@@ -458,8 +458,8 @@
   .text-gc-2xl  { font-size: 1.75rem; line-height: 2.25rem; letter-spacing: -0.03em; }
   .text-gc-3xl  { font-size: 2rem; line-height: 2.5rem; letter-spacing: -0.035em; }
 
-  .ib-scrollbar-none { scrollbar-width: none; }
-  .ib-scrollbar-none::-webkit-scrollbar { display: none; }
+  .ib-scrollbar-none, .no-scrollbar { scrollbar-width: none; }
+  .ib-scrollbar-none::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
   .ib-mask-fade-r { mask-image: linear-gradient(to right, #000 80%, transparent 100%); }
 
   .gc-shadow-soft  { box-shadow: var(--shadow-soft); }

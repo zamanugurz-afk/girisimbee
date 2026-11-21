@@ -75,7 +75,7 @@ export function HomeFeaturedBento() {
             <div className="mt-6 flex items-center justify-between border-t border-zinc-100 pt-4 dark:border-zinc-800">
               <span className="text-xs text-muted-foreground">İstanbul · 14 İletişim Talebi</span>
               <Link
-                href="/kesfet?category=yatirim-bul"
+                href="/kategori/yatirim-yap"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground transition-colors group-hover:text-primary"
               >
                 Girişimi İncele
@@ -111,7 +111,7 @@ export function HomeFeaturedBento() {
             <div className="mt-5 flex items-center justify-between border-t border-zinc-100 pt-3 dark:border-zinc-800">
               <span className="text-xs text-muted-foreground">Hibrit / Ankara</span>
               <Link
-                href="/partners"
+                href="/kategori/ortak-bul"
                 className="inline-flex items-center gap-1 text-xs font-semibold text-foreground transition-colors group-hover:text-primary"
               >
                 Ortaklık Detayı
