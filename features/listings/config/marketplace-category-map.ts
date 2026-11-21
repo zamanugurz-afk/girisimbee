@@ -172,6 +172,11 @@ export const BROWSE_CATEGORY_MAP: Record<string, BrowseCategoryEntry> = {
 
 /** Alternate slugs → canonical browse slug */
 export const BROWSE_CATEGORY_SLUG_ALIASES: Record<string, string> = {
+  'yatirim-ara': 'yatirim-yap',
+  'yatirimci': 'yatirim-yap',
+  ortaklik: 'ortak-bul',
+  'ortak-ara': 'ortak-bul',
+  'bayilik-ver': 'bayilik-al',
   franchise: 'bayilik-al',
   'calisan-ariyorum': 'ise-al',
   'is-bul': 'is-ariyorum',
