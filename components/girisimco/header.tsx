@@ -130,7 +130,7 @@ export function Header() {
           className="hidden lg:flex items-center justify-center gap-0.5 xl:gap-1.5 2xl:gap-2 text-[11.5px] xl:text-xs 2xl:text-[13px] font-bold text-slate-700 dark:text-zinc-200 flex-1 min-w-0 z-20 relative mx-1 xl:mx-auto"
           onMouseLeave={handleMouseLeave}
         >
-          {/* 1. İLANLARI KEŞFET */}
+          {/* 1. İLANLARI KEŞFET (10 KATEGORİLİ MERKEZİ MEGA MENÜ) */}
           <div
             onMouseEnter={() => handleMouseEnter('discover')}
             className="relative"
@@ -139,7 +139,7 @@ export function Header() {
               type="button"
               onClick={() => setActiveDropdown(activeDropdown === 'discover' ? null : 'discover')}
               className={cn(
-                'px-2 xl:px-2.5 2xl:px-3.5 py-1.5 rounded-full transition-all duration-150 flex items-center gap-1 xl:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0',
+                'px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-full transition-all duration-150 flex items-center gap-1 xl:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0',
                 activeDropdown === 'discover'
                   ? 'bg-slate-100 dark:bg-zinc-800 text-slate-950 dark:text-white'
                   : 'hover:bg-slate-100/80 dark:hover:bg-zinc-800/60 hover:text-slate-950 dark:hover:text-white'
@@ -159,32 +159,7 @@ export function Header() {
             </button>
           </div>
 
-          {/* 2. İŞ FIRSATLARI */}
-          <div
-            onMouseEnter={() => handleMouseEnter('marketplace')}
-            className="relative"
-          >
-            <button
-              type="button"
-              onClick={() => setActiveDropdown(activeDropdown === 'marketplace' ? null : 'marketplace')}
-              className={cn(
-                'px-2 xl:px-2.5 2xl:px-3.5 py-1.5 rounded-full transition-all duration-150 flex items-center gap-1 xl:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0',
-                activeDropdown === 'marketplace'
-                  ? 'bg-slate-100 dark:bg-zinc-800 text-slate-950 dark:text-white'
-                  : 'hover:bg-slate-100/80 dark:hover:bg-zinc-800/60 hover:text-slate-950 dark:hover:text-white'
-              )}
-            >
-              <span>İş Fırsatları</span>
-              <ChevronDown
-                className={cn(
-                  'w-3 h-3 text-slate-400 transition-transform duration-200 shrink-0',
-                  activeDropdown === 'marketplace' && 'rotate-180 text-slate-700 dark:text-zinc-200'
-                )}
-              />
-            </button>
-          </div>
-
-          {/* 3. İŞ FİKİRLERİ */}
+          {/* 2. İŞ FİKİRLERİ */}
           <div
             onMouseEnter={() => handleMouseEnter('ideas')}
             className="relative"
@@ -193,7 +168,7 @@ export function Header() {
               type="button"
               onClick={() => setActiveDropdown(activeDropdown === 'ideas' ? null : 'ideas')}
               className={cn(
-                'px-2 xl:px-2.5 2xl:px-3.5 py-1.5 rounded-full transition-all duration-150 flex items-center gap-1 xl:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0',
+                'px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-full transition-all duration-150 flex items-center gap-1 xl:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0',
                 activeDropdown === 'ideas'
                   ? 'bg-slate-100 dark:bg-zinc-800 text-slate-950 dark:text-white'
                   : 'hover:bg-slate-100/80 dark:hover:bg-zinc-800/60 hover:text-slate-950 dark:hover:text-white'
@@ -210,7 +185,7 @@ export function Header() {
             </button>
           </div>
 
-          {/* 4. GİRİŞİM İŞ RADARI */}
+          {/* 3. GİRİŞİM İŞ RADARI */}
           <div
             onMouseEnter={() => handleMouseEnter('ai-tools')}
             className="relative"
@@ -219,7 +194,7 @@ export function Header() {
               type="button"
               onClick={() => setActiveDropdown(activeDropdown === 'ai-tools' ? null : 'ai-tools')}
               className={cn(
-                'px-2 xl:px-2.5 2xl:px-3.5 py-1.5 rounded-full transition-all duration-150 flex items-center gap-1 xl:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0',
+                'px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-full transition-all duration-150 flex items-center gap-1 xl:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0',
                 activeDropdown === 'ai-tools'
                   ? 'bg-slate-100 dark:bg-zinc-800 text-slate-950 dark:text-white'
                   : 'hover:bg-slate-100/80 dark:hover:bg-zinc-800/60 hover:text-slate-950 dark:hover:text-white'
@@ -239,6 +214,15 @@ export function Header() {
             </button>
           </div>
 
+          {/* 4. DOĞRUDAN SÜPER VİTRİN BAĞLANTISI */}
+          <Link
+            href="/kesfet"
+            className="px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-full hover:bg-slate-100/80 dark:hover:bg-zinc-800/60 hover:text-slate-950 dark:hover:text-white text-slate-700 dark:text-zinc-200 transition-all flex items-center gap-1 xl:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0"
+          >
+            <Flame className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+            <span>Süper Vitrin</span>
+          </Link>
+
           {/* ========================================================================= */}
           {/* ORTAK ORTALANMIŞ AÇILIR POPOVER PENCERE                                   */}
           {/* ========================================================================= */}
@@ -250,235 +234,208 @@ export function Header() {
               }}
               onMouseLeave={handleMouseLeave}
             >
-              {/* 1. İLANLARI KEŞFET (TÜM KATEGORİLER VE SÜPER İLANLAR) */}
+              {/* 1. İLANLARI KEŞFET (10 KATEGORİLİ 3-KOLONLU MERKEZİ MEGA MENÜ) */}
               {activeDropdown === 'discover' && (
-                <div className="w-[580px] bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200/90 dark:border-zinc-800 shadow-2xl p-3 grid grid-cols-2 gap-2 backdrop-blur-2xl">
-                  <Link
-                    href="/kategori/yatirim-yap"
-                    className="p-2.5 rounded-2xl hover:bg-emerald-500/10 border border-transparent hover:border-emerald-500/20 transition-all flex items-start gap-2.5 group"
-                  >
-                    <span className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shrink-0 group-hover:scale-105 transition-transform">
-                      <Landmark className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-tight">
-                        Yatırımcı & Fon Profilleri
-                      </span>
-                      <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                        Melek yatırımcılar & fon tezleri
-                      </span>
+                <div className="w-[780px] bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200/90 dark:border-zinc-800 shadow-2xl p-4 backdrop-blur-2xl">
+                  <div className="grid grid-cols-3 gap-3">
+                    {/* Kolon 1: Yatırım & Girişim */}
+                    <div className="space-y-1">
+                      <div className="px-2 py-1 text-[10px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                        <Landmark className="w-3.5 h-3.5" />
+                        <span>Yatırım & Girişim</span>
+                      </div>
+                      <Link
+                        href="/kategori/yatirim-yap"
+                        className="p-2 rounded-xl hover:bg-emerald-500/10 transition-all flex items-start gap-2 group"
+                      >
+                        <span className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
+                          <Landmark className="w-3.5 h-3.5" />
+                        </span>
+                        <div className="min-w-0">
+                          <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-tight">
+                            Yatırımcı & Fonlar
+                          </span>
+                          <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
+                            Melek yatırımcı tezleri
+                          </span>
+                        </div>
+                      </Link>
+                      <Link
+                        href="/kategori/yatirim-ara"
+                        className="p-2 rounded-xl hover:bg-emerald-500/10 transition-all flex items-start gap-2 group"
+                      >
+                        <span className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
+                          <Compass className="w-3.5 h-3.5" />
+                        </span>
+                        <div className="min-w-0">
+                          <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-tight">
+                            Yatırım Arayanlar
+                          </span>
+                          <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
+                            Girişim sunumları & fonlama
+                          </span>
+                        </div>
+                      </Link>
+                      <Link
+                        href="/kategori/ortak-bul"
+                        className="p-2 rounded-xl hover:bg-sky-500/10 transition-all flex items-start gap-2 group"
+                      >
+                        <span className="p-1.5 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 shrink-0 group-hover:scale-105 transition-transform">
+                          <Handshake className="w-3.5 h-3.5" />
+                        </span>
+                        <div className="min-w-0">
+                          <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 leading-tight">
+                            Kurucu Ortak Arayışı
+                          </span>
+                          <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
+                            Co-founder & sermaye ortağı
+                          </span>
+                        </div>
+                      </Link>
+                      <Link
+                        href="/kategori/dijital-ai"
+                        className="p-2 rounded-xl hover:bg-indigo-500/10 transition-all flex items-start gap-2 group"
+                      >
+                        <span className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shrink-0 group-hover:scale-105 transition-transform">
+                          <Zap className="w-3.5 h-3.5" />
+                        </span>
+                        <div className="min-w-0">
+                          <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 leading-tight">
+                            Dijital & Yapay Zekâ
+                          </span>
+                          <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
+                            SaaS & AI çözümleri
+                          </span>
+                        </div>
+                      </Link>
                     </div>
-                  </Link>
 
-                  <Link
-                    href="/kategori/ortak-bul"
-                    className="p-2.5 rounded-2xl hover:bg-sky-500/10 border border-transparent hover:border-sky-500/20 transition-all flex items-start gap-2.5 group"
-                  >
-                    <span className="p-2 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 shrink-0 group-hover:scale-105 transition-transform">
-                      <Handshake className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 leading-tight">
-                        Kurucu Ortak Arayışı
-                      </span>
-                      <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                        Teknik & büyüme eş-kurucuları
-                      </span>
+                    {/* Kolon 2: İşletme & Büyüme */}
+                    <div className="space-y-1">
+                      <div className="px-2 py-1 text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+                        <Store className="w-3.5 h-3.5" />
+                        <span>İşletme & Büyüme</span>
+                      </div>
+                      <Link
+                        href="/franchise/buy"
+                        className="p-2 rounded-xl hover:bg-amber-500/10 transition-all flex items-start gap-2 group"
+                      >
+                        <span className="p-1.5 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 shrink-0 group-hover:scale-105 transition-transform">
+                          <Coffee className="w-3.5 h-3.5" />
+                        </span>
+                        <div className="min-w-0">
+                          <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 leading-tight">
+                            Franchise & Bayilik
+                          </span>
+                          <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
+                            Hazır şube ağları & bayilikler
+                          </span>
+                        </div>
+                      </Link>
+                      <Link
+                        href="/isletme-devri"
+                        className="p-2 rounded-xl hover:bg-emerald-500/10 transition-all flex items-start gap-2 group"
+                      >
+                        <span className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
+                          <Store className="w-3.5 h-3.5" />
+                        </span>
+                        <div className="min-w-0">
+                          <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-tight">
+                            Devren İşletmeler
+                          </span>
+                          <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
+                            Hazır kârlı dükkan & şirketler
+                          </span>
+                        </div>
+                      </Link>
+                      <Link
+                        href="/kategori/hizmetler"
+                        className="p-2 rounded-xl hover:bg-rose-500/10 transition-all flex items-start gap-2 group"
+                      >
+                        <span className="p-1.5 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 shrink-0 group-hover:scale-105 transition-transform">
+                          <Wrench className="w-3.5 h-3.5" />
+                        </span>
+                        <div className="min-w-0">
+                          <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 leading-tight">
+                            Hizmetler & B2B
+                          </span>
+                          <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
+                            Hukuk, yazılım & uzmanlar
+                          </span>
+                        </div>
+                      </Link>
                     </div>
-                  </Link>
 
-                  <Link
-                    href="/franchise/buy"
-                    className="p-2.5 rounded-2xl hover:bg-amber-500/10 border border-transparent hover:border-amber-500/20 transition-all flex items-start gap-2.5 group"
-                  >
-                    <span className="p-2 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 shrink-0 group-hover:scale-105 transition-transform">
-                      <Coffee className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 leading-tight">
-                        Franchise & Bayilik
-                      </span>
-                      <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                        Hazır marka şube konseptleri
-                      </span>
+                    {/* Kolon 3: Kariyer & Yetenek */}
+                    <div className="space-y-1">
+                      <div className="px-2 py-1 text-[10px] font-black uppercase tracking-wider text-purple-600 dark:text-purple-400 flex items-center gap-1.5">
+                        <Users className="w-3.5 h-3.5" />
+                        <span>Kariyer & Yetenek</span>
+                      </div>
+                      <Link
+                        href="/is"
+                        className="p-2 rounded-xl hover:bg-indigo-500/10 transition-all flex items-start gap-2 group"
+                      >
+                        <span className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shrink-0 group-hover:scale-105 transition-transform">
+                          <Briefcase className="w-3.5 h-3.5" />
+                        </span>
+                        <div className="min-w-0">
+                          <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 leading-tight">
+                            Kariyer Merkezi
+                          </span>
+                          <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
+                            İş arayan & işveren ana üssü
+                          </span>
+                        </div>
+                      </Link>
+                      <Link
+                        href="/is?jobFlow=seek"
+                        className="p-2 rounded-xl hover:bg-purple-500/10 transition-all flex items-start gap-2 group"
+                      >
+                        <span className="p-1.5 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 shrink-0 group-hover:scale-105 transition-transform">
+                          <Users className="w-3.5 h-3.5" />
+                        </span>
+                        <div className="min-w-0">
+                          <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 leading-tight">
+                            Aday & Yetenek Havuzu
+                          </span>
+                          <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
+                            Kıdemli profesyonel CV&apos;leri
+                          </span>
+                        </div>
+                      </Link>
+                      <Link
+                        href="/is?jobFlow=hire"
+                        className="p-2 rounded-xl hover:bg-indigo-500/10 transition-all flex items-start gap-2 group"
+                      >
+                        <span className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shrink-0 group-hover:scale-105 transition-transform">
+                          <Briefcase className="w-3.5 h-3.5" />
+                        </span>
+                        <div className="min-w-0">
+                          <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 leading-tight">
+                            Açık İş Pozisyonları
+                          </span>
+                          <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
+                            Girişimlerde açık roller
+                          </span>
+                        </div>
+                      </Link>
                     </div>
-                  </Link>
+                  </div>
 
-                  <Link
-                    href="/isletme-devri"
-                    className="p-2.5 rounded-2xl hover:bg-emerald-500/10 border border-transparent hover:border-emerald-500/20 transition-all flex items-start gap-2.5 group"
-                  >
-                    <span className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shrink-0 group-hover:scale-105 transition-transform">
-                      <Store className="w-4 h-4" />
+                  {/* Alt Şerit: Süper Vitrin */}
+                  <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between px-2">
+                    <span className="text-[11px] text-slate-500 dark:text-zinc-400">
+                      Tüm kategorilerdeki öne çıkan onaylı vitrin ilanları
                     </span>
-                    <div className="min-w-0">
-                      <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-tight">
-                        Devren Satılık İşletmeler
-                      </span>
-                      <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                        Hazır cirolu dükkan & şirketler
-                      </span>
-                    </div>
-                  </Link>
-
-                  <Link
-                    href="/is"
-                    className="p-2.5 rounded-2xl hover:bg-indigo-500/10 border border-transparent hover:border-indigo-500/20 transition-all flex items-start gap-2.5 group"
-                  >
-                    <span className="p-2 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 shrink-0 group-hover:scale-105 transition-transform">
-                      <Briefcase className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 leading-tight">
-                        Açık İş Pozisyonları
-                      </span>
-                      <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                        Girişimlerde kariyer fırsatları
-                      </span>
-                    </div>
-                  </Link>
-
-                  <Link
-                    href="/is-ariyorum"
-                    className="p-2.5 rounded-2xl hover:bg-purple-500/10 border border-transparent hover:border-purple-500/20 transition-all flex items-start gap-2.5 group"
-                  >
-                    <span className="p-2 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 shrink-0 group-hover:scale-105 transition-transform">
-                      <Users className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 leading-tight">
-                        Aday & Yetenek Havuzu
-                      </span>
-                      <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                        Kıdemli uzman & yönetici adayları
-                      </span>
-                    </div>
-                  </Link>
-
-                  <div className="col-span-2 pt-1 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between px-1">
-                    <Link
-                      href="/kategori/hizmetler"
-                      className="text-[11.5px] font-semibold text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5 py-1 px-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800"
-                    >
-                      <Wrench className="w-3.5 h-3.5 text-rose-500" />
-                      <span>Hizmetler & Danışmanlık</span>
-                    </Link>
-
                     <Link
                       href="/kesfet"
-                      className="text-[11.5px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1 py-1 px-2 rounded-lg hover:bg-emerald-500/10"
+                      className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1.5 py-1 px-2.5 rounded-lg hover:bg-emerald-500/10 transition-colors"
                     >
-                      <Compass className="w-3.5 h-3.5" />
-                      <span>Tüm İlanları Keşfet (Vitrin) →</span>
+                      <Flame className="w-3.5 h-3.5 text-amber-500" />
+                      <span>Tüm Süper Vitrin İlanları →</span>
                     </Link>
                   </div>
-                </div>
-              )}
-
-              {/* 2. İŞ FIRSATLARI */}
-              {activeDropdown === 'marketplace' && (
-                <div className="w-[580px] bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200/90 dark:border-zinc-800 shadow-2xl p-3 grid grid-cols-2 gap-2 backdrop-blur-2xl">
-                  <Link
-                    href="/girisim-ortaklik"
-                    className="p-2.5 rounded-2xl hover:bg-amber-500/10 border border-transparent hover:border-amber-500/20 transition-all flex items-start gap-2.5 group"
-                  >
-                    <span className="p-2 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 shrink-0 group-hover:scale-105 transition-transform">
-                      <Handshake className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 leading-tight">
-                        Girişim Ortaklığı
-                      </span>
-                      <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                        Sermaye & eş-kurucu ortakları
-                      </span>
-                    </div>
-                  </Link>
-
-                  <Link
-                    href="/isletme-devri"
-                    className="p-2.5 rounded-2xl hover:bg-emerald-500/10 border border-transparent hover:border-emerald-500/20 transition-all flex items-start gap-2.5 group"
-                  >
-                    <span className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shrink-0 group-hover:scale-105 transition-transform">
-                      <Store className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-tight">
-                        Devren İşletmeler
-                      </span>
-                      <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                        Hazır kârlı dükkan & devir ilanları
-                      </span>
-                    </div>
-                  </Link>
-
-                  <Link
-                    href="/franchise/buy"
-                    className="p-2.5 rounded-2xl hover:bg-sky-500/10 border border-transparent hover:border-sky-500/20 transition-all flex items-start gap-2.5 group"
-                  >
-                    <span className="p-2 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 shrink-0 group-hover:scale-105 transition-transform">
-                      <Coffee className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 leading-tight">
-                        Franchise & Bayilik
-                      </span>
-                      <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                        Doğrulanmış hazır şube ağları
-                      </span>
-                    </div>
-                  </Link>
-
-                  <Link
-                    href="/is"
-                    className="p-2.5 rounded-2xl hover:bg-indigo-500/10 border border-transparent hover:border-indigo-500/20 transition-all flex items-start gap-2.5 group"
-                  >
-                    <span className="p-2 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 shrink-0 group-hover:scale-105 transition-transform">
-                      <Briefcase className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 leading-tight">
-                        İş & Kariyer İlanları
-                      </span>
-                      <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                        Girişimlerde açık iş fırsatları
-                      </span>
-                    </div>
-                  </Link>
-
-                  <Link
-                    href="/kategori/hizmetler"
-                    className="p-2.5 rounded-2xl hover:bg-rose-500/10 border border-transparent hover:border-rose-500/20 transition-all flex items-start gap-2.5 group"
-                  >
-                    <span className="p-2 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 shrink-0 group-hover:scale-105 transition-transform">
-                      <Wrench className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 leading-tight">
-                        Ustalar ve Hizmetler
-                      </span>
-                      <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                        Tadilat, mutfak, marangoz & usta ilanları
-                      </span>
-                    </div>
-                  </Link>
-
-                  <Link
-                    href="/is-ariyorum"
-                    className="p-2.5 rounded-2xl hover:bg-purple-500/10 border border-transparent hover:border-purple-500/20 transition-all flex items-start gap-2.5 group"
-                  >
-                    <span className="p-2 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 shrink-0 group-hover:scale-105 transition-transform">
-                      <Users className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 leading-tight">
-                        Aday & Yetenek Havuzu
-                      </span>
-                      <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                        Doğrulanmış uzman & yönetici CV&apos;leri
-                      </span>
-                    </div>
-                  </Link>
                 </div>
               )}
 
@@ -651,7 +608,7 @@ export function Header() {
       {/* MOBİL AÇILIR MENÜ (MOBILE DRAWER)                                         */}
       {/* ========================================================================= */}
       {mobileOpen && (
-        <div className="border-t border-slate-200/80 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 px-5 py-4 shadow-xl backdrop-blur-xl lg:hidden animate-in fade-in-0 slide-in-from-top-2 duration-200 max-h-[85vh] overflow-y-auto">
+        <div className="border-t border-slate-200/80 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 px-4 sm:px-5 py-4 shadow-xl backdrop-blur-xl lg:hidden animate-in fade-in-0 slide-in-from-top-2 duration-200 max-h-[calc(100dvh-var(--gc-header-height))] overflow-y-auto">
           {/* Mobil Arama Çubuğu */}
           <form
             onSubmit={(e) => {
@@ -677,118 +634,98 @@ export function Header() {
 
           {/* Mobil Kategorik Linkler */}
           <div className="space-y-1 text-xs font-bold text-slate-700 dark:text-zinc-200">
-            {/* 1. İlanları Keşfet */}
-            <div className="px-2 py-1 text-[10.5px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-              <Compass className="w-3.5 h-3.5" />
-              İlanları Keşfet
+            {/* 1. İlan & Fırsat Kategorileri (Konsolide Tek Bölüm) */}
+            <div className="px-2 py-1 text-[10.5px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center justify-between">
+              <span className="flex items-center gap-1">
+                <Compass className="w-3.5 h-3.5" />
+                İlan & Fırsat Kategorileri
+              </span>
+              <Link
+                href="/kesfet"
+                onClick={() => setMobileOpen(false)}
+                className="text-[10px] font-bold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-0.5"
+              >
+                <Flame className="w-3 h-3 fill-current" />
+                Vitrin
+              </Link>
             </div>
-            <div className="grid grid-cols-2 gap-1.5 mb-2">
+            <div className="grid grid-cols-2 gap-1.5 mb-2.5">
               <Link
                 href="/kategori/yatirim-yap"
                 onClick={() => setMobileOpen(false)}
-                className="p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-emerald-500/10 flex items-center gap-2"
+                className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-emerald-500/10 flex items-center gap-2"
               >
-                <Landmark className="w-3.5 h-3.5 text-emerald-500" />
-                <span>Yatırımcı / Fon</span>
+                <Landmark className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                <span className="truncate">Yatırımcı / Fon</span>
+              </Link>
+              <Link
+                href="/kategori/yatirim-ara"
+                onClick={() => setMobileOpen(false)}
+                className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-emerald-500/10 flex items-center gap-2"
+              >
+                <Compass className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                <span className="truncate">Yatırım Arayan</span>
               </Link>
               <Link
                 href="/kategori/ortak-bul"
                 onClick={() => setMobileOpen(false)}
-                className="p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-sky-500/10 flex items-center gap-2"
+                className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-sky-500/10 flex items-center gap-2"
               >
-                <Handshake className="w-3.5 h-3.5 text-sky-500" />
-                <span>Kurucu Ortak</span>
+                <Handshake className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                <span className="truncate">Kurucu Ortak</span>
               </Link>
               <Link
-                href="/isletme-devri"
+                href="/kategori/dijital-ai"
                 onClick={() => setMobileOpen(false)}
-                className="p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-emerald-500/10 flex items-center gap-2"
+                className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-indigo-500/10 flex items-center gap-2"
               >
-                <Store className="w-3.5 h-3.5 text-emerald-500" />
-                <span>Devren İşletme</span>
-              </Link>
-              <Link
-                href="/franchise/buy"
-                onClick={() => setMobileOpen(false)}
-                className="p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-amber-500/10 flex items-center gap-2"
-              >
-                <Coffee className="w-3.5 h-3.5 text-amber-500" />
-                <span>Franchise</span>
-              </Link>
-              <Link
-                href="/is"
-                onClick={() => setMobileOpen(false)}
-                className="p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-indigo-500/10 flex items-center gap-2"
-              >
-                <Briefcase className="w-3.5 h-3.5 text-indigo-500" />
-                <span>İş Pozisyonları</span>
-              </Link>
-              <Link
-                href="/is-ariyorum"
-                onClick={() => setMobileOpen(false)}
-                className="p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-purple-500/10 flex items-center gap-2"
-              >
-                <Users className="w-3.5 h-3.5 text-purple-500" />
-                <span>Aday / Yetenek</span>
-              </Link>
-            </div>
-
-            {/* 2. İş Fırsatları */}
-            <div className="px-2 py-1 text-[10.5px] font-black uppercase tracking-wider text-slate-400 dark:text-zinc-500">
-              İş Fırsatları
-            </div>
-            <div className="grid grid-cols-2 gap-1.5 mb-2">
-              <Link
-                href="/girisim-ortaklik"
-                onClick={() => setMobileOpen(false)}
-                className="p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-amber-500/10 flex items-center gap-2"
-              >
-                <Handshake className="w-3.5 h-3.5 text-amber-500" />
-                <span>Ortaklık</span>
-              </Link>
-              <Link
-                href="/isletme-devri"
-                onClick={() => setMobileOpen(false)}
-                className="p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-emerald-500/10 flex items-center gap-2"
-              >
-                <Store className="w-3.5 h-3.5 text-emerald-500" />
-                <span>Devren İşletme</span>
+                <Zap className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                <span className="truncate">Dijital & AI</span>
               </Link>
               <Link
                 href="/franchise/buy"
                 onClick={() => setMobileOpen(false)}
-                className="p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-sky-500/10 flex items-center gap-2"
+                className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-amber-500/10 flex items-center gap-2"
               >
-                <Coffee className="w-3.5 h-3.5 text-sky-500" />
-                <span>Franchise</span>
+                <Coffee className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                <span className="truncate">Franchise & Bayilik</span>
               </Link>
               <Link
-                href="/is"
+                href="/isletme-devri"
                 onClick={() => setMobileOpen(false)}
-                className="p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-indigo-500/10 flex items-center gap-2"
+                className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-emerald-500/10 flex items-center gap-2"
               >
-                <Briefcase className="w-3.5 h-3.5 text-indigo-500" />
-                <span>İş İlanları</span>
+                <Store className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                <span className="truncate">Devren İşletme</span>
               </Link>
               <Link
-                href="/kategori/hizmetler"
+                href="/is?jobFlow=hire"
                 onClick={() => setMobileOpen(false)}
-                className="p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-rose-500/10 flex items-center gap-2"
+                className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-indigo-500/10 flex items-center gap-2"
               >
-                <Wrench className="w-3.5 h-3.5 text-rose-500" />
-                <span>Ustalar & Hizmet</span>
+                <Briefcase className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                <span className="truncate">Açık İş İlanları</span>
               </Link>
               <Link
-                href="/is-ariyorum"
+                href="/is?jobFlow=seek"
                 onClick={() => setMobileOpen(false)}
-                className="p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-purple-500/10 flex items-center gap-2"
+                className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-purple-500/10 flex items-center gap-2"
               >
-                <Users className="w-3.5 h-3.5 text-purple-500" />
-                <span>Aday / Yetenek</span>
+                <Users className="w-3.5 h-3.5 text-purple-500 shrink-0" />
+                <span className="truncate">Aday & Yetenek</span>
               </Link>
             </div>
 
-            {/* 3. İş Fikirleri */}
+            <Link
+              href="/kategori/hizmetler"
+              onClick={() => setMobileOpen(false)}
+              className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-rose-500/10 flex items-center gap-2 mb-2 text-slate-700 dark:text-zinc-300"
+            >
+              <Wrench className="w-3.5 h-3.5 text-rose-500 shrink-0" />
+              <span>Hizmetler & B2B Danışmanlık</span>
+            </Link>
+
+            {/* 2. İş Fikirleri */}
             <div className="px-2 py-1 text-[10.5px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1">
               <Sparkles className="w-3 h-3 fill-current" />
               İş Fikirleri
@@ -807,7 +744,7 @@ export function Header() {
               </Link>
             </div>
 
-            {/* 4. Girişim İş Radarı */}
+            {/* 3. Girişim İş Radarı */}
             <div className="px-2 py-1 text-[10.5px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
               <Zap className="w-3 h-3 fill-current" />
               Girişim İş Radarı
