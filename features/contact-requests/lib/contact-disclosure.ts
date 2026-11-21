@@ -49,6 +49,30 @@ export function isContactRequestEligibleListing(listing: {
   return isContactRequestEligibleCategory(listing.categoryId);
 }
 
+/** Check whether a listing represents a candidate / job seeker (İş Arıyorum) */
+export function isCandidateContactListing(listing: {
+  categoryId?: string | null;
+  listingTypeId?: string | null;
+  moduleKey?: ModuleKey | string | null;
+}): boolean {
+  if (listing.moduleKey === 'candidates') return true;
+  if (listing.categoryId === CATEGORY_IDS.isBul) return true;
+  if (
+    listing.categoryId === 'is-bul' ||
+    listing.categoryId === 'is-ariyorum' ||
+    listing.categoryId === 'find-job'
+  ) {
+    return true;
+  }
+  const resolved = categoryRegistry.resolveCategoryId(listing.categoryId ?? '') ?? listing.categoryId;
+  if (resolved === CATEGORY_IDS.isBul) return true;
+  if (listing.listingTypeId) {
+    const typeEntry = categoryRegistry.getListingType(listing.listingTypeId);
+    if (typeEntry?.slug === 'is-ariyorum' || typeEntry?.slug === 'is-bul') return true;
+  }
+  return false;
+}
+
 /** Listings that hide owner/publisher identity until an accepted contact request. */
 export function isIdentityGatedListing(listing: {
   moduleKey?: ModuleKey | string | null;

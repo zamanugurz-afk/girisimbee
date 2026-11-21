@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useState, useMemo, useRef } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin, Sparkles, Zap } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin, Zap } from 'lucide-react';
 import type { ContentItem } from '@/features/categories/types/category.types';
 import type { ListingId } from '@/lib/domain/ids';
 import { resolveContextualListingImage } from '@/features/listings/services/contextual-listing-image-resolver';
@@ -11,10 +11,14 @@ import { listingHref } from '@/features/listings/services/listing.service';
 import { FavoriteButton } from '@/components/girisimco/marketplace/favorite-button';
 import { getClientContainer } from '@/lib/persistence/container';
 import { cn } from '@/lib/utils';
+import type { JobFlowFilter } from '@/features/listings/types/marketplace.types';
+import type { PartnershipIntent } from '@/features/founders/partnership-intent';
 
 interface ExploreSuperVitrinProps {
   items: ContentItem[];
   categorySlug?: string;
+  jobFlow?: JobFlowFilter;
+  partnershipIntent?: PartnershipIntent;
   onViewAllSuper?: () => void;
   className?: string;
 }
@@ -25,17 +29,57 @@ const AUTO_ROTATE_INTERVAL_MS = 10000; // 10 saniye
 export function ExploreSuperVitrin({
   items,
   categorySlug,
+  jobFlow,
+  partnershipIntent,
   onViewAllSuper,
   className,
 }: ExploreSuperVitrinProps) {
-  const [globalSuperListings, setGlobalSuperListings] = useState<ContentItem[]>(() => {
-    return items.filter((item) => item.isUrgent || item.isShowcase);
-  });
+  const isCategoryScoped = Boolean(categorySlug || jobFlow);
 
-  // Global tüm süper ilanları bağımsız olarak çekip vitrini her zaman dolu ve sabit tut
+  const [categorySuperListings, setCategorySuperListings] = useState<ContentItem[]>([]);
+  const [globalSuperListings, setGlobalSuperListings] = useState<ContentItem[]>([]);
+
+  // 1. Kategori / Flow bazlı süper ilanları bağımsız ve eksiksiz çek
   useEffect(() => {
+    if (!isCategoryScoped) {
+      setCategorySuperListings([]);
+      return;
+    }
+
     let cancelled = false;
-    async function loadGlobalUrgents() {
+    async function loadCategorySupers() {
+      try {
+        const { listingBrowseService } = getClientContainer();
+        const res = await listingBrowseService.browse({
+          categorySlug,
+          jobFlow,
+          partnershipIntent,
+          limit: 40,
+        });
+        if (!cancelled && res.data) {
+          const supers = res.data.filter((item) => item.isUrgent || item.isShowcase);
+          setCategorySuperListings(supers);
+        }
+      } catch {
+        // Hata durumunda items prop'undaki süper ilanlar kullanılacak
+      }
+    }
+
+    void loadCategorySupers();
+    return () => {
+      cancelled = true;
+    };
+  }, [categorySlug, jobFlow, partnershipIntent, isCategoryScoped]);
+
+  // 2. Yalnızca genel pazaryerinde (kategori seçilmemişken) global süper ilanları çek
+  useEffect(() => {
+    if (isCategoryScoped) {
+      setGlobalSuperListings([]);
+      return;
+    }
+
+    let cancelled = false;
+    async function loadGlobalSupers() {
       try {
         const { listingBrowseService } = getClientContainer();
         const res = await listingBrowseService.browse({ isUrgent: true, limit: 30 });
@@ -46,51 +90,60 @@ export function ExploreSuperVitrin({
         // fall back to props
       }
     }
-    void loadGlobalUrgents();
+
+    void loadGlobalSupers();
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [isCategoryScoped]);
 
-  // Items prop'undan gelen acil ilanları da ekle
-  useEffect(() => {
-    const urgents = items.filter((item) => item.isUrgent || item.isShowcase);
-    if (urgents.length > 0) {
-      setGlobalSuperListings((prev) => {
-        if (prev.length === 0) return urgents;
-        const existingIds = new Set(prev.map((p) => p.id));
-        const newItems = urgents.filter((u) => !existingIds.has(u.id));
-        return newItems.length > 0 ? [...prev, ...newItems] : prev;
-      });
-    }
-  }, [items]);
-
-  // Süper ilanlar havuzu (Kategori bazlı önceliklendirme)
+  // 3. Süper ilanlar havuzu (Kategori bazında KESİNLİKLE sadece o kategorinin süper ilanları)
   const superItems = useMemo(() => {
-    const fromPropsUrgents = items.filter((item) => item.isUrgent || item.isShowcase);
-    if (categorySlug && fromPropsUrgents.length >= 4) {
-      return fromPropsUrgents;
-    }
-    if (globalSuperListings.length > 0) {
-      if (categorySlug) {
-        const matched = globalSuperListings.filter(
-          (item) =>
-            item.listingGroupLabel?.toLowerCase().includes(categorySlug.toLowerCase()) ||
-            item.listingTypeLabel?.toLowerCase().includes(categorySlug.toLowerCase()) ||
-            item.tag?.toLowerCase().includes(categorySlug.toLowerCase()),
-        );
-        const others = globalSuperListings.filter((item) => !matched.some((m) => m.id === item.id));
-        const combined = [...matched, ...others];
-        if (combined.length > 0) return combined;
+    if (isCategoryScoped) {
+      const combined: ContentItem[] = [];
+      const seen = new Set<string>();
+
+      // A. Kategoriye özel çekilen süper ilanlar
+      for (const item of categorySuperListings) {
+        if ((item.isUrgent || item.isShowcase) && !seen.has(item.id)) {
+          combined.push(item);
+          seen.add(item.id);
+        }
       }
-      return globalSuperListings;
+
+      // B. Props items içindeki bu kategoriye/flow'a ait süper ilanlar
+      for (const item of items) {
+        if ((item.isUrgent || item.isShowcase) && !seen.has(item.id)) {
+          // Kariyer akışı doğrulaması: seek sayfasında iş arayan, hire sayfasında iş ilanı
+          if (jobFlow === 'seek' && item.listingTypeSlug && item.listingTypeSlug !== 'is-ariyorum') {
+            continue;
+          }
+          if (jobFlow === 'hire' && item.listingTypeSlug && item.listingTypeSlug !== 'ise-aliyorum') {
+            continue;
+          }
+          combined.push(item);
+          seen.add(item.id);
+        }
+      }
+
+      // KESİN KURAL: Bu kategoride süper ilan yoksa boş döner (asla diğer kategorilerden ilan çekilmez)
+      return combined;
     }
-    if (fromPropsUrgents.length > 0) return fromPropsUrgents;
-    return items.slice(0, 8);
-  }, [categorySlug, globalSuperListings, items]);
+
+    // Genel pazaryeri vitrini (hiçbir kategori seçilmemişse)
+    if (globalSuperListings.length > 0) {
+      return globalSuperListings.filter((item) => item.isUrgent || item.isShowcase);
+    }
+    return items.filter((item) => item.isUrgent || item.isShowcase);
+  }, [isCategoryScoped, categorySuperListings, items, jobFlow, globalSuperListings]);
 
   const [pageIndex, setPageIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+
+  // Kategori veya akış değiştiğinde sayfa numarasını başa sar
+  useEffect(() => {
+    setPageIndex(0);
+  }, [categorySlug, jobFlow]);
 
   const totalPages = Math.ceil(superItems.length / ITEMS_PER_PAGE);
 
@@ -130,10 +183,10 @@ export function ExploreSuperVitrin({
       onMouseLeave={() => setIsPaused(false)}
       aria-label="Süper İlanlar Vitrini"
     >
-
       {/* Arka Plan Vurgu Işığı */}
       <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -left-16 -bottom-16 h-48 w-48 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />
+
       {/* BAŞLIK VE SAYFALAMA ŞERİDİ */}
       <div className="flex items-center justify-between gap-4 mb-4">
         <div className="flex items-center gap-2.5">
@@ -186,7 +239,7 @@ export function ExploreSuperVitrin({
         </div>
       </div>
 
-      {/* 4'LÜ VİTRİN KARTLARI IZGARASI (Görsel 1 ile Birebir Altın Çerçeveli) */}
+      {/* 4'LÜ VİTRİN KARTLARI IZGARASI */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         {visibleItems.map((item) => {
           const itemHref = item.href ?? (item.listingId ? listingHref(item.id) : `/ilan/${item.id}`);
@@ -215,11 +268,11 @@ export function ExploreSuperVitrin({
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
                   unoptimized
                 />
-                
+
                 {/* Karartma degrade */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
 
-                {/* SÜPER İLAN ROZETİ (Görsel 1'deki gibi sağ üstte altın kutu) */}
+                {/* SÜPER İLAN ROZETİ */}
                 <div className="absolute top-2.5 right-2.5 z-10">
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow-md">
                     <Zap className="h-3 w-3 fill-slate-950" />
@@ -239,13 +292,13 @@ export function ExploreSuperVitrin({
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white line-clamp-1 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
                     {item.title}
                   </h3>
-                  
+
                   <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400 line-clamp-1">
                     {item.sector || item.listingTypeLabel || item.listingGroupLabel || 'Girişimbee İlanı'}
                   </p>
                 </div>
 
-                {/* Konum & Fiyat (varsa) */}
+                {/* Konum */}
                 <div className="mt-3 flex items-center justify-between text-xs text-slate-500 dark:text-zinc-400 border-t border-slate-100 dark:border-zinc-800/80 pt-2.5">
                   <span className="inline-flex items-center gap-1 line-clamp-1">
                     <MapPin className="h-3 w-3 text-slate-400" />

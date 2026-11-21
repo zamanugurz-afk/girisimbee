@@ -609,6 +609,7 @@ function wireContainer(repos: {
     messagingService,
     repos.profileRepository,
     notificationService,
+    repos.companyRepository,
   );
 
   return {

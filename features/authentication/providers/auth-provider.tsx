@@ -448,6 +448,30 @@ export function AuthProvider({
       } catch {
         // Account tables may not be migrated yet — metadata still holds consents.
       }
+
+      if (input.companyData && input.companyData.name) {
+        try {
+          const { getCompanyService } = await import('@/lib/persistence/container');
+          const { suggestCompanySlug } = await import('@/features/companies/validation/company-editor.schema');
+          const { ids } = await import('@/lib/domain/ids');
+          const compService = getCompanyService();
+          const compSlug = suggestCompanySlug(input.companyData.name);
+          const comp = await compService.create({
+            ownerId: ids.user(userId),
+            name: input.companyData.name,
+            slug: compSlug,
+            industry: input.companyData.industry || 'Hizmet & Ticaret',
+            city: input.companyData.city || 'İstanbul',
+            contactEmail: email,
+            description: `${input.companyData.name} kurumsal iş yeri profili.`,
+          });
+          if (typeof window !== 'undefined' && comp?.id) {
+            localStorage.setItem('girisimbee_active_company_id', comp.id);
+          }
+        } catch (e) {
+          console.warn('Auto-create corporate company on signup error:', e);
+        }
+      }
     }
     return { error: null, needsVerification };
   }, [getSupabase, refresh]);

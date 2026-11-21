@@ -5,6 +5,7 @@ import type { ListingRepository } from '@/features/listings/repositories/listing
 import type { IMessagingService } from '@/features/messaging/services/messaging.service.interface';
 import type { INotificationService } from '@/features/notifications/services/notification.service.interface';
 import type { ProfileRepository } from '@/features/profiles/repositories/profile.repository';
+import type { CompanyRepository } from '@/features/companies/repositories/company.repository';
 import type {
   ContactRequestPublicView,
   ContactRequestStatus,
@@ -17,6 +18,7 @@ import {
 import { LEGAL_DOCUMENT_VERSIONS } from '@/features/legal/config/legal-documents.config';
 import { DASHBOARD_ROUTES } from '@/features/dashboard/panel/dashboard-nav.constants';
 import {
+  isCandidateContactListing,
   isContactRequestEligibleListing,
   shouldRevealAcceptedOwnerPii,
 } from '@/features/contact-requests/lib/contact-disclosure';
@@ -77,6 +79,7 @@ export class ContactRequestService {
     private readonly _messaging: IMessagingService,
     private readonly profiles: ProfileRepository,
     private readonly notifications: INotificationService,
+    private readonly companies?: CompanyRepository,
   ) {}
 
   termsVersion() {
@@ -144,6 +147,14 @@ export class ContactRequestService {
     }
     if (!isContactRequestEligibleListing(listing)) {
       throw new ForbiddenError('Bu ilan tipi için iletişim talebi özelliği bulunmamaktadır.');
+    }
+    if (this.companies && isCandidateContactListing(listing)) {
+      const userCompanies = await this.companies.findByOwnerId(input.requesterUserId);
+      if (!userCompanies || userCompanies.length === 0) {
+        throw new ForbiddenError(
+          'İş arayan adaylarla yalnızca şirket profili olan kurumsal hesaplar iletişim kurabilir. Lütfen önce bir iş / şirket profili oluşturun.',
+        );
+      }
     }
 
     const existing = await this.repo.findActiveForListingRequester(

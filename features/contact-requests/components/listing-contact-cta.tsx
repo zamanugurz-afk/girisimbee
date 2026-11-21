@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { MessageSquare, Phone, Loader2, Shield } from 'lucide-react';
+import { MessageSquare, Phone, Loader2, Shield, Building2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -19,6 +19,8 @@ import {
 } from '@/components/ui/dialog';
 import { ListingCallButton, formatListingPhoneDisplay } from '@/components/girisimco/listing/listing-call-button';
 import { useAuth } from '@/features/authentication/hooks/use-auth';
+import { useActiveCompany } from '@/features/companies/context/active-company-context';
+import { CompanyRequiredDialog } from '@/features/contact-requests/components/company-required-dialog';
 import { loginUrl } from '@/features/authentication/constants/routes';
 import { LEGAL_ROUTES } from '@/features/authentication/constants/legal-routes';
 import { DASHBOARD_ROUTES } from '@/features/dashboard/panel/dashboard-nav.constants';
@@ -31,6 +33,7 @@ import {
   resolveContactCtaLabel,
   resolveContactStatusLabel,
 } from '@/features/contact-requests/config/contact-cta-copy';
+import { isCandidateContactListing } from '@/features/contact-requests/lib/contact-disclosure';
 import type { ContactRequestPublicView } from '@/features/contact-requests/types/contact-request.types';
 import { cn } from '@/lib/utils';
 
@@ -74,10 +77,13 @@ export function ListingContactCta({
   onOpenChange,
 }: ListingContactCtaProps) {
   const { user, isLoading: authLoading } = useAuth();
+  const { userCompanies, activeCompany } = useActiveCompany();
+  const hasCompany = Boolean(userCompanies && userCompanies.length > 0);
   const router = useRouter();
   const pathname = usePathname();
   const [mine, setMine] = useState<ContactRequestPublicView | null | undefined>(undefined);
   const [internalOpen, setInternalOpen] = useState(false);
+  const [companyDialogOpen, setCompanyDialogOpen] = useState(false);
   const [message, setMessage] = useState('');
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -85,6 +91,7 @@ export function ListingContactCta({
   const open = controlledOpen ?? internalOpen;
   const setOpen = onOpenChange ?? setInternalOpen;
   const careerCandidate = identityGated && isCareerContactCategory(categoryId);
+  const isCandidate = careerCandidate || isCareerContactCategory(categoryId) || isCandidateContactListing({ categoryId });
 
   const isEligible = !categoryId || isContactRequestEligibleCategory(categoryId);
 
@@ -120,7 +127,12 @@ export function ListingContactCta({
   }
 
   function openModal() {
-    if (!user) {
+    if (isCandidate) {
+      if (!user || !hasCompany) {
+        setCompanyDialogOpen(true);
+        return;
+      }
+    } else if (!user) {
       requireLogin();
       return;
     }
@@ -152,6 +164,11 @@ export function ListingContactCta({
         data?: { request?: ContactRequestPublicView };
       };
       if (!res.ok) {
+        if (res.status === 403 && (json.error?.includes('şirket') || json.error?.includes('kurumsal'))) {
+          setOpen(false);
+          setCompanyDialogOpen(true);
+          return;
+        }
         throw new Error(json.error ?? 'Talep gönderilemedi');
       }
       setMine(json.data?.request ?? null);
@@ -221,9 +238,7 @@ export function ListingContactCta({
       disabled={authLoading || (!!user && mine === undefined)}
     >
       <MessageSquare className="mr-2 h-4 w-4" />
-      {user
-        ? (buttonLabel ?? resolveContactCtaLabel(categoryId))
-        : 'Giriş yapıp talep gönder'}
+      {buttonLabel ?? resolveContactCtaLabel(categoryId)}
     </Button>
   );
 
@@ -277,6 +292,17 @@ export function ListingContactCta({
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-1">
+          {isCandidate && hasCompany ? (
+            <div className="flex items-center gap-2 rounded-xl bg-blue-50/80 p-2.5 text-xs text-blue-900 border border-blue-200/70 dark:bg-blue-950/40 dark:text-blue-200 dark:border-blue-900">
+              <Building2 className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" />
+              <div>
+                <span className="text-[10px] uppercase font-semibold text-blue-600 dark:text-blue-400 block">
+                  Gönderen Kurumsal Hesap:
+                </span>
+                <strong>{activeCompany?.name || userCompanies[0]?.name}</strong>
+              </div>
+            </div>
+          ) : null}
           <div className="space-y-1.5">
             <Label htmlFor="contact-request-message">
               {careerCandidate
@@ -368,6 +394,12 @@ export function ListingContactCta({
       <>
         {compactBody}
         {modal}
+        <CompanyRequiredDialog
+          open={companyDialogOpen}
+          onOpenChange={setCompanyDialogOpen}
+          onSuccess={() => setOpen(true)}
+          candidateName={listingTitle}
+        />
       </>
     );
   }
@@ -390,10 +422,17 @@ export function ListingContactCta({
           ? `${CONTACT_CTA_PRIVACY_SHORT} Bu profil anonimdir. Talep kabul edilirse bağlantı açılır.`
           : `${CONTACT_CTA_PRIVACY_SHORT} Talep kabul edilirse mesajlaşma platform üzerinden başlar.`}
       </p>
+
       <div className="mt-3">
         {canCreate || !user ? primaryButton : statusBlock}
       </div>
       {modal}
+      <CompanyRequiredDialog
+        open={companyDialogOpen}
+        onOpenChange={setCompanyDialogOpen}
+        onSuccess={() => setOpen(true)}
+        candidateName={listingTitle}
+      />
     </div>
   );
 }

@@ -54,13 +54,25 @@ import {
 import { CATEGORY_IDS, LISTING_TYPE_IDS } from '@/features/listings/config/listing-type-config';
 import { getCompanyService } from '@/lib/persistence/container';
 import { suggestCompanySlug } from '@/features/companies/validation/company-editor.schema';
+import { useActiveCompany } from '@/features/companies';
+import { CreateListingAuthGate } from '@/components/girisimco/listing/create-listing-auth-gate';
+import { Building2, User } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 function CreateListingContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { isAuthenticated, actorId, createListing, publishListing } = useListingEngine();
   const { user, isLoading: authLoading } = useAuth();
+  const { userCompanies, activeCompany, refreshCompanies, switchToCompany } = useActiveCompany();
   const [sessionReady, setSessionReady] = useState(false);
+  const [guestBrowseCategories, setGuestBrowseCategories] = useState(false);
+
+  // Kurumsal profil hızlı oluşturma durumu
+  const [newCompanyName, setNewCompanyName] = useState('');
+  const [newCompanyIndustry, setNewCompanyIndustry] = useState('');
+  const [newCompanyCity, setNewCompanyCity] = useState('İstanbul');
+  const [isCreatingCompany, setIsCreatingCompany] = useState(false);
 
   const urlPartnershipIntent = parsePartnershipIntentParam(searchParams.get('intent'));
   const resolvedInitialCategory = categoryRegistry.resolveCategoryId(
@@ -112,21 +124,21 @@ function CreateListingContent() {
         : null;
   const { listingType, isReady } = useListingFormConfig(categoryId, listingTypeId);
 
+  const isCorporateOnlyCategory =
+    categoryId === CATEGORY_IDS.bayilikAl || categoryId === CATEGORY_IDS.iseAl;
+
   useEffect(() => {
     if (authLoading) return;
-    if (!isAuthenticated || !user) {
-      if (searchParams.get('test_session') === '1') {
-        setSessionReady(true);
-        return;
-      }
-      const qs = searchParams.toString();
-      router.replace(loginUrl(qs ? `/ilan/olustur?${qs}` : '/ilan/olustur'));
+    if (searchParams.get('test_session') === '1') {
+      setSessionReady(true);
       return;
     }
-    setSessionReady(true);
-  }, [authLoading, isAuthenticated, user, router, searchParams]);
+    if (isAuthenticated && user) {
+      setSessionReady(true);
+    }
+  }, [authLoading, isAuthenticated, user, searchParams]);
 
-  if (authLoading || !sessionReady) {
+  if (authLoading) {
     return (
       <main className="mx-auto max-w-[1280px] px-5 pb-16 pt-20 lg:px-8">
         <div className="mb-8 space-y-2">
@@ -143,6 +155,70 @@ function CreateListingContent() {
         </div>
       </main>
     );
+  }
+
+  // =========================================================================
+  // İLAN VERME ADIMLARI VE ÜYELİK KONTROLÜ
+  // 1. Kategori henüz seçilmemişse ilan adımlarını (Kategori Seçici) göster
+  // 2. Kategori seçildiğinde üyelik yoksa ilgili tekil kapıyı aç:
+  //    - "İşe Alıyorum" veya Franchise seçilmişse: SADECE Kurumsal Üyelik Ekranı
+  //    - "İş Arıyorum" veya Bireysel seçilmişse: SADECE Bireysel Üyelik Ekranı
+  // =========================================================================
+  if ((!isAuthenticated || !user) && searchParams.get('test_session') !== '1') {
+    // Kullanıcı henüz kategori seçmemişse ilan adımlarını doğrudan göster
+    if (!categoryId && searchParams.get('auth_gate') !== '1') {
+      return (
+        <main
+          className={cn(
+            'relative mx-auto bg-[#FAFBFC] px-4 pb-20 pt-[calc(var(--gc-header-height,3.75rem)+2rem)] sm:pt-[calc(var(--gc-header-height,3.75rem)+2.75rem)] dark:bg-background lg:px-8',
+            'max-w-[1240px]',
+          )}
+        >
+          <CreateListingCategoryPicker
+            onSelect={selectCategory}
+            hubStep={hubStep}
+            onHubStepChange={handleHubStepChange}
+          />
+        </main>
+      );
+    }
+
+    const activeCatName = categoryId ? categoryRegistry.getCategory(categoryId)?.name : null;
+    return (
+      <main className="min-h-screen pt-[calc(var(--gc-header-height,3.75rem)+1.5rem)] pb-20">
+        <CreateListingAuthGate
+          categorySlug={categoryId}
+          categoryTitle={activeCatName}
+          onResetCategory={resetCategorySelection}
+        />
+      </main>
+    );
+  }
+
+  async function handleQuickCompanyCreate(e: React.FormEvent) {
+    e.preventDefault();
+    if (!user || !newCompanyName.trim()) return;
+    setIsCreatingCompany(true);
+    try {
+      const compService = getCompanyService();
+      const compSlug = suggestCompanySlug(newCompanyName.trim());
+      const comp = await compService.create({
+        ownerId: user.id as any,
+        name: newCompanyName.trim(),
+        slug: compSlug,
+        industry: newCompanyIndustry || 'Hizmet & Ticaret',
+        city: newCompanyCity || 'İstanbul',
+        contactEmail: user.email,
+        description: `${newCompanyName.trim()} kurumsal iş yeri profili.`,
+      });
+      await refreshCompanies();
+      switchToCompany(comp.id);
+      toast.success(`🏢 ${comp.name} kurumsal profili oluşturuldu!`);
+    } catch (err: any) {
+      toast.error(err?.message || 'Şirket oluşturulamadı.');
+    } finally {
+      setIsCreatingCompany(false);
+    }
   }
 
   function selectCategory(
@@ -175,6 +251,7 @@ function CreateListingContent() {
     setOverrideCategory(null);
     setOverrideIntent(null);
     setCareerHubOpen(false);
+    setGuestBrowseCategories(false);
     if (
       categoryId === CATEGORY_IDS.ortakBul ||
       categoryId === CATEGORY_IDS.isletmeDevri
@@ -483,17 +560,122 @@ function CreateListingContent() {
         />
       ) : null}
 
-      {isReady && formListingType && categoryId ? (
-        <CategoryListingForm
-          key={`${categoryId}-${listingTypeId ?? 'default'}-${partnershipIntent ?? 'none'}`}
-          listingType={formListingType}
-          categoryId={categoryId}
-          partnershipIntent={partnershipIntent ?? undefined}
-          userId={actorId}
-          onPublish={handlePublish}
-          showPreviewButton
-          showPublishButton
-        />
+      {/* Kurumsal Zorunlu Kategori ve Şirket Yokluğu Kontrolü */}
+      {isCorporateOnlyCategory && userCompanies.length === 0 ? (
+        <div className="mx-auto max-w-xl rounded-3xl border-2 border-emerald-500/30 bg-white dark:bg-zinc-900 p-6 sm:p-8 shadow-xl space-y-5">
+          <div className="flex items-center gap-3.5">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shrink-0">
+              <Building2 className="h-6 w-6" />
+            </span>
+            <div>
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                Kurumsal Şirket Profili Gereklidir
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
+                {categoryId === CATEGORY_IDS.bayilikAl ? 'Franchise & Bayilik' : 'İşe Alım & İşveren'} ilanları yalnızca kayıtlı bir şirket/firma adına verilebilir.
+              </p>
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-slate-50 dark:bg-zinc-800/50 p-4 border border-slate-200/80 dark:border-zinc-700/60 text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">
+            Şirketinizin ticari unvanını tanımlayarak hemen devam edebilirsiniz. Şirket profiliniz ilanınızda resmi doğrulanmış iş yeri rozetiyle yer alacaktır.
+          </div>
+
+          <form onSubmit={handleQuickCompanyCreate} className="space-y-4">
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">
+                Şirket / Ticari Unvanı *
+              </label>
+              <input
+                type="text"
+                required
+                value={newCompanyName}
+                onChange={(e) => setNewCompanyName(e.target.value)}
+                placeholder="Örn: Nova Gıda ve Ticaret A.Ş."
+                className="w-full h-10 px-3.5 rounded-xl border border-slate-200/80 dark:border-zinc-700 bg-background text-sm"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">
+                  Faaliyet Sektörü
+                </label>
+                <input
+                  type="text"
+                  value={newCompanyIndustry}
+                  onChange={(e) => setNewCompanyIndustry(e.target.value)}
+                  placeholder="Gıda, Hizmet, Perakende..."
+                  className="w-full h-10 px-3.5 rounded-xl border border-slate-200/80 dark:border-zinc-700 bg-background text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">
+                  Merkez İl
+                </label>
+                <input
+                  type="text"
+                  value={newCompanyCity}
+                  onChange={(e) => setNewCompanyCity(e.target.value)}
+                  placeholder="İstanbul"
+                  className="w-full h-10 px-3.5 rounded-xl border border-slate-200/80 dark:border-zinc-700 bg-background text-sm"
+                />
+              </div>
+            </div>
+
+            <div className="pt-2 flex items-center justify-between gap-3">
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={resetCategorySelection}
+                className="text-xs"
+              >
+                Farklı Kategori Seç
+              </Button>
+
+              <Button
+                type="submit"
+                disabled={isCreatingCompany || !newCompanyName.trim()}
+                className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs h-10 px-5 rounded-xl shadow-md"
+              >
+                {isCreatingCompany ? 'Oluşturuluyor...' : 'Şirketi Tanımla ve Devam Et →'}
+              </Button>
+            </div>
+          </form>
+        </div>
+      ) : isReady && formListingType && categoryId ? (
+        <>
+          {userCompanies.length > 0 && (
+            <div className="mb-6 rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+              <div className="flex items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shrink-0">
+                  <Building2 className="w-4 h-4" />
+                </span>
+                <div>
+                  <p className="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">İlan Yayıncısı</p>
+                  <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                    🏢 {activeCompany?.name || userCompanies[0].name} (Doğrulanmış İş Yeri Profili)
+                  </p>
+                </div>
+              </div>
+              <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg self-start sm:self-center">
+                Kurumsal Kimlik Aktif
+              </span>
+            </div>
+          )}
+
+          <CategoryListingForm
+            key={`${categoryId}-${listingTypeId ?? 'default'}-${partnershipIntent ?? 'none'}`}
+            listingType={formListingType}
+            categoryId={categoryId}
+            partnershipIntent={partnershipIntent ?? undefined}
+            userId={actorId}
+            onPublish={handlePublish}
+            showPreviewButton
+            showPublishButton
+          />
+        </>
       ) : (
         categoryId && (
           <div className="rounded-xl border border-dashed border-[#E6E8EE] bg-white p-12 text-center text-sm text-[#64748B] dark:border-border dark:bg-card">

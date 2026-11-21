@@ -99,7 +99,7 @@ export const MODERATOR_ROUTE_PREFIXES = ['/moderasyon'] as const;
 export const ADMIN_ROUTE_PREFIXES = ['/admin'] as const;
 
 /** İkinciBazar token routes — separate product, not Girisimbee auth */
-export const LEGACY_TOKEN_ROUTE_PATTERN = /^\/[^/]+\/(deals|listings|products|categories|favorites|analytics|alerts|sources|settings)/;
+export const LEGACY_TOKEN_ROUTE_PATTERN = /^\/(?!admin|dashboard)[^/]+\/(deals|listings|products|categories|favorites|analytics|alerts|sources|settings)/;
 
 export function matchesPrefix(pathname: string, prefixes: readonly string[]): boolean {
   return prefixes.some(
@@ -111,10 +111,14 @@ export function isPublicRoute(pathname: string): boolean {
   if (pathname.startsWith('/api/')) return true;
   if (LEGACY_TOKEN_ROUTE_PATTERN.test(pathname)) return true;
   if (matchesPrefix(pathname, ['/auth/'])) return true;
+  // İlan oluşturma adımları üyelik gerektirir, kesinlikle herkese açık rota değildir
+  if (pathname === '/ilan/olustur' || pathname.startsWith('/ilan/olustur/')) return false;
   return matchesPrefix(pathname, PUBLIC_ROUTE_PREFIXES);
 }
 
 export function isProtectedRoute(pathname: string): boolean {
+  // İlan oluşturma her zaman korumalı üye rotasıdır
+  if (pathname === '/ilan/olustur' || pathname.startsWith('/ilan/olustur/')) return true;
   if (isPublicProfileRoute(pathname)) return false;
   if (isPublicCompanyRoute(pathname)) return false;
   if (isProtectedProfileRoute(pathname)) return true;

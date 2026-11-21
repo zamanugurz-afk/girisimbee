@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://e5t7n3k9p2m4w"]
+
+[ext_resource type="Script" path="res://scripts/TenantController.gd" id="1_tenant"]
+
+[node name="Tenant" type="Node2D"]
+script = ExtResource("1_tenant")

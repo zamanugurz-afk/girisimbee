@@ -84,6 +84,8 @@ import {
 } from '@/features/contact-requests/config/contact-cta-copy';
 import type { ContactRequestPublicView } from '@/features/contact-requests/types/contact-request.types';
 import { JobApplicationModal } from '@/features/candidates/components/JobApplicationModal';
+import { useActiveCompany } from '@/features/companies/context/active-company-context';
+import { CompanyRequiredDialog } from '@/features/contact-requests/components/company-required-dialog';
 import { cn } from '@/lib/utils';
 
 export type CareerCardInput = {
@@ -624,8 +626,12 @@ export function CareerProfilePreview({
 
   const [mine, setMine] = useState<ContactRequestPublicView | null | undefined>(undefined);
   const [modalOpen, setModalOpen] = useState(false);
+  const [companyRequiredDialogOpen, setCompanyRequiredDialogOpen] = useState(false);
   const [directContactDialogOpen, setDirectContactDialogOpen] = useState(false);
   const [jobAppModalOpen, setJobAppModalOpen] = useState(false);
+
+  const { userCompanies, activeCompany } = useActiveCompany();
+  const hasCompany = userCompanies && userCompanies.length > 0;
   const [appliedInfo, setAppliedInfo] = useState<{
     hasApplied: boolean;
     conversationId?: string | null;
@@ -897,7 +903,11 @@ export function CareerProfilePreview({
 
   function handleOpenContactModal() {
     if (!user) {
-      requireLogin();
+      setCompanyRequiredDialogOpen(true);
+      return;
+    }
+    if (!hasCompany) {
+      setCompanyRequiredDialogOpen(true);
       return;
     }
     setModalOpen(true);
@@ -1229,7 +1239,7 @@ export function CareerProfilePreview({
               </div>
             </>
           ) : (
-            <div className="pt-2 sm:pt-4">
+            <div className="pt-2 sm:pt-4 space-y-2.5">
               <Button
                 type="button"
                 onClick={handleOpenContactModal}
@@ -1584,6 +1594,17 @@ export function CareerProfilePreview({
             </DialogHeader>
 
             <div className="space-y-4 py-2">
+              <div className="rounded-xl border border-blue-100 bg-blue-50/70 dark:border-blue-900/40 dark:bg-blue-950/30 p-2.5 flex items-center justify-between text-xs">
+                <div className="flex items-center gap-2 truncate">
+                  <Building2 className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                  <div className="truncate">
+                    <span className="text-muted-foreground text-[11px]">Gönderen Şirket: </span>
+                    <span className="font-bold text-foreground">{activeCompany?.name || userCompanies[0]?.name || 'Kurumsal İşveren'}</span>
+                  </div>
+                </div>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 shrink-0">İşveren</span>
+              </div>
+
               <div className="space-y-1.5">
                 <Label htmlFor="contact-message" className="text-xs font-semibold text-foreground">
                   Mesajınız
@@ -1642,6 +1663,14 @@ export function CareerProfilePreview({
           </DialogContent>
         </Dialog>
       ) : null}
+
+      {/* Şirket Profili Gereklidir Modalı */}
+      <CompanyRequiredDialog
+        open={companyRequiredDialogOpen}
+        onOpenChange={setCompanyRequiredDialogOpen}
+        onSuccess={() => setModalOpen(true)}
+        candidateName={data.desiredRole || publicName}
+      />
 
       {/* Doğrudan İletişim Kanalları Modalı */}
       <DirectContactDialog

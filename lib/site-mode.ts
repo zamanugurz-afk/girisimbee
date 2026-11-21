@@ -9,10 +9,16 @@ import { isSiteIpAllowlistEnabled } from '@/lib/site-ip-allowlist';
 export type SiteMode = 'live' | 'maintenance';
 
 export function resolveSiteMode(): SiteMode {
+  if (process.env.NODE_ENV === 'development') {
+    return 'live';
+  }
   return 'maintenance';
 }
 
 export function isMaintenanceMode(): boolean {
+  if (process.env.NODE_ENV === 'development') {
+    return false;
+  }
   return true;
 }
 

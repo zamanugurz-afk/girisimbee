@@ -89,18 +89,18 @@ export function AuthMenu() {
 
   if (!user) {
     return (
-      <div className="flex items-center gap-1.5 sm:gap-2">
+      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <Button
           variant="outline"
           size="sm"
-          className="hidden rounded-xl border-border/80 bg-white text-xs font-semibold text-[#334155] hover:bg-muted/60 sm:inline-flex dark:bg-card dark:text-foreground h-9 px-3.5"
+          className="hidden rounded-xl border-border/80 bg-white text-xs font-semibold text-[#334155] hover:bg-muted/60 sm:inline-flex dark:bg-card dark:text-foreground h-8.5 xl:h-9 px-2.5 xl:px-3.5 whitespace-nowrap shrink-0"
           asChild
         >
           <Link href={AUTH_ROUTES.login}>Giriş Yap</Link>
         </Button>
         <Button
           size="sm"
-          className="hidden rounded-xl shadow-xs text-xs font-semibold sm:inline-flex h-9 px-3.5"
+          className="hidden rounded-xl shadow-xs text-xs font-semibold sm:inline-flex h-8.5 xl:h-9 px-2.5 xl:px-3.5 whitespace-nowrap shrink-0"
           asChild
         >
           <Link href={AUTH_ROUTES.register}>Kayıt Ol</Link>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { LEGAL_ROUTES } from '@/features/authentication/constants/legal-routes';
 import { ACTIVE_COOKIE_CATEGORIES } from '@/features/legal/config/legal-cookie-inventory.config';
@@ -21,6 +22,7 @@ export {
 } from '@/features/legal/lib/cookie-prefs';
 
 export function CookieConsentBanner() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [prefsOpen, setPrefsOpen] = useState(false);
   const [functional, setFunctional] = useState(false);
@@ -39,6 +41,14 @@ export function CookieConsentBanner() {
     return () => window.removeEventListener('gc:open-cookie-prefs', onOpenPrefs);
   }, []);
 
+  if (
+    pathname?.startsWith('/zamansigorta') ||
+    pathname === '/kayit' ||
+    pathname?.startsWith('/kayit') ||
+    pathname === '/giris'
+  ) {
+    return null;
+  }
   if (!open) return null;
 
   function acceptNecessaryOnly() {

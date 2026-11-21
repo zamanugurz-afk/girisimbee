@@ -666,92 +666,7 @@ export const CURATED_LISTING_TEMPLATES = [
   },
 
   // =========================================================================
-  // 8. HİZMETLER & DANIŞMANLIK (hizmetler) - 5 İlan
-  // =========================================================================
-  {
-    categorySlug: 'hizmetler',
-    title: 'Girişimler ve Şirketler İçin Uçtan Uca Özel Yazılım ve SaaS Geliştirme',
-    shortDescription: 'Fikrinizi 6-8 hafta içinde çalışan, ölçeklenebilir ve modern bir web/mobil SaaS ürününe dönüştürüyoruz.',
-    longDescription: 'Yazılım mimarisi, UI/UX tasarımı, güvenli API entegrasyonları ve bulut sunucu kurulumunu anahtar teslim üstlenen deneyimli mühendislik ajansı.',
-    city: 'İstanbul',
-    district: 'Maslak',
-    industry: 'Yazılım ve Teknoloji',
-    remotePolicy: 'remote',
-    imageUrl: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=700&q=80',
-    customFields: {
-      businessName: 'CodeCraft Software Studio',
-      servicePricing: '120.000 TL’den Başlayan Paketler',
-      serviceScope: 'MVP Geliştirme, SaaS Mimarisi, Mobil Uygulama',
-      contactName: 'CodeCraft Proje Yönetimi',
-    },
-  },
-  {
-    categorySlug: 'hizmetler',
-    title: 'Girişim Hukuku, Yatırım Sözleşmeleri ve KVKK Uyum Danışmanlığı',
-    shortDescription: 'SAFE sözleşmeleri, hissedarlar sözleşmesi (SHA) ve şirket kuruluş işlemlerinde uzman hukuk bürosu.',
-    longDescription: 'Teknoloji şirketlerinin tohum ve Seri A yatırım turlarında hukuki durum tespiti (Due Diligence), fikri mülkiyet koruması ve sözleşme müzakereleri hizmeti.',
-    city: 'İstanbul',
-    district: 'Levent',
-    industry: 'Hukuk & Danışmanlık',
-    remotePolicy: 'hybrid',
-    imageUrl: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=700&q=80',
-    customFields: {
-      businessName: 'Vekil & Ortakları Hukuk Bürosu',
-      servicePricing: 'Aylık Danışmanlık veya Proje Bazlı',
-      contactName: 'Kurumsal Hukuk Departmanı',
-    },
-  },
-  {
-    categorySlug: 'hizmetler',
-    title: 'Teknoloji Şirketleri İçin Mali Müşavirlik, Teknokent ve Ar-Ge Bordro Yönetimi',
-    shortDescription: 'Vergi teşvikleri, Teknokent muafiyetleri ve KOSGEB/TÜBİTAK hibe muhasebe süreçlerinde uzman mali danışmanlık.',
-    longDescription: 'Startupların finansal raporlama, e-defter ve vergi optimizasyonu süreçlerini dijital ve hatasız yönetiyoruz.',
-    city: 'Ankara',
-    district: 'Bilkent Cyberpark',
-    industry: 'Mali Müşavirlik & Finans',
-    remotePolicy: 'remote',
-    imageUrl: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=700&q=80',
-    customFields: {
-      businessName: 'Vizyon Mali Müşavirlik & Denetim',
-      servicePricing: 'Aylık Düzenli Hizmet Paketi',
-      contactName: 'Mali Müşavirlik Masası',
-    },
-  },
-  {
-    categorySlug: 'hizmetler',
-    title: 'Kurumsal Kimlik, Logo ve Marka Konumlandırma Tasarım Paketi',
-    shortDescription: 'Yatırımcı sunumu (Pitch Deck), logo, renk paleti ve tipografi rehberi ile markanızı global standartlara taşıyın.',
-    longDescription: '30+ başarılı startup markalamasına imza atmış kreatif ekibimizle profesyonel görsel kimlik çözümleri.',
-    city: 'İzmir',
-    district: 'Alsancak',
-    industry: 'Tasarım & Kreatif',
-    remotePolicy: 'remote',
-    imageUrl: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=700&q=80',
-    customFields: {
-      businessName: 'BrandLab Creative Agency',
-      servicePricing: '45.000 TL Sabit Paket',
-      contactName: 'BrandLab Kreatif Direktör',
-    },
-  },
-  {
-    categorySlug: 'hizmetler',
-    title: 'Siber Güvenlik Sızma Testi (Pentest) ve Sunucu Güvenlik Denetimi',
-    shortDescription: 'TSE belgeli etik hacker kadromuzla web, mobil ve API sistemlerinizdeki güvenlik açıklarını tespit edip kapatıyoruz.',
-    longDescription: 'ISO 27001 ve KVKK uyumlu detaylı sızma testi raporu ve çözüm rehberliği.',
-    city: 'İstanbul',
-    district: 'Ümraniye',
-    industry: 'Siber Güvenlik',
-    remotePolicy: 'remote',
-    imageUrl: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=700&q=80',
-    customFields: {
-      businessName: 'CyberShield Güvenlik Çözümleri',
-      servicePricing: 'Proje Bazlı Fiyatlandırma',
-      contactName: 'CyberShield Operasyon Merkezi',
-    },
-  },
-
-  // =========================================================================
-  // 9. USTALAR & ZANAATKARLAR (hizmetler - Ustalar) - 6 İlan
+  // 8. HİZMETLER & USTALAR (hizmetler) - 5 İlan
   // =========================================================================
   {
     categorySlug: 'hizmetler',
@@ -806,7 +721,7 @@ export const CURATED_LISTING_TEMPLATES = [
   },
   {
     categorySlug: 'hizmetler',
-    title: 'Özel İmalat Kafe Bar Tezgahı, Masif Ahşap Masa ve Vitrin Marangoz Ustası',
+    title: 'Özel İmalat Kafe Bar Tezgahı, Masif Ahşap Masa ve Vitrin Tasarım Marangoz Ustası',
     shortDescription: '3. Nesil kahveciler, butik restoranlar ve mağazalar için CNC kesimli özel ahşap, lake mobilya ve tasarım banko üretimi.',
     longDescription: 'Kendi 450 m² marangoz atölyemizde meşe, ceviz ve masif ahşaptan özel kafe masaları, espresso bar tezgahları, ahşap tavan çıtaları ve mağaza sergileme vitrinleri üretiyoruz. 3D çizim ve montaj dahil teslim.',
     city: 'Bursa',
@@ -819,23 +734,6 @@ export const CURATED_LISTING_TEMPLATES = [
       servicePricing: 'Özel İmalat Proje Fiyatlandırması',
       serviceScope: 'Bar Tezgahı, Masif Masa, Mağaza Rafı, Akustik Ahşap Kaplama',
       contactName: 'Mustafa Usta (Zanaatkar Marangoz)',
-    },
-  },
-  {
-    categorySlug: 'hizmetler',
-    title: 'MEB Usta Öğretici Belgeli Master Kuaför & Saç/Sakal Tasarım Sanatkarı',
-    shortDescription: '15 yıllık VIP erkek kuaförlüğü ve saç tasarım tecrübesiyle salon kurulumu, eğitmenlik veya baş kuaförlük hizmeti.',
-    longDescription: 'MEB Ustalık ve Usta Öğreticilik belgelerine sahip, İtalyan kesim teknikleri, keratin botoks, cilt bakımı ve modern sakal tasarımı uzmanı. Sıfırdan açılacak premium berber/kuaför salonlarında ekip yetiştirme ve baş kuaförlük desteği.',
-    city: 'İzmir',
-    district: 'Karşıyaka',
-    industry: 'Kişisel Bakım & Güzellik',
-    remotePolicy: 'onsite',
-    imageUrl: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=80',
-    customFields: {
-      businessName: 'Barber Studio Academy',
-      servicePricing: '48.000 TL / Ay veya Salon Ortaklığı',
-      serviceScope: 'Saç-Sakal Tasarımı, Cilt Bakımı, Salon Kurulum Danışmanlığı',
-      contactName: 'Volkan Usta',
     },
   },
   {
@@ -853,6 +751,91 @@ export const CURATED_LISTING_TEMPLATES = [
       servicePricing: '50.000 TL – 65.000 TL / Ay',
       serviceScope: 'Motor Revizyonu, Otomatik Şanzıman, OBD Diagnostik, TSE Ekspertiz Raporlama',
       contactName: 'Serkan Usta (Baş Teknisyen)',
+    },
+  },
+
+  // =========================================================================
+  // 9. DİJİTAL VE AI ÇÖZÜMLERİ (dijital-ai) - 5 İlan
+  // =========================================================================
+  {
+    categorySlug: 'dijital-ai',
+    title: 'Yapay Zeka Destekli Otomatik Müşteri Destek ve Canlı Sohbet Botu',
+    shortDescription: 'Web sitenize 5 dakikada entegre olan, şirket dökümanlarınızı öğrenip 7/24 müşteri yanıtlayan akıllı AI asistanı.',
+    longDescription: 'WhatsApp, Web ve Instagram DM kanallarına tam entegre, insan müdahalesine gerek kalmadan %82 müşteri sorununu anında çözen yeni nesil SaaS platformu.',
+    city: 'İstanbul',
+    district: 'Maslak',
+    industry: 'Yapay Zeka & Müşteri Hizmetleri',
+    remotePolicy: 'remote',
+    imageUrl: 'https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&w=700&q=80',
+    customFields: {
+      businessName: 'BotAssist AI SaaS',
+      productTier: '14 Gün Ücretsiz Deneme · Sonra 890 TL/Ay',
+      features: 'WhatsApp Entegrasyonu, Çoklu Dil Desteği, CRM Bağlantısı',
+      contactName: 'BotAssist Satış Ekibi',
+    },
+  },
+  {
+    categorySlug: 'dijital-ai',
+    title: 'E-Ticaret İçin Otomatik SEO ve AI Ürün Açıklaması Üretici',
+    shortDescription: 'Binlerce ürünün başlık ve SEO açıklamalarını Google uyumlu şekilde saniyeler içinde oluşturan yapay zeka aracı.',
+    longDescription: 'Shopify, Ticimax ve WooCommerce mağazaları için tek tıkla ürün fotoğraflarını analiz edip yüksek dönüşümlü satış metinleri üreten platform.',
+    city: 'Ankara',
+    district: 'Çankaya',
+    industry: 'E-Ticaret & Yapay Zeka',
+    remotePolicy: 'remote',
+    imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80',
+    customFields: {
+      businessName: 'ContentGenie AI',
+      productTier: 'Aylık 1.250 TL',
+      contactName: 'ContentGenie Ekibi',
+    },
+  },
+  {
+    categorySlug: 'dijital-ai',
+    title: 'Yapay Zeka Destekli Video Kurgu ve Otomatik Altyazı Yazılımı',
+    shortDescription: 'Uzun videolarınızı dikey formatta viral Shorts ve Reels kliplerine dönüştüren yapay zeka video aracı.',
+    longDescription: 'Sosyal medya üreticileri ve pazarlama ekipleri için ses tanıma, animasyonlu altyazı ve b-roll ekleme işlemlerini otomatikleştiren yerli AI çözümü.',
+    city: 'İstanbul',
+    district: 'Kadıköy',
+    industry: 'Video & Medya Teknolojileri',
+    remotePolicy: 'remote',
+    imageUrl: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=700&q=80',
+    customFields: {
+      businessName: 'ClipMagic AI Studio',
+      productTier: 'Aylık 650 TL',
+      contactName: 'ClipMagic Ürün Masası',
+    },
+  },
+  {
+    categorySlug: 'dijital-ai',
+    title: 'Toplantı Ses Kayıtlarını Özetleyen ve Göreve Dönüştüren AI Not Asistanı',
+    shortDescription: 'Google Meet ve Zoom toplantılarınızı dinleyip aksiyon kararlarını Trello/Jira’ya aktaran akıllı asistan.',
+    longDescription: 'Türkçe konuşmaları %98 doğrulukla metne döken, toplantı özetini e-posta ile katılımcılara gönderen kurumsal verimlilik yazılımı.',
+    city: 'İzmir',
+    district: 'Konak',
+    industry: 'Verimlilik & Kurumsal AI',
+    remotePolicy: 'remote',
+    imageUrl: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80',
+    customFields: {
+      businessName: 'MeetSummary AI',
+      productTier: 'Kullanıcı Başına 350 TL/Ay',
+      contactName: 'MeetSummary Kurumsal',
+    },
+  },
+  {
+    categorySlug: 'dijital-ai',
+    title: 'Otomatik Kod İnceleme ve Güvenlik Zafiyeti Tespit Eden AI Eklentisi',
+    shortDescription: 'GitHub pull requestlerindeki güvenlik açıklarını ve performans hatalarını tespit eden geliştirici asistanı.',
+    longDescription: 'Yazılım ekipleri için kod kalitesini artıran, OWASP Top 10 açıklarını tarayan ve refactoring önerileri sunan AI DevOps çözümü.',
+    city: 'Eskişehir',
+    district: 'Tepebaşı',
+    industry: 'Yazılım & Developer Tools',
+    remotePolicy: 'remote',
+    imageUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=80',
+    customFields: {
+      businessName: 'CodeReviewer Pro AI',
+      productTier: 'Açık Kaynak Projelere Ücretsiz · Takımlar İçin 1.800 TL/Ay',
+      contactName: 'CodeReviewer Labs',
     },
   },
 ];

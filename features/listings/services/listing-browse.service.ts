@@ -18,7 +18,7 @@ import {
   resolveBrowseCategory,
   resolveListingTypeIdsFromBrowseSlug,
 } from '@/features/listings/config/marketplace-category-map';
-import { LISTING_TYPE_IDS } from '@/features/listings/config/listing-type-config';
+import { CATEGORY_IDS, LISTING_TYPE_IDS } from '@/features/listings/config/listing-type-config';
 import {
   BROWSE_FAVORITE_SORT_CAP,
   BROWSE_PAGE_SIZE,
@@ -327,6 +327,7 @@ export class ListingBrowseService {
     }
 
     if (params.jobFlow === 'hire') {
+      filter.categoryId = CATEGORY_IDS.iseAl;
       filter.listingTypeId = undefined;
       filter.listingTypeIds = [
         ...new Set([
@@ -335,6 +336,7 @@ export class ListingBrowseService {
         ]),
       ];
     } else if (params.jobFlow === 'seek') {
+      filter.categoryId = CATEGORY_IDS.isBul;
       filter.listingTypeId = undefined;
       filter.listingTypeIds = [
         ...new Set([
@@ -342,6 +344,8 @@ export class ListingBrowseService {
           ...expandListingTypeIdFilter(LISTING_TYPE_IDS.isBulDefault),
         ]),
       ];
+    } else if (params.categorySlug === 'ise-al' && !params.jobFlow) {
+      filter.categoryId = undefined;
     }
 
     return filter;

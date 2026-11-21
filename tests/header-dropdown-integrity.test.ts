@@ -12,7 +12,6 @@ describe('Header Dropdown Menu Navigation Integrity Suite', () => {
 
   const ideasLinks = [
     { title: 'Trend & Yeni Fikirler', href: '/trend-fikirler' },
-    { title: '"Fikrim Var, Bütçem Yok"', href: '/fikrim-var' },
     { title: 'İş Kurma Bütçe Robotu', href: '/is-kurma-asistani' },
     { title: 'Hibe & Teşvik Destekleri', href: '/is-kurma-asistani#grants-section' },
   ];

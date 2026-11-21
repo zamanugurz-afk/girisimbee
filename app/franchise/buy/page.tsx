@@ -27,7 +27,7 @@ export default function FranchiseBuyPage() {
         description={FRANCHISE_BROWSE_DESCRIPTION}
         emptyTitle={FRANCHISE_EMPTY_TITLE}
         emptyDescription={FRANCHISE_EMPTY_DESCRIPTION}
-        emptyCta={{ label: 'Tüm İlanları Keşfet', href: '/kesfet' }}
+        emptyCta={{ label: 'İlk İlanı Oluştur', href: '/ilan/olustur?category=franchise' }}
         relatedCategorySlugs={['isletme-devri', 'ortak-bul']}
         resultNoun="fırsat"
       />

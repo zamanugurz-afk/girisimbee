@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg viewBox="0 0 616 472" width="616" height="472" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Degradeler -->
+    <linearGradient id="suitcaseBodyGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="50%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#E2E8F0" />
+    </linearGradient>
+    <linearGradient id="passportGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#991B1B" />
+      <stop offset="100%" stop-color="#7F1D1D" />
+    </linearGradient>
+    <linearGradient id="planeBodyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="70%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#E2E8F0" />
+    </linearGradient>
+    <linearGradient id="cloudGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F1F5F9" />
+    </linearGradient>
+  </defs>
+
+  <!-- 1. GÖKYÜZÜ, UÇUŞ ROTASI VE BULUTLAR -->
+  <!-- Eşmerkezli Küresel Rota Kılavuz Çemberleri -->
+  <g stroke="#CBD5E1" stroke-width="1.2" opacity="0.4" fill="none">
+    <circle cx="308" cy="236" r="140" stroke-dasharray="4 6" />
+    <circle cx="308" cy="236" r="210" />
+    <circle cx="308" cy="236" r="280" stroke-dasharray="6 8" />
+  </g>
+
+  <!-- Dinamik Uçuş Rotası Kesik Çizgisi (Dünya üzerinden gökyüzüne süzülen rota) -->
+  <path
+    d="M 120 370 C 180 320, 260 260, 360 200 C 420 160, 480 130, 540 100"
+    stroke="#0284C7"
+    stroke-width="2"
+    stroke-dasharray="6 6"
+    stroke-linecap="round"
+    opacity="0.7"
+  />
+
+  <!-- Yumuşak Lemonade Bulutları -->
+  <!-- Bulut 1: Sol Üst -->
+  <g id="cloudLeft" transform="translate(60, 90) scale(0.9)" fill="url(#cloudGrad)" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 30 50 C 15 50, 0 40, 0 25 C 0 12, 12 0, 28 2 C 34 -8, 56 -8, 66 4 C 76 -2, 94 4, 96 18 C 108 18, 116 28, 114 40 C 114 50, 104 50, 95 50 Z" />
+  </g>
+
+  <!-- Bulut 2: Sağ Üst -->
+  <g id="cloudRight" transform="translate(450, 60) scale(0.8)" fill="url(#cloudGrad)" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 30 50 C 15 50, 0 40, 0 25 C 0 12, 12 0, 28 2 C 34 -8, 56 -8, 66 4 C 76 -2, 94 4, 96 18 C 108 18, 116 28, 114 40 C 114 50, 104 50, 95 50 Z" />
+  </g>
+
+  <!-- Bulut 3: Sağ Alt Zemin Üstü -->
+  <g id="cloudMid" transform="translate(380, 240) scale(0.7)" fill="url(#cloudGrad)" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+    <path d="M 30 50 C 15 50, 0 40, 0 25 C 0 12, 12 0, 28 2 C 34 -8, 56 -8, 66 4 C 76 -2, 94 4, 96 18 C 108 18, 116 28, 114 40 C 114 50, 104 50, 95 50 Z" />
+  </g>
+
+  <!-- 2. UZAK ŞEHİR & HAVALİMANI KULESİ SİLUETİ (Arka Plan Çizgi Sanatı) -->
+  <g id="airportTowerBackground" stroke="#94A3B8" stroke-width="1.2" opacity="0.45" fill="none">
+    <!-- Havalimanı Terminal Binası -->
+    <rect x="420" y="340" width="130" height="84" rx="2" />
+    <line x1="430" y1="360" x2="540" y2="360" />
+    <line x1="430" y1="380" x2="540" y2="380" />
+    <line x1="430" y1="400" x2="540" y2="400" />
+    <!-- Havalimanı Kontrol Kulesi (ATC Tower) -->
+    <path d="M 470 424 L 476 270 L 494 270 L 500 424" stroke-width="1.4" />
+    <polygon points="470,270 500,270 506,248 464,248" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" />
+    <!-- Kule Radar Anteni -->
+    <line x1="485" y1="248" x2="485" y2="236" stroke-width="1.4" />
+    <circle cx="485" cy="234" r="3" fill="#FFFFFF" />
+    <line x1="479" y1="234" x2="491" y2="234" />
+  </g>
+
+  <!-- 3. ZEMİN KALDIRIM VE PİST ÇİZGİSİ (y = 424) -->
+  <g id="runwaySidewalk">
+    <ellipse cx="280" cy="425" rx="250" ry="7" fill="#0F172A" opacity="0.16" />
+    <line x1="30" y1="424" x2="586" y2="424" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
+    <!-- Pist Zemin Taşları -->
+    <rect x="30" y="424" width="556" height="12" fill="#F1F5F9" stroke="#334155" stroke-width="1.8" />
+    <line x1="100" y1="424" x2="100" y2="436" stroke="#94A3B8" stroke-width="1.2" />
+    <line x1="180" y1="424" x2="180" y2="436" stroke="#94A3B8" stroke-width="1.2" />
+    <line x1="260" y1="424" x2="260" y2="436" stroke="#94A3B8" stroke-width="1.2" />
+    <line x1="340" y1="424" x2="340" y2="436" stroke="#94A3B8" stroke-width="1.2" />
+    <line x1="420" y1="424" x2="420" y2="436" stroke="#94A3B8" stroke-width="1.2" />
+    <line x1="500" y1="424" x2="500" y2="436" stroke="#94A3B8" stroke-width="1.2" />
+  </g>
+
+  <!-- 4. GÖKYÜZÜNE YÜKSELEN YOLCU UÇAĞI (Sağ Üstte Dinamik Tırmanış) -->
+  <g id="flightAirliner" transform="translate(320, 110) rotate(-14) scale(0.95)">
+    <!-- Jet Motoru Dumanı / Contrail -->
+    <path d="M -5 32 L -120 32" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 8" opacity="0.8" />
+    <circle cx="-18" cy="32" r="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+    <circle cx="-42" cy="32" r="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+
+    <!-- Yatay Arka Kuyruk Kanadı -->
+    <polygon points="12,18 2,14 8,14 24,18" fill="#CBD5E1" stroke="#334155" stroke-width="1.3" />
+
+    <!-- Dikey Kuyruk Kanadı (Kırmızı Detaylı) -->
+    <path d="M 16,18 L 28,2 L 40,2 L 56,15 Z" fill="#DC2626" stroke="#991B1B" stroke-width="1.5" stroke-linejoin="round" />
+    <circle cx="34" cy="7" r="2" fill="#FFFFFF" />
+
+    <!-- Ana Gövde (Fuselage) -->
+    <path
+      d="M 12,20 C 22,19 85,17 110,17 C 122,17 128,20 126,24 C 122,29 110,32 90,32 C 55,32 25,30 16,23 Z"
+      fill="url(#planeBodyGrad)"
+      stroke="#334155"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+
+    <!-- Kokpit Ön Camı -->
+    <path d="M 116,19 C 121,20 123,22 120,24 C 115,24 112,23 111,21 Z" fill="#1E293B" />
+
+    <!-- Yolcu Camları Dizilimi -->
+    <g fill="#1E293B" opacity="0.8">
+      <circle cx="104" cy="21" r="1.3" />
+      <circle cx="98" cy="21" r="1.3" />
+      <circle cx="92" cy="21" r="1.3" />
+      <circle cx="86" cy="21" r="1.3" />
+      <circle cx="80" cy="21" r="1.3" />
+      <circle cx="74" cy="21" r="1.3" />
+      <circle cx="68" cy="21" r="1.3" />
+      <circle cx="62" cy="21" r="1.3" />
+    </g>
+
+    <!-- Ana Kanat -->
+    <polygon points="95,25 72,42 54,42 70,25" fill="#E2E8F0" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" />
+    <!-- Jet Turbofan Motoru -->
+    <rect x="68" y="27" width="18" height="9" rx="3.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
+    <ellipse cx="85" cy="31.5" rx="1.5" ry="3.5" fill="#1E293B" />
+  </g>
+
+  <!-- 5. ÖN PLAN: ULUSLARARASI SEYAHAT VALİZİ & PASAPORT & KÜRE (30.000€ Vize Güvencesi) -->
+  <!-- A) 360° Küresel Koruma Ağı (Globe) -->
+  <g id="travelGlobe" transform="translate(100, 310) scale(0.85)">
+    <!-- Küre Gövdesi -->
+    <circle cx="45" cy="45" r="42" fill="#F0F9FF" stroke="#334155" stroke-width="2" />
+    <!-- Enlem & Boylam Çizgileri -->
+    <ellipse cx="45" cy="45" rx="42" ry="18" stroke="#334155" stroke-width="1.3" fill="none" />
+    <ellipse cx="45" cy="45" rx="20" ry="42" stroke="#334155" stroke-width="1.3" fill="none" />
+    <line x1="45" y1="3" x2="45" y2="87" stroke="#334155" stroke-width="1.3" />
+    <line x1="3" y1="45" x2="87" y2="45" stroke="#334155" stroke-width="1.3" />
+    <!-- Küçük Uçak İkonu (Küre üzerinde yörüngede) -->
+    <g transform="translate(68, 22) rotate(35) scale(0.65)">
+      <path d="M 0 10 L 15 0 L 12 10 L 22 12 L 20 14 L 12 13 L 10 20 L 7 18 L 8 13 L 0 10 Z" fill="#0284C7" stroke="#0369A1" stroke-width="0.8" />
+    </g>
+    <!-- Küre Standı / Kaidesi -->
+    <path d="M 45 87 L 45 110 M 25 110 L 65 110" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  <!-- B) PREMİUM HARDSHELL TEKERLEKLİ SEYAHAT VALİZİ (Kabin Boy Valiz) -->
+  <g id="travelSuitcase" transform="translate(205, 175)">
+    <!-- Çekçek Kolu (Teleskopik Metal Kollar) -->
+    <rect x="52" y="0" width="46" height="60" rx="4" fill="none" stroke="#334155" stroke-width="3" />
+    <rect x="46" y="0" width="58" height="8" rx="3" fill="#1E293B" stroke="#334155" stroke-width="1.5" />
+    <!-- Kılavuz Boruları -->
+    <line x1="58" y1="8" x2="58" y2="68" stroke="#64748B" stroke-width="2.5" />
+    <line x1="92" y1="8" x2="92" y2="68" stroke="#64748B" stroke-width="2.5" />
+
+    <!-- Valiz Ana Gövdesi (Genişlik: 120px, Yükseklik: 175px) -->
+    <rect x="15" y="60" width="120" height="175" rx="14" fill="url(#suitcaseBodyGrad)" stroke="#334155" stroke-width="2.8" />
+
+    <!-- 4 Köşe Darbe Koruyucuları (Corner Protectors) -->
+    <path d="M 15 78 C 15 68, 25 60, 35 60" stroke="#334155" stroke-width="3.5" fill="none" />
+    <path d="M 115 60 C 125 60, 135 68, 135 78" stroke="#334155" stroke-width="3.5" fill="none" />
+    <path d="M 15 217 C 15 227, 25 235, 35 235" stroke="#334155" stroke-width="3.5" fill="none" />
+    <path d="M 115 235 C 125 235, 135 227, 135 217" stroke="#334155" stroke-width="3.5" fill="none" />
+
+    <!-- Yatay Kabartma Ribaları (Modern Polikarbon Çizgiler) -->
+    <line x1="28" y1="92" x2="122" y2="92" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="28" y1="114" x2="122" y2="114" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="28" y1="136" x2="122" y2="136" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="28" y1="158" x2="122" y2="158" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="28" y1="180" x2="122" y2="180" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="28" y1="202" x2="122" y2="202" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round" />
+
+    <!-- Yan Taşıma Kulpu -->
+    <rect x="7" y="130" width="8" height="34" rx="3" fill="#1E293B" stroke="#334155" stroke-width="1.5" />
+    <!-- TSA Şifreli Kilit Bölümü -->
+    <rect x="131" y="136" width="7" height="22" rx="2" fill="#1E293B" />
+    <circle cx="134.5" cy="147" r="1.5" fill="#F59E0B" />
+
+    <!-- Bagaj Etiketi (Luggage Tag - Uçuş ve Vize Güvencesi) -->
+    <g id="luggageTag" transform="translate(68, 62) rotate(12)">
+      <line x1="0" y1="0" x2="8" y2="16" stroke="#334155" stroke-width="1.4" />
+      <polygon points="4,16 32,16 36,44 0,44" fill="#FEF08A" stroke="#334155" stroke-width="1.3" />
+      <circle cx="18" cy="22" r="2" fill="#334155" />
+      <text x="18" y="32" text-anchor="middle" fill="#0F172A" font-size="6" font-weight="900" font-family="monospace">SCHENGEN</text>
+      <text x="18" y="40" text-anchor="middle" fill="#0284C7" font-size="5.5" font-weight="800" font-family="sans-serif">30.000€</text>
+    </g>
+
+    <!-- 360° Dönen Tekerlekler (4 Spinner Wheels) -->
+    <!-- Sol Tekerlek Grubu -->
+    <g transform="translate(30, 235)">
+      <rect x="-4" y="0" width="8" height="6" fill="#334155" />
+      <circle cx="0" cy="9" r="6.5" fill="#1E293B" stroke="#334155" stroke-width="1.2" />
+      <circle cx="0" cy="9" r="2.5" fill="#FFFFFF" />
+    </g>
+    <!-- Sağ Tekerlek Grubu -->
+    <g transform="translate(120, 235)">
+      <rect x="-4" y="0" width="8" height="6" fill="#334155" />
+      <circle cx="0" cy="9" r="6.5" fill="#1E293B" stroke="#334155" stroke-width="1.2" />
+      <circle cx="0" cy="9" r="2.5" fill="#FFFFFF" />
+    </g>
+  </g>
+
+  <!-- C) ULUSLARARASI PASAPORT VE UÇUŞ BİNİŞ KARTI (Valize Yaslanmış) -->
+  <g id="passportAndBoardingPass" transform="translate(320, 290) rotate(16)">
+    <!-- Uçuş Biniş Kartı (Boarding Pass) -->
+    <g transform="translate(-10, -22) rotate(-8)">
+      <rect x="0" y="0" width="55" height="105" rx="4" fill="#FFFFFF" stroke="#334155" stroke-width="1.6" />
+      <!-- Biniş Kartı Üst Manyetik Şerit -->
+      <rect x="0" y="0" width="55" height="14" rx="4" fill="#0284C7" />
+      <text x="27" y="10" text-anchor="middle" fill="#FFFFFF" font-size="6.5" font-weight="900">BOARDING PASS</text>
+      <!-- Uçak İkonu -->
+      <path d="M 24 24 L 31 18 L 30 24 L 35 25 L 34 27 L 30 26 L 29 30 L 27 29 L 28 26 L 24 24 Z" fill="#0284C7" />
+      <!-- Barkod Çizgileri -->
+      <line x1="8" y1="82" x2="8" y2="98" stroke="#0F172A" stroke-width="1.5" />
+      <line x1="12" y1="82" x2="12" y2="98" stroke="#0F172A" stroke-width="2.5" />
+      <line x1="16" y1="82" x2="16" y2="98" stroke="#0F172A" stroke-width="1" />
+      <line x1="20" y1="82" x2="20" y2="98" stroke="#0F172A" stroke-width="3" />
+      <line x1="26" y1="82" x2="26" y2="98" stroke="#0F172A" stroke-width="1.2" />
+      <line x1="30" y1="82" x2="30" y2="98" stroke="#0F172A" stroke-width="2" />
+      <line x1="35" y1="82" x2="35" y2="98" stroke="#0F172A" stroke-width="1" />
+      <line x1="40" y1="82" x2="40" y2="98" stroke="#0F172A" stroke-width="2.5" />
+      <line x1="45" y1="82" x2="45" y2="98" stroke="#0F172A" stroke-width="1.2" />
+      <!-- Uçuş Bilgisi -->
+      <text x="8" y="44" fill="#64748B" font-size="5" font-weight="700">FROM: IST</text>
+      <text x="8" y="54" fill="#0F172A" font-size="6.5" font-weight="900">TO: EU/SCH</text>
+      <text x="8" y="66" fill="#10B981" font-size="5.5" font-weight="900">✓ VISA INSURED</text>
+    </g>
+
+    <!-- Bordo Uluslararası Pasaport (Passport Cilt Kapağı) -->
+    <rect x="0" y="0" width="62" height="88" rx="4" fill="url(#passportGrad)" stroke="#334155" stroke-width="1.8" />
+    <!-- Pasaport Kenar Dikiş Çizgisi -->
+    <rect x="3" y="3" width="56" height="82" rx="2" fill="none" stroke="#F59E0B" stroke-width="0.8" opacity="0.6" stroke-dasharray="2 2" />
+    <!-- Altın Varak Ay-Yıldız ve PASAPORT Yazısı -->
+    <g transform="translate(31, 38)">
+      <circle cx="0" cy="0" r="10" fill="none" stroke="#F59E0B" stroke-width="1.2" />
+      <circle cx="2" cy="0" r="8" fill="#991B1B" />
+      <polygon points="6,-3 8,0 5,1 8,3 5,5 9,3 11,5 10,2 14,0 10,-2 11,-5 9,-3 5,-5 8,-3" fill="#F59E0B" />
+    </g>
+    <text x="31" y="20" text-anchor="middle" fill="#FEF08A" font-size="6.5" font-weight="900" letter-spacing="1">PASAPORT</text>
+    <text x="31" y="66" text-anchor="middle" fill="#FEF08A" font-size="5" font-weight="700" letter-spacing="0.8">TURKEY</text>
+    <!-- Biyometrik Çip İkonu -->
+    <rect x="25" y="72" width="12" height="7" rx="1.5" fill="none" stroke="#F59E0B" stroke-width="0.8" />
+    <circle cx="31" cy="75.5" r="1.5" fill="#F59E0B" />
+  </g>
+</svg>

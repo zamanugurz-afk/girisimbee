@@ -62,17 +62,48 @@ export function CategoryMarketplacePage({
   const meta = resolveCategorySlug(categorySlug);
   if (!meta) notFound();
 
+  const canonicalCategory = resolveCanonicalCategorySlug(categorySlug);
   const isCareer =
-    categorySlug === 'ise-al' ||
-    categorySlug === 'is-ariyorum' ||
-    categorySlug === 'is-bul';
+    canonicalCategory === 'ise-al' ||
+    canonicalCategory === 'is-ariyorum' ||
+    canonicalCategory === 'is-bul';
 
   const resolvedBackHref = backHref ?? (isCareer ? '/is' : undefined);
   const resolvedBackLabel = backLabel ?? (isCareer ? 'Kariyer Menüsüne Dön' : undefined);
 
+  const resolvedEmptyCta =
+    emptyCta ??
+    (() => {
+      if (initialJobFlow === 'seek' || canonicalCategory === 'is-ariyorum' || canonicalCategory === 'is-bul') {
+        return { label: 'İlk İlanı Oluştur', href: '/ilan/olustur?category=is-bul' };
+      }
+      if (initialJobFlow === 'hire' || canonicalCategory === 'ise-al') {
+        return { label: 'İlk İlanı Oluştur', href: '/ilan/olustur?category=ise-al' };
+      }
+      if (canonicalCategory === 'bayilik-al' || canonicalCategory === 'franchise') {
+        return { label: 'İlk İlanı Oluştur', href: '/ilan/olustur?category=franchise' };
+      }
+      if (canonicalCategory === 'hizmetler') {
+        return { label: 'İlk İlanı Oluştur', href: '/ilan/olustur?category=hizmetler' };
+      }
+      if (canonicalCategory === 'isletme-devri') {
+        return { label: 'İlk İlanı Oluştur', href: '/ilan/olustur?category=isletme-devri&intent=sell' };
+      }
+      if (canonicalCategory === 'ortak-bul') {
+        return {
+          label: 'İlk İlanı Oluştur',
+          href: `/ilan/olustur?category=ortak-bul&intent=${partnershipIntent || 'seeking'}`,
+        };
+      }
+      if (canonicalCategory === 'dijital-ai') {
+        return { label: 'İlk İlanı Oluştur', href: '/ilan/olustur?category=dijital-ai' };
+      }
+      return { label: 'İlk İlanı Oluştur', href: `/ilan/olustur?category=${canonicalCategory}` };
+    })();
+
   return (
     <MarketplaceBrowseView
-      categorySlug={resolveCanonicalCategorySlug(categorySlug)}
+      categorySlug={canonicalCategory}
       hideCategoryFilter
       showJobFlowFilters={showJobFlowFilters}
       showVentureFlowFilters={showVentureFlowFilters}
@@ -84,7 +115,7 @@ export function CategoryMarketplacePage({
       backLabel={resolvedBackLabel}
       emptyTitle={emptyTitle}
       emptyDescription={emptyDescription}
-      emptyCta={emptyCta}
+      emptyCta={resolvedEmptyCta}
       relatedCategorySlugs={relatedCategorySlugs}
       resultNoun={resultNoun}
       initialFilters={{

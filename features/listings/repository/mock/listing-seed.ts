@@ -1,11 +1,16 @@
 import { CURATED_LISTING_TEMPLATES } from '@/features/listings/mock/curated-seed-listings';
 import { mockListingRepository, MockListingRepository } from '@/features/listings/repository/mock/listing.repository.mock';
-import { createSeedCategories } from '@/features/categories/factories/category.factory';
-import { LISTING_TYPE_CONFIGS } from '@/features/listings/config/listing-type-config';
+import {
+  CATEGORY_SLUG_TO_ID,
+  CATEGORY_IDS,
+  LISTING_TYPE_CONFIGS,
+} from '@/features/listings/config/listing-type-config';
+import { BROWSE_CATEGORY_MAP } from '@/features/listings/config/marketplace-category-map';
 import { createListing } from '@/features/listings/factories/listing.factory';
 import { ids } from '@/lib/domain/ids';
 
-let seeded = false;
+const seededRepos = new WeakSet<MockListingRepository>();
+let defaultSeeded = false;
 
 function slugifyTr(title: string, index: number): string {
   const base = title
@@ -26,14 +31,23 @@ function slugifyTr(title: string, index: number): string {
 export async function ensureMockListingsSeeded(
   repo: MockListingRepository = mockListingRepository,
 ): Promise<void> {
-  if (seeded) return;
-
-  const categories = createSeedCategories();
+  if (repo === mockListingRepository && defaultSeeded) return;
+  if (seededRepos.has(repo)) return;
 
   for (let i = 0; i < CURATED_LISTING_TEMPLATES.length; i += 1) {
     const item = CURATED_LISTING_TEMPLATES[i];
-    const category = categories.find((c) => c.slug === item.categorySlug) || categories[0];
-    const typeConfig = LISTING_TYPE_CONFIGS.find((c) => c.categoryId === category.id);
+    const categoryId = CATEGORY_SLUG_TO_ID[item.categorySlug] ?? CATEGORY_IDS.genelIlan;
+    const browseEntry =
+      BROWSE_CATEGORY_MAP[item.categorySlug] ??
+      (item.categorySlug === 'is-bul'
+        ? BROWSE_CATEGORY_MAP['is-ariyorum']
+        : item.categorySlug === 'franchise'
+          ? BROWSE_CATEGORY_MAP['bayilik-al']
+          : null);
+    const listingTypeId =
+      browseEntry?.appListingTypeId ??
+      LISTING_TYPE_CONFIGS.find((c) => c.categoryId === categoryId)?.listingTypeId ??
+      ids.listingType('e0000001-0001-4000-8000-000000000001');
     const index = i + 1;
 
     const listing = createListing({
@@ -41,8 +55,8 @@ export async function ensureMockListingsSeeded(
       slug: slugifyTr(item.title, index),
       ownerId: ids.user('a0000001-0001-4000-8000-000000000001'),
       companyId: null,
-      categoryId: category.id,
-      listingTypeId: typeConfig?.listingTypeId ?? ids.listingType('e0000001-0001-4000-8000-000000000001'),
+      categoryId,
+      listingTypeId,
       title: item.title,
       shortDescription: item.shortDescription,
       longDescription: item.longDescription,
@@ -55,8 +69,8 @@ export async function ensureMockListingsSeeded(
       viewCount: 140 + index * 19,
       applicationCount: 3 + (index % 6),
       isVerified: index % 2 === 0,
-      isFeatured: index % 3 === 0,
-      isUrgent: index % 5 === 0,
+      isFeatured: (i % 5 === 0 || i % 5 === 2 || i % 5 === 3),
+      isUrgent: (i % 5 === 0 || i % 5 === 1 || i % 5 === 3),
       publishedAt: new Date(Date.now() - (index % 15) * 86400000).toISOString(),
     });
 
@@ -65,9 +79,10 @@ export async function ensureMockListingsSeeded(
     repo.save(listing);
   }
 
-  seeded = true;
+  seededRepos.add(repo);
+  if (repo === mockListingRepository) defaultSeeded = true;
 }
 
 export function resetMockListingSeed(): void {
-  seeded = false;
+  defaultSeeded = false;
 }

@@ -1,0 +1,324 @@
+<svg viewBox="0 0 840 600" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <defs>
+    <filter id="lemonadeBlur" x="-20%" y="-40%" width="140%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" />
+    </filter>
+  </defs>
+
+  <!-- Ambient Concentric Background Rings -->
+  <g stroke="#cbd5e1" stroke-width="1.2" opacity="0.45" fill="none">
+    <circle cx="360" cy="270" r="140" />
+    <circle cx="360" cy="270" r="230" />
+    <circle cx="360" cy="270" r="330" />
+  </g>
+
+  <!-- Ground Contact Shadows -->
+  <ellipse cx="540" cy="565" rx="220" ry="12" fill="#64748b" opacity="0.18" filter="url(#lemonadeBlur)" />
+  <ellipse cx="400" cy="565" rx="70" ry="10" fill="#64748b" opacity="0.22" filter="url(#lemonadeBlur)" />
+  <ellipse cx="160" cy="562" rx="75" ry="9" fill="#64748b" opacity="0.20" filter="url(#lemonadeBlur)" />
+
+  <!-- ==================================================== -->
+  <!-- 1. PARK BENCH (Ahşap Park Bankı)                    -->
+  <!-- ==================================================== -->
+  <g stroke="#4a4a4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff">
+    <!-- Backrest Support Vertical Posts -->
+    <path d="M 590 300 L 590 460" stroke-width="3.5" />
+    <path d="M 740 300 L 740 460" stroke-width="3.5" />
+
+    <!-- Top Backrest Slat (Runs behind character from x=450 to x=810) -->
+    <rect x="450" y="300" width="360" height="26" rx="6" fill="#ffffff" />
+    <!-- Slat Bottom 3D Lip -->
+    <path d="M 450 326 L 450 333 C 450 336 454 338 459 338 H 805 C 809 338 812 336 812 333 L 810 326" fill="#f1f5f9" />
+    <!-- Wood grain details -->
+    <line x1="640" y1="313" x2="700" y2="313" stroke="#94a3b8" stroke-width="1.8" />
+
+    <!-- Lower Backrest Slat -->
+    <rect x="450" y="352" width="360" height="26" rx="6" fill="#ffffff" />
+    <!-- Slat Bottom 3D Lip -->
+    <path d="M 450 378 L 450 385 C 450 388 454 390 459 390 H 805 C 809 390 812 388 812 385 L 810 378" fill="#f1f5f9" />
+    <!-- Wood grain details -->
+    <line x1="600" y1="365" x2="630" y2="365" stroke="#94a3b8" stroke-width="1.8" />
+    <line x1="655" y1="365" x2="675" y2="365" stroke="#94a3b8" stroke-width="1.8" />
+    <line x1="720" y1="365" x2="760" y2="365" stroke="#94a3b8" stroke-width="1.8" />
+
+    <!-- Bench Legs -->
+    <!-- Rear Left Leg -->
+    <path d="M 560 460 L 542 560" stroke-width="3.2" />
+    <!-- Rear Right Leg -->
+    <path d="M 760 460 L 782 560" stroke-width="3.2" />
+
+    <!-- Front Left Leg (Angled outward) -->
+    <path d="M 508 462 L 522 560 C 523 563 527 565 533 565 C 539 565 541 563 541 560 L 534 462" fill="#ffffff" />
+    <!-- Front Right Leg -->
+    <path d="M 700 462 L 708 560 C 709 563 713 565 719 565 C 725 565 727 563 727 560 L 722 462" fill="#ffffff" />
+
+    <!-- Bench Seat Plank -->
+    <rect x="375" y="440" width="435" height="26" rx="6" fill="#ffffff" />
+    <!-- Seat Front 3D Edge -->
+    <path d="M 375 466 L 375 473 C 375 476 379 478 384 478 H 805 C 809 478 812 476 812 473 L 810 466" fill="#f1f5f9" />
+    <line x1="550" y1="453" x2="660" y2="453" stroke="#94a3b8" stroke-width="1.8" />
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- 2. THE GUY (Parkta Dinlenen Genç)                   -->
+  <!-- ==================================================== -->
+  <g stroke="#4a4a4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Left Arm resting along top bench slat (Behind torso) -->
+    <g fill="#ffffff">
+      <!-- Upper arm & elbow draped horizontally on top slat -->
+      <path d="M 548 258 
+               C 572 262, 615 270, 642 286 
+               C 652 293, 650 304, 638 310 
+               C 622 316, 608 314, 586 310 
+               L 566 286" />
+      <!-- Smartwatch on wrist -->
+      <rect x="562" y="304" width="12" height="15" rx="3" fill="#e2e8f0" stroke="#4a4a4a" stroke-width="2.2" transform="rotate(25 568 311)" />
+      <!-- Draped relaxed hand hanging over edge -->
+      <path d="M 566 314 C 560 318, 554 328, 556 336 C 559 342, 567 341, 570 332" />
+      <path d="M 560 324 C 564 330, 568 331, 572 327" fill="none" stroke-width="2" />
+      <path d="M 565 328 C 568 333, 572 334, 575 330" fill="none" stroke-width="2" />
+    </g>
+
+    <!-- Torso Back Contour leaning back against bench -->
+    <path d="M 546 235 C 566 250, 574 275, 570 305 C 566 328, 558 348, 546 365" fill="#ffffff" />
+
+    <!-- Inner T-Shirt (Soft cool gray fill) -->
+    <path d="M 504 255 C 514 260, 526 260, 536 254 L 538 325 C 534 340, 522 348, 510 348 L 494 345 L 492 275 Z" fill="#f1f5f9" />
+    <!-- T-Shirt Crewneck Collar Line -->
+    <path d="M 504 255 C 514 261, 526 261, 536 254" fill="none" stroke-width="2.8" />
+
+    <!-- Jacket - Left Panel -->
+    <path d="M 534 253 L 546 310 C 549 330, 543 350, 536 362" fill="#ffffff" />
+
+    <!-- Jacket - Right Panel (Front) -->
+    <path d="M 502 255 L 480 315 C 474 330, 480 345, 494 350 L 514 352" fill="#ffffff" />
+    <!-- Jacket fold creases -->
+    <path d="M 490 302 C 498 308, 506 306, 512 298" fill="none" stroke-width="2.2" />
+    <path d="M 492 324 C 500 330, 508 326, 514 318" fill="none" stroke-width="2.2" />
+
+    <!-- Left Leg (Straight Supporting Leg Planted on Ground) -->
+    <g fill="#ffffff">
+      <!-- Trouser tube going down to sneaker -->
+      <path d="M 458 410 L 400 410 L 390 520 L 436 520 L 452 440 Z" />
+      <!-- Trouser Cuff -->
+      <path d="M 390 520 C 402 524, 424 524, 436 520" fill="none" stroke-width="2.8" />
+
+      <!-- Left Sneaker (Flat on Ground) -->
+      <!-- Sole -->
+      <path d="M 350 540 C 350 534, 356 530, 365 530 L 425 530 C 435 530, 440 534, 440 540 L 440 546 C 440 550, 435 552, 425 552 L 360 552 C 354 552, 350 548, 350 540 Z" fill="#ffffff" />
+      <line x1="350" y1="544" x2="440" y2="544" stroke="#94a3b8" stroke-width="1.8" />
+      <!-- Sneaker Upper -->
+      <path d="M 368 530 C 364 518, 376 510, 388 510 L 412 510 C 424 510, 430 518, 428 530" fill="#ffffff" />
+      <path d="M 368 530 C 358 530, 352 534, 350 540" />
+      <!-- Laces -->
+      <line x1="384" y1="518" x2="400" y2="518" stroke-width="2.4" />
+      <line x1="388" y1="523" x2="404" y2="523" stroke-width="2.4" />
+    </g>
+
+    <!-- Right Leg (Figure-4 Cross-Legged: Ankle resting over Left Knee) -->
+    <g fill="#ffffff">
+      <!-- Crossed Thigh Cylinder extending forward-left -->
+      <path d="M 460 365 
+               C 420 360, 370 355, 345 360 
+               C 335 363, 335 385, 345 395 
+               C 370 410, 415 415, 450 410" />
+      
+      <!-- Crease fold at bent knee -->
+      <path d="M 350 375 C 360 384, 376 386, 396 380" fill="none" stroke-width="2.4" />
+
+      <!-- Trouser Cuff of crossed leg -->
+      <path d="M 432 388 C 438 382, 448 380, 456 386 C 462 392, 460 404, 452 412 C 444 416, 436 410, 432 388 Z" fill="#ffffff" />
+
+      <!-- Right Foot / Sneaker (Tilted Upward, showing rubber outsole profile) -->
+      <!-- Clean Sneaker Upper Body -->
+      <path d="M 456 394 
+               C 460 382, 474 376, 488 380 
+               C 498 384, 506 394, 504 406 
+               L 492 426 
+               C 484 434, 470 436, 460 428 
+               C 450 418, 450 406, 456 394 Z" fill="#ffffff" />
+      <!-- Curved Peanut Rubber Outsole along bottom-right edge -->
+      <path d="M 476 380 
+               C 492 384, 506 398, 506 412 
+               C 506 422, 498 432, 486 438" stroke-width="3.8" fill="none" />
+      <!-- Outsole Tread Grooves -->
+      <line x1="482" y1="390" x2="492" y2="396" stroke-width="2.4" />
+      <line x1="488" y1="402" x2="498" y2="408" stroke-width="2.4" />
+      <line x1="490" y1="414" x2="500" y2="420" stroke-width="2.4" />
+      <!-- Sneaker collar curve -->
+      <path d="M 458 394 C 464 398, 472 400, 476 396" fill="none" stroke-width="2.2" />
+    </g>
+
+    <!-- Right Arm & Hand Holding Smartphone -->
+    <g fill="#ffffff">
+      <!-- Upper arm from shoulder to bent elbow -->
+      <path d="M 485 270 C 460 290, 442 315, 425 340 C 416 354, 418 366, 430 370 C 442 372, 455 365, 464 350 L 478 316" />
+      <!-- Forearm angling up toward phone -->
+      <path d="M 430 360 C 418 352, 414 336, 424 320 L 444 292" />
+      <!-- Sleeve cuff line -->
+      <path d="M 422 330 C 428 325, 436 325, 442 331" fill="none" stroke-width="2.4" />
+
+      <!-- Hand gripping phone -->
+      <!-- Fingers curled around phone -->
+      <path d="M 438 296 C 432 296, 428 302, 432 308 C 434 312, 442 312, 446 306" />
+      <path d="M 440 304 C 436 306, 436 312, 440 316 C 444 318, 450 315, 452 310" />
+      <!-- Thumb resting on phone front edge -->
+      <path d="M 454 290 C 458 285, 464 285, 466 290 C 468 295, 465 300, 460 302" />
+
+      <!-- SMARTPHONE (Angled comfortably at 25 degrees) -->
+      <g transform="rotate(-24 450 292)">
+        <rect x="438" y="262" width="24" height="46" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="2.8" />
+        <!-- Screen Bezel -->
+        <rect x="441.5" y="267" width="17" height="36" rx="3.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" />
+        <!-- Screen Music / Podcast UI -->
+        <circle cx="450" cy="279" r="4.5" fill="#3b82f6" stroke="none" />
+        <line x1="445" y1="290" x2="455" y2="290" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" />
+        <line x1="447" y1="295" x2="453" y2="295" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" />
+      </g>
+    </g>
+
+    <!-- ================================================ -->
+    <!-- GUY'S HEAD, FACE & FLUFFY HAIR (MASTER LAYERED)  -->
+    <!-- ================================================ -->
+    
+    <!-- Short Neck -->
+    <path d="M 502 244 L 504 260" stroke-width="2.6" />
+    <path d="M 524 240 L 526 260" stroke-width="2.6" />
+
+    <!-- Cute 3/4 Face Contour (Round, Friendly) -->
+    <path d="M 475 204 
+             C 465 214, 466 228, 474 240 
+             C 484 254, 502 260, 520 255 
+             C 536 250, 546 236, 546 220 
+             C 546 208, 538 202, 528 200" fill="#ffffff" />
+
+    <!-- Face Details (Lemonade Style: simple, charming, friendly) -->
+    <!-- Eyes (Two cute dots looking down toward phone) -->
+    <ellipse cx="488" cy="222" rx="2.4" ry="2.8" fill="#4a4a4a" />
+    <ellipse cx="513" cy="220" rx="2.4" ry="2.8" fill="#4a4a4a" />
+    <!-- Eyebrows -->
+    <path d="M 484 214 C 488 211, 493 212, 495 215" fill="none" stroke-width="1.8" />
+    <path d="M 509 211 C 514 209, 519 210, 521 213" fill="none" stroke-width="1.8" />
+    <!-- Happy Gentle Smile -->
+    <path d="M 495 238 C 501 243, 508 242, 511 236" fill="none" stroke-width="2.6" />
+    <!-- Soft Rosy Cheek Blush -->
+    <ellipse cx="484" cy="230" rx="4.5" ry="2.8" fill="#fda4af" opacity="0.65" stroke="none" />
+
+    <!-- SIGNATURE LEMONADE FLUFFY CLOUD MOP HAIR -->
+    <!-- Soft pillowy cloud bumps framing head -->
+    <path d="M 442 182 
+             C 436 164, 448 144, 468 140 
+             C 482 136, 506 136, 520 142 
+             C 536 138, 552 148, 558 164 
+             C 564 178, 558 194, 548 202 
+             C 540 208, 528 208, 520 204 
+             C 512 198, 498 200, 486 204 
+             C 472 208, 458 204, 448 196 
+             C 442 190, 440 186, 442 182 Z" fill="#ffffff" />
+    
+    <!-- Gentle interior wave creases -->
+    <path d="M 468 156 C 482 150, 504 152, 516 160" fill="none" stroke-width="2.4" stroke="#64748b" />
+    <path d="M 526 164 C 536 160, 546 168, 548 178" fill="none" stroke-width="2.4" stroke="#64748b" />
+
+    <!-- OVER-EAR HEADPHONES (Sleek Modern Headband & Cups) -->
+    <!-- Headband Arching Over Top of Hair (Clean, Continuous Bézier) -->
+    <path d="M 464 196 C 474 136, 524 134, 552 182" fill="none" stroke-width="4.2" stroke="#4a4a4a" />
+    <!-- Left Ear Cup (Behind hair/cheek) -->
+    <rect x="448" y="210" width="10" height="22" rx="5" fill="#ffffff" stroke="#4a4a4a" stroke-width="2.6" />
+    <!-- Right Ear Cup (Foreground pill shape tilted comfortably) -->
+    <g transform="rotate(18 554 222)">
+      <rect x="545" y="206" width="18" height="32" rx="9" fill="#ffffff" stroke="#4a4a4a" stroke-width="2.8" />
+      <!-- Soft inner cushion shade -->
+      <ellipse cx="554" cy="222" rx="5" ry="9" fill="#f1f5f9" stroke="none" />
+    </g>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- 3. THE DOG (Adorable Scottish Terrier Pup)           -->
+  <!-- ==================================================== -->
+  <g stroke="#4a4a4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Wagging Tail sticking out behind -->
+    <path d="M 65 528 C 48 522, 42 505, 50 495 C 56 488, 68 502, 82 516" fill="#ffffff" />
+
+    <!-- Hindquarters & Sitting Body Contour -->
+    <path d="M 160 460 
+             C 135 478, 105 500, 95 530 
+             C 90 550, 102 562, 126 562 
+             C 142 562, 150 554, 154 542" fill="#ffffff" />
+    <!-- Folded Hind Paw -->
+    <ellipse cx="120" cy="558" rx="16" ry="8" fill="#ffffff" />
+    <line x1="113" y1="560" x2="113" y2="565" stroke-width="2.4" />
+    <line x1="123" y1="560" x2="123" y2="565" stroke-width="2.4" />
+
+    <!-- Fluffy Protruding Terrier Chest -->
+    <path d="M 185 470 C 205 495, 202 522, 192 542" fill="#ffffff" />
+    <!-- Chest fur scruff tufts -->
+    <path d="M 194 496 C 204 504, 205 514, 198 522" fill="none" stroke-width="2.4" />
+
+    <!-- Front Legs (Standing straight down to ground) -->
+    <!-- Front Left Leg -->
+    <g fill="#ffffff">
+      <path d="M 182 530 L 176 565 C 176 568, 170 571, 162 571 C 154 571, 152 567, 153 561 L 162 526" />
+      <line x1="160" y1="567" x2="160" y2="571" stroke-width="2.4" />
+      <line x1="168" y1="567" x2="168" y2="571" stroke-width="2.4" />
+    </g>
+    <!-- Front Right Leg -->
+    <g fill="#ffffff">
+      <path d="M 210 535 L 206 565 C 206 568, 200 571, 192 571 C 184 571, 182 567, 183 561 L 190 530" />
+      <line x1="190" y1="567" x2="190" y2="571" stroke-width="2.4" />
+      <line x1="198" y1="567" x2="198" y2="571" stroke-width="2.4" />
+    </g>
+
+    <!-- Collar Band Around Neck -->
+    <path d="M 154 460 C 168 470, 188 474, 212 464" fill="none" stroke="#4a4a4a" stroke-width="7" />
+    <path d="M 154 460 C 168 470, 188 474, 212 464" fill="none" stroke="#ffffff" stroke-width="3" />
+
+    <!-- Cute Terrier Head Tilted Up 45° Looking at Guy -->
+    <!-- Head Outline: Forehead to snout to jaw to chin to neck -->
+    <path d="M 174 394 
+             C 190 380, 212 386, 228 398 
+             C 240 406, 255 410, 268 418 
+             C 272 422, 272 428, 266 432 
+             C 255 438, 240 442, 226 442 
+             C 216 446, 206 452, 195 454 
+             C 178 458, 160 450, 158 438 
+             C 156 422, 162 404, 174 394 Z" fill="#ffffff" />
+
+    <!-- Button Nose on Snout Tip -->
+    <path d="M 264 414 C 272 418, 272 425, 266 428 C 260 429, 258 423, 264 414 Z" fill="#4a4a4a" />
+    
+    <!-- Cheerful Dog Smile / Jowl Line -->
+    <path d="M 242 434 C 252 438, 260 435, 264 428" fill="none" stroke-width="2.6" />
+
+    <!-- Dog Eye Looking Up Admiringly at Guy -->
+    <ellipse cx="208" cy="410" rx="3.4" ry="4.4" fill="#4a4a4a" />
+    <!-- Tiny eye highlight -->
+    <circle cx="209.5" cy="408.5" r="1.3" fill="#ffffff" />
+    <!-- Eyebrow curve -->
+    <path d="M 200 400 C 206 396, 214 398, 218 404" fill="none" stroke-width="2.2" />
+
+    <!-- Perky Upright Triangular Ears -->
+    <!-- Front Ear -->
+    <path d="M 182 395 L 190 360 C 192 356, 199 359, 201 366 L 202 390" fill="#ffffff" />
+    <!-- Back Ear -->
+    <path d="M 170 405 L 170 376 C 171 372, 177 373, 180 380 L 182 396" fill="#ffffff" />
+  </g>
+
+  <!-- Roadside Bush (Behind bench on right) -->
+  <g fill="#f8fafc" stroke="#4a4a4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 690 515 C 683 494, 697 472, 720 472 C 727 460, 746 455, 760 462 C 778 455, 798 462, 800 482 C 815 485, 822 502, 817 515 Z" />
+    <path d="M 722 489 C 730 484, 740 487, 742 494" stroke-width="2.2" fill="none" />
+    <path d="M 768 479 C 776 474, 786 476, 788 484" stroke-width="2.2" fill="none" />
+  </g>
+
+  <!-- Tiny grass tufts -->
+  <g stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round">
+    <path d="M 35 558 C 37 552, 38 547, 38 542" />
+    <path d="M 38 558 C 42 553, 47 549, 52 545" />
+
+    <path d="M 450 563 C 453 557, 455 552, 455 547" />
+    <path d="M 455 563 C 459 558, 464 554, 469 553" />
+  </g>
+</svg>

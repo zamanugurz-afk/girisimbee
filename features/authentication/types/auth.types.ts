@@ -64,6 +64,15 @@ export interface SignUpConsents {
   consentEmail: boolean;
 }
 
+export interface SignUpCompanyData {
+  name: string;
+  taxNumber?: string;
+  taxOffice?: string;
+  companyType?: string;
+  industry?: string;
+  city?: string;
+}
+
 export interface SignUpInput {
   email: string;
   password: string;
@@ -75,6 +84,8 @@ export interface SignUpInput {
   consents: SignUpConsents;
   /** Written to auth metadata + used by handle_new_user → profiles.display_name */
   displayName?: string;
+  accountType?: 'individual' | 'company';
+  companyData?: SignUpCompanyData;
 }
 
 export interface SignInInput {

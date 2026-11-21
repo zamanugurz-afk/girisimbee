@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
-import { isPremiumEnabled } from '@/features/shared';
+import { isPremiumEnabled } from '@/features/shared/config/features';
 import { LockedContact } from '@/components/girisimco/premium/locked-contact';
 import { cn } from '@/lib/utils';
 

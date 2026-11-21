@@ -37,7 +37,7 @@ export const LEGAL_COMPANY_PROFILE = {
   phone: '',
   /** Public support/info mailbox already used on the site — not a registry invent. */
   email: 'destek@girisimbee.com',
-  kvkkEmail: '',
+  kvkkEmail: 'kvkk@girisimbee.com',
   kvkkApplicationAddress: '',
   kepAddress: '',
 } as const;

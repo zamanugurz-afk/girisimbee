@@ -55,7 +55,7 @@ export default async function IsListingsPage({
 
   return (
     <CategoryMarketplacePage
-      categorySlug={CATEGORY_SLUG}
+      categorySlug={isSeek ? 'is-bul' : 'ise-al'}
       showJobFlowFilters={false}
       initialJobFlow={jobFlow}
       title={isSeek ? 'İş Arıyorum — Aday İlanları' : 'İşe Alıyorum — İş İlanları'}
@@ -64,6 +64,12 @@ export default async function IsListingsPage({
           ? 'Yetenek ve aday profillerini inceleyin, uygun pozisyonlar için doğrudan bağlantı kurun.'
           : 'Şirketlerin açık iş pozisyonlarını inceleyin, kariyerinize uygun ilana başvurun.'
       }
+      emptyTitle="Bu filtrelere uygun ilan bulunmuyor."
+      emptyDescription="Yayınlanan ilanlar burada listelenecek."
+      emptyCta={{
+        label: 'İlk İlanı Oluştur',
+        href: isSeek ? '/ilan/olustur?category=is-bul' : '/ilan/olustur?category=ise-al',
+      }}
       accent={isSeek ? '#0EA5E9' : '#10B981'}
       backHref="/is"
       backLabel="Kariyer Menüsüne Dön"

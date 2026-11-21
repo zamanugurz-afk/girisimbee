@@ -4,6 +4,7 @@ import { CATEGORY_IDS, LISTING_TYPE_IDS } from '@/features/listings/config/listi
 import { MockContactRequestRepository } from '@/features/contact-requests/repository/mock/contact-request.repository.mock';
 import { MockListingRepository } from '@/features/listings/repository/mock/listing.repository.mock';
 import { MockProfileRepository } from '@/features/profiles/repository/mock/profile.repository.mock';
+import { MockCompanyRepository } from '@/features/companies/repository/mock/company.repository.mock';
 import { createProfile } from '@/features/profiles/factories/profile.factory';
 import { ContactRequestService } from '@/features/contact-requests/services/contact-request.service';
 import {
@@ -20,6 +21,7 @@ describe('GİRİŞİMBEE — Contact Request System Audit & Acceptance Suite', (
   let listings: MockListingRepository;
   let requests: MockContactRequestRepository;
   let profiles: MockProfileRepository;
+  let companies: MockCompanyRepository;
   let messaging: IMessagingService;
   let notifications: INotificationService;
   let service: ContactRequestService;
@@ -29,7 +31,14 @@ describe('GİRİŞİMBEE — Contact Request System Audit & Acceptance Suite', (
     listings = new MockListingRepository();
     requests = new MockContactRequestRepository();
     profiles = new MockProfileRepository();
+    companies = new MockCompanyRepository();
     sentNotifications = [];
+
+    await companies.create({
+      ownerId: SENDER_ID,
+      name: 'Tech Ventures A.Ş.',
+      slug: 'tech-ventures',
+    });
 
     await profiles.create(
       createProfile({
@@ -77,7 +86,7 @@ describe('GİRİŞİMBEE — Contact Request System Audit & Acceptance Suite', (
       }),
     } as unknown as INotificationService;
 
-    service = new ContactRequestService(requests, listings, messaging, profiles, notifications);
+    service = new ContactRequestService(requests, listings, messaging, profiles, notifications, companies);
   });
 
   describe('1. Category Eligibility Matrix (Strict Whitelist of 3 Categories)', () => {
@@ -234,6 +243,48 @@ describe('GİRİŞİMBEE — Contact Request System Audit & Acceptance Suite', (
       expect(requesterView?.effectiveStatus).toBe('rejected');
       expect(requesterView?.ownerContactPhone).toBeNull();
       expect(requesterView?.ownerDisplayName).toBeNull();
+    });
+
+    it('strictly requires corporate company profile to send contact request to job seeker / candidate listings', async () => {
+      const candidateListing = await listings.create({
+        ownerId: OWNER_ID,
+        categoryId: CATEGORY_IDS.isBul,
+        listingTypeId: LISTING_TYPE_IDS.isBulDefault,
+        title: 'Kıdemli Ürün Yöneticisi İş Arıyor',
+        shortDescription: 'B2B SaaS ve fintech deneyimli ürün lideri.',
+        status: 'published',
+      });
+      await listings.update(candidateListing.id, { publishedAt: new Date().toISOString() });
+
+      const individualUser = ids.user('usr-individual-no-corp-001');
+      await profiles.create(
+        createProfile({
+          userId: individualUser,
+          displayName: 'Bireysel Hesap',
+        }),
+      );
+
+      // Without company profile -> 403 Forbidden with clear Turkish message
+      await expect(
+        service.create({
+          listingId: candidateListing.id,
+          requesterUserId: individualUser,
+          acceptTerms: true,
+          message: 'Sizinle iletişime geçmek istiyorum en az otuz karakter.',
+        }),
+      ).rejects.toThrow(
+        'İş arayan adaylarla yalnızca şirket profili olan kurumsal hesaplar iletişim kurabilir. Lütfen önce bir iş / şirket profili oluşturun.',
+      );
+
+      // Once company profile is created -> SENDER_ID (has Tech Ventures A.Ş.) succeeds
+      const { view } = await service.create({
+        listingId: candidateListing.id,
+        requesterUserId: SENDER_ID,
+        acceptTerms: true,
+        message: 'Tech Ventures adına sizinle iletişime geçmek istiyoruz en az otuz karakter.',
+      });
+      expect(view.status).toBe('pending');
+      expect(view.effectiveStatus).toBe('pending');
     });
   });
 });

@@ -1,0 +1,1096 @@
+[
+  {
+    "id": "ZMN-843705",
+    "createdAt": "2026-09-12T22:44:17.609Z",
+    "updatedAt": "2026-09-12T22:44:27.149Z",
+    "source": "live_support",
+    "branch": "canli_yardim",
+    "branchTitle": "Canlı Danışma & Destek Talebi",
+    "fullName": "Uğur Zaman",
+    "phone": "+90 532 123 45 67",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789253057609",
+        "createdAt": "2026-09-12T22:44:17.609Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI DESTEK MASASI BAŞLADI] Müşteri canlı destek hattına bağlandı, danışman yanıtı bekliyor."
+      },
+      {
+        "id": "note-1789253057978",
+        "createdAt": "2026-09-12T22:44:17.978Z",
+        "author": "Uğur Zaman (Müşteri - Canlı Destek)",
+        "text": "Merhaba, 34 ZMN 34 plakalı aracım için kasko fiyatı öğrenmek istiyorum."
+      },
+      {
+        "id": "note-1789253067149",
+        "createdAt": "2026-09-12T22:44:27.149Z",
+        "author": "Selin Aydın (Danışman)",
+        "text": "Merhaba Uğur Bey, ben Selin Aydın. 34 ZMN 34 aracınızın ruhsat belge numarasını iletebilir misiniz? En uygun teklifinizi hemen hazırlıyorum."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-843705"
+  },
+  {
+    "id": "ZMN-863218",
+    "createdAt": "2026-09-12T13:17:40.681Z",
+    "updatedAt": "2026-09-12T13:17:49.641Z",
+    "source": "live_support",
+    "branch": "canli_yardim",
+    "branchTitle": "Canlı Danışma & Destek Talebi",
+    "fullName": "Uğur Zaman",
+    "phone": "+90 532 123 45 67",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789219060681",
+        "createdAt": "2026-09-12T13:17:40.681Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI DESTEK MASASI BAŞLADI] Müşteri canlı destek hattına bağlandı, danışman yanıtı bekliyor."
+      },
+      {
+        "id": "note-1789219061135",
+        "createdAt": "2026-09-12T13:17:41.135Z",
+        "author": "Uğur Zaman (Müşteri - Canlı Destek)",
+        "text": "Merhaba, 34 ZMN 34 plakalı aracım için kasko fiyatı öğrenmek istiyorum."
+      },
+      {
+        "id": "note-1789219069641",
+        "createdAt": "2026-09-12T13:17:49.641Z",
+        "author": "Selin Aydın (Danışman)",
+        "text": "Merhaba Uğur Bey, ben Selin Aydın. 34 ZMN 34 aracınızın ruhsat belge numarasını iletebilir misiniz? En uygun teklifinizi hemen hazırlıyorum."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-863218"
+  },
+  {
+    "id": "ZMN-462026",
+    "createdAt": "2026-09-12T13:16:45.807Z",
+    "updatedAt": "2026-09-12T13:16:45.807Z",
+    "source": "live_support",
+    "branch": "canli_yardim",
+    "branchTitle": "Canlı Danışma & Destek Talebi",
+    "fullName": "Uğur Zaman",
+    "phone": "+90 532 123 45 67",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789219005807",
+        "createdAt": "2026-09-12T13:16:45.807Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI DESTEK MASASI BAŞLADI] Müşteri canlı destek hattına bağlandı, danışman yanıtı bekliyor."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-462026"
+  },
+  {
+    "id": "ZMN-691547",
+    "createdAt": "2026-09-12T13:10:10.972Z",
+    "updatedAt": "2026-09-12T13:10:58.424Z",
+    "source": "live_support",
+    "branch": "canli_yardim",
+    "branchTitle": "Canlı Danışma & Destek Talebi",
+    "fullName": "Uğur Zanab",
+    "phone": "+90 530 936 77 45",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789218610972",
+        "createdAt": "2026-09-12T13:10:10.972Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI DESTEK MASASI BAŞLADI] Müşteri lisanslı danışman Selin Aydın ile canlı sohbet başlattı."
+      },
+      {
+        "id": "note-1789218656896",
+        "createdAt": "2026-09-12T13:10:56.896Z",
+        "author": "Uğur Zanab (Müşteri - Canlı Destek)",
+        "text": "merhaba"
+      },
+      {
+        "id": "note-1789218658424",
+        "createdAt": "2026-09-12T13:10:58.424Z",
+        "author": "Selin Aydın (Danışman)",
+        "text": "Mesajınızı aldım Uğur Zanab Bey/Hanım. İlettiğiniz konuyu acente ekranımızda kontrol ediyorum. Size en uygun teklifi ve kapsamı sunmak için hazırlığımı yapıyorum."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-691547"
+  },
+  {
+    "id": "ZMN-296289",
+    "createdAt": "2026-09-12T11:55:40.734Z",
+    "updatedAt": "2026-09-12T11:55:46.814Z",
+    "source": "live_support",
+    "branch": "canli_yardim",
+    "branchTitle": "Canlı Danışma & Destek Talebi",
+    "fullName": "Uğur Zaman",
+    "phone": "+90 532 111 22 33",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789214140734",
+        "createdAt": "2026-09-12T11:55:40.734Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI DESTEK MASASI BAŞLADI] Müşteri lisanslı danışman Selin Aydın ile canlı sohbet başlattı."
+      },
+      {
+        "id": "note-1789214141063",
+        "createdAt": "2026-09-12T11:55:41.063Z",
+        "author": "Uğur Zaman (Müşteri - Canlı Destek)",
+        "text": "🚗 Kasko / Trafik Fiyatı"
+      },
+      {
+        "id": "note-1789214142408",
+        "createdAt": "2026-09-12T11:55:42.408Z",
+        "author": "Selin Aydın (Danışman)",
+        "text": "Talebinizi aldım Uğur Zaman Bey/Hanım. Kasko ve Zorunlu Trafik Sigortasında anlaşmalı 20+ şirketin (Anadolu, Allianz, AXA, Sompo, Türkiye Sigorta vb.) en avantajlı fiyatlarını karşılaştırmak için aracınızın plaka ve ruhsat seri numarasını iletebilir misiniz?"
+      },
+      {
+        "id": "note-1789214145466",
+        "createdAt": "2026-09-12T11:55:45.466Z",
+        "author": "Uğur Zaman (Müşteri - Canlı Destek)",
+        "text": "2023 model Megane aracım var, plakam 34 ZMN 01"
+      },
+      {
+        "id": "note-1789214146814",
+        "createdAt": "2026-09-12T11:55:46.814Z",
+        "author": "Selin Aydın (Danışman)",
+        "text": "Telefonla arama talebinizi aldım. Kayıtlı numaranız olan (+90 532 111 22 33) acente çağrı sıramızın en önüne alındı. Danışmanımız santral üzerinden sizi arıyor."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-296289"
+  },
+  {
+    "id": "ZMN-797798",
+    "createdAt": "2026-09-12T11:54:54.451Z",
+    "updatedAt": "2026-09-12T11:55:00.074Z",
+    "source": "live_support",
+    "branch": "canli_yardim",
+    "branchTitle": "Canlı Danışma & Destek Talebi",
+    "fullName": "Uğur Zaman",
+    "phone": "+90 532 111 22 33",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789214094451",
+        "createdAt": "2026-09-12T11:54:54.451Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI DESTEK MASASI BAŞLADI] Müşteri lisanslı danışman Selin Aydın ile canlı sohbet başlattı."
+      },
+      {
+        "id": "note-1789214094803",
+        "createdAt": "2026-09-12T11:54:54.803Z",
+        "author": "Uğur Zaman (Müşteri - Canlı Destek)",
+        "text": "🚗 Kasko / Trafik Fiyatı"
+      },
+      {
+        "id": "note-1789214096163",
+        "createdAt": "2026-09-12T11:54:56.163Z",
+        "author": "Selin Aydın (Danışman)",
+        "text": "Talebinizi aldım Uğur Zaman Bey/Hanım. Kasko ve Zorunlu Trafik Sigortasında anlaşmalı 20+ şirketin (Anadolu, Allianz, AXA, Sompo, Türkiye Sigorta vb.) en avantajlı fiyatlarını karşılaştırmak için aracınızın plaka ve ruhsat seri numarasını iletebilir misiniz?"
+      },
+      {
+        "id": "note-1789214098733",
+        "createdAt": "2026-09-12T11:54:58.733Z",
+        "author": "Uğur Zaman (Müşteri - Canlı Destek)",
+        "text": "2023 model Megane aracım var, plakam 34 ZMN 01"
+      },
+      {
+        "id": "note-1789214100074",
+        "createdAt": "2026-09-12T11:55:00.074Z",
+        "author": "Selin Aydın (Danışman)",
+        "text": "Telefonla arama talebinizi aldım. Kayıtlı numaranız olan (+90 532 111 22 33) acente çağrı sıramızın en önüne alındı. Danışmanımız santral üzerinden sizi arıyor."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-797798"
+  },
+  {
+    "id": "ZMN-709013",
+    "createdAt": "2026-09-12T11:54:06.811Z",
+    "updatedAt": "2026-09-12T11:54:12.449Z",
+    "source": "live_support",
+    "branch": "canli_yardim",
+    "branchTitle": "Canlı Danışma & Destek Talebi",
+    "fullName": "Uğur Zaman",
+    "phone": "+90 532 111 22 33",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789214046811",
+        "createdAt": "2026-09-12T11:54:06.811Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI DESTEK MASASI BAŞLADI] Müşteri lisanslı danışman Selin Aydın ile canlı sohbet başlattı."
+      },
+      {
+        "id": "note-1789214047181",
+        "createdAt": "2026-09-12T11:54:07.181Z",
+        "author": "Uğur Zaman (Müşteri - Canlı Destek)",
+        "text": "🚗 Kasko / Trafik Fiyatı"
+      },
+      {
+        "id": "note-1789214048529",
+        "createdAt": "2026-09-12T11:54:08.529Z",
+        "author": "Selin Aydın (Danışman)",
+        "text": "Talebinizi aldım Uğur Zaman Bey/Hanım. Kasko ve Zorunlu Trafik Sigortasında anlaşmalı 20+ şirketin (Anadolu, Allianz, AXA, Sompo, Türkiye Sigorta vb.) en avantajlı fiyatlarını karşılaştırmak için aracınızın plaka ve ruhsat seri numarasını iletebilir misiniz?"
+      },
+      {
+        "id": "note-1789214051102",
+        "createdAt": "2026-09-12T11:54:11.102Z",
+        "author": "Uğur Zaman (Müşteri - Canlı Destek)",
+        "text": "2023 model Megane aracım var, plakam 34 ZMN 01"
+      },
+      {
+        "id": "note-1789214052449",
+        "createdAt": "2026-09-12T11:54:12.449Z",
+        "author": "Selin Aydın (Danışman)",
+        "text": "Telefonla arama talebinizi aldım. Kayıtlı numaranız olan (+90 532 111 22 33) acente çağrı sıramızın en önüne alındı. Danışmanımız santral üzerinden sizi arıyor."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-709013"
+  },
+  {
+    "id": "ZMN-469124",
+    "createdAt": "2026-09-12T11:53:18.811Z",
+    "updatedAt": "2026-09-12T11:53:25.324Z",
+    "source": "live_support",
+    "branch": "canli_yardim",
+    "branchTitle": "Canlı Danışma & Destek Talebi",
+    "fullName": "Uğur Zaman",
+    "phone": "+90 532 111 22 33",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789213998811",
+        "createdAt": "2026-09-12T11:53:18.811Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI DESTEK MASASI BAŞLADI] Müşteri lisanslı danışman Selin Aydın ile canlı sohbet başlattı."
+      },
+      {
+        "id": "note-1789213999597",
+        "createdAt": "2026-09-12T11:53:19.597Z",
+        "author": "Uğur Zaman (Müşteri - Canlı Destek)",
+        "text": "🚗 Kasko / Trafik Fiyatı"
+      },
+      {
+        "id": "note-1789214000936",
+        "createdAt": "2026-09-12T11:53:20.936Z",
+        "author": "Selin Aydın (Danışman)",
+        "text": "Talebinizi aldım Uğur Zaman Bey/Hanım. Kasko ve Zorunlu Trafik Sigortasında anlaşmalı 20+ şirketin (Anadolu, Allianz, AXA, Sompo, Türkiye Sigorta vb.) en avantajlı fiyatlarını karşılaştırmak için aracınızın plaka ve ruhsat seri numarasını iletebilir misiniz?"
+      },
+      {
+        "id": "note-1789214003985",
+        "createdAt": "2026-09-12T11:53:23.985Z",
+        "author": "Uğur Zaman (Müşteri - Canlı Destek)",
+        "text": "2023 model Megane aracım var, plakam 34 ZMN 01"
+      },
+      {
+        "id": "note-1789214005324",
+        "createdAt": "2026-09-12T11:53:25.324Z",
+        "author": "Selin Aydın (Danışman)",
+        "text": "Telefonla arama talebinizi aldım. Kayıtlı numaranız olan (+90 532 111 22 33) acente çağrı sıramızın en önüne alındı. Danışmanımız santral üzerinden sizi arıyor."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-469124"
+  },
+  {
+    "id": "ZMN-197456",
+    "createdAt": "2026-09-12T11:48:50.558Z",
+    "updatedAt": "2026-09-12T11:48:50.558Z",
+    "source": "live_support",
+    "branch": "canli_yardim",
+    "branchTitle": "Canlı Danışma & Destek Talebi",
+    "fullName": "Uğur Zaman",
+    "phone": "+90 530 936 77 45",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789213730558",
+        "createdAt": "2026-09-12T11:48:50.558Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI YARDIM MASASI] Müşteri canlı destek danışmanıyla doğrudan görüşme başlattı."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-197456"
+  },
+  {
+    "id": "ZMN-976403",
+    "createdAt": "2026-09-12T11:31:30.232Z",
+    "updatedAt": "2026-09-12T11:31:30.232Z",
+    "source": "live_support",
+    "branch": "canli_yardim",
+    "branchTitle": "Canlı Danışma & Destek Talebi",
+    "fullName": "Uğur Zaman",
+    "phone": "+90 532 123 45 67",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789212690232",
+        "createdAt": "2026-09-12T11:31:30.232Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI YARDIM MASASI] Müşteri canlı destek danışmanıyla doğrudan görüşme başlattı."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-976403"
+  },
+  {
+    "id": "ZMN-820737",
+    "createdAt": "2026-09-12T11:31:10.383Z",
+    "updatedAt": "2026-09-12T11:31:10.383Z",
+    "source": "live_support",
+    "branch": "canli_yardim",
+    "branchTitle": "Canlı Danışma & Destek Talebi",
+    "fullName": "Uğur Zaman",
+    "phone": "+90 532 123 45 67",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789212670383",
+        "createdAt": "2026-09-12T11:31:10.383Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI YARDIM MASASI] Müşteri canlı destek danışmanıyla doğrudan görüşme başlattı."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-820737"
+  },
+  {
+    "id": "ZMN-239852",
+    "createdAt": "2026-09-12T11:27:52.524Z",
+    "updatedAt": "2026-09-12T11:27:52.524Z",
+    "source": "live_support",
+    "branch": "canli_yardim",
+    "branchTitle": "Canlı Danışma & Destek Talebi",
+    "fullName": "Uğur Zaman",
+    "phone": "+90 532 123 45 67",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789212472524",
+        "createdAt": "2026-09-12T11:27:52.524Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI YARDIM MASASI] Müşteri canlı destek danışmanıyla doğrudan görüşme başlattı."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-239852"
+  },
+  {
+    "id": "ZMN-119904",
+    "createdAt": "2026-09-12T11:27:37.253Z",
+    "updatedAt": "2026-09-12T11:27:37.253Z",
+    "source": "live_support",
+    "branch": "canli_yardim",
+    "branchTitle": "Canlı Danışma & Destek Talebi",
+    "fullName": "Uğur Zaman",
+    "phone": "+90 532 123 45 67",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789212457253",
+        "createdAt": "2026-09-12T11:27:37.253Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI YARDIM MASASI] Müşteri canlı destek danışmanıyla doğrudan görüşme başlattı."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-119904"
+  },
+  {
+    "id": "ZMN-489360",
+    "createdAt": "2026-09-12T11:21:43.747Z",
+    "updatedAt": "2026-09-12T11:21:43.747Z",
+    "source": "live_support",
+    "branch": "canli_yardim",
+    "branchTitle": "Canlı Danışma & Destek Talebi",
+    "fullName": "Uğur Zaman",
+    "phone": "+90 532 123 45 67",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789212103747",
+        "createdAt": "2026-09-12T11:21:43.747Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI YARDIM MASASI] Müşteri canlı destek danışmanıyla doğrudan görüşme başlattı."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-489360"
+  },
+  {
+    "id": "ZMN-542774",
+    "createdAt": "2026-09-12T11:20:52.412Z",
+    "updatedAt": "2026-09-12T11:20:52.412Z",
+    "source": "live_support",
+    "branch": "canli_yardim",
+    "branchTitle": "Canlı Danışma & Destek Talebi",
+    "fullName": "Uğur Zaman",
+    "phone": "+90 532 123 45 67",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789212052412",
+        "createdAt": "2026-09-12T11:20:52.412Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI YARDIM MASASI] Müşteri canlı destek danışmanıyla doğrudan görüşme başlattı."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-542774"
+  },
+  {
+    "id": "ZMN-312239",
+    "createdAt": "2026-09-12T11:20:25.334Z",
+    "updatedAt": "2026-09-12T11:20:25.334Z",
+    "source": "live_support",
+    "branch": "canli_yardim",
+    "branchTitle": "Canlı Danışma & Destek Talebi",
+    "fullName": "Uğur Zaman",
+    "phone": "+90 532 123 45 67",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789212025334",
+        "createdAt": "2026-09-12T11:20:25.334Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI YARDIM MASASI] Müşteri canlı destek danışmanıyla doğrudan görüşme başlattı."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-312239"
+  },
+  {
+    "id": "ZMN-146873",
+    "createdAt": "2026-09-12T11:15:09.846Z",
+    "updatedAt": "2026-09-12T11:15:09.846Z",
+    "source": "live_support",
+    "branch": "canli_yardim",
+    "branchTitle": "Canlı Danışma & Destek Talebi",
+    "fullName": "Buse Yıldırım",
+    "phone": "+90 530 999 88 77",
+    "identityNumberMasked": "",
+    "marketingConsent": false,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789211709846",
+        "createdAt": "2026-09-12T11:15:09.846Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI YARDIM MASASI] Müşteri canlı destek danışmanıyla doğrudan görüşme başlattı."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-146873"
+  },
+  {
+    "id": "ZMN-806437",
+    "createdAt": "2026-09-12T11:13:43.938Z",
+    "updatedAt": "2026-09-12T11:13:43.938Z",
+    "source": "live_support",
+    "branch": "kasko",
+    "branchTitle": "Genişletilmiş Kasko",
+    "fullName": "uğur zaman",
+    "phone": "+90 530 936 77 45",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789211623938",
+        "createdAt": "2026-09-12T11:13:43.938Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI YARDIM MASASI] Konu: KASKO. Not: Müşteri danışmanla canlı görüşme başlattı."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-806437"
+  },
+  {
+    "id": "ZMN-978878",
+    "createdAt": "2026-09-12T11:12:46.491Z",
+    "updatedAt": "2026-09-12T11:12:46.491Z",
+    "source": "live_support",
+    "branch": "kasko",
+    "branchTitle": "Genişletilmiş Kasko",
+    "fullName": "Uğur Zaman",
+    "phone": "+90 530 936 77 45",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789211566491",
+        "createdAt": "2026-09-12T11:12:46.491Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI YARDIM MASASI] Konu: KASKO. Not: Müşteri danışmanla canlı görüşme başlattı."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-978878"
+  },
+  {
+    "id": "ZMN-218274",
+    "createdAt": "2026-09-12T11:01:44.751Z",
+    "updatedAt": "2026-09-12T11:01:44.751Z",
+    "source": "live_support",
+    "branch": "kasko",
+    "branchTitle": "Genişletilmiş Kasko",
+    "fullName": "Seda Yılmaz",
+    "phone": "+90 544 111 22 33",
+    "identityNumberMasked": "",
+    "marketingConsent": false,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789210904751",
+        "createdAt": "2026-09-12T11:01:44.751Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI YARDIM MASASI] Konu: KASKO. Not: Müşteri danışmanla canlı görüşme başlattı."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-218274"
+  },
+  {
+    "id": "ZMN-403712",
+    "createdAt": "2026-09-12T11:01:42.805Z",
+    "updatedAt": "2026-09-12T11:01:42.805Z",
+    "source": "live_support",
+    "branch": "tss",
+    "branchTitle": "Tamamlayıcı Sağlık Sigortası (TSS)",
+    "fullName": "Dr. Emre Demir",
+    "phone": "+90 532 987 65 43",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789210902805",
+        "createdAt": "2026-09-12T11:01:42.805Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI YARDIM MASASI] Konu: TSS. Not: Ailem için tamamlayıcı sağlık sigortası teklifi almak istiyorum, canlı danışmanla görüşebilir miyiz?"
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-403712"
+  },
+  {
+    "id": "ZMN-248086",
+    "createdAt": "2026-09-12T11:00:22.603Z",
+    "updatedAt": "2026-09-12T11:00:22.603Z",
+    "source": "live_support",
+    "branch": "tss",
+    "branchTitle": "Tamamlayıcı Sağlık Sigortası (TSS)",
+    "fullName": "Dr. Emre Demir",
+    "phone": "+90 532 987 65 43",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789210822604",
+        "createdAt": "2026-09-12T11:00:22.603Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI YARDIM MASASI] Konu: TSS. Not: Ailem için tamamlayıcı sağlık sigortası teklifi almak istiyorum, canlı danışmanla görüşebilir miyiz?"
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-248086"
+  },
+  {
+    "id": "ZMN-823883",
+    "createdAt": "2026-09-12T10:59:49.141Z",
+    "updatedAt": "2026-09-12T10:59:49.141Z",
+    "source": "live_support",
+    "branch": "kasko",
+    "branchTitle": "Genişletilmiş Kasko",
+    "fullName": "Seda Yılmaz",
+    "phone": "+90 544 111 22 33",
+    "identityNumberMasked": "",
+    "marketingConsent": false,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789210789142",
+        "createdAt": "2026-09-12T10:59:49.141Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI YARDIM MASASI] Konu: KASKO. Not: Müşteri danışmanla canlı görüşme başlattı."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-823883"
+  },
+  {
+    "id": "ZMN-339756",
+    "createdAt": "2026-09-12T10:59:48.098Z",
+    "updatedAt": "2026-09-12T10:59:48.098Z",
+    "source": "live_support",
+    "branch": "kasko",
+    "branchTitle": "Genişletilmiş Kasko",
+    "fullName": "Dr. Emre Demir",
+    "phone": "+90 532 987 65 43",
+    "identityNumberMasked": "",
+    "marketingConsent": false,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789210788098",
+        "createdAt": "2026-09-12T10:59:48.098Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI YARDIM MASASI] Konu: KASKO. Not: Müşteri danışmanla canlı görüşme başlattı."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-339756"
+  },
+  {
+    "id": "ZMN-557445",
+    "createdAt": "2026-09-12T10:59:11.596Z",
+    "updatedAt": "2026-09-12T10:59:11.596Z",
+    "source": "live_support",
+    "branch": "kasko",
+    "branchTitle": "Genişletilmiş Kasko",
+    "fullName": "Seda Yılmaz",
+    "phone": "+90 544 111 22 33",
+    "identityNumberMasked": "",
+    "marketingConsent": false,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789210751596",
+        "createdAt": "2026-09-12T10:59:11.596Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI YARDIM MASASI] Konu: KASKO. Not: Müşteri danışmanla canlı görüşme başlattı."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-557445"
+  },
+  {
+    "id": "ZMN-829318",
+    "createdAt": "2026-09-12T10:59:10.333Z",
+    "updatedAt": "2026-09-12T10:59:10.333Z",
+    "source": "live_support",
+    "branch": "tss",
+    "branchTitle": "Tamamlayıcı Sağlık Sigortası (TSS)",
+    "fullName": "Dr. Emre Demir",
+    "phone": "+90 532 987 65 43",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789210750333",
+        "createdAt": "2026-09-12T10:59:10.333Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI YARDIM MASASI] Konu: TSS. Not: Ailem için tamamlayıcı sağlık sigortası teklifi almak istiyorum, canlı danışmanla görüşebilir miyiz?"
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-829318"
+  },
+  {
+    "id": "ZMN-296276",
+    "createdAt": "2026-09-12T10:58:01.133Z",
+    "updatedAt": "2026-09-12T10:58:01.133Z",
+    "source": "live_support",
+    "branch": "tss",
+    "branchTitle": "Tamamlayıcı Sağlık Sigortası (TSS)",
+    "fullName": "Dr. Emre Demir",
+    "phone": "+90 532 987 65 43",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789210681133",
+        "createdAt": "2026-09-12T10:58:01.133Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI YARDIM MASASI] Konu: TSS. Not: Ailem için tamamlayıcı sağlık sigortası teklifi almak istiyorum, canlı danışmanla görüşebilir miyiz?"
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-296276"
+  },
+  {
+    "id": "ZMN-796127",
+    "createdAt": "2026-09-12T10:57:10.594Z",
+    "updatedAt": "2026-09-12T10:57:10.594Z",
+    "source": "live_support",
+    "branch": "tss",
+    "branchTitle": "Tamamlayıcı Sağlık Sigortası (TSS)",
+    "fullName": "Test Name",
+    "phone": "+90 532 123 45 67",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789210630594",
+        "createdAt": "2026-09-12T10:57:10.594Z",
+        "author": "Sistem",
+        "text": "Web Canlı Yardım masasında yeni danışman görüşmesi başlatıldı."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-796127"
+  },
+  {
+    "id": "ZMN-465230",
+    "createdAt": "2026-09-12T10:56:00.658Z",
+    "updatedAt": "2026-09-12T10:56:00.658Z",
+    "source": "live_support",
+    "branch": "tss",
+    "branchTitle": "Tamamlayıcı Sağlık Sigortası (TSS)",
+    "fullName": "Dr. Emre Demir",
+    "phone": "+90 532 987 65 43",
+    "identityNumberMasked": "",
+    "marketingConsent": true,
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789210560658",
+        "createdAt": "2026-09-12T10:56:00.658Z",
+        "author": "Canlı Yardım Talebi",
+        "text": "[CANLI YARDIM MASASI] Konu: TSS. Not: Ailem için tamamlayıcı sağlık sigortası teklifi almak istiyorum, canlı danışmanla görüşebilir miyiz?"
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-465230"
+  },
+  {
+    "id": "ZMN-849201",
+    "createdAt": "2026-09-11T22:15:30.000Z",
+    "updatedAt": "2026-09-11T21:59:13.167Z",
+    "source": "hero_wheel_callback",
+    "branch": "kasko",
+    "branchTitle": "Genişletilmiş Kasko",
+    "fullName": "Ahmet Kaan S.",
+    "phone": "+90 532 456 78 90",
+    "email": "ahmet.kaan@gmail.com",
+    "identityNumberMasked": "284*****12",
+    "birthDate": "14/05/1988",
+    "plateNumber": "34 ZMN 01",
+    "hasPlate": "yes",
+    "city": "İstanbul",
+    "status": "unreachable",
+    "priority": "urgent",
+    "assignedAgent": "Selin Aydın",
+    "notes": [
+      {
+        "id": "note-1",
+        "createdAt": "2026-09-11T22:16:00.000Z",
+        "author": "Sistem",
+        "text": "Web sitesi ana sayfa döner çarkından acil geri arama talebi oluşturuldu."
+      },
+      {
+        "id": "note-1789156245844",
+        "createdAt": "2026-09-11T19:50:45.844Z",
+        "author": "Yönetici",
+        "text": "Müşteri ile irtibata geçildi, 30+ şirketten teklif toplanıyor."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-849201"
+  },
+  {
+    "id": "ZMN-849185",
+    "createdAt": "2026-09-11T21:48:10.000Z",
+    "updatedAt": "2026-09-11T21:51:57.109Z",
+    "source": "product_lead_form",
+    "branch": "tss",
+    "branchTitle": "Tamamlayıcı Sağlık Sigortası (TSS)",
+    "fullName": "Zeynep Elif D.",
+    "phone": "+90 544 321 09 87",
+    "email": "zeynep.demir@outlook.com",
+    "identityNumberMasked": "193*****44",
+    "birthDate": "22/09/1994",
+    "healthCoverage": "family",
+    "city": "Ankara",
+    "status": "unreachable",
+    "priority": "high",
+    "assignedAgent": "Burak Çelik",
+    "notes": [
+      {
+        "id": "note-2",
+        "createdAt": "2026-09-11T22:00:15.000Z",
+        "author": "Burak Çelik",
+        "text": "Müşteri arandı, hatta meşgule attı. 15 dakika sonra tekrar aranacak. Kendisi ve 1 çocuğu için teklif istedi."
+      }
+    ],
+    "callCount": 1,
+    "lastCalledAt": "2026-09-11T22:00:15.000Z",
+    "consentId": "KVKK-ZMN-849185"
+  },
+  {
+    "id": "ZMN-849140",
+    "createdAt": "2026-09-11T20:30:00.000Z",
+    "updatedAt": "2026-09-11T21:15:00.000Z",
+    "source": "showcase_callback",
+    "branch": "trafik",
+    "branchTitle": "Zorunlu Trafik Sigortası",
+    "fullName": "Murat Erdem",
+    "phone": "+90 555 876 54 32",
+    "email": "murat.erdem@yandex.com",
+    "identityNumberMasked": "482*****76",
+    "birthDate": "03/11/1982",
+    "plateNumber": "06 ZMN 99",
+    "hasPlate": "yes",
+    "city": "Ankara",
+    "status": "offer_prepared",
+    "priority": "normal",
+    "assignedAgent": "Selin Aydın",
+    "notes": [
+      {
+        "id": "note-3",
+        "createdAt": "2026-09-11T20:45:00.000Z",
+        "author": "Selin Aydın",
+        "text": "Allianz (4.850 TL) ve Türkiye Sigorta (4.620 TL) tavan fiyat karşılaştırması WhatsApp üzerinden iletildi. Onay bekleniyor."
+      }
+    ],
+    "callCount": 1,
+    "lastCalledAt": "2026-09-11T20:42:00.000Z",
+    "consentId": "KVKK-ZMN-849140"
+  },
+  {
+    "id": "ZMN-422831",
+    "createdAt": "2026-09-11T19:48:58.986Z",
+    "updatedAt": "2026-09-11T19:48:58.986Z",
+    "source": "hero_wheel_callback",
+    "branch": "kasko",
+    "branchTitle": "Genişletilmiş Kasko",
+    "fullName": "Dr. Zeynep Kaya (Canlı Test Müşterisi)",
+    "phone": "+90 532 999 88 77",
+    "email": "zeynep.kaya@zmnsigorta.com",
+    "identityNumberMasked": "458*****52",
+    "birthDate": "12/08/1988",
+    "plateNumber": "34 ZMN 99",
+    "hasPlate": "yes",
+    "city": "İstanbul / Kadıköy",
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789156138986",
+        "createdAt": "2026-09-11T19:48:58.986Z",
+        "author": "Sistem",
+        "text": "Web sitesinden yeni arama ve teklif talebi oluşturuldu."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-422831"
+  },
+  {
+    "id": "ZMN-117697",
+    "createdAt": "2026-09-11T19:46:09.472Z",
+    "updatedAt": "2026-09-11T19:46:09.472Z",
+    "source": "hero_wheel_callback",
+    "branch": "kasko",
+    "branchTitle": "Genişletilmiş Kasko",
+    "fullName": "Test Müşteri",
+    "phone": "+90 532 999 88 77",
+    "identityNumberMasked": "123*****01",
+    "plateNumber": "34 TEST 99",
+    "hasPlate": "yes",
+    "status": "new",
+    "priority": "urgent",
+    "assignedAgent": "Nöbetçi Acente Danışmanı",
+    "notes": [
+      {
+        "id": "note-1789155969472",
+        "createdAt": "2026-09-11T19:46:09.472Z",
+        "author": "Sistem",
+        "text": "Web sitesinden yeni arama ve teklif talebi oluşturuldu."
+      }
+    ],
+    "callCount": 0,
+    "consentId": "KVKK-ZMN-117697"
+  },
+  {
+    "id": "ZMN-849090",
+    "createdAt": "2026-09-11T18:12:00.000Z",
+    "updatedAt": "2026-09-11T19:30:00.000Z",
+    "source": "product_lead_form",
+    "branch": "kasko",
+    "branchTitle": "Genişletilmiş Kasko (TOGG T10X)",
+    "fullName": "Emre Can Yılmaz",
+    "phone": "+90 533 111 22 33",
+    "email": "emrecan@bilisim.com.tr",
+    "identityNumberMasked": "571*****08",
+    "birthDate": "19/08/1990",
+    "plateNumber": "34 TOGG 2024",
+    "hasPlate": "yes",
+    "city": "İstanbul",
+    "status": "policy_sold",
+    "priority": "urgent",
+    "assignedAgent": "Mehmet Karaca",
+    "notes": [
+      {
+        "id": "note-4",
+        "createdAt": "2026-09-11T19:25:00.000Z",
+        "author": "Mehmet Karaca",
+        "text": "Poliçe düzenlendi: Allianz Kapsamlı Elektrikli Araç Kaskosu (Poliçe No: 310894210). Prim: 18.450 TL / 9 Taksit. SBM kaydı onaylandı."
+      }
+    ],
+    "callCount": 2,
+    "lastCalledAt": "2026-09-11T19:20:00.000Z",
+    "consentId": "KVKK-ZMN-849090"
+  },
+  {
+    "id": "ZMN-849012",
+    "createdAt": "2026-09-11T16:05:00.000Z",
+    "updatedAt": "2026-09-11T17:10:00.000Z",
+    "source": "product_lead_form",
+    "branch": "dask",
+    "branchTitle": "DASK Zorunlu Deprem Sigortası",
+    "fullName": "Fatma Güneş",
+    "phone": "+90 505 999 88 77",
+    "email": "fatma.gunes@gmail.com",
+    "identityNumberMasked": "319*****62",
+    "birthDate": "08/02/1975",
+    "daskMethod": "uavt",
+    "uavtCode": "1298450123",
+    "city": "İzmir",
+    "status": "policy_sold",
+    "priority": "normal",
+    "assignedAgent": "Burak Çelik",
+    "notes": [
+      {
+        "id": "note-5",
+        "createdAt": "2026-09-11T17:05:00.000Z",
+        "author": "Burak Çelik",
+        "text": "DASK poliçesi kesildi. Prim: 940 TL. e-Devlet ve tapu entegrasyonu tamamlandı."
+      }
+    ],
+    "callCount": 1,
+    "lastCalledAt": "2026-09-11T16:45:00.000Z",
+    "consentId": "KVKK-ZMN-849012"
+  },
+  {
+    "id": "ZMN-848980",
+    "createdAt": "2026-09-11T14:20:00.000Z",
+    "updatedAt": "2026-09-11T15:00:00.000Z",
+    "source": "quick_quote_modal",
+    "branch": "bes",
+    "branchTitle": "Bireysel Emeklilik (BES %30 Devlet Katkısı)",
+    "fullName": "Serkan Özkan",
+    "phone": "+90 530 444 33 22",
+    "email": "serkan@ozkan.me",
+    "identityNumberMasked": "602*****90",
+    "birthDate": "12/12/1992",
+    "city": "Bursa",
+    "status": "unreachable",
+    "priority": "normal",
+    "assignedAgent": "Selin Aydın",
+    "notes": [
+      {
+        "id": "note-6",
+        "createdAt": "2026-09-11T14:55:00.000Z",
+        "author": "Selin Aydın",
+        "text": "3 kez arandı, telefon kapalı. SMS ile teklif linki gönderildi."
+      }
+    ],
+    "callCount": 3,
+    "lastCalledAt": "2026-09-11T14:50:00.000Z",
+    "consentId": "KVKK-ZMN-848980"
+  }
+]

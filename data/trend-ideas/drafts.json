@@ -1,0 +1,177 @@
+[
+  {
+    "id": "robotik-bahce-otonom-peyzaj",
+    "monthEdition": "Aralık 2026 Taslak",
+    "isFeaturedThisMonth": false,
+    "title": "Robotik Çim Biçme & Otonom Bahçe Bakım Filosu",
+    "tagline": "Almanya ve Hollanda'da popülerleşen; müstakil sitelere RTK-GPS otonom robot filosuyla periyodik bahçe bakım aboneliği.",
+    "imageUrl": "https://images.unsplash.com/photo-1558904541-efa8c4a08931?auto=format&fit=crop&w=1200&q=80",
+    "category": "Akıllı Teknoloji & Enerji",
+    "businessModelBadge": "Abonelik & Hizmet",
+    "capitalRange": "120.000 - 180.000 ₺",
+    "profitMarginBadge": "%65 Net Marj",
+    "sourceRegion": "Almanya / Hollanda",
+    "financials": {
+      "minCapital": 140000,
+      "monthlyAvgRevenue": 115000,
+      "monthlyNetProfit": 75000,
+      "paybackPeriodMonths": 2,
+      "grossMarginPercent": 65
+    },
+    "marketReality": {
+      "whyItWorks": "Müstakil villa sitelerinde bahçıvan maliyeti ve personel temini zorluğu yaşanıyor. 4 adet otonom GPS'li robotla 30 villanın haftalık bakımı sıfır yakıt maliyetiyle yönetilebiliyor.",
+      "idealLocationProfile": "Bodrum, Çeşme, Göktürk, Çayyolu, Urla gibi villa ve müstakil site yoğunluklu bölgeler.",
+      "targetCustomer": "Müstakil ev sahipleri, site yönetimleri ve butik oteller.",
+      "firstMonthTractionPlan": "2 pilot villa sitesiyle sezonluk bakım anlaşması imzalanması, drone ile bahçe sınır haritalandırması."
+    },
+    "setupProfile": {
+      "minimumSpaceM2": 15,
+      "requiredStaffCount": 1,
+      "coreEquipments": [
+        "2-4 Adet Kablosuz RTK-GPS Robot Çim Biçme Makinesi",
+        "Servis Aracı",
+        "Kenar Düzeltme & Havalandırma Ekipmanları"
+      ]
+    }
+  },
+  {
+    "id": "dongusel-moda-kiralama-studyo",
+    "monthEdition": "Aralık 2026 Taslak",
+    "isFeaturedThisMonth": false,
+    "title": "Lüks & Özel Gün Kıyafet Kiralama ve Dolaşım Stüdyosu",
+    "tagline": "Kopenhag ve Paris'te hızla büyüyen 'Circular Wardrobe' modeli; gardıroptaki lüks parçaları komisyonla kiralama ağı.",
+    "imageUrl": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80",
+    "category": "Zanaat & Hatıra",
+    "businessModelBadge": "Döngüsel Ekonomi",
+    "capitalRange": "90.000 - 150.000 ₺",
+    "profitMarginBadge": "%58 Net Marj",
+    "sourceRegion": "Fransa / Danimarka",
+    "financials": {
+      "minCapital": 95000,
+      "monthlyAvgRevenue": 130000,
+      "monthlyNetProfit": 75000,
+      "paybackPeriodMonths": 2,
+      "grossMarginPercent": 58
+    },
+    "marketReality": {
+      "whyItWorks": "Düğün, mezuniyet ve kurumsal davetler için tek seferlik lüks kıyafet satın alma maliyeti fırladı. Tüketici satın almak yerine 3 günlük kiralama ve sigorta paketine yöneliyor.",
+      "idealLocationProfile": "Nişantaşı, Kadıköy Bağdat Caddesi, Alsancak veya online kurye teslimatlı stüdyo.",
+      "targetCustomer": "20-45 yaş arası davet katılımcıları, mezunlar ve sosyal medya içerik üreticileri.",
+      "firstMonthTractionPlan": "İlk 50 premium abiye ve takımı konsinye usulü gardırop sahiplerinden toplayıp profesyonel kuru temizleme ve çekimle vitrine çıkarma."
+    },
+    "setupProfile": {
+      "minimumSpaceM2": 30,
+      "requiredStaffCount": 2,
+      "coreEquipments": [
+        "Buharlı Ütü İstasyonu",
+        "Ozon Dezenfeksiyon Kabini",
+        "Online Rezervasyon ve Depozito Yazılımı"
+      ]
+    }
+  },
+  {
+    "id": "akustik-kapsul-ofis-kabini",
+    "monthEdition": "Aralık 2026 Taslak",
+    "isFeaturedThisMonth": false,
+    "title": "Ortak Alanlar İçin Modüler Akustik Odak Kabinleri",
+    "tagline": "Londra ve Zürih'te coworking ve kafe trendi; sessiz telefon görüşmesi ve odaklanma için ses yalıtımlı modüler kabin kiralama.",
+    "imageUrl": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+    "category": "Dijital Hizmet & Gastronomi",
+    "businessModelBadge": "Donanım & Kiralama",
+    "capitalRange": "160.000 - 240.000 ₺",
+    "profitMarginBadge": "%60 Net Marj",
+    "sourceRegion": "İngiltere / İsviçre",
+    "financials": {
+      "minCapital": 180000,
+      "monthlyAvgRevenue": 145000,
+      "monthlyNetProfit": 88000,
+      "paybackPeriodMonths": 3,
+      "grossMarginPercent": 60
+    },
+    "marketReality": {
+      "whyItWorks": "Açık ofislerde ve ortak çalışma alanlarında gizli müşteri toplantısı veya video mülakat yapmak gürültüden imkansız. Modüler akustik pod'lar aylık kiralama modeliyle yüksek talep görüyor.",
+      "idealLocationProfile": "Levent, Maslak, Ataşehir, Ümraniye finans merkezi ve teknoparklar.",
+      "targetCustomer": "KOBİ'ler, teknoloji girişimleri, serbest çalışanlar ve avukatlık büroları.",
+      "firstMonthTractionPlan": "3 yerel üreticiden demonte akustik kabin tedarik protokolü, 5 yazılım şirketine 15 günlük ücretsiz deneme kurulumu."
+    },
+    "setupProfile": {
+      "minimumSpaceM2": 20,
+      "requiredStaffCount": 1,
+      "coreEquipments": [
+        "Modüler Ses Yalıtım Panelleri",
+        "Havalandırma & LED Aydınlatma Kiti",
+        "Rezervasyon Donanımı"
+      ]
+    }
+  },
+  {
+    "id": "otonom-temizlik-robot-filo",
+    "monthEdition": "Aralık 2026 Taslak",
+    "isFeaturedThisMonth": false,
+    "title": "Ticari Alanlar İçin Gece Otonom Zemin Temizleme Filosu",
+    "tagline": "İsveç ve Norveç AVM & hastane modeli; insansız lidar robot filosuyla mesai dışı zemin sterilizasyon hizmeti.",
+    "imageUrl": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
+    "category": "Akıllı Teknoloji & Enerji",
+    "businessModelBadge": "B2B Gece Hizmeti",
+    "capitalRange": "150.000 - 220.000 ₺",
+    "profitMarginBadge": "%68 Net Marj",
+    "sourceRegion": "İsveç / Norveç",
+    "financials": {
+      "minCapital": 165000,
+      "monthlyAvgRevenue": 140000,
+      "monthlyNetProfit": 95000,
+      "paybackPeriodMonths": 2,
+      "grossMarginPercent": 68
+    },
+    "marketReality": {
+      "whyItWorks": "Büyük süpermarket, spor salonu ve plazalarda gece temizlik personeli bulmak güç ve vardiya maliyeti yüksek. 2 robotla 4 bin m2 alan 3 saatte temizlenip dijital rapor sunuluyor.",
+      "idealLocationProfile": "Zincir marketler, havalimanı depoları, özel poliklinikler ve showroomlar.",
+      "targetCustomer": "Tesis yönetim şirketleri, AVM yönetimleri ve özel okullar.",
+      "firstMonthTractionPlan": "3 kurumsal tesis yönetim şirketiyle demo temizlik ve aylık periyodik sözleşme görüşmesi."
+    },
+    "setupProfile": {
+      "minimumSpaceM2": 20,
+      "requiredStaffCount": 1,
+      "coreEquipments": [
+        "2 Adet Endüstriyel Otonom Lidar Zemin Robotu",
+        "Hızlı Şarj & Deşarj İstasyonu",
+        "Servis Minibüsü"
+      ]
+    }
+  },
+  {
+    "id": "kahve-posasi-biyomalzeme",
+    "monthEdition": "Aralık 2026 Taslak",
+    "isFeaturedThisMonth": false,
+    "title": "Kafelerden Kahve Posası Toplama & Biyokompozit Ürün Üretimi",
+    "tagline": "Berlin ve Milano kafelerinde yükselen yeşil döngü; atık kahve posalarını koku emici briket ve saksıya dönüştürme.",
+    "imageUrl": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1200&q=80",
+    "category": "Lojistik & Yeşil Enerji",
+    "businessModelBadge": "Sıfır Atık Üretim",
+    "capitalRange": "70.000 - 110.000 ₺",
+    "profitMarginBadge": "%74 Net Marj",
+    "sourceRegion": "Almanya / İtalya",
+    "financials": {
+      "minCapital": 75000,
+      "monthlyAvgRevenue": 85000,
+      "monthlyNetProfit": 55000,
+      "paybackPeriodMonths": 2,
+      "grossMarginPercent": 74
+    },
+    "marketReality": {
+      "whyItWorks": "3. nesil kahveciler günde onlarca kilo organik posayı çöpe atıyor. Bedelsiz toplanan posa kurutulup doğal reçineyle preslenerek organik bahçe ürünleri ve şömine peleti haline getiriliyor.",
+      "idealLocationProfile": "Kadıköy Moda, Karaköy, Beşiktaş veya Alsancak gibi 3. nesil kafe yoğun lokasyonlar.",
+      "targetCustomer": "Ekolojik ürün meraklıları, peyzajcılar ve kafeler (kendi atıklarından yapılan bardak altlıklarını satın alırlar).",
+      "firstMonthTractionPlan": "Bölgedeki 15 kafe ile ücretsiz posa alım anlaşması ve ilk 500 adet prototip ürün üretimi."
+    },
+    "setupProfile": {
+      "minimumSpaceM2": 25,
+      "requiredStaffCount": 1,
+      "coreEquipments": [
+        "Düşük Isılı Kurutma Fırını",
+        "Masaüstü Hidrolik Pres & Kalıp Seti",
+        "Elektrikli Kargo Bisikleti"
+      ]
+    }
+  }
+]

@@ -147,7 +147,7 @@ describe('AccountService auth/profile hardening', () => {
     expect(rows.map((r) => r.action).sort()).toEqual(['login', 'logout']);
   });
 
-  it('legal gate still records USER_TERMS_V1 / PRIVACY_V1 / KVKK_V1 / COOKIE_V1', async () => {
+  it('legal gate still records active versions', async () => {
     const { service } = createService();
     const userId = ids.user('a0000001-0001-4000-8000-000000000009');
     const consent = await service.recordLegalAcceptance({
@@ -161,10 +161,10 @@ describe('AccountService auth/profile hardening', () => {
       kvkkAckVersion: LEGAL_DOCUMENT_VERSIONS.kvkk_clarification.version,
       cookiesVersion: LEGAL_DOCUMENT_VERSIONS.cookie_policy.version,
     });
-    expect(consent.termsVersion).toBe('USER_TERMS_V1');
-    expect(consent.privacyVersion).toBe('PRIVACY_V1');
-    expect(consent.kvkkAckVersion).toBe('KVKK_V1');
-    expect(consent.cookiesVersion).toBe('COOKIE_V1');
+    expect(consent.termsVersion).toBe(LEGAL_DOCUMENT_VERSIONS.user_terms.version);
+    expect(consent.privacyVersion).toBe(LEGAL_DOCUMENT_VERSIONS.privacy.version);
+    expect(consent.kvkkAckVersion).toBe(LEGAL_DOCUMENT_VERSIONS.kvkk_clarification.version);
+    expect(consent.cookiesVersion).toBe(LEGAL_DOCUMENT_VERSIONS.cookie_policy.version);
   });
 
   it('creates profile + settings on new signup', async () => {

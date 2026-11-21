@@ -117,17 +117,17 @@ export function Header() {
           : 'border-slate-200/80 dark:border-zinc-800/80'
       )}
     >
-      <div className="relative mx-auto flex h-[var(--gc-header-height)] max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto flex h-[var(--gc-header-height)] max-w-[1440px] items-center justify-between gap-1.5 sm:gap-2 lg:gap-3 xl:gap-4 px-3.5 sm:px-5 lg:px-5 xl:px-8">
         {/* Sol: Logo */}
-        <div className="flex items-center">
+        <div className="flex shrink-0 items-center">
           <SiteLogo className="shrink-0 relative z-20" />
         </div>
 
         {/* ========================================================================= */}
-        {/* ORTA MENÜ ELEMANLARI (TAM ORTALANMIŞ DESKTOP NAV)                         */}
+        {/* ORTA MENÜ ELEMANLARI (HİZALANMIŞ AKIŞKAN DESKTOP NAV)                    */}
         {/* ========================================================================= */}
         <nav
-          className="hidden lg:flex items-center gap-1.5 text-[13px] font-bold text-slate-700 dark:text-zinc-200 absolute left-1/2 -translate-x-1/2 z-20"
+          className="hidden lg:flex items-center justify-center gap-0.5 xl:gap-1.5 2xl:gap-2 text-[11.5px] xl:text-xs 2xl:text-[13px] font-bold text-slate-700 dark:text-zinc-200 flex-1 min-w-0 z-20 relative mx-1 xl:mx-auto"
           onMouseLeave={handleMouseLeave}
         >
           {/* 1. İLANLARI KEŞFET */}
@@ -139,17 +139,20 @@ export function Header() {
               type="button"
               onClick={() => setActiveDropdown(activeDropdown === 'discover' ? null : 'discover')}
               className={cn(
-                'px-3.5 py-1.5 rounded-full transition-all duration-150 flex items-center gap-1.5 cursor-pointer select-none',
+                'px-2 xl:px-2.5 2xl:px-3.5 py-1.5 rounded-full transition-all duration-150 flex items-center gap-1 xl:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0',
                 activeDropdown === 'discover'
                   ? 'bg-slate-100 dark:bg-zinc-800 text-slate-950 dark:text-white'
                   : 'hover:bg-slate-100/80 dark:hover:bg-zinc-800/60 hover:text-slate-950 dark:hover:text-white'
               )}
             >
-              <Compass className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              <span>İlanları Keşfet</span>
+              <Compass className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <span>
+                <span className="hidden xl:inline">İlanları </span>
+                <span>Keşfet</span>
+              </span>
               <ChevronDown
                 className={cn(
-                  'w-3.5 h-3.5 text-slate-400 transition-transform duration-200',
+                  'w-3 h-3 text-slate-400 transition-transform duration-200 shrink-0',
                   activeDropdown === 'discover' && 'rotate-180 text-slate-700 dark:text-zinc-200'
                 )}
               />
@@ -165,7 +168,7 @@ export function Header() {
               type="button"
               onClick={() => setActiveDropdown(activeDropdown === 'marketplace' ? null : 'marketplace')}
               className={cn(
-                'px-3.5 py-1.5 rounded-full transition-all duration-150 flex items-center gap-1 cursor-pointer select-none',
+                'px-2 xl:px-2.5 2xl:px-3.5 py-1.5 rounded-full transition-all duration-150 flex items-center gap-1 xl:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0',
                 activeDropdown === 'marketplace'
                   ? 'bg-slate-100 dark:bg-zinc-800 text-slate-950 dark:text-white'
                   : 'hover:bg-slate-100/80 dark:hover:bg-zinc-800/60 hover:text-slate-950 dark:hover:text-white'
@@ -174,7 +177,7 @@ export function Header() {
               <span>İş Fırsatları</span>
               <ChevronDown
                 className={cn(
-                  'w-3.5 h-3.5 text-slate-400 transition-transform duration-200',
+                  'w-3 h-3 text-slate-400 transition-transform duration-200 shrink-0',
                   activeDropdown === 'marketplace' && 'rotate-180 text-slate-700 dark:text-zinc-200'
                 )}
               />
@@ -190,17 +193,17 @@ export function Header() {
               type="button"
               onClick={() => setActiveDropdown(activeDropdown === 'ideas' ? null : 'ideas')}
               className={cn(
-                'px-3.5 py-1.5 rounded-full transition-all duration-150 flex items-center gap-1 cursor-pointer select-none',
+                'px-2 xl:px-2.5 2xl:px-3.5 py-1.5 rounded-full transition-all duration-150 flex items-center gap-1 xl:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0',
                 activeDropdown === 'ideas'
                   ? 'bg-slate-100 dark:bg-zinc-800 text-slate-950 dark:text-white'
                   : 'hover:bg-slate-100/80 dark:hover:bg-zinc-800/60 hover:text-slate-950 dark:hover:text-white'
               )}
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
               <span>İş Fikirleri</span>
               <ChevronDown
                 className={cn(
-                  'w-3.5 h-3.5 text-slate-400 transition-transform duration-200',
+                  'w-3 h-3 text-slate-400 transition-transform duration-200 shrink-0',
                   activeDropdown === 'ideas' && 'rotate-180 text-slate-700 dark:text-zinc-200'
                 )}
               />
@@ -216,17 +219,20 @@ export function Header() {
               type="button"
               onClick={() => setActiveDropdown(activeDropdown === 'ai-tools' ? null : 'ai-tools')}
               className={cn(
-                'px-3.5 py-1.5 rounded-full transition-all duration-150 flex items-center gap-1 cursor-pointer select-none',
+                'px-2 xl:px-2.5 2xl:px-3.5 py-1.5 rounded-full transition-all duration-150 flex items-center gap-1 xl:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0',
                 activeDropdown === 'ai-tools'
                   ? 'bg-slate-100 dark:bg-zinc-800 text-slate-950 dark:text-white'
                   : 'hover:bg-slate-100/80 dark:hover:bg-zinc-800/60 hover:text-slate-950 dark:hover:text-white'
               )}
             >
-              <Zap className="w-3.5 h-3.5 text-indigo-500 fill-indigo-500" />
-              <span>Girişim İş Radarı</span>
+              <Zap className="w-3.5 h-3.5 text-indigo-500 fill-indigo-500 shrink-0" />
+              <span>
+                <span className="hidden 2xl:inline">Girişim </span>
+                <span>İş Radarı</span>
+              </span>
               <ChevronDown
                 className={cn(
-                  'w-3.5 h-3.5 text-slate-400 transition-transform duration-200',
+                  'w-3 h-3 text-slate-400 transition-transform duration-200 shrink-0',
                   activeDropdown === 'ai-tools' && 'rotate-180 text-slate-700 dark:text-zinc-200'
                 )}
               />
@@ -469,7 +475,7 @@ export function Header() {
                         Aday & Yetenek Havuzu
                       </span>
                       <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                        Doğrulanmış uzman & yönetici CV'leri
+                        Doğrulanmış uzman & yönetici CV&apos;leri
                       </span>
                     </div>
                   </Link>
@@ -492,23 +498,6 @@ export function Header() {
                       </span>
                       <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
                         2026 popüler iş modelleri & analizler
-                      </span>
-                    </div>
-                  </Link>
-
-                  <Link
-                    href="/fikrim-var"
-                    className="p-2.5 rounded-2xl hover:bg-emerald-500/10 border border-transparent hover:border-emerald-500/20 transition-all flex items-start gap-2.5 group"
-                  >
-                    <span className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shrink-0 group-hover:scale-105 transition-transform">
-                      <Rocket className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-tight">
-                        &quot;Fikrim Var, Bütçem Yok&quot;
-                      </span>
-                      <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                        5 adımda modelle, sermayesiz başla
                       </span>
                     </div>
                   </Link>
@@ -628,16 +617,16 @@ export function Header() {
         {/* ========================================================================= */}
         {/* SAĞ ALAN: BİLDİRİM, PROFİL, TEMA VE İLAN VER BUTONU                       */}
         {/* ========================================================================= */}
-        <div className="relative z-20 flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="relative z-20 flex shrink-0 items-center gap-1 sm:gap-1.5 xl:gap-2">
           <MarketplaceNotificationsBell />
 
           <AuthMenu />
 
-          <ThemeToggle className="hidden h-9 w-9 sm:inline-flex rounded-full" />
+          <ThemeToggle className="hidden sm:inline-flex lg:hidden xl:inline-flex h-9 w-9 rounded-full" />
 
           <Button
             size="sm"
-            className="hidden sm:inline-flex h-9 rounded-full bg-gradient-to-r from-emerald-500 to-[#00A86B] hover:from-emerald-600 hover:to-[#00925D] px-4.5 text-xs font-black text-white shadow-sm shadow-emerald-500/25 hover:shadow-md hover:shadow-emerald-500/35 hover:scale-[1.02] active:scale-[0.98] transition-all"
+            className="hidden sm:inline-flex h-8.5 xl:h-9 rounded-full bg-gradient-to-r from-emerald-500 to-[#00A86B] hover:from-emerald-600 hover:to-[#00925D] px-3 xl:px-4 text-xs font-black text-white shadow-sm shadow-emerald-500/25 hover:shadow-md hover:shadow-emerald-500/35 hover:scale-[1.02] active:scale-[0.98] transition-all whitespace-nowrap"
             asChild
           >
             <Link href="/ilan/olustur">
@@ -815,17 +804,6 @@ export function Header() {
                   <span>Trend & Yeni İş Fikirleri</span>
                 </div>
                 <span className="text-[10px] font-mono font-black">2026 Model</span>
-              </Link>
-              <Link
-                href="/fikrim-var"
-                onClick={() => setMobileOpen(false)}
-                className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 dark:text-emerald-300 flex items-center justify-between"
-              >
-                <div className="flex items-center gap-2">
-                  <Rocket className="w-3.5 h-3.5 text-emerald-500" />
-                  <span>&quot;Fikrim Var, Bütçem Yok&quot;</span>
-                </div>
-                <span className="text-[10px] font-bold">5 Adım</span>
               </Link>
             </div>
 

@@ -52,6 +52,7 @@ export const BROWSE_CATEGORY_MAP: Record<string, BrowseCategoryEntry> = {
     dbListingTypeId: MARKETPLACE_LISTING_TYPE_IDS.yatirimAriyorum,
     filterListingTypeIds: [
       MARKETPLACE_LISTING_TYPE_IDS.yatirimAriyorum,
+      LISTING_TYPE_IDS.yatirimBulDefault,
     ],
   },
   'yatirim-yap': {
@@ -64,6 +65,7 @@ export const BROWSE_CATEGORY_MAP: Record<string, BrowseCategoryEntry> = {
     dbListingTypeId: MARKETPLACE_LISTING_TYPE_IDS.yatirimYapiyorum,
     filterListingTypeIds: [
       MARKETPLACE_LISTING_TYPE_IDS.yatirimYapiyorum,
+      LISTING_TYPE_IDS.yatirimYapDefault,
     ],
   },
   'ise-al': {
@@ -105,6 +107,7 @@ export const BROWSE_CATEGORY_MAP: Record<string, BrowseCategoryEntry> = {
     dbListingTypeId: MARKETPLACE_LISTING_TYPE_IDS.ortakAriyorum,
     filterListingTypeIds: [
       MARKETPLACE_LISTING_TYPE_IDS.ortakAriyorum,
+      LISTING_TYPE_IDS.ortakBulDefault,
     ],
   },
   'bayilik-al': {
@@ -292,9 +295,23 @@ export function expandCategoryIdFilter(categoryId: CategoryId): CategoryId[] {
   return dbId === categoryId ? [categoryId] : [categoryId, dbId];
 }
 
+const DB_LISTING_TYPE_ID_TO_APP: Record<string, ListingTypeId> = {
+  [MARKETPLACE_LISTING_TYPE_IDS.yatirimAriyorum]: LISTING_TYPE_IDS.yatirimBulDefault,
+  [MARKETPLACE_LISTING_TYPE_IDS.yatirimYapiyorum]: LISTING_TYPE_IDS.yatirimYapDefault,
+  [MARKETPLACE_LISTING_TYPE_IDS.isAriyorum]: LISTING_TYPE_IDS.isBulDefault,
+  [MARKETPLACE_LISTING_TYPE_IDS.iseAliyorum]: LISTING_TYPE_IDS.iseAlDefault,
+  [MARKETPLACE_LISTING_TYPE_IDS.ortakAriyorum]: LISTING_TYPE_IDS.ortakBulDefault,
+  [MARKETPLACE_LISTING_TYPE_IDS.bayilikVer]: LISTING_TYPE_IDS.franchiseGiveDefault,
+  [MARKETPLACE_LISTING_TYPE_IDS.bayilikAl]: LISTING_TYPE_IDS.franchiseBuyDefault,
+};
+
 export function expandListingTypeIdFilter(listingTypeId: ListingTypeId): ListingTypeId[] {
   const dbId = resolveDbListingTypeId(listingTypeId);
-  return dbId === listingTypeId ? [listingTypeId] : [listingTypeId, dbId];
+  const appId = DB_LISTING_TYPE_ID_TO_APP[listingTypeId];
+  const set = new Set<ListingTypeId>([listingTypeId]);
+  if (dbId) set.add(dbId);
+  if (appId) set.add(appId);
+  return [...set];
 }
 
 function uniqueIds(values: ListingTypeId[]): ListingTypeId[] {

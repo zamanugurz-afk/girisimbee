@@ -93,6 +93,8 @@ export function listingToContentItem(
   return {
     id: listing.slug,
     listingId: listing.id,
+    categorySlug,
+    listingTypeSlug,
     type: contentType,
     title: listing.title,
     subtitle:

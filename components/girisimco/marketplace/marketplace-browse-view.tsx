@@ -121,6 +121,37 @@ export function MarketplaceBrowseView({
       : '#10B981'
     : (headerAccent ?? '#3B82F6');
 
+  const fallbackCategoryCta = useMemo(() => {
+    if (filters.jobFlow === 'seek' || categorySlug === 'is-ariyorum' || categorySlug === 'is-bul') {
+      return { label: 'İlk İlanı Oluştur', href: '/ilan/olustur?category=is-bul' };
+    }
+    if (filters.jobFlow === 'hire' || categorySlug === 'ise-al') {
+      return { label: 'İlk İlanı Oluştur', href: '/ilan/olustur?category=ise-al' };
+    }
+    if (categorySlug === 'bayilik-al' || categorySlug === 'franchise') {
+      return { label: 'İlk İlanı Oluştur', href: '/ilan/olustur?category=franchise' };
+    }
+    if (categorySlug === 'hizmetler') {
+      return { label: 'İlk İlanı Oluştur', href: '/ilan/olustur?category=hizmetler' };
+    }
+    if (categorySlug === 'isletme-devri') {
+      return { label: 'İlk İlanı Oluştur', href: '/ilan/olustur?category=isletme-devri&intent=sell' };
+    }
+    if (categorySlug === 'ortak-bul') {
+      const intent = filters.partnershipIntent || 'seeking';
+      return { label: 'İlk İlanı Oluştur', href: `/ilan/olustur?category=ortak-bul&intent=${intent}` };
+    }
+    if (categorySlug === 'dijital-ai') {
+      return { label: 'İlk İlanı Oluştur', href: '/ilan/olustur?category=dijital-ai' };
+    }
+    if (categorySlug) {
+      return { label: 'İlk İlanı Oluştur', href: `/ilan/olustur?category=${categorySlug}` };
+    }
+    return { label: 'İlk İlanı Oluştur', href: '/ilan/olustur' };
+  }, [categorySlug, filters.jobFlow, filters.partnershipIntent]);
+
+  const resolvedEmptyCta = emptyCta ?? fallbackCategoryCta;
+
   const displayedItems = useMemo(() => {
     return items.filter((item) => {
       // 1. Sektör filtresi
@@ -312,11 +343,15 @@ export function MarketplaceBrowseView({
         {/* 2. SÜPER İLANLAR VİTRİN ŞERİDİ (Altın Sarısı Yanıp Sönen Çerçeve) */}
         <ExploreSuperVitrin
           items={items}
-          categorySlug={categorySlug}
+          categorySlug={filters.categorySlug ?? categorySlug}
+          jobFlow={filters.jobFlow}
+          partnershipIntent={filters.partnershipIntent}
           onViewAllSuper={() => {
             updateFilters({
               isUrgent: true,
-              categorySlug: categorySlug ?? undefined,
+              categorySlug: (filters.categorySlug ?? categorySlug) ?? undefined,
+              jobFlow: filters.jobFlow,
+              partnershipIntent: filters.partnershipIntent,
               sector: undefined,
               city: undefined,
             });
@@ -406,8 +441,12 @@ export function MarketplaceBrowseView({
                       : undefined
                   )
               }
-              emptyDescription={emptyTitle && !hasExtraFilters ? emptyDescription : undefined}
-              emptyCta={emptyTitle && !hasExtraFilters ? emptyCta : undefined}
+              emptyDescription={
+                emptyTitle && !hasExtraFilters
+                  ? emptyDescription
+                  : 'Yayınlanan ilanlar burada listelenecek.'
+              }
+              emptyCta={resolvedEmptyCta}
             />
           )}
 

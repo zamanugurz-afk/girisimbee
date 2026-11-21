@@ -1,6 +1,6 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Dancing_Script, Inter, JetBrains_Mono, Josefin_Sans } from 'next/font/google';
+import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import { AppProviders } from '@/components/providers/app-providers';
 import { NavProfileRoot } from '@/lib/perf/nav-profile-root';
 import { resolveSiteUrl } from '@/lib/site-url';
@@ -14,16 +14,11 @@ const sans = Inter({
   display: 'swap',
   weight: ['400', '500', '600', '700', '800'],
 });
-const josefin = Josefin_Sans({
+const display = Plus_Jakarta_Sans({
   subsets: ['latin', 'latin-ext'],
-  variable: '--font-josefin',
+  variable: '--font-display',
   display: 'swap',
-  weight: ['300', '400', '600', '700'],
-});
-const dancingScript = Dancing_Script({
-  subsets: ['latin', 'latin-ext'],
-  variable: '--font-script',
-  display: 'swap',
+  weight: ['500', '600', '700', '800'],
 });
 const mono = JetBrains_Mono({
   subsets: ['latin', 'latin-ext'],
@@ -90,7 +85,7 @@ export default function RootLayout({
 
   return (
     <html lang="tr" suppressHydrationWarning>
-      <body className={`${sans.variable} ${josefin.variable} ${dancingScript.variable} ${mono.variable} font-sans antialiased`}>
+      <body className={`${sans.variable} ${display.variable} ${mono.variable} font-sans antialiased`}>
         {process.env.NAV_PROFILE === '1' ? (
           <NavProfileRoot>{body}</NavProfileRoot>
         ) : (

@@ -1,0 +1,233 @@
+<svg width="616" height="472" viewBox="0 0 616 472" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    
+    <radialGradient id="lifeGroundGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.22" />
+      <stop offset="60%" stop-color="#0F172A" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <radialGradient id="lifeAuraGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.25" />
+      <stop offset="50%" stop-color="#C7D2FE" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#EEF2FF" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <linearGradient id="umbrellaCanopyGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="70%" stop-color="#F1F5F9" />
+      <stop offset="100%" stop-color="#E2E8F0" />
+    </linearGradient>
+
+    
+    <linearGradient id="goldWatchGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="50%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+
+    
+    <linearGradient id="tableWoodGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F8FAFC" />
+    </linearGradient>
+  </defs>
+
+  
+  <circle cx="308" cy="220" r="190" fill="url(#lifeAuraGlow)" />
+  
+  <circle cx="308" cy="220" r="180" stroke="#818CF8" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.45" />
+  <circle cx="308" cy="220" r="140" stroke="#C7D2FE" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.6" />
+
+  
+  <ellipse cx="308" cy="408" rx="245" ry="18" fill="url(#lifeGroundGlow)" />
+  <line x1="75" y1="400" x2="540" y2="400" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
+
+  
+  <g id="protectionUmbrella" transform="translate(130, 95)" stroke="#334155" stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="140" cy="305" rx="55" ry="8" fill="#0F172A" opacity="0.12" stroke="none" />
+
+    
+    
+    <polygon points="128,15 132,15 130,5" fill="#F59E0B" stroke-width="1.5" />
+    
+    <line x1="130" y1="15" x2="130" y2="295" stroke-width="3.5" />
+    
+    
+    <path d="M 130 295 C 130 306, 116 306, 116 295 C 116 288, 122 288, 122 292" stroke-width="3.5" fill="none" />
+    <circle cx="122" cy="292" r="2" fill="#F59E0B" stroke="none" />
+
+    
+    <g transform="translate(0, 15)">
+      
+      <path d="M 15 105 C 40 45, 90 20, 130 20 C 170 20, 220 45, 245 105 C 218 95, 185 98, 165 104 C 145 96, 115 96, 95 104 C 75 96, 42 96, 15 105 Z" 
+            fill="url(#umbrellaCanopyGrad)" stroke-width="2.5" />
+
+      
+      <path d="M 130 20 C 115 50, 102 80, 95 104" stroke-width="1.8" fill="none" />
+      <path d="M 130 20 C 145 50, 158 80, 165 104" stroke-width="1.8" fill="none" />
+      <path d="M 130 20 C 85 45, 45 75, 15 105" stroke-width="1.8" fill="none" />
+      <path d="M 130 20 C 175 45, 215 75, 245 105" stroke-width="1.8" fill="none" />
+
+      
+      <circle cx="130" cy="20" r="6" fill="#F59E0B" stroke-width="1.5" />
+      
+      
+      <path d="M 60 102 C 60 115, 62 125, 65 130" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3 3" />
+      <path d="M 200 102 C 200 115, 198 125, 195 130" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3 3" />
+    </g>
+  </g>
+
+  
+  <g id="lifeTableScene" transform="translate(230, 220)" stroke="#334155" stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="115" cy="182" rx="95" ry="12" fill="#0F172A" opacity="0.15" stroke="none" />
+
+    
+    <line x1="45" y1="120" x2="30" y2="180" stroke-width="3" />
+    <circle cx="30" cy="180" r="2.5" fill="#334155" />
+    <line x1="185" y1="120" x2="200" y2="180" stroke-width="3" />
+    <circle cx="200" cy="180" r="2.5" fill="#334155" />
+    <line x1="115" y1="120" x2="115" y2="178" stroke-width="3" />
+    <circle cx="115" cy="178" r="2.5" fill="#334155" />
+
+    
+    <ellipse cx="115" cy="118" rx="90" ry="20" fill="url(#tableWoodGrad)" stroke-width="2.5" />
+    <ellipse cx="115" cy="122" rx="90" ry="20" fill="none" stroke-width="1.5" stroke="#CBD5E1" />
+
+    
+
+    
+    <g id="familyPhotoFrame" transform="translate(42, 38)">
+      
+      <polygon points="26,75 32,75 38,82 28,82" fill="#334155" />
+
+      
+      <rect x="0" y="0" width="56" height="72" rx="4" fill="#FFFFFF" stroke-width="2.2" />
+      <rect x="4" y="4" width="48" height="64" rx="2" fill="#F8FAFC" stroke-width="1.5" />
+
+      
+      
+      <rect x="8" y="8" width="40" height="56" rx="1" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1" />
+      
+      
+      <path d="M 28 20 C 24 16, 18 18, 18 24 C 18 30, 28 36, 28 36 C 28 36, 38 30, 38 24 C 38 18, 32 16, 28 20 Z" fill="#6366F1" stroke="none" />
+      
+      
+      <circle cx="21" cy="44" r="3.5" fill="#334155" stroke="none" />
+      <path d="M 16 56 C 16 50, 26 50, 26 56" stroke-width="1.8" fill="#FFFFFF" />
+
+      <circle cx="35" cy="45" r="3.5" fill="#334155" stroke="none" />
+      <path d="M 30 56 C 30 51, 40 51, 40 56" stroke-width="1.8" fill="#FFFFFF" />
+
+      <circle cx="28" cy="48" r="2.5" fill="#334155" stroke="none" />
+      <path d="M 24 56 C 24 53, 32 53, 32 56" stroke-width="1.5" fill="#38BDF8" />
+    </g>
+
+    
+    <g id="vintagePocketWatch" transform="translate(108, 70)">
+      
+      <path d="M -8 20 Q 2 35 15 28" stroke="#F59E0B" stroke-width="1.8" fill="none" />
+
+      
+      <circle cx="18" cy="18" r="16" fill="url(#goldWatchGrad)" stroke-width="2.2" />
+      <circle cx="18" cy="18" r="12" fill="#FFFFFF" stroke-width="1.5" />
+
+      
+      <rect x="16" y="0" width="4" height="3" fill="#F59E0B" />
+      <circle cx="18" cy="0" r="2.5" fill="none" stroke="#F59E0B" stroke-width="1.2" />
+
+      
+      <line x1="18" y1="8" x2="18" y2="10" stroke-width="1.2" />
+      <line x1="18" y1="26" x2="18" y2="28" stroke-width="1.2" />
+      <line x1="8" y1="18" x2="10" y2="18" stroke-width="1.2" />
+      <line x1="26" y1="18" x2="28" y2="18" stroke-width="1.2" />
+
+      
+      <line x1="18" y1="18" x2="18" y2="11" stroke-width="1.5" />
+      <line x1="18" y1="18" x2="23" y2="18" stroke-width="1.5" />
+      <circle cx="18" cy="18" r="1.5" fill="#334155" />
+    </g>
+
+    
+    <g id="policyDocument" transform="translate(142, 55) rotate(-6)">
+      
+      <rect x="2" y="2" width="34" height="46" rx="2" fill="#E2E8F0" />
+      <rect x="0" y="0" width="34" height="46" rx="2" fill="#FFFFFF" stroke-width="1.8" />
+
+      
+      <line x1="6" y1="8" x2="28" y2="8" stroke="#6366F1" stroke-width="1.8" />
+      <line x1="6" y1="14" x2="24" y2="14" stroke="#94A3B8" stroke-width="1.2" />
+      <line x1="6" y1="19" x2="26" y2="19" stroke="#94A3B8" stroke-width="1.2" />
+      <line x1="6" y1="24" x2="20" y2="24" stroke="#94A3B8" stroke-width="1.2" />
+      <line x1="6" y1="29" x2="28" y2="29" stroke="#94A3B8" stroke-width="1.2" />
+
+      
+      <path d="M 22 34 L 18 48 L 22 45 L 26 48 Z" fill="#EF4444" stroke-width="1" />
+      <circle cx="22" cy="35" r="5" fill="#DC2626" stroke-width="1.2" />
+      <circle cx="22" cy="35" r="2.5" fill="#EF4444" stroke="none" />
+    </g>
+  </g>
+
+  
+  <g id="pottedOliveTree" transform="translate(435, 185)" stroke="#334155" stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="38" cy="216" rx="34" ry="7" fill="#0F172A" opacity="0.14" stroke="none" />
+
+    
+    <polygon points="16,160 60,160 52,215 24,215" fill="#FFFFFF" stroke-width="2.2" />
+    <ellipse cx="38" cy="160" rx="22" ry="5" fill="#F1F5F9" stroke-width="2" />
+    <line x1="20" y1="180" x2="56" y2="180" stroke="#E2E8F0" stroke-width="1.5" />
+
+    
+    <path d="M 38 160 C 38 130, 32 90, 38 60" stroke-width="3" />
+    <path d="M 36 110 C 24 95, 15 85, 8 80" stroke-width="2" />
+    <path d="M 38 95 C 48 80, 58 72, 68 68" stroke-width="2" />
+    <path d="M 38 70 C 30 55, 26 40, 28 25" stroke-width="2" />
+
+    
+    <ellipse cx="8" cy="80" rx="9" ry="4.5" fill="#FFFFFF" stroke-width="1.6" transform="rotate(-25 8 80)" />
+    <ellipse cx="20" cy="90" rx="9" ry="4.5" fill="#ECFDF5" stroke-width="1.6" transform="rotate(15 20 90)" />
+    <ellipse cx="68" cy="68" rx="9" ry="4.5" fill="#FFFFFF" stroke-width="1.6" transform="rotate(20 68 68)" />
+    <ellipse cx="52" cy="78" rx="9" ry="4.5" fill="#ECFDF5" stroke-width="1.6" transform="rotate(-15 52 78)" />
+    <ellipse cx="28" cy="25" rx="9" ry="4.5" fill="#FFFFFF" stroke-width="1.6" transform="rotate(-40 28 25)" />
+    <ellipse cx="42" cy="35" rx="9" ry="4.5" fill="#ECFDF5" stroke-width="1.6" transform="rotate(30 42 35)" />
+
+    
+    <circle cx="15" cy="86" r="2.5" fill="#047857" stroke="none" />
+    <circle cx="60" cy="74" r="2.5" fill="#047857" stroke="none" />
+    <circle cx="34" cy="30" r="2.5" fill="#047857" stroke="none" />
+  </g>
+
+  
+  <g id="loyalDogSleeping" transform="translate(135, 340)" stroke="#334155" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="32" cy="56" rx="30" ry="6" fill="#0F172A" opacity="0.12" stroke="none" />
+    
+    
+    <path d="M 14 54 C 14 36, 34 32, 50 32 C 62 32, 68 40, 64 54 Z" fill="#FFFFFF" stroke-width="2.2" />
+    
+    
+    <circle cx="20" cy="44" r="10.5" fill="#FFFFFF" stroke-width="2" />
+    
+    <path d="M 12 38 C 7 40, 7 48, 11 50" fill="#F1F5F9" stroke-width="1.6" />
+    
+    <path d="M 23 46 L 29 51" stroke="#EF4444" stroke-width="2.4" />
+    <circle cx="28" cy="52" r="1.5" fill="#F59E0B" stroke="none" />
+    
+    <path d="M 15 44 Q 18 47 21 44" stroke-width="1.4" fill="none" />
+    <ellipse cx="23" cy="43" rx="1.5" ry="1.2" fill="#334155" stroke="none" />
+    
+    
+    <ellipse cx="10" cy="55" rx="5" ry="2.5" fill="#FFFFFF" stroke-width="1.6" />
+    
+    <path d="M 62 50 C 69 46, 72 38, 69 32" stroke-width="2.2" fill="none" />
+  </g>
+
+  
+  <g transform="translate(70, 75)" opacity="0.5">
+    <path d="M 0 10 Q 10 0 20 10 Q 30 0 40 10" stroke="#94A3B8" stroke-width="1.4" fill="none" />
+  </g>
+</svg>

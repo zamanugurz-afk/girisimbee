@@ -1,6 +1,7 @@
 import { ids } from '@/lib/domain/ids';
 import { timestamps, softDeletable } from '@/lib/domain/factory';
 import type { Category, CreateCategoryInput } from '@/features/categories/types/category.entity.types';
+import { CATEGORY_SLUG_TO_ID } from '@/features/listings/config/listing-type-config';
 
 /** Seed categories matching homepage intent gateway. */
 export const SEED_CATEGORIES: CreateCategoryInput[] = [
@@ -34,5 +35,8 @@ export function createCategory(overrides: Partial<Category> & Pick<Category, 'sl
 }
 
 export function createSeedCategories(): Category[] {
-  return SEED_CATEGORIES.map((input, i) => createCategory({ ...input, listingCount: (i + 1) * 100 }));
+  return SEED_CATEGORIES.map((input, i) => {
+    const id = CATEGORY_SLUG_TO_ID[input.slug];
+    return createCategory({ ...input, ...(id ? { id } : {}), listingCount: (i + 1) * 100 });
+  });
 }

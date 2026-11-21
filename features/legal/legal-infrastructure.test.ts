@@ -64,10 +64,10 @@ describe('legal config', () => {
 
 describe('legal document versions', () => {
   it('versions user terms and related docs', () => {
-    expect(LEGAL_DOCUMENT_VERSIONS.user_terms.version).toBe('USER_TERMS_V1');
-    expect(LEGAL_DOCUMENT_VERSIONS.privacy.version).toBe('PRIVACY_V1');
-    expect(LEGAL_DOCUMENT_VERSIONS.kvkk_clarification.version).toBe('KVKK_V1');
-    expect(LEGAL_DOCUMENT_VERSIONS.cookie_policy.version).toBe('COOKIE_V1');
+    expect(LEGAL_DOCUMENT_VERSIONS.user_terms.version).toBe('USER_TERMS_V2');
+    expect(LEGAL_DOCUMENT_VERSIONS.privacy.version).toBe('PRIVACY_V2');
+    expect(LEGAL_DOCUMENT_VERSIONS.kvkk_clarification.version).toBe('KVKK_V2');
+    expect(LEGAL_DOCUMENT_VERSIONS.cookie_policy.version).toBe('COOKIE_V2');
   });
 });
 

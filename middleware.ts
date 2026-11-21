@@ -132,7 +132,7 @@ export async function middleware(request: NextRequest) {
   }
 
   // =========================================================================
-  // HALKA KAPALI — SADECE LOCALHOST ERİŞİMİNE AÇIK KORUMA
+  // HALKA KAPALI — SADECE LOCALHOST / YEREL AĞ ERİŞİMİNE AÇIK KORUMA
   // =========================================================================
   const host = request.headers.get('host') || '';
   const hostname = host.split(':')[0].toLowerCase();
@@ -140,11 +140,15 @@ export async function middleware(request: NextRequest) {
     hostname === 'localhost' ||
     hostname === '127.0.0.1' ||
     hostname === '::1' ||
-    hostname.endsWith('.localhost');
+    hostname.endsWith('.localhost') ||
+    hostname === '192.168.1.107' ||
+    hostname.startsWith('192.168.') ||
+    hostname.startsWith('10.') ||
+    hostname.startsWith('172.');
 
   const hasPreviewCookie = request.cookies.get('gb_preview')?.value === '1';
 
-  // Localhost harici (canlı/halka açık internet) tüm istekleri /bakim sayfasına yönlendir/kapat
+  // Localhost ve yetkili yerel ağ harici (canlı/halka açık internet) tüm istekleri /bakim sayfasına yönlendir/kapat
   if (!isLocalhost && !hasPreviewCookie) {
     if (!isMaintenanceBypassPath(pathname)) {
       const url = request.nextUrl.clone();
@@ -162,15 +166,22 @@ export async function middleware(request: NextRequest) {
     return attachTiming(NextResponse.next({ request: passthrough }), ms);
   }
 
-  // Mutates request cookies in place when the session is refreshed.
-  const { supabase, response } = createClient(request);
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Fast path: avoid remote Supabase call if no session cookie exists
+  const hasAuthCookie = request.cookies.getAll().some((c) => c.name.startsWith('sb-') && Boolean(c.value));
+  let user = null;
+  let response = NextResponse.next({ request: { headers: request.headers } });
+
+  if (hasAuthCookie) {
+    const client = createClient(request);
+    response = client.response;
+    const { data } = await client.supabase.auth.getUser();
+    user = data.user;
+  }
 
   let role: UserRole = 'guest';
   if (user && needsMiddlewareRole(pathname)) {
-    const profile = await fetchProfile(supabase, user.id);
+    const client = createClient(request);
+    const profile = await fetchProfile(client.supabase, user.id);
     // Use the same role resolution as the app (profile + app_metadata + super_admin guard).
     // Falling back to bare 'user' when profile is null incorrectly blocks super_admin.
     const sessionUser = mapSessionUser(
@@ -192,7 +203,13 @@ export async function middleware(request: NextRequest) {
 
   const isDemoSession = request.cookies.get('girisimbee_demo_auth')?.value === '1';
 
-  if (!user && !isDemoSession && isProtectedRoute(pathname) && request.nextUrl.searchParams.get('test_session') !== '1') {
+  if (
+    !user &&
+    !isDemoSession &&
+    isProtectedRoute(pathname) &&
+    pathname !== '/ilan/olustur' &&
+    request.nextUrl.searchParams.get('test_session') !== '1'
+  ) {
     const next = `${pathname}${request.nextUrl.search}`;
     return NextResponse.redirect(new URL(loginUrl(next), request.url));
   }

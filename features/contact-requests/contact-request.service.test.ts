@@ -5,6 +5,7 @@ import { MockContactRequestRepository } from '@/features/contact-requests/reposi
 import { ContactRequestService } from '@/features/contact-requests/services/contact-request.service';
 import { MockListingRepository } from '@/features/listings/repository/mock/listing.repository.mock';
 import { MockProfileRepository } from '@/features/profiles/repository/mock/profile.repository.mock';
+import { MockCompanyRepository } from '@/features/companies/repository/mock/company.repository.mock';
 import { createProfile } from '@/features/profiles/factories/profile.factory';
 import type { IMessagingService } from '@/features/messaging/services/messaging.service.interface';
 import type { INotificationService } from '@/features/notifications/services/notification.service.interface';
@@ -22,6 +23,7 @@ describe('ContactRequestService', () => {
   let repo: MockContactRequestRepository;
   let listings: MockListingRepository;
   let profiles: MockProfileRepository;
+  let companies: MockCompanyRepository;
   let messaging: IMessagingService;
   let notifications: INotificationService;
   let service: ContactRequestService;
@@ -33,6 +35,7 @@ describe('ContactRequestService', () => {
     repo = new MockContactRequestRepository();
     listings = new MockListingRepository();
     profiles = new MockProfileRepository();
+    companies = new MockCompanyRepository();
     ownerId = OWNER;
     requesterId = REQUESTER;
 
@@ -100,7 +103,13 @@ describe('ContactRequestService', () => {
       })),
     } as unknown as INotificationService;
 
-    service = new ContactRequestService(repo, listings, messaging, profiles, notifications);
+    await companies.create({
+      ownerId: requesterId,
+      name: 'Acme Girişim Ltd.',
+      slug: 'acme-girisim',
+    });
+
+    service = new ContactRequestService(repo, listings, messaging, profiles, notifications, companies);
   });
 
   it('creates a contact request when terms accepted', async () => {
@@ -214,6 +223,11 @@ describe('ContactRequestService', () => {
         username: 'diger-talepci',
       }),
     );
+    await companies.create({
+      ownerId: STRANGER,
+      name: 'Diğer Şirket A.Ş.',
+      slug: 'diger-sirket',
+    });
 
     const { entity: acceptedEntity } = await service.create({
       listingId,
@@ -399,5 +413,66 @@ describe('ContactRequestService', () => {
       expect(res.entity.status).toBe('pending');
       expect(res.view.status).toBe('pending');
     }
+  });
+
+  it('blocks contact request to candidate listing when requester has no company profile', async () => {
+    const noCompanyUser = ids.user('u0000001-0001-4000-8000-000000000099');
+    await profiles.create(
+      createProfile({
+        userId: noCompanyUser,
+        displayName: 'Bireysel Kullanıcı',
+        username: 'bireysel-kullanici',
+      }),
+    );
+
+    await expect(
+      service.create({
+        listingId,
+        requesterUserId: noCompanyUser,
+        acceptTerms: true,
+        message: VALID_MESSAGE,
+      }),
+    ).rejects.toThrow(
+      'İş arayan adaylarla yalnızca şirket profili olan kurumsal hesaplar iletişim kurabilir. Lütfen önce bir iş / şirket profili oluşturun.',
+    );
+  });
+
+  it('allows contact request to candidate listing when requester has a company profile', async () => {
+    const { view } = await service.create({
+      listingId,
+      requesterUserId: requesterId,
+      acceptTerms: true,
+      message: VALID_MESSAGE,
+    });
+    expect(view.effectiveStatus).toBe('pending');
+  });
+
+  it('allows contact request to non-candidate listing (ortak-bul) without company profile', async () => {
+    const partnerListing = await listings.create({
+      ownerId: OWNER,
+      categoryId: CATEGORY_IDS.ortakBul,
+      listingTypeId: LISTING_TYPE_IDS.ortakArama,
+      title: 'Yazılımcı Ortak Aranıyor',
+      shortDescription: 'Erken aşama SaaS girişimimiz için teknik kurucu ortak arıyoruz.',
+      status: 'published',
+    });
+    await listings.update(partnerListing.id, { publishedAt: new Date().toISOString() });
+
+    const individualUser = ids.user('u0000001-0001-4000-8000-000000000088');
+    await profiles.create(
+      createProfile({
+        userId: individualUser,
+        displayName: 'Bireysel Ortak Adayı',
+        username: 'bireysel-ortak',
+      }),
+    );
+
+    const { view } = await service.create({
+      listingId: partnerListing.id,
+      requesterUserId: individualUser,
+      acceptTerms: true,
+      message: VALID_MESSAGE,
+    });
+    expect(view.effectiveStatus).toBe('pending');
   });
 });

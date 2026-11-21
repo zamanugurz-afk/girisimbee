@@ -1,0 +1,626 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="616" height="472" fill="none" viewBox="0 0 616 472">
+  <defs>
+    <!-- 1. SOL TARAFLA BİREBİR AYNI MİMARİ VE RENK GRADYANLARI -->
+    <linearGradient id="clinicRoofGrad" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="50%" stop-color="#EA580C" />
+      <stop offset="100%" stop-color="#C2410C" />
+    </linearGradient>
+
+    <linearGradient id="clinicWallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF7" />
+      <stop offset="100%" stop-color="#FEF3C7" />
+    </linearGradient>
+
+    <linearGradient id="clinicWindowWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="100%" stop-color="#FACC15" />
+    </linearGradient>
+
+    <linearGradient id="clinicGlassDoor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE" />
+      <stop offset="60%" stop-color="#BAE6FD" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+
+    <linearGradient id="clinicCanopyGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0369A1" />
+      <stop offset="50%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+
+    <linearGradient id="clinicTreeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="60%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+
+    <!-- Gökdelen Gradyanları (Sol taraf ile birebir eşleşen) -->
+    <linearGradient id="cSkyTowerBlueTint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#F0F9FF" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#E2E8F0" stop-opacity="0.9" />
+    </linearGradient>
+    <linearGradient id="cSkyTowerGlassSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E2E8F0" />
+      <stop offset="100%" stop-color="#CBD5E1" />
+    </linearGradient>
+    <linearGradient id="cSkyTowerGlass1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="50%" stop-color="#EFF6FF" />
+      <stop offset="100%" stop-color="#E2E8F0" />
+    </linearGradient>
+
+    <!-- Ambulans & Sağlık Gradyanları (Modern 3D Mercedes Sprinter) -->
+    <linearGradient id="ambBodyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="40%" stop-color="#F8FAFC" />
+      <stop offset="85%" stop-color="#F1F5F9" />
+      <stop offset="100%" stop-color="#E2E8F0" />
+    </linearGradient>
+    <linearGradient id="ambRoof3D" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="60%" stop-color="#F1F5F9" />
+      <stop offset="100%" stop-color="#CBD5E1" />
+    </linearGradient>
+    <linearGradient id="ambWindshield3D" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="40%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.85" />
+    </linearGradient>
+    <linearGradient id="ambRedStripe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EF4444" />
+      <stop offset="100%" stop-color="#DC2626" />
+    </linearGradient>
+    <linearGradient id="ambCyanStripe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <linearGradient id="ambLightbar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="50%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <linearGradient id="ambRimGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0" />
+      <stop offset="50%" stop-color="#94A3B8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    @keyframes ekgPulseLine {
+      0% { stroke-dashoffset: 200; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes doctorWave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-8deg); }
+    }
+    @keyframes nurseBreathe {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-1.5px); }
+    }
+  </style>
+
+  <!-- ========================================================================= -->
+  <!-- 0. ZEMİN TABANI & BAĞLANTI HATTI (y: 424)                                  -->
+  <!-- ========================================================================= -->
+  <path fill="none" d="M -10 502 v-87 h 635 v 87 Z"/>
+  
+  <!-- ========================================================================= -->
+  <!-- 0. ZEMİN TABANI & KESİNTİSİZ KALDIRIM BORDÜRÜ (y: 424 to 439)            -->
+  <!-- ========================================================================= -->
+  <g id="clinicSidewalkCurb">
+    <!-- Kaldırım Bordür Gövdesi (Açık Gri Taş Doku) -->
+    <rect x="0" y="424" width="616" height="15" fill="#E2E8F0" />
+    <!-- Üst Zemin Çizgisi -->
+    <line x1="0" y1="424" x2="616" y2="424" stroke="#334155" stroke-width="2" />
+    <!-- Alt Bordür Kenar Çizgisi -->
+    <line x1="0" y1="439" x2="616" y2="439" stroke="#334155" stroke-width="1.8" />
+    <!-- Dikey Taş Derz Çizgileri -->
+    <path d="M 45 424 L 45 439 M 95 424 L 95 439 M 145 424 L 145 439 M 195 424 L 195 439 M 245 424 L 245 439 M 295 424 L 295 439 M 345 424 L 345 439 M 395 424 L 395 439 M 445 424 L 445 439 M 495 424 L 495 439 M 545 424 L 545 439 M 595 424 L 595 439" stroke="#CBD5E1" stroke-width="1.2" />
+    <!-- Üst Pah Işık Çizgisi -->
+    <line x1="0" y1="425.5" x2="616" y2="425.5" stroke="#FFFFFF" stroke-width="1" opacity="0.6" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- 0-B. LEMONADE ORGANİK KALDIRIM PUF FORMLARI (Kaldırım Üstü Bordür Taşları)-->
+  <!-- ========================================================================= -->
+  <!-- ========================================================================= -->
+  <!-- 1. SOL ARKA PLAN GÖKDELENLERİ (Belli Belirsiz / Puslu Silüet - Sol Sahneyle Uyumlu) -->
+  <!-- "bu belirsiz gökdelen formunu sağdaki sağlık binasının solluna doğruda göster" -->
+  <!-- ========================================================================= -->
+  <g id="clinicSkyscrapersHazy" opacity="0.25">
+    <!-- A. UZAK ARKA PLAN PUSLU DERİNLİK SİLÜETİ -->
+    <g id="clinicDistantSkyline" opacity="0.45">
+      <!-- Uzak Blok 1 (x: 55, y: 60) -->
+      <rect x="55" y="60" width="36" height="364" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.5" />
+      <line x1="73" y1="60" x2="73" y2="35" stroke="#CBD5E1" stroke-width="1.2" />
+      <path stroke="#E2E8F0" stroke-width="1" d="M55 85h36 M55 110h36 M55 135h36 M55 160h36" />
+
+      <!-- Uzak Yüksek Sivri Blok (x: 125, y: 35) -->
+      <rect x="125" y="45" width="40" height="379" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" />
+      <line x1="145" y1="45" x2="145" y2="18" stroke="#94A3B8" stroke-width="1.5" />
+      <circle cx="145" cy="18" r="2" fill="#94A3B8" />
+      <path stroke="#E2E8F0" stroke-width="1" d="M125 75h40 M125 105h40 M125 135h40" />
+
+      <!-- Uzak Sağ Blok (x: 195, y: 55) -->
+      <rect x="195" y="55" width="38" height="369" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.5" />
+      <path stroke="#E2E8F0" stroke-width="1" d="M195 80h38 M195 105h38 M195 130h38 M195 155h38" />
+    </g>
+
+    <!-- B. GÖKDELEN 1: ZARİF MODERN KULE (x: 35 to 85, y: 40 to 424) -->
+    <g id="clinicTower1">
+      <!-- Tepe Anteni -->
+      <line x1="58" y1="40" x2="58" y2="15" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+      <circle cx="58" cy="15" r="2" fill="#94A3B8" />
+      <line x1="53" y1="28" x2="63" y2="28" stroke="#CBD5E1" stroke-width="1.2" />
+
+      <!-- Üst Taç Kademe -->
+      <rect x="46" y="40" width="24" height="22" rx="1" fill="url(#cSkyTowerGlass1)" stroke="#94A3B8" stroke-width="1.2" />
+      <line x1="58" y1="40" x2="58" y2="62" stroke="#CBD5E1" stroke-width="1.2" />
+
+      <!-- Ana Gövde: Ön Cephe (Genişlik: 44px) -->
+      <rect x="38" y="62" width="40" height="362" fill="url(#cSkyTowerBlueTint)" stroke="#CBD5E1" stroke-width="1.2" />
+      <!-- Sağ Yan Cephe (3D Derinlik) -->
+      <polygon points="78,62 92,54 92,424 78,424" fill="url(#cSkyTowerGlassSide)" stroke="#CBD5E1" stroke-width="1.2" stroke-linejoin="round" />
+
+      <!-- Dikey Mullionlar -->
+      <line x1="51" y1="62" x2="51" y2="424" stroke="#94A3B8" stroke-width="1.2" />
+      <line x1="65" y1="62" x2="65" y2="424" stroke="#CBD5E1" stroke-width="1.5" />
+
+      <!-- Yatay Kat Çizgileri -->
+      <g stroke="#94A3B8" stroke-width="1.2" opacity="0.8">
+        <line x1="38" y1="88" x2="78" y2="88" /><line x1="78" y1="88" x2="92" y2="80" />
+        <line x1="38" y1="112" x2="78" y2="112" /><line x1="78" y1="112" x2="92" y2="104" />
+        <line x1="38" y1="136" x2="78" y2="136" /><line x1="78" y1="136" x2="92" y2="128" />
+        <line x1="38" y1="160" x2="78" y2="160" /><line x1="78" y1="160" x2="92" y2="152" />
+        <line x1="38" y1="184" x2="78" y2="184" /><line x1="78" y1="184" x2="92" y2="176" />
+        <line x1="38" y1="208" x2="78" y2="208" /><line x1="78" y1="208" x2="92" y2="200" />
+        <line x1="38" y1="232" x2="78" y2="232" /><line x1="78" y1="232" x2="92" y2="224" />
+        <line x1="38" y1="256" x2="78" y2="256" /><line x1="78" y1="256" x2="92" y2="248" />
+        <line x1="38" y1="280" x2="78" y2="280" /><line x1="78" y1="280" x2="92" y2="272" />
+      </g>
+
+      <!-- Işıklı Pastel Pencereler -->
+      <rect x="41" y="92" width="8" height="15" rx="1" fill="#FEF08A" opacity="0.8" />
+      <rect x="54" y="140" width="8" height="15" rx="1" fill="#BAE6FD" opacity="0.85" />
+      <rect x="41" y="212" width="8" height="15" rx="1" fill="#FEF08A" opacity="0.75" />
+    </g>
+
+    <!-- C. GÖKDELEN 2: İKONİK MERKEZ MEDİKAL/FİNANS KULESİ (x: 95 to 168, y: 18 to 424) -->
+    <g id="clinicTower2">
+      <!-- Tepe Anteni / Spire -->
+      <line x1="126" y1="18" x2="126" y2="-12" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" />
+      <circle cx="126" cy="-12" r="2.5" fill="#94A3B8" />
+      <line x1="120" y1="4" x2="132" y2="4" stroke="#CBD5E1" stroke-width="1.5" />
+
+      <!-- Üst Taç Kademe -->
+      <rect x="112" y="18" width="28" height="22" rx="1" fill="url(#cSkyTowerGlass1)" stroke="#94A3B8" stroke-width="1.2" />
+      <line x1="126" y1="18" x2="126" y2="40" stroke="#CBD5E1" stroke-width="1.5" />
+
+      <!-- Orta Taç Kademe -->
+      <rect x="102" y="40" width="48" height="28" rx="1" fill="url(#cSkyTowerGlass1)" stroke="#94A3B8" stroke-width="1.2" />
+      <line x1="114" y1="40" x2="114" y2="68" stroke="#CBD5E1" stroke-width="1.6" />
+      <line x1="126" y1="40" x2="126" y2="68" stroke="#94A3B8" stroke-width="1.2" />
+      <line x1="138" y1="40" x2="138" y2="68" stroke="#CBD5E1" stroke-width="1.6" />
+
+      <!-- Ana Gövde: Ön Cephe -->
+      <rect x="98" y="68" width="50" height="356" fill="url(#cSkyTowerBlueTint)" stroke="#CBD5E1" stroke-width="1.2" />
+      <!-- Sağ Yan Cephe (Açılı 3D derinlik) -->
+      <polygon points="148,68 166,58 166,424 148,424" fill="url(#cSkyTowerGlassSide)" stroke="#CBD5E1" stroke-width="1.2" stroke-linejoin="round" />
+
+      <!-- Dikey Kolonlar -->
+      <line x1="110" y1="68" x2="110" y2="424" stroke="#94A3B8" stroke-width="1.5" />
+      <line x1="124" y1="68" x2="124" y2="424" stroke="#CBD5E1" stroke-width="1.8" />
+      <line x1="138" y1="68" x2="138" y2="424" stroke="#94A3B8" stroke-width="1.5" />
+
+      <!-- Yatay Kat Bantları -->
+      <g stroke="#94A3B8" stroke-width="1.2" opacity="0.8">
+        <line x1="98" y1="94" x2="148" y2="94" /><line x1="148" y1="94" x2="166" y2="84" />
+        <line x1="98" y1="120" x2="148" y2="120" /><line x1="148" y1="120" x2="166" y2="110" />
+        <line x1="98" y1="146" x2="148" y2="146" /><line x1="148" y1="146" x2="166" y2="136" />
+        <line x1="98" y1="172" x2="148" y2="172" /><line x1="148" y1="172" x2="166" y2="162" />
+        <line x1="98" y1="198" x2="148" y2="198" /><line x1="148" y1="198" x2="166" y2="188" />
+        <line x1="98" y1="224" x2="148" y2="224" /><line x1="148" y1="224" x2="166" y2="214" />
+        <line x1="98" y1="250" x2="148" y2="250" /><line x1="148" y1="250" x2="166" y2="240" />
+        <line x1="98" y1="276" x2="148" y2="276" /><line x1="148" y1="276" x2="166" y2="266" />
+      </g>
+
+      <!-- Aydınlatılmış Sıcak/Mavi Pencereler -->
+      <rect x="100" y="98" width="8" height="17" rx="1" fill="#FEF08A" opacity="0.8" />
+      <rect x="126" y="148" width="10" height="17" rx="1" fill="#BAE6FD" opacity="0.85" />
+      <rect x="112" y="202" width="10" height="17" rx="1" fill="#FEF08A" opacity="0.75" />
+    </g>
+
+    <!-- D. GÖKDELEN 3: AÇILI DİAGONAL ÇATILI MODERN BLOK (x: 168 to 238, y: 35 to 424) -->
+    <!-- Sağlık binası çatısının solunda yükselen modern açılı blok -->
+    <g id="clinicTower3">
+      <!-- Açılı Çatı (x: 168, y: 65 to x: 218, y: 35) -->
+      <polygon points="168,65 218,35 218,424 168,424" fill="url(#cSkyTowerBlueTint)" stroke="#CBD5E1" stroke-width="1.2" stroke-linejoin="round" />
+      <!-- Sağ Yan Cephe -->
+      <polygon points="218,35 236,50 236,424 218,424" fill="url(#cSkyTowerGlassSide)" stroke="#CBD5E1" stroke-width="1.2" stroke-linejoin="round" />
+      <!-- Cam Tavan Işıklığı -->
+      <polygon points="168,65 218,35 228,42 178,72" fill="#FFFFFF" opacity="0.6" stroke="#94A3B8" stroke-width="1.5" />
+
+      <!-- Dikey Mullionlar -->
+      <line x1="184" y1="56" x2="184" y2="424" stroke="#94A3B8" stroke-width="1.5" />
+      <line x1="202" y1="45" x2="202" y2="424" stroke="#CBD5E1" stroke-width="1.8" />
+      <line x1="226" y1="43" x2="226" y2="424" stroke="#94A3B8" stroke-width="1.5" />
+
+      <!-- Yatay Kat Çizgileri -->
+      <g stroke="#94A3B8" stroke-width="1.2" opacity="0.8">
+        <line x1="168" y1="88" x2="218" y2="88" /><line x1="218" y1="88" x2="236" y2="100" />
+        <line x1="168" y1="112" x2="218" y2="112" /><line x1="218" y1="112" x2="236" y2="124" />
+        <line x1="168" y1="136" x2="218" y2="136" /><line x1="218" y1="136" x2="236" y2="148" />
+        <line x1="168" y1="160" x2="218" y2="160" /><line x1="218" y1="160" x2="236" y2="172" />
+        <line x1="168" y1="184" x2="218" y2="184" /><line x1="218" y1="184" x2="236" y2="196" />
+        <line x1="168" y1="208" x2="218" y2="208" /><line x1="218" y1="208" x2="236" y2="220" />
+        <line x1="168" y1="232" x2="218" y2="232" /><line x1="218" y1="232" x2="236" y2="244" />
+      </g>
+
+      <!-- Çapraz X-Bracing Strüktür -->
+      <g stroke="#CBD5E1" stroke-width="1.2" opacity="0.65">
+        <line x1="168" y1="112" x2="202" y2="160" /><line x1="202" y1="112" x2="168" y2="160" />
+        <line x1="184" y1="184" x2="218" y2="232" /><line x1="218" y1="184" x2="184" y2="232" />
+      </g>
+
+      <!-- Aydınlatılmış Pencereler -->
+      <rect x="186" y="116" width="14" height="15" rx="1" fill="#FEF08A" opacity="0.8" />
+      <rect x="204" y="164" width="12" height="15" rx="1" fill="#BAE6FD" opacity="0.85" />
+    </g>
+  </g>
+
+<!-- ========================================================================= -->
+  <!-- 2. ANA BİNA: ÖZEL SAĞLIK MERKEZİ & KLİNİK (Lemonade Mimari Bütünlüğü)     -->
+  <!-- Sol ev ile aynı 3D açı, sıcak tonlar, kiremit çatı ve mimari çizgiler    -->
+  <!-- ========================================================================= -->
+  <g id="healthClinicBuilding">
+    <!-- Baca (Sol ev gibi çalışan dumanlı baca) -->
+    <rect x="442" y="55" width="22" height="42" fill="#E2E8F0" stroke="#334155" stroke-width="2" />
+    <rect x="439" y="50" width="28" height="6" rx="1" fill="#94A3B8" stroke="#334155" stroke-width="1.5" />
+
+    <!-- Ana Çatı: Sol Evle Birebir Aynı Sıcak Kiremit Tonu (Sol Eğim & Sağ Eğim) -->
+    <!-- Sol Eğimli Çatı Yüzeyi (Geniş 3D Derinlik) -->
+    <polygon points="463,30 312,168 238,206 388,68" fill="url(#clinicRoofGrad)" stroke="#334155" stroke-width="2" stroke-linejoin="round" />
+    
+    <!-- Sağ Ön Üçgen Alınlık (Gable Front) -->
+    <polygon points="463,30 312,168 604,168" fill="#C2410C" stroke="#334155" stroke-width="2" stroke-linejoin="round" />
+    <!-- Alınlık İç Yüzeyi (Sıcak Tuğla/Fildişi Duvar) -->
+    <polygon points="463,36 322,164 594,164" fill="url(#clinicWallGrad)" stroke="#334155" stroke-width="1.5" />
+
+    <!-- Ana Duvar Gövdesi (Ön Cephe: x: 318 to 604, y: 164 to 424) -->
+    <rect x="318" y="164" width="286" height="260" fill="url(#clinicWallGrad)" stroke="#334155" stroke-width="2" />
+    
+    <!-- Sol Yan Duvar (3D Perspektif Derinliği: x: 242 to 318, y: 206 to 424) -->
+    <polygon points="242,206 318,164 318,424 242,424" fill="#E5E7EB" stroke="#334155" stroke-width="2" stroke-linejoin="round" />
+
+    <!-- Duvar Derz / Tuğla Çizgileri (Sol Evle Birebir Dokusal Uyum) -->
+    <g stroke="#E5E7EB" stroke-width="1.2" opacity="0.65">
+      <line x1="330" y1="200" x2="590" y2="200" />
+      <line x1="330" y1="236" x2="590" y2="236" />
+      <line x1="330" y1="272" x2="590" y2="272" />
+      <line x1="330" y1="308" x2="590" y2="308" />
+      <line x1="330" y1="344" x2="590" y2="344" />
+      <line x1="330" y1="380" x2="590" y2="380" />
+    </g>
+
+    <!-- ÜST KAT SAĞLIK ARMASI MEDALYONU (Çatı Alınlığında Zarif Sağlık Amblemi) -->
+    <circle cx="463" cy="104" r="22" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5" />
+    <circle cx="463" cy="104" r="18" fill="#F0FDF4" stroke="#10B981" stroke-width="1.5" />
+    <!-- Modern Medikal Yeşil Kalp Ritmi İkonu -->
+    <path d="M 452 104 L 457 104 L 460 96 L 463 112 L 466 100 L 469 106 L 474 104" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+    <!-- PENCERELER (Sol Evle Tamamen Aynı Kemerli & Dikdörtgen Formlar, Sıcak Aydınlatma) -->
+    <!-- Üst Kat Sol Pencere (Sıcak Sarı Aydınlık) -->
+    <rect x="360" y="195" width="46" height="58" rx="2" fill="url(#clinicWindowWarm)" stroke="#334155" stroke-width="2" />
+    <line x1="383" y1="195" x2="383" y2="253" stroke="#334155" stroke-width="1.8" />
+    <line x1="360" y1="224" x2="406" y2="224" stroke="#334155" stroke-width="1.8" />
+    <polygon points="364,198 388,198 372,248 364,248" fill="#FFFFFF" opacity="0.5" />
+
+    <!-- Üst Kat Sağ Pencere (Sıcak Sarı Aydınlık) -->
+    <rect x="515" y="195" width="46" height="58" rx="2" fill="url(#clinicWindowWarm)" stroke="#334155" stroke-width="2" />
+    <line x1="538" y1="195" x2="538" y2="253" stroke="#334155" stroke-width="1.8" />
+    <line x1="515" y1="224" x2="561" y2="224" stroke="#334155" stroke-width="1.8" />
+    <polygon points="519,198 543,198 527,248 519,248" fill="#FFFFFF" opacity="0.5" />
+
+    <!-- Alt Kat Sol Pencere (Doktor Muayene Odası Işığı) -->
+    <rect x="360" y="295" width="46" height="58" rx="2" fill="url(#clinicWindowWarm)" stroke="#334155" stroke-width="2" />
+    <line x1="383" y1="295" x2="383" y2="353" stroke="#334155" stroke-width="1.8" />
+    <line x1="360" y1="324" x2="406" y2="324" stroke="#334155" stroke-width="1.8" />
+    <polygon points="364,298 388,298 372,348 364,348" fill="#FFFFFF" opacity="0.5" />
+
+    <!-- Alt Kat Sağ Pencere -->
+    <rect x="515" y="295" width="46" height="58" rx="2" fill="url(#clinicWindowWarm)" stroke="#334155" stroke-width="2" />
+    <line x1="538" y1="295" x2="538" y2="353" stroke="#334155" stroke-width="1.8" />
+    <line x1="515" y1="324" x2="561" y2="324" stroke="#334155" stroke-width="1.8" />
+    <polygon points="519,298 543,298 527,348 519,348" fill="#FFFFFF" opacity="0.5" />
+
+    <!-- Pencere Altı Çiçeklik Kutuları (Sol Evle Uyumlu Çiçek Kutuları) -->
+    <rect x="356" y="253" width="54" height="7" rx="1.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.5" />
+    <circle cx="366" cy="251" r="3.5" fill="#EF4444" />
+    <circle cx="376" cy="250" r="4" fill="#F43F5E" />
+    <circle cx="386" cy="251" r="3.5" fill="#10B981" />
+    <circle cx="396" cy="250" r="4" fill="#EF4444" />
+
+    <!-- ======================================================================= -->
+    <!-- KLİNİK ANA GİRİŞİ & PRESTİJLİ TENTE TABELASI                            -->
+    <!-- ======================================================================= -->
+    <!-- Otomatik Cam Giriş Kapıları (x: 430 to 492, y: 310 to 424) -->
+    <rect x="430" y="310" width="62" height="114" fill="url(#clinicGlassDoor)" stroke="#334155" stroke-width="2" />
+    <line x1="461" y1="310" x2="461" y2="424" stroke="#334155" stroke-width="2" />
+    <line x1="456" y1="365" x2="456" y2="385" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="466" y1="365" x2="466" y2="385" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+
+    <!-- Giriş Tente Kanopisi (ÖZEL SAĞLIK MERKEZİ Tabelası) -->
+    <polygon points="418,295 504,295 510,314 412,314" fill="url(#clinicCanopyGrad)" stroke="#0369A1" stroke-width="2" />
+    <text x="461" y="308" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-weight="bold" font-size="7.5" text-anchor="middle" letter-spacing="0.8">SAĞLIK MERKEZİ</text>
+    
+    <!-- Giriş Merdivenleri (Sol Evin Merdivenleriyle Birebir Aynı Perspektif) -->
+    <polygon points="420,412 502,412 506,418 416,418" fill="#FFFFFF" stroke="#334155" stroke-width="1.8" />
+    <polygon points="416,418 506,418 510,424 412,424" fill="#E2E8F0" stroke="#334155" stroke-width="1.8" />
+  </g>
+
+  
+  <!-- ========================================================================= -->
+  <!-- ========================================================================= -->
+  <!-- 3. SAĞ ASİL PARK AĞACI & ÇİT (Lemonade Orijinal Usta Vektör Geometrisi)    -->
+  <!-- ========================================================================= -->
+  <g id="masterRightTree" transform="translate(450, 75) scale(0.82)">
+    <defs>
+      <linearGradient id="zsRightTreeGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#34D399" />
+        <stop offset="55%" stop-color="#10B981" />
+        <stop offset="100%" stop-color="#047857" />
+      </linearGradient>
+      <linearGradient id="zsRightTrunkGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#5A2609" />
+        <stop offset="35%" stop-color="#78350F" />
+        <stop offset="70%" stop-color="#92400E" />
+        <stop offset="100%" stop-color="#5A2609" />
+      </linearGradient>
+    </defs>
+
+    <!-- Zemin Gölgesi -->
+    <ellipse cx="160" cy="426" rx="45" ry="6" fill="#047857" opacity="0.18" />
+
+    <!-- A) ANA BULUTSU HACİMLİ KANOPİ (6 Doğal Yuvarlak Yaprak Kümesi) -->
+    <path
+      d="M124.081 354.819c-10.07 1.1-40.22-.17-36.86-28.93-20.45-14.67-14.13-54.74 18-57.47-2.83-18.77 22.44-36.22 41.56-21.61 13-12.13 45.82-.53 37.81 26.68 26 3.19 27.1 40.4 3.21 50 9.16 15.66 3.64 32.91-38.61 29.35"
+      fill="url(#zsRightTreeGrad)"
+      stroke="#334155"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <!-- B) ÜST GÜNEŞ IŞIĞI VURGUSU -->
+    <path
+      d="M146.75 246.809c-19.12-14.61-44.39 2.84-41.56 21.61-32.1 2.73-38.42 42.8-18 57.47-3 25.43 20.24 29.36 32.63 29.17-13.62-3.92-24.62-18.94-21.5-30.57-19-12.81-7.06-46.6 11.06-50.71 3.81-16.59 19.3-27.11 38.08-17.45a24.2 24.2 0 0 1 .65-10.65q-.713.525-1.36 1.13"
+      fill="#A7F3D0"
+      opacity="0.35"
+    />
+
+    <!-- C) DOĞAL GÖVDE VE KUVVETLİ TAŞIYICI DALLAR -->
+    <path
+      d="M161.031 426.629c-11.5-13.37-7.85-43.32-7.94-70.75a63.6 63.6 0 0 1 6.49-28.3l4.24-8.62-1 .11a14.6 14.6 0 0 1-7.7-1.31l-.63.73-2.78-22.74c-3.91-5.5-13.86.27-20.49-6 .73 1-.64 37.38-.64 37.38 0 2.18-2.76-.38-4.13-2l-10.86-13.2-1.74 3.92-5.7 1.62 15.28 24.7a38.7 38.7 0 0 1 5.4 17.37c1 15.89.64 51.77-8.4 69.17"
+      fill="url(#zsRightTrunkGrad)"
+      stroke="#334155"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <!-- Sol Taşıyıcı Dal -->
+    <path
+      d="m135.551 295.229-1.27 36.43a3.282 3.282 0 0 1-4.68 2.93 3.35 3.35 0 0 1-1.1-.88l-14.65-17.86s2.61-18.14 3-18.18 18.23-10.94 19.12-10.2-.42 7.76-.42 7.76"
+      fill="#78350F"
+      stroke="#334155"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <!-- Dal Birleşim Konturları -->
+    <path
+      d="m131.2 289.709-.67 38.89a13.2 13.2 0 0 1-4.1-3.55l-10.84-13.12s-.68 3-1.74 3.92c-1.55 1.41-5.65 2.18-5.65 2.18l4.06 5.45 11.21 18.7a38.7 38.7 0 0 1 5.4 17.37c1 15.89 1.46 55.74-8.4 69.17"
+      stroke="#334155"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      fill="none"
+    />
+    <path d="m153.5 318.809-1.56-23.1" stroke="#334155" stroke-width="2" stroke-linecap="round" fill="none" />
+
+    <!-- D) İÇ YAPRAK BULUTU KIVRIMLARI -->
+    <path
+      d="M100.921 319.479c7.49 1.29 16-2.18 16.92-11"
+      stroke="#047857"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      fill="none"
+    />
+    <path
+      d="M120.771 285.679s5.87 12.71 17.38 6.88c0 0 4.45 7.6 13.79 3.15"
+      stroke="#047857"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      fill="none"
+    />
+  </g>
+
+  <!-- BEYAZ AHŞAP BAHÇE ÇİTİ (Ağacın önünde, zeminde) -->
+  <g id="clinicFence" stroke="#334155" stroke-width="1.5" fill="#FFFFFF">
+    <polygon points="576,396 581,391 586,396 586,424 576,424" />
+    <polygon points="589,396 594,391 599,396 599,424 589,424" />
+    <polygon points="602,396 607,391 612,396 612,424 602,424" />
+    <line x1="570" y1="404" x2="616" y2="404" stroke-width="2" />
+    <line x1="570" y1="416" x2="616" y2="416" stroke-width="2" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- 4. ÖN PLAN: MODERN 112 ACİL SAĞLIK AMBULANSI (Şık, Boyutlu, 3D Mercedes Sprinter) -->
+  <!-- ========================================================================= -->
+  <g id="modernAmbulance" transform="translate(-20, 0)">
+    <!-- 1. Zemin ve Tekerlek Altı Kontak Gölgeleri (y: 423.5 - Tam Bordür Üstü) -->
+    <ellipse cx="238" cy="423.5" rx="94" ry="4.5" fill="#0F172A" opacity="0.22" />
+    <ellipse cx="188" cy="423.5" rx="16" ry="2.5" fill="#0F172A" opacity="0.45" />
+    <ellipse cx="288" cy="423.5" rx="16" ry="2.5" fill="#0F172A" opacity="0.45" />
+
+    <!-- 2. Şasi Tabanı & Marşpiyel (Kaldırımın hemen üstü y: 408) -->
+    <rect x="162" y="408" width="148" height="6" rx="2" fill="#1E293B" />
+    <rect x="210" y="409" width="56" height="3" rx="1.5" fill="#334155" />
+
+    <!-- 3. TAVAN VE ARKA PERSPEKTİF 3D YÜZEYLERİ -->
+    <!-- Çatı Üstü 3D Yüzeyi (Tavan eğimi ve derinlik hissi) -->
+    <polygon points="196,324 316,320 330,326 206,330" fill="url(#ambRoof3D)" stroke="#334155" stroke-width="1.4" stroke-linejoin="round" />
+    <!-- Arka Köşe 3D Yüzeyi (Gövde derinlik pahı) -->
+    <polygon points="316,320 330,326 330,410 316,408" fill="#CBD5E1" stroke="#334155" stroke-width="1.4" stroke-linejoin="round" />
+    <!-- Arka Reflektif Güvenlik Çizgileri (Sarı/Kırmızı Şerit) -->
+    <line x1="324" y1="340" x2="328" y2="344" stroke="#EF4444" stroke-width="2" />
+    <line x1="324" y1="352" x2="328" y2="356" stroke="#F59E0B" stroke-width="2" />
+    <line x1="324" y1="364" x2="328" y2="368" stroke="#EF4444" stroke-width="2" />
+    <line x1="324" y1="376" x2="328" y2="380" stroke="#F59E0B" stroke-width="2" />
+    <line x1="324" y1="388" x2="328" y2="392" stroke="#EF4444" stroke-width="2" />
+    <line x1="324" y1="400" x2="328" y2="404" stroke="#F59E0B" stroke-width="2" />
+
+    <!-- 4. ANA GÖVDE (Akıcı Aerodinamik Sprinter Formu: Burun, Kaput, Ön Cam & Kabin) -->
+    <path
+      d="M 142 398 
+         C 142 392, 145 385, 152 384 
+         L 174 380 
+         C 176 376, 178 370, 182 360 
+         L 194 336 
+         C 198 330, 204 328, 212 328 
+         L 316 328 
+         C 318 328, 320 330, 320 332 
+         L 320 411 
+         L 304 411 
+         A 16 16 0 0 0 272 411 
+         L 204 411 
+         A 16 16 0 0 0 172 411 
+         L 148 411 
+         C 144 411, 142 406, 142 398 Z"
+      fill="url(#ambBodyGrad)"
+      stroke="#334155"
+      stroke-width="1.8"
+      stroke-linejoin="round"
+    />
+
+    <!-- 5. ÖN KAPUT VE BURUN DETAYLARI -->
+    <!-- Kaput Üst Çizgisi & Farlar -->
+    <path d="M 152 384 L 174 380" stroke="#94A3B8" stroke-width="1.2" />
+    <!-- Ön Izgara (Mercedes Sprinter Tarzı Koyu Metalik Izgara) -->
+    <path d="M 142 392 L 144 404 L 142 404 Z" fill="#1E293B" stroke="#0F172A" stroke-width="1" />
+    <!-- Modern LED Far (DRL Işık Çizgisi) -->
+    <polygon points="144,386 156,383 154,394 143,393" fill="#FEF08A" stroke="#0F172A" stroke-width="1.2" />
+    <path d="M 145 386 L 155 383" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
+    <circle cx="148" cy="389" r="1.5" fill="#FFFFFF" />
+    <!-- Ön Tampon Alt Koruma & Sis Farı -->
+    <rect x="141" y="402" width="6" height="8" rx="1.5" fill="#475569" stroke="#1E293B" stroke-width="1" />
+    <circle cx="144" cy="406" r="1.2" fill="#F8FAFC" />
+
+    <!-- Ön Far Işık Huzmesi (Hafif Sol Yansıma) -->
+    <polygon points="142,388 95,380 95,410 142,402" fill="#FEF08A" opacity="0.18" />
+
+    <!-- 6. ÖN CAM VE SÜRÜCÜ KABİNİ CAMLARI -->
+    <!-- Ön Cam (Raked Windshield, Gerçekçi Açı) -->
+    <polygon points="175,378 191,340 206,340 206,378" fill="url(#ambWindshield3D)" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round" />
+    <polygon points="178,375 192,343 197,343 186,375" fill="#38BDF8" opacity="0.6" />
+
+    <!-- Sürücü Yan Camı & Kapı Çizgisi -->
+    <rect x="208" y="342" width="22" height="26" rx="2" fill="#0F172A" stroke="#334155" stroke-width="1.2" />
+    <rect x="210" y="344" width="18" height="22" rx="1" fill="#BAE6FD" opacity="0.8" />
+    <line x1="210" y1="346" x2="224" y2="346" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.8" />
+    <!-- Kapı Çizgisi & Kapı Kolu -->
+    <line x1="233" y1="334" x2="233" y2="408" stroke="#94A3B8" stroke-width="1.2" />
+    <rect x="224" y="376" width="6" height="2.5" rx="1" fill="#334155" />
+
+    <!-- Sürücü Yan Aynası (Entegre Sinyalli) -->
+    <polygon points="201,368 207,366 207,374 201,373" fill="#1E293B" stroke="#0F172A" stroke-width="1" />
+    <line x1="202" y1="370" x2="206" y2="370" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" />
+
+    <!-- 7. HASTA BÖLÜMÜ YAN CAMI & SÜRGÜLÜ KAPI ÇİZGİSİ -->
+    <rect x="248" y="340" width="34" height="20" rx="3" fill="#0F172A" stroke="#334155" stroke-width="1.2" />
+    <rect x="250" y="342" width="30" height="16" rx="2" fill="#E0F2FE" opacity="0.9" />
+    <line x1="265" y1="340" x2="265" y2="360" stroke="#334155" stroke-width="1" />
+    <line x1="252" y1="344" x2="262" y2="344" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" />
+    <!-- Sürgülü Kapı Kılavuz Çizgisi -->
+    <line x1="237" y1="370" x2="312" y2="370" stroke="#CBD5E1" stroke-width="1" />
+    <rect x="240" y="373" width="5" height="2.5" rx="1" fill="#334155" />
+
+    <!-- 8. 112 ACİL RESMİ ŞERİTLERİ & AMBLEMİ -->
+    <!-- Ana Kırmızı Dinamik Şerit -->
+    <path d="M 148 392 L 180 384 L 233 384 L 319 384 L 319 398 L 233 398 L 180 398 L 148 400 Z" fill="url(#ambRedStripe)" opacity="0.95" />
+    <!-- Turkuaz / Mavi Reflektif İnce Şeritler -->
+    <path d="M 148 390 L 180 382 L 233 382 L 319 382 L 319 384 L 233 384 L 180 384 L 148 392 Z" fill="url(#ambCyanStripe)" />
+    <rect x="180" y="398" width="139" height="2.5" fill="url(#ambCyanStripe)" />
+
+    <!-- 112 ACİL Yazısı (Gövde Üzerinde Net Tipografi) -->
+    <text x="272" y="394.5" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="8.5" text-anchor="middle" letter-spacing="0.8">112 ACİL</text>
+
+    <!-- T.C. Sağlık Bakanlığı / Hilal Amblemi -->
+    <g transform="translate(298, 350)">
+      <circle cx="0" cy="0" r="9" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.5" />
+      <!-- Kırmızı Hilal & Yıldız Sağlık Hilali -->
+      <path d="M -2 -5 A 6 6 0 1 1 -2 5 A 4.8 4.8 0 1 0 -2 -5 Z" fill="#EF4444" />
+      <polygon points="2,-1 3,0.5 1.5,1.5 3.5,1.5 2,3" fill="#EF4444" transform="scale(0.8) translate(1, -1)" />
+    </g>
+
+    <!-- 9. ŞIK VE MODERN STATİK DÜŞÜK PROFİL LED IŞIK BARI (SİREN EFEKTİ YOK) -->
+    <!-- Ön Kabin Üstü Aerodinamik Mavi Tepe Lambası (Statik) -->
+    <rect x="188" y="331" width="22" height="4" rx="1.5" fill="url(#ambLightbar)" stroke="#0369A1" stroke-width="0.8" />
+    <line x1="190" y1="332.5" x2="208" y2="332.5" stroke="#FFFFFF" stroke-width="0.8" stroke-linecap="round" opacity="0.85" />
+    
+    <!-- Arka Tavan Statik İnce LED Aydınlatma Modülü -->
+    <rect x="238" y="324" width="28" height="3.5" rx="1.5" fill="url(#ambLightbar)" stroke="#0369A1" stroke-width="0.8" />
+    <line x1="240" y1="325.5" x2="264" y2="325.5" stroke="#FFFFFF" stroke-width="0.8" stroke-linecap="round" opacity="0.85" />
+    
+    <!-- Tavan Havalandırma / Klima Kaseti -->
+    <rect x="274" y="322" width="32" height="5" rx="1.5" fill="#E2E8F0" stroke="#64748B" stroke-width="0.8" />
+    <line x1="278" y1="324.5" x2="302" y2="324.5" stroke="#94A3B8" stroke-width="0.8" stroke-linecap="round" />
+
+    <!-- Arka Tepe Köşe Uyarı Işığı (Statik) -->
+    <rect x="312" y="324" width="6" height="3.5" rx="1" fill="#0284C7" stroke="#0369A1" stroke-width="0.8" />
+
+    <!-- 10. TEKERLEKLER VE JANTLAR (Tam y: 424 Kaldırım Üstü Hizası) -->
+    <!-- Çamurluk Davlumbazları -->
+    <path d="M 172 411 A 16 16 0 0 1 204 411" stroke="#1E293B" stroke-width="2.6" fill="none" />
+    <path d="M 272 411 A 16 16 0 0 1 304 411" stroke="#1E293B" stroke-width="2.6" fill="none" />
+
+    <!-- Ön Tekerlek (cx: 188, cy: 411, r: 13 -> alt nokta tam 424) -->
+    <circle cx="188" cy="411" r="13" fill="#0F172A" stroke="#1E293B" stroke-width="1.6" />
+    <circle cx="188" cy="411" r="8" fill="url(#ambRimGrad)" stroke="#334155" stroke-width="1.2" />
+    <!-- 5 Kollu Şık Jant Kolları -->
+    <path d="M 188 404 L 188 418 M 181 407 L 195 415 M 182 415 L 194 407" stroke="#F8FAFC" stroke-width="1.5" stroke-linecap="round" />
+    <circle cx="188" cy="411" r="3.5" fill="#0F172A" />
+    <circle cx="188" cy="411" r="1.5" fill="#0284C7" />
+
+    <!-- Arka Tekerlek (cx: 288, cy: 411, r: 13 -> alt nokta tam 424) -->
+    <circle cx="288" cy="411" r="13" fill="#0F172A" stroke="#1E293B" stroke-width="1.6" />
+    <circle cx="288" cy="411" r="8" fill="url(#ambRimGrad)" stroke="#334155" stroke-width="1.2" />
+    <!-- 5 Kollu Şık Jant Kolları -->
+    <path d="M 288 404 L 288 418 M 281 407 L 295 415 M 282 415 L 294 407" stroke="#F8FAFC" stroke-width="1.5" stroke-linecap="round" />
+    <circle cx="288" cy="411" r="3.5" fill="#0F172A" />
+    <circle cx="288" cy="411" r="1.5" fill="#0284C7" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- 5. ÖN PLAN: SEVİMLİ DOKTOR & SAĞLIK PERSONELİ (Sol Yaşlı Çiftle Bütünlük) -->
+  <!-- ========================================================================= -->
+  
+
+    <!-- Baş & Yüz -->
+    <circle cx="20" cy="14" r="10.5" fill="#FDE68A" stroke="#334155" stroke-width="1.8" />
+    <path d="M 10 14 C 10 3, 30 3, 30 14 C 28 8, 12 8, 10 14 Z" fill="#78350F" stroke="#334155" stroke-width="1.2" />
+    <circle cx="16" cy="14" r="1.3" fill="#1E293B" />
+    <circle cx="24" cy="14" r="1.3" fill="#1E293B" />
+    <path d="M 18 19 Q 20 22 22 19" stroke="#E11D48" stroke-width="1.4" stroke-linecap="round" fill="none" />
+    <circle cx="14" cy="16" r="2" fill="#FDA4AF" opacity="0.6" />
+    <circle cx="26" cy="16" r="2" fill="#FDA4AF" opacity="0.6" />
+  </g>
+
+</svg>

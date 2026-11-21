@@ -34,8 +34,8 @@ export async function GET(request: NextRequest) {
     const parsed = querySchema.safeParse({
       lat: searchParams.get('lat'),
       lng: searchParams.get('lng'),
-      radius: searchParams.get('radius'),
-      category: searchParams.get('category'),
+      radius: searchParams.get('radius') || undefined,
+      category: searchParams.get('category') || undefined,
       locationName: searchParams.get('locationName') || undefined,
     });
 

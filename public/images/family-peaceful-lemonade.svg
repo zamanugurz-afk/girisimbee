@@ -1,0 +1,550 @@
+<svg viewBox="0 0 840 600" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <defs>
+    <filter id="lemonadeBlur" x="-20%" y="-40%" width="140%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" />
+    </filter>
+  </defs>
+
+  <!-- Ambient Concentric Background Protection Rings -->
+  <g stroke="#cbd5e1" stroke-width="1.2" opacity="0.45" fill="none">
+    <circle cx="430" cy="270" r="150" />
+    <circle cx="430" cy="270" r="250" />
+    <circle cx="430" cy="270" r="360" />
+  </g>
+
+  <!-- Ground Shadows -->
+  <ellipse cx="440" cy="565" rx="330" ry="12" fill="#64748b" opacity="0.20" filter="url(#lemonadeBlur)" />
+  <ellipse cx="160" cy="565" rx="60" ry="9" fill="#64748b" opacity="0.18" filter="url(#lemonadeBlur)" />
+
+  <!-- Sidewalk Line -->
+  <line x1="50" y1="560" x2="790" y2="560" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 6" />
+
+  <!-- Roadside Bush Left -->
+  <g fill="#ffffff" stroke="#4a4a4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 45 560 C 45 530, 68 515, 88 522 C 98 504, 126 504, 138 524 C 152 516, 172 528, 172 560 Z" />
+    <path d="M 88 532 C 94 542, 104 546, 112 544" fill="none" stroke="#94a3b8" stroke-width="1.8" />
+  </g>
+
+  <!-- Roadside Bush Right -->
+  <g fill="#ffffff" stroke="#4a4a4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 710 560 C 704 538, 718 518, 740 518 C 747 506, 766 502, 780 510 C 796 502, 816 510, 818 530 C 830 534, 836 550, 832 560 Z" />
+    <path d="M 742 536 C 750 530, 760 534, 762 540" fill="none" stroke="#94a3b8" stroke-width="1.8" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- 1. PARK BENCH (Master Lemonade Park Bankı)                                -->
+  <!-- ========================================================================= -->
+  <g id="parkBench" stroke="#4a4a4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff">
+    <!-- Dikey Destek Direkleri -->
+    <path d="M 270 300 L 270 460" stroke-width="3.5" />
+    <path d="M 460 300 L 460 460" stroke-width="3.5" />
+    <path d="M 660 300 L 660 460" stroke-width="3.5" />
+
+    <!-- Üst Sırtlık Çıtası -->
+    <rect x="210" y="300" width="510" height="26" rx="6" fill="#ffffff" />
+    <path d="M 210 326 L 210 333 C 210 336 214 338 219 338 H 715 C 719 338 720 336 720 333 L 720 326" fill="#f1f5f9" />
+    <line x1="380" y1="313" x2="430" y2="313" stroke="#94a3b8" stroke-width="1.8" />
+    <line x1="560" y1="313" x2="610" y2="313" stroke="#94a3b8" stroke-width="1.8" />
+
+    <!-- Alt Sırtlık Çıtası -->
+    <rect x="210" y="352" width="510" height="26" rx="6" fill="#ffffff" />
+    <path d="M 210 378 L 210 385 C 210 388 214 390 219 390 H 715 C 719 390 720 388 720 385 L 720 378" fill="#f1f5f9" />
+    <line x1="330" y1="365" x2="370" y2="365" stroke="#94a3b8" stroke-width="1.8" />
+    <line x1="500" y1="365" x2="540" y2="365" stroke="#94a3b8" stroke-width="1.8" />
+
+    <!-- Arka Ayaklar -->
+    <path d="M 250 460 L 235 560" stroke-width="3.2" />
+    <path d="M 680 460 L 695 560" stroke-width="3.2" />
+
+    <!-- Ön Ayaklar -->
+    <path d="M 220 462 L 226 560 C 227 563 231 565 237 565 C 243 565 245 563 245 560 L 242 462" fill="#ffffff" />
+    <path d="M 670 462 L 674 560 C 675 563 679 565 685 565 C 691 565 693 563 693 560 L 690 462" fill="#ffffff" />
+
+    <!-- Oturak Kalası -->
+    <rect x="180" y="440" width="570" height="26" rx="6" fill="#ffffff" />
+    <path d="M 180 466 L 180 473 C 180 476 184 478 189 478 H 745 C 749 478 750 476 750 473 L 750 466" fill="#f1f5f9" />
+    <line x1="300" y1="453" x2="360" y2="453" stroke="#94a3b8" stroke-width="1.8" />
+    <line x1="560" y1="453" x2="620" y2="453" stroke="#94a3b8" stroke-width="1.8" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- 2. BABA (FATHER) - Sol Merkez                                             -->
+  <!-- ========================================================================= -->
+  <g id="lemonadeFather" stroke="#4a4a4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Sol Kol (Sırtlığın üstüne yatay dinlenen kol, guy-dog-peaceful tarzı) -->
+    <g fill="#ffffff">
+      <path d="M 285 258 
+               C 260 262, 222 272, 202 288 
+               C 194 295, 196 306, 208 310 
+               C 224 314, 248 312, 274 306 
+               L 288 286" />
+      <rect x="210" y="304" width="12" height="15" rx="3" fill="#e2e8f0" stroke-width="2.2" transform="rotate(-18 216 311)" />
+      <path d="M 212 316 C 214 325, 208 334, 202 338 C 196 334, 198 324, 204 318" />
+    </g>
+
+    <!-- Torso Sırt Eğrisi -->
+    <path d="M 286 235 C 268 255, 262 285, 268 320 C 272 345, 282 365, 294 385" fill="#ffffff" />
+
+    <!-- İç Tişört (Soft cool gray) -->
+    <path d="M 292 252 C 304 258, 322 258, 334 252 L 338 335 C 332 355, 318 362, 302 360 L 288 355 L 286 270 Z" fill="#f1f5f9" />
+    <path d="M 292 252 C 304 260, 322 260, 334 252" fill="none" stroke-width="2.8" />
+
+    <!-- Ceket Sol Panel -->
+    <path d="M 334 252 L 348 310 C 352 335, 344 358, 336 372" fill="#ffffff" />
+
+    <!-- Ceket Sağ Panel -->
+    <path d="M 290 252 L 272 315 C 266 335, 274 355, 290 362 L 314 365" fill="#ffffff" />
+    <!-- Ceket Kırışıklıkları -->
+    <path d="M 282 305 C 292 312, 302 310, 310 300" fill="none" stroke="#94a3b8" stroke-width="2" />
+    <path d="M 286 332 C 296 340, 308 336, 316 326" fill="none" stroke="#94a3b8" stroke-width="2" />
+
+    <!-- Sağ Kol: Omuzdan aşağıya, bankın üstüne doğru uzanan doğal kol -->
+    <g fill="#ffffff">
+      <!-- Üst kol ve ön kol akıcı kavisle banka iniyor -->
+      <path d="M 346 254 
+               C 358 280, 368 320, 372 365 
+               C 374 395, 372 425, 366 442 
+               L 348 442 
+               C 352 420, 354 390, 350 360 
+               L 334 260 Z" />
+      <path d="M 352 345 C 360 352, 368 350, 372 342" fill="none" stroke="#94a3b8" stroke-width="2" />
+      <!-- El (Bankın üstünde dinlenen rahat el) -->
+      <path d="M 348 442 C 350 448, 362 448, 366 442 Z" fill="#ffffff" />
+      <path d="M 354 445 L 354 448" stroke-width="1.8" />
+      <path d="M 360 445 L 360 448" stroke-width="1.8" />
+    </g>
+
+    <!-- SOL BACAK (Zemine Basan) -->
+    <g fill="#ffffff">
+      <path d="M 288 375 C 284 398, 282 425, 285 450 L 326 450 C 328 425, 328 398, 324 375 Z" />
+      <path d="M 285 446 C 295 454, 312 454, 326 446" fill="none" stroke="#94a3b8" stroke-width="2.2" />
+
+      <path d="M 285 450 C 283 475, 280 500, 280 522 L 322 522 C 324 500, 325 475, 326 450 Z" />
+      <path d="M 280 514 C 292 518, 310 518, 322 514" fill="none" stroke="#94a3b8" stroke-width="2.2" />
+
+      <!-- Sol Sneaker -->
+      <path d="M 252 534 
+               C 252 526, 262 522, 276 522 
+               L 320 522 
+               C 328 522, 332 526, 332 534 
+               L 332 540 
+               C 332 546, 324 549, 314 549 
+               L 262 549 
+               C 254 549, 252 544, 252 540 Z" fill="#ffffff" />
+      <line x1="252" y1="540" x2="332" y2="540" stroke="#94a3b8" stroke-width="1.8" />
+      <path d="M 274 522 C 270 510, 282 502, 296 502 L 312 502 C 322 502, 326 510, 324 522" fill="#ffffff" />
+      <path d="M 264 526 C 256 530, 254 534, 252 536" fill="none" stroke-width="2.4" />
+      <line x1="288" y1="510" x2="304" y2="510" stroke-width="2.4" />
+      <line x1="290" y1="515" x2="306" y2="515" stroke-width="2.4" />
+    </g>
+
+    <!-- SAĞ BACAK (Hafif Öne Doğru Açılı) -->
+    <g fill="#ffffff">
+      <path d="M 326 375 C 330 398, 338 425, 344 450 L 384 450 C 378 425, 370 398, 362 375 Z" />
+      <path d="M 344 446 C 354 454, 372 454, 384 446" fill="none" stroke="#94a3b8" stroke-width="2.2" />
+
+      <path d="M 344 450 C 348 475, 354 500, 358 522 L 398 522 C 392 500, 386 475, 384 450 Z" />
+      <path d="M 358 514 C 370 518, 388 518, 398 514" fill="none" stroke="#94a3b8" stroke-width="2.2" />
+
+      <!-- Sağ Sneaker -->
+      <path d="M 354 532 
+               C 354 524, 364 520, 378 520 
+               L 416 520 
+               C 424 520, 428 524, 428 532 
+               L 428 538 
+               C 428 544, 420 547, 410 547 
+               L 364 547 
+               C 358 547, 354 543, 354 538 Z" fill="#ffffff" />
+      <line x1="354" y1="538" x2="428" y2="538" stroke="#94a3b8" stroke-width="1.8" />
+      <path d="M 370 520 C 370 508, 380 502, 394 502 L 408 502 C 418 502, 422 510, 420 520" fill="#ffffff" />
+      <path d="M 414 526 C 422 530, 426 533, 428 535" fill="none" stroke-width="2.4" />
+      <line x1="384" y1="510" x2="400" y2="510" stroke-width="2.4" />
+      <line x1="386" y1="515" x2="402" y2="515" stroke-width="2.4" />
+    </g>
+
+    <!-- BOYUN -->
+    <path d="M 308 232 L 310 252" stroke-width="2.6" />
+    <path d="M 328 230 L 326 252" stroke-width="2.6" />
+
+    <!-- BAŞ VE YÜZ -->
+    <path d="M 292 186 
+             C 282 198, 284 216, 294 228 
+             C 304 242, 324 246, 340 240 
+             C 356 234, 364 218, 362 202 
+             C 360 188, 350 180, 338 178" fill="#ffffff" />
+    
+    <path d="M 289 204 C 284 204, 284 214, 290 214" fill="#ffffff" stroke-width="2.2" />
+
+    <!-- DALGALI KABARIK SAÇ -->
+    <path d="M 278 182 
+             C 272 162, 286 142, 306 138 
+             C 322 134, 346 134, 360 142 
+             C 376 138, 390 148, 394 164 
+             C 398 178, 392 194, 380 200 
+             C 372 204, 360 202, 352 198 
+             C 344 192, 330 194, 318 198 
+             C 304 202, 290 198, 282 190 
+             C 278 186, 277 184, 278 182 Z" 
+          fill="#ffffff" stroke-width="2.8" />
+    
+    <path d="M 308 154 C 322 148, 344 150, 356 158" fill="none" stroke="#64748b" stroke-width="2.2" />
+    <path d="M 364 162 C 374 158, 384 166, 386 176" fill="none" stroke="#64748b" stroke-width="2.2" />
+
+    <!-- Gözler, Kaşlar, Gülümseme -->
+    <ellipse cx="314" cy="208" rx="2.5" ry="3" fill="#4a4a4a" />
+    <ellipse cx="338" cy="207" rx="2.5" ry="3" fill="#4a4a4a" />
+    <path d="M 308 200 C 313 197, 319 198, 322 201" fill="none" stroke-width="1.8" />
+    <path d="M 332 199 C 337 197, 343 198, 346 201" fill="none" stroke-width="1.8" />
+    <path d="M 328 208 C 330 214, 326 216, 324 216" fill="none" stroke-width="1.8" />
+    <path d="M 320 222 C 328 228, 338 226, 342 220" fill="none" stroke-width="2.6" />
+    <ellipse cx="306" cy="214" rx="5" ry="3" fill="#fda4af" opacity="0.65" stroke="none" />
+    <ellipse cx="346" cy="212" rx="5" ry="3" fill="#fda4af" opacity="0.65" stroke="none" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- 3. ANNE (MOTHER) - Sağ Merkez                                             -->
+  <!-- ========================================================================= -->
+  <g id="lemonadeMother" stroke="#4a4a4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Sol Kol: Omuzdan çocuğun yanına/banka inen zarif kol -->
+    <g fill="#ffffff">
+      <path d="M 512 254 
+               C 500 280, 492 320, 488 365 
+               C 486 395, 488 425, 494 442 
+               L 512 442 
+               C 508 420, 506 390, 510 360 
+               L 526 260 Z" />
+      <path d="M 508 345 C 500 352, 492 350, 488 342" fill="none" stroke="#94a3b8" stroke-width="2" />
+      <!-- El (Bankın üstünde dinlenen zarif el) -->
+      <path d="M 494 442 C 496 448, 508 448, 512 442 Z" fill="#ffffff" />
+      <path d="M 500 445 L 500 448" stroke-width="1.8" />
+      <path d="M 506 445 L 506 448" stroke-width="1.8" />
+    </g>
+
+    <!-- Trençkot / Hırka Gövdesi -->
+    <g fill="#ffffff">
+      <path d="M 510 250 
+               C 536 242, 564 244, 582 252 
+               L 590 345 
+               C 584 370, 558 378, 532 375 
+               L 506 368 Z" />
+      
+      <!-- Bel Kuşağı & Tokası -->
+      <path d="M 512 336 C 536 340, 564 340, 586 336" fill="none" stroke="#4a4a4a" stroke-width="2.4" />
+      <rect x="542" y="332" width="14" height="15" rx="3" fill="#f8fafc" stroke-width="2.2" />
+
+      <!-- Zarif V Yaka & Kolye -->
+      <path d="M 530 248 L 546 282 L 562 248" fill="#f8fafc" stroke-width="2.4" />
+      <path d="M 536 262 Q 546 271, 556 262" fill="none" stroke="#94a3b8" stroke-width="1.6" />
+      <circle cx="546" cy="270" r="2.2" fill="#0284c7" stroke="#4a4a4a" stroke-width="1" />
+    </g>
+
+    <!-- Sağ Kol (Elde Kahve Kupası) -->
+    <g fill="#ffffff">
+      <path d="M 582 255 
+               C 598 282, 606 312, 608 338 
+               C 604 348, 592 348, 588 338 
+               C 586 315, 580 285, 572 258 Z" />
+      <path d="M 606 338 C 608 346, 606 356, 600 360 C 596 362, 590 358, 590 348" />
+      <!-- Kahve Kupası -->
+      <g transform="translate(600, 335) rotate(8)">
+        <path d="M 0 0 L 18 0 L 15 28 C 15 31, 13 33, 10 33 L 8 33 C 5 33, 3 31, 3 28 Z" fill="#ffffff" stroke="#4a4a4a" stroke-width="2.2" />
+        <rect x="-2" y="-5" width="22" height="6" rx="2" fill="#ffffff" stroke="#4a4a4a" stroke-width="2" />
+        <line x1="3" y1="12" x2="15" y2="12" stroke="#cbd5e1" stroke-width="1.5" />
+        <path d="M 6 -9 C 8 -13, 5 -16, 8 -20" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M 12 -8 C 14 -12, 11 -15, 14 -18" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" />
+      </g>
+    </g>
+
+    <!-- ANNE BACAKLARI: Zarif Çapraz Bacaklar -->
+    <g fill="#ffffff">
+      <!-- Sol Bacak (Üstte Çapraz Dökülen Kumaş) -->
+      <path d="M 510 370 
+               C 512 400, 520 430, 532 455 
+               L 570 450 
+               C 560 425, 552 398, 546 370 Z" />
+      <path d="M 526 448 C 536 454, 554 454, 566 448" fill="none" stroke="#94a3b8" stroke-width="2" />
+
+      <!-- Baldır -->
+      <path d="M 532 455 
+               C 538 480, 544 505, 548 524 
+               L 584 522 
+               C 580 500, 574 475, 570 450 Z" />
+      <line x1="548" y1="410" x2="560" y2="512" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="8 4" />
+      <path d="M 548 516 C 558 520, 574 520, 584 516" fill="none" stroke="#94a3b8" stroke-width="2" />
+
+      <!-- Sol Ayakkabı -->
+      <path d="M 526 534 
+               C 526 526, 536 520, 550 520 
+               L 582 520 
+               C 588 520, 592 524, 592 532 
+               C 592 540, 586 544, 576 544 
+               L 534 544 
+               C 528 544, 526 540, 526 534 Z" fill="#ffffff" />
+      <line x1="526" y1="538" x2="592" y2="538" stroke="#94a3b8" stroke-width="1.8" />
+      <path d="M 542 520 C 542 512, 552 506, 564 506 L 578 506 C 584 506, 586 512, 586 520" fill="#ffffff" />
+      <line x1="554" y1="512" x2="568" y2="512" stroke-width="2" />
+
+      <!-- Sağ Bacak -->
+      <path d="M 564 450 
+               C 572 475, 582 500, 590 522 
+               L 626 522 
+               C 620 500, 610 475, 604 450 Z" />
+      <path d="M 590 514 C 600 518, 616 518, 626 514" fill="none" stroke="#94a3b8" stroke-width="2" />
+
+      <!-- Sağ Ayakkabı -->
+      <path d="M 584 530 
+               C 584 522, 594 518, 608 518 
+               L 640 518 
+               C 646 518, 650 522, 650 530 
+               C 650 538, 644 542, 634 542 
+               L 592 542 
+               C 586 542, 584 538, 584 530 Z" fill="#ffffff" />
+      <line x1="584" y1="536" x2="650" y2="536" stroke="#94a3b8" stroke-width="1.8" />
+      <path d="M 598 518 C 598 510, 608 504, 620 504 L 636 504 C 642 504, 644 510, 644 518" fill="#ffffff" />
+      <line x1="612" y1="510" x2="626" y2="510" stroke-width="2" />
+    </g>
+
+    <!-- BOYUN -->
+    <path d="M 538 230 L 539 248" stroke-width="2.4" />
+    <path d="M 555 230 L 554 248" stroke-width="2.4" />
+
+    <!-- BAŞ VE YÜZ -->
+    <path d="M 523 192 
+             C 514 204, 516 218, 524 230 
+             C 532 242, 550 246, 564 240 
+             C 578 234, 584 220, 584 206 
+             C 584 194, 576 188, 564 186" fill="#ffffff" />
+    
+    <path d="M 573 202 C 577 202, 577 210, 572 210" fill="#ffffff" stroke-width="1.8" />
+    <circle cx="574" cy="212" r="2.2" fill="#0284c7" stroke="#4a4a4a" stroke-width="1" />
+
+    <!-- DALGALI ŞIK BOB SAÇ -->
+    <path d="M 518 200 
+             C 514 170, 532 154, 552 154 
+             C 570 154, 584 166, 586 184 
+             C 590 200, 588 224, 578 236 
+             C 572 242, 564 238, 564 228 
+             C 570 214, 568 188, 556 182 
+             C 540 176, 524 188, 518 200 Z" 
+          fill="#ffffff" stroke-width="2.8" />
+    <path d="M 518 200 C 514 214, 518 232, 526 240 C 532 242, 536 236, 534 226 C 532 216, 526 206, 518 200 Z" fill="#ffffff" stroke-width="2.4" />
+    <path d="M 542 162 C 554 160, 568 166, 574 176" fill="none" stroke="#64748b" stroke-width="2" />
+
+    <!-- Gözler, Kaşlar, Tebessüm -->
+    <circle cx="538" cy="201" r="2.6" fill="#4a4a4a" />
+    <circle cx="556" cy="201" r="2.6" fill="#4a4a4a" />
+    <path d="M 541 197 L 544 195" stroke="#4a4a4a" stroke-width="1.6" />
+    <path d="M 559 197 L 562 195" stroke="#4a4a4a" stroke-width="1.6" />
+    <path d="M 533 194 C 537 192, 542 193, 544 195" fill="none" stroke-width="1.6" />
+    <path d="M 551 194 C 556 192, 561 193, 563 195" fill="none" stroke-width="1.6" />
+    <path d="M 548 203 C 550 207, 547 208, 545 208" fill="none" stroke-width="1.6" />
+    <path d="M 540 214 C 546 221, 554 220, 558 214" fill="none" stroke-width="2.4" />
+    <ellipse cx="530" cy="210" rx="4.8" ry="2.6" fill="#fda4af" opacity="0.75" stroke="none" />
+    <ellipse cx="562" cy="210" rx="4.8" ry="2.6" fill="#fda4af" opacity="0.75" stroke="none" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- 4. ÇOCUK (CHILD) - Kucakta Oyuncak Ayıcığı Tutan Sevimli Minik            -->
+  <!-- ========================================================================= -->
+  <g id="lemonadeChild" stroke="#4a4a4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Banktan Sallanan Tombul Bebek Bacakları & Minik Sneaker'lar -->
+    <g fill="#ffffff">
+      <!-- Sol Minik Bacak (Bank kenarından sarkan tombul bacak) -->
+      <path d="M 414 445 
+               C 410 468, 408 490, 408 506 
+               L 428 508 
+               C 430 490, 432 468, 434 445 Z" />
+      <path d="M 408 500 C 414 504, 422 504, 428 500" fill="none" stroke="#94a3b8" stroke-width="1.6" />
+      <!-- Sol Bebek Sneaker'ı -->
+      <path d="M 396 510 
+               C 396 502, 404 498, 416 498 
+               L 434 500 
+               C 440 502, 442 508, 440 516 
+               L 436 522 
+               C 432 526, 424 526, 416 526 
+               L 400 522 
+               C 396 520, 396 516, 396 510 Z" fill="#ffffff" />
+      <line x1="396" y1="518" x2="440" y2="520" stroke="#94a3b8" stroke-width="1.6" />
+      <line x1="412" y1="504" x2="424" y2="506" stroke-width="2" />
+
+      <!-- Sağ Minik Bacak (Neşeyle sarkan tombul bacak) -->
+      <path d="M 440 445 
+               C 442 468, 446 490, 450 506 
+               L 470 508 
+               C 468 490, 464 468, 460 445 Z" />
+      <path d="M 450 500 C 456 504, 464 504, 470 500" fill="none" stroke="#94a3b8" stroke-width="1.6" />
+      <!-- Sağ Bebek Sneaker'ı -->
+      <path d="M 444 510 
+               C 444 502, 454 498, 466 498 
+               L 484 500 
+               C 490 502, 492 508, 490 516 
+               L 486 522 
+               C 482 526, 474 526, 466 526 
+               L 450 522 
+               C 444 520, 444 516, 444 510 Z" fill="#ffffff" />
+      <line x1="444" y1="518" x2="488" y2="520" stroke="#94a3b8" stroke-width="1.6" />
+      <line x1="462" y1="504" x2="474" y2="506" stroke-width="2" />
+    </g>
+
+    <!-- ÇOCUK TULUM GÖVDESİ -->
+    <g fill="#ffffff">
+      <path d="M 412 375 
+               C 406 395, 408 420, 414 445 
+               L 462 445 
+               C 466 420, 468 395, 462 375 
+               C 448 370, 426 370, 412 375 Z" />
+      
+      <!-- Tulum Askıları -->
+      <path d="M 422 374 L 422 445" stroke="#0284c7" stroke-width="3" />
+      <path d="M 452 374 L 452 445" stroke="#0284c7" stroke-width="3" />
+      <circle cx="422" cy="405" r="2.5" fill="#f59e0b" stroke="#4a4a4a" stroke-width="1" />
+      <circle cx="452" cy="405" r="2.5" fill="#f59e0b" stroke="#4a4a4a" stroke-width="1" />
+
+      <!-- İç Tişört Çizgileri -->
+      <path d="M 416 392 C 430 395, 446 395, 460 392" fill="none" stroke="#0284c7" stroke-width="1.8" />
+      <path d="M 428 374 C 434 380, 442 380, 448 374" fill="#f1f5f9" stroke="#4a4a4a" stroke-width="1.8" />
+    </g>
+
+    <!-- SEVİMLİ PELUŞ AYICIK (Kucakta Tutulan Sevimli Oyuncak) -->
+    <g transform="translate(424, 388)" stroke="#4a4a4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff">
+      <!-- Ayıcık Kulakları -->
+      <circle cx="8" cy="8" r="5" fill="#fef3c7" />
+      <circle cx="24" cy="8" r="5" fill="#fef3c7" />
+      <!-- Ayıcık Başı -->
+      <circle cx="16" cy="15" r="11" fill="#ffffff" />
+      <ellipse cx="13" cy="14" rx="1.5" ry="2" fill="#4a4a4a" stroke="none" />
+      <ellipse cx="19" cy="14" rx="1.5" ry="2" fill="#4a4a4a" stroke="none" />
+      <ellipse cx="16" cy="18" rx="2" ry="1.2" fill="#4a4a4a" stroke="none" />
+      <path d="M 14 20 Q 16 22 18 20" fill="none" />
+      <!-- Ayıcık Gövdesi & Patileri -->
+      <ellipse cx="16" cy="30" rx="9" ry="10" fill="#ffffff" />
+      <ellipse cx="8" cy="32" rx="4" ry="3" fill="#ffffff" />
+      <ellipse cx="24" cy="32" rx="4" ry="3" fill="#ffffff" />
+    </g>
+
+    <!-- ÇOCUĞUN KOLLARI (Ayıcığı Kucaklayan Kollar) -->
+    <g fill="#ffffff">
+      <path d="M 414 378 
+               C 406 390, 412 410, 426 414 
+               C 432 416, 434 408, 428 404 
+               C 422 400, 418 390, 422 380 Z" />
+      <circle cx="426" cy="412" r="4.5" />
+
+      <path d="M 460 378 
+               C 468 390, 462 410, 448 414 
+               C 442 416, 440 408, 446 404 
+               C 452 400, 456 390, 452 380 Z" />
+      <circle cx="448" cy="412" r="4.5" />
+    </g>
+
+    <!-- ÇOCUK BAŞ VE YÜZ -->
+    <path d="M 418 330 
+             C 416 314, 428 302, 442 302 
+             C 456 302, 468 314, 466 330 
+             C 466 346, 456 358, 442 358 
+             C 428 358, 418 346, 418 330 Z" fill="#ffffff" stroke-width="2.6" />
+
+    <path d="M 418 332 C 414 332, 414 340, 418 340" fill="#ffffff" stroke-width="1.8" />
+    <path d="M 466 332 C 470 332, 470 340, 466 340" fill="#ffffff" stroke-width="1.8" />
+
+    <!-- TERS BEYSBOL ŞAPKASI (Cute Cap) -->
+    <path d="M 417 324 
+             C 414 306, 427 294, 442 294 
+             C 457 294, 470 306, 467 324 
+             C 462 328, 422 328, 417 324 Z" 
+          fill="#ffffff" stroke-width="2.5" />
+    <path d="M 462 318 C 474 314, 482 320, 480 328 C 474 328, 466 324, 462 318 Z" fill="#e2e8f0" stroke-width="2" />
+    <circle cx="442" cy="295" r="2.5" fill="#4a4a4a" />
+
+    <!-- İri Sevimli Gözler -->
+    <ellipse cx="434" cy="332" rx="3.2" ry="3.8" fill="#4a4a4a" />
+    <circle cx="435.5" cy="330.5" r="1.2" fill="#ffffff" />
+    <ellipse cx="450" cy="332" rx="3.2" ry="3.8" fill="#4a4a4a" />
+    <circle cx="451.5" cy="330.5" r="1.2" fill="#ffffff" />
+
+    <circle cx="442" cy="338" r="1.3" fill="#4a4a4a" />
+    <path d="M 434 342 C 436 351, 448 351, 450 342 Z" fill="#fda4af" stroke-width="2" />
+    <ellipse cx="427" cy="338" rx="4.5" ry="2.5" fill="#fda4af" opacity="0.85" stroke="none" />
+    <ellipse cx="457" cy="338" rx="4.5" ry="2.5" fill="#fda4af" opacity="0.85" stroke="none" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- 5. SEVİMLİ KÖPEK (PUPPY) - Bankın Yanında Oturan (x: 130 .. 205)          -->
+  <!-- ========================================================================= -->
+  <g id="lemonadePuppy" stroke="#4a4a4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Kuyruk -->
+    <path d="M 125 528 C 108 522, 102 505, 110 495 C 116 488, 128 502, 142 516" fill="#ffffff" />
+
+    <!-- Arka Patiler ve Gövde -->
+    <path d="M 215 465 
+             C 190 482, 160 504, 150 534 
+             C 145 554, 157 564, 181 564 
+             C 197 564, 205 556, 209 544" fill="#ffffff" />
+    <ellipse cx="175" cy="560" rx="14" ry="7" fill="#ffffff" />
+    <line x1="170" y1="560" x2="170" y2="564" stroke-width="2.2" />
+    <line x1="178" y1="560" x2="178" y2="564" stroke-width="2.2" />
+
+    <!-- Göğüs -->
+    <path d="M 235 475 C 255 500, 252 526, 242 546" fill="#ffffff" />
+    <path d="M 244 502 C 254 510, 255 520, 248 528" fill="none" stroke-width="2.2" />
+
+    <!-- Ön Patiler -->
+    <g fill="#ffffff">
+      <path d="M 236 532 L 230 564 C 230 567, 224 570, 216 570 C 208 570, 206 566, 207 560 L 216 528" />
+      <line x1="214" y1="566" x2="214" y2="570" stroke-width="2.2" />
+      <line x1="222" y1="566" x2="222" y2="570" stroke-width="2.2" />
+    </g>
+
+    <!-- Tasma & Altın Künye -->
+    <path d="M 205 464 C 218 474, 238 478, 260 468" fill="none" stroke="#0284c7" stroke-width="6" />
+    <path d="M 205 464 C 218 474, 238 478, 260 468" fill="none" stroke="#ffffff" stroke-width="2.4" />
+    <circle cx="236" cy="477" r="3.2" fill="#f59e0b" stroke="#4a4a4a" stroke-width="1.2" />
+
+    <!-- Kafa -->
+    <path d="M 224 402 
+             C 240 388, 262 394, 278 406 
+             C 290 414, 305 418, 318 426 
+             C 322 430, 322 436, 316 440 
+             C 305 446, 290 450, 276 450 
+             C 266 454, 256 460, 245 462 
+             C 228 466, 210 458, 208 446 
+             C 206 430, 212 412, 224 402 Z" fill="#ffffff" />
+
+    <path d="M 314 422 C 322 426, 322 433, 316 436 C 310 437, 308 431, 314 422 Z" fill="#4a4a4a" />
+    <path d="M 292 442 C 302 446, 310 443, 314 436" fill="none" stroke-width="2.4" />
+
+    <ellipse cx="258" cy="418" rx="3.4" ry="4.4" fill="#4a4a4a" />
+    <circle cx="259.5" cy="416.5" r="1.3" fill="#ffffff" />
+    <path d="M 250 408 C 256 404, 264 406, 268 412" fill="none" stroke-width="2" />
+
+    <path d="M 232 403 L 240 368 C 242 364, 249 367, 251 374 L 252 398" fill="#ffffff" stroke-width="2.4" />
+    <path d="M 220 413 L 220 384 C 221 380, 227 381, 230 388 L 232 404" fill="#ffffff" stroke-width="2.2" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- 6. KORUYUCU SAĞLIK VE AİLE KALBİ / IŞILTILARI                            -->
+  <!-- ========================================================================= -->
+  <g transform="translate(435, 75)">
+    <path d="M 12 28 
+             C 0 16, -10 6, -2 -4 
+             C 6 -12, 12 0, 12 0 
+             C 12 0, 18 -12, 26 -4 
+             C 34 6, 24 16, 12 28 Z" 
+          fill="#ffffff" stroke="#059669" stroke-width="2.5" />
+    <rect x="10" y="5" width="4" height="10" rx="1" fill="#059669" />
+    <rect x="7" y="8" width="10" height="4" rx="1" fill="#059669" />
+  </g>
+
+  <g transform="translate(340, 100)">
+    <path d="M 0 6 Q 6 6 6 0 Q 6 6 12 6 Q 6 6 6 12 Q 6 6 0 6 Z" fill="#10b981" opacity="0.85" />
+  </g>
+  <g transform="translate(525, 105)">
+    <path d="M 0 5 Q 5 5 5 0 Q 5 5 10 5 Q 5 5 5 10 Q 5 5 0 5 Z" fill="#0284c7" opacity="0.85" />
+  </g>
+  <g transform="translate(230, 140)">
+    <path d="M 0 4 Q 4 4 4 0 Q 4 4 8 4 Q 4 4 4 8 Q 4 4 0 4 Z" fill="#f59e0b" opacity="0.75" />
+  </g>
+</svg>

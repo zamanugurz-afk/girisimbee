@@ -39,6 +39,7 @@ export function Footer() {
         { label: 'Gizlilik Politikası', href: '/yasal/gizlilik' },
         { label: 'KVKK Aydınlatma Metni', href: '/yasal/kvkk-aydinlatma' },
         { label: 'Açık Rıza Metni', href: '/yasal/acik-riza' },
+        { label: 'Çerez Politikası', href: '/yasal/cerez' },
         { label: 'Çerez Tercihleri', href: '/yasal/cerez-tercihleri' },
       ],
     },

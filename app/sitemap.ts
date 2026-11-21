@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getAllCategoryRoutePaths } from '@/features/listings/config/marketplace.config';
 import { resolveCanonicalSiteUrl } from '@/lib/site-url';
+import { MONTHLY_TREND_IDEAS } from '@/lib/data/monthly-trend-ideas';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = resolveCanonicalSiteUrl();
@@ -15,10 +16,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/is-ariyorum',
     '/partners',
     '/girisim-ortaklik',
-    '/dijital-ai',
     '/franchise/buy',
+    '/franchise/give',
+    '/isletme-devri',
     '/market',
+    '/radar',
+    '/is-kurma-asistani',
+    '/trend-fikirler',
+    '/zamansigorta',
+    '/zamansigorta/kasko',
+    '/zamansigorta/trafik',
+    '/zamansigorta/dask',
+    '/zamansigorta/saglik',
     '/reklam',
+    '/destek',
+    '/iletisim-talepleri',
     '/ilan/olustur',
     '/yasal/gizlilik',
     '/yasal/kvkk',
@@ -27,17 +39,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/yasal/cerez',
     '/yasal/cerez-tercihleri',
     '/yasal/kullanici-sozlesmesi',
-    '/kvkk',
   ];
 
   const categoryPaths = getAllCategoryRoutePaths();
+  const trendIdeaPaths = MONTHLY_TREND_IDEAS.map((idea) => `/trend-fikirler/${idea.id}`);
+  const marketItemPaths = ['market-ad-1', 'market-ad-2', 'market-ad-3', 'market-ad-4'].map(
+    (id) => `/market/${id}`
+  );
 
-  const paths = Array.from(new Set([...staticPaths, ...categoryPaths]));
+  const paths = Array.from(
+    new Set([...staticPaths, ...categoryPaths, ...trendIdeaPaths, ...marketItemPaths])
+  );
 
-  return paths.map((path) => ({
-    url: `${siteUrl}${path === '/' ? '' : path}`,
-    lastModified: new Date(),
-    changeFrequency: path === '/' || path === '/kesfet' ? 'daily' : 'weekly',
-    priority: path === '/' ? 1 : path === '/kesfet' || path === '/market' ? 0.9 : 0.7,
-  }));
+  return paths.map((path) => {
+    const isTopPriority = path === '/' || path === '/kesfet' || path === '/market' || path === '/radar';
+    const isDynamicContent = path.startsWith('/trend-fikirler/') || path.startsWith('/market/');
+    
+    return {
+      url: `${siteUrl}${path === '/' ? '' : path}`,
+      lastModified: new Date(),
+      changeFrequency: isTopPriority ? 'daily' : isDynamicContent ? 'weekly' : 'monthly',
+      priority: path === '/' ? 1.0 : isTopPriority ? 0.9 : 0.7,
+    };
+  });
 }

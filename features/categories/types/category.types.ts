@@ -22,6 +22,8 @@ export interface ContentItem {
   listingId?: string;
   /** Optional override for card link (e.g. franchise detail routes). */
   href?: string;
+  categorySlug?: string;
+  listingTypeSlug?: string;
   type: ContentType;
   title: string;
   subtitle?: string;

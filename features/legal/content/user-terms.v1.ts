@@ -61,7 +61,7 @@ export function buildUserTermsDocument(): LegalDocumentBody {
         id: 'user-provided-data',
         title: '8. Kullanıcı tarafından sağlanan bilgilerin sorumluluğu',
         paragraphs: [
-          'Profil, iletişim, belge, CV ve serbest metin alanlarına girdiğiniz bilgilerin doğruluğundan ve hukuka uygunluğundan siz sorumlusunuz. Özel nitelikli kişisel verileri (sağlık, inanç, sendika vb.) gereksiz yere paylaşmayın; Platform bunları kasıtlı olarak talep etmez.',
+          'Profil, iletişim, belge, CV ve serbest metin alanlarına girdiğiniz bilgilerin doğruluğundan ve hukuka uygunluğundan siz sorumlusunuz. 7499 sayılı Kanun ile değişik KVKK m. 6 uyarınca özel nitelikli kişisel verileri (sağlık, inanç, sendika vb.) gereksiz yere paylaşmayın; Platform bunları kasıtlı olarak talep etmez.',
         ],
       },
       {

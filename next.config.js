@@ -1,10 +1,15 @@
 /** @type {import('next').NextConfig} */
 // Force trigger deployment v0.3.1
 const nextConfig = {
+  reactStrictMode: false,
+  swcMinify: true,
+  compress: true,
+  onDemandEntries: {
+    maxInactiveAge: 60 * 1000 * 60,
+    pagesBufferLength: 50,
+  },
   experimental: {
     serverComponentsExternalPackages: ['pdf-parse'],
-    cpus: 1,
-    workerThreads: false,
   },
   eslint: {
     ignoreDuringBuilds: true,
@@ -23,7 +28,7 @@ const nextConfig = {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           {
             key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=()',
+            value: 'camera=(), microphone=(), geolocation=(self)',
           },
         ],
       },
@@ -35,6 +40,13 @@ const nextConfig = {
       { source: '/kategori/dijital-ai', destination: '/market', permanent: false },
       { source: '/ilanlar', destination: '/kesfet', permanent: false },
       { source: '/franchise', destination: '/franchise/buy', permanent: false },
+      { source: '/yasal/gizlilik-politikasi', destination: '/yasal/gizlilik', permanent: true },
+      { source: '/yasal/kullanim-kosullari', destination: '/yasal/kullanici-sozlesmesi', permanent: true },
+      { source: '/yasal/cerez-politikasi', destination: '/yasal/cerez', permanent: true },
+      { source: '/gizlilik-politikasi', destination: '/yasal/gizlilik', permanent: true },
+      { source: '/kullanim-kosullari', destination: '/yasal/kullanici-sozlesmesi', permanent: true },
+      { source: '/cerez-politikasi', destination: '/yasal/cerez', permanent: true },
+      { source: '/kvkk', destination: '/yasal/kvkk-aydinlatma', permanent: true },
       { source: '/hesabim', destination: '/dashboard', permanent: false },
       { source: '/hesabim/profilim', destination: '/dashboard/profil', permanent: false },
       { source: '/hesabim/guvenlik', destination: '/dashboard/guvenlik', permanent: false },

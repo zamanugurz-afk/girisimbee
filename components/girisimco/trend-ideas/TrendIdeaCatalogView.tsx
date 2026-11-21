@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Flame, ArrowLeft } from 'lucide-react';
-import { MONTHLY_TREND_IDEAS } from '@/lib/data/monthly-trend-ideas';
-import { TrendIdeaCard, TrendIdeaAdvertiseCta } from './TrendIdeaCard';
+import { MONTHLY_TREND_IDEAS, CURRENT_EDITION_TITLE } from '@/lib/data/monthly-trend-ideas';
+import { TrendIdeaCard } from './TrendIdeaCard';
 import { cn } from '@/lib/utils';
 
 export function TrendIdeaCatalogView() {
@@ -37,7 +37,7 @@ export function TrendIdeaCatalogView() {
 
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-bold border border-amber-500/20">
             <Flame className="w-3.5 h-3.5 fill-current" />
-            Eylül 2026 Edisyonu
+            {CURRENT_EDITION_TITLE}
           </span>
         </div>
 
@@ -92,11 +92,6 @@ export function TrendIdeaCatalogView() {
               </div>
             );
           })}
-
-          {/* 5. Reklam Kartı (CTA) */}
-          <div className="relative flex flex-col h-full">
-            <TrendIdeaAdvertiseCta />
-          </div>
         </div>
 
       </div>

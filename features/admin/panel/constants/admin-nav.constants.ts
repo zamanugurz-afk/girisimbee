@@ -2,9 +2,13 @@ import type { LucideIcon } from 'lucide-react';
 import {
   BadgeCheck,
   Bell,
+  BookOpen,
   Building2,
+  Compass,
   CreditCard,
   FileText,
+  Flame,
+  Globe,
   Handshake,
   Inbox,
   LayoutDashboard,
@@ -16,6 +20,7 @@ import {
   Shield,
   Sparkles,
   Store,
+  Terminal,
   Users,
 } from 'lucide-react';
 
@@ -26,6 +31,9 @@ export type AdminNavId =
   | 'users'
   | 'companies'
   | 'listings'
+  | 'trend_ideas'
+  | 'radar'
+  | 'placements'
   | 'verifications'
   | 'moderation'
   | 'contact_requests'
@@ -57,6 +65,8 @@ export const ADMIN_ROUTES = {
   users: `${ADMIN_PANEL_BASE}/users`,
   companies: `${ADMIN_PANEL_BASE}/companies`,
   listings: `${ADMIN_PANEL_BASE}/listings`,
+  trendIdeas: `${ADMIN_PANEL_BASE}/trend-fikirler`,
+  radar: `${ADMIN_PANEL_BASE}/radar`,
   verifications: `${ADMIN_PANEL_BASE}/verifications`,
   moderation: `${ADMIN_PANEL_BASE}/moderation`,
   contactRequests: `${ADMIN_PANEL_BASE}/iletisim-talepleri`,
@@ -90,6 +100,8 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
   { id: 'users', label: 'Kullanıcılar', href: ADMIN_ROUTES.users, icon: Users },
   { id: 'companies', label: 'Şirketler', href: ADMIN_ROUTES.companies, icon: Building2 },
   { id: 'listings', label: 'İlanlar', href: ADMIN_ROUTES.listings, icon: Megaphone },
+  { id: 'trend_ideas', label: 'Trend İş Fikirleri', href: ADMIN_ROUTES.trendIdeas, icon: Flame },
+  { id: 'radar', label: 'Girişim İş Radarı', href: ADMIN_ROUTES.radar, icon: Compass },
   {
     id: 'placements',
     label: 'Vitrinler',
@@ -148,13 +160,18 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
     href: ADMIN_ROUTES.kvkkConsents,
     icon: FileText,
   },
+  { id: 'content', label: 'İçerik Yönetimi', href: ADMIN_ROUTES.content, icon: BookOpen },
+  { id: 'seo', label: 'SEO & Meta', href: ADMIN_ROUTES.seo, icon: Globe },
   { id: 'settings', label: 'Ayarlar', href: ADMIN_ROUTES.settings, icon: Settings },
+  { id: 'logs', label: 'Sistem Günlükleri', href: ADMIN_ROUTES.logs, icon: Terminal },
 ] as const;
 
 export const ADMIN_BREADCRUMB_LABELS: Record<string, string> = {
   [ADMIN_PANEL_BASE]: 'Yönetim Merkezi',
   [ADMIN_ROUTES.users]: 'Kullanıcılar',
   [ADMIN_ROUTES.listings]: 'İlanlar',
+  [ADMIN_ROUTES.trendIdeas]: 'Trend İş Fikirleri (Aylık Edisyon)',
+  [ADMIN_ROUTES.radar]: 'Girişim İş Radarı & Lokasyon',
   [ADMIN_ROUTES.verifications]: 'Doğrulamalar',
   [ADMIN_ROUTES.moderation]: 'Moderasyon / Şikayetler',
   [ADMIN_ROUTES.contactRequests]: 'İletişim Talepleri',

@@ -9,14 +9,18 @@ import { cn } from '@/lib/utils';
 
 const AUTH_PAGES = new Set([
   '/giris',
-  '/kayit',
   '/sifremi-unuttum',
   '/sifre-sifirla',
   '/sifre-yenile',
   '/eposta-dogrula',
 ]);
 
+const NO_FOOTER_PAGES = new Set([
+  '/kayit',
+]);
+
 function usesSiteChrome(pathname: string): boolean {
+  if (pathname.startsWith('/zamansigorta')) return false;
   if (AUTH_PAGES.has(pathname)) return false;
   if (pathname.startsWith('/admin')) return false;
   if (pathname.startsWith('/dashboard')) return false;
@@ -41,15 +45,21 @@ const PersistentSiteFooter = memo(function PersistentSiteFooter() {
  */
 export function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  if (pathname?.startsWith('/zamansigorta')) {
+    return <>{children}</>;
+  }
   const showChrome = usesSiteChrome(pathname);
+  const hideFooter = NO_FOOTER_PAGES.has(pathname) || pathname?.startsWith('/kayit');
 
   return (
     <>
       <div className={cn(!showChrome && 'hidden')} aria-hidden={!showChrome}>
         <PersistentSiteHeader />
       </div>
-      <div className={cn(showChrome && 'min-h-screen bg-background')}>{children}</div>
-      <div className={cn(!showChrome && 'hidden')} aria-hidden={!showChrome}>
+      <div className={cn(showChrome && (hideFooter ? 'h-screen pt-[var(--gc-header-height,3.75rem)] bg-background flex flex-col justify-center overflow-y-auto' : 'min-h-screen bg-background'))}>
+        {children}
+      </div>
+      <div className={cn((!showChrome || hideFooter) && 'hidden')} aria-hidden={!showChrome || hideFooter}>
         <PersistentSiteFooter />
       </div>
     </>

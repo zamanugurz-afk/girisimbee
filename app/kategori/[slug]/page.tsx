@@ -7,7 +7,7 @@ import {
 import { getAllCategorySlugs, resolveCategorySlug } from '@/features/listings/config/marketplace.config';
 
 interface PageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }> | { slug: string };
 }
 
 export function generateStaticParams() {
@@ -15,10 +15,12 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  return buildCategoryMetadata(params.slug);
+  const p = await params;
+  return buildCategoryMetadata(p.slug);
 }
 
-export default function CategoryPage({ params }: PageProps) {
-  if (!resolveCategorySlug(params.slug)) notFound();
-  return <CategoryMarketplacePage categorySlug={params.slug} />;
+export default async function CategoryPage({ params }: PageProps) {
+  const p = await params;
+  if (!resolveCategorySlug(p.slug)) notFound();
+  return <CategoryMarketplacePage categorySlug={p.slug} />;
 }

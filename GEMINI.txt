@@ -1,0 +1,228 @@
+GİRİŞİMBEE — GEMINI YAPAY ZEKÂ GELİŞTİRİCİ & MİMARİ EL KİTABI (GEMINI.TXT)
+================================================================================
+
+Bu doküman, Girişimbee projesinde çalışacak tüm Google Gemini ve yapay zekâ
+asistanları için hazırlanmış resmi bağlam, mimari kılavuz ve operasyon
+kuralları belgesidir. Projede kod yazarken, hata ayıklarken veya yeni modül
+tasarlarken buradaki ilkelere, kurallara ve mimari kalıplara kesinlikle
+uyulmalıdır.
+
+--------------------------------------------------------------------------------
+1. PROJE KİMLİĞİ VE TEMEL VİZYON
+--------------------------------------------------------------------------------
+- Proje Adı: Girişimbee (Girisimbee)
+- Sürüm: v0.3.1 (Production Candidate)
+- Slogan: "Fikirler Uçuşur, Fırsatlar Doğar."
+- Canlı / Geliştirme URL: http://localhost:3000 / https://www.girisimbee.com
+- Tanım: Melek yatırımcıları, erken aşama girişimleri, kurucu ortak arayanları,
+  iş arayan yetenekleri, işverenleri, bayilik (franchise) ağlarını, devren
+  işletme alıcı/satıcılarını ve dijital/AI çözüm üreticilerini güvenli, gizlilik
+  odaklı ve veri odaklı bir çatı altında toplayan hibrit pazar yeri ve SaaS platformu.
+
+--------------------------------------------------------------------------------
+2. TEKNOLOJİ YIĞINI (TECH STACK)
+--------------------------------------------------------------------------------
+- Framework: Next.js (App Router) v13.5.1 (Node.js 18+ / 20+)
+- Kütüphane: React / React DOM v18.2.0
+- Tip Güvenliği: TypeScript v5.2.2 (strict: true)
+- Stil & Tasarım: Tailwind CSS v3.3.3 + Radix UI Primitives + Lucide React
+- Animasyon: Framer Motion v10.16.4
+- Durum Yönetimi: Zustand v4.4.1 & TanStack Query v4.35.3
+- Şema & Validasyon: Zod v3.22.2 & React Hook Form v7.45.4
+- Veritabanı & Auth: Supabase (PostgreSQL 15) @supabase/supabase-js v2.38.4, RLS Politikaları
+- Bağımlılık Enjeksiyonu: Dual Persistence Container (In-Memory Mock & Supabase Postgres)
+- Harita & GIS: Leaflet + React-Leaflet (Yatırım Radarı GeoJSON ısı haritası)
+- Test Altyapısı: Vitest + Playwright (265 test dosyası, 2.133+ test, %100 geçme oranı)
+
+--------------------------------------------------------------------------------
+3. MİMARİ KURALLAR VE DEĞİŞMEZLER (NON-NEGOTIABLE RULES)
+--------------------------------------------------------------------------------
+Gemini bu projede çalışırken aşağıdaki kuralları ASLA İHLAL ETMEMELİDİR:
+
+1. Kategori Belirleyiciliği & Süper Vitrin İzolasyonu:
+   - Her kategorinin pazar yeri sayfasındaki (CategoryMarketplacePage) "Süper
+     İlanlar (Vitrin)" bileşeni yalnızca o kategoriye ait onaylı süper ilanları
+     listelemelidir.
+   - Çapraz kategori sızıntısı (cross-category bleeding) kesinlikle yasaktır
+     (Örn: İş Arayanlar vitrininde Devren Kafe veya Franchise ilanı görünemez).
+
+2. Aday Gizliliği & Şirket Profili Zorunluluğu (Candidate Contact Gate):
+   - İş arayan yeteneklerin (is-bul / CareerProfilePreview) ilanlarına yalnızca
+     sistemde kayıtlı bir Şirket Profili (CompanyProfile) bulunan kurumsal hesaplar
+     iletişim talebi gönderebilir.
+   - Ziyaretçi (misafir) veya henüz şirket oluşturmamış bireysel kullanıcılar
+     "İletişim Talebi Gönder" butonuna tıkladığında doğrudan CompanyRequiredDialog
+     modalı açılmalıdır.
+   - Telefon numaraları ve tam kimlik bilgileri, taraflar karşılıklı iletişim
+     talebini onaylayana kadar maskelenir (contact-disclosure.ts).
+
+3. "Fikrim Var, Bütçem Yok" Modülü De-Coupling Kuralı:
+   - "Fikrim Var, Bütçem Yok" modülü menülerden, vitrin kartlarından ve arama
+     alanlarından de-couple edilmiştir.
+   - /fikrim-var rotası /trend-fikirler sayfasına yönlendirilir (redirect('/trend-fikirler')).
+   - Altyapı bileşenleri kod tabanında korunmalı ancak kullanıcı açıkça talep
+     etmedikçe ana site navigasyonuna tekrar eklenmemelidir.
+
+4. Çift Katmanlı Veri Yönetimi (Dual-Persistence Container):
+   - Veri erişimi doğrudan supabase.from(...) yerine lib/persistence/container.ts
+     üzerinden servis edilir.
+   - Bir özellik eklenirken hem Mock*Repository (birim testleri için) hem de
+     Supabase*Repository (canlı ortam için) tutarlı tutulmalıdır.
+
+5. Bakım Modu ve Önizleme (Site Mode Bypass):
+   - Çevresel değişken NEXT_PUBLIC_SITE_MODE=maintenance olarak ayarlandığında,
+     localhost haricindeki trafik /bakim sayfasına yönlendirilir.
+   - Önizleme için gb_preview=1 çerezi (cookie) gereklidir.
+
+--------------------------------------------------------------------------------
+4. İLAN KATEGORİLERİ VE ROTA HARİTASI
+--------------------------------------------------------------------------------
+Platformda 10 ana kategori ve dinamik alt akışlar mevcuttur:
+
+1. Yatırım Arayan Girişimler:
+   - URL: /kategori/yatirim-ara
+   - İlan Tipi / Modül: yatirim
+   - Açıklama: Girişim sunumu, finansman hedefi, aşama
+
+2. Melek Yatırımcılar & Fonlar:
+   - URL: /kategori/yatirimci
+   - İlan Tipi / Modül: yatirim
+   - Açıklama: Yatırım bütçesi, sektör ilgisi, portföy
+
+3. Girişim Ortaklığı:
+   - URL: /kategori/ortaklik
+   - İlan Tipi / Modül: ortaklik
+   - Açıklama: Co-founder, CTO, büyüme ortağı arayışı
+
+4. İş Arayanlar (Adaylar):
+   - URL: /is (jobFlow=seek) / /kategori/is-bul
+   - İlan Tipi / Modül: candidates
+   - Açıklama: Şirket profili zorunlu, gizlilik modu, CV çıkarma motoru
+
+5. İşe Alım (İşverenler):
+   - URL: /is (jobFlow=hire) / /kategori/ise-al
+   - İlan Tipi / Modül: employers
+   - Açıklama: Pozisyon, maaş skalası, lokasyon
+
+6. Bayilik Verenler:
+   - URL: /kategori/bayilik-ver
+   - İlan Tipi / Modül: franchise
+   - Açıklama: Şube sayısı, franchise bedeli, ciro şartı
+
+7. Bayilik Arayanlar:
+   - URL: /kategori/bayilik-al
+   - İlan Tipi / Modül: franchise
+   - Açıklama: Bütçe, hedef şehir, sektör tercihi
+
+8. İşletme Devredenler:
+   - URL: /kategori/isletme-devret
+   - İlan Tipi / Modül: isletme-devri
+   - Açıklama: Ciro, kira, devir sebebi, fiziki varlıklar
+
+9. İşletme Devralanlar:
+   - URL: /kategori/isletme-devral
+   - İlan Tipi / Modül: isletme-devri
+   - Açıklama: Talep edilen bölge, hazır bütçe, sektör
+
+10. Hizmet Verenler & B2B:
+    - URL: /kategori/hizmetler
+    - İlan Tipi / Modül: hizmetler
+    - Açıklama: Hukuk, mali müşavirlik, yazılım, tasarım
+
+11. Dijital & Yapay Zekâ:
+    - URL: /kategori/dijital-ai
+    - İlan Tipi / Modül: dijital-ai
+    - Açıklama: SaaS ürünleri, mikro AI araçları
+
+--------------------------------------------------------------------------------
+5. DİZİN VE KLASÖR MİMARİSİ
+--------------------------------------------------------------------------------
+c:\Users\ugurz\Downloads\project\
+├── app/                                  # Next.js App Router sayfaları & API rotaları
+│   ├── (auth)/                           # /giris, /kayit, /sifremi-unuttum
+│   ├── api/                              # Backend route handlers (listings, contacts, messages, radar)
+│   ├── dashboard/                        # Kullanıcı ve kurumsal yönetim paneli
+│   ├── ilan/                             # /ilan/olustur, /ilan/[id], /ilan/duzenle/[id]
+│   ├── is/                               # Kariyer ana sayfası (Aday / İşveren seçimi)
+│   ├── kategori/[slug]/                  # Kategori listeleme & filtreleme motoru
+│   ├── kesfet/                           # Genel arama & keşfet ekranı
+│   ├── mesajlarim/                       # Canlı mesajlaşma arayüzü
+│   ├── trend-fikirler/                   # Trend iş fikirleri kataloğu
+│   ├── yatirim-radari/                   # GIS tabanlı interaktif harita analitiği
+│   └── zamansigorta/                     # Entegre sigorta alt hunisi
+├── features/                             # Domain bazlı iş mantığı modülleri
+│   ├── authentication/                   # RBAC, Auth context, useAuth hook
+│   ├── candidates/                       # CV çıkarma motoru, aday profili, deneyim kartları
+│   ├── companies/                        # Kurumsal şirket modeli, repository & dialogs
+│   ├── contact-requests/                 # İletişim talep motoru, yetki kontrolleri
+│   ├── listings/                         # İlan CRUD, mapper'lar, filtreler, vitrin motoru
+│   ├── matching/                         # Akıllı girişim/yatırımcı/aday eşleştirme algoritması
+│   ├── messaging/                        # Gerçek zamanlı sohbet altyapısı
+│   └── radar/                            # Leaflet harita kontrolü ve veri katmanı
+├── components/                           # Paylaşılan UI bileşenleri
+│   ├── girisimco/                        # Navbar, Footer, Hero, Vitrin, Trend kartları
+│   └── ui/                               # Radix tabanlı atomik bileşenler (Button, Modal, Badge...)
+├── lib/                                  # Altyapı ve kütüphane konfigürasyonları
+│   ├── persistence/                      # Repository container & dependency injection
+│   ├── supabase/                         # Browser ve Server Supabase client'ları
+│   └── utils.ts                          # Tailwind merge, para/tarih formatlayıcılar
+├── supabase/                             # SQL migration dosyaları, RLS kuralları, tohumlama
+├── scripts/                              # E2E doğrulama ve veri bakım scriptleri (.cjs)
+└── tests/                                # Entegrasyon ve sistem testleri
+
+--------------------------------------------------------------------------------
+6. VERİTABANI VE GÜVENLİK MODELİ
+--------------------------------------------------------------------------------
+Temel Tablolar:
+1. marketplace_listings: Ana ilan tablosu (kategori, tip, başlık, JSONB custom_fields, is_featured, is_super_vitrin).
+2. marketplace_companies: Kurumsal şirket profilleri (user_id, name, tax_number, verified).
+3. marketplace_contact_requests: İletişim talepleri (listing_id, sender_user_id, status: pending/accepted/rejected).
+4. marketplace_conversations & marketplace_messages: Mesajlaşma oturumları ve sohbet içerikleri.
+5. career_profiles: Aday yetenek havuzu, ayrıştırılmış CV verileri ve yetkinlikler.
+6. legal_consent_events: KVKK, İYS ve Kullanıcı Sözleşmesi yasal rıza kayıtları (IP, User-Agent, zaman damgası).
+
+Kullanıcı Rolleri (RBAC):
+- guest (Seviye 0): İlanları gezer, filtreler. İletişim veya ilan verme için giriş yapmalıdır.
+- user (Seviye 1): Standart bireysel üye. İlan verebilir, şirket profili açarsa adaylarla iletişim kurabilir.
+- admin (Seviye 2): İlan onaylama/reddetme, içerik moderasyonu, vitrin belirleme.
+- super_admin (Seviye 3): Sistem konfigürasyonu, rol atama, veritabanı temizleme ve denetim logları.
+
+--------------------------------------------------------------------------------
+7. GELİŞTİRME, TEST VE DOĞRULAMA KOMUTLARI
+--------------------------------------------------------------------------------
+Geliştirme Sunucusu Başlatma:
+  npm run dev -- -H 0.0.0.0
+
+Tüm Test Paketini Koşma (265 dosya, 2.133+ test):
+  npx vitest run
+
+Modül Bazlı Testleri Koşma:
+  npx vitest run features/contact-requests
+  npx vitest run features/candidates
+  npx vitest run features/listings
+
+Playwright Tarayıcı Testleri (Windows):
+  Microsoft Edge kurulu tarayıcısı ile scripts/ altına .cjs yazılarak çalıştırılır:
+  node scripts/ornek-dogrulama.cjs
+
+--------------------------------------------------------------------------------
+8. GEMINI İÇİN KODLAMA KURALLARI VE KRİTİK İPUÇLARI
+--------------------------------------------------------------------------------
+1. PowerShell Tırnak Kaçırma Sorunu:
+   Windows ortamında inline "node -e '...'" komutları tırnak işaretleri nedeniyle
+   hata verebilir. Karmaşık betikler için her zaman scripts/ altına .cjs dosyası
+   yazıp "node scripts/dosya.cjs" şeklinde çalıştırın.
+2. Next.js 13/15 Async Params:
+   Sayfa bileşenlerinde dinamik rotaları karşılarken "const { slug } = await params;"
+   veya React hook desenine dikkat edin.
+3. Tip Bütünlüğü (Zod & DTO):
+   Yeni bir ilan alanı eklenirken:
+   - features/listings/types/ altında tipi tanımlayın.
+   - listing-detail.mapper.ts içine DTO dönüşümünü ekleyin.
+   - İlgili form bileşeninde Zod şemasını güncelleyin.
+4. Mevcut Testleri Kırmama Prensibi:
+   Herhangi bir değişiklik sonrasında ilgili test dosyalarını koşarak geriye dönük
+   uyumluluğun (regression-free) korunduğundan emin olun.
+5. Kullanıcı Gizliliği ve Güvenlik:
+   İş arayan adayların doğrudan iletişim bilgilerini herkese açık arayüzlerde
+   asla render etmeyin; her zaman contact-disclosure.ts yardımcı fonksiyonlarını kullanın.

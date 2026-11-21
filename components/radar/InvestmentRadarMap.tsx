@@ -43,6 +43,7 @@ export default function InvestmentRadarMap({
 
   const [showSearchHereBtn, setShowSearchHereBtn] = useState(false);
   const [pannedCenter, setPannedCenter] = useState<{ lat: number; lng: number } | null>(null);
+  const [isMapReady, setIsMapReady] = useState(false);
 
   const radiusMetersRef = useRef(radiusMeters);
   radiusMetersRef.current = radiusMeters;
@@ -54,14 +55,29 @@ export default function InvestmentRadarMap({
     if (!containerRef.current || isInitializedRef.current) return;
 
     let isMounted = true;
+    const container = containerRef.current;
 
     async function initLeaflet() {
       const L = (await import('leaflet')).default;
       await import('@geoman-io/leaflet-geoman-free');
 
-      if (!containerRef.current || !isMounted) return;
+      if (!container || !isMounted) return;
 
-      const map = L.map(containerRef.current, {
+      // Defensive cleanup if container was previously initialized
+      if ((container as any)._leaflet_id) {
+        delete (container as any)._leaflet_id;
+      }
+
+      if (mapRef.current) {
+        try {
+          mapRef.current.remove();
+        } catch {
+          // ignore
+        }
+        mapRef.current = null;
+      }
+
+      const map = L.map(container, {
         center: [centerLat, centerLng],
         zoom,
         zoomControl: false,
@@ -174,36 +190,51 @@ export default function InvestmentRadarMap({
 
       competitorsLayerGroupRef.current = L.layerGroup().addTo(map);
       listingsLayerGroupRef.current = L.layerGroup().addTo(map);
+      setIsMapReady(true);
+
+      setTimeout(() => {
+        if (mapRef.current) {
+          mapRef.current.invalidateSize();
+        }
+      }, 250);
     }
 
     initLeaflet();
 
     return () => {
       isMounted = false;
+      setIsMapReady(false);
       if (mapRef.current) {
-        mapRef.current.remove();
+        try {
+          mapRef.current.remove();
+        } catch {
+          // ignore
+        }
         mapRef.current = null;
         isInitializedRef.current = false;
+      }
+      if (container && (container as any)._leaflet_id) {
+        delete (container as any)._leaflet_id;
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    if (!mapRef.current) return;
+    if (!isMapReady || !mapRef.current) return;
     setShowSearchHereBtn(false);
     mapRef.current.flyTo([centerLat, centerLng], zoom, {
       duration: 1.2,
       easeLinearity: 0.25,
     });
-  }, [centerLat, centerLng, zoom]);
+  }, [isMapReady, centerLat, centerLng, zoom]);
 
   useEffect(() => {
-    if (!mapRef.current) return;
+    if (!isMapReady || !mapRef.current) return;
 
     import('leaflet').then(({ default: L }) => {
       const map = mapRef.current;
-      if (!map) return;
+      if (!map || !(map as any)._container) return;
 
       if (circleLayerRef.current) {
         map.removeLayer(circleLayerRef.current);
@@ -256,14 +287,15 @@ export default function InvestmentRadarMap({
 
       centerMarkerRef.current = centerMarker;
     });
-  }, [centerLat, centerLng, radiusMeters]);
+  }, [isMapReady, centerLat, centerLng, radiusMeters]);
 
   useEffect(() => {
-    if (!mapRef.current || !competitorsLayerGroupRef.current) return;
+    if (!isMapReady || !mapRef.current || !competitorsLayerGroupRef.current) return;
 
     import('leaflet').then(({ default: L }) => {
+      const map = mapRef.current;
       const layerGroup = competitorsLayerGroupRef.current;
-      if (!layerGroup) return;
+      if (!map || !(map as any)._container || !layerGroup) return;
 
       layerGroup.clearLayers();
       poiMarkersMapRef.current.clear();
@@ -317,14 +349,15 @@ export default function InvestmentRadarMap({
         });
       }
     });
-  }, [competitors, selectedPoi, primaryCategory, secondaryCategory]);
+  }, [isMapReady, competitors, selectedPoi, primaryCategory, secondaryCategory]);
 
   useEffect(() => {
-    if (!mapRef.current || !listingsLayerGroupRef.current) return;
+    if (!isMapReady || !mapRef.current || !listingsLayerGroupRef.current) return;
 
     import('leaflet').then(({ default: L }) => {
+      const map = mapRef.current;
       const layerGroup = listingsLayerGroupRef.current;
-      if (!layerGroup) return;
+      if (!map || !(map as any)._container || !layerGroup) return;
 
       layerGroup.clearLayers();
 
@@ -364,7 +397,7 @@ export default function InvestmentRadarMap({
         layerGroup.addLayer(marker);
       }
     });
-  }, [listings]);
+  }, [isMapReady, listings]);
 
   const handleSearchThisArea = () => {
     if (pannedCenter) {

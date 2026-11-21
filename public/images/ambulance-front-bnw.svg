@@ -1,0 +1,235 @@
+<svg class="ambulance-front-svg" xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" fill="none">
+  <defs>
+    <linearGradient id="ambBodyFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="40%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#E2E8F0" />
+    </linearGradient>
+    <linearGradient id="ambBodySide" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="50%" stop-color="#F1F5F9" />
+      <stop offset="100%" stop-color="#CBD5E1" />
+    </linearGradient>
+    <linearGradient id="ambWindshield" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="40%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#EFF6FF" />
+    </linearGradient>
+    <linearGradient id="ambChrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="40%" stop-color="#E2E8F0" />
+      <stop offset="80%" stop-color="#94A3B8" />
+      <stop offset="100%" stop-color="#64748B" />
+    </linearGradient>
+    <linearGradient id="ambWheelRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="50%" stop-color="#E2E8F0" />
+      <stop offset="100%" stop-color="#94A3B8" />
+    </linearGradient>
+  </defs>
+
+  <!-- 1. 3D ZEMİN DERİNLİK GÖLGESİ -->
+  <g id="ambShadow">
+    <ellipse cx="185" cy="214" rx="130" ry="9" fill="#0F172A" opacity="0.22" />
+    <ellipse cx="170" cy="213" rx="100" ry="5" fill="#0F172A" opacity="0.15" />
+  </g>
+
+  <!-- 2. GERİYE DOĞRU UZANAN YAN GÖVDE (Sprinter ICU Kabini - Derinlik Perspektifi) -->
+  <g id="ambSideBody">
+    <!-- Yan Duvar & Yüksek Tavan -->
+    <path d="M 188 42 
+             C 210 44, 275 52, 292 56 
+             C 298 58, 302 64, 302 72 
+             L 302 188 
+             L 272 188 
+             C 272 174, 238 174, 238 188 
+             L 198 188 
+             L 198 155 
+             L 192 118 
+             L 188 70 Z" 
+          fill="url(#ambBodySide)" 
+          stroke="#334155" 
+          stroke-width="2" 
+          stroke-linejoin="round" />
+
+    <!-- Yan Hasta Bölümü Camı -->
+    <path d="M 210 88 L 278 94 C 282 94, 284 98, 284 102 L 282 124 C 282 128, 280 130, 276 130 L 208 126 Z" 
+          fill="url(#ambWindshield)" 
+          stroke="#334155" 
+          stroke-width="1.5" />
+    <line x1="214" y1="120" x2="260" y2="94" stroke="#FFFFFF" stroke-width="2" opacity="0.75" stroke-linecap="round" />
+    <line x1="246" y1="91" x2="245" y2="128" stroke="#334155" stroke-width="1.2" />
+
+    <!-- Yan Emniyet Reflektif Şeridi (Monokrom Koyu Slate) -->
+    <polygon points="198,142 302,148 302,162 198,156" fill="#1E293B" stroke="#334155" stroke-width="1" />
+    <text x="250" y="157" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="900" font-size="7.5" letter-spacing="1">112 ACİL</text>
+
+    <!-- Yan Kapı Çizgisi & Tutamak -->
+    <line x1="288" y1="65" x2="288" y2="188" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="80 3" />
+    <rect x="290" y="134" width="6" height="2" rx="1" fill="#334155" />
+
+    <!-- Arka Tekerlek (Perspektif) -->
+    <g id="ambRearTire">
+      <path d="M 238 188 C 238 172, 272 172, 272 188 Z" fill="#0F172A" />
+      <rect x="244" y="184" width="22" height="30" rx="5" fill="#0F172A" stroke="#334155" stroke-width="2" />
+      <rect x="248" y="187" width="14" height="24" rx="3" fill="url(#ambWheelRim)" stroke="#334155" stroke-width="1.2" />
+      <circle cx="255" cy="199" r="2.5" fill="#1E293B" />
+    </g>
+  </g>
+
+  <!-- 3. ÖN ANA KABİN & YÜKSEK TAVAN (Bize Bakan, Pürüzsüz Aerodinamik Hatlar) -->
+  <g id="ambFrontCab">
+    <!-- Tavan Kepi -->
+    <path d="M 88 48 
+             C 100 34, 155 32, 188 42 
+             L 194 72 
+             L 80 72 Z" 
+          fill="url(#ambBodyFront)" 
+          stroke="#334155" 
+          stroke-width="2" 
+          stroke-linejoin="round" />
+
+    <!-- Ön Gövde Kabuğu -->
+    <path d="M 80 72 
+             L 72 122 
+             C 70 134, 68 152, 68 168 
+             L 68 200 
+             L 88 200 
+             L 88 186 
+             C 88 174, 114 174, 114 186 
+             L 182 186 
+             C 182 174, 208 174, 208 186 
+             L 216 186 
+             L 216 168 
+             C 216 152, 214 134, 212 122 
+             L 194 72 Z" 
+          fill="url(#ambBodyFront)" 
+          stroke="#334155" 
+          stroke-width="2" 
+          stroke-linejoin="round" />
+  </g>
+
+  <!-- 4. TEPE ACİL IŞIK BARI (Aerodinamik Düşük Profilli LED Bar) -->
+  <g id="ambRoofBar">
+    <path d="M 105 28 L 178 28 C 185 28, 188 32, 184 36 L 100 36 C 96 36, 98 28, 105 28 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.8" />
+    <line x1="142" y1="28" x2="142" y2="36" stroke="#334155" stroke-width="1.4" />
+    <!-- Flaşör Mercekleri -->
+    <rect x="108" y="30" width="28" height="4" rx="1.5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1" />
+    <line x1="117" y1="30" x2="117" y2="34" stroke="#CBD5E1" stroke-width="1" />
+    <line x1="126" y1="30" x2="126" y2="34" stroke="#CBD5E1" stroke-width="1" />
+
+    <rect x="148" y="30" width="30" height="4" rx="1.5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1" />
+    <line x1="158" y1="30" x2="158" y2="34" stroke="#CBD5E1" stroke-width="1" />
+    <line x1="168" y1="30" x2="168" y2="34" stroke="#CBD5E1" stroke-width="1" />
+
+    <!-- Tavan Anteni -->
+    <line x1="142" y1="28" x2="142" y2="16" stroke="#334155" stroke-width="1.5" stroke-linecap="round" />
+    <circle cx="142" cy="15" r="1.5" fill="#334155" />
+  </g>
+
+  <!-- 5. ÖN PANORAMİK CAM (Aydınlık, Yansımalı, Bize Bakan) -->
+  <g id="ambWindshield">
+    <polygon points="86,72 190,72 184,120 92,120" fill="url(#ambWindshield)" stroke="#334155" stroke-width="2" stroke-linejoin="round" />
+    <line x1="102" y1="115" x2="135" y2="78" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.8" />
+    <line x1="114" y1="115" x2="145" y2="80" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.5" />
+    <line x1="160" y1="115" x2="180" y2="80" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+
+    <!-- Silecekler -->
+    <line x1="108" y1="120" x2="138" y2="112" stroke="#334155" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="150" y1="120" x2="180" y2="112" stroke="#334155" stroke-width="1.8" stroke-linecap="round" />
+
+    <!-- Yan Aynalar -->
+    <path d="M 72 118 L 56 120 C 53 120, 53 126, 55 131 L 60 133 C 63 133, 65 128, 70 126 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5" />
+    <path d="M 210 118 L 226 120 C 229 120, 229 126, 227 131 L 222 133 C 219 133, 217 128, 212 126 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5" />
+  </g>
+
+  <!-- 6. ÖN MOTOR KAPUTU & HİLAL VEKTÖRÜ (Bize Doğru Eğimli) -->
+  <g id="ambHood">
+    <polygon points="92,120 184,120 190,150 86,150" fill="url(#ambBodyFront)" stroke="#334155" stroke-width="2" stroke-linejoin="round" />
+    <line x1="110" y1="121" x2="106" y2="149" stroke="#CBD5E1" stroke-width="1.4" />
+    <line x1="166" y1="121" x2="170" y2="149" stroke="#CBD5E1" stroke-width="1.4" />
+
+    <!-- Hilal & Artı Amblemi -->
+    <g transform="translate(138, 133)">
+      <circle cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2" />
+      <path d="M 0 -4 L 0 4 M -4 0 L 4 0" stroke="#1E293B" stroke-width="2" stroke-linecap="round" />
+    </g>
+    <text x="138" y="146" fill="#334155" font-family="system-ui, sans-serif" font-weight="900" font-size="6.5" text-anchor="middle" letter-spacing="1">112 ACİL</text>
+  </g>
+
+  <!-- 7. ÖN FARLAR & KROM IZGARA (Bize Bakan Şık Tasarım) -->
+  <g id="ambGrilleAndLights">
+    <!-- Sol Projektör LED Far -->
+    <g id="ambLeftHeadlight">
+      <polygon points="84,150 114,150 112,168 80,168" fill="#FFFFFF" stroke="#334155" stroke-width="1.6" />
+      <line x1="85" y1="152" x2="113" y2="152" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+      <circle cx="92" cy="159" r="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" />
+      <circle cx="92" cy="159" r="1.2" fill="#334155" />
+      <circle cx="104" cy="159" r="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" />
+      <circle cx="104" cy="159" r="1.2" fill="#334155" />
+    </g>
+
+    <!-- Sağ Projektör LED Far -->
+    <g id="ambRightHeadlight">
+      <polygon points="162,150 192,150 196,168 164,168" fill="#FFFFFF" stroke="#334155" stroke-width="1.6" />
+      <line x1="163" y1="152" x2="191" y2="152" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+      <circle cx="172" cy="159" r="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" />
+      <circle cx="172" cy="159" r="1.2" fill="#334155" />
+      <circle cx="184" cy="159" r="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" />
+      <circle cx="184" cy="159" r="1.2" fill="#334155" />
+    </g>
+
+    <!-- Merkez Ön Krom Izgara -->
+    <g id="ambGrille">
+      <polygon points="116,150 160,150 158,176 118,176" fill="#0F172A" stroke="#334155" stroke-width="1.8" />
+      <line x1="119" y1="156" x2="157" y2="156" stroke="url(#ambChrome)" stroke-width="2" stroke-linecap="round" />
+      <line x1="120" y1="163" x2="156" y2="163" stroke="url(#ambChrome)" stroke-width="2" stroke-linecap="round" />
+      <line x1="121" y1="170" x2="155" y2="170" stroke="url(#ambChrome)" stroke-width="2" stroke-linecap="round" />
+
+      <!-- Merkez Yıldız/Hilal Amblem -->
+      <circle cx="138" cy="163" r="4.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.2" />
+      <circle cx="138" cy="163" r="2" fill="#FFFFFF" />
+    </g>
+  </g>
+
+  <!-- 8. ÖN TAMPON, SİS FARLARI VE PLAKA (Bize Bakan Alt Bölüm) -->
+  <g id="ambBumper">
+    <polygon points="70,176 206,176 202,204 74,204" fill="#E2E8F0" stroke="#334155" stroke-width="2" stroke-linejoin="round" />
+    
+    <!-- Alt Hava Izgarası (Skid Plate) -->
+    <polygon points="106,194 170,194 167,203 109,203" fill="#0F172A" stroke="#334155" stroke-width="1.2" />
+    <line x1="114" y1="198" x2="162" y2="198" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 2" />
+
+    <!-- Sis Farları -->
+    <rect x="78" y="184" width="12" height="6" rx="1.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.2" />
+    <circle cx="84" cy="187" r="1.8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" />
+
+    <rect x="186" y="184" width="12" height="6" rx="1.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.2" />
+    <circle cx="192" cy="187" r="1.8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" />
+
+    <!-- Türkiye Resmi Plaka (TR | 34 ACL 112 - Monokrom) -->
+    <g id="ambPlate" transform="translate(116, 180)">
+      <rect x="0" y="0" width="44" height="11" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="1.2" />
+      <rect x="0" y="0" width="7" height="11" rx="1.5" fill="#1E293B" />
+      <text x="3.5" y="8" text-anchor="middle" fill="#FFFFFF" font-size="5" font-weight="900">TR</text>
+      <text x="25.5" y="8.2" text-anchor="middle" fill="#0F172A" font-size="6" font-weight="900" letter-spacing="0.6">112 ACİL</text>
+    </g>
+  </g>
+
+  <!-- 9. ÖN TEKERLEKLER (Yola Oturan Ön Lastikler) -->
+  <g id="ambFrontTires">
+    <!-- Sol Ön Teker (x: 72 to 90, y: 178 to 212) -->
+    <g id="ambLeftFrontTire">
+      <rect x="72" y="178" width="18" height="32" rx="5" fill="#0F172A" stroke="#334155" stroke-width="2" />
+      <rect x="76" y="181" width="10" height="26" rx="3" fill="url(#ambWheelRim)" stroke="#334155" stroke-width="1" />
+      <circle cx="81" cy="194" r="2.2" fill="#1E293B" />
+    </g>
+
+    <!-- Sağ Ön Teker (x: 188 to 206, y: 178 to 212) -->
+    <g id="ambRightFrontTire">
+      <rect x="188" y="178" width="18" height="32" rx="5" fill="#0F172A" stroke="#334155" stroke-width="2" />
+      <rect x="192" y="181" width="10" height="26" rx="3" fill="url(#ambWheelRim)" stroke="#334155" stroke-width="1" />
+      <circle cx="197" cy="194" r="2.2" fill="#1E293B" />
+    </g>
+  </g>
+</svg>

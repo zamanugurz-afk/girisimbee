@@ -17,7 +17,7 @@ export default function IsletmeDevriBrowsePage() {
         description="Kafe, restoran, mağaza, e-ticaret ve faal şirket devir fırsatlarını keşfedin."
         emptyTitle="Henüz işletme devri ilanı bulunmuyor"
         emptyDescription="Kriterlerinize uygun yeni işletme devir fırsatları yayınlandığında burada listelenecektir."
-        emptyCta={{ label: 'Tüm İlanları Keşfet', href: '/kesfet' }}
+        emptyCta={{ label: 'İlk İlanı Oluştur', href: '/ilan/olustur?category=isletme-devri&intent=sell' }}
         relatedCategorySlugs={['franchise', 'ortak-bul']}
         resultNoun="işletme"
       />
