@@ -833,6 +833,23 @@ export function CareerProfilePreview({
     );
   }, [isHire, canViewFullProfile, data.companyName, data.displayName, data.displayNameMasked, isContactAccepted, mine?.ownerFullName, listingId, user?.displayName]);
 
+  const candidateHeadline = useMemo(() => {
+    if (isHire) {
+      return data.desiredRole || chrome?.listingTitle || 'Açık Pozisyon';
+    }
+    return data.desiredRole || chrome?.listingTitle || (publicName ? publicName : 'Kariyer Profili');
+  }, [isHire, data.desiredRole, chrome?.listingTitle, publicName]);
+
+  const candidateSubtitle = useMemo(() => {
+    if (isHire) {
+      return publicName || data.companyName || 'Kurumsal Şirket';
+    }
+    if (publicName && publicName !== candidateHeadline) {
+      return `${publicName} · ${data.primarySector || 'Kariyer Havuzu'}`;
+    }
+    return data.primarySector || 'Doğrulanmış Profesyonel';
+  }, [isHire, publicName, data.companyName, data.primarySector, candidateHeadline]);
+
   const theme = useMemo(() => {
     if (isHire) {
       return {
@@ -974,19 +991,30 @@ export function CareerProfilePreview({
           !isCompact && "sm:space-y-4"
         )}>
           <div className={cn("rounded-2xl border bg-white dark:bg-card", isCompact ? "p-3.5 sm:p-4" : "p-4 sm:p-5", theme.cardBorder, theme.cardGlow)}>
+            <div className="flex items-center gap-1.5 mb-2">
+              <span className={cn(
+                "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wide uppercase border",
+                isHire
+                  ? "bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800"
+                  : "bg-blue-50 text-blue-700 border-blue-200/80 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800"
+              )}>
+                <ShieldCheck className="h-3 w-3 stroke-[2.5]" />
+                <span>{isHire ? 'Kurumsal İş İlanı' : (publicName && canViewFullProfile ? 'Doğrulanmış Profil' : 'Anonim Yetenek / Kimlik Doğrulanmış')}</span>
+              </span>
+            </div>
+
             <Heading className={cn("truncate font-bold text-slate-900 dark:text-foreground", isCompact ? "text-sm sm:text-base" : "text-base sm:text-lg")}>
-              {publicName || (isHire ? 'Açık Pozisyon' : 'Anonim Profesyonel')}
+              {candidateHeadline}
             </Heading>
             <hr className="border-slate-100 dark:border-border/80 my-2" />
-            <div className="space-y-0.5">
-              {(data.primarySector || data.desiredRole) ? (
-                <p className="truncate text-xs sm:text-[13px] font-semibold text-slate-700 dark:text-slate-200">
-                  {[data.primarySector, data.desiredRole].filter(Boolean).join(' - ')}
-                </p>
-              ) : null}
+            <div className="space-y-1">
+              <p className="truncate text-xs sm:text-[13px] font-semibold text-slate-700 dark:text-slate-200">
+                {candidateSubtitle}
+              </p>
               {locationText ? (
-                <p className="truncate text-[11px] sm:text-xs text-slate-500 dark:text-muted-foreground">
-                  {locationText}
+                <p className="truncate text-[11px] sm:text-xs text-slate-500 dark:text-muted-foreground flex items-center gap-1">
+                  <MapPin className="h-3 w-3 shrink-0 text-slate-400" />
+                  <span>{locationText}</span>
                 </p>
               ) : null}
             </div>
