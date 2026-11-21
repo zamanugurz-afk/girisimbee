@@ -57,6 +57,22 @@ export function CompanyRequiredDialog({
 
   const redirectTarget = pathname || '/is?flow=seek';
 
+  const handleGuestRedirect = (url: string) => {
+    if (typeof window !== 'undefined' && candidateName) {
+      try {
+        sessionStorage.setItem(
+          'gb_pending_candidate_contact',
+          JSON.stringify({
+            candidateName,
+            targetUrl: redirectTarget,
+            savedAt: Date.now(),
+          }),
+        );
+      } catch {}
+    }
+    router.push(url);
+  };
+
   async function handleQuickCreate(e: React.FormEvent) {
     e.preventDefault();
     const trimmed = companyName.trim();
@@ -156,7 +172,7 @@ export function CompanyRequiredDialog({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
               <Button
                 type="button"
-                onClick={() => router.push(loginUrl(redirectTarget))}
+                onClick={() => handleGuestRedirect(loginUrl(redirectTarget))}
                 variant="outline"
                 className="w-full h-10 rounded-xl text-xs font-bold"
               >
@@ -164,7 +180,7 @@ export function CompanyRequiredDialog({
               </Button>
               <Button
                 type="button"
-                onClick={() => router.push(`/kayit?type=company&redirect=${encodeURIComponent(redirectTarget)}`)}
+                onClick={() => handleGuestRedirect(`/kayit?type=company&redirect=${encodeURIComponent(redirectTarget)}`)}
                 className="w-full h-10 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-xs"
               >
                 Kurumsal Hesap Aç
