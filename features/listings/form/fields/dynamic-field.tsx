@@ -262,7 +262,7 @@ export function DynamicField({
   }
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-1.5">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Label htmlFor={id} className="text-xs font-semibold text-foreground">

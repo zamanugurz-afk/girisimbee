@@ -49,14 +49,16 @@ export function SiteChrome({ children }: { children: ReactNode }) {
     return <>{children}</>;
   }
   const showChrome = usesSiteChrome(pathname);
-  const hideFooter = NO_FOOTER_PAGES.has(pathname) || pathname?.startsWith('/kayit');
+  const isAuthModalPage = NO_FOOTER_PAGES.has(pathname) || pathname?.startsWith('/kayit');
+  const isWizardPage = pathname?.startsWith('/ilan/olustur');
+  const hideFooter = isAuthModalPage || isWizardPage;
 
   return (
     <>
       <div className={cn(!showChrome && 'hidden')} aria-hidden={!showChrome}>
         <PersistentSiteHeader />
       </div>
-      <div className={cn(showChrome && (hideFooter ? 'h-screen pt-[var(--gc-header-height,3.75rem)] bg-background flex flex-col justify-center overflow-y-auto' : 'min-h-screen bg-background'))}>
+      <div className={cn(showChrome && (isAuthModalPage ? 'h-screen pt-[var(--gc-header-height,3.75rem)] bg-background flex flex-col justify-center overflow-y-auto' : 'min-h-screen bg-background'))}>
         {children}
       </div>
       <div className={cn((!showChrome || hideFooter) && 'hidden')} aria-hidden={!showChrome || hideFooter}>

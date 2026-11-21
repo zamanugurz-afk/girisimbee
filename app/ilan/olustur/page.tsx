@@ -548,7 +548,7 @@ function CreateListingContent() {
   return (
     <main
       className={cn(
-        'relative mx-auto bg-[#FAFBFC] px-4 pb-20 pt-[calc(var(--gc-header-height,3.75rem)+2rem)] sm:pt-[calc(var(--gc-header-height,3.75rem)+2.75rem)] dark:bg-background lg:px-8',
+        'relative mx-auto bg-[#FAFBFC] px-4 pb-8 pt-[calc(var(--gc-header-height,3.75rem)+0.75rem)] sm:pt-[calc(var(--gc-header-height,3.75rem)+1rem)] dark:bg-background lg:px-8',
         'max-w-[1240px]',
       )}
     >
@@ -647,20 +647,18 @@ function CreateListingContent() {
       ) : isReady && formListingType && categoryId ? (
         <>
           {userCompanies.length > 0 && (
-            <div className="mb-6 rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
-              <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shrink-0">
-                  <Building2 className="w-4 h-4" />
+            <div className="mb-3 rounded-xl border border-emerald-500/20 bg-emerald-50/50 dark:bg-emerald-950/20 px-3.5 py-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
+              <div className="flex items-center gap-2.5 text-xs">
+                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shrink-0">
+                  <Building2 className="w-3.5 h-3.5" />
                 </span>
-                <div>
-                  <p className="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">İlan Yayıncısı</p>
-                  <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
-                    🏢 {activeCompany?.name || userCompanies[0].name} (Doğrulanmış İş Yeri Profili)
-                  </p>
-                </div>
+                <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">İlan Yayıncısı:</span>
+                <span className="text-xs font-bold text-slate-900 dark:text-white">
+                  🏢 {activeCompany?.name || userCompanies[0].name}
+                </span>
               </div>
-              <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg self-start sm:self-center">
-                Kurumsal Kimlik Aktif
+              <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-md self-start sm:self-center">
+                Doğrulanmış İş Yeri Profili
               </span>
             </div>
           )}

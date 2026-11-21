@@ -2837,15 +2837,20 @@ export function CategoryListingForm({
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
-        {/* LEFT COLUMN: Stepper Navigation (3 cols on desktop - exact franchise ratio) */}
-        <div className="hidden lg:block lg:col-span-3">
-          <div className={cn('rounded-2xl border bg-white p-6 dark:bg-zinc-900 flex flex-col justify-between transition-all duration-200', theme.cardBorder, theme.cardGlow)}>
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
+        {/* LEFT COLUMN: Stepper Navigation (3 cols on desktop - compact & sticky) */}
+        <div className="hidden lg:block lg:col-span-3 sticky top-[calc(var(--gc-header-height,3.75rem)+1rem)]">
+          <div className={cn('rounded-2xl border bg-white p-3.5 sm:p-4 dark:bg-zinc-900 flex flex-col justify-between transition-all duration-200 shadow-2xs', theme.cardBorder, theme.cardGlow)}>
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-4">
-                İlan Adımları
-              </p>
-              <nav className="space-y-3">
+              <div className="flex items-center justify-between mb-2.5 px-1">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                  İlan Adımları
+                </p>
+                <span className="text-[10px] font-medium text-slate-400 dark:text-zinc-500">
+                  {stepIndex + 1}/{steps.length}
+                </span>
+              </div>
+              <nav className="space-y-1">
                 {steps.map((step, idx) => {
                   const isCurrent = idx === stepIndex;
                   const isPast = idx < stepIndex;
@@ -2856,9 +2861,9 @@ export function CategoryListingForm({
                       onClick={() => goToStep(idx, 'sidebar-click')}
                       disabled={disabled || isBusy || (idx > stepIndex + 1 && !isPast)}
                       className={cn(
-                        'flex w-full items-start gap-3.5 rounded-xl p-3.5 text-left transition-all relative',
+                        'flex w-full items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-left transition-all relative',
                         isCurrent
-                          ? `border-l-4 ${theme.stepperActiveBorder} ${theme.stepperActiveBg} ${theme.stepperActiveText}`
+                          ? `border-l-4 ${theme.stepperActiveBorder} ${theme.stepperActiveBg} ${theme.stepperActiveText} shadow-2xs`
                           : isPast
                             ? 'text-slate-800 hover:bg-slate-50 dark:text-zinc-200'
                             : 'text-slate-400 opacity-60 cursor-not-allowed',
@@ -2866,22 +2871,22 @@ export function CategoryListingForm({
                     >
                       <span
                         className={cn(
-                          'font-display text-xl font-bold tracking-tight shrink-0',
+                          'font-display text-xs font-bold tracking-tight shrink-0 flex h-5 w-5 items-center justify-center rounded-md',
                           isCurrent
-                            ? theme.categoryLabelText
+                            ? `${theme.categoryLabelText} bg-white dark:bg-zinc-800 shadow-2xs`
                             : isPast
-                              ? 'text-emerald-600'
-                              : 'text-slate-300 dark:text-zinc-600',
+                              ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-300'
+                              : 'text-slate-400 bg-slate-100 dark:bg-zinc-800 dark:text-zinc-500',
                         )}
                       >
                         0{idx + 1}
                       </span>
-                      <div className="min-w-0 flex-1 pt-0.5">
-                        <p className={cn('text-xs font-semibold truncate', isCurrent ? 'text-blue-700 dark:text-blue-400 font-bold' : 'text-slate-800 dark:text-zinc-200')}>
+                      <div className="min-w-0 flex-1">
+                        <p className={cn('text-xs font-semibold truncate leading-tight', isCurrent ? 'text-blue-700 dark:text-blue-400 font-bold' : 'text-slate-800 dark:text-zinc-200')}>
                           {step.title}
                         </p>
                         {step.description && (
-                          <p className="text-[11px] text-slate-500 line-clamp-2 mt-0.5">
+                          <p className="text-[10px] text-slate-500 dark:text-zinc-400 truncate leading-normal mt-0.5">
                             {step.description}
                           </p>
                         )}
@@ -2892,13 +2897,13 @@ export function CategoryListingForm({
               </nav>
             </div>
 
-            <div className={cn('mt-8 pt-4 border-t flex items-start gap-3 text-xs text-slate-500', theme.footerBorder)}>
-              <Shield className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold text-slate-900 dark:text-zinc-100">
-                  Bilgileriniz KVKK&apos;ya uygun olarak korunur.
+            <div className={cn('mt-3 pt-2.5 border-t flex items-center gap-2 text-xs text-slate-500 px-1', theme.footerBorder)}>
+              <Shield className="h-3.5 w-3.5 text-blue-600 shrink-0" />
+              <div className="min-w-0">
+                <p className="font-semibold text-slate-900 dark:text-zinc-100 text-[10.5px] leading-tight truncate">
+                  KVKK Uyumlu & Güvenli
                 </p>
-                <p className="text-[11px] text-slate-500 mt-0.5">
+                <p className="text-[9.5px] text-slate-500 dark:text-zinc-400 leading-tight truncate">
                   Kişisel verileriniz güvende.
                 </p>
               </div>
@@ -2906,21 +2911,21 @@ export function CategoryListingForm({
           </div>
         </div>
 
-        {/* MAIN COLUMN: Active Step Form (9 cols on desktop - exact franchise ratio) */}
+        {/* MAIN COLUMN: Active Step Form (9 cols on desktop - compact single screen) */}
         <div className="col-span-1 lg:col-span-9">
-          <div className={cn('rounded-2xl border bg-white p-6 sm:p-7 dark:bg-zinc-900 transition-all duration-200', theme.cardBorder, theme.cardGlow)}>
+          <div className={cn('rounded-2xl border bg-white p-4 sm:p-5 dark:bg-zinc-900 transition-all duration-200 shadow-2xs', theme.cardBorder, theme.cardGlow)}>
             <div>
-              <div className="border-b border-border/60 pb-4 mb-4 lg:hidden">
+              <div className="border-b border-border/60 pb-3 mb-3 lg:hidden">
                 <FormStepIndicator steps={steps} currentIndex={stepIndex} />
               </div>
 
-              <div className={cn('mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b pb-5', theme.headerBorder)}>
-                <div className="flex items-center gap-3.5">
-                  <div className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-full', theme.stepBadgeBg)}>
-                    <User className="h-5 w-5" />
+              <div className={cn('mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b pb-3', theme.headerBorder)}>
+                <div className="flex items-center gap-3">
+                  <div className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-xl', theme.stepBadgeBg)}>
+                    <User className="h-4 w-4" />
                   </div>
                   <div>
-                    <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
+                    <h2 className="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                       {currentStep.title}
                     </h2>
                     <p className="text-xs text-slate-500 mt-0.5">
@@ -2933,6 +2938,9 @@ export function CategoryListingForm({
                   {isFormStep && !disabled && showSampleFill && (
                     <Button
                       type="button"
+                      variant="outline"
+                      size="sm"
+                      className="h-7.5 px-2.5 rounded-lg text-xs"
                       variant="outline"
                       size="sm"
                       className="h-8 rounded-lg text-xs"
@@ -3642,7 +3650,7 @@ export function CategoryListingForm({
                     </div>
                   )}
 
-                  <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 items-start">
+                  <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3.5 items-start">
                     {/* Middle Vertical Divider */}
                     <div
                       aria-hidden="true"
@@ -3755,7 +3763,7 @@ export function CategoryListingForm({
                     </div>
                   )}
 
-                  <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 items-start">
+                  <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3.5 items-start">
                     {/* Middle Vertical Divider */}
                     <div
                       aria-hidden="true"
@@ -4027,7 +4035,7 @@ export function CategoryListingForm({
                   </div>
                 </div>
               ) : isFormStep && (currentStep.id === 'offer' || currentStep.id === 'preferences') && (categoryId === CATEGORY_IDS.iseAl || categoryId === CATEGORY_IDS.isBul) ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 items-start">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3.5 items-start">
                   {/* Row 1, Col 1: Çalışma Tipi */}
                   <div className="w-full min-w-0">
                     {fieldByKey.get('workType') ? (
@@ -4132,7 +4140,7 @@ export function CategoryListingForm({
                   </div>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 items-start">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3.5 items-start">
                   {(isSeekingIdentityStep
                     ? restCustomKeys.filter((key) => key !== 'productName')
                     : restCustomKeys
@@ -4324,24 +4332,24 @@ export function CategoryListingForm({
       </div>
 
             {/* Middle Card Footer */}
-            <div className={cn('mt-8 pt-4 border-t flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between', theme.footerBorder)}>
-              <div className="flex items-center gap-2.5 text-xs text-slate-500 max-w-sm">
-                <Shield className="h-4 w-4 text-blue-600 shrink-0" />
+            <div className={cn('mt-5 pt-3 border-t flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between', theme.footerBorder)}>
+              <div className="flex items-center gap-2 text-xs text-slate-500 max-w-sm">
+                <Shield className="h-3.5 w-3.5 text-blue-600 shrink-0" />
                 <span className="text-[11px] leading-tight">
                   Bilgileriniz KVKK&apos;ya uygun olarak korunur. Kişisel verileriniz güvenle işlenir ve saklanır.
                 </span>
               </div>
 
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2">
                 {!isFirstStep && (
                   <Button
                     type="button"
                     variant="outline"
                     onClick={goBack}
                     disabled={disabled || isBusy}
-                    className="h-10 px-5 rounded-xl text-xs font-semibold"
+                    className="h-9 px-4 rounded-xl text-xs font-semibold"
                   >
-                    <ChevronLeft className="mr-1 h-4 w-4" />
+                    <ChevronLeft className="mr-1 h-3.5 w-3.5" />
                     Geri
                   </Button>
                 )}
@@ -4350,10 +4358,10 @@ export function CategoryListingForm({
                     type="button"
                     onClick={goNext}
                     disabled={disabled || isBusy}
-                    className={cn('h-10 px-6 rounded-xl text-xs font-bold shadow-sm flex items-center gap-1.5 transition-all', theme.ctaButtonBg)}
+                    className={cn('h-9 px-5 rounded-xl text-xs font-bold shadow-xs flex items-center gap-1.5 transition-all', theme.ctaButtonBg)}
                   >
                     <span>Devam Et</span>
-                    <ChevronRight className="h-4 w-4" />
+                    <ChevronRight className="h-3.5 w-3.5" />
                   </Button>
                 )}
 
@@ -4363,7 +4371,7 @@ export function CategoryListingForm({
                     variant="outline"
                     disabled={disabled || isBusy}
                     onClick={() => setPreviewOpen(true)}
-                    className="h-10 px-5 rounded-xl text-xs font-semibold"
+                    className="h-9 px-4 rounded-xl text-xs font-semibold"
                   >
                     Tam Ekran Önizle
                   </Button>
@@ -4377,7 +4385,7 @@ export function CategoryListingForm({
                         variant="outline"
                         disabled={disabled || isBusy}
                         onClick={() => void runFinalStepAction('draft', onSaveDraft)}
-                        className="h-10 px-5 rounded-xl text-xs font-semibold"
+                        className="h-9 px-4 rounded-xl text-xs font-semibold"
                       >
                         {submitting === 'draft' ? 'Kaydediliyor…' : 'Taslak Kaydet'}
                       </Button>
@@ -4387,7 +4395,7 @@ export function CategoryListingForm({
                         type="button"
                         disabled={disabled || isBusy}
                         onClick={() => void runFinalStepAction('publish', onPublish)}
-                        className="h-10 px-6 rounded-xl text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white shadow-sm flex items-center gap-1.5"
+                        className="h-9 px-5 rounded-xl text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white shadow-xs flex items-center gap-1.5"
                       >
                         {submitting === 'publish' ? 'Gönderiliyor…' : 'Yayınla'}
                       </Button>

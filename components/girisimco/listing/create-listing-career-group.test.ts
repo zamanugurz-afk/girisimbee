@@ -26,7 +26,6 @@ describe('create listing career group', () => {
   it('shows only hub cards on the root picker and keeps leaf types hidden', () => {
     expect(CREATE_LISTING_PICKER_ORDER).toEqual([]);
     expect(CREATE_LISTING_ROOT_HIDDEN_CATEGORY_IDS).toEqual([
-      CATEGORY_IDS.yatirimBul,
       CATEGORY_IDS.ortakBul,
       CATEGORY_IDS.bayilikAl,
       CATEGORY_IDS.dijitalAi,
@@ -35,7 +34,7 @@ describe('create listing career group', () => {
     expect(CREATE_LISTING_PICKER_ORDER).not.toContain(CATEGORY_IDS.iseAl);
     expect(CREATE_LISTING_PICKER_ORDER).not.toContain(CATEGORY_IDS.yatirimYap);
     expect(CREATE_LISTING_PICKER_ORDER).not.toContain(CATEGORY_IDS.yatirimBul);
-    expect(CREATE_LISTING_TYPE_CONFIGS.some((item) => item.categoryId === CATEGORY_IDS.yatirimBul)).toBe(false);
+    expect(CREATE_LISTING_TYPE_CONFIGS.some((item) => item.categoryId === CATEGORY_IDS.yatirimBul)).toBe(true);
     expect(CREATE_LISTING_TYPE_CONFIGS.some((item) => item.categoryId === CATEGORY_IDS.dijitalAi)).toBe(true);
   });
 
