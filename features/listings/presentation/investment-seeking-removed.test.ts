@@ -52,12 +52,11 @@ describe('Yatırım Arıyorum product is retired from user-facing surfaces', () 
     expect(HOME_CATEGORY_TABS.map((tab) => tab.viewAllHref)).not.toContain('/invest');
   });
 
-  it('keeps create picker and create configs free of yatırım-arama', () => {
+  it('enables Girişim Yatırımı (Yatırım Arıyorum) on create picker while deferring Yatırım Yap', () => {
     expect(CREATE_LISTING_PICKER_ORDER).not.toContain(CATEGORY_IDS.yatirimBul);
-    expect(CREATE_LISTING_ROOT_HIDDEN_CATEGORY_IDS).toContain(CATEGORY_IDS.yatirimBul);
-    expect(CREATE_LISTING_VENTURE_COPY.options.map((item) => item.label)).not.toContain('Yatırım Arıyorum');
-    expect(CREATE_LISTING_DEFERRED_CATEGORY_IDS).toContain(CATEGORY_IDS.yatirimBul);
-    expect(CREATE_LISTING_TYPE_CONFIGS.some((item) => item.categoryId === CATEGORY_IDS.yatirimBul)).toBe(false);
+    expect(CREATE_LISTING_DEFERRED_CATEGORY_IDS).toContain(CATEGORY_IDS.yatirimYap);
+    expect(CREATE_LISTING_DEFERRED_CATEGORY_IDS).not.toContain(CATEGORY_IDS.yatirimBul);
+    expect(CREATE_LISTING_TYPE_CONFIGS.some((item) => item.categoryId === CATEGORY_IDS.yatirimBul)).toBe(true);
   });
 
   it('hides yatırım categories from ara / keşfet pickers and related browse', () => {

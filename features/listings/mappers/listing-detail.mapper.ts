@@ -646,11 +646,12 @@ export function aggregateToListingDetail(
       categorySlug === 'is-bul'
       || categorySlug === 'ise-al'
       || categorySlug === 'yatirim-bul'
+      || categorySlug === 'yatirim-ara'
       || categorySlug === 'yatirim-yap'
         ? []
         : customFacts,
     investmentCard:
-      categorySlug === 'yatirim-bul'
+      categorySlug === 'yatirim-bul' || categorySlug === 'yatirim-ara'
         ? buildInvestmentCardData({
             context: buildInvestmentContext({
               title: listing.title,

@@ -98,4 +98,46 @@ describe('Unified Card Listing Mapper Tests', () => {
     expect(detail.franchiseCard?.availableCities).toContain('İstanbul');
     expect(detail.franchiseCard?.minSquareMeters).toBe(80);
   });
+
+  it('maps investment seeking listings to investmentCard with complete structured fields', () => {
+    const listing = createListing({
+      id: ids.listing('l1000001-0001-4000-8000-000000000012'),
+      categoryId: CATEGORY_IDS.yatirimBul,
+      listingTypeId: LISTING_TYPE_IDS.yatirimBulDefault,
+      title: 'OptiLog B2B Rota Optimizasyonu AI Platformu',
+      slug: 'optilog-b2b-rota-optimizasyonu-ai',
+      status: 'published',
+      customFields: {
+        businessName: 'OptiLog AI Technologies',
+        sector: 'Yapay Zeka & Lojistik',
+        stage: 'Canlı MVP / Gelir Üreten',
+        productStatus: 'Pazarda Aktif',
+        investmentAmount: '2.500.000 TL',
+        equityOffered: '%10',
+        valuation: '25.000.000 TL',
+        currentMRR: '180.000 TL',
+        customerCount: '14 Aktif B2B Müşteri',
+        problem: 'Geleneksel filo dağıtımında rota verimsizliği operasyon maliyetlerini %30 artırıyor.',
+        solution: 'Gerçek zamanlı trafik ve yük optimizasyonu yapan derin öğrenme tabanlı AI motoru.',
+        useOfFunds: ['Yazılım Geliştirme', 'Pazarlama & Büyüme', 'Ekip İstihdamı'],
+      },
+    });
+
+    const detail = aggregateToListingDetail({
+      listing,
+      tags: [],
+      images: [],
+      attachments: [],
+      activityHistory: [],
+    });
+
+    expect(detail.investmentCard).toBeDefined();
+    expect(detail.investmentCard?.startupName).toBe('OptiLog AI Technologies');
+    expect(detail.investmentCard?.fundingAmount).toBe('2.500.000 TL');
+    expect(detail.investmentCard?.equityOffered).toBe('10%');
+    expect(detail.investmentCard?.valuation).toBe('25.000.000 TL');
+    expect(detail.investmentCard?.sector).toBe('Yapay Zeka & Lojistik');
+    expect(detail.investmentCard?.problem).toContain('Geleneksel filo dağıtımında');
+    expect(detail.investmentCard?.solution).toContain('Gerçek zamanlı trafik');
+  });
 });

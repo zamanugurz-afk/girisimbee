@@ -31,6 +31,7 @@ export const CATEGORY_SLUG_ALIASES: Record<string, string> = {
 
 /** Canonical English route paths for category browse pages. */
 export const CATEGORY_ROUTE_PATHS: Record<string, string> = {
+  'yatirim-ara': '/kategori/yatirim-ara',
   'yatirim-yap': '/investors',
   'ise-al': '/is',
   'is-ariyorum': '/is-ariyorum',
@@ -47,6 +48,11 @@ export const ROUTE_PATH_TO_CATEGORY_SLUG: Record<string, string> = Object.fromEn
 );
 
 const CATEGORY_DESCRIPTIONS: Record<string, { description: string; seoTitle: string; seoDescription: string }> = {
+  'yatirim-ara': {
+    description: 'Girişiminiz için melek yatırımcı ve fon bulun',
+    seoTitle: 'Yatırım Arayan Girişimler — Girişim İlanları | Girisimbee',
+    seoDescription: 'Yatırım arayan erken aşama ve büyüyen girişim fırsatlarını keşfedin.',
+  },
   'yatirim-bul': {
     description: 'Girişiminiz için yatırımcı arayın',
     seoTitle: 'Yatırım Arıyorum — Girişim İlanları | Girisimbee',
@@ -101,6 +107,7 @@ const CATEGORY_DESCRIPTIONS: Record<string, { description: string; seoTitle: str
 };
 
 const CATEGORY_ACCENT_KEYS: Record<string, keyof typeof GC_CATEGORY_COLORS> = {
+  'yatirim-ara': 'yatirim-bul',
   'yatirim-bul': 'yatirim-bul',
   'yatirim-yap': 'yatirim-yap',
   'ise-al': 'ise-al',
@@ -136,6 +143,7 @@ export const CATEGORY_PAGE_CONFIG: Record<string, CategoryPageMeta> = Object.fro
 
 /** Category slug → card content type for ListingCard (ContentCard). */
 export const CATEGORY_CONTENT_TYPE: Record<string, ContentType> = {
+  'yatirim-ara': 'startup',
   'yatirim-bul': 'startup',
   'yatirim-yap': 'person',
   'ise-al': 'job',
@@ -149,6 +157,7 @@ export const CATEGORY_CONTENT_TYPE: Record<string, ContentType> = {
 
 /** Category slug → display emoji for cards without images (legacy / gallery fallback). */
 export const CATEGORY_EMOJI: Record<string, string> = {
+  'yatirim-ara': '🚀',
   'yatirim-bul': '💰',
   'yatirim-yap': '💼',
   'ise-al': '💼',

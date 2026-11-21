@@ -195,7 +195,7 @@ export function OpportunityCardGrid({
   className,
 }: {
   children: React.ReactNode;
-  columns?: 2 | 3 | 4;
+  columns?: 2 | 3 | 4 | 5;
   splitEnds?: boolean;
   className?: string;
 }) {
@@ -206,11 +206,13 @@ export function OpportunityCardGrid({
           'grid auto-rows-fr grid-cols-1 items-stretch gap-4 lg:gap-5',
           splitEnds
             ? 'lg:grid-cols-3'
-            : columns === 4
-              ? 'md:grid-cols-2 lg:grid-cols-4'
-              : columns === 3
-                ? 'lg:grid-cols-3'
-                : 'mx-auto lg:max-w-[calc((100%-2.5rem)*2/3+1.25rem)] lg:grid-cols-2',
+            : columns === 5
+              ? 'md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5'
+              : columns === 4
+                ? 'md:grid-cols-2 lg:grid-cols-4'
+                : columns === 3
+                  ? 'lg:grid-cols-3'
+                  : 'mx-auto lg:max-w-[calc((100%-2.5rem)*2/3+1.25rem)] lg:grid-cols-2',
           className,
         )}
       >

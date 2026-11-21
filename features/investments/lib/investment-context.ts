@@ -73,7 +73,9 @@ function formatFundingDisplay(amountRange: string, amountCustom: string): string
 function formatEquity(value: unknown): string {
   const text = asTrimmedString(value);
   if (!text) return '';
-  return text.endsWith('%') ? text : `${text}%`;
+  if (text.endsWith('%')) return text;
+  if (text.startsWith('%')) return `${text.slice(1)}%`;
+  return `${text}%`;
 }
 
 function deriveThesisSignals(ctx: Omit<InvestmentContext, 'investmentThesisSignals'>): string[] {
@@ -103,10 +105,10 @@ export function buildInvestmentContext(input: InvestmentContextInput): Investmen
   const amountRange = asTrimmedString(cf.investmentAmount);
   const amountCustom = asTrimmedString(cf.investmentAmountCustom);
   const traction: InvestmentTractionMetrics = {
-    monthlyRevenue: asTrimmedString(cf.monthlyRevenue),
-    mrr: asTrimmedString(cf.mrr),
+    monthlyRevenue: asTrimmedString(cf.monthlyRevenue) || asTrimmedString(cf.currentMRR),
+    mrr: asTrimmedString(cf.mrr) || asTrimmedString(cf.currentMRR),
     arr: asTrimmedString(cf.arr),
-    activeCustomers: asTrimmedString(cf.activeCustomers),
+    activeCustomers: asTrimmedString(cf.activeCustomers) || asTrimmedString(cf.customerCount),
     totalCustomers: asTrimmedString(cf.totalCustomers),
     users: asTrimmedString(cf.users),
     growthRate: asTrimmedString(cf.growthRate),
@@ -114,7 +116,7 @@ export function buildInvestmentContext(input: InvestmentContextInput): Investmen
   };
 
   const base: Omit<InvestmentContext, 'investmentThesisSignals'> = {
-    startupName: asTrimmedString(input.title),
+    startupName: asTrimmedString(cf.businessName) || asTrimmedString(input.title),
     productName: asTrimmedString(cf.productName),
     sector,
     category: sector,
@@ -134,7 +136,7 @@ export function buildInvestmentContext(input: InvestmentContextInput): Investmen
       amountDisplay: formatFundingDisplay(amountRange, amountCustom),
     },
     investmentOffer: {
-      equityOffered: formatEquity(cf.equityOffered),
+      equityOffered: formatEquity(cf.equityOffered || cf.shareOffered),
       valuation: asTrimmedString(cf.valuation),
     },
     useOfFunds: asStringList(cf.useOfFunds),

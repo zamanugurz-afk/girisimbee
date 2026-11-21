@@ -40,7 +40,17 @@ export function ListingDetailView({ listing }: ListingDetailViewProps) {
     || listing.category.id === 'franchise';
   const isServiceListing =
     Boolean(listing.serviceCard) || listing.category.id === 'services';
-  const isUnifiedCardListing = isCareerListing || isPartnershipListing || isFranchiseListing || isServiceListing;
+  const isInvestmentSeekingListing =
+    Boolean(listing.investmentCard)
+    || listing.category.id === 'yatirim-ara'
+    || listing.category.id === 'yatirim-bul'
+    || listing.category.id === 'find-investment';
+  const isUnifiedCardListing =
+    isCareerListing ||
+    isPartnershipListing ||
+    isFranchiseListing ||
+    isServiceListing ||
+    isInvestmentSeekingListing;
 
   const backLink = isCareerListing
     ? { href: '/is', label: 'Kariyer Menüsüne Dön' }
@@ -50,7 +60,9 @@ export function ListingDetailView({ listing }: ListingDetailViewProps) {
         ? { href: '/franchise', label: 'Franchise ve Bayilik Menüsüne Dön' }
         : isServiceListing
           ? { href: '/kategori/hizmetler', label: 'Ustalar ve Hizmetler Menüsüne Dön' }
-          : null;
+          : isInvestmentSeekingListing
+            ? { href: '/kategori/yatirim-ara', label: 'Yatırım Menüsüne Dön' }
+            : null;
 
   return (
     <main

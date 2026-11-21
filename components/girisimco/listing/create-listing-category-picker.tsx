@@ -6,6 +6,7 @@ import {
   Handshake,
   Landmark,
   Megaphone,
+  Rocket,
   Store,
   UserRoundSearch,
   Wrench,
@@ -19,6 +20,7 @@ import { CareerFlowChoiceCards } from '@/components/girisimco/home/career-flow-c
 import { CreateListingCareerGroup } from '@/components/girisimco/listing/create-listing-career-group';
 import { CreateListingVentureGroup } from '@/components/girisimco/listing/create-listing-venture-group';
 import {
+  CREATE_LISTING_INVESTMENT_HUB,
   CREATE_LISTING_CAREER_HUB,
   CREATE_LISTING_FRANCHISE_HUB,
   CREATE_LISTING_VENTURE_HUB,
@@ -36,6 +38,11 @@ const CATEGORY_VISUAL: Record<
     color: string;
   }
 > = {
+  [CATEGORY_IDS.yatirimBul]: {
+    audience: 'Girişimciler · yatırım arayanlar',
+    Icon: Rocket,
+    color: '#059669',
+  },
   [CATEGORY_IDS.yatirimYap]: {
     audience: 'Yatırımcılar · profil yayınlayanlar',
     Icon: Landmark,
@@ -122,14 +129,20 @@ export function CreateListingCategoryPicker({
           Hangi tür ilan vereceksiniz?
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-[#64748B] sm:text-[15px]">
-          Kariyer profili veya iş ilanı yayınlayın; ortaklık, franchise ya da usta ve hizmet ilanı oluşturun.
+          Girişiminiz için yatırımcı bulun; kariyer profili veya iş ilanı yayınlayın; ortaklık, franchise ya da usta ve hizmet ilanı oluşturun.
         </p>
       </header>
 
       <div className="mt-8 lg:mt-10">
         <CareerFlowChoiceCards
-          columns={4}
+          columns={5}
           options={[
+            {
+              id: 'investment',
+              label: CREATE_LISTING_INVESTMENT_HUB.title,
+              description: CREATE_LISTING_INVESTMENT_HUB.description,
+              benefits: CREATE_LISTING_INVESTMENT_HUB.benefits,
+            },
             {
               id: 'career',
               label: CREATE_LISTING_CAREER_HUB.title,
@@ -156,6 +169,10 @@ export function CreateListingCategoryPicker({
             },
           ]}
           visuals={{
+            investment: {
+              color: '#059669',
+              Icon: Rocket,
+            },
             career: {
               color: GC_CATEGORY_COLORS['ise-al'],
               Icon: Briefcase,
@@ -174,6 +191,7 @@ export function CreateListingCategoryPicker({
             },
           }}
           onSelect={(id) => {
+            if (id === 'investment') onSelect(CATEGORY_IDS.yatirimBul);
             if (id === 'career') onHubStepChange('career');
             if (id === 'venture') onHubStepChange('venture');
             if (id === 'franchise') onSelect(CATEGORY_IDS.bayilikAl);

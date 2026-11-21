@@ -26,6 +26,10 @@ export type InvestmentCardData = {
   useOfFunds: string | null;
   useOfFundsDetail: string | null;
   differentiation: string | null;
+  problem?: string | null;
+  solution?: string | null;
+  founderCount?: string | null;
+  teamSize?: string | null;
   team: string | null;
   highlights: string[];
   tractionMetrics: Array<{ label: string; value: string }>;
@@ -72,6 +76,10 @@ export function buildInvestmentCardData(input: {
     useOfFunds: joinList(context.useOfFunds) || null,
     useOfFundsDetail: context.useOfFundsDetail || null,
     differentiation: context.differentiation || null,
+    problem: context.problem || null,
+    solution: context.solution || null,
+    founderCount: context.team.founderCount || null,
+    teamSize: context.team.teamSize || null,
     team: formatTeamLabel(context) || null,
     highlights,
     tractionMetrics: listEnteredMetrics(context).map(({ label, value }) => ({ label, value })),

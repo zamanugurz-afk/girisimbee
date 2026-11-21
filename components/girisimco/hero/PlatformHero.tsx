@@ -41,14 +41,14 @@ export interface HeroSlide {
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'investment',
-    badge: '🚀 Yatırım & Fonlar',
+    badge: '🚀 Girişim Yatırımı',
     badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60',
     titlePrefix: 'Girişimini Büyüt, ',
-    titleHighlight: 'Melek Yatırımcılarla',
-    titleSuffix: ' Buluş.',
-    description: 'Erken aşama girişimlerden Seri A turlarına kadar doğrulanmış melek yatırımcılar, fon tezleri ve sermaye ortakları tek çatı altında.',
-    primaryBtn: { label: 'Yatırımcıları Keşfet', href: '/kategori/yatirim-yap', icon: 'Landmark', style: 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs' },
-    secondaryBtn: { label: 'Yatırım Arayanlar', href: '/kategori/yatirim-ara' },
+    titleHighlight: 'Yatırımcılara',
+    titleSuffix: ' Ulaş.',
+    description: 'Erken aşama girişimler ve tohum turundaki projeler için hedef fon ve şirket payı ile doğrudan doğrulanmış yatırımcılara ulaşın.',
+    primaryBtn: { label: 'Girişimleri Keşfet', href: '/kategori/yatirim-ara', icon: 'Rocket', style: 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs' },
+    secondaryBtn: { label: 'Yatırım İlanı Ver', href: '/ilan/olustur?category=yatirim-ara' },
   },
   {
     id: 'career',

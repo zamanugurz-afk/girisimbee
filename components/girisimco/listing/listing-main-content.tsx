@@ -12,6 +12,7 @@ import { InvestorProfilePreview } from '@/features/investors/components/Investor
 import { PartnershipProfilePreview } from '@/features/founders/components/PartnershipProfilePreview';
 import { FranchiseProfilePreview } from '@/features/franchise/components/FranchiseProfilePreview';
 import { ServiceListingDetailView } from '@/features/listings/components/detail/ServiceListingDetailView';
+import { InvestmentSeekingProfilePreview } from '@/components/girisimco/listing/investment-seeking-profile-preview';
 import type { ListingDetail } from '@/features/listings';
 import { isEmptyDisplayValue } from '@/features/listings/utils/display-value';
 import { cn } from '@/lib/utils';
@@ -89,11 +90,17 @@ export function ListingMainContent({ listing }: ListingMainContentProps) {
     Boolean(listing.franchiseCard);
   const showServiceCard =
     Boolean(listing.serviceCard) || listing.category.id === 'services';
+  const showInvestmentSeekingCard =
+    Boolean(listing.investmentCard) ||
+    listing.category.id === 'yatirim-ara' ||
+    listing.category.id === 'yatirim-bul' ||
+    listing.category.id === 'find-investment';
   const showInvestorCard =
     Boolean(listing.investorCard)
     && listing.category.id === 'invest';
   const showInvestment =
     !showInvestorCard
+    && !showInvestmentSeekingCard
     && INVESTMENT_CATEGORIES.has(listing.category.id)
     && hasInvestmentFacts(listing);
   const showCustomFacts =
@@ -101,6 +108,7 @@ export function ListingMainContent({ listing }: ListingMainContentProps) {
     && !showPartnershipCard
     && !showFranchiseCard
     && !showServiceCard
+    && !showInvestmentSeekingCard
     && !showInvestorCard
     && (listing.customFacts?.length ?? 0) > 0;
   const showCapabilities = (listing.capabilityModules?.length ?? 0) > 0;
@@ -109,6 +117,7 @@ export function ListingMainContent({ listing }: ListingMainContentProps) {
     && !showPartnershipCard
     && !showFranchiseCard
     && !showServiceCard
+    && !showInvestmentSeekingCard
     && !showInvestorCard
     && hasCompanyFacts(listing)
     && listing.category.id !== 'find-investment';
@@ -117,7 +126,12 @@ export function ListingMainContent({ listing }: ListingMainContentProps) {
     : 'Şirket bilgileri';
   const showAttachments = listing.attachments.length > 0;
   const showTimeline = listing.timeline.length > 0;
-  const isUnifiedCard = showCareerCard || showPartnershipCard || showFranchiseCard || showServiceCard;
+  const isUnifiedCard =
+    showCareerCard ||
+    showPartnershipCard ||
+    showFranchiseCard ||
+    showServiceCard ||
+    showInvestmentSeekingCard;
   const showAbout =
     !isUnifiedCard
     && !showInvestorCard
@@ -172,6 +186,13 @@ export function ListingMainContent({ listing }: ListingMainContentProps) {
 
       {showServiceCard ? (
         <ServiceListingDetailView listing={listing} />
+      ) : null}
+
+      {showInvestmentSeekingCard ? (
+        <InvestmentSeekingProfilePreview
+          investment={listing.investmentCard}
+          listing={listing}
+        />
       ) : null}
 
       {showInvestorCard && listing.investorCard ? (

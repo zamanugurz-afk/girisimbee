@@ -15,11 +15,30 @@ export const CREATE_LISTING_PICKER_ORDER: CategoryId[] = [];
 
 /** Kept in configs/forms; not shown as root picker cards. */
 export const CREATE_LISTING_ROOT_HIDDEN_CATEGORY_IDS = [
-  CATEGORY_IDS.yatirimBul,
   CATEGORY_IDS.ortakBul,
   CATEGORY_IDS.bayilikAl,
   CATEGORY_IDS.dijitalAi,
 ] as const;
+
+export const CREATE_LISTING_INVESTMENT_HUB = {
+  title: 'Girişim Yatırımı',
+  description: 'Girişiminiz veya projeniz için melek yatırımcı ve fon bulun.',
+  audience: 'Girişimciler / kurucular',
+  benefits: [
+    {
+      title: 'Hedef Yatırım & Hisse',
+      text: 'Aradığınız fon tutarını ve teklif ettiğiniz şirket payını belirleyin.',
+    },
+    {
+      title: 'Problem, Çözüm & Çekiş',
+      text: 'Girişiminizin aşamasını, pazar kanıtlarını ve metriklerini sunun.',
+    },
+    {
+      title: 'Yatırımcılardan İletişim Talebi Alın',
+      text: 'Doğrulanmış yatırımcılardan güvenli iletişim talepleri alın.',
+    },
+  ],
+} as const;
 
 export const CREATE_LISTING_CAREER_HUB = {
   title: 'Kariyer ve İş Fırsatları',

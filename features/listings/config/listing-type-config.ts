@@ -1678,7 +1678,6 @@ export const LISTING_TYPE_CONFIGS: CategoryListingTypeConfig[] = [
  * Restore by removing the id from this list (+ uncomment PICKER_ORDER entry).
  */
 export const CREATE_LISTING_DEFERRED_CATEGORY_IDS: readonly CategoryId[] = [
-  CATEGORY_IDS.yatirimBul,
   CATEGORY_IDS.yatirimYap,
   CATEGORY_IDS.genelIlan,
 ];
@@ -1691,6 +1690,7 @@ export const CREATE_LISTING_TYPE_CONFIGS: CategoryListingTypeConfig[] =
 
 /** Map category slug → category ID */
 export const CATEGORY_SLUG_TO_ID: Record<string, CategoryId> = {
+  'yatirim-ara': CATEGORY_IDS.yatirimBul,
   'yatirim-bul': CATEGORY_IDS.yatirimBul,
   'yatirim-yap': CATEGORY_IDS.yatirimYap,
   'is-bul': CATEGORY_IDS.isBul,

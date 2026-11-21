@@ -30,7 +30,7 @@ export type ListingTypeIconKey =
 
 /** Group accent colors — sourced from existing Girisimbee palette. */
 export const LISTING_CARD_GROUP_COLORS: Record<ListingCardGroup, string> = {
-  yatirim: '#3B82F6',
+  yatirim: '#059669',
   is: '#10B981',
   ortaklik: '#F59E0B',
   franchise: '#EC4899',
@@ -67,8 +67,8 @@ type ListingWithDisplayMeta = Listing & {
 
 const LISTING_TYPE_SLUG_DISPLAY: Record<string, ListingTypeDisplay> = {
   'yatirim-ariyorum': {
-    emoji: '💰',
-    label: 'YATIRIM ARIYORUM',
+    emoji: '🚀',
+    label: 'YATIRIM ARAYIŞI',
     group: 'yatirim',
     iconKey: 'investment',
   },
@@ -181,6 +181,7 @@ const LISTING_TYPE_ID_DISPLAY: Record<string, ListingTypeDisplay> = {
 };
 
 const CATEGORY_SLUG_DISPLAY: Record<string, ListingTypeDisplay> = {
+  'yatirim-ara': LISTING_TYPE_SLUG_DISPLAY['yatirim-ariyorum'],
   'yatirim-bul': LISTING_TYPE_SLUG_DISPLAY['yatirim-ariyorum'],
   'yatirim-yap': LISTING_TYPE_SLUG_DISPLAY['yatirim-yapiyorum'],
   'is-bul': LISTING_TYPE_SLUG_DISPLAY['is-ariyorum'],
@@ -337,7 +338,10 @@ function formatListingPrice(listing: Listing, group: ListingCardGroup): string |
       (range === 'Özel tutar' && custom ? custom : range)
       || custom
       || toDisplayValue(cf.ticketSizeMin);
-    if (amount) return amount;
+    if (amount) {
+      const equity = toDisplayValue(cf.equityOffered) || toDisplayValue(cf.shareOffered);
+      return equity ? `${amount} · %${equity.replace(/%/g, '')} Hisse` : amount;
+    }
     if (listing.investmentDetails?.amountSought) {
       return `${listing.investmentDetails.amountSought.toLocaleString('tr-TR')} ${listing.investmentDetails.currency}`;
     }
@@ -387,7 +391,22 @@ function formatListingPrice(listing: Listing, group: ListingCardGroup): string |
   return undefined;
 }
 
+function formatInvestmentSeekingCardDetail(listing: Listing): string | undefined {
+  const cf = listing.customFields || {};
+  const stage = toDisplayValue(cf.stage);
+  const sector = toDisplayValue(cf.sector);
+  const equity = toDisplayValue(cf.equityOffered) || toDisplayValue(cf.shareOffered);
+  const parts: string[] = [];
+  if (sector) parts.push(sector);
+  if (stage) parts.push(stage);
+  if (equity) parts.push(`%${equity.replace(/%/g, '')} Hisse`);
+  const loc = [listing.city, listing.district].filter((p) => toDisplayValue(p)).join(', ');
+  if (loc) parts.push(loc);
+  return parts.slice(0, 4).join(' · ') || undefined;
+}
+
 function formatListingDetail(listing: Listing, group: ListingCardGroup): string | undefined {
+  if (group === 'yatirim') return formatInvestmentSeekingCardDetail(listing) || undefined;
   if (group === 'franchise') return formatFranchiseCardDetail(listing) || undefined;
   if (group === 'ortaklik') return formatPartnershipCardDetail(listing);
   if (group === 'dijital') return formatDigitalAiCardDetail(listing) || undefined;

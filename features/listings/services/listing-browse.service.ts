@@ -121,7 +121,9 @@ export class ListingBrowseService {
 
     const pageListings = isInvestmentSeekingBrowseSlug(params.categorySlug)
       ? []
-      : result.data.filter(isUserDiscoverableListing);
+      : params.categorySlug === 'yatirim-ara'
+        ? result.data
+        : result.data.filter(isUserDiscoverableListing);
 
     const [trustByListingId, coverByListingId] = await Promise.all([
       this.buildTrustMap(pageListings),

@@ -42,6 +42,19 @@ export interface BrowseCategoryEntry {
 }
 
 export const BROWSE_CATEGORY_MAP: Record<string, BrowseCategoryEntry> = {
+  'yatirim-ara': {
+    slug: 'yatirim-ara',
+    label: 'Yatırım Arayan Girişimler',
+    listingTypeSlug: 'yatirim-ariyorum',
+    appCategoryId: CATEGORY_IDS.yatirimBul,
+    appListingTypeId: LISTING_TYPE_IDS.yatirimBulDefault,
+    dbCategoryId: MARKETPLACE_CATEGORY_IDS.yatirim,
+    dbListingTypeId: MARKETPLACE_LISTING_TYPE_IDS.yatirimAriyorum,
+    filterListingTypeIds: [
+      MARKETPLACE_LISTING_TYPE_IDS.yatirimAriyorum,
+      LISTING_TYPE_IDS.yatirimBulDefault,
+    ],
+  },
   'yatirim-bul': {
     slug: 'yatirim-bul',
     label: 'Yatırım Arıyorum',
@@ -172,7 +185,7 @@ export const BROWSE_CATEGORY_MAP: Record<string, BrowseCategoryEntry> = {
 
 /** Alternate slugs → canonical browse slug */
 export const BROWSE_CATEGORY_SLUG_ALIASES: Record<string, string> = {
-  'yatirim-ara': 'yatirim-yap',
+  'yatirim-istiyorum': 'yatirim-ara',
   'yatirimci': 'yatirim-yap',
   ortaklik: 'ortak-bul',
   'ortak-ara': 'ortak-bul',

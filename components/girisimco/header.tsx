@@ -245,34 +245,34 @@ export function Header() {
                         <span>Yatırım & Girişim</span>
                       </div>
                       <Link
-                        href="/kategori/yatirim-yap"
-                        className="p-2 rounded-xl hover:bg-emerald-500/10 transition-all flex items-start gap-2 group"
-                      >
-                        <span className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
-                          <Landmark className="w-3.5 h-3.5" />
-                        </span>
-                        <div className="min-w-0">
-                          <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-tight">
-                            Yatırımcı & Fonlar
-                          </span>
-                          <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                            Melek yatırımcı tezleri
-                          </span>
-                        </div>
-                      </Link>
-                      <Link
                         href="/kategori/yatirim-ara"
                         className="p-2 rounded-xl hover:bg-emerald-500/10 transition-all flex items-start gap-2 group"
                       >
                         <span className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
-                          <Compass className="w-3.5 h-3.5" />
+                          <Rocket className="w-3.5 h-3.5" />
                         </span>
                         <div className="min-w-0">
                           <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-tight">
-                            Yatırım Arayanlar
+                            Yatırım Arayan Girişimler
                           </span>
                           <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
                             Girişim sunumları & fonlama
+                          </span>
+                        </div>
+                      </Link>
+                      <Link
+                        href="/ilan/olustur?category=yatirim-ara"
+                        className="p-2 rounded-xl hover:bg-emerald-500/10 transition-all flex items-start gap-2 group"
+                      >
+                        <span className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
+                          <Sparkles className="w-3.5 h-3.5" />
+                        </span>
+                        <div className="min-w-0">
+                          <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-tight">
+                            Girişimine Yatırım Bul
+                          </span>
+                          <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
+                            4 adımda yatırım ilanı ver
                           </span>
                         </div>
                       </Link>
@@ -651,20 +651,20 @@ export function Header() {
             </div>
             <div className="grid grid-cols-2 gap-1.5 mb-2.5">
               <Link
-                href="/kategori/yatirim-yap"
-                onClick={() => setMobileOpen(false)}
-                className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-emerald-500/10 flex items-center gap-2"
-              >
-                <Landmark className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                <span className="truncate">Yatırımcı / Fon</span>
-              </Link>
-              <Link
                 href="/kategori/yatirim-ara"
                 onClick={() => setMobileOpen(false)}
                 className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-emerald-500/10 flex items-center gap-2"
               >
-                <Compass className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                <Rocket className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                 <span className="truncate">Yatırım Arayan</span>
+              </Link>
+              <Link
+                href="/ilan/olustur?category=yatirim-ara"
+                onClick={() => setMobileOpen(false)}
+                className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-emerald-500/10 flex items-center gap-2"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                <span className="truncate">Yatırım İlanı Ver</span>
               </Link>
               <Link
                 href="/kategori/ortak-bul"
