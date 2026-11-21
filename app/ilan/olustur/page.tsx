@@ -548,8 +548,8 @@ function CreateListingContent() {
   return (
     <main
       className={cn(
-        'relative mx-auto bg-[#FAFBFC] px-4 pb-8 pt-[calc(var(--gc-header-height,3.75rem)+0.75rem)] sm:pt-[calc(var(--gc-header-height,3.75rem)+1rem)] dark:bg-background lg:px-8',
-        'max-w-[1240px]',
+        'relative mx-auto bg-[#FAFBFC] px-4 pb-4 pt-[calc(var(--gc-header-height,3.75rem)+0.5rem)] sm:pt-[calc(var(--gc-header-height,3.75rem)+0.75rem)] dark:bg-background sm:px-6 lg:px-8',
+        'w-full max-w-[1440px] lg:h-[calc(100vh-var(--gc-header-height,3.75rem))] lg:max-h-[calc(100vh-var(--gc-header-height,3.75rem))] lg:flex lg:flex-col lg:overflow-hidden',
       )}
     >
       {!categoryId ? (
@@ -645,9 +645,9 @@ function CreateListingContent() {
           </form>
         </div>
       ) : isReady && formListingType && categoryId ? (
-        <>
+        <div className="flex-1 min-h-0 w-full lg:flex lg:flex-col">
           {userCompanies.length > 0 && (
-            <div className="mb-3 rounded-xl border border-emerald-500/20 bg-emerald-50/50 dark:bg-emerald-950/20 px-3.5 py-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
+            <div className="mb-2 shrink-0 rounded-xl border border-emerald-500/20 bg-emerald-50/50 dark:bg-emerald-950/20 px-3.5 py-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
               <div className="flex items-center gap-2.5 text-xs">
                 <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shrink-0">
                   <Building2 className="w-3.5 h-3.5" />
@@ -663,17 +663,19 @@ function CreateListingContent() {
             </div>
           )}
 
-          <CategoryListingForm
-            key={`${categoryId}-${listingTypeId ?? 'default'}-${partnershipIntent ?? 'none'}`}
-            listingType={formListingType}
-            categoryId={categoryId}
-            partnershipIntent={partnershipIntent ?? undefined}
-            userId={actorId}
-            onPublish={handlePublish}
-            showPreviewButton
-            showPublishButton
-          />
-        </>
+          <div className="flex-1 min-h-0 w-full lg:flex lg:flex-col">
+            <CategoryListingForm
+              key={`${categoryId}-${listingTypeId ?? 'default'}-${partnershipIntent ?? 'none'}`}
+              listingType={formListingType}
+              categoryId={categoryId}
+              partnershipIntent={partnershipIntent ?? undefined}
+              userId={actorId}
+              onPublish={handlePublish}
+              showPreviewButton
+              showPublishButton
+            />
+          </div>
+        </div>
       ) : (
         categoryId && (
           <div className="rounded-xl border border-dashed border-[#E6E8EE] bg-white p-12 text-center text-sm text-[#64748B] dark:border-border dark:bg-card">
