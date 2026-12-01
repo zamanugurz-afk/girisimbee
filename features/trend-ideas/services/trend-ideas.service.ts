@@ -38,7 +38,7 @@ export async function getTrendEditionOverview(): Promise<TrendEditionInfo> {
     currentEdition: CURRENT_EDITION_TITLE,
     publishedCount: MONTHLY_TREND_IDEAS.length,
     draftsCount: drafts.length,
-    nextScheduledSync: '1 Aralık 2026 00:00',
+    nextScheduledSync: '1 Ocak 2027 00:00',
     sourceRegions: [
       'Almanya (Berlin, Münih)',
       'İngiltere (Londra)',
@@ -62,7 +62,7 @@ export async function scanAndEnqueueGlobalTrends(): Promise<{ added: number; tot
   const candidatePool: PracticalBusinessIdea[] = [
     {
       id: 'otonom-temizlik-robot-filo',
-      monthEdition: 'Aralık 2026 Taslak',
+      monthEdition: 'Ocak 2027 Taslak',
       isFeaturedThisMonth: false,
       title: 'Ticari Alanlar İçin Gece Otonom Zemin Temizleme Filosu',
       tagline: 'İsveç ve Norveç AVM ve hastane modeli; insansız lidar robot filosuyla mesai dışı zemin sterilizasyon hizmeti.',
@@ -93,7 +93,7 @@ export async function scanAndEnqueueGlobalTrends(): Promise<{ added: number; tot
     },
     {
       id: 'kahve-posasi-biyomalzeme',
-      monthEdition: 'Aralık 2026 Taslak',
+      monthEdition: 'Ocak 2027 Taslak',
       isFeaturedThisMonth: false,
       title: 'Kafelerden Kahve Posası Toplama ve Biyokompozit Ürün Üretimi',
       tagline: 'Berlin ve Milano kafelerinde yükselen yeşil döngü; atık kahve posalarını koku emici briket ve saksıya dönüştürme.',

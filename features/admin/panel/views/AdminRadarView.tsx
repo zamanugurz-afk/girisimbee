@@ -114,7 +114,7 @@ export function AdminRadarView() {
         <AdminReportCard
           title="Snapshot Sürümü"
           value="v3.0-trade-craft"
-          description="Son Senkron: 20 Kasım 2026"
+          description="Son Senkron: 1 Aralık 2026"
           icon={Database}
         />
         <AdminReportCard

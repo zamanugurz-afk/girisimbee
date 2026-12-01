@@ -26,13 +26,13 @@ export interface RegulatoryMarketVersion {
 }
 
 export const CURRENT_REGULATORY_VERSION: RegulatoryMarketVersion = {
-  versionCode: '2026.09',
-  monthName: 'Eylül',
-  monthIndex: 9,
+  versionCode: '2026.12',
+  monthName: 'Aralık',
+  monthIndex: 12,
   year: 2026,
-  lastVerifiedDate: '1 Eylül 2026',
-  nextSyncDate: '1 Ekim 2026 00:00 TSİ',
-  regulatoryCycle: '2026 / 3. Çeyrek (Q3) Mevzuat ve Harç Verisi',
+  lastVerifiedDate: '1 Aralık 2026',
+  nextSyncDate: '1 Ocak 2027 00:00 TSİ',
+  regulatoryCycle: '2026 / 4. Çeyrek (Q4) Mevzuat ve Harç Verisi',
   minimumWageGross2026: 33000,
   minimumWageNet2026: 28000,
   statutoryCapitalLtd2026: 50000, // TTK 50.000 TL

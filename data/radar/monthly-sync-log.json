@@ -1,26 +1,34 @@
 {
-  "timestamp": "2026-10-01T00:00:00.000Z",
-  "cycleId": "2026-10-01",
-  "versionCode": "2026.10",
-  "monthName": "Ekim",
+  "timestamp": "2026-12-01T18:25:52.065Z",
+  "cycleId": "2026-12-01",
+  "versionCode": "2026.12",
+  "monthName": "Aralık",
   "year": 2026,
-  "lastVerifiedDate": "1 Ekim 2026",
-  "nextSyncAt": "2026-11-01T00:00:00.000Z",
-  "durationMs": 42150,
+  "lastVerifiedDate": "1 Aralık 2026",
+  "nextSyncAt": "1 Ocak 2027 00:00 TSİ",
+  "durationMs": 63729,
   "radar": {
-    "syncedDistricts": 81,
-    "totalPois": 185420
+    "syncedDistricts": 10,
+    "totalPois": 4067
+  },
+  "tariffs": {
+    "totalProfessions": 31,
+    "totalJobItems": 144,
+    "totalRegionalDistricts": 53,
+    "legalBasesCount": 16,
+    "status": "SUCCESS"
   },
   "trends": {
-    "added": 48
+    "added": 0
   },
   "modulesUpdated": [
-    "Resmi Mevzuat & Harç Konfigürasyonu (T.C. Resmi Gazete & MERSİS)",
-    "İş Kurma Asistanı Finansal & 81 İlçe Kira Rayiçleri (TCMB & Zingat/Endeksa)",
-    "Hukuk Asistanı Başvuru & MERSİS Harçları (6102 TTK & Harçlar Tebliği)",
-    "Hibe & Teşvik KOSGEB / SGK / Genç Girişimci Parametreleri (193 GVK Md. 20)",
-    "Lokasyon Radarı Mekânsal & Demografik Önbellek Snapshot (Overpass POI & TÜİK)",
-    "Trend İş Fikirleri Kataloğu (Google Trends & CB Insights)"
+    "Resmi Mevzuat ve Harç Konfigürasyonu",
+    "İş Kurma Asistanı Finansal ve Kira Rayiçleri",
+    "Hukuk Asistanı Başvuru ve MERSİS Harçları",
+    "Hibe ve Teşvik KOSGEB / SGK Parametreleri",
+    "Ortalama Mesleki Ücretler ve Oda Asgari Fiyat Tarifeleri (TBB, TÜRMOB, TMMOB, TESK, TDB, TVHB)",
+    "Lokasyon Radarı Mekânsal ve Demografik Önbellek Snapshot",
+    "Trend İş Fikirleri Kataloğu"
   ],
   "status": "SUCCESS"
 }

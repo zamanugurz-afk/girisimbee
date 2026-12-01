@@ -1053,7 +1053,7 @@ export function HomeReferansimRadarSection({
             </div>
             <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold shrink-0">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-              <span>1 Ekim 2026 Güncel</span>
+              <span>1 Aralık 2026 Güncel</span>
             </div>
           </div>
         )}

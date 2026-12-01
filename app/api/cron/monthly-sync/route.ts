@@ -50,7 +50,7 @@ export async function GET(request: NextRequest) {
     // 1. Mevzuat ve Harç Versiyonu Çözümlemesi
     const regulatoryVersion = resolveCurrentRegulatoryVersion();
     const cycleId = getCurrentMonthlyCycleId();
-    const nextSyncAt = getNextMonthlySyncAt();
+    const nextSyncAt = regulatoryVersion.nextSyncDate || getNextMonthlySyncAt();
 
     // 2. Lokasyon Radarı Mekânsal Önbellek Dondurma
     const radarResult = await runMonthlyRadarBatchSync({ districtLimit });

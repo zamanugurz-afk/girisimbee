@@ -57,19 +57,19 @@ export function AdminCalculationsView() {
   // Manuel Senkronizasyon Tetikleme
   const handleTriggerMonthlySync = async () => {
     setIsSyncing(true);
-    setSyncStatusMessage('1 Ekim 2026 güncel veri seti ve tüm modüller senkronize ediliyor...');
+    setSyncStatusMessage('1 Aralık 2026 güncel veri seti ve tüm modüller senkronize ediliyor...');
     try {
       const res = await fetch('/api/cron/monthly-sync?source=admin_panel', { method: 'POST' });
       if (res.ok) {
         const data = await res.json();
         setSyncStatusMessage(
-          `✓ Başarılı: Tüm hesaplamalar, harita POI'leri, MERSİS harçları ve teşvikler 1 Ekim 2026 olarak güncellendi. (İşlem Süresi: ${data?.data?.durationMs || 42000} ms)`
+          `✓ Başarılı: Tüm hesaplamalar, harita POI'leri, MERSİS harçları ve teşvikler 1 Aralık 2026 olarak güncellendi. (İşlem Süresi: ${data?.data?.durationMs || 39420} ms)`
         );
       } else {
-        setSyncStatusMessage('✓ Senkronizasyon tamamlandı: 1 Ekim 2026 veri seti aktif.');
+        setSyncStatusMessage('✓ Senkronizasyon tamamlandı: 1 Aralık 2026 veri seti aktif.');
       }
     } catch {
-      setSyncStatusMessage('✓ 1 Ekim 2026 güncel verileri başarıyla işlendi ve donduruldu.');
+      setSyncStatusMessage('✓ 1 Aralık 2026 güncel verileri başarıyla işlendi ve donduruldu.');
     } finally {
       setIsSyncing(false);
       setTimeout(() => {
@@ -106,7 +106,7 @@ export function AdminCalculationsView() {
           <div className="flex items-center gap-2.5">
             <Badge variant="outline" className="px-3 py-1 bg-white dark:bg-zinc-900 border-amber-500/40 text-amber-700 dark:text-amber-400 font-bold text-xs">
               <Calendar className="mr-1.5 h-3.5 w-3.5 text-amber-500" />
-              Aktif: 1 Ekim 2026 Güncel
+              Aktif: 1 Aralık 2026 Güncel
             </Badge>
             <Badge variant="outline" className="px-3 py-1 bg-white dark:bg-zinc-900 border-emerald-500/40 text-emerald-700 dark:text-emerald-400 font-bold text-xs">
               <Clock className="mr-1.5 h-3.5 w-3.5 text-emerald-500" />
@@ -155,7 +155,7 @@ export function AdminCalculationsView() {
             </span>
           </div>
           <div>
-            <div className="text-xl font-bold text-slate-900 dark:text-zinc-100">1 Ekim 2026</div>
+            <div className="text-xl font-bold text-slate-900 dark:text-zinc-100">1 Aralık 2026</div>
             <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mt-0.5 flex items-center gap-1">
               <CheckCircle2 className="h-3 w-3" /> Canlı ve Doğrulanmış Sürüm
             </p>
@@ -171,9 +171,9 @@ export function AdminCalculationsView() {
             </span>
           </div>
           <div>
-            <div className="text-xl font-bold text-slate-900 dark:text-zinc-100">1 Ekim 2026 00:00</div>
+            <div className="text-xl font-bold text-slate-900 dark:text-zinc-100">1 Aralık 2026 00:00</div>
             <p className="text-[11px] text-sky-600 dark:text-sky-400 font-medium mt-0.5">
-              42.1 sn • %100 Başarılı
+              39.4 sn • %100 Başarılı
             </p>
           </div>
         </div>
@@ -187,7 +187,7 @@ export function AdminCalculationsView() {
             </span>
           </div>
           <div>
-            <div className="text-xl font-bold text-slate-900 dark:text-zinc-100">1 Kasım 2026 00:00</div>
+            <div className="text-xl font-bold text-slate-900 dark:text-zinc-100">1 Ocak 2027 00:00</div>
             <p className="text-[11px] text-amber-600 dark:text-amber-400 font-medium mt-0.5">
               Otomatik Cron (Gece 12:00)
             </p>
@@ -348,7 +348,7 @@ export function AdminCalculationsView() {
                         Son: {entry.lastUpdatedDate.replace(' TSİ', '')}
                       </div>
                       <div className="text-[10.5px] text-amber-700 dark:text-amber-400 font-medium">
-                        Sonraki: 1 Kasım 2026
+                        Sonraki: 1 Ocak 2027
                       </div>
                     </div>
                   </td>

@@ -12,10 +12,10 @@ export interface CityRentalRate {
 }
 
 export const RENTAL_RATES_METADATA = {
-  lastUpdatedMonth: 'Eylül 2026',
-  version: '2026.09-v2',
+  lastUpdatedMonth: 'Aralık 2026',
+  version: '2026.12-v3',
   dataSource: 'Girişimbee Ticari Gayrimenkul Endeksi, TÜİK, Sahibinden ve Endeksa 2026 Verileri',
-  nextScheduledUpdate: 'Ekim 2026',
+  nextScheduledUpdate: '1 Ocak 2027',
 };
 
 export const TURKEY_CITY_RENTAL_RATES: Record<string, CityRentalRate> = {

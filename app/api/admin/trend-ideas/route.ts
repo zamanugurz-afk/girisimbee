@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
 
       const approvedItem = drafts[targetIndex];
       // Mark as approved or update edition
-      approvedItem.monthEdition = 'Kasım 2026 Edisyonu';
+      approvedItem.monthEdition = 'Aralık 2026 Edisyonu';
       approvedItem.isFeaturedThisMonth = true;
 
       // In hybrid mode, drafts remain managed or can be kept in history
@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
 
       return NextResponse.json({
         success: true,
-        message: `"${approvedItem.title}" fikri onaylandı ve Kasım 2026 Edisyonuna dahil edildi.`,
+        message: `"${approvedItem.title}" fikri onaylandı ve Aralık 2026 Edisyonuna dahil edildi.`,
         data: approvedItem,
       });
     }

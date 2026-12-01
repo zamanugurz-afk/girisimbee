@@ -94,8 +94,8 @@ export async function runMonthlyProfessionalTariffsSync(
     };
   });
 
-  const nextSyncAt = regulatoryVersion.nextSyncDate || '1 Ekim 2026 00:00 TSİ';
-  const monthIndex = regulatoryVersion.monthIndex || 9;
+  const nextSyncAt = regulatoryVersion.nextSyncDate || '1 Ocak 2027 00:00 TSİ';
+  const monthIndex = regulatoryVersion.monthIndex || 12;
 
   const result: MonthlyTariffsSyncResult = {
     timestamp: new Date().toISOString(),

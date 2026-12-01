@@ -166,8 +166,8 @@ export function AdminTrendIdeasView() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <AdminReportCard
           title="Aktif Yayındaki Edisyon"
-          value={overview?.currentEdition || 'Kasım 2026 Edisyonu'}
-          description="1 Kasımda güncellendi (8 Niş Model)"
+          value={overview?.currentEdition || 'Aralık 2026 Edisyonu'}
+          description="1 Aralıkta güncellendi (8 Niş Model)"
           icon={Flame}
         />
         <AdminReportCard
@@ -178,7 +178,7 @@ export function AdminTrendIdeasView() {
         />
         <AdminReportCard
           title="Sonraki Otomatik Senkron"
-          value={overview?.nextScheduledSync || '1 Aralık 2026'}
+          value={overview?.nextScheduledSync || '1 Ocak 2027'}
           description="Cron: Her ayın 1'i saat 00:00"
           icon={Clock}
         />
@@ -318,11 +318,11 @@ export function AdminTrendIdeasView() {
           )}
         </div>
       ) : (
-        /* Yayındaki Fikirler Listesi (Kasım 2026) */
+        /* Yayındaki Fikirler Listesi (Aralık 2026) */
         <div className="space-y-3">
           <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-900 dark:text-amber-200 font-medium flex items-center justify-between">
             <span>
-              Aşağıdaki 8 fikir <strong>Kasım 2026 Edisyonu</strong> kapsamında canlı vitrinde (`/trend-fikirler`) ve ana sayfada listelenmektedir.
+              Aşağıdaki 8 fikir <strong>Aralık 2026 Edisyonu</strong> kapsamında canlı vitrinde (`/trend-fikirler`) ve ana sayfada listelenmektedir.
             </span>
             <Link
               href="/trend-fikirler"

@@ -30,12 +30,12 @@ export interface PracticalBusinessIdea {
   };
 }
 
-export const CURRENT_EDITION_TITLE = 'Kasım 2026 Edisyonu';
+export const CURRENT_EDITION_TITLE = 'Aralık 2026 Edisyonu';
 
 export const MONTHLY_TREND_IDEAS: PracticalBusinessIdea[] = [
   {
     id: 'mikro-kargo-soguk-zincir',
-    monthEdition: 'Kasım 2026',
+    monthEdition: 'Aralık 2026',
     isFeaturedThisMonth: true,
     title: 'E-Kargo Bisikleti ile Şehir İçi Soğuk Zincir Dağıtımı (Eco Micro-Logistics)',
     tagline: 'Avrupa metropollerinde patlayan; eczane, butik mandıra ve taze yemekleri trafiğe takılmadan elektrikli kargo bisikletiyle teslim etme modeli.',
@@ -70,7 +70,7 @@ export const MONTHLY_TREND_IDEAS: PracticalBusinessIdea[] = [
   },
   {
     id: 'akilli-ev-iot-kurulum',
-    monthEdition: 'Kasım 2026',
+    monthEdition: 'Aralık 2026',
     isFeaturedThisMonth: true,
     title: 'Akıllı Ev, Enerji Tasarrufu ve IoT Kurulum Danışmanlığı (Smart Home Hub)',
     tagline: 'Doğalgaz ve elektrik faturalarını %35 düşüren akıllı termostat, priz, sensör ve güvenlik cihazlarını 2 saatte kurup anahtar teslim devretme.',
@@ -105,7 +105,7 @@ export const MONTHLY_TREND_IDEAS: PracticalBusinessIdea[] = [
   },
   {
     id: 'bitki-oteli-ofis-bakim',
-    monthEdition: 'Kasım 2026',
+    monthEdition: 'Aralık 2026',
     isFeaturedThisMonth: true,
     title: 'Kurumsal Bitki Bakım Aboneliği ve "Bitki Oteli" (Urban Plant Concierge)',
     tagline: 'Ofislerdeki salon bitkilerinin haftalık periyodik bakımı ve tatile gidenlerin değerli bitkilerini misafir eden şehirli bitki oteli.',
@@ -140,7 +140,7 @@ export const MONTHLY_TREND_IDEAS: PracticalBusinessIdea[] = [
   },
   {
     id: 'ai-yerel-restoran-fotograf',
-    monthEdition: 'Kasım 2026',
+    monthEdition: 'Aralık 2026',
     isFeaturedThisMonth: true,
     title: 'Yapay Zeka Destekli Yerel Restoran Menü ve Görselleştirme Stüdyosu',
     tagline: 'Kafelere taşınabilir mikro stüdyo ile 1 günde profesyonel Yemeksepeti/Getir/Trendyol Yemek menü fotoğrafçılığı ve AI destekli görsel tasarımı.',
@@ -175,7 +175,7 @@ export const MONTHLY_TREND_IDEAS: PracticalBusinessIdea[] = [
   },
   {
     id: 'pup-party-box',
-    monthEdition: 'Kasım 2026',
+    monthEdition: 'Aralık 2026',
     isFeaturedThisMonth: false,
     title: 'Pet Doğum Günü ve Kutlama Paketi (Pup-Party Box)',
     tagline: 'Köpekler için şekersiz, fıstık ezmeli yaş pasta, temalı parti şapkası ve anı seti.',
@@ -210,7 +210,7 @@ export const MONTHLY_TREND_IDEAS: PracticalBusinessIdea[] = [
   },
   {
     id: 'pop-up-cinema',
-    monthEdition: 'Kasım 2026',
+    monthEdition: 'Aralık 2026',
     isFeaturedThisMonth: false,
     title: 'Mobil Gün Batımı ve Açık Hava Sinema Kurulumu (Pop-Up Cinema)',
     tagline: 'Bahçe, teras ve sahillere 2 saatte kurulan bohem şezlonglu açık hava sinema deneyimi.',
@@ -245,7 +245,7 @@ export const MONTHLY_TREND_IDEAS: PracticalBusinessIdea[] = [
   },
   {
     id: 'epoksi-cicek-tablo',
-    monthEdition: 'Kasım 2026',
+    monthEdition: 'Aralık 2026',
     isFeaturedThisMonth: false,
     title: 'Özel Gün Çiçek Buketlerini Epoksi Reçine Tabloya Dönüştürme',
     tagline: 'Gelin buketi ve evlilik teklifi güllerini kristal reçine içinde sonsuz anı objesine çevirme.',
@@ -280,7 +280,7 @@ export const MONTHLY_TREND_IDEAS: PracticalBusinessIdea[] = [
   },
   {
     id: 'mobil-ev-sarj-kurtarma',
-    monthEdition: 'Kasım 2026',
+    monthEdition: 'Aralık 2026',
     isFeaturedThisMonth: false,
     title: 'Mobil Elektrikli Araç (EV) Acil Şarj ve Kurtarma Kiti (On-Demand EV Rescue)',
     tagline: 'Yolda kalan elektrikli araçlara hafif ticari araçtan 15-20 dakikada 50-80 km acil menzil transferi.',
