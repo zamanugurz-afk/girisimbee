@@ -261,10 +261,13 @@ export function HomeRequestProposalSection({
       )}
     >
       <div className={cn("relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/90 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-slate-100 dark:ring-white/5 p-4 sm:p-5 lg:p-6 flex flex-col space-y-4", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
+        {/* Yumuşak Köşe Ambiyans Renk Geçişleri */}
+        <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -left-20 -bottom-20 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl" aria-hidden="true" />
         {/* ========================================================================= */}
         {/* ÜST BİLGİ VE BAŞLIK ŞERİDİ                                                */}
         {/* ========================================================================= */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/70 dark:border-zinc-800 pb-3">
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/70 dark:border-zinc-800 pb-3">
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
               <span className="p-1.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
@@ -301,7 +304,7 @@ export function HomeRequestProposalSection({
         {/* ========================================================================= */}
         {/* ANA KOKPİT IZGARASI (GRID: SOL 3 - ORTA 6 - SAĞ 3 KOLON)                   */}
         {/* ========================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch lg:flex-1 lg:min-h-0">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch lg:flex-1 lg:min-h-0">
           
           {/* ===================================================================== */}
           {/* A. SOL SÜTUN: LOKASYON & MESLEK FİLTRE KULESİ (lg:col-span-3)           */}

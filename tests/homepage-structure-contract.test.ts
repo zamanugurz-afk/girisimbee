@@ -135,6 +135,7 @@ describe('Homepage Structure and Navigation Integrity Contract', () => {
     for (const filePath of cockpitFiles) {
       const content = fs.readFileSync(filePath, 'utf8');
       expect(content).toContain('GC_COCKPIT_CARD_HEIGHT_CLASS');
+      expect(content).toContain('blur-3xl');
     }
   });
 });
