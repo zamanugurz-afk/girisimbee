@@ -27,10 +27,6 @@ import {
   ADMIN_SUPPORT_STATUS_LABELS,
 } from '@/features/admin/panel/constants/admin-support.constants';
 import { formatAdminDateTime } from '@/features/admin/panel/lib/format-admin-datetime';
-import {
-  MOCK_ADMIN_SUPPORT_STATS,
-  MOCK_ADMIN_SUPPORT_TICKETS,
-} from '@/features/admin/panel/mock/admin-panel.mock';
 import type {
   AdminMockSupportTicket,
   AdminSupportSection,
@@ -39,11 +35,7 @@ import type {
 } from '@/features/admin/panel/types/admin-panel.types';
 
 function cloneTickets(): AdminMockSupportTicket[] {
-  return MOCK_ADMIN_SUPPORT_TICKETS.map((row) => ({
-    ...row,
-    notes: [...row.notes],
-    replies: [...row.replies],
-  }));
+  return [];
 }
 
 function touch(row: AdminMockSupportTicket): AdminMockSupportTicket {
@@ -89,17 +81,16 @@ function computeStats(tickets: AdminMockSupportTicket[]) {
         responded.reduce((sum, t) => sum + (t.first_response_minutes ?? 0), 0)
           / responded.length,
       )
-    : MOCK_ADMIN_SUPPORT_STATS.avg_response_minutes;
+    : 0;
   const today = new Date().toISOString().slice(0, 10);
-  const daily_ticket_count = tickets.filter((t) => t.created_at.startsWith(today)).length
-    || MOCK_ADMIN_SUPPORT_STATS.daily_ticket_count;
+  const daily_ticket_count = tickets.filter((t) => t.created_at.startsWith(today)).length;
 
   return {
     open_count,
     waiting_count,
     resolved_count,
     avg_response_minutes,
-    operator_performance: MOCK_ADMIN_SUPPORT_STATS.operator_performance,
+    operator_performance: [],
     daily_ticket_count,
   };
 }

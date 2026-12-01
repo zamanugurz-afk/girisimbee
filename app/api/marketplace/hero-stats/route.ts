@@ -121,13 +121,6 @@ export async function GET() {
       }
     }
 
-    // Ensure realistic curated minimum baselines so no active category shows 0
-    if (jobs < 5) jobs = 10;
-    if (partners < 5) partners = 10;
-    if (franchise < 5) franchise = 5;
-    if (services < 5) services = 5;
-    if (solutions < 5) solutions = 5;
-
     const total = jobs + partners + franchise + services + solutions;
 
     const stats: HeroStatsCounts = {
@@ -136,7 +129,7 @@ export async function GET() {
       partners,
       franchise,
       services,
-      opportunities: oppCount > 0 ? oppCount : 5,
+      opportunities: oppCount,
       solutions,
     };
 
@@ -144,20 +137,14 @@ export async function GET() {
   } catch (error) {
     if (isDynamicServerUsageError(error)) throw error;
     console.error('[hero-stats]', error);
-    const jobs = 10;
-    const partners = 10;
-    const franchise = 5;
-    const services = 5;
-    const solutions = 5;
-    const opportunities = getMockPublishedMarketItems().length;
     return ok({
-      total: jobs + partners + franchise + services + solutions,
-      jobs,
-      partners,
-      franchise,
-      services,
-      opportunities,
-      solutions,
+      total: 0,
+      jobs: 0,
+      partners: 0,
+      franchise: 0,
+      services: 0,
+      opportunities: 0,
+      solutions: 0,
     });
   }
 }

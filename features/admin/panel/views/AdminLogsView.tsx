@@ -19,7 +19,6 @@ import {
   type AdminLogSortField,
 } from '@/features/admin/panel/constants/admin-logs.constants';
 import { formatAdminDateTime } from '@/features/admin/panel/lib/format-admin-datetime';
-import { MOCK_ADMIN_LOGS } from '@/features/admin/panel/mock/admin-panel.mock';
 import type {
   AdminMockLog,
   AdminTableColumn,
@@ -95,7 +94,7 @@ export function AdminLogsView() {
     const fromTs = toDayStart(dateFrom);
     const toTs = toDayEnd(dateTo);
 
-    const rows = MOCK_ADMIN_LOGS.filter((row) => {
+    const rows: AdminMockLog[] = [].filter((row: AdminMockLog) => {
       if (category !== 'all' && row.category !== category) return false;
       if (status !== 'all' && row.status !== status) return false;
 
