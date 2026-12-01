@@ -143,9 +143,11 @@ export async function middleware(request: NextRequest) {
     hostname.endsWith('.localhost');
 
   const hasPreviewCookie = request.cookies.get('gb_preview')?.value === '1';
+  // Public access temporarily open on owner request (close on command)
+  const isPublicAccessOpen = true;
 
   // Localhost harici (canlı/halka açık internet) tüm istekleri /bakim sayfasına yönlendir/kapat
-  if (!isLocalhost && !hasPreviewCookie) {
+  if (!isLocalhost && !hasPreviewCookie && !isPublicAccessOpen) {
     if (!isMaintenanceBypassPath(pathname)) {
       const url = request.nextUrl.clone();
       url.pathname = '/bakim';
