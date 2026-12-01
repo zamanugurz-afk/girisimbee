@@ -260,7 +260,7 @@ export function HomeRequestProposalSection({
         className,
       )}
     >
-      <div className={cn("relative rounded-3xl border-2 border-emerald-500/75 dark:border-emerald-500/50 bg-white/95 dark:bg-zinc-900/90 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-emerald-500/20 dark:ring-emerald-500/15 p-4 sm:p-5 lg:p-6 flex flex-col space-y-4", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
+      <div className={cn("relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/90 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-slate-100 dark:ring-white/5 p-4 sm:p-5 lg:p-6 flex flex-col space-y-4", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
         {/* ========================================================================= */}
         {/* ÜST BİLGİ VE BAŞLIK ŞERİDİ                                                */}
         {/* ========================================================================= */}
