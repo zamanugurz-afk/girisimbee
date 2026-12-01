@@ -383,15 +383,36 @@ export async function refreshSession(supabase: SupabaseClient): Promise<{
   return { user, error: null };
 }
 
+function mapResendErrorMessage(message: string): string {
+  const secMatch = message.match(/after\s+(\d+)\s+seconds?/i);
+  if (secMatch) {
+    return `Güvenlik gereği yeni doğrulama e-postası için lütfen ${secMatch[1]} saniye bekleyip tekrar deneyin.`;
+  }
+  if (/rate limit|over_email_send_rate_limit|for security purposes/i.test(message)) {
+    return 'Çok sık doğrulama e-postası istendi. Lütfen 1 dakika bekleyip gelen kutusu/gereksiz klasörünü kontrol edin.';
+  }
+  return message;
+}
+
 export async function resendVerificationEmail(supabase: SupabaseClient, email: string) {
   const siteUrl = getSiteUrl();
-  return supabase.auth.resend({
+  const result = await supabase.auth.resend({
     type: 'signup',
     email: normalizeAuthEmail(email),
     options: {
       emailRedirectTo: `${siteUrl}${AUTH_ROUTES.callback}?next=${encodeURIComponent(AUTH_ROUTES.verifySuccess)}&flow=email`,
     },
   });
+  if (result.error) {
+    return {
+      ...result,
+      error: {
+        ...result.error,
+        message: mapResendErrorMessage(result.error.message),
+      },
+    };
+  }
+  return result;
 }
 
 export async function exchangeCodeForSession(supabase: SupabaseClient, code: string) {

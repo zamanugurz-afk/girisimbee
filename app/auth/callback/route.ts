@@ -204,6 +204,30 @@ export async function GET(request: Request) {
     return clearAuthFlowCookies(res);
   };
 
+  // Cross-device email verification (signup / email / magiclink / email_change) via token_hash.
+  // Works on any device/browser without requiring a PKCE code-verifier cookie.
+  if (tokenHash) {
+    const otpType =
+      type === 'signup' || type === 'email' || type === 'magiclink' || type === 'email_change'
+        ? type
+        : 'signup';
+    const { error: otpError } = await supabase.auth.verifyOtp({
+      type: otpType,
+      token_hash: tokenHash,
+    });
+    if (otpError) {
+      console.error('[auth/callback] verifyOtp failed', {
+        type: otpType,
+        message: otpError.message,
+      });
+      return verifyError('exchange_failed');
+    }
+    const verifiedRedirect = NextResponse.redirect(
+      new URL(AUTH_ROUTES.verifySuccess, origin),
+    );
+    return copySessionCookies(verifiedRedirect);
+  }
+
   if (!code) {
     console.error('[auth/callback] missing code');
     if (emailVerify) {
@@ -213,7 +237,7 @@ export async function GET(request: Request) {
       'auth_callback_failed',
       passwordRecovery
         ? 'Şifre sıfırlama bağlantısı geçersiz veya eksik. Lütfen yeni bir bağlantı isteyin.'
-        : 'Google dönüşünde yetkilendirme kodu yok. Redirect URI listesini kontrol edin.',
+        : 'Doğrulama veya giriş bağlantısı geçersiz görünüyor. Lütfen yeni bir bağlantı isteyin.',
     );
   }
 
@@ -225,13 +249,17 @@ export async function GET(request: Request) {
     console.error('[auth/callback] exchangeCodeForSession failed', {
       message: error.message,
       hasFlowId: Boolean(flowId),
+      emailVerify,
       passwordRecovery,
     });
+    if (isPkceVerifierMissing(error.message)) {
+      if (emailVerify) {
+        return verifyError('pkce_different_device');
+      }
+      return pkceClientFallback();
+    }
     if (emailVerify) {
       return verifyError('exchange_failed');
-    }
-    if (isPkceVerifierMissing(error.message)) {
-      return pkceClientFallback();
     }
     return loginError(
       'auth_callback_failed',

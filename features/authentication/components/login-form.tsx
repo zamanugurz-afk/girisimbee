@@ -29,10 +29,19 @@ import { createClient } from '@/lib/supabase/client';
 
 export function LoginForm() {
   const searchParams = useSearchParams();
-  const { login } = useAuth();
+  const { login, resendVerification } = useAuth();
   const [submitting, setSubmitting] = useState(false);
+  const [unconfirmedEmail, setUnconfirmedEmail] = useState<string | null>(null);
+  const [resending, setResending] = useState(false);
+  const [resendCooldown, setResendCooldown] = useState(0);
   const authError = searchParams.get('error');
   const authMessage = searchParams.get('message');
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const timer = setTimeout(() => setResendCooldown((prev) => Math.max(0, prev - 1)), 1000);
+    return () => clearTimeout(timer);
+  }, [resendCooldown]);
 
   useEffect(() => {
     // Never let a leftover forgot-password flag affect Google / email login.
@@ -68,14 +77,31 @@ export function LoginForm() {
     defaultValues: { email: '', password: '' },
   });
 
+  async function handleResendUnconfirmed() {
+    if (!unconfirmedEmail) return;
+    setResending(true);
+    const { error } = await resendVerification(unconfirmedEmail);
+    setResending(false);
+    if (error) {
+      toast.error(error);
+      return;
+    }
+    setResendCooldown(60);
+    toast.success('Doğrulama bağlantısı tekrar gönderildi. Gelen kutusu ve spam klasörünü kontrol edin.');
+  }
+
   async function onSubmit(values: LoginSchema) {
     setSubmitting(true);
+    setUnconfirmedEmail(null);
     try {
       clearPasswordRecoveryCookie();
 
       // 1) Browser client writes sb-* via document.cookie (primary persistence).
       const { error } = await login(values);
       if (error) {
+        if (/doğrulanmamış|not confirmed/i.test(error)) {
+          setUnconfirmedEmail(values.email.trim().toLowerCase());
+        }
         toast.error(error);
         return;
       }
@@ -136,6 +162,31 @@ export function LoginForm() {
             veya “Şifremi unuttum” kullan. Google ayarı:{' '}
             <AuthLink href="/auth/google-setup">kurulum kontrolü</AuthLink>
           </p>
+        </div>
+      )}
+      {unconfirmedEmail && (
+        <div className="mb-4 space-y-2.5 rounded-lg border border-amber-500/40 bg-amber-50/80 px-3.5 py-3 text-sm text-amber-950 dark:border-amber-400/30 dark:bg-amber-950/30 dark:text-amber-100">
+          <p className="font-medium">
+            <strong>{unconfirmedEmail}</strong> adresi henüz doğrulanmamış.
+          </p>
+          <p className="text-xs opacity-90">
+            E-postanızdaki doğrulama bağlantısına tıklayarak hesabınızı aktifleştirebilirsiniz.
+            E-posta ulaşmadıysa aşağıdan yeni bir bağlantı gönderin.
+          </p>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="w-full border-amber-500/50 bg-white hover:bg-amber-50 dark:bg-zinc-900"
+            onClick={handleResendUnconfirmed}
+            disabled={resending || resendCooldown > 0}
+          >
+            {resending
+              ? 'Gönderiliyor…'
+              : resendCooldown > 0
+                ? `Tekrar göndermek için bekleyin (${resendCooldown} sn)`
+                : 'Doğrulama E-postasını Tekrar Gönder'}
+          </Button>
         </div>
       )}
       <GoogleOAuthButton
