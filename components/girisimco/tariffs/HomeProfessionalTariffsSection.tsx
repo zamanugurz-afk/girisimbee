@@ -276,7 +276,7 @@ export function HomeProfessionalTariffsSection({
       {/* ========================================================================= */}
       {/* ANA KOKPİT ÇERÇEVESİ (3 SÜTUN - TAM 704PX EMSAL BOYUTU)                    */}
       {/* ========================================================================= */}
-      <div className={cn("relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-slate-100 dark:ring-white/5 flex flex-col justify-between", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
+      <div className={cn("relative rounded-3xl border-2 border-sky-400/55 dark:border-sky-500/40 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-sky-500/15 dark:ring-sky-500/10 flex flex-col justify-between", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
         {/* Yumuşak Ambiyans Işıması */}
         <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute -left-20 -bottom-20 h-72 w-72 rounded-full bg-sky-500/10 blur-3xl" aria-hidden="true" />
@@ -338,7 +338,7 @@ export function HomeProfessionalTariffsSection({
                       className={cn(
                         'px-2 py-1 rounded-lg text-[10.5px] font-bold whitespace-nowrap transition-all shrink-0',
                         isActive
-                          ? 'bg-amber-500 text-white shadow-xs'
+                          ? 'bg-sky-600 text-white shadow-xs'
                           : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white',
                       )}
                     >
@@ -372,7 +372,7 @@ export function HomeProfessionalTariffsSection({
                       className={cn(
                         'w-full text-left p-2.5 rounded-xl border transition-all duration-200 flex items-center justify-between gap-2 cursor-pointer group',
                         isSelected
-                          ? 'bg-amber-50/90 dark:bg-amber-950/30 border-amber-500/80 shadow-xs ring-1 ring-amber-500/20'
+                          ? 'bg-sky-50/90 dark:bg-sky-950/30 border-sky-500/80 shadow-xs ring-1 ring-sky-500/20'
                           : 'bg-white/80 dark:bg-zinc-800/60 border-slate-200/80 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800',
                       )}
                     >
@@ -385,7 +385,7 @@ export function HomeProfessionalTariffsSection({
                             className={cn(
                               'text-xs font-bold truncate leading-tight',
                               isSelected
-                                ? 'text-amber-900 dark:text-amber-200'
+                                ? 'text-sky-900 dark:text-sky-200'
                                 : 'text-slate-800 dark:text-zinc-200',
                             )}
                           >
@@ -798,11 +798,11 @@ export function HomeProfessionalTariffsSection({
           {/* ===================================================================== */}
           <div className="lg:col-span-3 flex flex-col justify-between space-y-2.5 border-t lg:border-t-0 lg:border-l border-slate-200/70 dark:border-zinc-800/80 pt-4 lg:pt-0 lg:pl-5 lg:h-full min-h-0">
             <div className="space-y-2.5 flex-1 flex flex-col justify-center">
-              {/* 1. ÜST: AI Tarife Skoru Kartı (Birleşik Kokpit Standardı) */}
-              <div className="p-3.5 rounded-2xl bg-gradient-to-br from-amber-500/15 via-amber-500/5 to-slate-50 dark:to-zinc-900 border border-amber-500/30 space-y-2 overflow-hidden">
+              {/* 1. ÜST: AI Tarife Skoru Kartı (Sky Sekme Temasıyla Birebir Uyumlu) */}
+              <div className="p-3.5 rounded-2xl bg-gradient-to-br from-sky-500/15 via-sky-500/5 to-slate-50 dark:to-zinc-900 border border-sky-500/30 space-y-2 overflow-hidden">
                 <div className="flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
-                  <span className="text-xs font-bold text-amber-900 dark:text-amber-300">
+                  <Sparkles className="w-4 h-4 text-sky-600 shrink-0" />
+                  <span className="text-xs font-bold text-sky-900 dark:text-sky-300">
                     AI Tarife Skoru
                   </span>
                 </div>
@@ -814,12 +814,12 @@ export function HomeProfessionalTariffsSection({
                     </span>
                     <span className="text-xs text-muted-foreground font-semibold">/ 10</span>
                   </div>
-                  <span className="text-[10.5px] font-bold px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/35 text-amber-900 dark:text-amber-200 text-center leading-tight whitespace-nowrap">
+                  <span className="text-[10.5px] font-bold px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-900 dark:text-sky-200 text-center leading-tight whitespace-nowrap">
                     Yüksek Güven
                   </span>
                 </div>
 
-                <div className="space-y-1 pt-1.5 border-t border-amber-500/20 text-xs">
+                <div className="space-y-1 pt-1.5 border-t border-sky-500/20 text-xs">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-slate-700 dark:text-zinc-300">Bölgesel Doğrulama</span>
                     <span className="font-bold text-slate-900 dark:text-white tabular-nums">
@@ -828,7 +828,7 @@ export function HomeProfessionalTariffsSection({
                   </div>
                   <div className="h-1.5 w-full rounded-full bg-slate-200/80 dark:bg-zinc-800 overflow-hidden">
                     <div
-                      className="h-full bg-emerald-500 rounded-full transition-all duration-300"
+                      className="h-full bg-sky-600 rounded-full transition-all duration-300"
                       style={{ width: `${activeProfession.aiMarketIndex * 10}%` }}
                     />
                   </div>
@@ -875,7 +875,7 @@ export function HomeProfessionalTariffsSection({
                   <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 uppercase tracking-wider">
                     Maliyet Hesabı
                   </span>
-                  <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400">
+                  <span className="text-[10px] font-bold text-sky-600 dark:text-sky-400">
                     {calculationSummary.selectedItemsCount} Hizmet
                   </span>
                 </div>
@@ -921,7 +921,7 @@ export function HomeProfessionalTariffsSection({
                     window.location.hash = '#teklif-al-section';
                   }
                 }}
-                className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-bold transition-all shadow-xs shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                className="w-full py-2.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-all shadow-xs shadow-sky-500/20 flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
               >
                 <Zap className="w-4 h-4 shrink-0" />
                 <span>Bu Hesaplama İçin Teklif İste</span>

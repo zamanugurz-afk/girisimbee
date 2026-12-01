@@ -259,7 +259,7 @@ export function HomeRequestProposalSection({
         className,
       )}
     >
-      <div className={cn("relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/90 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-slate-100 dark:ring-white/5 p-4 sm:p-5 lg:p-6 flex flex-col space-y-4", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
+      <div className={cn("relative rounded-3xl border-2 border-emerald-400/55 dark:border-emerald-500/40 bg-white/95 dark:bg-zinc-900/90 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-emerald-500/15 dark:ring-emerald-500/10 p-4 sm:p-5 lg:p-6 flex flex-col space-y-4", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
         {/* ========================================================================= */}
         {/* ÜST BİLGİ VE BAŞLIK ŞERİDİ                                                */}
         {/* ========================================================================= */}
@@ -270,7 +270,7 @@ export function HomeRequestProposalSection({
                 <Zap className="w-4 h-4" />
               </span>
               <h2 className="font-sans text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                Teklif Al ve <span className="text-amber-500">Karşılaştır</span>
+                Teklif Al ve <span className="text-emerald-600 dark:text-emerald-400">Karşılaştır</span>
               </h2>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                 ŞEFFAF FİYAT
@@ -400,7 +400,7 @@ export function HomeRequestProposalSection({
                         className={cn(
                           'w-full text-left p-2 rounded-xl border text-xs transition-all flex items-center justify-between gap-2 cursor-pointer',
                           isSelected
-                            ? 'bg-amber-500/10 border-amber-500/80 text-amber-950 dark:text-amber-200 ring-1 ring-amber-500/30'
+                            ? 'bg-emerald-500/10 border-emerald-500/80 text-emerald-950 dark:text-emerald-200 ring-1 ring-emerald-500/30'
                             : 'bg-white/80 dark:bg-zinc-800/60 border-slate-200/80 dark:border-zinc-700/80 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-200',
                         )}
                       >
@@ -589,7 +589,7 @@ export function HomeRequestProposalSection({
                             className={cn(
                               'p-2.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3',
                               isChecked
-                                ? 'bg-amber-50/80 dark:bg-amber-950/20 border-amber-500/80 shadow-xs'
+                                ? 'bg-emerald-50/80 dark:bg-emerald-950/20 border-emerald-500/80 shadow-xs'
                                 : 'bg-slate-50/70 dark:bg-zinc-800/50 border-slate-200/80 dark:border-zinc-700/80 opacity-70 hover:opacity-100',
                             )}
                           >
@@ -598,7 +598,7 @@ export function HomeRequestProposalSection({
                                 className={cn(
                                   'w-5 h-5 rounded-md flex items-center justify-center text-xs shrink-0 transition-colors',
                                   isChecked
-                                    ? 'bg-amber-500 text-white'
+                                    ? 'bg-emerald-600 text-white'
                                     : 'border border-slate-300 dark:border-zinc-600 bg-white dark:bg-zinc-900',
                                 )}
                               >
@@ -648,7 +648,7 @@ export function HomeRequestProposalSection({
                 <button
                   type="submit"
                   disabled={selectedJobIds.length === 0}
-                  className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-bold transition-all shadow-xs shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs shadow-emerald-500/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>
@@ -843,7 +843,7 @@ export function HomeRequestProposalSection({
                   <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 uppercase tracking-wider">
                     Tahmini Bütçe
                   </span>
-                  <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400">
+                  <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
                     Canlı
                   </span>
                 </div>

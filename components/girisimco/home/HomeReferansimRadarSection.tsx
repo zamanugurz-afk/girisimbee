@@ -581,7 +581,7 @@ export function HomeReferansimRadarSection({
         {/* ========================================================================= */}
         {/* ANA REFERANSIM RADAR KOKPİTİ (3 ENTEGRE SÜTUN — 704px EŞİT YÜKSEKLİK)     */}
         {/* ========================================================================= */}
-        <div className={cn("relative overflow-hidden rounded-3xl bg-white/95 dark:bg-zinc-900/90 border-2 border-slate-200/90 dark:border-zinc-800 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.3)] p-4 sm:p-5 lg:px-6 lg:py-3.5 flex flex-col justify-between backdrop-blur-md", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
+        <div className={cn("relative overflow-hidden rounded-3xl bg-white/95 dark:bg-zinc-900/90 border-2 border-amber-400/55 dark:border-amber-500/40 ring-1 ring-amber-500/15 dark:ring-amber-500/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.3)] p-4 sm:p-5 lg:px-6 lg:py-3.5 flex flex-col justify-between backdrop-blur-md", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
           
           {/* Arka Plan Yumuşak Ambiyans Işıması */}
           <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />

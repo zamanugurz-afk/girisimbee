@@ -261,7 +261,7 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
       className={cn("relative mx-auto w-full px-5 lg:px-8", embedded ? "pt-3 pb-0" : "py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}
     >
       {/* 3 SÜTUNLU UYUMLANDIRILMIŞ FERAH KOKPİT */}
-      <div className={cn("relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-slate-100 dark:ring-white/5 flex flex-col", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
+      <div className={cn("relative rounded-3xl border-2 border-emerald-400/55 dark:border-emerald-500/40 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-emerald-500/15 dark:ring-emerald-500/10 flex flex-col", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch lg:flex-1 lg:min-h-0">
           {/* ========================================================================= */}
           {/* A. SOL SÜTUN: LOKASYON & 5 ADIMLI DİKEY STEPPER (col-span-3)             */}
