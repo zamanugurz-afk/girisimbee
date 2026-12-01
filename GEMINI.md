@@ -75,6 +75,25 @@ Gemini bu projede çalışırken aşağıdaki kuralları **asla ihlal etmemelidi
 - Merkez 8'li yörünge çemberinde (`hero-network.tsx`) `referans-network` / `Esnaf Referans` düğümü bulunmalı ve `#referans-section` bağlantısını taşımalıdır.
 - Bu değişmez mimari kontrat `tests/homepage-structure-contract.test.ts` testi ile güvence altındadır; bu test geçmeden hiçbir değişiklik onaylanamaz.
 
+### 7. 7 Sekmeli Kokpit Tasarım, Senkronizasyon ve Kalıcılık Kuralı (Cockpit Lockdown — Asla Bozulamaz)
+Kullanıcı tarafından onaylanan aşağıdaki tüm kokpit kararları kalıcıdır; hiçbir refactor, stil düzeltmesi veya yeni özellik sırasında geri alınamaz veya kaldırılamaz:
+- **Sabit Kokpit Ölçüsü:** 7 kokpit sekmesinin tamamı masaüstünde birebir aynı ölçüde (`1292 × 852 px`) `GC_COCKPIT_CARD_HEIGHT_CLASS` ile kilitlidir.
+- **Bölümler Arası Eşit Dikey Boşluk:** Hero + 4 Bento (1. Ekran) dışındaki tüm ana sayfa bölümleri arası boşluk eşitlenmiştir (`68px` masaüstü / `42-43px` mobil).
+- **Üst Sekme Çubukları ve Dış Çerçeveler:**
+  - Aktif sekme kendi vurgu renginde `border-2` ve hafif parıltı taşır; seçili olmayan sekmeler belli belirsiz nötr çerçevededir (`bg-white/60 border border-slate-200/90`).
+  - 7 büyük kokpit kartının dış çerçevesi her zaman nötr `border-slate-200/90 dark:border-zinc-800` olarak kalır (renkli dış çerçeve eklenmez).
+- **Sekme Rengine Birebir Uyumlu Çift Köşe Renk Geçişi (`blur-3xl`):**
+  - Lokasyon Radarı ve Benim Referansım: `bg-amber-500/10` (sağ üst + sol alt)
+  - İş Kurma Asistanı ve Ortalama Mesleki Ücretler: `bg-sky-500/10` (sağ üst + sol alt)
+  - Resmi Başvuru Süreci: `bg-indigo-500/10` (sağ üst + sol alt)
+  - Hibe ve Teşvik Radarı ve Teklif Al ve Karşılaştır: `bg-emerald-500/10` (sağ üst + sol alt)
+- **81 İl ve İlçe Seçimi Standardı:** 7 sekmenin tamamında aynı stil, aynı yükseklik (`h-9`) ve aynı formatta (`İstanbul (34)` / `Kadıköy`) 81 il ve ilçe seçicisi bulunur ve seçimler tüm sekmeler arasında anlık senkronize olur.
+- **7 Sekme Arası Sektör ve Meslek Senkronizasyonu:**
+  - `PlatformHome` her iki kokpiti ortak `<UnifiedCockpitProvider>` ile sarmalar.
+  - İş Kurma Asistanı'nda (veya herhangi bir sekmede) seçilen sektör/meslek `features/common/cockpit-sector-sync.ts` üzerinden 55/55 tam eşlemeyle Lokasyon Radarı, Resmi Başvuru Süreci (otomatik sayfa odaklama), Hibe ve Teşvik Radarı (otomatik sayfa odaklama) ve 2. Kokpit sekmelerine anında aktarılır.
+- **Nizamlı Grid Estetiği:** `HomeRequestProposalSection.tsx` içindeki hizmet kalemleri dağınık `flex-wrap` yerine eşit genişlikli 2 sütunlu grid (`grid-cols-1 sm:grid-cols-2`) olarak korunur.
+- **Koruma Testleri ve Yedek Etiketi:** Her değişiklik sonrası `npx vitest run tests/homepage-structure-contract.test.ts tests/cockpit-sector-sync.test.ts` çalıştırılmalıdır. Onaylı güvenli durum GitHub üzerinde kalıcı etiket (`checkpoint-*`) ile yedekli tutulur.
+
 ---
 
 ## 4. İlan Kategorileri ve Rota Haritası

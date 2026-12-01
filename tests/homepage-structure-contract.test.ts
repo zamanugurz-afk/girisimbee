@@ -135,8 +135,56 @@ describe('Homepage Structure and Navigation Integrity Contract', () => {
     for (const { filePath, glowColor } of cockpitEntries) {
       const content = fs.readFileSync(filePath, 'utf8');
       expect(content).toContain('GC_COCKPIT_CARD_HEIGHT_CLASS');
+      expect(content).toContain('border-slate-200/90');
       expect(content).toContain(`-right-20 -top-20 h-72 w-72 rounded-full ${glowColor} blur-3xl`);
       expect(content).toContain(`-left-20 -bottom-20 h-72 w-72 rounded-full ${glowColor} blur-3xl`);
+    }
+  });
+
+  it('locks shared UnifiedCockpitProvider, subtle unselected tab frames, 2-col proposal grid, and cross-tab sync', () => {
+    // 1. PlatformHome shares ONE UnifiedCockpitProvider across both cockpits
+    const platformHomeContent = fs.readFileSync(
+      path.join(rootDir, 'components', 'girisimco', 'platform-home.tsx'),
+      'utf8',
+    );
+    expect(platformHomeContent).toContain('<UnifiedCockpitProvider>');
+    expect(platformHomeContent).toContain('</UnifiedCockpitProvider>');
+
+    // 2. Both top segmented tab bars preserve subtle neutral inactive tab frame
+    const cockpit1Bar = fs.readFileSync(
+      path.join(rootDir, 'components', 'girisimco', 'home', 'HomeUnifiedCockpitSection.tsx'),
+      'utf8',
+    );
+    const cockpit2Bar = fs.readFileSync(
+      path.join(rootDir, 'components', 'girisimco', 'home', 'HomeGirisimbeeReferansSection.tsx'),
+      'utf8',
+    );
+    expect(cockpit1Bar).toContain('bg-white/60 dark:bg-zinc-900/45 border border-slate-200/90');
+    expect(cockpit2Bar).toContain('bg-white/60 dark:bg-zinc-900/45 border border-slate-200/90');
+
+    // 3. Teklif Al ve Karşılaştır service items stay in strict equal-width 2-column grid
+    const proposalContent = fs.readFileSync(
+      path.join(rootDir, 'components', 'girisimco', 'proposals', 'HomeRequestProposalSection.tsx'),
+      'utf8',
+    );
+    expect(proposalContent).toContain('grid grid-cols-1 sm:grid-cols-2');
+
+    // 4. Bidirectional sector sync & auto-pagination stay wired across Kokpit 1
+    const radarContent = fs.readFileSync(
+      path.join(rootDir, 'components', 'girisimco', 'home', 'HomeInvestmentRadarSection.tsx'),
+      'utf8',
+    );
+    expect(radarContent).toContain('mapBusinessSectorToRadarCategory');
+    expect(radarContent).toContain('mapRadarCategoryToBusinessSector');
+    expect(radarContent).toContain('sectorSelectionVersion');
+
+    for (const relPath of [
+      ['components', 'girisimco', 'home', 'HomeBusinessSetupAssistantSection.tsx'],
+      ['components', 'girisimco', 'legal-assistant', 'HomeLegalAssistantSection.tsx'],
+      ['components', 'girisimco', 'grants-incentives', 'HomeGrantsIncentivesSection.tsx'],
+    ]) {
+      const tabContent = fs.readFileSync(path.join(rootDir, ...relPath), 'utf8');
+      expect(tabContent).toContain('sectorSelectionVersion');
     }
   });
 });
