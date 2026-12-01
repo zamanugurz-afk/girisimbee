@@ -62,41 +62,6 @@ export async function resolveAuthContext(requireAuth = true, request?: Request):
   }
 
   if (!user) {
-    let isDemo = false;
-    try {
-      const cookieJar = cookies();
-      if (
-        cookieJar.get('girisimbee_demo_auth')?.value === '1' ||
-        cookieJar.get('gb_preview')?.value === '1'
-      ) {
-        isDemo = true;
-      }
-    } catch {
-      // fallback
-    }
-
-    if (!isDemo && request) {
-      const cookieHeader = request.headers.get('cookie') || '';
-      if (
-        cookieHeader.includes('girisimbee_demo_auth=1') ||
-        request.headers.get('x-demo-auth') === '1' ||
-        cookieHeader.includes('gb_preview=1')
-      ) {
-        isDemo = true;
-      }
-    }
-
-    if (process.env.NODE_ENV === 'development' || isDemo) {
-      const container = isDemo ? getSharedMemoryContainer() : getServerContainer(supabase);
-      const testUserId = ids.user('00000000-0000-0000-0000-000000000001');
-      return {
-        user: { id: testUserId, email: 'test@girisimbee.com' } as any,
-        userId: testUserId,
-        profileId: ids.profile('00000000-0000-0000-0000-000000000001'),
-        profile: { id: ids.profile('00000000-0000-0000-0000-000000000001'), userId: testUserId, displayName: 'Test Girişimci' } as any,
-        container,
-      };
-    }
     if (requireAuth) {
       return apiError('Oturum açmanız gerekiyor.', 401, { code: 'UNAUTHORIZED' });
     }

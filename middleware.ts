@@ -204,14 +204,10 @@ export async function middleware(request: NextRequest) {
   // shows "Giriş Yap" — silent redirects made those buttons look broken.
   // Login/register pages handle an existing session in the UI instead.
 
-  const isDemoSession = request.cookies.get('girisimbee_demo_auth')?.value === '1';
-
   if (
     !user &&
-    !isDemoSession &&
     isProtectedRoute(pathname) &&
-    pathname !== '/ilan/olustur' &&
-    request.nextUrl.searchParams.get('test_session') !== '1'
+    pathname !== '/ilan/olustur'
   ) {
     const next = `${pathname}${request.nextUrl.search}`;
     return NextResponse.redirect(new URL(loginUrl(next), request.url));

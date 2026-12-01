@@ -14,13 +14,8 @@ export const metadata = {
  * Does not change RBAC; any signed-in app role can access the user panel.
  */
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
-  const reqHeaders = await headers();
-  const cookieStore = await cookies();
-  const isTest =
-    reqHeaders.get('x-test-session') === '1' ||
-    cookieStore.get('girisimbee_demo_auth')?.value === '1';
   const user = await getServerSession();
-  if (!user && !isTest) {
+  if (!user) {
     redirect(AUTH_ROUTES.login);
   }
 
