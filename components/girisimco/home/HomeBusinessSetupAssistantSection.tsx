@@ -453,7 +453,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                   <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                     Planlama Adımları
                   </span>
-                  <span className="text-[10.5px] font-bold text-sky-700 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-full">
+                  <span className="text-[10.5px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">
                     {activeStep} / 7
                   </span>
                 </div>
@@ -471,7 +471,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                         className={cn(
                           'w-full flex items-center gap-2.5 p-2 rounded-xl text-left transition-all text-xs font-medium border',
                           isActive
-                            ? 'bg-sky-500/15 border-sky-500/50 text-slate-900 dark:text-white shadow-xs font-bold'
+                            ? 'bg-amber-500/15 border-amber-500/50 text-slate-900 dark:text-white shadow-xs font-bold'
                             : isCompleted
                             ? 'bg-white/80 dark:bg-zinc-900/60 border-slate-200/80 dark:border-zinc-800/80 text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800/50'
                             : 'bg-transparent border-transparent text-slate-500 dark:text-zinc-400 hover:bg-slate-50 dark:hover:bg-zinc-800/30'
@@ -481,7 +481,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                           className={cn(
                             'w-6 h-6 rounded-lg flex items-center justify-center text-[11px] shrink-0 font-bold',
                             isActive
-                              ? 'bg-sky-600 text-white shadow-xs shadow-sky-500/30'
+                              ? 'bg-amber-500 text-white shadow-xs shadow-amber-500/30'
                               : isCompleted
                               ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400'
                               : 'bg-slate-200/80 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400'
@@ -498,7 +498,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                         <ChevronRight
                           className={cn(
                             'w-3.5 h-3.5 text-muted-foreground shrink-0 transition-transform',
-                            isActive && 'text-sky-600 translate-x-0.5'
+                            isActive && 'text-amber-600 translate-x-0.5'
                           )}
                         />
                       </button>
@@ -517,7 +517,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                     <h4 className="text-xs font-bold text-slate-900 dark:text-zinc-100 truncate">
                       {activeTemplate.name}
                     </h4>
-                    <p className="text-[10.5px] text-sky-700 dark:text-sky-400 font-semibold truncate mt-0.5">
+                    <p className="text-[10.5px] text-amber-700 dark:text-amber-400 font-semibold truncate mt-0.5">
                       {selectedCity} • {selectedDistrict} ({m2} m²)
                     </p>
                   </div>
@@ -526,7 +526,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
             </div>
 
             {/* Sol Alt Bilgi Kartı */}
-            <div className="p-3 rounded-xl bg-sky-50/40 dark:bg-zinc-800/50 border border-sky-200/90 dark:border-sky-500/30 text-[11px] text-muted-foreground leading-relaxed space-y-1">
+            <div className="p-3 rounded-xl bg-slate-100/70 dark:bg-zinc-800/50 border border-slate-200/70 dark:border-zinc-700/60 text-[11px] text-muted-foreground leading-relaxed space-y-1">
               <div>💡 <strong>2026 Mevzuat Uyumlu:</strong> Asgari sermaye şartı, m²&apos;ye göre yangın tüpü ve resmi harçlar mevzuata göre ölçeklenir.</div>
             </div>
           </div>
@@ -552,7 +552,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                           className={cn(
                             'px-3 py-1.5 rounded-xl font-bold whitespace-nowrap text-xs transition-colors cursor-pointer',
                             selectedCategoryGroup === grp
-                              ? 'bg-sky-600 text-white shadow-xs'
+                              ? 'bg-amber-500 text-white shadow-xs'
                               : 'bg-slate-100 dark:bg-zinc-800 text-muted-foreground hover:text-slate-900 dark:hover:text-white',
                           )}
                         >
@@ -1473,7 +1473,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                     className={cn(
                       'h-1.5 rounded-full transition-all cursor-pointer',
                       activeStep === i
-                        ? 'w-6 bg-sky-600'
+                        ? 'w-6 bg-amber-500'
                         : activeStep > i
                         ? 'w-3 bg-emerald-500'
                         : 'w-1.5 bg-slate-200 dark:bg-zinc-700'
@@ -1488,7 +1488,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                   type="button"
                   size="sm"
                   onClick={() => setActiveStep((prev) => Math.min(7, prev + 1))}
-                  className="h-8 px-4 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-xs gap-1 cursor-pointer"
+                  className="h-8 px-4 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-xs gap-1 cursor-pointer"
                 >
                   <span>{STEPS[activeStep]?.label || 'Sonraki'} Adımına Geç</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1498,7 +1498,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                   type="button"
                   size="sm"
                   onClick={() => setIsPdfModalOpen(true)}
-                  className="h-8 px-4 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-xs gap-1 cursor-pointer"
+                  className="h-8 px-4 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-xs gap-1 cursor-pointer"
                 >
                   <FileDown className="w-3.5 h-3.5" />
                   <span>Planı PDF İndir</span>
@@ -1509,16 +1509,16 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
           </div>
 
           {/* ===================================================================== */}
-          {/* C. SAĞ SÜTUN: MEVZUAT, CANLI BÜTÇE VE AKSİYON (~340px - lg:col-span-3)*/}
+          {/* C. SAĞ SÜTUN: MEVZUAT, CANLI BÜTÇE & AKSİYON (~340px - lg:col-span-3) */}
           {/* ===================================================================== */}
           <div className="lg:col-span-3 flex flex-col justify-between space-y-3.5 border-t lg:border-t-0 lg:border-l border-slate-200/70 dark:border-zinc-800/80 pt-4 lg:pt-0 lg:pl-5">
             <div className="space-y-3 flex-1 flex flex-col justify-center">
               
-              {/* 1. YAPAY ZEKA FİZİBİLİTE PUANI (Sky Sekme Temasıyla Birebir Uyumlu) */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-sky-500/15 via-sky-500/5 to-slate-50 dark:to-zinc-900 border border-sky-500/30 space-y-2.5 overflow-hidden">
+              {/* 1. YAPAY ZEKA FİZİBİLİTE PUANI (Lokasyon Radarı ile 100% Uyumlu) */}
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-amber-500/15 via-amber-500/5 to-slate-50 dark:to-zinc-900 border border-amber-500/30 space-y-2.5 overflow-hidden">
                 <div className="flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-sky-600 shrink-0" />
-                  <span className="text-xs font-bold text-sky-900 dark:text-sky-300">
+                  <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
+                  <span className="text-xs font-bold text-amber-900 dark:text-amber-300">
                     AI Fizibilite ve Bütçe Skoru
                   </span>
                 </div>
@@ -1530,19 +1530,19 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                     </span>
                     <span className="text-xs text-muted-foreground font-semibold">/ 10</span>
                   </div>
-                  <span className="text-[10.5px] font-bold px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-900 dark:text-sky-200 text-center leading-tight whitespace-nowrap">
+                  <span className="text-[10.5px] font-bold px-2 py-1 rounded-full bg-amber-500/20 border border-amber-500/35 text-amber-900 dark:text-amber-200 text-center leading-tight">
                     Yüksek Yatırım Verimliliği
                   </span>
                 </div>
 
                 {/* Sermaye Yeterliliği Çubuğu */}
-                <div className="space-y-1 pt-1.5 border-t border-sky-500/20 text-xs">
+                <div className="space-y-1 pt-1.5 border-t border-amber-500/20 text-xs">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-slate-700 dark:text-zinc-300">Sermaye Yeterlilik Endeksi</span>
                     <span className="font-bold text-slate-900 dark:text-white">%94</span>
                   </div>
                   <div className="h-1.5 w-full bg-slate-200/80 dark:bg-zinc-800 rounded-full overflow-hidden">
-                    <div className="h-full rounded-full bg-sky-600 w-[94%]" />
+                    <div className="h-full rounded-full bg-emerald-500 w-[94%]" />
                   </div>
                   <p className="text-[10.5px] font-medium text-muted-foreground leading-snug pt-0.5">
                     Mevzuat donanımları ve işletme fonu eksiksiz karşılandı.
@@ -1550,16 +1550,16 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                 </div>
               </div>
 
-              {/* 2. 2026 MEVZUAT VE SERMAYE ŞARTI KARTI */}
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-sky-200/90 dark:border-sky-500/30 shadow-xs space-y-2">
+              {/* 2. 2026 MEVZUAT & SERMAYE ŞARTI KARTI */}
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <Scale className="w-4 h-4 text-sky-600 shrink-0" />
+                    <Scale className="w-4 h-4 text-blue-600 shrink-0" />
                     <span className="text-xs font-bold text-slate-900 dark:text-zinc-100">
                       2026 Mevzuat Şartı
                     </span>
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-800 dark:text-sky-300">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-800 dark:text-blue-300">
                     Resmi Tebliğ
                   </span>
                 </div>
@@ -1570,19 +1570,19 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
 
                 <div className="pt-1.5 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs">
                   <span className="text-muted-foreground font-medium">Asgari Sermaye:</span>
-                  <span className="font-black text-sky-900 dark:text-sky-300">
+                  <span className="font-black text-blue-900 dark:text-blue-300">
                     {formatCurrency(activeTemplate.statutoryCapital)}
                   </span>
                 </div>
               </div>
 
               {/* 3. CANLI BÜTÇE ÖZETİ KARTI */}
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-sky-200/90 dark:border-sky-500/30 shadow-xs space-y-2">
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 uppercase tracking-wider">
                     Finansal Özet
                   </span>
-                  <span className="text-[10px] font-bold text-sky-600 dark:text-sky-400">
+                  <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400">
                     Canlı
                   </span>
                 </div>
@@ -1620,19 +1620,19 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
               <Button
                 type="button"
                 onClick={() => setIsPdfModalOpen(true)}
-                className="w-full py-2.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-xs font-bold text-white text-center flex items-center justify-center gap-2 shadow-xs shadow-sky-500/20"
+                className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-xs sm:text-sm font-bold text-slate-950 text-center flex items-center justify-center gap-2 shadow-xs shadow-amber-500/20"
               >
-                <FileDown className="w-4 h-4 shrink-0" />
+                <FileDown className="w-4 h-4" />
                 <span>Detaylı Fizibilite PDF İndir</span>
               </Button>
 
               <Button
                 asChild
                 variant="outline"
-                className="w-full h-9 rounded-xl text-xs font-bold border-sky-300/90 dark:border-sky-500/40 text-slate-700 dark:text-zinc-300 hover:bg-sky-50/50 dark:hover:bg-zinc-800 gap-1.5"
+                className="w-full h-9 rounded-xl text-xs font-bold border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 gap-1.5"
               >
                 <Link href="/market" title="Pazarda Ekipman ve Usta Bul">
-                  <ShoppingBag className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                  <ShoppingBag className="w-3.5 h-3.5 text-amber-500" />
                   <span>Pazarda Ekipman ve Usta Bul</span>
                 </Link>
               </Button>

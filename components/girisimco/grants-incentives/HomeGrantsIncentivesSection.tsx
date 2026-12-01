@@ -898,7 +898,7 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
               </div>
 
               {/* 2. Girişimci Profil Filtreleri */}
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-emerald-200/90 dark:border-emerald-500/30 shadow-xs space-y-2 text-xs">
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2 text-xs">
                 <div className="flex items-center justify-between gap-1.5">
                   <div className="flex items-center gap-1.5 min-w-0">
                     <UserCheck className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -978,7 +978,7 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
               </div>
 
               {/* 3. Teşvik Uygunluk Özeti */}
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-emerald-200/90 dark:border-emerald-500/30 shadow-xs space-y-2">
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-zinc-100">
                     Teşvik Özeti
@@ -1029,7 +1029,7 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
                   setShowConsultantModal(true);
                   setConsultantFormSubmitted(false);
                 }}
-                className="w-full h-9 rounded-xl border-emerald-300/90 dark:border-emerald-500/40 hover:bg-emerald-50/50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-bold text-xs gap-1.5 cursor-pointer"
+                className="w-full h-9 rounded-xl border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-bold text-xs gap-1.5 cursor-pointer"
               >
                 <Briefcase className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                 <span>KOSGEB Danışmanı ile Görüş</span>

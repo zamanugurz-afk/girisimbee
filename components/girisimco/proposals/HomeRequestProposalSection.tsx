@@ -270,7 +270,7 @@ export function HomeRequestProposalSection({
                 <Zap className="w-4 h-4" />
               </span>
               <h2 className="font-sans text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                Teklif Al ve <span className="text-emerald-600 dark:text-emerald-400">Karşılaştır</span>
+                Teklif Al ve <span className="text-amber-500">Karşılaştır</span>
               </h2>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                 ŞEFFAF FİYAT
@@ -400,7 +400,7 @@ export function HomeRequestProposalSection({
                         className={cn(
                           'w-full text-left p-2 rounded-xl border text-xs transition-all flex items-center justify-between gap-2 cursor-pointer',
                           isSelected
-                            ? 'bg-emerald-500/10 border-emerald-500/80 text-emerald-950 dark:text-emerald-200 ring-1 ring-emerald-500/30'
+                            ? 'bg-amber-500/10 border-amber-500/80 text-amber-950 dark:text-amber-200 ring-1 ring-amber-500/30'
                             : 'bg-white/80 dark:bg-zinc-800/60 border-slate-200/80 dark:border-zinc-700/80 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-200',
                         )}
                       >
@@ -589,7 +589,7 @@ export function HomeRequestProposalSection({
                             className={cn(
                               'p-2.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3',
                               isChecked
-                                ? 'bg-emerald-50/80 dark:bg-emerald-950/20 border-emerald-500/80 shadow-xs'
+                                ? 'bg-amber-50/80 dark:bg-amber-950/20 border-amber-500/80 shadow-xs'
                                 : 'bg-slate-50/70 dark:bg-zinc-800/50 border-slate-200/80 dark:border-zinc-700/80 opacity-70 hover:opacity-100',
                             )}
                           >
@@ -598,7 +598,7 @@ export function HomeRequestProposalSection({
                                 className={cn(
                                   'w-5 h-5 rounded-md flex items-center justify-center text-xs shrink-0 transition-colors',
                                   isChecked
-                                    ? 'bg-emerald-600 text-white'
+                                    ? 'bg-amber-500 text-white'
                                     : 'border border-slate-300 dark:border-zinc-600 bg-white dark:bg-zinc-900',
                                 )}
                               >
@@ -648,7 +648,7 @@ export function HomeRequestProposalSection({
                 <button
                   type="submit"
                   disabled={selectedJobIds.length === 0}
-                  className="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs shadow-emerald-500/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-bold transition-all shadow-xs shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>
@@ -812,7 +812,7 @@ export function HomeRequestProposalSection({
               </div>
 
               {/* 2. Kart: 2026 Mevzuat ve Yasal Taban Garantisi */}
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-emerald-200/90 dark:border-emerald-500/30 shadow-xs space-y-2">
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
                 <div className="flex items-center justify-between gap-1.5">
                   <div className="flex items-center gap-1.5 min-w-0">
                     <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -838,12 +838,12 @@ export function HomeRequestProposalSection({
               </div>
 
               {/* 3. Kart: Tahmini Referans Bütçe Özeti (Birleşik Kokpit Standardı) */}
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-emerald-200/90 dark:border-emerald-500/30 shadow-xs space-y-2">
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 uppercase tracking-wider">
                     Tahmini Bütçe
                   </span>
-                  <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                  <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400">
                     Canlı
                   </span>
                 </div>
@@ -879,9 +879,9 @@ export function HomeRequestProposalSection({
                 <button
                   type="button"
                   onClick={() => onNavigateToTariffs(activeProfession.id)}
-                  className="w-full h-9 rounded-xl border border-emerald-300/90 dark:border-emerald-500/40 hover:bg-emerald-50/50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full h-9 rounded-xl border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <Award className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <Award className="w-3.5 h-3.5 text-sky-600 shrink-0" />
                   <span className="truncate">2026 Tarife Detaylarını Gör</span>
                 </button>
               )}
@@ -890,9 +890,9 @@ export function HomeRequestProposalSection({
                 <button
                   type="button"
                   onClick={() => onNavigateToRadar(activeProfession.id)}
-                  className="w-full h-9 rounded-xl border border-emerald-300/90 dark:border-emerald-500/40 hover:bg-emerald-50/50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full h-9 rounded-xl border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <MapPin className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <MapPin className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                   <span className="truncate">Haritada Kartvizitleri Gör</span>
                 </button>
               )}

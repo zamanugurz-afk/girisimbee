@@ -853,7 +853,7 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
             </div>
 
             {/* Sol Alt Bilgi Kartı */}
-            <div className="p-3 rounded-xl bg-amber-50/40 dark:bg-zinc-800/50 border border-amber-200/90 dark:border-amber-500/30 text-[11px] text-muted-foreground leading-relaxed space-y-1">
+            <div className="p-3 rounded-xl bg-slate-100/70 dark:bg-zinc-800/50 border border-slate-200/70 dark:border-zinc-700/60 text-[11px] text-muted-foreground leading-relaxed space-y-1">
               <div>💡 <strong>Çift Sektör Analizi:</strong> En fazla 2 sektör seçerek haritada aynı anda (🔴 Kırmızı ve 🔵 Mavi) karşılaştırabilirsiniz.</div>
             </div>
           </div>
@@ -876,7 +876,7 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
             </div>
 
             {/* İnteraktif Harita Tuvali */}
-            <div className="relative w-full h-[400px] sm:h-[460px] lg:h-[500px] rounded-2xl overflow-hidden shadow-inner border border-amber-300/80 dark:border-amber-500/35">
+            <div className="relative w-full h-[400px] sm:h-[460px] lg:h-[500px] rounded-2xl overflow-hidden shadow-inner border border-slate-200/80 dark:border-zinc-800">
               {/* Visible Loading Bar on Top of Map Canvas */}
               {isLoading && (
                 <div className="absolute top-0 left-0 right-0 h-1.5 z-40 bg-amber-500/25 overflow-hidden">
@@ -1038,7 +1038,7 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
               </div>
 
               {/* 2. BÖLGESEL DEMOGRAFİ KARTI */}
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-amber-200/90 dark:border-amber-500/30 shadow-xs space-y-2">
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
                 <div className="flex items-center justify-between gap-1.5">
                   <div className="flex items-center gap-1.5 min-w-0">
                     <Users className="w-4 h-4 text-blue-600 shrink-0" />
@@ -1087,7 +1087,7 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
               </div>
 
               {/* 3. GİRİŞİM STRATEJİSİ ÖZETİ KARTI */}
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-amber-200/90 dark:border-amber-500/30 shadow-xs space-y-2">
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 uppercase tracking-wider">
                     Girişim Stratejisi
@@ -1145,7 +1145,7 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
               <Button
                 asChild
                 variant="outline"
-                className="w-full h-9 rounded-xl text-xs font-bold border-amber-300/90 dark:border-amber-500/40 text-slate-700 dark:text-zinc-300 hover:bg-amber-50/50 dark:hover:bg-zinc-800 gap-1.5"
+                className="w-full h-9 rounded-xl text-xs font-bold border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 gap-1.5"
               >
                 <a href="#assistant-section" title="İş Kurma Maliyetini Hesapla">
                   <Compass className="w-3.5 h-3.5 text-amber-500 shrink-0" />

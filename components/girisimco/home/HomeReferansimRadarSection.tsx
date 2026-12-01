@@ -740,7 +740,7 @@ export function HomeReferansimRadarSection({
               </div>
 
               {/* Sol Alt Bilgilendirme Kartı: Bireysel, Esnaf ve İşletme Çift Yönlü Rehber */}
-              <div className="p-2.5 rounded-xl bg-amber-50/40 dark:bg-zinc-800/50 border border-amber-200/90 dark:border-amber-500/30 text-[10.5px] text-muted-foreground leading-snug shrink-0 space-y-1">
+              <div className="p-2.5 rounded-xl bg-slate-100/70 dark:bg-zinc-800/50 border border-slate-200/70 dark:border-zinc-700/60 text-[10.5px] text-muted-foreground leading-snug shrink-0 space-y-1">
                 <div className="flex items-center gap-1.5 font-bold text-slate-900 dark:text-zinc-100 text-[11px]">
                   <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                   <span>Ortak Paylaşım Rehberi</span>
@@ -781,7 +781,7 @@ export function HomeReferansimRadarSection({
               </div>
 
               {/* İnteraktif Harita Tuvali */}
-              <div className="relative w-full flex-1 min-h-[300px] lg:min-h-0 rounded-2xl overflow-hidden shadow-inner border border-amber-300/80 dark:border-amber-500/35">
+              <div className="relative w-full flex-1 min-h-[300px] lg:min-h-0 rounded-2xl overflow-hidden shadow-inner border border-slate-200/80 dark:border-zinc-800">
                 <ReferansimRadarMap
                   centerLat={centerCoords.lat}
                   centerLng={centerCoords.lng}
@@ -979,7 +979,7 @@ export function HomeReferansimRadarSection({
                 </>
               ) : (
                 /* SEÇİLİ İŞLETME YOK — BOŞ ALAN SEÇİM REHBERİ */
-                <div className="p-4 sm:p-5 rounded-2xl bg-white/70 dark:bg-zinc-900/60 border-2 border-dashed border-amber-300/80 dark:border-amber-500/35 flex-1 flex flex-col items-center justify-center text-center space-y-3 min-h-0 animate-in fade-in-50 duration-200">
+                <div className="p-4 sm:p-5 rounded-2xl bg-white/70 dark:bg-zinc-900/60 border-2 border-dashed border-slate-200/80 dark:border-zinc-800 flex-1 flex flex-col items-center justify-center text-center space-y-3 min-h-0 animate-in fade-in-50 duration-200">
                   <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shadow-2xs">
                     <MapPin className="w-6 h-6 animate-bounce" />
                   </div>
