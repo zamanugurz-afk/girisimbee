@@ -69,17 +69,17 @@ export async function POST(request: Request) {
       },
     });
 
-    // Try 'signup' first; if already transitioned or magiclink/email OTP, fall back to 'email'.
+    // Try Supabase canonical 'email' first, then 'signup' for compatibility across SDK/GoTrue versions.
     let { error } = await supabase.auth.verifyOtp({
       email,
       token,
-      type: 'signup',
+      type: 'email',
     });
     if (error) {
       const retry = await supabase.auth.verifyOtp({
         email,
         token,
-        type: 'email',
+        type: 'signup',
       });
       error = retry.error;
     }
@@ -140,23 +140,39 @@ export async function POST(request: Request) {
     },
   });
 
-  const otpType =
-    rawType === 'signup'
-    || rawType === 'email'
-    || rawType === 'magiclink'
-    || rawType === 'email_change'
-      ? rawType
-      : 'signup';
+  // Supabase SSR canonical type for Confirm Signup token_hash is 'email', while older
+  // GoTrue builds accept 'signup'. Try the primary type and automatically fall back so
+  // both `type=signup` and `type=email` templates succeed reliably.
+  const candidateTypes: Array<'email' | 'signup' | 'magiclink' | 'email_change'> =
+    rawType === 'email_change'
+      ? ['email_change', 'email']
+      : rawType === 'magiclink'
+        ? ['magiclink', 'email']
+        : ['email', 'signup'];
 
-  const { error } = await supabase.auth.verifyOtp({
-    type: otpType,
-    token_hash: tokenHash,
-  });
+  let lastError: { message?: string } | null = null;
+  let verified = false;
 
-  if (error) {
-    console.error('[verify-email] token_hash verifyOtp failed', {
-      type: otpType,
+  for (const candidateType of candidateTypes) {
+    const { error } = await supabase.auth.verifyOtp({
+      type: candidateType,
+      token_hash: tokenHash,
+    });
+    if (!error) {
+      verified = true;
+      break;
+    }
+    lastError = error;
+    console.warn('[verify-email] token_hash verifyOtp attempt failed', {
+      type: candidateType,
       message: error.message,
+    });
+  }
+
+  if (!verified) {
+    console.error('[verify-email] all token_hash verifyOtp attempts failed', {
+      rawType,
+      message: lastError?.message,
     });
     return NextResponse.redirect(
       new URL(`${AUTH_ROUTES.verifyError}?reason=exchange_failed`, origin),
