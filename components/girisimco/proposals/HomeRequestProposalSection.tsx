@@ -254,7 +254,7 @@ export function HomeRequestProposalSection({
     <section
       id="teklif-al-section"
       className={cn(
-        'w-full mx-auto px-5 lg:px-8 py-3 transition-colors',
+        'w-full mx-auto px-5 lg:px-8 pt-3 pb-0 transition-colors',
         GC_PAGE_CONTAINER_CLASS,
         className,
       )}

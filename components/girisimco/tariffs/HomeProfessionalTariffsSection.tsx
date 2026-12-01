@@ -272,7 +272,7 @@ export function HomeProfessionalTariffsSection({
   };
 
   return (
-    <section id="mesleki-ucretler-section" className={cn("relative mx-auto w-full px-5 lg:px-8 pt-2 sm:pt-3 pb-6", GC_PAGE_CONTAINER_CLASS)}>
+    <section id="mesleki-ucretler-section" className={cn("relative mx-auto w-full px-5 lg:px-8 pt-3 pb-0", GC_PAGE_CONTAINER_CLASS)}>
       {/* ========================================================================= */}
       {/* ANA KOKPİT ÇERÇEVESİ (3 SÜTUN - TAM 704PX EMSAL BOYUTU)                    */}
       {/* ========================================================================= */}

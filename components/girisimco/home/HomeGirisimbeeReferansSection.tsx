@@ -254,7 +254,7 @@ export function HomeGirisimbeeReferansSection({
       {/* ========================================================================= */}
       {/* 1. ÜST SEGMENTED SEKME ÇUBUĞU (3'LÜ YAN YANA DÜZEN — KOKPİT STANDARDI)     */}
       {/* ========================================================================= */}
-      <div className={cn("mx-auto w-full px-5 lg:px-8 pt-7 sm:pt-9 pb-1 space-y-2", GC_PAGE_CONTAINER_CLASS)}>
+      <div className={cn("mx-auto w-full px-5 lg:px-8 pt-0 pb-1 space-y-2", GC_PAGE_CONTAINER_CLASS)}>
         <div
           className="w-full p-2 rounded-2xl bg-slate-100/90 dark:bg-zinc-800/90 border border-slate-200/90 dark:border-zinc-700/80 shadow-xs backdrop-blur-md"
           onMouseEnter={() => {

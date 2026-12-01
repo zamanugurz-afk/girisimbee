@@ -80,7 +80,7 @@ const STEPS = [
   { id: 7, label: 'Gelir ve Ciro Modeli', sub: 'Ciro, net kar ve amortisman', icon: TrendingUp },
 ];
 
-export function HomeBusinessSetupAssistantSection() {
+export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedded?: boolean } = {}) {
   const {
     selectedCity,
     setSelectedCity,
@@ -399,7 +399,7 @@ export function HomeBusinessSetupAssistantSection() {
   };
 
   return (
-    <section id="assistant-section" className={cn("relative mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}>
+    <section id="assistant-section" className={cn("relative mx-auto w-full px-4 sm:px-6 lg:px-8", embedded ? "pt-3 pb-0" : "py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}>
       
       {/* ========================================================================= */}
       {/* 2. ANA ASİSTAN KOKPİTİ (3 ENTEGRE SÜTUN - LOKASYON RADARI BÜTÜNLÜĞÜNDE)     */}

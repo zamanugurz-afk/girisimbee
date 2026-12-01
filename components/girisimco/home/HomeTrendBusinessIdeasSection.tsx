@@ -47,7 +47,7 @@ export function HomeTrendBusinessIdeasSection({ fold = false }: { fold?: boolean
         className={cn(
           'mx-auto w-full px-5 lg:px-8',
           GC_PAGE_CONTAINER_CLASS,
-          fold ? 'py-4' : 'py-8 sm:py-12 lg:py-14',
+          fold ? 'py-0' : 'py-0',
         )}
       >
         {/* Main Editorial Card Container */}

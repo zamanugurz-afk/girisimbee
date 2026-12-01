@@ -155,7 +155,7 @@ export function PlatformHome() {
         {/* ========================================================================= */}
         {/* 2. EKRAN / DOĞAL GEÇİŞLİ MARKET & VİTRİNLER SAYFASI (TAMAMLAYICI PALET)   */}
         {/* ========================================================================= */}
-        <div className="relative z-10 pt-4 pb-24 overflow-hidden">
+        <div className="relative z-10 pt-4 pb-10 sm:pb-16 overflow-hidden">
           
           {/* 2. SAYFA DOĞAL GEÇİŞLİ AMBİYANS IŞIMA KATMANI (DIFUZ & GÖZ YORMAYAN SOFT MESH) */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden z-0" aria-hidden>

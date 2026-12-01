@@ -67,7 +67,7 @@ function downloadFile(filename: string, text: string) {
   URL.revokeObjectURL(url);
 }
 
-export function HomeGrantsIncentivesSection() {
+export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: boolean } = {}) {
   const {
     selectedCity,
     setSelectedCity,
@@ -258,7 +258,7 @@ export function HomeGrantsIncentivesSection() {
   return (
     <section
       id="grants-section"
-      className={cn("relative mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}
+      className={cn("relative mx-auto w-full px-4 sm:px-6 lg:px-8", embedded ? "pt-3 pb-0" : "py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}
     >
       {/* 3 SÜTUNLU UYUMLANDIRILMIŞ FERAH KOKPİT */}
       <div className="relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-slate-100 dark:ring-white/5">

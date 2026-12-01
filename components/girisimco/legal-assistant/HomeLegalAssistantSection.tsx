@@ -116,7 +116,7 @@ function buildDetailedTemplate(
   };
 }
 
-export function HomeLegalAssistantSection() {
+export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boolean } = {}) {
   const {
     selectedCity,
     setSelectedCity,
@@ -310,7 +310,7 @@ export function HomeLegalAssistantSection() {
   return (
     <section
       id="legal-section"
-      className={cn("relative mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}
+      className={cn("relative mx-auto w-full px-4 sm:px-6 lg:px-8", embedded ? "pt-3 pb-0" : "py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}
     >
       {/* 2. ANA HUKUK KOKPİTİ (3 ENTEGRE SÜTUN - İLK 2 KART MİMARİSİYLE BİREBİR AYNI) */}
       <div className="relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-slate-100 dark:ring-white/5">

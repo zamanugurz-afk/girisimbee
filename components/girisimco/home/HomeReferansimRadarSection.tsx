@@ -575,7 +575,7 @@ export function HomeReferansimRadarSection({
         className={cn(
           'mx-auto w-full px-5 lg:px-8',
           GC_PAGE_CONTAINER_CLASS,
-          fold ? 'py-4' : 'py-8 sm:py-10 lg:py-12',
+          fold ? 'pt-3 pb-0' : 'py-8 sm:py-10 lg:py-12',
         )}
       >
         {/* ========================================================================= */}
