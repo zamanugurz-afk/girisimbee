@@ -9,6 +9,8 @@ export const AUTH_ROUTES = {
   callback: '/auth/callback',
   /** Password recovery: confirm before consuming token_hash (anti-prefetch). */
   recoveryContinue: '/auth/recovery-continue',
+  /** Email signup confirmation: confirm before consuming token_hash (anti-prefetch). */
+  confirmEmail: '/auth/confirm-email',
   /** After successful email confirmation (signup verify link). */
   verifySuccess: '/auth/verify-success',
   /** After failed email confirmation / callback exchange. */
@@ -48,7 +50,10 @@ export const PUBLIC_ROUTE_PREFIXES = [
   '/yasal',
   '/iletisim-talepleri',
   '/auth/callback',
+  '/auth/confirm-email',
   '/auth/recovery-continue',
+  '/auth/verify-success',
+  '/auth/verify-error',
   '/auth/signout',
   '/auth/google-setup',
 ] as const;

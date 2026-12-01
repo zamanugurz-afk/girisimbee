@@ -13,7 +13,9 @@ export function VerifyEmailPanel() {
   const searchParams = useSearchParams();
   const initialEmail = searchParams.get('email') ?? '';
   const [email, setEmail] = useState(initialEmail);
+  const [otpCode, setOtpCode] = useState('');
   const { resendVerification } = useAuth();
+  const [verifying, setVerifying] = useState(false);
   const [sending, setSending] = useState(false);
   const [cooldown, setCooldown] = useState(0);
 
@@ -29,6 +31,45 @@ export function VerifyEmailPanel() {
     return () => clearTimeout(timer);
   }, [cooldown]);
 
+  async function handleVerifyCode(e: React.FormEvent) {
+    e.preventDefault();
+    const targetEmail = email.trim().toLowerCase();
+    const cleanCode = otpCode.replace(/\s+/g, '').trim();
+    if (!targetEmail || !targetEmail.includes('@')) {
+      toast.error('Lütfen geçerli bir e-posta adresi girin.');
+      return;
+    }
+    if (!/^\d{6,8}$/.test(cleanCode)) {
+      toast.error('E-postanızdaki 6 haneli doğrulama kodunu girin.');
+      return;
+    }
+
+    setVerifying(true);
+    try {
+      const res = await fetch('/api/auth/verify-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: targetEmail, token: cleanCode }),
+        credentials: 'same-origin',
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        data?: { verified?: boolean; redirectTo?: string };
+        error?: { message?: string };
+      };
+      if (!res.ok) {
+        toast.error(json.error?.message || 'Kod doğrulanamadı. Lütfen kontrol edip tekrar deneyin.');
+        return;
+      }
+      toast.success('E-posta adresiniz başarıyla doğrulandı!');
+      window.location.assign(json.data?.redirectTo || AUTH_ROUTES.verifySuccess);
+    } catch {
+      toast.error('Sunucuya bağlanılamadı. Lütfen tekrar deneyin.');
+    } finally {
+      setVerifying(false);
+    }
+  }
+
   async function handleResend() {
     const targetEmail = email.trim().toLowerCase();
     if (!targetEmail || !targetEmail.includes('@')) {
@@ -43,7 +84,7 @@ export function VerifyEmailPanel() {
       return;
     }
     setCooldown(60);
-    toast.success('Yeni doğrulama bağlantısı e-posta adresinize gönderildi. Gelen kutusu ve spam klasörünü kontrol edin.');
+    toast.success('Yeni doğrulama e-postası gönderildi. Gelen kutusu ve spam klasörünü kontrol edin.');
   }
 
   return (
@@ -52,24 +93,44 @@ export function VerifyEmailPanel() {
         {initialEmail ? (
           <>
             <strong className="text-foreground">{initialEmail}</strong> adresine doğrulama
-            bağlantısı gönderdik. E-postanızdaki bağlantıya tıklayarak hesabınızı aktifleştirin.
+            e-postası gönderdik. E-postadaki butona tıklayabilir veya içerideki{' '}
+            <strong className="text-foreground">6 haneli kodu</strong> aşağıya girerek hesabınızı hemen onaylayabilirsiniz.
           </>
         ) : (
-          'E-posta adresinize gönderilen doğrulama bağlantısına tıklayarak hesabınızı aktifleştirin. E-posta ulaşmadıysa aşağıdan yeniden gönderebilirsiniz.'
+          'E-postanızdaki doğrulama butonuna tıklayabilir veya 6 haneli doğrulama kodunu aşağıya girerek hesabınızı onaylayabilirsiniz.'
         )}
       </p>
 
-      <div className="space-y-2.5">
+      <form onSubmit={handleVerifyCode} className="space-y-3">
         {!initialEmail && (
           <Input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Kayıtlı e-posta adresiniz (örn. ad@ornek.com)"
+            placeholder="Kayıtlı e-posta adresiniz"
             autoComplete="email"
             className="h-11 rounded-lg"
           />
         )}
+        <Input
+          type="text"
+          inputMode="numeric"
+          maxLength={8}
+          value={otpCode}
+          onChange={(e) => setOtpCode(e.target.value.replace(/[^\d]/g, ''))}
+          placeholder="6 haneli doğrulama kodu (örn. 482913)"
+          className="h-11 rounded-lg text-center text-lg font-semibold tracking-[0.35em]"
+        />
+        <Button
+          type="submit"
+          className="w-full rounded-lg bg-amber-500 font-bold text-slate-950 hover:bg-amber-400"
+          disabled={verifying || otpCode.length < 6}
+        >
+          {verifying ? 'Doğrulanıyor…' : 'Kodu Doğrula ve Hesabı Onayla'}
+        </Button>
+      </form>
+
+      <div className="pt-1">
         <Button
           type="button"
           variant="outline"
@@ -86,10 +147,8 @@ export function VerifyEmailPanel() {
       </div>
 
       <p className="text-center text-sm text-muted-foreground">
-        E-postadaki bağlantıya tıkladığınızda hesabınız doğrulanır ve{' '}
-        <AuthLink href={AUTH_ROUTES.dashboard}>kullanıcı paneline</AuthLink> yönlendirilirsiniz.
-        Doğruladıysanız doğrudan{' '}
-        <AuthLink href={AUTH_ROUTES.login}>giriş</AuthLink> yapabilirsiniz.
+        Hesabınız doğrulandıysa doğrudan{' '}
+        <AuthLink href={AUTH_ROUTES.login}>giriş yapabilirsiniz</AuthLink>.
       </p>
     </div>
   );

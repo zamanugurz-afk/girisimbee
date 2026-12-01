@@ -165,20 +165,28 @@ export function LoginForm() {
             E-postanızdaki doğrulama bağlantısına tıklayarak hesabınızı aktifleştirebilirsiniz.
             E-posta ulaşmadıysa aşağıdan yeni bir bağlantı gönderin.
           </p>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="w-full border-amber-500/50 bg-white hover:bg-amber-50 dark:bg-zinc-900"
-            onClick={handleResendUnconfirmed}
-            disabled={resending || resendCooldown > 0}
-          >
-            {resending
-              ? 'Gönderiliyor…'
-              : resendCooldown > 0
-                ? `Tekrar göndermek için bekleyin (${resendCooldown} sn)`
-                : 'Doğrulama E-postasını Tekrar Gönder'}
-          </Button>
+          <div className="flex flex-col gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="w-full border-amber-500/50 bg-white hover:bg-amber-50 dark:bg-zinc-900"
+              onClick={handleResendUnconfirmed}
+              disabled={resending || resendCooldown > 0}
+            >
+              {resending
+                ? 'Gönderiliyor…'
+                : resendCooldown > 0
+                  ? `Tekrar göndermek için bekleyin (${resendCooldown} sn)`
+                  : 'Doğrulama E-postasını Tekrar Gönder'}
+            </Button>
+            <AuthLink
+              href={`${AUTH_ROUTES.verifyEmail}?email=${encodeURIComponent(unconfirmedEmail)}`}
+              className="text-center text-xs font-semibold underline"
+            >
+              6 haneli doğrulama kodunu girmek için tıklayın
+            </AuthLink>
+          </div>
         </div>
       )}
       <GoogleOAuthButton

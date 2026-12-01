@@ -133,10 +133,15 @@ export async function GET(request: Request) {
     return NextResponse.redirect(pkceUrl);
   };
 
+  const errorCode = searchParams.get('error_code');
+  const isEmailLinkError =
+    errorCode === 'otp_expired'
+    || /email link is invalid or has expired|otp_expired/i.test(oauthDesc || '');
+
   if (oauthError) {
-    console.error('[auth/callback] provider error', { oauthError });
-    if (emailVerify) {
-      return verifyError('provider_error');
+    console.error('[auth/callback] provider error', { oauthError, errorCode, oauthDesc });
+    if (emailVerify || isEmailLinkError) {
+      return verifyError('exchange_failed');
     }
     const detail = (oauthDesc || oauthError || '').trim();
     const friendly =
@@ -155,6 +160,19 @@ export async function GET(request: Request) {
     const confirmUrl = new URL(AUTH_ROUTES.recoveryContinue, origin);
     confirmUrl.searchParams.set('token_hash', tokenHash);
     confirmUrl.searchParams.set('type', 'recovery');
+    return NextResponse.redirect(confirmUrl);
+  }
+
+  // Signup/email confirmation: NEVER verifyOtp on GET (Gmail / iOS / Outlook link-preview
+  // prefetch burns the one-time token before the user taps!). Route to explicit POST confirm page.
+  if (tokenHash) {
+    const otpType =
+      type === 'signup' || type === 'email' || type === 'magiclink' || type === 'email_change'
+        ? type
+        : 'signup';
+    const confirmUrl = new URL(AUTH_ROUTES.confirmEmail, origin);
+    confirmUrl.searchParams.set('token_hash', tokenHash);
+    confirmUrl.searchParams.set('type', otpType);
     return NextResponse.redirect(confirmUrl);
   }
 
@@ -203,30 +221,6 @@ export async function GET(request: Request) {
     });
     return clearAuthFlowCookies(res);
   };
-
-  // Cross-device email verification (signup / email / magiclink / email_change) via token_hash.
-  // Works on any device/browser without requiring a PKCE code-verifier cookie.
-  if (tokenHash) {
-    const otpType =
-      type === 'signup' || type === 'email' || type === 'magiclink' || type === 'email_change'
-        ? type
-        : 'signup';
-    const { error: otpError } = await supabase.auth.verifyOtp({
-      type: otpType,
-      token_hash: tokenHash,
-    });
-    if (otpError) {
-      console.error('[auth/callback] verifyOtp failed', {
-        type: otpType,
-        message: otpError.message,
-      });
-      return verifyError('exchange_failed');
-    }
-    const verifiedRedirect = NextResponse.redirect(
-      new URL(AUTH_ROUTES.verifySuccess, origin),
-    );
-    return copySessionCookies(verifiedRedirect);
-  }
 
   if (!code) {
     console.error('[auth/callback] missing code');
