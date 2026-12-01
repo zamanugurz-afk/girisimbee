@@ -1,6 +1,7 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, useMemo, type ReactNode } from 'react';
+import React, { createContext, useContext, useState, useCallback, useMemo, type ReactNode } from 'react';
+import { mapBusinessSectorToTariffProfession } from '@/features/common/cockpit-sector-sync';
 
 export interface UnifiedCockpitContextValue {
   selectedCity: string;
@@ -9,6 +10,8 @@ export interface UnifiedCockpitContextValue {
   setSelectedDistrict: (district: string) => void;
   selectedSectorId: string;
   setSelectedSectorId: (sectorId: string) => void;
+  sectorSelectionVersion: number;
+  locationSelectionVersion: number;
   selectedCategoryGroup: string;
   setSelectedCategoryGroup: (category: string) => void;
   selectedProfessionId?: string;
@@ -26,25 +29,62 @@ export interface UnifiedCockpitContextValue {
 const UnifiedCockpitContext = createContext<UnifiedCockpitContextValue | undefined>(undefined);
 
 export function UnifiedCockpitProvider({ children }: { children: ReactNode }) {
-  const [selectedCity, setSelectedCity] = useState<string>('İstanbul');
-  const [selectedDistrict, setSelectedDistrict] = useState<string>('Kadıköy');
-  const [selectedSectorId, setSelectedSectorId] = useState<string>('yazilim-ajans');
+  const [selectedCity, setSelectedCityState] = useState<string>('İstanbul');
+  const [selectedDistrict, setSelectedDistrictState] = useState<string>('Kadıköy');
+  const [selectedSectorId, setSelectedSectorIdState] = useState<string>('yazilim-ajans');
+  const [sectorSelectionVersion, setSectorSelectionVersion] = useState<number>(0);
+  const [locationSelectionVersion, setLocationSelectionVersion] = useState<number>(0);
   const [selectedCategoryGroup, setSelectedCategoryGroup] = useState<string>('Tümü');
   const [selectedProfessionId, setSelectedProfessionId] = useState<string>('tesisatci');
 
-  const setSynchronizedSelection = (selection: {
-    city?: string;
-    district?: string;
-    sectorId?: string;
-    professionId?: string;
-    categoryGroup?: string;
-  }) => {
-    if (selection.city) setSelectedCity(selection.city);
-    if (selection.district) setSelectedDistrict(selection.district);
-    if (selection.sectorId) setSelectedSectorId(selection.sectorId);
-    if (selection.categoryGroup) setSelectedCategoryGroup(selection.categoryGroup);
-    if (selection.professionId) setSelectedProfessionId(selection.professionId);
-  };
+  const setSelectedCity = useCallback((city: string) => {
+    setSelectedCityState(city);
+    setLocationSelectionVersion((v) => v + 1);
+  }, []);
+
+  const setSelectedDistrict = useCallback((district: string) => {
+    setSelectedDistrictState(district);
+    setLocationSelectionVersion((v) => v + 1);
+  }, []);
+
+  const setSelectedSectorId = useCallback((sectorId: string) => {
+    setSelectedSectorIdState(sectorId);
+    setSectorSelectionVersion((v) => v + 1);
+    const mappedProfession = mapBusinessSectorToTariffProfession(sectorId);
+    if (mappedProfession) {
+      setSelectedProfessionId(mappedProfession);
+    }
+  }, []);
+
+  const setSynchronizedSelection = useCallback(
+    (selection: {
+      city?: string;
+      district?: string;
+      sectorId?: string;
+      professionId?: string;
+      categoryGroup?: string;
+    }) => {
+      if (selection.city) {
+        setSelectedCityState(selection.city);
+        setLocationSelectionVersion((v) => v + 1);
+      }
+      if (selection.district) {
+        setSelectedDistrictState(selection.district);
+        setLocationSelectionVersion((v) => v + 1);
+      }
+      if (selection.sectorId) {
+        setSelectedSectorIdState(selection.sectorId);
+        setSectorSelectionVersion((v) => v + 1);
+        const mappedProfession = mapBusinessSectorToTariffProfession(selection.sectorId);
+        if (mappedProfession && !selection.professionId) {
+          setSelectedProfessionId(mappedProfession);
+        }
+      }
+      if (selection.categoryGroup) setSelectedCategoryGroup(selection.categoryGroup);
+      if (selection.professionId) setSelectedProfessionId(selection.professionId);
+    },
+    [],
+  );
 
   const value = useMemo(
     () => ({
@@ -54,6 +94,8 @@ export function UnifiedCockpitProvider({ children }: { children: ReactNode }) {
       setSelectedDistrict,
       selectedSectorId,
       setSelectedSectorId,
+      sectorSelectionVersion,
+      locationSelectionVersion,
       selectedCategoryGroup,
       setSelectedCategoryGroup,
       selectedProfessionId,
@@ -61,7 +103,19 @@ export function UnifiedCockpitProvider({ children }: { children: ReactNode }) {
       isInsideProvider: true,
       setSynchronizedSelection,
     }),
-    [selectedCity, selectedDistrict, selectedSectorId, selectedCategoryGroup, selectedProfessionId],
+    [
+      selectedCity,
+      setSelectedCity,
+      selectedDistrict,
+      setSelectedDistrict,
+      selectedSectorId,
+      setSelectedSectorId,
+      sectorSelectionVersion,
+      locationSelectionVersion,
+      selectedCategoryGroup,
+      selectedProfessionId,
+      setSynchronizedSelection,
+    ],
   );
 
   return (
@@ -82,6 +136,8 @@ export function useUnifiedCockpit(): UnifiedCockpitContextValue {
       setSelectedDistrict: () => {},
       selectedSectorId: 'yazilim-ajans',
       setSelectedSectorId: () => {},
+      sectorSelectionVersion: 0,
+      locationSelectionVersion: 0,
       selectedCategoryGroup: 'Tümü',
       setSelectedCategoryGroup: () => {},
       selectedProfessionId: 'tesisatci',

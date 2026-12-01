@@ -241,6 +241,10 @@ function UnifiedCockpitInner({ defaultTab = 'radar' }: HomeUnifiedCockpitSection
 }
 
 export function HomeUnifiedCockpitSection(props: HomeUnifiedCockpitSectionProps) {
+  const { isInsideProvider } = useUnifiedCockpit();
+  if (isInsideProvider) {
+    return <UnifiedCockpitInner {...props} />;
+  }
   return (
     <UnifiedCockpitProvider>
       <UnifiedCockpitInner {...props} />

@@ -15,6 +15,7 @@ import { useHeroStats } from '@/features/home';
 import { HomeMarketSection } from '@/components/girisimco/home/HomeMarketSection';
 import { HomeUnifiedCockpitSection } from '@/components/girisimco/home/HomeUnifiedCockpitSection';
 import { HomeGirisimbeeReferansSection } from '@/components/girisimco/home/HomeGirisimbeeReferansSection';
+import { UnifiedCockpitProvider } from '@/features/common/context/UnifiedCockpitContext';
 import { HomeTrendBusinessIdeasSection } from '@/components/girisimco/home/HomeTrendBusinessIdeasSection';
 import {
   GC_PAGE_CONTAINER_CLASS,
@@ -179,12 +180,14 @@ export function PlatformHome() {
           </div>
 
           {/* İÇERİK BİLEŞENLERİ (1. BİRLEŞİK KOKPİT, 2. BENİM REFERANSIM, 3. MARKET, 4. TREND & YENİ NESİL İŞ FİKİRLERİ) */}
-          <div className="relative z-10 space-y-10 sm:space-y-16">
-            <HomeUnifiedCockpitSection />
-            <HomeGirisimbeeReferansSection />
-            <HomeMarketSection />
-            <HomeTrendBusinessIdeasSection />
-          </div>
+          <UnifiedCockpitProvider>
+            <div className="relative z-10 space-y-10 sm:space-y-16">
+              <HomeUnifiedCockpitSection />
+              <HomeGirisimbeeReferansSection />
+              <HomeMarketSection />
+              <HomeTrendBusinessIdeasSection />
+            </div>
+          </UnifiedCockpitProvider>
         </div>
       </div>
   );

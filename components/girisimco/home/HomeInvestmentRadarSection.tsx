@@ -45,6 +45,10 @@ import {
 } from '@/features/merchant-referral/data/merchant-referral-catalog';
 import { Button } from '@/components/ui/button';
 import { useUnifiedCockpit } from '@/features/common/context/UnifiedCockpitContext';
+import {
+  mapBusinessSectorToRadarCategory,
+  mapRadarCategoryToBusinessSector,
+} from '@/features/common/cockpit-sector-sync';
 import { cn } from '@/lib/utils';
 import { GC_PAGE_CONTAINER_CLASS, GC_COCKPIT_CARD_HEIGHT_CLASS } from './layout-scale.config';
 
@@ -104,6 +108,8 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
     setSelectedDistrict,
     selectedSectorId,
     setSelectedSectorId,
+    sectorSelectionVersion,
+    locationSelectionVersion,
   } = useUnifiedCockpit();
 
   const [selectedCategories, setSelectedCategories] = useState<RadarCategoryKey[]>([]);
@@ -131,9 +137,48 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
 
   const isInitialMount = useRef(true);
   const hasTriggeredFirstPulse = useRef(false);
+  const lastSyncedSectorVersionRef = useRef<number>(0);
+  const lastSyncedLocationVersionRef = useRef<number>(0);
+  const lastEmittedSectorIdRef = useRef<string | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
   const locationSearchDebounceRef = useRef<NodeJS.Timeout | null>(null);
   const locationDropdownRef = useRef<HTMLDivElement>(null);
+
+  // İş Kurma Asistanı / Resmi Başvuru / Hibe sekmelerinden gelen sektör seçimini haritaya uygula
+  useEffect(() => {
+    if (
+      sectorSelectionVersion === 0 ||
+      sectorSelectionVersion === lastSyncedSectorVersionRef.current
+    ) {
+      return;
+    }
+    lastSyncedSectorVersionRef.current = sectorSelectionVersion;
+    if (lastEmittedSectorIdRef.current === selectedSectorId) {
+      lastEmittedSectorIdRef.current = null;
+      return;
+    }
+    const mappedRadarKey = mapBusinessSectorToRadarCategory(selectedSectorId);
+    if (mappedRadarKey) {
+      setSelectedPoi(null);
+      setSelectedCategories([mappedRadarKey]);
+    }
+  }, [selectedSectorId, sectorSelectionVersion]);
+
+  // Diğer sekmelerden gelen İl / İlçe değişikliğini haritaya yansıt
+  useEffect(() => {
+    if (
+      locationSelectionVersion === 0 ||
+      locationSelectionVersion === lastSyncedLocationVersionRef.current
+    ) {
+      return;
+    }
+    lastSyncedLocationVersionRef.current = locationSelectionVersion;
+    const geo = getDistrictGeoCenter(selectedCity, selectedDistrict);
+    setCenterLat(geo.lat);
+    setCenterLng(geo.lng);
+    setZoom(geo.zoom || 14);
+    setActiveLocationTitle(`${selectedCity} — ${selectedDistrict}`);
+  }, [selectedCity, selectedDistrict, locationSelectionVersion]);
 
   // 81 İl ve İlçe Seçici Verileri (Diğer Tüm Kokpit Sekmeleri ile Birebir Uyumlu)
   const cityOptions = useMemo(() => Object.keys(TURKEY_CITY_RENTAL_RATES), []);
@@ -409,6 +454,15 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
       return;
     }
 
+    const isAdding = !selectedCategories.includes(catKey);
+    if (isAdding) {
+      const mappedBusinessSectorId = mapRadarCategoryToBusinessSector(catKey);
+      if (mappedBusinessSectorId && mappedBusinessSectorId !== selectedSectorId) {
+        lastEmittedSectorIdRef.current = mappedBusinessSectorId;
+        setSelectedSectorId(mappedBusinessSectorId);
+      }
+    }
+
     setSelectedCategories((prev) => {
       if (prev.includes(catKey)) {
         // Deselect
@@ -528,6 +582,12 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
     }
 
     return [...allCategories].sort((a, b) => {
+      const selIndexA = selectedCategories.indexOf(a.key);
+      const selIndexB = selectedCategories.indexOf(b.key);
+      if (selIndexA !== -1 && selIndexB === -1) return -1;
+      if (selIndexA === -1 && selIndexB !== -1) return 1;
+      if (selIndexA !== -1 && selIndexB !== -1) return selIndexA - selIndexB;
+
       const countA = effectiveAvailableSectors[a.key] ?? 0;
       const countB = effectiveAvailableSectors[b.key] ?? 0;
       if (countA !== countB) {
@@ -537,7 +597,7 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
       if (!a.isPopularTop8 && b.isPopularTop8) return 1;
       return 0;
     });
-  }, [categorySearchQuery, effectiveAvailableSectors]);
+  }, [categorySearchQuery, effectiveAvailableSectors, selectedCategories]);
 
   // Master area POIs across all categories for instant brand-level search (e.g. 'bim', 'şok', 'starbucks', 'komagene')
   const visibleCompetitors = useMemo(() => {

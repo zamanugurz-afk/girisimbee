@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   ExternalLink,
   Download,
@@ -75,6 +75,7 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
     setSelectedDistrict,
     selectedSectorId,
     setSelectedSectorId,
+    sectorSelectionVersion,
     selectedCategoryGroup,
     setSelectedCategoryGroup,
   } = useUnifiedCockpit();
@@ -135,6 +136,26 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
   // 2x3 Sayfalama
   const itemsPerPage = 6;
   const totalPages = Math.ceil(filteredSectors.length / itemsPerPage);
+  const prevSyncVersionRef = React.useRef<number>(0);
+
+  // İş Kurma Asistanı veya başka bir sekmede seçilen sektör değiştiğinde otomatik o sayfaya geç
+  useEffect(() => {
+    if (sectorSelectionVersion === 0 || searchQuery.trim()) return;
+    if (prevSyncVersionRef.current === sectorSelectionVersion) return;
+
+    const idx = filteredSectors.findIndex((sec) => sec.sectorId === selectedSectorId);
+    if (idx === -1) {
+      if (selectedCategoryGroup !== 'Tümü') {
+        setSelectedCategoryGroup('Tümü');
+      }
+      return;
+    }
+
+    prevSyncVersionRef.current = sectorSelectionVersion;
+    const targetPage = Math.floor(idx / itemsPerPage) + 1;
+    setSectorPage(targetPage);
+  }, [selectedSectorId, sectorSelectionVersion, filteredSectors, searchQuery, selectedCategoryGroup, setSelectedCategoryGroup]);
+
   const paginatedSectors = useMemo(() => {
     const start = (sectorPage - 1) * itemsPerPage;
     return filteredSectors.slice(start, start + itemsPerPage);

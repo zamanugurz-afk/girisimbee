@@ -88,6 +88,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
     setSelectedDistrict,
     selectedSectorId,
     setSelectedSectorId,
+    sectorSelectionVersion,
     selectedCategoryGroup,
     setSelectedCategoryGroup,
   } = useUnifiedCockpit();
@@ -270,6 +271,26 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
 
   const itemsPerPage = 6;
   const totalPages = Math.ceil(filteredTemplates.length / itemsPerPage) || 1;
+  const prevSyncVersionRef = React.useRef<number>(0);
+
+  // Başka sekmeden sektör değiştiğinde seçili sektörün olduğu sayfaya otomatik odaklan
+  useEffect(() => {
+    if (sectorSelectionVersion === 0 || sectorSearchQuery.trim()) return;
+    if (prevSyncVersionRef.current === sectorSelectionVersion) return;
+
+    const idx = filteredTemplates.findIndex((tpl) => tpl.id === selectedSectorId);
+    if (idx === -1) {
+      if (selectedCategoryGroup !== 'Tümü') {
+        setSelectedCategoryGroup('Tümü');
+      }
+      return;
+    }
+
+    prevSyncVersionRef.current = sectorSelectionVersion;
+    const targetPage = Math.floor(idx / itemsPerPage) + 1;
+    setSectorPage(targetPage);
+  }, [selectedSectorId, sectorSelectionVersion, filteredTemplates, sectorSearchQuery, selectedCategoryGroup, setSelectedCategoryGroup]);
+
   const paginatedTemplates = useMemo(() => {
     const start = (sectorPage - 1) * itemsPerPage;
     return filteredTemplates.slice(start, start + itemsPerPage);
