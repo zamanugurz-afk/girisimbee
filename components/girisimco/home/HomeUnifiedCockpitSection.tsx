@@ -22,6 +22,7 @@ interface CockpitTabConfig {
   badge: string;
   Icon: React.ComponentType<{ className?: string }>;
   activeBorder: string;
+  inactiveBorder: string;
   activeGlow: string;
   dotColor: string;
   iconBg: string;
@@ -35,48 +36,52 @@ const COCKPIT_TABS: CockpitTabConfig[] = [
     title: 'Lokasyon Radarı',
     badge: 'CANLI',
     Icon: MapPin,
-    activeBorder: 'border-amber-500/80 dark:border-amber-500/80',
-    activeGlow: 'shadow-[0_0_16px_rgba(245,158,11,0.22)] ring-1 ring-amber-500/30',
+    activeBorder: 'border-amber-500 dark:border-amber-400',
+    inactiveBorder: 'border-amber-400/70 dark:border-amber-500/45 hover:border-amber-500',
+    activeGlow: 'shadow-[0_0_18px_rgba(245,158,11,0.28)] ring-2 ring-amber-500/25',
     dotColor: 'bg-amber-500',
     iconBg: 'bg-amber-50 dark:bg-amber-950/60',
     iconColor: 'text-amber-600 dark:text-amber-400',
-    badgeActiveStyle: 'bg-amber-500/15 text-amber-800 dark:text-amber-300',
+    badgeActiveStyle: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/25',
   },
   {
     id: 'assistant',
     title: 'İş Kurma Asistanı',
     badge: 'BÜTÇE',
     Icon: Calculator,
-    activeBorder: 'border-sky-500/80 dark:border-sky-500/80',
-    activeGlow: 'shadow-[0_0_16px_rgba(2,132,199,0.22)] ring-1 ring-sky-500/30',
+    activeBorder: 'border-sky-500 dark:border-sky-400',
+    inactiveBorder: 'border-sky-400/70 dark:border-sky-500/45 hover:border-sky-500',
+    activeGlow: 'shadow-[0_0_18px_rgba(2,132,199,0.28)] ring-2 ring-sky-500/25',
     dotColor: 'bg-sky-500',
     iconBg: 'bg-sky-50 dark:bg-sky-950/60',
     iconColor: 'text-sky-600 dark:text-sky-400',
-    badgeActiveStyle: 'bg-sky-500/15 text-sky-800 dark:text-sky-300',
+    badgeActiveStyle: 'bg-sky-500/15 text-sky-800 dark:text-sky-300 border-sky-500/25',
   },
   {
     id: 'legal',
     title: 'Resmi Başvuru Süreci',
     badge: 'MEVZUAT',
     Icon: Scale,
-    activeBorder: 'border-indigo-500/80 dark:border-indigo-500/80',
-    activeGlow: 'shadow-[0_0_16px_rgba(99,102,241,0.22)] ring-1 ring-indigo-500/30',
+    activeBorder: 'border-indigo-500 dark:border-indigo-400',
+    inactiveBorder: 'border-indigo-400/70 dark:border-indigo-500/45 hover:border-indigo-500',
+    activeGlow: 'shadow-[0_0_18px_rgba(99,102,241,0.28)] ring-2 ring-indigo-500/25',
     dotColor: 'bg-indigo-500',
     iconBg: 'bg-indigo-50 dark:bg-indigo-950/60',
     iconColor: 'text-indigo-600 dark:text-indigo-400',
-    badgeActiveStyle: 'bg-indigo-500/15 text-indigo-800 dark:text-indigo-300',
+    badgeActiveStyle: 'bg-indigo-500/15 text-indigo-800 dark:text-indigo-300 border-indigo-500/25',
   },
   {
     id: 'grants',
     title: 'Hibe ve Teşvik Radarı',
     badge: 'TEŞVİK',
     Icon: Landmark,
-    activeBorder: 'border-emerald-500/80 dark:border-emerald-500/80',
-    activeGlow: 'shadow-[0_0_16px_rgba(16,185,129,0.22)] ring-1 ring-emerald-500/30',
+    activeBorder: 'border-emerald-500 dark:border-emerald-400',
+    inactiveBorder: 'border-emerald-400/70 dark:border-emerald-500/45 hover:border-emerald-500',
+    activeGlow: 'shadow-[0_0_18px_rgba(16,185,129,0.28)] ring-2 ring-emerald-500/25',
     dotColor: 'bg-emerald-500',
     iconBg: 'bg-emerald-50 dark:bg-emerald-950/60',
     iconColor: 'text-emerald-600 dark:text-emerald-400',
-    badgeActiveStyle: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300',
+    badgeActiveStyle: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/25',
   },
 ];
 
@@ -149,26 +154,27 @@ function UnifiedCockpitInner({ defaultTab = 'radar' }: HomeUnifiedCockpitSection
                     'group relative flex items-center justify-between gap-1.5 py-2.5 sm:py-3 px-2.5 sm:px-3 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-300 cursor-pointer select-none text-left min-w-0',
                     isActive
                       ? cn('bg-white dark:bg-zinc-900 text-slate-950 dark:text-white border-2', tab.activeBorder, tab.activeGlow)
-                      : 'bg-transparent border border-transparent text-slate-700 dark:text-zinc-300 hover:bg-white/60 dark:hover:bg-zinc-900/60 hover:text-slate-950 dark:hover:text-white',
+                      : cn('bg-white/75 dark:bg-zinc-900/55 border text-slate-800 dark:text-zinc-200 hover:bg-white dark:hover:bg-zinc-900', tab.inactiveBorder),
                   )}
                 >
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span
                       className={cn(
                         'w-2 h-2 rounded-full shrink-0 transition-opacity',
-                        isActive ? cn(tab.dotColor, 'opacity-100 animate-pulse') : 'bg-slate-400 opacity-50 group-hover:opacity-80',
+                        tab.dotColor,
+                        isActive ? 'opacity-100 animate-pulse' : 'opacity-70 group-hover:opacity-100',
                       )}
                     />
                     <div
                       className={cn(
                         'w-6 h-6 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center shrink-0 transition-transform group-hover:scale-105',
-                        isActive ? tab.iconBg : 'bg-slate-200/60 dark:bg-zinc-800/60',
+                        tab.iconBg,
                       )}
                     >
                       <tab.Icon
                         className={cn(
                           'w-3.5 h-3.5 sm:w-4 sm:h-4 transition-colors',
-                          isActive ? tab.iconColor : 'text-slate-500 dark:text-zinc-400 group-hover:text-slate-800 dark:group-hover:text-zinc-200',
+                          tab.iconColor,
                         )}
                       />
                     </div>
@@ -180,9 +186,8 @@ function UnifiedCockpitInner({ defaultTab = 'radar' }: HomeUnifiedCockpitSection
                   <span
                     className={cn(
                       'hidden xl:inline-block text-[9px] uppercase font-black tracking-wider px-1.5 py-0.5 rounded-full shrink-0 transition-all border',
-                      isActive
-                        ? cn(tab.badgeActiveStyle, 'border-transparent')
-                        : 'bg-slate-200/60 dark:bg-zinc-800/60 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-zinc-700',
+                      tab.badgeActiveStyle,
+                      !isActive && 'opacity-80 group-hover:opacity-100',
                     )}
                   >
                     {tab.badge}

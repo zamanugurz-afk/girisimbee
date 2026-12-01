@@ -313,7 +313,7 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
       className={cn("relative mx-auto w-full px-5 lg:px-8", embedded ? "pt-3 pb-0" : "py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}
     >
       {/* 2. ANA HUKUK KOKPİTİ (3 ENTEGRE SÜTUN - İLK 2 KART MİMARİSİYLE BİREBİR AYNI) */}
-      <div className={cn("relative rounded-3xl border-2 border-indigo-400/55 dark:border-indigo-500/40 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-indigo-500/15 dark:ring-indigo-500/10 flex flex-col", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
+      <div className={cn("relative rounded-3xl border-2 border-indigo-500/75 dark:border-indigo-500/50 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-indigo-500/20 dark:ring-indigo-500/15 flex flex-col", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch lg:flex-1 lg:min-h-0">
           {/* ========================================================================= */}
           {/* A. SOL SÜTUN: LOKASYON SEÇİMİ & 6 ADIMLI STEPPER (lg:col-span-3)          */}
@@ -825,7 +825,7 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
               </div>
 
               {/* 2. 2026 Mevzuat ve Asgari Sermaye Şartı Kartı */}
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-indigo-200/90 dark:border-indigo-500/30 shadow-xs space-y-2">
                 <div className="flex items-center justify-between gap-1.5">
                   <div className="flex items-center gap-1.5 min-w-0">
                     <Scale className="w-4 h-4 text-indigo-600 shrink-0" />
@@ -853,7 +853,7 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
               </div>
 
               {/* 3. Resmi Harç ve Süre Özeti */}
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-indigo-200/90 dark:border-indigo-500/30 shadow-xs space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-zinc-100">
                     Resmi Harç Özeti
@@ -912,7 +912,7 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
                     setShowRoadmapPrintModal(true);
                   }
                 }}
-                className="w-full h-9 rounded-xl border-slate-200 dark:border-zinc-700 text-xs font-bold text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full h-9 rounded-xl border-indigo-300/90 dark:border-indigo-500/40 text-xs font-bold text-slate-700 dark:text-zinc-300 hover:bg-indigo-50/50 dark:hover:bg-zinc-800 flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <FileCheck2 className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
                 <span>Hazır Sözleşme Paketini Al</span>

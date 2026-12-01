@@ -259,7 +259,7 @@ export function HomeRequestProposalSection({
         className,
       )}
     >
-      <div className={cn("relative rounded-3xl border-2 border-emerald-400/55 dark:border-emerald-500/40 bg-white/95 dark:bg-zinc-900/90 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-emerald-500/15 dark:ring-emerald-500/10 p-4 sm:p-5 lg:p-6 flex flex-col space-y-4", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
+      <div className={cn("relative rounded-3xl border-2 border-emerald-500/75 dark:border-emerald-500/50 bg-white/95 dark:bg-zinc-900/90 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-emerald-500/20 dark:ring-emerald-500/15 p-4 sm:p-5 lg:p-6 flex flex-col space-y-4", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
         {/* ========================================================================= */}
         {/* ÜST BİLGİ VE BAŞLIK ŞERİDİ                                                */}
         {/* ========================================================================= */}
@@ -812,7 +812,7 @@ export function HomeRequestProposalSection({
               </div>
 
               {/* 2. Kart: 2026 Mevzuat ve Yasal Taban Garantisi */}
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-emerald-200/90 dark:border-emerald-500/30 shadow-xs space-y-2">
                 <div className="flex items-center justify-between gap-1.5">
                   <div className="flex items-center gap-1.5 min-w-0">
                     <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -838,7 +838,7 @@ export function HomeRequestProposalSection({
               </div>
 
               {/* 3. Kart: Tahmini Referans Bütçe Özeti (Birleşik Kokpit Standardı) */}
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-emerald-200/90 dark:border-emerald-500/30 shadow-xs space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 uppercase tracking-wider">
                     Tahmini Bütçe
@@ -879,9 +879,9 @@ export function HomeRequestProposalSection({
                 <button
                   type="button"
                   onClick={() => onNavigateToTariffs(activeProfession.id)}
-                  className="w-full h-9 rounded-xl border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full h-9 rounded-xl border border-emerald-300/90 dark:border-emerald-500/40 hover:bg-emerald-50/50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <Award className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                  <Award className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                   <span className="truncate">2026 Tarife Detaylarını Gör</span>
                 </button>
               )}
@@ -890,9 +890,9 @@ export function HomeRequestProposalSection({
                 <button
                   type="button"
                   onClick={() => onNavigateToRadar(activeProfession.id)}
-                  className="w-full h-9 rounded-xl border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full h-9 rounded-xl border border-emerald-300/90 dark:border-emerald-500/40 hover:bg-emerald-50/50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <MapPin className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                  <MapPin className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                   <span className="truncate">Haritada Kartvizitleri Gör</span>
                 </button>
               )}

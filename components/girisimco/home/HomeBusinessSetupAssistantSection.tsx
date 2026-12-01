@@ -404,7 +404,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
       {/* ========================================================================= */}
       {/* 2. ANA ASİSTAN KOKPİTİ (3 ENTEGRE SÜTUN - LOKASYON RADARI BÜTÜNLÜĞÜNDE)     */}
       {/* ========================================================================= */}
-      <div className={cn("relative rounded-3xl border-2 border-sky-400/55 dark:border-sky-500/40 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-sky-500/15 dark:ring-sky-500/10 flex flex-col", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
+      <div className={cn("relative rounded-3xl border-2 border-sky-500/75 dark:border-sky-500/50 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-sky-500/20 dark:ring-sky-500/15 flex flex-col", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch lg:flex-1 lg:min-h-0">
           
@@ -526,7 +526,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
             </div>
 
             {/* Sol Alt Bilgi Kartı */}
-            <div className="p-3 rounded-xl bg-slate-100/70 dark:bg-zinc-800/50 border border-slate-200/70 dark:border-zinc-700/60 text-[11px] text-muted-foreground leading-relaxed space-y-1">
+            <div className="p-3 rounded-xl bg-sky-50/40 dark:bg-zinc-800/50 border border-sky-200/90 dark:border-sky-500/30 text-[11px] text-muted-foreground leading-relaxed space-y-1">
               <div>💡 <strong>2026 Mevzuat Uyumlu:</strong> Asgari sermaye şartı, m²&apos;ye göre yangın tüpü ve resmi harçlar mevzuata göre ölçeklenir.</div>
             </div>
           </div>
@@ -1551,7 +1551,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
               </div>
 
               {/* 2. 2026 MEVZUAT VE SERMAYE ŞARTI KARTI */}
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-sky-200/90 dark:border-sky-500/30 shadow-xs space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
                     <Scale className="w-4 h-4 text-sky-600 shrink-0" />
@@ -1577,7 +1577,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
               </div>
 
               {/* 3. CANLI BÜTÇE ÖZETİ KARTI */}
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-sky-200/90 dark:border-sky-500/30 shadow-xs space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 uppercase tracking-wider">
                     Finansal Özet
@@ -1629,7 +1629,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
               <Button
                 asChild
                 variant="outline"
-                className="w-full h-9 rounded-xl text-xs font-bold border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 gap-1.5"
+                className="w-full h-9 rounded-xl text-xs font-bold border-sky-300/90 dark:border-sky-500/40 text-slate-700 dark:text-zinc-300 hover:bg-sky-50/50 dark:hover:bg-zinc-800 gap-1.5"
               >
                 <Link href="/market" title="Pazarda Ekipman ve Usta Bul">
                   <ShoppingBag className="w-3.5 h-3.5 text-sky-600 shrink-0" />

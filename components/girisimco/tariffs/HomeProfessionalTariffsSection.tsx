@@ -276,7 +276,7 @@ export function HomeProfessionalTariffsSection({
       {/* ========================================================================= */}
       {/* ANA KOKPİT ÇERÇEVESİ (3 SÜTUN - TAM 704PX EMSAL BOYUTU)                    */}
       {/* ========================================================================= */}
-      <div className={cn("relative rounded-3xl border-2 border-sky-400/55 dark:border-sky-500/40 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-sky-500/15 dark:ring-sky-500/10 flex flex-col justify-between", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
+      <div className={cn("relative rounded-3xl border-2 border-sky-500/75 dark:border-sky-500/50 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-sky-500/20 dark:ring-sky-500/15 flex flex-col justify-between", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
         {/* Yumuşak Ambiyans Işıması */}
         <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute -left-20 -bottom-20 h-72 w-72 rounded-full bg-sky-500/10 blur-3xl" aria-hidden="true" />
@@ -836,7 +836,7 @@ export function HomeProfessionalTariffsSection({
               </div>
 
               {/* 2. ORTA: 2026 Mevzuat Dayanağı Kartı */}
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-1.5">
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-sky-200/90 dark:border-sky-500/30 shadow-xs space-y-1.5">
                 <div className="flex items-center justify-between gap-1.5">
                   <div className="flex items-center gap-1.5 min-w-0">
                     <Scale className="w-4 h-4 text-sky-600 shrink-0" />
@@ -870,7 +870,7 @@ export function HomeProfessionalTariffsSection({
               </div>
 
               {/* 3. ALT-ORTA: Maliyet Hesabı Özeti Kartı */}
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-1.5">
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-sky-200/90 dark:border-sky-500/30 shadow-xs space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 uppercase tracking-wider">
                     Maliyet Hesabı
@@ -931,7 +931,7 @@ export function HomeProfessionalTariffsSection({
                 <button
                   type="button"
                   onClick={handleDownloadReport}
-                  className="h-9 px-2 rounded-xl border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  className="h-9 px-2 rounded-xl border border-sky-300/90 dark:border-sky-500/40 hover:bg-sky-50/50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
                   <FileText className="w-3.5 h-3.5 text-sky-600 shrink-0" />
                   <span>PDF Rapor</span>
@@ -946,9 +946,9 @@ export function HomeProfessionalTariffsSection({
                       window.location.hash = '#referans-section';
                     }
                   }}
-                  className="h-9 px-2 rounded-xl border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  className="h-9 px-2 rounded-xl border border-sky-300/90 dark:border-sky-500/40 hover:bg-sky-50/50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
-                  <Briefcase className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                  <Briefcase className="w-3.5 h-3.5 text-sky-600 shrink-0" />
                   <span className="truncate">Haritada Bul</span>
                 </button>
               </div>
