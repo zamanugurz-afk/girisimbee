@@ -584,9 +584,9 @@ export function HomeReferansimRadarSection({
         {/* ========================================================================= */}
         <div className={cn("relative overflow-hidden rounded-3xl bg-white/95 dark:bg-zinc-900/90 border-2 border-slate-200/90 dark:border-zinc-800 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.3)] p-4 sm:p-5 lg:px-6 lg:py-3.5 flex flex-col justify-between backdrop-blur-md", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
           
-          {/* Arka Plan Yumuşak Ambiyans Işıması */}
+          {/* Arka Plan Yumuşak Ambiyans Işıması (Amber Sekme Rengi) */}
           <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />
-          <div className="pointer-events-none absolute -left-20 -bottom-20 h-72 w-72 rounded-full bg-teal-500/10 blur-3xl" aria-hidden="true" />
+          <div className="pointer-events-none absolute -left-20 -bottom-20 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch lg:h-full">
             

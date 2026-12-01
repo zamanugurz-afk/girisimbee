@@ -122,20 +122,21 @@ describe('Homepage Structure and Navigation Integrity Contract', () => {
     const scaleContent = fs.readFileSync(scaleConfigPath, 'utf8');
     expect(scaleContent).toContain('export const GC_COCKPIT_CARD_HEIGHT_CLASS');
 
-    const cockpitFiles = [
-      path.join(rootDir, 'components', 'girisimco', 'home', 'HomeInvestmentRadarSection.tsx'),
-      path.join(rootDir, 'components', 'girisimco', 'home', 'HomeBusinessSetupAssistantSection.tsx'),
-      path.join(rootDir, 'components', 'girisimco', 'legal-assistant', 'HomeLegalAssistantSection.tsx'),
-      path.join(rootDir, 'components', 'girisimco', 'grants-incentives', 'HomeGrantsIncentivesSection.tsx'),
-      path.join(rootDir, 'components', 'girisimco', 'home', 'HomeReferansimRadarSection.tsx'),
-      path.join(rootDir, 'components', 'girisimco', 'tariffs', 'HomeProfessionalTariffsSection.tsx'),
-      path.join(rootDir, 'components', 'girisimco', 'proposals', 'HomeRequestProposalSection.tsx'),
+    const cockpitEntries = [
+      { filePath: path.join(rootDir, 'components', 'girisimco', 'home', 'HomeInvestmentRadarSection.tsx'), glowColor: 'bg-amber-500/10' },
+      { filePath: path.join(rootDir, 'components', 'girisimco', 'home', 'HomeBusinessSetupAssistantSection.tsx'), glowColor: 'bg-sky-500/10' },
+      { filePath: path.join(rootDir, 'components', 'girisimco', 'legal-assistant', 'HomeLegalAssistantSection.tsx'), glowColor: 'bg-indigo-500/10' },
+      { filePath: path.join(rootDir, 'components', 'girisimco', 'grants-incentives', 'HomeGrantsIncentivesSection.tsx'), glowColor: 'bg-emerald-500/10' },
+      { filePath: path.join(rootDir, 'components', 'girisimco', 'home', 'HomeReferansimRadarSection.tsx'), glowColor: 'bg-amber-500/10' },
+      { filePath: path.join(rootDir, 'components', 'girisimco', 'tariffs', 'HomeProfessionalTariffsSection.tsx'), glowColor: 'bg-sky-500/10' },
+      { filePath: path.join(rootDir, 'components', 'girisimco', 'proposals', 'HomeRequestProposalSection.tsx'), glowColor: 'bg-emerald-500/10' },
     ];
 
-    for (const filePath of cockpitFiles) {
+    for (const { filePath, glowColor } of cockpitEntries) {
       const content = fs.readFileSync(filePath, 'utf8');
       expect(content).toContain('GC_COCKPIT_CARD_HEIGHT_CLASS');
-      expect(content).toContain('blur-3xl');
+      expect(content).toContain(`-right-20 -top-20 h-72 w-72 rounded-full ${glowColor} blur-3xl`);
+      expect(content).toContain(`-left-20 -bottom-20 h-72 w-72 rounded-full ${glowColor} blur-3xl`);
     }
   });
 });
