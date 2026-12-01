@@ -23,16 +23,16 @@ describe('Homepage Structure and Navigation Integrity Contract', () => {
     expect(content).toContain('<HomeGirisimbeeReferansSection');
     expect(content).toContain('<HomeTrendBusinessIdeasSection');
 
-    // 3. Strict Section Hierarchy Order: Market < Cockpit < Benim Referansim < Trend Business Ideas
-    const marketIndex = content.indexOf('<HomeMarketSection');
+    // 3. Strict Section Hierarchy Order: Cockpit < Benim Referansim < Market < Trend Business Ideas
     const cockpitIndex = content.indexOf('<HomeUnifiedCockpitSection');
     const referansIndex = content.indexOf('<HomeGirisimbeeReferansSection');
+    const marketIndex = content.indexOf('<HomeMarketSection');
     const trendIndex = content.indexOf('<HomeTrendBusinessIdeasSection');
 
-    expect(marketIndex).toBeGreaterThan(0);
-    expect(cockpitIndex).toBeGreaterThan(marketIndex);
+    expect(cockpitIndex).toBeGreaterThan(0);
     expect(referansIndex).toBeGreaterThan(cockpitIndex);
-    expect(trendIndex).toBeGreaterThan(referansIndex);
+    expect(marketIndex).toBeGreaterThan(referansIndex);
+    expect(trendIndex).toBeGreaterThan(marketIndex);
   });
 
   it('verifies that PlatformHero.tsx contains all 7 core modules including Benim Referansim in HERO_SIDEBAR_MODULES', () => {

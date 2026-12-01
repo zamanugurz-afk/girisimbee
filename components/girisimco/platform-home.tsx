@@ -178,11 +178,11 @@ export function PlatformHome() {
             />
           </div>
 
-          {/* İÇERİK BİLEŞENLERİ (1. MARKET, 2. BİRLEŞİK KOKPİT, 3. BENİM REFERANSIM, 4. TREND & YENİ NESİL İŞ FİKİRLERİ) */}
+          {/* İÇERİK BİLEŞENLERİ (1. BİRLEŞİK KOKPİT, 2. BENİM REFERANSIM, 3. MARKET, 4. TREND & YENİ NESİL İŞ FİKİRLERİ) */}
           <div className="relative z-10 space-y-10 sm:space-y-16">
-            <HomeMarketSection />
             <HomeUnifiedCockpitSection />
             <HomeGirisimbeeReferansSection />
+            <HomeMarketSection />
             <HomeTrendBusinessIdeasSection />
           </div>
         </div>

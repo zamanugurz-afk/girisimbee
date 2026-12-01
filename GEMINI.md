@@ -60,9 +60,9 @@ Gemini bu projede çalışırken aşağıdaki kuralları **asla ihlal etmemelidi
 
 ### 6. Ana Sayfa Mimari Bölüm ve Modül Bütünlüğü Kuralı (Homepage Section & Navigation Lockdown)
 - Ana sayfa (`components/girisimco/platform-home.tsx`) platformun merkezidir. Aşağıdaki 4 ana içerik bölümü ve hiyerarşi sırası **kesinlikle korunmalı; hiçbir geliştirme, refactor veya revert sırasında kaldırılamaz, sırası değiştirilemez veya gizlenemez**:
-  1. `HomeMarketSection` (`#market-section`)
-  2. `HomeUnifiedCockpitSection` (`#cockpit-container` — Lokasyon Radarı, İş Kurma Asistanı, Resmi Başvuru Süreci, Hibe ve Teşvik)
-  3. `HomeGirisimbeeReferansSection` (`#referans-cockpit-container` & `#referans-section` — Benim Referansım, Ortalama Mesleki Ücretler, Teklif Al ve Karşılaştır)
+  1. `HomeUnifiedCockpitSection` (`#cockpit-container` — Lokasyon Radarı, İş Kurma Asistanı, Resmi Başvuru Süreci, Hibe ve Teşvik)
+  2. `HomeGirisimbeeReferansSection` (`#referans-cockpit-container` & `#referans-section` — Benim Referansım, Ortalama Mesleki Ücretler, Teklif Al ve Karşılaştır)
+  3. `HomeMarketSection` (`#market-section`)
   4. `HomeTrendBusinessIdeasSection` (`#trend-ideas-section` — Trend İş Fikirleri)
 - Hero bileşeninin sağ modül sütununda (`PlatformHero.tsx` -> `HERO_SIDEBAR_MODULES`) 7 temel modül eksiksiz listelenmelidir:
   1. `location-radar` (`#radar-section`)
