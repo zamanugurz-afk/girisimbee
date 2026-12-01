@@ -163,7 +163,7 @@ export async function GET(request: Request) {
     return NextResponse.redirect(confirmUrl);
   }
 
-  // Signup/email confirmation: NEVER verifyOtp on GET (Gmail / iOS / Outlook link-preview
+  // Signup/email confirmation: NEVER consume token on GET (Gmail / iOS / Outlook link-preview
   // prefetch burns the one-time token before the user taps!). Route to explicit POST confirm page.
   if (tokenHash) {
     const otpType =
