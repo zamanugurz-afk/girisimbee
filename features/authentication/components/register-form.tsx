@@ -49,6 +49,8 @@ import {
   GoogleOAuthButton,
 } from '@/features/authentication/components/google-oauth-button';
 import { BrandWordmark } from '@/components/girisimco/brand-wordmark';
+import { JOB_SECTOR_OPTIONS } from '@/features/listings/config/listing-field-options';
+import { TURKISH_CITIES } from '@/features/shared/constants/turkish-cities';
 import { cn } from '@/lib/utils';
 
 const COMPANY_TYPES = [
@@ -56,22 +58,11 @@ const COMPANY_TYPES = [
   { value: 'as', label: 'Anonim Şirket (A.Ş.)' },
   { value: 'sahis', label: 'Şahıs Şirketi / İşletmesi' },
   { value: 'startup', label: 'Girişim / Startup' },
+  { value: 'kooperatif', label: 'Kooperatif / Dernek / Vakıf' },
   { value: 'diger', label: 'Diğer Tüzel Kişilik' },
 ];
 
-const POPULAR_INDUSTRIES = [
-  'Gıda, Kafe ve Restoran',
-  'Perakende ve Mağazacılık',
-  'Hizmet, Bakım ve Tadilat',
-  'Yazılım, Bilişim ve Yapay Zeka',
-  'İmalat ve Sanayi',
-  'Gayrimenkul ve İnşaat',
-  'Sağlık ve Medikal',
-  'Eğitim ve Danışmanlık',
-  'Lojistik ve Taşımacılık',
-  'Otomotiv ve Yedek Parça',
-  'Diğer Sektörler',
-];
+const CORPORATE_SECTORS = JOB_SECTOR_OPTIONS;
 
 export function RegisterForm() {
   const router = useRouter();
@@ -319,7 +310,7 @@ export function RegisterForm() {
     }
 
     const displayName = `${values.firstName} ${values.lastName}`.trim();
-    const { error, needsVerification, user: createdUser } = await signUp({
+    const { error, needsVerification } = await signUp({
       email: values.email,
       password: values.password,
       firstName: values.firstName,
@@ -328,7 +319,7 @@ export function RegisterForm() {
       phone: values.phone,
       displayName,
       accountType: 'company',
-      companyDetails: {
+      companyData: {
         name: values.companyName,
         companyType: values.companyType,
         taxNumber: values.taxNumber,
@@ -899,7 +890,7 @@ export function RegisterForm() {
                         render={({ field }) => (
                           <FormItem className="space-y-0.5">
                             <FormLabel className="text-[11px] font-semibold text-slate-700 dark:text-zinc-300">Şirket Türü</FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <Select onValueChange={field.onChange} value={field.value}>
                               <FormControl>
                                 <SelectTrigger className="h-8.5 rounded-lg border-slate-200 dark:border-zinc-800 text-xs px-2.5">
                                   <SelectValue placeholder="Tür seçin" />
@@ -924,14 +915,14 @@ export function RegisterForm() {
                         render={({ field }) => (
                           <FormItem className="space-y-0.5">
                             <FormLabel className="text-[11px] font-semibold text-slate-700 dark:text-zinc-300">Faaliyet Sektörü</FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <Select onValueChange={field.onChange} value={field.value}>
                               <FormControl>
                                 <SelectTrigger className="h-8.5 rounded-lg border-slate-200 dark:border-zinc-800 text-xs px-2.5">
-                                  <SelectValue placeholder="Sektör seçin" />
+                                  <SelectValue placeholder="Sektör seçin (61 sektör)" />
                                 </SelectTrigger>
                               </FormControl>
-                              <SelectContent>
-                                {POPULAR_INDUSTRIES.map((ind) => (
+                              <SelectContent className="max-h-64">
+                                {CORPORATE_SECTORS.map((ind) => (
                                   <SelectItem key={ind} value={ind} className="text-xs">
                                     {ind}
                                   </SelectItem>
@@ -951,9 +942,20 @@ export function RegisterForm() {
                         render={({ field }) => (
                           <FormItem className="space-y-0.5">
                             <FormLabel className="text-[11px] font-semibold text-slate-700 dark:text-zinc-300">Merkez İl</FormLabel>
-                            <FormControl>
-                              <Input placeholder="İstanbul" className="h-8.5 rounded-lg border-slate-200 dark:border-zinc-800 text-xs px-2.5" {...field} />
-                            </FormControl>
+                            <Select onValueChange={field.onChange} value={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="h-8.5 rounded-lg border-slate-200 dark:border-zinc-800 text-xs px-2.5">
+                                  <SelectValue placeholder="İl seçin" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent className="max-h-64">
+                                {TURKISH_CITIES.map((cityName) => (
+                                  <SelectItem key={cityName} value={cityName} className="text-xs">
+                                    {cityName}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
                             <FormMessage className="text-[10px]" />
                           </FormItem>
                         )}
@@ -982,9 +984,11 @@ export function RegisterForm() {
                             <FormControl>
                               <Input
                                 placeholder="10 hane"
+                                inputMode="numeric"
                                 maxLength={11}
                                 className="h-8.5 rounded-lg border-slate-200 dark:border-zinc-800 text-xs px-2.5"
                                 {...field}
+                                onChange={(e) => field.onChange(e.target.value.replace(/\D/g, ''))}
                               />
                             </FormControl>
                             <FormMessage className="text-[10px]" />

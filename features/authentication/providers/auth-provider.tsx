@@ -169,6 +169,88 @@ export function AuthProvider({
       }
     }
 
+    async function ensureCorporateCompanyFromMetadata(authUser: {
+      id: string;
+      email?: string;
+      user_metadata?: Record<string, unknown> | null;
+    }) {
+      const meta = authUser.user_metadata;
+      if (!meta || meta.account_type !== 'company') return;
+      const companyName = typeof meta.company_name === 'string' ? meta.company_name.trim() : '';
+      if (!companyName) return;
+
+      const bootstrappedKey = `girisimbee_corp_bootstrapped_${authUser.id}`;
+      if (typeof window !== 'undefined' && sessionStorage.getItem(bootstrappedKey) === '1') {
+        return;
+      }
+
+      try {
+        const { getCompanyService } = await import('@/lib/persistence/container');
+        const { suggestCompanySlug } = await import(
+          '@/features/companies/validation/company-editor.schema'
+        );
+        const { ids } = await import('@/lib/domain/ids');
+        const ownerId = ids.user(authUser.id);
+        const compService = getCompanyService();
+        const existing = await compService.findByOwner(ownerId);
+        if (existing && existing.length > 0) {
+          if (typeof window !== 'undefined') {
+            sessionStorage.setItem(bootstrappedKey, '1');
+            if (!localStorage.getItem('girisimbee_active_company_id')) {
+              localStorage.setItem('girisimbee_active_company_id', existing[0].id);
+            }
+          }
+          return;
+        }
+
+        const baseSlug = suggestCompanySlug(companyName) || `sirket-${authUser.id.slice(0, 6)}`;
+        let created = null;
+        try {
+          created = await compService.create({
+            ownerId,
+            name: companyName,
+            slug: baseSlug,
+            industry:
+              typeof meta.company_industry === 'string' && meta.company_industry.trim()
+                ? meta.company_industry.trim()
+                : 'Diğer',
+            city:
+              typeof meta.company_city === 'string' && meta.company_city.trim()
+                ? meta.company_city.trim()
+                : 'İstanbul',
+            contactEmail: authUser.email ?? undefined,
+            description: `${companyName} kurumsal şirket profili.`,
+          });
+        } catch {
+          // Retry once with deterministic unique suffix if slug collided.
+          created = await compService.create({
+            ownerId,
+            name: companyName,
+            slug: `${baseSlug}-${authUser.id.slice(0, 6)}`,
+            industry:
+              typeof meta.company_industry === 'string' && meta.company_industry.trim()
+                ? meta.company_industry.trim()
+                : 'Diğer',
+            city:
+              typeof meta.company_city === 'string' && meta.company_city.trim()
+                ? meta.company_city.trim()
+                : 'İstanbul',
+            contactEmail: authUser.email ?? undefined,
+            description: `${companyName} kurumsal şirket profili.`,
+          });
+        }
+
+        if (typeof window !== 'undefined') {
+          sessionStorage.setItem(bootstrappedKey, '1');
+          if (created?.id) {
+            localStorage.setItem('girisimbee_active_company_id', created.id);
+          }
+        }
+      } catch (err) {
+        console.warn('[auth] corporate company post-verify bootstrap skipped:', err);
+      }
+    }
+
     async function applySession(
       session: {
         user: {
@@ -176,6 +258,7 @@ export function AuthProvider({
           email?: string;
           email_confirmed_at?: string | null;
           app_metadata?: Record<string, unknown>;
+          user_metadata?: Record<string, unknown>;
         };
       } | null,
       options?: { skipIfSameUser?: boolean },
@@ -233,6 +316,7 @@ export function AuthProvider({
 
       setUser((prev) => preferHigherRole(prev, next));
       setIsLoading(false);
+      void ensureCorporateCompanyFromMetadata(session.user);
     }
 
     // Skip client hydrate when layout already passed a server session — halves profile queries.
@@ -406,7 +490,7 @@ export function AuthProvider({
         // Account tables may not be migrated yet — metadata still holds consents.
       }
 
-      if (input.companyData && input.companyData.name) {
+      if (data.session && input.companyData && input.companyData.name) {
         try {
           const { getCompanyService } = await import('@/lib/persistence/container');
           const { suggestCompanySlug } = await import('@/features/companies/validation/company-editor.schema');
@@ -417,10 +501,10 @@ export function AuthProvider({
             ownerId: ids.user(userId),
             name: input.companyData.name,
             slug: compSlug,
-            industry: input.companyData.industry || 'Hizmet ve Ticaret',
+            industry: input.companyData.industry || 'Diğer',
             city: input.companyData.city || 'İstanbul',
             contactEmail: email,
-            description: `${input.companyData.name} kurumsal iş yeri profili.`,
+            description: `${input.companyData.name} kurumsal şirket profili.`,
           });
           if (typeof window !== 'undefined' && comp?.id) {
             localStorage.setItem('girisimbee_active_company_id', comp.id);

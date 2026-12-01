@@ -257,19 +257,31 @@ export async function signUpWithEmail(supabase: SupabaseClient, input: SignUpInp
     input.displayName?.trim()
     || `${input.firstName} ${input.lastName}`.trim();
 
+  const companyData = input.companyData;
   const result = await supabase.auth.signUp({
     email,
     password: input.password,
     options: {
       // Auth metadata only — live profiles columns are filled by handle_new_user
       // (id, role, display_name, email, last_active_at). Form first/last/username/phone
-      // stay in raw_user_meta_data for display_name coalescing, not as profiles columns.
+      // and corporate details stay in raw_user_meta_data for post-verification bootstrap.
       data: {
         display_name: displayName,
         first_name: input.firstName,
         last_name: input.lastName,
         username,
         phone,
+        account_type: input.accountType ?? 'individual',
+        ...(companyData?.name
+          ? {
+              company_name: companyData.name.trim(),
+              company_type: companyData.companyType ?? null,
+              tax_number: companyData.taxNumber ? companyData.taxNumber.replace(/\D/g, '') : null,
+              tax_office: companyData.taxOffice?.trim() ?? null,
+              company_industry: companyData.industry?.trim() ?? null,
+              company_city: companyData.city?.trim() ?? null,
+            }
+          : {}),
         accept_terms: input.consents.acceptTerms,
         accept_kvkk: input.consents.acceptKvkk,
         accept_privacy: input.consents.acceptPrivacy,
