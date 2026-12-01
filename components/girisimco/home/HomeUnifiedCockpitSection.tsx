@@ -149,7 +149,7 @@ function UnifiedCockpitInner({ defaultTab = 'radar' }: HomeUnifiedCockpitSection
                     'group relative flex items-center justify-between gap-1.5 py-2.5 sm:py-3 px-2.5 sm:px-3 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-300 cursor-pointer select-none text-left min-w-0',
                     isActive
                       ? cn('bg-white dark:bg-zinc-900 text-slate-950 dark:text-white border-2', tab.activeBorder, tab.activeGlow)
-                      : 'bg-transparent border border-transparent text-slate-700 dark:text-zinc-300 hover:bg-white/60 dark:hover:bg-zinc-900/60 hover:text-slate-950 dark:hover:text-white',
+                      : 'bg-white/60 dark:bg-zinc-900/45 border border-slate-200/90 dark:border-zinc-700/70 shadow-[0_1px_2px_rgba(15,23,42,0.04)] text-slate-700 dark:text-zinc-300 hover:bg-white/95 dark:hover:bg-zinc-900/80 hover:border-slate-300 dark:hover:border-zinc-600 hover:text-slate-950 dark:hover:text-white',
                   )}
                 >
                   <div className="flex items-center gap-1.5 min-w-0">

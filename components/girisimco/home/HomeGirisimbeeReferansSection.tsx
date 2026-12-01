@@ -281,7 +281,7 @@ export function HomeGirisimbeeReferansSection({
                       ? cn('bg-white dark:bg-zinc-900 border-2', tab.activeBorder, tab.activeGlow)
                       : isBlinking
                         ? 'bg-amber-500/10 dark:bg-amber-400/10 border-2 border-amber-500/60 dark:border-amber-400/60 text-amber-950 dark:text-amber-100 ring-2 ring-amber-500/30'
-                        : 'bg-transparent border border-transparent text-slate-700 dark:text-zinc-300 hover:bg-white/60 dark:hover:bg-zinc-900/60 hover:text-slate-950 dark:hover:text-white',
+                        : 'bg-white/60 dark:bg-zinc-900/45 border border-slate-200/90 dark:border-zinc-700/70 shadow-[0_1px_2px_rgba(15,23,42,0.04)] text-slate-700 dark:text-zinc-300 hover:bg-white/95 dark:hover:bg-zinc-900/80 hover:border-slate-300 dark:hover:border-zinc-600 hover:text-slate-950 dark:hover:text-white',
                   )}
                 >
                   <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
