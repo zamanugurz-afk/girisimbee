@@ -140,6 +140,9 @@ export async function GET(request: Request) {
 
   if (oauthError) {
     console.error('[auth/callback] provider error', { oauthError, errorCode, oauthDesc });
+    if (passwordRecovery) {
+      return NextResponse.redirect(new URL(AUTH_ROUTES.resetPassword, origin));
+    }
     if (emailVerify || isEmailLinkError) {
       return verifyError('exchange_failed');
     }
