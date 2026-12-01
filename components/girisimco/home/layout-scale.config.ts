@@ -76,3 +76,11 @@ export const GC_BENTO_TITLE_SIZE_CLASS = IS_WIDE_LAYOUT_MODE
 export const GC_BENTO_DESC_SIZE_CLASS = IS_WIDE_LAYOUT_MODE
   ? 'text-[13.8px]'
   : 'text-[13.5px]';
+
+/**
+ * Tüm 7 Kokpit Sekmesinin Sabit Masaüstü Yükseklik Standardı (Lokasyon Radarı Referansı):
+ * 1. Lokasyon Radarı, 2. İş Kurma Asistanı, 3. Resmi Başvuru Süreci, 4. Hibe ve Teşvik Radarı,
+ * 5. Benim Referansım, 6. Ortalama Mesleki Ücretler, 7. Teklif Al ve Karşılaştır.
+ * Tüm sekmeler bu tek merkezî yükseklik sabitine bağlanır (asla farklı yükseklikte görünmez).
+ */
+export const GC_COCKPIT_CARD_HEIGHT_CLASS = 'lg:h-[852px]';

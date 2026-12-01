@@ -41,7 +41,7 @@ import { resolveDemographicProfile } from '@/features/radar/lib/spatial-calculat
 import { Button } from '@/components/ui/button';
 import { useUnifiedCockpit } from '@/features/common/context/UnifiedCockpitContext';
 import { cn } from '@/lib/utils';
-import { GC_PAGE_CONTAINER_CLASS } from './layout-scale.config';
+import { GC_PAGE_CONTAINER_CLASS, GC_COCKPIT_CARD_HEIGHT_CLASS } from './layout-scale.config';
 
 // Dynamic SSR-safe Leaflet Map
 const InvestmentRadarMap = dynamic(
@@ -531,12 +531,12 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
   return (
     <section id="radar-section" className={cn("relative mx-auto w-full px-5 lg:px-8", embedded ? "pt-3 pb-0" : "py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}>
       {/* 2. ANA RADAR KOKPİTİ (3 ENTEGRE SÜTUN) */}
-      <div className="relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-slate-100 dark:ring-white/5">
+      <div className={cn("relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-slate-100 dark:ring-white/5 flex flex-col", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
         {/* Animated Loading Shimmer Bar */}
         {isLoading && (
           <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-400/20 via-amber-500 to-amber-400/20 animate-pulse z-30 shadow-[0_0_12px_rgba(245,158,11,0.8)]" />
         )}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch lg:flex-1 lg:min-h-0">
           
           {/* ========================================================================= */}
           {/* A. SOL SÜTUN: LOKASYON SEÇİMİ & İŞ KOLLARI (~280px - lg:col-span-3)       */}

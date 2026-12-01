@@ -31,7 +31,7 @@ import {
   List,
   Zap,
 } from 'lucide-react';
-import { GC_PAGE_CONTAINER_CLASS } from '@/components/girisimco/home/layout-scale.config';
+import { GC_PAGE_CONTAINER_CLASS, GC_COCKPIT_CARD_HEIGHT_CLASS } from '@/components/girisimco/home/layout-scale.config';
 import { cn } from '@/lib/utils';
 import { useBodyScrollLock } from '@/features/common/hooks/use-body-scroll-lock';
 import { TURKEY_CITY_DISTRICTS } from '@/features/merchant-referral/data/merchant-referral-catalog';
@@ -276,7 +276,7 @@ export function HomeProfessionalTariffsSection({
       {/* ========================================================================= */}
       {/* ANA KOKPİT ÇERÇEVESİ (3 SÜTUN - TAM 704PX EMSAL BOYUTU)                    */}
       {/* ========================================================================= */}
-      <div className="relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-slate-100 dark:ring-white/5 lg:h-[704px] flex flex-col justify-between">
+      <div className={cn("relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-slate-100 dark:ring-white/5 flex flex-col justify-between", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
         {/* Yumuşak Ambiyans Işıması */}
         <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute -left-20 -bottom-20 h-72 w-72 rounded-full bg-sky-500/10 blur-3xl" aria-hidden="true" />

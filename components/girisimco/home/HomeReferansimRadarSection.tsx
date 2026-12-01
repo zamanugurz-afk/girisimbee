@@ -48,7 +48,7 @@ import {
   type MerchantAuthModalMode,
 } from '@/features/merchant-referral/components/MerchantAuthRequiredModal';
 import { useAuth } from '@/features/authentication/hooks/use-auth';
-import { GC_PAGE_CONTAINER_CLASS } from './layout-scale.config';
+import { GC_PAGE_CONTAINER_CLASS, GC_COCKPIT_CARD_HEIGHT_CLASS } from './layout-scale.config';
 import { cn } from '@/lib/utils';
 
 // Dynamic SSR-Safe Leaflet Harita
@@ -581,7 +581,7 @@ export function HomeReferansimRadarSection({
         {/* ========================================================================= */}
         {/* ANA REFERANSIM RADAR KOKPİTİ (3 ENTEGRE SÜTUN — 704px EŞİT YÜKSEKLİK)     */}
         {/* ========================================================================= */}
-        <div className="relative overflow-hidden rounded-3xl bg-white/95 dark:bg-zinc-900/90 border-2 border-slate-200/90 dark:border-zinc-800 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.3)] p-4 sm:p-5 lg:px-6 lg:py-3.5 lg:h-[704px] flex flex-col justify-between backdrop-blur-md">
+        <div className={cn("relative overflow-hidden rounded-3xl bg-white/95 dark:bg-zinc-900/90 border-2 border-slate-200/90 dark:border-zinc-800 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.3)] p-4 sm:p-5 lg:px-6 lg:py-3.5 flex flex-col justify-between backdrop-blur-md", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
           
           {/* Arka Plan Yumuşak Ambiyans Işıması */}
           <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />
@@ -666,7 +666,7 @@ export function HomeReferansimRadarSection({
                 </div>
 
                 {/* 3. Dikey Meslek Listesi (Genişletilmiş Yükseklik: h-[340px] lg:h-[405px]) */}
-                <div className="h-[340px] lg:h-[405px] overflow-y-auto space-y-1.5 pr-1 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-zinc-800">
+                <div className="h-[340px] lg:h-[550px] overflow-y-auto space-y-1.5 pr-1 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-zinc-800">
                   {/* Tüm Meslekler Butonu */}
                   <button
                     type="button"

@@ -116,4 +116,25 @@ describe('Homepage Structure and Navigation Integrity Contract', () => {
     expect(content).toContain('getSoftGlowGradient');
     expect(content).toContain('getSoftLineColor');
   });
+
+  it('locks all 7 cockpit tabs to the shared GC_COCKPIT_CARD_HEIGHT_CLASS dimension standard', () => {
+    const scaleConfigPath = path.join(rootDir, 'components', 'girisimco', 'home', 'layout-scale.config.ts');
+    const scaleContent = fs.readFileSync(scaleConfigPath, 'utf8');
+    expect(scaleContent).toContain('export const GC_COCKPIT_CARD_HEIGHT_CLASS');
+
+    const cockpitFiles = [
+      path.join(rootDir, 'components', 'girisimco', 'home', 'HomeInvestmentRadarSection.tsx'),
+      path.join(rootDir, 'components', 'girisimco', 'home', 'HomeBusinessSetupAssistantSection.tsx'),
+      path.join(rootDir, 'components', 'girisimco', 'legal-assistant', 'HomeLegalAssistantSection.tsx'),
+      path.join(rootDir, 'components', 'girisimco', 'grants-incentives', 'HomeGrantsIncentivesSection.tsx'),
+      path.join(rootDir, 'components', 'girisimco', 'home', 'HomeReferansimRadarSection.tsx'),
+      path.join(rootDir, 'components', 'girisimco', 'tariffs', 'HomeProfessionalTariffsSection.tsx'),
+      path.join(rootDir, 'components', 'girisimco', 'proposals', 'HomeRequestProposalSection.tsx'),
+    ];
+
+    for (const filePath of cockpitFiles) {
+      const content = fs.readFileSync(filePath, 'utf8');
+      expect(content).toContain('GC_COCKPIT_CARD_HEIGHT_CLASS');
+    }
+  });
 });
