@@ -38,6 +38,11 @@ import {
   type LocationSearchResult,
 } from '@/features/radar/config/radar.config';
 import { resolveDemographicProfile } from '@/features/radar/lib/spatial-calculator';
+import { TURKEY_CITY_RENTAL_RATES } from '@/features/business-setup/data/district-rental-rates';
+import {
+  TURKEY_CITY_DISTRICTS,
+  getDistrictGeoCenter,
+} from '@/features/merchant-referral/data/merchant-referral-catalog';
 import { Button } from '@/components/ui/button';
 import { useUnifiedCockpit } from '@/features/common/context/UnifiedCockpitContext';
 import { cn } from '@/lib/utils';
@@ -129,6 +134,49 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
   const abortControllerRef = useRef<AbortController | null>(null);
   const locationSearchDebounceRef = useRef<NodeJS.Timeout | null>(null);
   const locationDropdownRef = useRef<HTMLDivElement>(null);
+
+  // 81 İl ve İlçe Seçici Verileri (Diğer Tüm Kokpit Sekmeleri ile Birebir Uyumlu)
+  const cityOptions = useMemo(() => Object.keys(TURKEY_CITY_RENTAL_RATES), []);
+  const districtOptions = useMemo(() => {
+    const catalogDistricts = TURKEY_CITY_DISTRICTS[selectedCity];
+    if (catalogDistricts && catalogDistricts.length > 0) {
+      return catalogDistricts;
+    }
+    const rentalDistricts = TURKEY_CITY_RENTAL_RATES[selectedCity]?.districtRates;
+    if (rentalDistricts) {
+      const keys = Object.keys(rentalDistricts);
+      if (keys.length > 0) return keys;
+    }
+    return ['Merkez'];
+  }, [selectedCity]);
+
+  const handleCitySelectChange = (city: string) => {
+    setSelectedCity(city);
+    const nextDistricts =
+      TURKEY_CITY_DISTRICTS[city] ||
+      Object.keys(TURKEY_CITY_RENTAL_RATES[city]?.districtRates || {}) ||
+      ['Merkez'];
+    const firstDistrict = nextDistricts[0] || 'Merkez';
+    setSelectedDistrict(firstDistrict);
+    const geo = getDistrictGeoCenter(city, firstDistrict);
+    setCenterLat(geo.lat);
+    setCenterLng(geo.lng);
+    setZoom(geo.zoom || 14);
+    setActiveLocationTitle(`${city} — ${firstDistrict}`);
+    setLocationSearchQuery('');
+    setIsLocationDropdownOpen(false);
+  };
+
+  const handleDistrictSelectChange = (district: string) => {
+    setSelectedDistrict(district);
+    const geo = getDistrictGeoCenter(selectedCity, district);
+    setCenterLat(geo.lat);
+    setCenterLng(geo.lng);
+    setZoom(geo.zoom || 14);
+    setActiveLocationTitle(`${selectedCity} — ${district}`);
+    setLocationSearchQuery('');
+    setIsLocationDropdownOpen(false);
+  };
 
   // Sadece İLK seçimde (harita veya sol menüden ilk kez işlem yapıldığında) 10 saniye yanıp sönme efekti
   useEffect(() => {
@@ -543,24 +591,52 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
           {/* ========================================================================= */}
           <div className="lg:col-span-3 flex flex-col justify-between space-y-4 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-5 lg:pb-0 lg:pr-5">
             <div>
-              {/* Lokasyon Seçimi & Canlı Arama */}
-              <div ref={locationDropdownRef} className="mb-3.5 relative">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block mb-1.5">
-                  Lokasyon Seçimi
+              {/* Lokasyon Seçimi: 81 İl / İlçe ve Canlı Adres Arama */}
+              <div ref={locationDropdownRef} className="mb-3 space-y-1.5 relative">
+                <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
+                  Kurulum Lokasyonu (81 İl)
                 </label>
+
+                <div className="grid grid-cols-2 gap-1.5">
+                  <select
+                    aria-label="İl Seçimi"
+                    value={cityOptions.includes(selectedCity) ? selectedCity : 'İstanbul'}
+                    onChange={(e) => handleCitySelectChange(e.target.value)}
+                    className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
+                  >
+                    {cityOptions.map((c) => (
+                      <option key={c} value={c}>
+                        {c} ({TURKEY_CITY_RENTAL_RATES[c]?.plate})
+                      </option>
+                    ))}
+                  </select>
+
+                  <select
+                    aria-label="İlçe Seçimi"
+                    value={districtOptions.includes(selectedDistrict) ? selectedDistrict : districtOptions[0]}
+                    onChange={(e) => handleDistrictSelectChange(e.target.value)}
+                    className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
+                  >
+                    {districtOptions.map((d) => (
+                      <option key={d} value={d}>
+                        {d}
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
                 <div className="relative flex items-center">
                   <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
                   <input
                     type="text"
-                    placeholder="Adres veya ilçe ara (örn: Maltepe, Kadıköy)..."
+                    placeholder="Adres veya mahalle ara (örn: Moda, Cadde)..."
                     value={locationSearchQuery}
                     onChange={(e) => {
                       setLocationSearchQuery(e.target.value);
                       setIsLocationDropdownOpen(true);
                     }}
                     onFocus={() => setIsLocationDropdownOpen(true)}
-                    className="h-10 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 pl-8 pr-8 text-xs font-semibold text-foreground placeholder:text-muted-foreground placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+                    className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 pl-8 pr-8 text-xs font-semibold text-foreground placeholder:text-muted-foreground placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-amber-500/40"
                   />
                   {locationSearchQuery ? (
                     <button
@@ -669,7 +745,7 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
               </div>
 
               {/* Dikey İş Kolları ve Eşleşen İşletmeler Listesi */}
-              <div className="h-[480px] lg:h-[530px] overflow-y-auto space-y-2 pr-1 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-zinc-800">
+              <div className="h-[440px] lg:h-[475px] overflow-y-auto space-y-2 pr-1 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-zinc-800">
                 
                 {/* Arama Yapıldığında: EŞLEŞEN BİREYSEL İŞLETMELER (BİM, ŞOK, Starbucks vb.) */}
                 {categorySearchQuery && visibleCompetitors.length > 0 && (
