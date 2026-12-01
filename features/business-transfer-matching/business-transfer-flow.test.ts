@@ -11,7 +11,7 @@ import {
 import { resolveBrowseCategory, resolveBrowseCategorySlug } from '@/features/listings/config/marketplace-category-map';
 import { resolveCategorySlug } from '@/features/listings/config/marketplace.config';
 
-describe('Business Transfer (İşletme Devri) End-to-End Flow & Config', () => {
+describe('Business Transfer (İşletme Devri) End-to-End Flow ve Config', () => {
   it('resolves category and listing types from categoryRegistry', () => {
     const category = categoryRegistry.getCategory(CATEGORY_IDS.isletmeDevri);
     expect(category).toBeDefined();

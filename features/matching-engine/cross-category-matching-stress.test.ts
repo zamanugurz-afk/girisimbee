@@ -42,7 +42,7 @@ class CrossCategoryMemoryStore {
   }
 }
 
-describe('Girişimbee Cross-Category Isolation & Contact Request Stress Test Suite', () => {
+describe('Girişimbee Cross-Category Isolation ve Contact Request Stress Test Suite', () => {
   const userA = ids.user('test-usr-syn-cross-a');
   const userB = ids.user('test-usr-syn-cross-b');
 
@@ -281,7 +281,7 @@ describe('Girişimbee Cross-Category Isolation & Contact Request Stress Test Sui
 
     expect(createdView.status).toBe('pending');
     expect(createdView.effectiveStatus).toBe('pending');
-    // Before accept: owner phone & PII MUST be hidden / null
+    // Before accept: owner phone ve PII MUST be hidden / null
     expect(createdView.ownerContactPhone).toBeNull();
     expect(createdView.ownerFullName).toBeNull();
 

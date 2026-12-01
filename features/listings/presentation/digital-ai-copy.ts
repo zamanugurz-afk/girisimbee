@@ -1,13 +1,13 @@
-export const DIGITAL_AI_BRAND_NAME = 'Dijital & AI Çözümleri';
+export const DIGITAL_AI_BRAND_NAME = 'Dijital ve AI Çözümleri';
 
-export const DIGITAL_AI_BROWSE_TITLE = 'Dijital & AI Çözümleri';
+export const DIGITAL_AI_BROWSE_TITLE = 'Dijital ve AI Çözümleri';
 
 export const DIGITAL_AI_BROWSE_DESCRIPTION =
   'İşletmeniz için ihtiyaç duyduğunuz dijital ürünleri, yazılım çözümlerini ve yapay zeka uygulamalarını keşfedin.';
 
 export const DIGITAL_AI_BROWSE_EYEBROW = 'Çözümler';
 
-export const DIGITAL_AI_SEO_TITLE = 'Dijital & AI Çözümleri | Girisimbee';
+export const DIGITAL_AI_SEO_TITLE = 'Dijital ve AI Çözümleri | Girisimbee';
 
 export const DIGITAL_AI_SEO_DESCRIPTION =
   'İşletmeniz için dijital ürün, yazılım ve yapay zeka çözümlerini keşfedin.';

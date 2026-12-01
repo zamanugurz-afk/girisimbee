@@ -9,7 +9,7 @@ import {
 
 const ROOT = path.resolve(__dirname, '../../..');
 
-describe('SetMatchingPicker & Unified Manual Entry Architecture', () => {
+describe('SetMatchingPicker ve Unified Manual Entry Architecture', () => {
   it('1. Component source includes keyboard navigation, custom addition, and Turkish search', () => {
     const src = readFileSync(path.join(ROOT, 'features/shared/components/set-matching-picker.tsx'), 'utf8');
     expect(src).toContain('searchTaxonomyCatalog');

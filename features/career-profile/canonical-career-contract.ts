@@ -1,5 +1,5 @@
 /**
- * GİRİŞİMBEE — CANONICAL CAREER PROFILE & PROVENANCE CONTRACT
+ * GİRİŞİMBEE — CANONICAL CAREER PROFILE ve PROVENANCE CONTRACT
  * 
  * Defines the strict production contract separating:
  * RAW CV -> EXTRACTED EVIDENCE -> CANONICAL CV DRAFT -> MASTER CAREER PROFILE ->
@@ -9,7 +9,7 @@
  * 1. CV evidence NEVER silently overwrites USER overrides.
  * 2. Application overrides NEVER mutate Master Career Profile.
  * 3. New CV extractions NEVER mutate past submitted Applications.
- * 4. User data & evidence is strictly isolated per userId (zero cross-user leakage).
+ * 4. User data ve evidence is strictly isolated per userId (zero cross-user leakage).
  * 5. Evidence-less fields can never be marked as CONFIRMED without user verification.
  * 6. Application submissions create immutable historical snapshots.
  */
@@ -188,7 +188,7 @@ export interface JobMatchResult {
 }
 
 /**
- * 5. Application Draft & Submission Models
+ * 5. Application Draft ve Submission Models
  */
 export interface ApplicationFieldOverride {
   fieldName: string;
@@ -223,7 +223,7 @@ export interface JobApplicationDraft {
 }
 
 // --------------------------------------------------------------------------
-// PROVENANCE & CONFLICT UTILITIES
+// PROVENANCE ve CONFLICT UTILITIES
 // --------------------------------------------------------------------------
 
 export function createProvenanceField<T>(
@@ -326,7 +326,7 @@ export function mergeCvExtractionWithExistingProfile(params: {
   handleField('primarySector', newCvExtraction.primarySector);
   handleField('residenceCity', newCvExtraction.residenceCity);
 
-  // Experience & Education: append or update if not explicitly user customized
+  // Experience ve Education: append or update if not explicitly user customized
   if (newCvExtraction.experiences && newCvExtraction.experiences.length > 0) {
     if (existingProfile.experiences.length === 0) {
       updated.experiences = newCvExtraction.experiences;

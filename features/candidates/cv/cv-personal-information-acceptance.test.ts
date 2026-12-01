@@ -42,7 +42,7 @@ function createMockDocx(xmlContent: string): Buffer {
   return Buffer.concat([header, fileNameBuffer, compressedXml]);
 }
 
-describe('GİRİŞİMBEE — PERSONAL INFORMATION EXTRACTION & ZERO HALLUCINATION ACCEPTANCE SUITE', () => {
+describe('GİRİŞİMBEE — PERSONAL INFORMATION EXTRACTION ve ZERO HALLUCINATION ACCEPTANCE SUITE', () => {
   // 1. Normal Single Column CV
   it('1. extracts name, city, district from single-column layout', () => {
     const text = `Ahmet Yılmaz\nİstanbul / Kadıköy\nKıdemli Yazılım Geliştirici\n\nDENEYİM\nTrendyol 2020 - 2024\nSenior Developer\n* Backend mikroservis mimarileri.\n\nEĞİTİM\nİTÜ - Bilgisayar Mühendisliği (Lisans) - 2019`;
@@ -183,7 +183,7 @@ describe('GİRİŞİMBEE — PERSONAL INFORMATION EXTRACTION & ZERO HALLUCINATIO
     expect(demo1.fullName).not.toBe('EĞİTİM');
   });
 
-  // 13. End-to-End Pipeline & Form Hydration (Zero-Data-Loss for Full Name)
+  // 13. End-to-End Pipeline ve Form Hydration (Zero-Data-Loss for Full Name)
   it('13. verifies that fullName is preserved through entire pipeline into CareerProfileFormValues and CustomFields', async () => {
     const rawLines = [
       'Gülfem Şaylan',
@@ -236,7 +236,7 @@ describe('GİRİŞİMBEE — PERSONAL INFORMATION EXTRACTION & ZERO HALLUCINATIO
     expect(reloaded.experiences?.[0].company).toBe('Trendyol Tech');
   });
 
-  // 14. DOCX Full Name & Personal Information Extraction
+  // 14. DOCX Full Name ve Personal Information Extraction
   it('14. verifies DOCX document XML extraction for full name and personal fields', async () => {
     const docxXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -265,7 +265,7 @@ describe('GİRİŞİMBEE — PERSONAL INFORMATION EXTRACTION & ZERO HALLUCINATIO
   });
 
   // 15. 15 PDF CV Acceptance Matrix
-  describe('15 PDF CV Format & Layout Acceptance Matrix', () => {
+  describe('15 PDF CV Format ve Layout Acceptance Matrix', () => {
     const pdfCandidates = [
       { name: 'Emre Kaan Yıldırım', city: 'Ankara', dist: 'Çankaya', role: 'Avukat', sec: 'Hukuk', exp: 'Esin Hukuk', gender: undefined, dob: undefined },
       { name: 'Duygu Şahin', city: 'İstanbul', dist: 'Kadıköy', role: 'Pazarlama Uzmanı', sec: 'Pazarlama', exp: 'Unilever', gender: 'Kadın', dob: '1995-06-12' },
@@ -327,7 +327,7 @@ describe('GİRİŞİMBEE — PERSONAL INFORMATION EXTRACTION & ZERO HALLUCINATIO
   });
 
   // 16. 15 DOCX CV Acceptance Matrix
-  describe('16 DOCX CV Format & Layout Acceptance Matrix', () => {
+  describe('16 DOCX CV Format ve Layout Acceptance Matrix', () => {
     const docxCandidates = [
       { name: 'Cemre İlayda Aslan', city: 'İstanbul', dist: 'Sarıyer', role: 'Finansal Analist', sec: 'Finans / Bankacılık', exp: 'Akbank', gender: undefined, dob: undefined },
       { name: 'Tarik Samet Erdem', city: 'Ankara', dist: 'Gölbaşı', role: 'DevOps Mühendisi', sec: 'Bilişim / Yazılım', exp: 'Aselsan', gender: undefined, dob: undefined },
@@ -388,7 +388,7 @@ describe('GİRİŞİMBEE — PERSONAL INFORMATION EXTRACTION & ZERO HALLUCINATIO
   });
 
   // 17. 15 TXT CV Acceptance Matrix
-  describe('17 TXT CV Format & Layout Acceptance Matrix', () => {
+  describe('17 TXT CV Format ve Layout Acceptance Matrix', () => {
     const txtCandidates = [
       { name: 'Gülfem Şaylan', city: 'İstanbul', dist: 'Kadıköy', email: 'gulfem@example.com', phone: '0532 111 22 33' },
       { name: 'Uğur Zaman', city: 'İzmir', dist: 'Urla', email: 'ugur@example.com', phone: '0533 222 33 44' },

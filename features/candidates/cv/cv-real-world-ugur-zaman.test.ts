@@ -74,7 +74,7 @@ Ersan Akpınar , Gedik Yatırım
 
 describe('Real World CV Acceptance Test - Uğur Zaman', () => {
   it('extracts all 6 experiences, skills, education and summary without data loss', () => {
-    // 1. Text & PII Masking
+    // 1. Text ve PII Masking
     const pii = maskCvPii(UGUR_ZAMAN_CV_TEXT);
     expect(pii.maskedText).not.toContain('zamanugurz@gmail.com');
     expect(pii.maskedText).not.toContain('5309367745');

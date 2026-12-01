@@ -13,9 +13,10 @@ export type AccountFavoriteContentKind =
   | 'ilanlar'
   | 'girisimler'
   | 'sirketler'
-  | 'yatirimcilar';
+  | 'yatirimcilar'
+  | 'pasif';
 
-export type AccountFavoritesTab = AccountFavoriteContentKind;
+export type AccountFavoritesTab = 'ilanlar' | 'girisimler' | 'sirketler' | 'yatirimcilar';
 
 export type AccountFavoritesSort = 'newest' | 'oldest' | 'title_asc';
 
@@ -35,6 +36,9 @@ export interface AccountFavoriteCardData {
   viewCount: number;
   isShowcase: boolean;
   isUrgentShowcase: boolean;
+  isPassive?: boolean;
+  statusLabel?: string;
+  originalCategory?: AccountFavoriteCategory;
 }
 
 export interface AccountFavoritesFilterState {

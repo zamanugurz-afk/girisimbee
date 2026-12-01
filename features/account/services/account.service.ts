@@ -218,7 +218,7 @@ export class AccountService {
   }
 
   /**
-   * Explicit UI acceptance of terms / privacy + KVKK & cookie acknowledgment.
+   * Explicit UI acceptance of terms / privacy + KVKK ve cookie acknowledgment.
    * Appends a new consent row (audit trail). Does not invent marketing consent.
    */
   async recordLegalAcceptance(input: RecordLegalAcceptanceInput) {

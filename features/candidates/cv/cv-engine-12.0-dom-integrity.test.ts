@@ -4,7 +4,7 @@ import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 import { buildProfileDraftFromCanonicalResult } from './cv-profile-builder';
 import { buildHydratedCustomFieldsFromCvDraft } from './cv-form-hydrator';
 
-describe('CV Extraction Engine 12.0 — DOM & React Form Hydration Integrity Suite', () => {
+describe('CV Extraction Engine 12.0 — DOM ve React Form Hydration Integrity Suite', () => {
   const rawCv = `
 Bilgehan Yurt
 bilgehan@tech.com | 0532 777 88 99

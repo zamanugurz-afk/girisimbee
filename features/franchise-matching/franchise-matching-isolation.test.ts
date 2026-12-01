@@ -29,7 +29,7 @@ describe('Franchise Matching Isolation', () => {
     expect(PARTNERSHIP_MATCH_WEIGHTS.equity).toBe(5);
   });
 
-  it('preserves digital & AI solution matching weights untouched', () => {
+  it('preserves digital ve AI solution matching weights untouched', () => {
     expect(DIGITAL_SOLUTION_MATCH_WEIGHTS.sector).toBe(25);
     expect(DIGITAL_SOLUTION_MATCH_WEIGHTS.targetAudience).toBe(20);
     expect(DIGITAL_SOLUTION_MATCH_WEIGHTS.capabilities).toBe(20);

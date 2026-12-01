@@ -137,13 +137,13 @@ export function PartnershipProfilePreview({
         ? [
             'İşletme Yönetimi',
             'Müşteri İlişkileri',
-            'Pazarlama & Satış',
+            'Pazarlama ve Satış',
             'Nakit Akışı Yönetimi',
             'Personel Yönetimi',
             'Tedarik Ağı',
           ]
         : [
-            'Satış & İş Geliştirme',
+            'Satış ve İş Geliştirme',
             'Dijital Pazarlama',
             'Ekip Liderliği',
             'Finansal Modelleme',
@@ -254,7 +254,7 @@ export function PartnershipProfilePreview({
             </div>
             <div className="space-y-0.5">
               <p className="text-xs sm:text-[13px] font-bold text-slate-800 dark:text-foreground">
-                {toDisplay(p.stage, isTransfer ? 'Faal & Cirolu İşletme' : 'MVP - Gelir Üreten')}
+                {toDisplay(p.stage, isTransfer ? 'Faal ve Cirolu İşletme' : 'MVP - Gelir Üreten')}
               </p>
               <p className="text-[11px] text-slate-500 dark:text-muted-foreground">
                 {p.commitment
@@ -469,7 +469,7 @@ export function PartnershipProfilePreview({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs sm:text-[13px] font-extrabold uppercase tracking-wider text-slate-900 dark:text-foreground">
                 <Layers className="h-4 w-4 text-amber-600 dark:text-amber-400" />
-                <span>{isTransfer ? 'İŞLETME VARLIKLARI & KAPSAM' : 'GİRİŞİM KİLOMETRE TAŞLARI & VARLIKLAR'}</span>
+                <span>{isTransfer ? 'İŞLETME VARLIKLARI ve KAPSAM' : 'GİRİŞİM KİLOMETRE TAŞLARI ve VARLIKLAR'}</span>
               </div>
               <span className="rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200/60 dark:border-amber-800/40 px-3 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-400">
                 3 BÖLÜM
@@ -491,7 +491,7 @@ export function PartnershipProfilePreview({
                   <div className="p-4 sm:p-4.5 flex-1 min-w-0 flex flex-col justify-center space-y-2">
                     <div>
                       <h4 className="text-sm sm:text-[15px] font-bold text-slate-900 dark:text-foreground leading-snug">
-                        {isTransfer ? 'Faal İşletme & Sektörel Konum' : 'Proje Durumu & Çözülen Problem'}
+                        {isTransfer ? 'Faal İşletme ve Sektörel Konum' : 'Proje Durumu ve Çözülen Problem'}
                       </h4>
                       <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 mt-0.5">
                         {displaySector} · {displayLocation}
@@ -521,7 +521,7 @@ export function PartnershipProfilePreview({
                   <div className="p-4 sm:p-4.5 flex-1 min-w-0 flex flex-col justify-center space-y-2">
                     <div>
                       <h4 className="text-sm sm:text-[15px] font-bold text-slate-900 dark:text-foreground leading-snug">
-                        Gelir Modeli & Finansal Performans
+                        Gelir Modeli ve Finansal Performans
                       </h4>
                       <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 mt-0.5">
                         {p.monthlyRevenue ? `Aylık Ciro / Gelir: ${toDisplay(p.monthlyRevenue)} ₺` : 'Kârlı ve Sürdürülebilir Yapı'}
@@ -561,14 +561,14 @@ export function PartnershipProfilePreview({
                   <div className="p-4 sm:p-4.5 flex-1 min-w-0 flex flex-col justify-center space-y-2">
                     <div>
                       <h4 className="text-sm sm:text-[15px] font-bold text-slate-900 dark:text-foreground leading-snug">
-                        {isTransfer ? 'Devir Kapsamı & Demirbaşlar' : 'Ortaklık Yapısı & Beklentiler'}
+                        {isTransfer ? 'Devir Kapsamı ve Demirbaşlar' : 'Ortaklık Yapısı ve Beklentiler'}
                       </h4>
                       <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 mt-0.5">
                         {p.transferScope
                           ? toDisplay(p.transferScope)
                           : p.commitment
                             ? `Taahhüt: ${toDisplay(p.commitment)}`
-                            : 'Tam Yetki & Şeffaf Süreç'}
+                            : 'Tam Yetki ve Şeffaf Süreç'}
                       </p>
                     </div>
                     <div className="space-y-1.5 pt-0.5 text-xs sm:text-[12.5px] text-slate-600 dark:text-slate-300">

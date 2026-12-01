@@ -4,7 +4,7 @@ import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 import { buildCvEvidenceGraph } from './cv-evidence-graph';
 import { normalizeCvText } from './cv-turkish-encoding';
 
-describe('CV Extraction Engine 9.0 — 100 Malformed, Corrupted, OCR & Adversarial Security Suite', () => {
+describe('CV Extraction Engine 9.0 — 100 Malformed, Corrupted, OCR ve Adversarial Security Suite', () => {
   it('[MALFORMED_1/100] Safely sanitizes null bytes, escape codes and control chars (#' + 1 + ')', () => {
     const corrupted = "\x00\x01\x02\x03Kemal Sunal\x00\x00\n\x08\x0Cİstanbul / Kadıköy\x00\nSatış Direktörü\n\nDENEYİM\nTrendyol Tech - Satış Direktörü (2019 - 2024)\n\x00\x00";
     const res = extractDeterministicCv(corrupted);

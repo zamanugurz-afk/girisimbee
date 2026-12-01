@@ -4,7 +4,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   // --- TOP 8 POPÜLER SEKTÖRLER ---
   cafe: {
     key: 'cafe',
-    label: 'Kafe & Kahve Dükkanı',
+    label: 'Kafe ve Kahve Dükkanı',
     emoji: '☕',
     iconName: 'Coffee',
     accent: '#F59E0B',
@@ -16,7 +16,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   pet_shop: {
     key: 'pet_shop',
-    label: 'Petshop & Veteriner',
+    label: 'Petshop ve Veteriner',
     emoji: '🐾',
     iconName: 'Dog',
     accent: '#EC4899',
@@ -28,7 +28,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   butcher: {
     key: 'butcher',
-    label: 'Kasap & Şarküteri',
+    label: 'Kasap ve Şarküteri',
     emoji: '🥩',
     iconName: 'Flame',
     accent: '#DC2626',
@@ -40,7 +40,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   bakery: {
     key: 'bakery',
-    label: 'Fırın & Unlu Mamüller',
+    label: 'Fırın ve Unlu Mamüller',
     emoji: '🥖',
     iconName: 'UtensilsCrossed',
     accent: '#D97706',
@@ -52,7 +52,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   market: {
     key: 'market',
-    label: 'Market & Bakkal',
+    label: 'Market ve Bakkal',
     emoji: '🛒',
     iconName: 'ShoppingBag',
     accent: '#06B6D4',
@@ -64,7 +64,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   hairdresser: {
     key: 'hairdresser',
-    label: 'Kuaför & Güzellik',
+    label: 'Kuaför ve Güzellik',
     emoji: '💈',
     iconName: 'Scissors',
     accent: '#8B5CF6',
@@ -76,7 +76,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   gym: {
     key: 'gym',
-    label: 'Fitness & Spor Salonu',
+    label: 'Fitness ve Spor Salonu',
     emoji: '🏋️',
     iconName: 'Dumbbell',
     accent: '#10B981',
@@ -88,7 +88,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   pharmacy: {
     key: 'pharmacy',
-    label: 'Eczane & Medikal',
+    label: 'Eczane ve Medikal',
     emoji: '💊',
     iconName: 'Cross',
     accent: '#14B8A6',
@@ -114,7 +114,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   travel_agency: {
     key: 'travel_agency',
-    label: 'Turizm & Seyahat Acentesi',
+    label: 'Turizm ve Seyahat Acentesi',
     emoji: '✈️',
     iconName: 'Plane',
     accent: '#0284C7',
@@ -126,7 +126,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   real_estate: {
     key: 'real_estate',
-    label: 'Emlak & Gayrimenkul Ofisi',
+    label: 'Emlak ve Gayrimenkul Ofisi',
     emoji: '🏠',
     iconName: 'Building',
     accent: '#D97706',
@@ -138,7 +138,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   auto_gallery: {
     key: 'auto_gallery',
-    label: 'Oto Galeri & Araç Kiralama',
+    label: 'Oto Galeri ve Araç Kiralama',
     emoji: '🚘',
     iconName: 'Car',
     accent: '#475569',
@@ -150,7 +150,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   car_wash: {
     key: 'car_wash',
-    label: 'Oto Yıkama & Detailing',
+    label: 'Oto Yıkama ve Detailing',
     emoji: '🚗',
     iconName: 'Car',
     accent: '#3B82F6',
@@ -162,7 +162,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   oto_tamir: {
     key: 'oto_tamir',
-    label: 'Oto Tamir, Bakım & Özel Servis',
+    label: 'Oto Tamir, Bakım ve Özel Servis',
     emoji: '🔧',
     iconName: 'Wrench',
     accent: '#EA580C',
@@ -174,7 +174,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   restaurant: {
     key: 'restaurant',
-    label: 'Restoran & Lokanta',
+    label: 'Restoran ve Lokanta',
     emoji: '🍽️',
     iconName: 'Utensils',
     accent: '#EF4444',
@@ -186,7 +186,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   boutique: {
     key: 'boutique',
-    label: 'Butik & Giyim Mağazası',
+    label: 'Butik ve Giyim Mağazası',
     emoji: '👗',
     iconName: 'ShoppingBag',
     accent: '#A855F7',
@@ -198,7 +198,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   stationery: {
     key: 'stationery',
-    label: 'Kırtasiye & Kitabevi',
+    label: 'Kırtasiye ve Kitabevi',
     emoji: '📚',
     iconName: 'BookOpen',
     accent: '#F97316',
@@ -210,7 +210,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   florist: {
     key: 'florist',
-    label: 'Çiçekçi & Botanik',
+    label: 'Çiçekçi ve Botanik',
     emoji: '💐',
     iconName: 'Flower2',
     accent: '#EC4899',
@@ -222,7 +222,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   optician: {
     key: 'optician',
-    label: 'Optik & Gözlükçü',
+    label: 'Optik ve Gözlükçü',
     emoji: '👓',
     iconName: 'Glasses',
     accent: '#0EA5E9',
@@ -234,7 +234,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   dry_cleaning: {
     key: 'dry_cleaning',
-    label: 'Kuru Temizleme & Terzi',
+    label: 'Kuru Temizleme ve Terzi',
     emoji: '👔',
     iconName: 'Sparkles',
     accent: '#64748B',
@@ -247,7 +247,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   // --- DETAYLI MİKRO SEKTÖRLER (BÖREKÇİ, DONDURMACI, LASTİKÇİ VB.) ---
   borekci: {
     key: 'borekci',
-    label: 'Börekçi & Poğaçacı',
+    label: 'Börekçi ve Poğaçacı',
     emoji: '🥟',
     iconName: 'UtensilsCrossed',
     accent: '#EA580C',
@@ -259,7 +259,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   dondurmaci: {
     key: 'dondurmaci',
-    label: 'Dondurmacı & Waffle',
+    label: 'Dondurmacı ve Waffle',
     emoji: '🍦',
     iconName: 'Sparkles',
     accent: '#EC4899',
@@ -271,7 +271,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   lastikci: {
     key: 'lastikci',
-    label: 'Oto Lastikçi & Rot Balans',
+    label: 'Oto Lastikçi ve Rot Balans',
     emoji: '🛞',
     iconName: 'Car',
     accent: '#334155',
@@ -295,7 +295,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   tatlici: {
     key: 'tatlici',
-    label: 'Tatlıcı & Baklavacı',
+    label: 'Tatlıcı ve Baklavacı',
     emoji: '🥮',
     iconName: 'Sparkles',
     accent: '#D97706',
@@ -307,7 +307,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   donerci: {
     key: 'donerci',
-    label: 'Dönerci & Kebapçı',
+    label: 'Dönerci ve Kebapçı',
     emoji: '🥙',
     iconName: 'Utensils',
     accent: '#DC2626',
@@ -319,7 +319,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   kokorecci: {
     key: 'kokorecci',
-    label: 'Kokoreççi & Sokak Lezzeti',
+    label: 'Kokoreççi ve Sokak Lezzeti',
     emoji: '🍢',
     iconName: 'Flame',
     accent: '#9A3412',
@@ -331,7 +331,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   cilingir: {
     key: 'cilingir',
-    label: 'Çilingir & Anahtarcı',
+    label: 'Çilingir ve Anahtarcı',
     emoji: '🔑',
     iconName: 'Key',
     accent: '#EAB308',
@@ -343,7 +343,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   balikci: {
     key: 'balikci',
-    label: 'Balıkçı & Balık Pişiricisi',
+    label: 'Balıkçı ve Balık Pişiricisi',
     emoji: '🐟',
     iconName: 'Utensils',
     accent: '#0284C7',
@@ -355,7 +355,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   manav: {
     key: 'manav',
-    label: 'Manav & Organik Pazar',
+    label: 'Manav ve Organik Pazar',
     emoji: '🍎',
     iconName: 'ShoppingBag',
     accent: '#16A34A',
@@ -367,7 +367,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   terzi: {
     key: 'terzi',
-    label: 'Terzi & Dikimevi',
+    label: 'Terzi ve Dikimevi',
     emoji: '🪡',
     iconName: 'Scissors',
     accent: '#7C3AED',
@@ -379,7 +379,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   oto_elektrik: {
     key: 'oto_elektrik',
-    label: 'Oto Elektrik & Akücü',
+    label: 'Oto Elektrik ve Akücü',
     emoji: '⚡',
     iconName: 'Zap',
     accent: '#F59E0B',
@@ -391,7 +391,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   dental_clinic: {
     key: 'dental_clinic',
-    label: 'Diş Kliniği & Poliklinik',
+    label: 'Diş Kliniği ve Poliklinik',
     emoji: '🦷',
     iconName: 'Smile',
     accent: '#06B6D4',
@@ -403,7 +403,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   kindergarten: {
     key: 'kindergarten',
-    label: 'Anaokulu & Kreş',
+    label: 'Anaokulu ve Kreş',
     emoji: '🧸',
     iconName: 'HeartHandshake',
     accent: '#F59E0B',
@@ -415,7 +415,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   law_firm: {
     key: 'law_firm',
-    label: 'Hukuk & Avukatlık Ofisi',
+    label: 'Hukuk ve Avukatlık Ofisi',
     emoji: '⚖️',
     iconName: 'Scale',
     accent: '#334155',
@@ -427,7 +427,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   software_agency: {
     key: 'software_agency',
-    label: 'Yazılım & Bilişim Ofisi',
+    label: 'Yazılım ve Bilişim Ofisi',
     emoji: '💻',
     iconName: 'Code',
     accent: '#6366F1',
@@ -439,7 +439,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   furniture: {
     key: 'furniture',
-    label: 'Mobilya & Ev Dekorasyon',
+    label: 'Mobilya ve Ev Dekorasyon',
     emoji: '🛋️',
     iconName: 'Armchair',
     accent: '#854D0E',
@@ -451,7 +451,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   electronics: {
     key: 'electronics',
-    label: 'Elektronik & Telefon Tamiri',
+    label: 'Elektronik ve Telefon Tamiri',
     emoji: '📱',
     iconName: 'Smartphone',
     accent: '#4F46E5',
@@ -463,7 +463,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   zuccaciye: {
     key: 'zuccaciye',
-    label: 'Züccaciye & Ev Gereçleri',
+    label: 'Züccaciye ve Ev Gereçleri',
     emoji: '🍽️',
     iconName: 'ShoppingBag',
     accent: '#0891B2',
@@ -475,7 +475,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   hardware: {
     key: 'hardware',
-    label: 'Nalbur, Hırdavat & Elektrik',
+    label: 'Nalbur, Hırdavat ve Elektrik',
     emoji: '🔨',
     iconName: 'Hammer',
     accent: '#B45309',
@@ -487,7 +487,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   perde: {
     key: 'perde',
-    label: 'Perde & Ev Tekstili',
+    label: 'Perde ve Ev Tekstili',
     emoji: '🪟',
     iconName: 'Sparkles',
     accent: '#7E22CE',
@@ -499,7 +499,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   jewelry: {
     key: 'jewelry',
-    label: 'Kuyumcu & Sarraf',
+    label: 'Kuyumcu ve Sarraf',
     emoji: '💍',
     iconName: 'Sparkles',
     accent: '#EAB308',
@@ -511,7 +511,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   parfumeri: {
     key: 'parfumeri',
-    label: 'Parfümeri & Kozmetik',
+    label: 'Parfümeri ve Kozmetik',
     emoji: '💄',
     iconName: 'Sparkles',
     accent: '#DB2777',
@@ -523,7 +523,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   shoe_store: {
     key: 'shoe_store',
-    label: 'Ayakkabıcı & Çanta',
+    label: 'Ayakkabıcı ve Çanta',
     emoji: '👠',
     iconName: 'ShoppingBag',
     accent: '#9333EA',
@@ -535,7 +535,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   su_bayisi: {
     key: 'su_bayisi',
-    label: 'Su & Damacana Bayisi',
+    label: 'Su ve Damacana Bayisi',
     emoji: '💧',
     iconName: 'Droplet',
     accent: '#0284C7',
@@ -547,7 +547,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   tup_bayisi: {
     key: 'tup_bayisi',
-    label: 'Tüp & Gaz Dağıtım',
+    label: 'Tüp ve Gaz Dağıtım',
     emoji: '🔥',
     iconName: 'Flame',
     accent: '#DC2626',
@@ -559,7 +559,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   kuruyemis: {
     key: 'kuruyemis',
-    label: 'Kuruyemiş & Kahve',
+    label: 'Kuruyemiş ve Kahve',
     emoji: '🥜',
     iconName: 'Coffee',
     accent: '#92400E',
@@ -595,7 +595,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   photographer: {
     key: 'photographer',
-    label: 'Fotoğrafçı & Stüdyo',
+    label: 'Fotoğrafçı ve Stüdyo',
     emoji: '📸',
     iconName: 'Camera',
     accent: '#6366F1',
@@ -607,7 +607,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   printing: {
     key: 'printing',
-    label: 'Matbaa & Baskı Merkezi',
+    label: 'Matbaa ve Baskı Merkezi',
     emoji: '🖨️',
     iconName: 'Printer',
     accent: '#4338CA',
@@ -631,7 +631,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   toy_store: {
     key: 'toy_store',
-    label: 'Oyuncakçı & Hediye',
+    label: 'Oyuncakçı ve Hediye',
     emoji: '🎯',
     iconName: 'Gift',
     accent: '#E11D48',
@@ -643,7 +643,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   bicycle_repair: {
     key: 'bicycle_repair',
-    label: 'Bisiklet & Scooter Tamiri',
+    label: 'Bisiklet ve Scooter Tamiri',
     emoji: '🚲',
     iconName: 'Bike',
     accent: '#15803D',
@@ -655,7 +655,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   aktar: {
     key: 'aktar',
-    label: 'Aktar & Baharatçı',
+    label: 'Aktar ve Baharatçı',
     emoji: '🌿',
     iconName: 'Leaf',
     accent: '#15803D',
@@ -667,7 +667,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   playstation_cafe: {
     key: 'playstation_cafe',
-    label: 'Playstation & Konsol Salonu',
+    label: 'Playstation ve Konsol Salonu',
     emoji: '🎮',
     iconName: 'Gamepad2',
     accent: '#3B82F6',
@@ -679,7 +679,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   internet_cafe: {
     key: 'internet_cafe',
-    label: 'İnternet Cafe & E-Spor',
+    label: 'İnternet Cafe ve E-Spor',
     emoji: '🖥️',
     iconName: 'Monitor',
     accent: '#06B6D4',
@@ -691,7 +691,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   parti_evi: {
     key: 'parti_evi',
-    label: 'Parti Evi & Oyun / Etkinlik',
+    label: 'Parti Evi ve Oyun / Etkinlik',
     emoji: '🎈',
     iconName: 'Sparkles',
     accent: '#F43F5E',
@@ -703,7 +703,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   oto_ekspertiz: {
     key: 'oto_ekspertiz',
-    label: 'Oto Ekspertiz & Dyno Test',
+    label: 'Oto Ekspertiz ve Dyno Test',
     emoji: '🔍',
     iconName: 'Car',
     accent: '#F97316',
@@ -715,7 +715,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   pilates_studio: {
     key: 'pilates_studio',
-    label: 'Reformer Pilates & Yoga',
+    label: 'Reformer Pilates ve Yoga',
     emoji: '🧘',
     iconName: 'Activity',
     accent: '#8B5CF6',
@@ -727,7 +727,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   kitap_kafe: {
     key: 'kitap_kafe',
-    label: 'Kitap Kafe & Çalışma Alanı',
+    label: 'Kitap Kafe ve Çalışma Alanı',
     emoji: '📖',
     iconName: 'BookOpen',
     accent: '#D97706',
@@ -739,7 +739,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   tattoo_studio: {
     key: 'tattoo_studio',
-    label: 'Dövme & Piercing Stüdyosu',
+    label: 'Dövme ve Piercing Stüdyosu',
     emoji: '✒️',
     iconName: 'Edit3',
     accent: '#64748B',
@@ -751,7 +751,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   dietitian: {
     key: 'dietitian',
-    label: 'Diyetisyen & Beslenme Kliniği',
+    label: 'Diyetisyen ve Beslenme Kliniği',
     emoji: '🥗',
     iconName: 'HeartPulse',
     accent: '#10B981',
@@ -763,7 +763,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   kargo_subesi: {
     key: 'kargo_subesi',
-    label: 'Kargo Şubesi & Dağıtım',
+    label: 'Kargo Şubesi ve Dağıtım',
     emoji: '📦',
     iconName: 'Package',
     accent: '#EA580C',
@@ -775,7 +775,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   nail_art: {
     key: 'nail_art',
-    label: 'Nail Art & Protez Tırnak Butiği',
+    label: 'Nail Art ve Protez Tırnak Butiği',
     emoji: '💅',
     iconName: 'Sparkles',
     accent: '#F43F5E',
@@ -787,7 +787,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   guzellik_merkezi: {
     key: 'guzellik_merkezi',
-    label: 'Güzellik Merkezi & Lazer Epilasyon',
+    label: 'Güzellik Merkezi ve Lazer Epilasyon',
     emoji: '💆',
     iconName: 'Sparkles',
     accent: '#EC4899',
@@ -799,7 +799,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   surucu_kursu: {
     key: 'surucu_kursu',
-    label: 'Sürücü Kursu & Ehliyet',
+    label: 'Sürücü Kursu ve Ehliyet',
     emoji: '🚗',
     iconName: 'Car',
     accent: '#0284C7',
@@ -811,7 +811,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   dil_kursu: {
     key: 'dil_kursu',
-    label: 'Yabancı Dil Kursu & Akademi',
+    label: 'Yabancı Dil Kursu ve Akademi',
     emoji: '🌐',
     iconName: 'Languages',
     accent: '#6366F1',
@@ -823,7 +823,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   etut_merkezi: {
     key: 'etut_merkezi',
-    label: 'Etüt Merkezi, YKS & LGS Kursu',
+    label: 'Etüt Merkezi, YKS ve LGS Kursu',
     emoji: '🎓',
     iconName: 'GraduationCap',
     accent: '#4F46E5',
@@ -835,7 +835,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   corbaci: {
     key: 'corbaci',
-    label: 'Çorbacı & Gece Lezzetleri',
+    label: 'Çorbacı ve Gece Lezzetleri',
     emoji: '🥣',
     iconName: 'Soup',
     accent: '#DC2626',
@@ -847,7 +847,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   bufe_tost: {
     key: 'bufe_tost',
-    label: 'Büfe, Tost & Sandviç / Kumru',
+    label: 'Büfe, Tost ve Sandviç / Kumru',
     emoji: '🥪',
     iconName: 'Utensils',
     accent: '#D97706',
@@ -859,7 +859,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   kahvalti_salonu: {
     key: 'kahvalti_salonu',
-    label: 'Kahvaltı Salonu & Serpme Kahvaltı',
+    label: 'Kahvaltı Salonu ve Serpme Kahvaltı',
     emoji: '🍳',
     iconName: 'UtensilsCrossed',
     accent: '#EAB308',
@@ -871,7 +871,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   bubble_tea: {
     key: 'bubble_tea',
-    label: 'Bubble Tea, Smoothie & Meyve Suyu',
+    label: 'Bubble Tea, Smoothie ve Meyve Suyu',
     emoji: '🧋',
     iconName: 'Coffee',
     accent: '#06B6D4',
@@ -883,7 +883,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   psikolog: {
     key: 'psikolog',
-    label: 'Psikolog & Aile Danışmanlık',
+    label: 'Psikolog ve Aile Danışmanlık',
     emoji: '🧠',
     iconName: 'HeartPulse',
     accent: '#14B8A6',
@@ -895,7 +895,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   noter: {
     key: 'noter',
-    label: 'Noter & Resmi Onay Dairesi',
+    label: 'Noter ve Resmi Onay Dairesi',
     emoji: '📜',
     iconName: 'FileText',
     accent: '#475569',
@@ -907,7 +907,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   mali_musavir: {
     key: 'mali_musavir',
-    label: 'Mali Müşavir & Muhasebe Bürosu',
+    label: 'Mali Müşavir ve Muhasebe Bürosu',
     emoji: '💼',
     iconName: 'Briefcase',
     accent: '#334155',
@@ -919,7 +919,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   motosiklet_servis: {
     key: 'motosiklet_servis',
-    label: 'Motosiklet Servisi & Ekipman',
+    label: 'Motosiklet Servisi ve Ekipman',
     emoji: '🏍️',
     iconName: 'Bike',
     accent: '#DC2626',
@@ -931,7 +931,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   oto_tuning: {
     key: 'oto_tuning',
-    label: 'Oto Cam Filmi, PPF & Ses Sistemleri',
+    label: 'Oto Cam Filmi, PPF ve Ses Sistemleri',
     emoji: '🎛️',
     iconName: 'Wrench',
     accent: '#8B5CF6',
@@ -943,7 +943,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   outdoor_kamp: {
     key: 'outdoor_kamp',
-    label: 'Kamp, Balıkçılık & Outdoor',
+    label: 'Kamp, Balıkçılık ve Outdoor',
     emoji: '🏕️',
     iconName: 'Compass',
     accent: '#15803D',
@@ -955,7 +955,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   muzik_kursu: {
     key: 'muzik_kursu',
-    label: 'Müzik Kursu & Enstrüman Satışı',
+    label: 'Müzik Kursu ve Enstrüman Satışı',
     emoji: '🎸',
     iconName: 'Music',
     accent: '#D97706',
@@ -967,7 +967,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   antika_vintage: {
     key: 'antika_vintage',
-    label: 'Antika, Vintage & Plak Dükkanı',
+    label: 'Antika, Vintage ve Plak Dükkanı',
     emoji: '🏺',
     iconName: 'Sparkles',
     accent: '#78350F',
@@ -979,7 +979,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   tobacco_shop: {
     key: 'tobacco_shop',
-    label: 'Tobacco Shop & Nargile / Puro',
+    label: 'Tobacco Shop ve Nargile / Puro',
     emoji: '🚬',
     iconName: 'Flame',
     accent: '#713F12',
@@ -991,7 +991,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   mimarlik_ofisi: {
     key: 'mimarlik_ofisi',
-    label: 'Mimarlık & İç Mimarlık Tasarım',
+    label: 'Mimarlık ve İç Mimarlık Tasarım',
     emoji: '🏛️',
     iconName: 'Building',
     accent: '#0F766E',
@@ -1003,7 +1003,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   medikal_ortopedi: {
     key: 'medikal_ortopedi',
-    label: 'Medikal & Ortopedi / Hasta Bakım',
+    label: 'Medikal ve Ortopedi / Hasta Bakım',
     emoji: '🏥',
     iconName: 'Cross',
     accent: '#0D9488',
@@ -1027,7 +1027,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   pub_meyhane: {
     key: 'pub_meyhane',
-    label: 'Pub, Meyhane & Bira Evi / Gastro',
+    label: 'Pub, Meyhane ve Bira Evi / Gastro',
     emoji: '🍺',
     iconName: 'Beer',
     accent: '#B45309',
@@ -1039,7 +1039,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   waffle_cikolata: {
     key: 'waffle_cikolata',
-    label: 'Waffle & Butik Çikolata Atölyesi',
+    label: 'Waffle ve Butik Çikolata Atölyesi',
     emoji: '🍫',
     iconName: 'Cookie',
     accent: '#78350F',
@@ -1051,7 +1051,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   corporate_office: {
     key: 'corporate_office',
-    label: 'Kurumsal Şirket, Ofis & Genel Müdürlük',
+    label: 'Kurumsal Şirket, Ofis ve Genel Müdürlük',
     emoji: '🏢',
     iconName: 'Building2',
     accent: '#1E293B',
@@ -1063,7 +1063,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   medical_clinic: {
     key: 'medical_clinic',
-    label: 'Doktor, Poliklinik & Özel Muayenehane',
+    label: 'Doktor, Poliklinik ve Özel Muayenehane',
     emoji: '🩺',
     iconName: 'Stethoscope',
     accent: '#0284C7',
@@ -1075,7 +1075,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   consulting_agency: {
     key: 'consulting_agency',
-    label: 'Danışmanlık & Kurumsal Hizmetler',
+    label: 'Danışmanlık ve Kurumsal Hizmetler',
     emoji: '💼',
     iconName: 'Briefcase',
     accent: '#6366F1',
@@ -1087,7 +1087,7 @@ export const RADAR_CATEGORIES: Record<string, RadarCategoryMeta> = {
   },
   other_commercial: {
     key: 'other_commercial',
-    label: 'Diğer Ticari İşletmeler & Ofisler',
+    label: 'Diğer Ticari İşletmeler ve Ofisler',
     emoji: '🏬',
     iconName: 'Store',
     accent: '#64748B',
@@ -1108,7 +1108,7 @@ export const QUICK_LOCATION_PRESETS: QuickLocationPreset[] = [
     lat: 40.9875,
     lng: 29.0289,
     zoom: 15,
-    description: 'Yoğun yaya trafiği, genç & yaratıcı kitle',
+    description: 'Yoğun yaya trafiği, genç ve yaratıcı kitle',
   },
   {
     id: 'ist-besiktas-carsi',
@@ -1190,7 +1190,7 @@ export interface LocationSearchResult {
   isDistrictWide?: boolean;
 }
 
-// Popular Turkish District Index with District-Wide and Neighborhood precision across Turkey (81 Provinces & Key Hubs)
+// Popular Turkish District Index with District-Wide and Neighborhood precision across Turkey (81 Provinces ve Key Hubs)
 export const TURKEY_POPULAR_DISTRICTS: LocationSearchResult[] = [
   // =========================================================================
   // 1. ADANA (TÜM İLÇE VE ANA TİCARİ ARTERLER)
@@ -1227,7 +1227,7 @@ export const TURKEY_POPULAR_DISTRICTS: LocationSearchResult[] = [
   { id: 'ada-karaisali-all', name: 'Adana, Karaisalı — Merkez / Varda Köprüsü Yolu', lat: 37.2589, lng: 35.0612, city: 'Adana', district: 'Karaisalı', isDistrictWide: true },
 
   // =========================================================================
-  // 2. MERSİN & DOĞU AKDENİZ
+  // 2. MERSİN ve DOĞU AKDENİZ
   // =========================================================================
   { id: 'mer-yenisehir-all', name: 'Mersin, Yenişehir — Pozcu / Kushimoto / Marina / Göçmen', lat: 36.7912, lng: 34.5912, city: 'Mersin', district: 'Yenişehir', isDistrictWide: true },
   { id: 'mer-mezitli-all', name: 'Mersin, Mezitli — Sahil / Viranşehir / Soli', lat: 36.7512, lng: 34.5212, city: 'Mersin', district: 'Mezitli', isDistrictWide: true },
@@ -1253,7 +1253,7 @@ export const TURKEY_POPULAR_DISTRICTS: LocationSearchResult[] = [
   { id: 'kil-merkez-all', name: 'Kilis, Merkez — Cumhuriyet Meydanı / Çarşı', lat: 36.7167, lng: 37.1167, city: 'Kilis', district: 'Merkez', isDistrictWide: true },
 
   // =========================================================================
-  // 3. İSTANBUL (ANADOLU & AVRUPA)
+  // 3. İSTANBUL (ANADOLU ve AVRUPA)
   // =========================================================================
   { id: 'ist-kadikoy-all', name: 'İstanbul, Kadıköy — Tüm İlçe Geneli (Geniş Radar)', lat: 40.9912, lng: 29.0435, city: 'İstanbul', district: 'Kadıköy', isDistrictWide: true },
   { id: 'ist-kadikoy-moda', name: 'İstanbul, Kadıköy — Moda / Caferağa', lat: 40.9875, lng: 29.0289, city: 'İstanbul', district: 'Kadıköy' },
@@ -1261,7 +1261,7 @@ export const TURKEY_POPULAR_DISTRICTS: LocationSearchResult[] = [
   { id: 'ist-kadikoy-fikirtepe', name: 'İstanbul, Kadıköy — Fikirtepe / Hasanpaşa / Söğütlüçeşme', lat: 40.9995, lng: 29.0489, city: 'İstanbul', district: 'Kadıköy' },
 
   { id: 'ist-maltepe-all', name: 'İstanbul, Maltepe — Tüm İlçe Geneli (Geniş Radar)', lat: 40.9333, lng: 29.1333, city: 'İstanbul', district: 'Maltepe', isDistrictWide: true },
-  { id: 'ist-maltepe-bagdat', name: 'İstanbul, Maltepe — Bağdat Cad. / Sahil & Yalı', lat: 40.9231, lng: 29.1305, city: 'İstanbul', district: 'Maltepe' },
+  { id: 'ist-maltepe-bagdat', name: 'İstanbul, Maltepe — Bağdat Cad. / Sahil ve Yalı', lat: 40.9231, lng: 29.1305, city: 'İstanbul', district: 'Maltepe' },
   { id: 'ist-maltepe-cevizli', name: 'İstanbul, Maltepe — Cevizli Mah. / Tugay Yolu', lat: 40.9198, lng: 29.1523, city: 'İstanbul', district: 'Maltepe' },
   { id: 'ist-maltepe-kucukyali', name: 'İstanbul, Maltepe — Küçükyalı / Altıntepe', lat: 40.9482, lng: 29.1121, city: 'İstanbul', district: 'Maltepe' },
   { id: 'ist-maltepe-zumrutevler', name: 'İstanbul, Maltepe — Zümrütevler / Başıbüyük', lat: 40.9412, lng: 29.1512, city: 'İstanbul', district: 'Maltepe' },
@@ -1339,7 +1339,7 @@ export const TURKEY_POPULAR_DISTRICTS: LocationSearchResult[] = [
   { id: 'ank-pursaklar-all', name: 'Ankara, Pursaklar — Merkez / Saray', lat: 40.0389, lng: 32.8989, city: 'Ankara', district: 'Pursaklar', isDistrictWide: true },
 
   // =========================================================================
-  // 5. İZMİR & EGE
+  // 5. İZMİR ve EGE
   // =========================================================================
   { id: 'izm-karsiyaka-all', name: 'İzmir, Karşıyaka — Tüm İlçe Geneli (Geniş Radar)', lat: 38.4593, lng: 27.1124, city: 'İzmir', district: 'Karşıyaka', isDistrictWide: true },
   { id: 'izm-karsiyaka-bostanli', name: 'İzmir, Karşıyaka — Bostanlı / Çarşı / Mavişehir', lat: 38.4593, lng: 27.1012, city: 'İzmir', district: 'Karşıyaka' },
@@ -1369,7 +1369,7 @@ export const TURKEY_POPULAR_DISTRICTS: LocationSearchResult[] = [
   { id: 'den-merkezefendi-all', name: 'Denizli, Merkezefendi — Sırakapılar / Adalet / Servergazi', lat: 37.7812, lng: 29.0612, city: 'Denizli', district: 'Merkezefendi', isDistrictWide: true },
 
   // =========================================================================
-  // 6. BURSA & GÜNEY MARMARA
+  // 6. BURSA ve GÜNEY MARMARA
   // =========================================================================
   { id: 'bur-nilufer-all', name: 'Bursa, Nilüfer — Tüm İlçe Geneli (Geniş Radar)', lat: 40.2198, lng: 28.9189, city: 'Bursa', district: 'Nilüfer', isDistrictWide: true },
   { id: 'bur-nilufer-fsm', name: 'Bursa, Nilüfer — FSM Bulvarı / Özlüce / Balat / Görükle', lat: 40.2189, lng: 28.9712, city: 'Bursa', district: 'Nilüfer' },
@@ -1384,7 +1384,7 @@ export const TURKEY_POPULAR_DISTRICTS: LocationSearchResult[] = [
   { id: 'can-merkez-all', name: 'Çanakkale, Merkez — Kordon / Aynalı Çarşı / Kepez', lat: 40.1512, lng: 26.4012, city: 'Çanakkale', district: 'Merkez', isDistrictWide: true },
 
   // =========================================================================
-  // 7. ANTALYA & AKDENİZ
+  // 7. ANTALYA ve AKDENİZ
   // =========================================================================
   { id: 'ant-muratpasa-all', name: 'Antalya, Muratpaşa — Lara / Şirinyalı / Işıklar / Terracity', lat: 36.8584, lng: 30.7588, city: 'Antalya', district: 'Muratpaşa', isDistrictWide: true },
   { id: 'ant-konyaalti-all', name: 'Antalya, Konyaaltı — Liman / Sahil / Toros / Uncalı', lat: 36.8341, lng: 30.6012, city: 'Antalya', district: 'Konyaaltı', isDistrictWide: true },
@@ -1394,7 +1394,7 @@ export const TURKEY_POPULAR_DISTRICTS: LocationSearchResult[] = [
   { id: 'ant-kas-all', name: 'Antalya, Kaş — Merkez / Kalkan / Çukurbağ', lat: 36.2000, lng: 29.6333, city: 'Antalya', district: 'Kaş', isDistrictWide: true },
 
   // =========================================================================
-  // 8. İÇ ANADOLU, DOĞU, GÜNEYDOĞU, KARADENİZ & TÜM 81 İL ARŞİVİ
+  // 8. İÇ ANADOLU, DOĞU, GÜNEYDOĞU, KARADENİZ ve TÜM 81 İL ARŞİVİ
   // =========================================================================
   // KONYA
   { id: 'kon-selcuklu-all', name: 'Konya, Selçuklu — Bosna Hersek / Nalçacı / Real / Kent Plaza', lat: 37.8912, lng: 32.4812, city: 'Konya', district: 'Selçuklu', isDistrictWide: true },
@@ -1439,7 +1439,7 @@ export const TURKEY_POPULAR_DISTRICTS: LocationSearchResult[] = [
   { id: 'kas-merkez-all', name: 'Kastamonu, Merkez — Nasrullah Meydanı / Kastamall AVM / Barutçuoğlu', lat: 41.3789, lng: 33.7789, city: 'Kastamonu', district: 'Merkez', isDistrictWide: true },
   { id: 'sin-merkez-all', name: 'Sinop, Merkez — Sakarya Cad. / Tarihi Cezaevi Çevresi / İskele', lat: 42.0256, lng: 35.1512, city: 'Sinop', district: 'Merkez', isDistrictWide: true },
 
-  // ORTA & DOĞU KARADENİZ (SAMSUN, ORDU, GİRESUN, TRABZON, RİZE, ARTVİN, AMASYA, ÇORUM, TOKAT, GÜMÜŞHANE, BAYBURT)
+  // ORTA ve DOĞU KARADENİZ (SAMSUN, ORDU, GİRESUN, TRABZON, RİZE, ARTVİN, AMASYA, ÇORUM, TOKAT, GÜMÜŞHANE, BAYBURT)
   { id: 'sam-atakum-all', name: 'Samsun, Atakum — Sahil Kordon / Türkiş / Ömürevleri / Körfez / CityMall', lat: 41.3212, lng: 36.2712, city: 'Samsun', district: 'Atakum', isDistrictWide: true },
   { id: 'sam-ilkadim-all', name: 'Samsun, İlkadım — Çiftlik Cad. (İstiklal) / Cumhuriyet Meydanı / Saathane', lat: 41.2812, lng: 36.3312, city: 'Samsun', district: 'İlkadım', isDistrictWide: true },
   { id: 'sam-canik-all', name: 'Samsun, Canik — Piazza AVM / Doğu Park / Lovelet', lat: 41.2789, lng: 36.3689, city: 'Samsun', district: 'Canik', isDistrictWide: true },
@@ -1497,7 +1497,7 @@ export const TURKEY_POPULAR_DISTRICTS: LocationSearchResult[] = [
   { id: 'sir-cizre-all', name: 'Şırnak, Cizre — Nusaybin Cad. / Dicle Sahili / Çarşı', lat: 37.3289, lng: 42.1889, city: 'Şırnak', district: 'Cizre', isDistrictWide: true },
   { id: 'sir-silopi-all', name: 'Şırnak, Silopi — İpekyolu / Çarşı / Habur Transit Hattı', lat: 37.2489, lng: 42.4712, city: 'Şırnak', district: 'Silopi', isDistrictWide: true },
 
-  // İÇ ANADOLU & GÖLLER BÖLGESİ (ISPARTA, BURDUR, AFYON, AKSARAY, NİĞDE, NEVŞEHİR, KIRŞEHİR, KIRIKKALE, YOZGAT, ÇANKIRI, KARAMAN)
+  // İÇ ANADOLU ve GÖLLER BÖLGESİ (ISPARTA, BURDUR, AFYON, AKSARAY, NİĞDE, NEVŞEHİR, KIRŞEHİR, KIRIKKALE, YOZGAT, ÇANKIRI, KARAMAN)
   { id: 'isp-merkez-all', name: 'Isparta, Merkez — Kafeler Cad. / Iyaşpark AVM / Mimar Sinan / SDÜ Doğu Kampüs', lat: 37.7689, lng: 30.5589, city: 'Isparta', district: 'Merkez', isDistrictWide: true },
   { id: 'bur-burdur-all', name: 'Burdur, Merkez — Gazi Cad. / Cumhuriyet Meydanı / İstasyon Cad.', lat: 37.7203, lng: 30.2858, city: 'Burdur', district: 'Merkez', isDistrictWide: true },
   { id: 'afy-merkez-all', name: 'Afyonkarahisar, Merkez — Park Afyon / Ambaryolu / Yeşilyol / Anıtpark', lat: 38.7589, lng: 30.5389, city: 'Afyonkarahisar', district: 'Merkez', isDistrictWide: true },
@@ -1510,7 +1510,7 @@ export const TURKEY_POPULAR_DISTRICTS: LocationSearchResult[] = [
   { id: 'can-cankiri-all', name: 'Çankırı, Merkez — Atatürk Bulvarı / Çarşı / Anıt Alanı', lat: 40.6014, lng: 33.6133, city: 'Çankırı', district: 'Merkez', isDistrictWide: true },
   { id: 'karam-merkez-all', name: 'Karaman, Merkez — İsmet Paşa Cad. / İstasyon Cad. / Park Karaman', lat: 37.1811, lng: 33.2150, city: 'Karaman', district: 'Merkez', isDistrictWide: true },
 
-  // EGE & MARMARA DİĞER İLLERİ (KÜTAHYA, UŞAK, BİLECİK)
+  // EGE ve MARMARA DİĞER İLLERİ (KÜTAHYA, UŞAK, BİLECİK)
   { id: 'kut-merkez-all', name: 'Kütahya, Merkez — Sevgi Yolu / Cumhuriyet Meydanı / Sera Kütahya AVM', lat: 39.4212, lng: 29.9812, city: 'Kütahya', district: 'Merkez', isDistrictWide: true },
   { id: 'usa-merkez-all', name: 'Uşak, Merkez — İsmetpaşa Cad. / Festiva AVM / Atapark / Dörtyol', lat: 38.6789, lng: 29.4089, city: 'Uşak', district: 'Merkez', isDistrictWide: true },
   { id: 'bil-merkez-all', name: 'Bilecik, Merkez — Tevfik Fikret Cad. / Cumhuriyet Meydanı / Pelitözü', lat: 40.1428, lng: 29.9792, city: 'Bilecik', district: 'Merkez', isDistrictWide: true },

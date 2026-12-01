@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildHydratedCustomFieldsFromCvDraft } from '@/features/candidates/cv/cv-form-hydrator';
 import type { CvProfileDraftResult } from '@/features/candidates/cv/cv.types';
 
-describe('CV Extraction Engine 8.0 — DOM Projection & Form Hydration Integrity', () => {
+describe('CV Extraction Engine 8.0 — DOM Projection ve Form Hydration Integrity', () => {
   it('hydrates canonical draft formValues into exact customFields without data pollution', () => {
     const mockDraft: CvProfileDraftResult = {
       formValues: {

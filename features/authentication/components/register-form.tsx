@@ -60,16 +60,16 @@ const COMPANY_TYPES = [
 ];
 
 const POPULAR_INDUSTRIES = [
-  'Gıda, Kafe & Restoran',
-  'Perakende & Mağazacılık',
-  'Hizmet, Bakım & Tadilat',
-  'Yazılım, Bilişim & Yapay Zeka',
-  'İmalat & Sanayi',
-  'Gayrimenkul & İnşaat',
-  'Sağlık & Medikal',
-  'Eğitim & Danışmanlık',
-  'Lojistik & Taşımacılık',
-  'Otomotiv & Yedek Parça',
+  'Gıda, Kafe ve Restoran',
+  'Perakende ve Mağazacılık',
+  'Hizmet, Bakım ve Tadilat',
+  'Yazılım, Bilişim ve Yapay Zeka',
+  'İmalat ve Sanayi',
+  'Gayrimenkul ve İnşaat',
+  'Sağlık ve Medikal',
+  'Eğitim ve Danışmanlık',
+  'Lojistik ve Taşımacılık',
+  'Otomotiv ve Yedek Parça',
   'Diğer Sektörler',
 ];
 
@@ -173,8 +173,84 @@ export function RegisterForm() {
     }
   }, [corpCommercial, corporateForm]);
 
+  async function checkRegistrationAvailability(payload: {
+    email: string;
+    username: string;
+    phone: string;
+    taxNumber?: string;
+  }): Promise<{
+    available: boolean;
+    conflicts: {
+      email?: string;
+      username?: string;
+      phone?: string;
+      taxNumber?: string;
+    };
+    error?: string;
+  }> {
+    try {
+      const res = await fetch('/api/auth/check-availability', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        data?: {
+          available?: boolean;
+          conflicts?: {
+            email?: string;
+            username?: string;
+            phone?: string;
+            taxNumber?: string;
+          };
+        };
+        error?: { message?: string };
+      };
+      if (!res.ok) {
+        return {
+          available: false,
+          conflicts: {},
+          error: json.error?.message || 'Kayıt bilgileri kontrol edilemedi. Lütfen tekrar deneyin.',
+        };
+      }
+      return {
+        available: Boolean(json.data?.available),
+        conflicts: json.data?.conflicts ?? {},
+      };
+    } catch {
+      return {
+        available: false,
+        conflicts: {},
+        error: 'Sunucuya bağlanılamadı. Lütfen internet bağlantınızı kontrol edip tekrar deneyin.',
+      };
+    }
+  }
+
   async function onIndividualSubmit(values: RegisterSchema) {
     setSubmitting(true);
+
+    const availability = await checkRegistrationAvailability({
+      email: values.email,
+      username: values.username,
+      phone: values.phone,
+    });
+    if (!availability.available) {
+      setSubmitting(false);
+      if (availability.error) {
+        toast.error(availability.error);
+        return;
+      }
+      const { conflicts } = availability;
+      if (conflicts.email) individualForm.setError('email', { message: conflicts.email });
+      if (conflicts.username) individualForm.setError('username', { message: conflicts.username });
+      if (conflicts.phone) individualForm.setError('phone', { message: conflicts.phone });
+      toast.error(
+        conflicts.email || conflicts.phone || conflicts.username || 'Bu bilgilerle zaten bir üyelik mevcut.',
+      );
+      return;
+    }
+
     const displayName = `${values.firstName} ${values.lastName}`.trim();
     const { error, needsVerification } = await signUp({
       email: values.email,
@@ -204,7 +280,7 @@ export function RegisterForm() {
 
     if (needsVerification) {
       toast.info('Doğrulama bağlantısı e-posta adresinize gönderildi.');
-      router.push(AUTH_ROUTES.verifyEmail);
+      router.push(`${AUTH_ROUTES.verifyEmail}?email=${encodeURIComponent(values.email.trim())}`);
       return;
     }
 
@@ -214,6 +290,34 @@ export function RegisterForm() {
 
   async function onCorporateSubmit(values: CorporateRegisterSchema) {
     setSubmitting(true);
+
+    const availability = await checkRegistrationAvailability({
+      email: values.email,
+      username: values.username,
+      phone: values.phone,
+      taxNumber: values.taxNumber,
+    });
+    if (!availability.available) {
+      setSubmitting(false);
+      if (availability.error) {
+        toast.error(availability.error);
+        return;
+      }
+      const { conflicts } = availability;
+      if (conflicts.email) corporateForm.setError('email', { message: conflicts.email });
+      if (conflicts.username) corporateForm.setError('username', { message: conflicts.username });
+      if (conflicts.phone) corporateForm.setError('phone', { message: conflicts.phone });
+      if (conflicts.taxNumber) corporateForm.setError('taxNumber', { message: conflicts.taxNumber });
+      toast.error(
+        conflicts.email
+          || conflicts.phone
+          || conflicts.username
+          || conflicts.taxNumber
+          || 'Bu bilgilerle zaten bir üyelik mevcut.',
+      );
+      return;
+    }
+
     const displayName = `${values.firstName} ${values.lastName}`.trim();
     const { error, needsVerification, user: createdUser } = await signUp({
       email: values.email,
@@ -251,7 +355,7 @@ export function RegisterForm() {
 
     if (needsVerification) {
       toast.info('Kurumsal doğrulama bağlantısı e-posta adresinize gönderildi.');
-      router.push(AUTH_ROUTES.verifyEmail);
+      router.push(`${AUTH_ROUTES.verifyEmail}?email=${encodeURIComponent(values.email.trim())}`);
       return;
     }
 
@@ -323,7 +427,7 @@ export function RegisterForm() {
                   <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6366F1]" />
                   <div className="min-w-0">
                     <p className="font-semibold leading-tight text-[#0B1220] dark:text-foreground text-xs">
-                      Dükkan & İşletme Devri
+                      Dükkan ve İşletme Devri
                     </p>
                     <p className="mt-0.5 leading-snug text-[#64748B] text-[11px]">
                       Kafe, restoran veya atölyenizi kolayca devredin.
@@ -347,7 +451,7 @@ export function RegisterForm() {
                   <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6366F1]" />
                   <div className="min-w-0">
                     <p className="font-semibold leading-tight text-[#0B1220] dark:text-foreground text-xs">
-                      Usta & Kariyer Profili
+                      Usta ve Kariyer Profili
                     </p>
                     <p className="mt-0.5 leading-snug text-[#64748B] text-[11px]">
                       Hizmet veren veya iş arayan profilinizi oluşturun.
@@ -425,7 +529,7 @@ export function RegisterForm() {
                   <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#10B981]" />
                   <div className="min-w-0">
                     <p className="font-semibold leading-tight text-[#0B1220] dark:text-foreground text-xs">
-                      Franchise & Bayilik Verme
+                      Franchise ve Bayilik Verme
                     </p>
                     <p className="mt-0.5 leading-snug text-[#64748B] text-[11px]">
                       Yeni şubeler açın, bayilik şartı ve konseptinizi duyurun.
@@ -437,7 +541,7 @@ export function RegisterForm() {
                   <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#10B981]" />
                   <div className="min-w-0">
                     <p className="font-semibold leading-tight text-[#0B1220] dark:text-foreground text-xs">
-                      Resmi İşe Alım & İstihdam
+                      Resmi İşe Alım ve İstihdam
                     </p>
                     <p className="mt-0.5 leading-snug text-[#64748B] text-[11px]">
                       Şirketiniz adına resmi kariyer ilanları yayınlayın.
@@ -449,7 +553,7 @@ export function RegisterForm() {
                   <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#10B981]" />
                   <div className="min-w-0">
                     <p className="font-semibold leading-tight text-[#0B1220] dark:text-foreground text-xs">
-                      Şirket Hissesi & Şube Yönetimi
+                      Şirket Hissesi ve Şube Yönetimi
                     </p>
                     <p className="mt-0.5 leading-snug text-[#64748B] text-[11px]">
                       Kurumsal şirket devirleri ve vitrin yönetin.
@@ -725,7 +829,7 @@ export function RegisterForm() {
                           className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded-[3px] border-slate-300 dark:border-zinc-700 data-[state=checked]:bg-indigo-600 data-[state=checked]:border-indigo-600 transition-colors"
                         />
                         <span className="text-[11px] leading-tight text-slate-500 dark:text-zinc-400 group-hover:text-slate-700 dark:group-hover:text-zinc-300 transition-colors">
-                          Yeni iş fırsatları ve bültenler için ticari elektronik ileti (e-posta & SMS) kabul ediyorum.{' '}
+                          Yeni iş fırsatları ve bültenler için ticari elektronik ileti (e-posta ve SMS) kabul ediyorum.{' '}
                           <span className="text-[10px] text-slate-400 font-normal">(İsteğe bağlı)</span>
                         </span>
                       </label>
@@ -895,7 +999,7 @@ export function RegisterForm() {
                     <div className="flex items-center gap-1.5 pb-1 border-b border-slate-100 dark:border-zinc-800">
                       <User className="w-3.5 h-3.5 text-slate-700 dark:text-zinc-300" />
                       <span className="text-[11px] font-bold uppercase tracking-wider text-slate-800 dark:text-zinc-200">
-                        Şirket Yetkilisi & Giriş
+                        Şirket Yetkilisi ve Giriş
                       </span>
                     </div>
 
@@ -1059,7 +1163,7 @@ export function RegisterForm() {
                           className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded-[3px] border-slate-300 dark:border-zinc-700 data-[state=checked]:bg-emerald-600 data-[state=checked]:border-emerald-600 transition-colors"
                         />
                         <span className="text-[11px] leading-tight text-slate-500 dark:text-zinc-400 group-hover:text-slate-700 dark:group-hover:text-zinc-300 transition-colors">
-                          Şirketimiz adına yeni iş fırsatları, franchise talepleri ve duyurular için ticari elektronik ileti (e-posta & SMS) kabul ediyorum.{' '}
+                          Şirketimiz adına yeni iş fırsatları, franchise talepleri ve duyurular için ticari elektronik ileti (e-posta ve SMS) kabul ediyorum.{' '}
                           <span className="text-[10px] text-slate-400 font-normal">(İsteğe bağlı)</span>
                         </span>
                       </label>

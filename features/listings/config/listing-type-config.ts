@@ -970,7 +970,7 @@ export const FRANCHISE_GIVE_FIELD_SCHEMA: ListingFieldSchema = {
     { key: 'logisticsSupport', label: 'Tedarik ve Lojistik Desteği', type: 'boolean' },
     { key: 'exclusiveTerritory', label: 'Bölge Koruması', type: 'boolean' },
 
-    // Step 3: Lokasyon, Hukuki & Operasyonel Şartlar
+    // Step 3: Lokasyon, Hukuki ve Operasyonel Şartlar
     {
       key: 'trademarkStatus',
       label: 'Marka Tescil Durumu (TürkPatent)',
@@ -979,7 +979,7 @@ export const FRANCHISE_GIVE_FIELD_SCHEMA: ListingFieldSchema = {
     },
     {
       key: 'contractProvided',
-      label: 'Franchise Sözleşmesi & Ön Bilgilendirme',
+      label: 'Franchise Sözleşmesi ve Ön Bilgilendirme',
       type: 'enum',
       options: [...FRANCHISE_CONTRACT_OPTIONS],
     },
@@ -1002,7 +1002,7 @@ export const FRANCHISE_GIVE_FIELD_SCHEMA: ListingFieldSchema = {
       options: [...FRANCHISE_CITY_OPTIONS],
     },
 
-    // Direct Contact Info (Franchise & Bayilik)
+    // Direct Contact Info (Franchise ve Bayilik)
     { key: 'contactPhone', label: 'Yetkili İletişim Telefonu', type: 'string', required: false, max: 30 },
     { key: 'contactName', label: 'Yetkili Kişi / Franchise Departmanı', type: 'string', required: false, max: 100 },
 
@@ -1394,7 +1394,7 @@ export const GENERAL_LISTING_FIELD_SCHEMA: ListingFieldSchema = {
   ],
 };
 
-/** Dijital & AI Çözümleri — yetenek kartları + ürün kimliği */
+/** Dijital ve AI Çözümleri — yetenek kartları + ürün kimliği */
 export const DIGITAL_AI_FIELD_SCHEMA: ListingFieldSchema = {
   fields: [
     {
@@ -1452,11 +1452,11 @@ export const DIGITAL_AI_FIELD_SCHEMA: ListingFieldSchema = {
 export const HIZMET_CATEGORY_OPTIONS = [
   'Elektrik ve Tesisat',
   'Boya, Badana ve Tadilat',
-  'Endüstriyel Havalandırma & Mutfak Kurulumu',
-  'Aşçı, Döner & Kebap Ocakbaşı Ustası',
+  'Endüstriyel Havalandırma ve Mutfak Kurulumu',
+  'Aşçı, Döner ve Kebap Ocakbaşı Ustası',
   'Marangoz ve Mobilya Montajı',
-  'Berber, Kuaför & Güzellik Uzmanı',
-  'Oto Mekanik, Şanzıman & Ekspertiz',
+  'Berber, Kuaför ve Güzellik Uzmanı',
+  'Oto Mekanik, Şanzıman ve Ekspertiz',
   'Ev ve Ofis Temizliği',
   'Çilingir ve Kilit',
   'Nakliye ve Taşımacılık',

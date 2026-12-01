@@ -3,9 +3,9 @@ import { extractDeterministicCv } from '@/features/candidates/cv/cv-deterministi
 import { mapCvToCanonicalTaxonomy } from '@/features/candidates/cv/cv-taxonomy-mapper';
 import { buildProfileDraftFromCanonicalResult } from '@/features/candidates/cv/cv-profile-builder';
 
-describe('Universal CV Extraction Golden Corpus (50 Diverse Archetypes & Industries)', () => {
+describe('Universal CV Extraction Golden Corpus (50 Diverse Archetypes ve Industries)', () => {
   // 1. Cloud Architect / DevOps Lead
-  it('Fixture 01: Cloud & DevOps Lead CV', () => {
+  it('Fixture 01: Cloud ve DevOps Lead CV', () => {
     const cv = `
 Burak Yılmaz
 İstanbul / Ataşehir
@@ -132,7 +132,7 @@ DİLLER: Türkçe, İngilizce, Almanca
   });
 
   // 5. Head of Legal Counsel
-  it('Fixture 05: Head of Legal & Corporate Compliance CV', () => {
+  it('Fixture 05: Head of Legal ve Corporate Compliance CV', () => {
     const cv = `
 Av. Deniz Aslan
 İstanbul / Beşiktaş
@@ -160,7 +160,7 @@ DİLLER: İngilizce
   });
 
   // 6. International Fleet Operations Director
-  it('Fixture 06: Logistics & Fleet Operations Director CV', () => {
+  it('Fixture 06: Logistics ve Fleet Operations Director CV', () => {
     const cv = `
 Hakan Şahin
 Kocaeli / Gebze
@@ -185,8 +185,8 @@ BELGELER: ÜDY 3, ODY 3, ADR
     expect(draft.formValues.city).toBe('Kocaeli');
   });
 
-  // 7. Full Stack Python & React Developer
-  it('Fixture 07: Full Stack Python & React Developer CV', () => {
+  // 7. Full Stack Python ve React Developer
+  it('Fixture 07: Full Stack Python ve React Developer CV', () => {
     const cv = `
 Kerem Aydın
 Trabzon / Ortahisar
@@ -291,7 +291,7 @@ DİLLER: İngilizce, Rusça, Almanca
     expect(draft.formValues.languages).toContain('Rusça');
   });
 
-  // 11. Industrial & Lean Manufacturing Engineer
+  // 11. Industrial ve Lean Manufacturing Engineer
   it('Fixture 11: Industrial Manufacturing Engineer CV', () => {
     const cv = `
 Selin Arslan
@@ -366,7 +366,7 @@ ARAÇLAR: Selenium, Cypress, Postman, JMeter, Jenkins, Git
     expect(draft.formValues.tools).toContain('Cypress');
   });
 
-  // 14. iOS & Flutter Mobile Lead
+  // 14. iOS ve Flutter Mobile Lead
   it('Fixture 14: Mobile Application Developer CV', () => {
     const cv = `
 Mert Saygın
@@ -465,8 +465,8 @@ EĞİTİM
     expect(draft.formValues.sector).toBe('Sağlık');
   });
 
-  // 18. E-commerce SEO & Growth Manager
-  it('Fixture 18: Digital Growth & SEO Specialist CV', () => {
+  // 18. E-commerce SEO ve Growth Manager
+  it('Fixture 18: Digital Growth ve SEO Specialist CV', () => {
     const cv = `
 Onur Can
 İstanbul / Kadıköy
@@ -668,8 +668,8 @@ YETKİNLİKLER: Revit, AutoCAD, 3ds Max, Lumion, Photoshop
     expect(draft.formValues.tools).toContain('Revit');
   });
 
-  // 25. Cyber Security Penetration Tester & Red Team Lead
-  it('Fixture 25: Penetration Tester & Security Researcher CV', () => {
+  // 25. Cyber Security Penetration Tester ve Red Team Lead
+  it('Fixture 25: Penetration Tester ve Security Researcher CV', () => {
     const cv = `
 Taha Demir
 Ankara / Çankaya
@@ -746,8 +746,8 @@ Bilkent Üniversitesi - İngiliz Dili ve Edebiyatı (Lisans) - 2011
     expect(draft.formValues.educationHistory?.length).toBeGreaterThanOrEqual(2);
   });
 
-  // 28. Data Engineer & ETL Specialist
-  it('Fixture 28: Data Engineer & ETL Specialist CV', () => {
+  // 28. Data Engineer ve ETL Specialist
+  it('Fixture 28: Data Engineer ve ETL Specialist CV', () => {
     const cv = `
 Volkan Güler
 İstanbul / Sarıyer
@@ -774,7 +774,7 @@ TEKNOLOJİLER: Python, SQL, Apache Spark, Airflow, Snowflake, Kafka
   });
 
   // 29. Commercial Real Estate Appraiser
-  it('Fixture 29: Real Estate Consultant & Appraiser CV', () => {
+  it('Fixture 29: Real Estate Consultant ve Appraiser CV', () => {
     const cv = `
 Metin Tuncer
 İzmir / Karşıyaka
@@ -798,8 +798,8 @@ BELGELER: SPK Gayrimenkul Değerleme Lisansı
     expect(draft.formValues.sector).toBe('İnşaat / Gayrimenkul');
   });
 
-  // 30. Executive Assistant & Office Manager
-  it('Fixture 30: Executive Assistant & Office Manager CV', () => {
+  // 30. Executive Assistant ve Office Manager
+  it('Fixture 30: Executive Assistant ve Office Manager CV', () => {
     const cv = `
 Nazlı Erdem
 İstanbul / Şişli
@@ -847,8 +847,8 @@ Ondokuz Mayıs Üniversitesi - Biyomedikal Cihaz Teknolojisi (Ön Lisans) - 2017
     expect(draft.formValues.sector).toBe('Sağlık');
   });
 
-  // 32. Supply Chain & SAP MM/SD Procurement Specialist
-  it('Fixture 32: Procurement & Supply Chain Specialist CV', () => {
+  // 32. Supply Chain ve SAP MM/SD Procurement Specialist
+  it('Fixture 32: Procurement ve Supply Chain Specialist CV', () => {
     const cv = `
 Hande Vural
 Manisa / Yunusemre
@@ -899,8 +899,8 @@ TEKNOLOJİLER: PostgreSQL, Oracle, MySQL, Redis, Linux
     expect(draft.formValues.tools?.toLowerCase()).toContain('postgresql');
   });
 
-  // 34. Digital Content Creator & Copywriter
-  it('Fixture 34: Digital Copywriter & Content Creator CV', () => {
+  // 34. Digital Content Creator ve Copywriter
+  it('Fixture 34: Digital Copywriter ve Content Creator CV', () => {
     const cv = `
 Melis Yurt
 İstanbul / Beyoğlu
@@ -948,8 +948,8 @@ YETKİNLİKLER: AutoCAD, Revit MEP, Isı Kaybı Hesabı
     expect(draft.formValues.city).toBe('Antalya');
   });
 
-  // 36. Risk Management & Credit Rating Analyst
-  it('Fixture 36: Credit Risk & Financial Analyst CV', () => {
+  // 36. Risk Management ve Credit Rating Analyst
+  it('Fixture 36: Credit Risk ve Financial Analyst CV', () => {
     const cv = `
 Gözde Güler
 İstanbul / Maslak
@@ -972,7 +972,7 @@ Marmara Üniversitesi - Ekonometri (Lisans) - 2018
     expect(draft.formValues.sector).toBe('Finans / Bankacılık');
   });
 
-  // 37. Front Desk Receptionist & Guest Relations
+  // 37. Front Desk Receptionist ve Guest Relations
   it('Fixture 37: Tourism Front Desk Receptionist CV', () => {
     const cv = `
 Duygu Çetin
@@ -1022,7 +1022,7 @@ EĞİTİM
   });
 
   // 39. Cloud Security Architect
-  it('Fixture 39: Cloud Infrastructure & Security Architect CV', () => {
+  it('Fixture 39: Cloud Infrastructure ve Security Architect CV', () => {
     const cv = `
 Eray Şen
 İstanbul / Kadıköy
@@ -1047,8 +1047,8 @@ BELGELER: AWS Certified, CISSP
     expect(draft.formValues.certificates).toContain('AWS Certified');
   });
 
-  // 40. Retail Merchandiser & Buyer
-  it('Fixture 40: Retail Merchandiser & Buyer CV', () => {
+  // 40. Retail Merchandiser ve Buyer
+  it('Fixture 40: Retail Merchandiser ve Buyer CV', () => {
     const cv = `
 Banu Akın
 Bursa / Osmangazi
@@ -1070,7 +1070,7 @@ Uludağ Üniversitesi - Tekstil Mühendisliği (Lisans) - 2017
     expect(draft.formValues.sector).toMatch(/Perakende|Satış|Lojistik/i);
   });
 
-  // 41. Agricultural Engineer & Irrigation Specialist
+  // 41. Agricultural Engineer ve Irrigation Specialist
   it('Fixture 41: Agricultural Irrigation Engineer CV', () => {
     const cv = `
 Fatih Doğan
@@ -1093,8 +1093,8 @@ EĞİTİM
     expect(draft.formValues.city).toBe('Adana');
   });
 
-  // 42. Video Editor & 3D Motion Graphics Artist
-  it('Fixture 42: Video Editor & Motion Graphics Artist CV', () => {
+  // 42. Video Editor ve 3D Motion Graphics Artist
+  it('Fixture 42: Video Editor ve Motion Graphics Artist CV', () => {
     const cv = `
 Kaan Parlak
 İstanbul / Beşiktaş
@@ -1143,7 +1143,7 @@ BELGELER: ÜTEH Belgesi, B Sınıfı Ehliyet
     expect(draft.formValues.sector).toMatch(/Satış|Sağlık/i);
   });
 
-  // 44. Customer Success Specialist & Zendesk Admin
+  // 44. Customer Success Specialist ve Zendesk Admin
   it('Fixture 44: Customer Success Specialist CV', () => {
     const cv = `
 Gizem Kurt
@@ -1168,7 +1168,7 @@ ARAÇLAR: Zendesk, Jira, Hubspot, Excel
     expect(draft.formValues.sector).toMatch(/Müşteri hizmetleri|Bilişim/i);
   });
 
-  // 45. Electrical Grid & High Voltage Engineer
+  // 45. Electrical Grid ve High Voltage Engineer
   it('Fixture 45: High Voltage Electrical Maintenance Engineer CV', () => {
     const cv = `
 Halil Bozkurt
@@ -1193,7 +1193,7 @@ BELGELER: EMO Yüksek Gerilim İşletme Sorumluluğu
     expect(draft.formValues.city).toBe('Kahramanmaraş');
   });
 
-  // 46. Graphic Designer & Brand Illustrator
+  // 46. Graphic Designer ve Brand Illustrator
   it('Fixture 46: Brand Graphic Designer CV', () => {
     const cv = `
 Pelin Aksoy
@@ -1218,7 +1218,7 @@ ARAÇLAR: Illustrator, Photoshop, InDesign, Figma
     expect(draft.formValues.city).toBe('İzmir');
   });
 
-  // 47. Insurance Underwriting & Claims Specialist
+  // 47. Insurance Underwriting ve Claims Specialist
   it('Fixture 47: Insurance Underwriting Specialist CV', () => {
     const cv = `
 Barış Ertekin
@@ -1244,7 +1244,7 @@ BELGELER: SEGEM, BES
     expect(draft.formValues.certificates).toContain('SEGEM');
   });
 
-  // 48. Kindergarten & Early Childhood Teacher
+  // 48. Kindergarten ve Early Childhood Teacher
   it('Fixture 48: Kindergarten Teacher CV', () => {
     const cv = `
 Büşra Şimşek

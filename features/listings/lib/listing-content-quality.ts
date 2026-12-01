@@ -189,7 +189,7 @@ export function collapseElongatedLetters(input: string): string {
 function titleCaseWord(word: string, index: number): string {
   if (!word) return word;
 
-  // Preserve & and slash tokens mixed with letters: "fintech&ai" already split
+  // Preserve ve and slash tokens mixed with letters: "fintech&ai" already split
   const parts = word.split(/([/&+-])/);
   return parts
     .map((part) => {

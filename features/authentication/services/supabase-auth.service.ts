@@ -12,6 +12,7 @@ import { AUTH_ROUTES } from '@/features/authentication/constants/routes';
 import { resolveAuthSiteUrl } from '@/lib/site-url';
 import { isMissingRelationError } from '@/lib/persistence/supabase-payload';
 import { roleTrace } from '@/features/authorization/lib/role-trace';
+import { normalizeTurkishPhone, normalizeUsername } from '@/lib/domain/phone';
 
 /** Auth redirect origin — browser origin, never unstable custom domains. */
 export function getSiteUrl(): string {
@@ -231,6 +232,12 @@ function mapSignUpAuthErrorMessage(message: string): string {
   ) {
     return EMAIL_ALREADY_REGISTERED_MESSAGE;
   }
+  if (lower.includes('username_already_exists')) {
+    return 'Bu kullanıcı adı zaten alınmış. Lütfen farklı bir kullanıcı adı seçin.';
+  }
+  if (lower.includes('phone_already_exists')) {
+    return 'Bu telefon numarası başka bir üyelikte kayıtlı. Aynı numara ile tekrar kayıt olunamaz.';
+  }
   return message;
 }
 
@@ -244,6 +251,8 @@ export function isDuplicateEmailSignUpResponse(user: {
 export async function signUpWithEmail(supabase: SupabaseClient, input: SignUpInput) {
   const siteUrl = getSiteUrl();
   const email = normalizeAuthEmail(input.email);
+  const username = input.username ? normalizeUsername(input.username) : undefined;
+  const phone = input.phone ? normalizeTurkishPhone(input.phone) : undefined;
   const displayName =
     input.displayName?.trim()
     || `${input.firstName} ${input.lastName}`.trim();
@@ -259,8 +268,8 @@ export async function signUpWithEmail(supabase: SupabaseClient, input: SignUpInp
         display_name: displayName,
         first_name: input.firstName,
         last_name: input.lastName,
-        username: input.username,
-        phone: input.phone,
+        username,
+        phone,
         accept_terms: input.consents.acceptTerms,
         accept_kvkk: input.consents.acceptKvkk,
         accept_privacy: input.consents.acceptPrivacy,

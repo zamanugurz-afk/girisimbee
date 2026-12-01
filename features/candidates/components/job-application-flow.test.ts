@@ -73,7 +73,7 @@ describe('Job Application + Career Profile Snapshot + Messaging Integration Suit
       paymentService,
     );
 
-    // Create Employer Profile & Listing
+    // Create Employer Profile ve Listing
     await profileRepo.create(
       createProfile({
         id: employerProfileId,
@@ -851,7 +851,7 @@ describe('Job Application + Career Profile Snapshot + Messaging Integration Suit
     const fullSnapshot: CareerCardInput = {
       displayName: 'Uğur Zaman',
       desiredRole: 'Senior Full Stack Developer',
-      primarySector: 'Yazılım & Teknoloji',
+      primarySector: 'Yazılım ve Teknoloji',
       contactEmail: 'ugurzaman1907@gmail.com',
       contactPhone: '+905551112233',
       experiences: [
@@ -902,7 +902,7 @@ describe('Job Application + Career Profile Snapshot + Messaging Integration Suit
     const fullSnapshot: CareerCardInput = {
       displayName: 'Uğur Zaman',
       desiredRole: 'Senior Full Stack Developer',
-      primarySector: 'Yazılım & Teknoloji',
+      primarySector: 'Yazılım ve Teknoloji',
       experiences: [
         {
           id: 'exp-1',
@@ -933,7 +933,7 @@ describe('Job Application + Career Profile Snapshot + Messaging Integration Suit
       contactPhone: '+90 532 111 22 33',
       contactEmail: 'ugurzaman1907@gmail.com',
       desiredRole: 'Satış - Hesap Yöneticisi',
-      primarySector: 'Satış & Pazarlama',
+      primarySector: 'Satış ve Pazarlama',
       experiences: [
         {
           id: 'exp-1',
@@ -1174,7 +1174,7 @@ describe('Job Application + Career Profile Snapshot + Messaging Integration Suit
       email: 'ugurzaman1907@gmail.com',
       phone: '+90 532 111 22 33',
       role: 'Kıdemli Satış Müdürü',
-      sector: 'Satış & Pazarlama',
+      sector: 'Satış ve Pazarlama',
       experienceLevel: 'Kıdemli',
       city: 'İstanbul',
       workType: 'Tam Zamanlı',
@@ -1317,7 +1317,7 @@ describe('Job Application + Career Profile Snapshot + Messaging Integration Suit
     expect(storedApp?.profileSnapshot?.experiences?.[0].company).toBe('Eski Şirket');
   });
 
-  describe('Architectural Separation & Location Standards (Tests 1-15)', () => {
+  describe('Architectural Separation ve Location Standards (Tests 1-15)', () => {
     it('TEST 1: Master Profile creation creates a private draft record, NOT a published marketplace listing', async () => {
       const careerService = new CareerProfileService(listingRepo);
       const savedRecord = await careerService.saveProfile(
@@ -1345,7 +1345,7 @@ describe('Job Application + Career Profile Snapshot + Messaging Integration Suit
       expect(searchResult.data).toHaveLength(0);
     });
 
-    it('TEST 2 & 3: Master Profile creation requires personal info, experiences, and consent permissions, NO package selection', () => {
+    it('TEST 2 ve 3: Master Profile creation requires personal info, experiences, and consent permissions, NO package selection', () => {
       // Validating that Master Career Profile form values encapsulate personal info, skills, and consents without packageSelection
       const masterProfileValues = {
         fullName: 'Ahmet Yılmaz',
@@ -1383,7 +1383,7 @@ describe('Job Application + Career Profile Snapshot + Messaging Integration Suit
       expect(iseAliyorumPackages.some((p) => p.id === 'acil')).toBe(true);
     });
 
-    it('TEST 6 & 7: After Master Profile save, JobApplicationModal evaluates hasMasterProfile = true and does not prompt onboarding', async () => {
+    it('TEST 6 ve 7: After Master Profile save, JobApplicationModal evaluates hasMasterProfile = true and does not prompt onboarding', async () => {
       const careerService = new CareerProfileService(listingRepo);
       await careerService.saveProfile(
         candidateUserId,
@@ -1458,7 +1458,7 @@ describe('Job Application + Career Profile Snapshot + Messaging Integration Suit
       expect(applicationDraft.contactPhone).toBe('+90 555 999 8877');
     });
 
-    it('TEST 10 & 11: Application snapshot is completely immutable when Master Profile updates later', async () => {
+    it('TEST 10 ve 11: Application snapshot is completely immutable when Master Profile updates later', async () => {
       const snapshot: CareerCardInput = {
         displayName: 'Aday 1',
         desiredRole: 'Junior QA',
@@ -1493,7 +1493,7 @@ describe('Job Application + Career Profile Snapshot + Messaging Integration Suit
       expect(savedApp?.profileSnapshot?.desiredRole).toBe('Junior QA');
     });
 
-    it('TEST 12 & 13: Employer sees full snapshot with unmasked contact info while unauthorized sees Zero-PII', async () => {
+    it('TEST 12 ve 13: Employer sees full snapshot with unmasked contact info while unauthorized sees Zero-PII', async () => {
       const snapshot: CareerCardInput = {
         displayName: 'Uğur Zaman',
         contactEmail: 'ugur@girisimbee.com',
@@ -1734,7 +1734,7 @@ describe('Job Application + Career Profile Snapshot + Messaging Integration Suit
       expect(stored?.profileSnapshot?.experiences?.[0].company).toBe('Old Company');
     });
 
-    it('TEST I & J: Ilan sahibi tam aday profilini, acik telefon ("Ara") ve e-posta ("Mail At") gorebilmeli', async () => {
+    it('TEST I ve J: Ilan sahibi tam aday profilini, acik telefon ("Ara") ve e-posta ("Mail At") gorebilmeli', async () => {
       const snapshot: CareerCardInput = {
         displayName: 'Uğur Zaman',
         contactEmail: 'ugur@girisimbee.com',
@@ -1766,7 +1766,7 @@ describe('Job Application + Career Profile Snapshot + Messaging Integration Suit
       expect(mailtoLink).toBe('mailto:ugur@girisimbee.com');
     });
 
-    it('TEST K & L: Baska isveren PII gorememeli ve IDOR saldirisi basarisiz olmali', async () => {
+    it('TEST K ve L: Baska isveren PII gorememeli ve IDOR saldirisi basarisiz olmali', async () => {
       const snapshot: CareerCardInput = {
         displayName: 'Uğur Zaman',
         contactEmail: 'secret@email.com',
@@ -1819,7 +1819,7 @@ describe('Job Application + Career Profile Snapshot + Messaging Integration Suit
       expect(avrupa).toContain('Şişli');
     });
 
-    it('TEST N, O & P: Ise Aliyorum ve Is Ariyorum paket sistemini korurken Master Profile paket icermemeli', () => {
+    it('TEST N, O ve P: Ise Aliyorum ve Is Ariyorum paket sistemini korurken Master Profile paket icermemeli', () => {
       const iseAliyorumFlow = { hasPackages: true, packages: ['Standart', 'Vitrin', 'Acil'] };
       const isAriyorumFlow = { hasPackages: true, packages: ['Standart', 'Vitrin', 'Acil'] };
       const masterProfileFlow = { hasPackages: false, packages: [] };
@@ -1830,8 +1830,8 @@ describe('Job Application + Career Profile Snapshot + Messaging Integration Suit
     });
   });
 
-  describe('Application Lifecycle & Messaging Post-Submission Suite (TEST 1 through TEST 25)', () => {
-    it('TEST 1 & 2 & 3: Application conversation is created and visible in both Candidate and Employer messaging inboxes with NO duplicate conversations', async () => {
+  describe('Application Lifecycle ve Messaging Post-Submission Suite (TEST 1 through TEST 25)', () => {
+    it('TEST 1 ve 2 ve 3: Application conversation is created and visible in both Candidate and Employer messaging inboxes with NO duplicate conversations', async () => {
       const snapshot: CareerCardInput = {
         displayName: 'Uğur Zaman',
         contactEmail: 'ugur@example.com',
@@ -1877,7 +1877,7 @@ describe('Job Application + Career Profile Snapshot + Messaging Integration Suit
       expect(app.status).toBe('pending');
     });
 
-    it('TEST 5, 6 & 7: Employer can transition İnceleniyor -> Mülakat; candidate status updates with NO email sent', async () => {
+    it('TEST 5, 6 ve 7: Employer can transition İnceleniyor -> Mülakat; candidate status updates with NO email sent', async () => {
       const app = await candidateAppService.submitApplication(
         candidateProfileId,
         listingId,
@@ -1898,7 +1898,7 @@ describe('Job Application + Career Profile Snapshot + Messaging Integration Suit
       expect(loadedApp?.status).toBe('contacted');
     });
 
-    it('TEST 8 & 9: Transition to Olumlu (accepted) updates status with NO email and NO automated message sent', async () => {
+    it('TEST 8 ve 9: Transition to Olumlu (accepted) updates status with NO email and NO automated message sent', async () => {
       const app = await candidateAppService.submitApplication(
         candidateProfileId,
         listingId,
@@ -1916,7 +1916,7 @@ describe('Job Application + Career Profile Snapshot + Messaging Integration Suit
       expect(updated.status).toBe('accepted');
     });
 
-    it('TEST 10, 11, 12, 13, 14, 15 & 16: Olumsuz opens modal, allows custom message editing, sends message into candidate conversation and updates status', async () => {
+    it('TEST 10, 11, 12, 13, 14, 15 ve 16: Olumsuz opens modal, allows custom message editing, sends message into candidate conversation and updates status', async () => {
       const app = await candidateAppService.submitApplication(
         candidateProfileId,
         listingId,
@@ -1973,7 +1973,7 @@ describe('Job Application + Career Profile Snapshot + Messaging Integration Suit
       expect(secondSend).toBe(false);
     });
 
-    it('TEST 18, 19 & 20: Candidate and unauthorized employers cannot update application status (IDOR protected)', async () => {
+    it('TEST 18, 19 ve 20: Candidate and unauthorized employers cannot update application status (IDOR protected)', async () => {
       const app = await candidateAppService.submitApplication(
         candidateProfileId,
         listingId,
@@ -2015,7 +2015,7 @@ describe('Job Application + Career Profile Snapshot + Messaging Integration Suit
       expect(reloaded?.profileSnapshot?.experiences?.[0].company).toBe('Initial Company');
     });
 
-    it('TEST 22 & 23: Employer sees candidate email, phone + "Ara" button, but "Mail At" button is removed', () => {
+    it('TEST 22 ve 23: Employer sees candidate email, phone + "Ara" button, but "Mail At" button is removed', () => {
       const candidateContactInfo = {
         phone: '+90 532 999 8877',
         email: 'ugurzaman1907@gmail.com',
@@ -2029,7 +2029,7 @@ describe('Job Application + Career Profile Snapshot + Messaging Integration Suit
       expect(candidateContactInfo.hasMailAtButton).toBe(false);
     });
 
-    it('TEST 24 & 25: Master Career Profile and Marketplace Listing Packages remain 100% unaffected by application lifecycle', () => {
+    it('TEST 24 ve 25: Master Career Profile and Marketplace Listing Packages remain 100% unaffected by application lifecycle', () => {
       const masterProfile = { isPrivate: true, packages: [] };
       const isAriyorumListing = { isPrivate: false, packages: ['Standart', 'Vitrin', 'Acil'] };
       const iseAliyorumListing = { isPrivate: false, packages: ['Standart', 'Vitrin', 'Acil'] };

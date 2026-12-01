@@ -3,7 +3,7 @@ import { extractDeterministicCv } from './cv-deterministic-extractor';
 import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 import { buildProfileDraftFromCanonicalResult } from './cv-profile-builder';
 
-describe('Meryem Ekşi CV Extraction & Demographics Acceptance Test', () => {
+describe('Meryem Ekşi CV Extraction ve Demographics Acceptance Test', () => {
   const meryemCvText = `
 Bu özgeçmiş, hesap sahibi tarafından indirilmiştir.
 Meryem Ekşi

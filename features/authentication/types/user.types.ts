@@ -1,5 +1,5 @@
 /**
- * User — platform account & authentication identity.
+ * User — platform account ve authentication identity.
  *
  * Purpose: Authenticate, authorize, and anchor all user-owned resources.
  * Relations: 1 Profile, 1+ Verifications, many Listings, Applications, Favorites, Messages.

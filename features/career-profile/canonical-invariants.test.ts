@@ -16,7 +16,7 @@ import { calculateJobMatch } from './canonical-job-matching';
 import { extractDeterministicCv } from '@/features/candidates/cv/cv-deterministic-extractor';
 import { mapCvToCanonicalTaxonomy } from '@/features/candidates/cv/cv-taxonomy-mapper';
 
-describe('GİRİŞİMBEE — Career Profile & Production Integration Invariants Suite', () => {
+describe('GİRİŞİMBEE — Career Profile ve Production Integration Invariants Suite', () => {
   // Helper to build a standard base master profile
   function buildBaseMasterProfile(userId: string = 'user_101'): MasterCareerProfile {
     return {
@@ -37,7 +37,7 @@ describe('GİRİŞİMBEE — Career Profile & Production Integration Invariants 
           role: 'Kıdemli Frontend Geliştirici',
           company: 'Trendyol',
           duration: '4 yıl',
-          responsibilities: 'React & TypeScript mikrofrontend mimarisi',
+          responsibilities: 'React ve TypeScript mikrofrontend mimarisi',
           achievements: '',
         },
       ],
@@ -152,7 +152,7 @@ describe('GİRİŞİMBEE — Career Profile & Production Integration Invariants 
     expect(submittedApp.status).toBe('SUBMITTED');
     expect(submittedApp.snapshotFromMasterProfile.fullName).toBe('Ahmet Yılmaz');
 
-    // Master profile undergoes a new CV extraction & name change
+    // Master profile undergoes a new CV extraction ve name change
     master.fullName = createProvenanceField('Ahmet Can Yılmaz', 'CV', 0.95);
 
     // Submitted application snapshot remains historical and immutable
@@ -160,7 +160,7 @@ describe('GİRİŞİMBEE — Career Profile & Production Integration Invariants 
   });
 
   // --------------------------------------------------------------------------
-  // INVARIANT 4: User data & evidence is strictly isolated per userId.
+  // INVARIANT 4: User data ve evidence is strictly isolated per userId.
   // --------------------------------------------------------------------------
   it('INVARIANT 4: User profiles and application drafts are isolated by userId', () => {
     const userA = buildBaseMasterProfile('user_A');

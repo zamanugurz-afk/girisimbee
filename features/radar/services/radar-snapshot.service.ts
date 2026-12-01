@@ -62,6 +62,11 @@ export function getNextSyncAt(): string {
   return nextSyncUtc.toISOString();
 }
 
+// Monthly aliases for cron compatibility
+export const runMonthlyRadarBatchSync = runNightlyRadarBatchSync;
+export const getCurrentMonthlyCycleId = getCurrentDailyCycleId;
+export const getNextMonthlySyncAt = getNextSyncAt;
+
 /**
  * Normalizes coordinate key for area snapshot indexing.
  */
@@ -387,7 +392,7 @@ export async function runNightlyRadarBatchSync(options: {
   let totalPois = 0;
   let syncedCount = 0;
 
-  // Process key districts with standard 500m & 1000m radii
+  // Process key districts with standard 500m ve 1000m radii
   const targetDistricts = TURKEY_POPULAR_DISTRICTS.slice(0, limit);
 
   // Flatten tasks: [district, radius]

@@ -1,5 +1,5 @@
 /**
- * GİRİŞİMBEE — CANONICAL JOB APPLICATION FLOW & PROJECTION GENERATOR
+ * GİRİŞİMBEE — CANONICAL JOB APPLICATION FLOW ve PROJECTION GENERATOR
  * 
  * Implements:
  * 1. Master Career Profile -> Intent Projections (Seek, Hire, Partner)
@@ -80,7 +80,7 @@ export function extractProjectionsFromMasterProfile(profile: MasterCareerProfile
 }
 
 /**
- * Invariant 2 & 6: Auto-fills a Job Application Draft from Master Profile.
+ * Invariant 2 ve 6: Auto-fills a Job Application Draft from Master Profile.
  * CV is NOT re-parsed.
  */
 export function createJobApplicationDraft(params: {

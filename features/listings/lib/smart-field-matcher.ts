@@ -6,7 +6,7 @@
 
 import { HIZMET_CATEGORY_OPTIONS } from '@/features/listings/config/listing-type-config';
 
-/** Keyword & synonym mappings for known field types */
+/** Keyword ve synonym mappings for known field types */
 const HIZMET_CATEGORY_KEYWORDS: Record<string, string[]> = {
   'Çilingir ve Kilit': [
     'çilingir',
@@ -302,7 +302,7 @@ export function calculateMatchScore(
     }
   }
 
-  // 3. Synonym & domain keywords match
+  // 3. Synonym ve domain keywords match
   if (customKeywords && customKeywords.length > 0) {
     for (const kw of customKeywords) {
       const normKw = normalizeForIntentMatching(kw);

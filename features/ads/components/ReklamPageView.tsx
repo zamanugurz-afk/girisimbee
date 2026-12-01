@@ -179,7 +179,7 @@ export function ReklamPageView() {
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
                 <Megaphone className="h-4 w-4" aria-hidden />
-                Girişimbee Market · Fırsat & Çözüm Portalı
+                Girişimbee Market · Fırsat ve Çözüm Portalı
               </span>
             </div>
             <h1 className="mt-3.5 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground">
@@ -195,7 +195,7 @@ export function ReklamPageView() {
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-bold text-slate-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-slate-300">
                 <Handshake className="h-4 w-4 text-slate-600 dark:text-slate-400" aria-hidden />
-                2. Kurumsal Dijital Çözüm & İş Birliği Talebi
+                2. Kurumsal Dijital Çözüm ve İş Birliği Talebi
               </span>
             </div>
           </ScrollReveal>
@@ -241,7 +241,7 @@ export function ReklamPageView() {
           <div className="grid gap-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-12">
             <aside className="space-y-3">
               <span className="text-xs font-black uppercase tracking-wider text-slate-400 dark:text-zinc-500 pl-1">
-                İlan & Talep Türü
+                İlan ve Talep Türü
               </span>
               <TabButton
                 active={tab === 'market_ad'}
@@ -254,7 +254,7 @@ export function ReklamPageView() {
                 active={tab === 'partnership'}
                 onClick={() => setTab('partnership')}
                 icon={Handshake}
-                title="Kurumsal Çözüm & İş Birliği"
+                title="Kurumsal Çözüm ve İş Birliği"
                 subtitle="Dijital araç, hizmet, sponsorluk…"
               />
               <div className="p-4 rounded-2xl bg-amber-50/50 dark:bg-zinc-900 border border-amber-200/60 dark:border-zinc-800 text-xs text-muted-foreground mt-4">

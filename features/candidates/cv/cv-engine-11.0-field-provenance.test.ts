@@ -4,8 +4,8 @@ import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 import { CvProvenanceTracker } from './cv-provenance';
 import { scoreCandidateName, scoreCandidateRole, scoreCandidateSector } from './cv-candidate-scorer';
 
-describe('CV Extraction Engine 11.0 — Complete Field Provenance & Data Contract Suite', () => {
-  it('Provenance 1: Generates full traceable audit record with evidence & confidence for each field', () => {
+describe('CV Extraction Engine 11.0 — Complete Field Provenance ve Data Contract Suite', () => {
+  it('Provenance 1: Generates full traceable audit record with evidence ve confidence for each field', () => {
     const rawCv = `
 Canan Erdem
 canan@example.com | 0532 111 22 33

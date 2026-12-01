@@ -20,7 +20,7 @@ import {
 } from '@/features/grants-incentives/data/grants-incentives-data';
 import { calculateBusinessSetupBudget } from '@/features/business-setup/services/business-setup-calculator.service';
 
-describe('İş Kurma Asistanı & Master 55 Sektör Genişletilmiş Katalog Doğrulama', () => {
+describe('İş Kurma Asistanı ve Master 55 Sektör Genişletilmiş Katalog Doğrulama', () => {
   it('tüm 55 işletme şablonunun eksiksiz ve hatasız yüklendiğini doğrular', () => {
     expect(BUSINESS_SETUP_TEMPLATES.length).toBeGreaterThanOrEqual(55);
     expect(Object.keys(BUSINESS_TEMPLATES).length).toBeGreaterThanOrEqual(55);

@@ -5,7 +5,7 @@ import { extractCvText } from './cv-text-extractor';
 import { extractDeterministicCv } from './cv-deterministic-extractor';
 import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 
-describe('CV Extraction Engine 13.0 — Real-World Binary Files Replay & Forensic Audit Suite', () => {
+describe('CV Extraction Engine 13.0 — Real-World Binary Files Replay ve Forensic Audit Suite', () => {
   const testDir = 'c:/Users/ugurz/Downloads/test_cvs';
   const hasDir = fs.existsSync(testDir);
   const pdfFiles = hasDir
@@ -36,7 +36,7 @@ describe('CV Extraction Engine 13.0 — Real-World Binary Files Replay & Forensi
       expect(canonical.fullName).toBeDefined();
       expect(canonical.fullName!.length).toBeGreaterThanOrEqual(3);
 
-      // Experience & education parsed
+      // Experience ve education parsed
       expect(canonical.experiences.length).toBeGreaterThanOrEqual(1);
 
       // Zero-defaulting validation

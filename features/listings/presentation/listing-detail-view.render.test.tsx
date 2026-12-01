@@ -113,11 +113,11 @@ describe('ListingDetailView render', () => {
       categoryId: CATEGORY_IDS.franchise,
       listingTypeId: LISTING_TYPE_IDS.franchiseGiveDefault,
       moduleKey: 'franchise',
-      title: 'Brew & Go Coffee Franchise',
+      title: 'Brew ve Go Coffee Franchise',
       slug: 'brew-and-go-coffee-franchise',
       status: 'published',
       customFields: {
-        companyName: 'Brew & Go Coffee',
+        companyName: 'Brew ve Go Coffee',
         sector: 'Gıda / Kafe',
         branchCount: 45,
         totalInvestment: '850.000 TL',
@@ -134,7 +134,7 @@ describe('ListingDetailView render', () => {
 
     expect(detail.category.id).toBe('franchise');
     expect(detail.franchiseCard).toBeDefined();
-    expect(detail.franchiseCard?.companyName).toBe('Brew & Go Coffee');
+    expect(detail.franchiseCard?.companyName).toBe('Brew ve Go Coffee');
   });
 
   it('verifies partnershipCard is mapped properly for partners and transfers', () => {

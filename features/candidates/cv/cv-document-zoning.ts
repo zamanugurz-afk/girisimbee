@@ -1,6 +1,6 @@
 /**
  * GİRİŞİMBEE — CV EXTRACTION ENGINE 11.0
- * DOCUMENT ZONING & SECTION-FIRST SEGMENTATION SYSTEM
+ * DOCUMENT ZONING ve SECTION-FIRST SEGMENTATION SYSTEM
  * 
  * Provides deterministic 2D and line-based document zoning into 14 distinct
  * semantic regions. Resolvers are strictly authorized to extract data ONLY

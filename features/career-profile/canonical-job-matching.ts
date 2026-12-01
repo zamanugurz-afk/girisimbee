@@ -141,7 +141,7 @@ export function calculateJobMatch(params: {
     explanation: `${totalReq} temel yetkinlikten ${matchedSkills.length} tanesi eşleşti (%${skillsScore}).`,
   };
 
-  // 4. Experience & Seniority Match (Weight: 15%)
+  // 4. Experience ve Seniority Match (Weight: 15%)
   const candSeniority = normalizeToken(candidateProfile.experienceLevel.value);
   const reqSeniority = normalizeToken(jobRequirement.requiredSeniority);
   const candRank = SENIORITY_LEVELS[candSeniority] || 3;
@@ -189,7 +189,7 @@ export function calculateJobMatch(params: {
     explanation: `Eğitim seviyesi uyumu: %${eduScore}`,
   };
 
-  // 6. Location & Work Model Match (Weight: 10%)
+  // 6. Location ve Work Model Match (Weight: 10%)
   const candCity = normalizeToken(candidateProfile.residenceCity.value);
   const reqCity = normalizeToken(jobRequirement.location.city);
   let locScore = 0;

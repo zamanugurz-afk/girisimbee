@@ -242,6 +242,7 @@ export function ExploreSuperShowcase({
 
                 <Link
                   href={itemHref}
+                  prefetch={true}
                   className="shrink-0 h-10 px-4 rounded-xl bg-[#0F172A] hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 text-white font-bold text-xs inline-flex items-center gap-1.5 transition-all shadow-sm active:scale-95"
                 >
                   <span>İlanı İncele</span>

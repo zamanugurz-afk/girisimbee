@@ -9,8 +9,8 @@ import { extractCandidateName } from './cv-name-extractor';
 import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 import { buildCvEvidenceGraph } from './cv-evidence-graph';
 
-describe('CV Extraction Engine — Evidence Graph & Firewall 100+ Real-World Corpus', () => {
-  it('Category 1 [#1/100]: Multi-Column & Sidebar CV for Ahmet Aras', () => {
+describe('CV Extraction Engine — Evidence Graph ve Firewall 100+ Real-World Corpus', () => {
+  it('Category 1 [#1/100]: Multi-Column ve Sidebar CV for Ahmet Aras', () => {
     const cv = `
 [SIDEBAR_START]
 Ahmet Aras
@@ -44,7 +44,7 @@ Getir - Software Engineer (2018 - 2020)
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 1 [#2/100]: Multi-Column & Sidebar CV for Burcu Çelik', () => {
+  it('Category 1 [#2/100]: Multi-Column ve Sidebar CV for Burcu Çelik', () => {
     const cv = `
 [SIDEBAR_START]
 Burcu Çelik
@@ -78,7 +78,7 @@ Getir - Software Engineer (2018 - 2020)
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 1 [#3/100]: Multi-Column & Sidebar CV for Canan Doğan', () => {
+  it('Category 1 [#3/100]: Multi-Column ve Sidebar CV for Canan Doğan', () => {
     const cv = `
 [SIDEBAR_START]
 Canan Doğan
@@ -112,7 +112,7 @@ Getir - Software Engineer (2018 - 2020)
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 1 [#4/100]: Multi-Column & Sidebar CV for Deniz Efe', () => {
+  it('Category 1 [#4/100]: Multi-Column ve Sidebar CV for Deniz Efe', () => {
     const cv = `
 [SIDEBAR_START]
 Deniz Efe
@@ -146,7 +146,7 @@ Getir - Software Engineer (2018 - 2020)
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 1 [#5/100]: Multi-Column & Sidebar CV for Emre Fidan', () => {
+  it('Category 1 [#5/100]: Multi-Column ve Sidebar CV for Emre Fidan', () => {
     const cv = `
 [SIDEBAR_START]
 Emre Fidan
@@ -180,7 +180,7 @@ Getir - Software Engineer (2018 - 2020)
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 1 [#6/100]: Multi-Column & Sidebar CV for Fulya Güner', () => {
+  it('Category 1 [#6/100]: Multi-Column ve Sidebar CV for Fulya Güner', () => {
     const cv = `
 [SIDEBAR_START]
 Fulya Güner
@@ -214,7 +214,7 @@ Getir - Software Engineer (2018 - 2020)
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 1 [#7/100]: Multi-Column & Sidebar CV for Gökhan Hakan', () => {
+  it('Category 1 [#7/100]: Multi-Column ve Sidebar CV for Gökhan Hakan', () => {
     const cv = `
 [SIDEBAR_START]
 Gökhan Hakan
@@ -248,7 +248,7 @@ Getir - Software Engineer (2018 - 2020)
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 1 [#8/100]: Multi-Column & Sidebar CV for Hande Işık', () => {
+  it('Category 1 [#8/100]: Multi-Column ve Sidebar CV for Hande Işık', () => {
     const cv = `
 [SIDEBAR_START]
 Hande Işık
@@ -282,7 +282,7 @@ Getir - Software Engineer (2018 - 2020)
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 1 [#9/100]: Multi-Column & Sidebar CV for İpek Jale', () => {
+  it('Category 1 [#9/100]: Multi-Column ve Sidebar CV for İpek Jale', () => {
     const cv = `
 [SIDEBAR_START]
 İpek Jale
@@ -316,7 +316,7 @@ Getir - Software Engineer (2018 - 2020)
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 1 [#10/100]: Multi-Column & Sidebar CV for Kaan Kılıç', () => {
+  it('Category 1 [#10/100]: Multi-Column ve Sidebar CV for Kaan Kılıç', () => {
     const cv = `
 [SIDEBAR_START]
 Kaan Kılıç
@@ -350,7 +350,7 @@ Getir - Software Engineer (2018 - 2020)
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 1 [#11/100]: Multi-Column & Sidebar CV for Lale Mutlu', () => {
+  it('Category 1 [#11/100]: Multi-Column ve Sidebar CV for Lale Mutlu', () => {
     const cv = `
 [SIDEBAR_START]
 Lale Mutlu
@@ -384,7 +384,7 @@ Getir - Software Engineer (2018 - 2020)
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 1 [#12/100]: Multi-Column & Sidebar CV for Murat Nalbant', () => {
+  it('Category 1 [#12/100]: Multi-Column ve Sidebar CV for Murat Nalbant', () => {
     const cv = `
 [SIDEBAR_START]
 Murat Nalbant
@@ -418,7 +418,7 @@ Getir - Software Engineer (2018 - 2020)
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 1 [#13/100]: Multi-Column & Sidebar CV for Nihal Oğuz', () => {
+  it('Category 1 [#13/100]: Multi-Column ve Sidebar CV for Nihal Oğuz', () => {
     const cv = `
 [SIDEBAR_START]
 Nihal Oğuz
@@ -452,7 +452,7 @@ Getir - Software Engineer (2018 - 2020)
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 1 [#14/100]: Multi-Column & Sidebar CV for Onur Öztürk', () => {
+  it('Category 1 [#14/100]: Multi-Column ve Sidebar CV for Onur Öztürk', () => {
     const cv = `
 [SIDEBAR_START]
 Onur Öztürk
@@ -486,7 +486,7 @@ Getir - Software Engineer (2018 - 2020)
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 1 [#15/100]: Multi-Column & Sidebar CV for Pelin Polat', () => {
+  it('Category 1 [#15/100]: Multi-Column ve Sidebar CV for Pelin Polat', () => {
     const cv = `
 [SIDEBAR_START]
 Pelin Polat
@@ -520,7 +520,7 @@ Getir - Software Engineer (2018 - 2020)
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 1 [#16/100]: Multi-Column & Sidebar CV for Rıza Sarı', () => {
+  it('Category 1 [#16/100]: Multi-Column ve Sidebar CV for Rıza Sarı', () => {
     const cv = `
 [SIDEBAR_START]
 Rıza Sarı
@@ -554,7 +554,7 @@ Getir - Software Engineer (2018 - 2020)
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 1 [#17/100]: Multi-Column & Sidebar CV for Seda Tan', () => {
+  it('Category 1 [#17/100]: Multi-Column ve Sidebar CV for Seda Tan', () => {
     const cv = `
 [SIDEBAR_START]
 Seda Tan
@@ -588,7 +588,7 @@ Getir - Software Engineer (2018 - 2020)
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 1 [#18/100]: Multi-Column & Sidebar CV for Tolga Uçar', () => {
+  it('Category 1 [#18/100]: Multi-Column ve Sidebar CV for Tolga Uçar', () => {
     const cv = `
 [SIDEBAR_START]
 Tolga Uçar
@@ -622,7 +622,7 @@ Getir - Software Engineer (2018 - 2020)
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 1 [#19/100]: Multi-Column & Sidebar CV for Umut Vural', () => {
+  it('Category 1 [#19/100]: Multi-Column ve Sidebar CV for Umut Vural', () => {
     const cv = `
 [SIDEBAR_START]
 Umut Vural
@@ -656,7 +656,7 @@ Getir - Software Engineer (2018 - 2020)
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 1 [#20/100]: Multi-Column & Sidebar CV for Volkan Yıldız', () => {
+  it('Category 1 [#20/100]: Multi-Column ve Sidebar CV for Volkan Yıldız', () => {
     const cv = `
 [SIDEBAR_START]
 Volkan Yıldız
@@ -690,7 +690,7 @@ Getir - Software Engineer (2018 - 2020)
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 2 [#21/100]: Complex Delimited & Pipe-Separated CV #1', () => {
+  it('Category 2 [#21/100]: Complex Delimited ve Pipe-Separated CV #1', () => {
     const cv = `
 Selin Demirtaş
 Ankara / Çankaya
@@ -713,7 +713,7 @@ Maliyet Muhasebesi | Yönetim Raporlaması | KPI Takibi | ERP Geçişi
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 2 [#22/100]: Complex Delimited & Pipe-Separated CV #2', () => {
+  it('Category 2 [#22/100]: Complex Delimited ve Pipe-Separated CV #2', () => {
     const cv = `
 Selin Demirtaş
 Ankara / Çankaya
@@ -736,7 +736,7 @@ Maliyet Muhasebesi | Yönetim Raporlaması | KPI Takibi | ERP Geçişi
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 2 [#23/100]: Complex Delimited & Pipe-Separated CV #3', () => {
+  it('Category 2 [#23/100]: Complex Delimited ve Pipe-Separated CV #3', () => {
     const cv = `
 Selin Demirtaş
 Ankara / Çankaya
@@ -759,7 +759,7 @@ Maliyet Muhasebesi | Yönetim Raporlaması | KPI Takibi | ERP Geçişi
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 2 [#24/100]: Complex Delimited & Pipe-Separated CV #4', () => {
+  it('Category 2 [#24/100]: Complex Delimited ve Pipe-Separated CV #4', () => {
     const cv = `
 Selin Demirtaş
 Ankara / Çankaya
@@ -782,7 +782,7 @@ Maliyet Muhasebesi | Yönetim Raporlaması | KPI Takibi | ERP Geçişi
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 2 [#25/100]: Complex Delimited & Pipe-Separated CV #5', () => {
+  it('Category 2 [#25/100]: Complex Delimited ve Pipe-Separated CV #5', () => {
     const cv = `
 Selin Demirtaş
 Ankara / Çankaya
@@ -805,7 +805,7 @@ Maliyet Muhasebesi | Yönetim Raporlaması | KPI Takibi | ERP Geçişi
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 2 [#26/100]: Complex Delimited & Pipe-Separated CV #6', () => {
+  it('Category 2 [#26/100]: Complex Delimited ve Pipe-Separated CV #6', () => {
     const cv = `
 Selin Demirtaş
 Ankara / Çankaya
@@ -828,7 +828,7 @@ Maliyet Muhasebesi | Yönetim Raporlaması | KPI Takibi | ERP Geçişi
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 2 [#27/100]: Complex Delimited & Pipe-Separated CV #7', () => {
+  it('Category 2 [#27/100]: Complex Delimited ve Pipe-Separated CV #7', () => {
     const cv = `
 Selin Demirtaş
 Ankara / Çankaya
@@ -851,7 +851,7 @@ Maliyet Muhasebesi | Yönetim Raporlaması | KPI Takibi | ERP Geçişi
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 2 [#28/100]: Complex Delimited & Pipe-Separated CV #8', () => {
+  it('Category 2 [#28/100]: Complex Delimited ve Pipe-Separated CV #8', () => {
     const cv = `
 Selin Demirtaş
 Ankara / Çankaya
@@ -874,7 +874,7 @@ Maliyet Muhasebesi | Yönetim Raporlaması | KPI Takibi | ERP Geçişi
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 2 [#29/100]: Complex Delimited & Pipe-Separated CV #9', () => {
+  it('Category 2 [#29/100]: Complex Delimited ve Pipe-Separated CV #9', () => {
     const cv = `
 Selin Demirtaş
 Ankara / Çankaya
@@ -897,7 +897,7 @@ Maliyet Muhasebesi | Yönetim Raporlaması | KPI Takibi | ERP Geçişi
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 2 [#30/100]: Complex Delimited & Pipe-Separated CV #10', () => {
+  it('Category 2 [#30/100]: Complex Delimited ve Pipe-Separated CV #10', () => {
     const cv = `
 Selin Demirtaş
 Ankara / Çankaya
@@ -920,7 +920,7 @@ Maliyet Muhasebesi | Yönetim Raporlaması | KPI Takibi | ERP Geçişi
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 2 [#31/100]: Complex Delimited & Pipe-Separated CV #11', () => {
+  it('Category 2 [#31/100]: Complex Delimited ve Pipe-Separated CV #11', () => {
     const cv = `
 Selin Demirtaş
 Ankara / Çankaya
@@ -943,7 +943,7 @@ Maliyet Muhasebesi | Yönetim Raporlaması | KPI Takibi | ERP Geçişi
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 2 [#32/100]: Complex Delimited & Pipe-Separated CV #12', () => {
+  it('Category 2 [#32/100]: Complex Delimited ve Pipe-Separated CV #12', () => {
     const cv = `
 Selin Demirtaş
 Ankara / Çankaya
@@ -966,7 +966,7 @@ Maliyet Muhasebesi | Yönetim Raporlaması | KPI Takibi | ERP Geçişi
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 2 [#33/100]: Complex Delimited & Pipe-Separated CV #13', () => {
+  it('Category 2 [#33/100]: Complex Delimited ve Pipe-Separated CV #13', () => {
     const cv = `
 Selin Demirtaş
 Ankara / Çankaya
@@ -989,7 +989,7 @@ Maliyet Muhasebesi | Yönetim Raporlaması | KPI Takibi | ERP Geçişi
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 2 [#34/100]: Complex Delimited & Pipe-Separated CV #14', () => {
+  it('Category 2 [#34/100]: Complex Delimited ve Pipe-Separated CV #14', () => {
     const cv = `
 Selin Demirtaş
 Ankara / Çankaya
@@ -1012,7 +1012,7 @@ Maliyet Muhasebesi | Yönetim Raporlaması | KPI Takibi | ERP Geçişi
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 2 [#35/100]: Complex Delimited & Pipe-Separated CV #15', () => {
+  it('Category 2 [#35/100]: Complex Delimited ve Pipe-Separated CV #15', () => {
     const cv = `
 Selin Demirtaş
 Ankara / Çankaya
@@ -1035,7 +1035,7 @@ Maliyet Muhasebesi | Yönetim Raporlaması | KPI Takibi | ERP Geçişi
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 2 [#36/100]: Complex Delimited & Pipe-Separated CV #16', () => {
+  it('Category 2 [#36/100]: Complex Delimited ve Pipe-Separated CV #16', () => {
     const cv = `
 Selin Demirtaş
 Ankara / Çankaya
@@ -1058,7 +1058,7 @@ Maliyet Muhasebesi | Yönetim Raporlaması | KPI Takibi | ERP Geçişi
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 2 [#37/100]: Complex Delimited & Pipe-Separated CV #17', () => {
+  it('Category 2 [#37/100]: Complex Delimited ve Pipe-Separated CV #17', () => {
     const cv = `
 Selin Demirtaş
 Ankara / Çankaya
@@ -1081,7 +1081,7 @@ Maliyet Muhasebesi | Yönetim Raporlaması | KPI Takibi | ERP Geçişi
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 2 [#38/100]: Complex Delimited & Pipe-Separated CV #18', () => {
+  it('Category 2 [#38/100]: Complex Delimited ve Pipe-Separated CV #18', () => {
     const cv = `
 Selin Demirtaş
 Ankara / Çankaya
@@ -1104,7 +1104,7 @@ Maliyet Muhasebesi | Yönetim Raporlaması | KPI Takibi | ERP Geçişi
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 2 [#39/100]: Complex Delimited & Pipe-Separated CV #19', () => {
+  it('Category 2 [#39/100]: Complex Delimited ve Pipe-Separated CV #19', () => {
     const cv = `
 Selin Demirtaş
 Ankara / Çankaya
@@ -1127,7 +1127,7 @@ Maliyet Muhasebesi | Yönetim Raporlaması | KPI Takibi | ERP Geçişi
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 2 [#40/100]: Complex Delimited & Pipe-Separated CV #20', () => {
+  it('Category 2 [#40/100]: Complex Delimited ve Pipe-Separated CV #20', () => {
     const cv = `
 Selin Demirtaş
 Ankara / Çankaya
@@ -2070,14 +2070,14 @@ Ali Vural - Genel Müdür
     expect(canonical.primarySector).not.toBe('Kamu / Belediye');
   });
 
-  it('Category 5 [#81/100]: Multilingual & Special Format CV #1', () => {
+  it('Category 5 [#81/100]: Multilingual ve Special Format CV #1', () => {
     const cv = `
 CURRICULUM VITAE
 Elena Petrova
 İzmir / Çeşme | elena@example.com | +90 533 111 22 01
 
 PROFESSIONAL SUMMARY
-Senior Hotel & Guest Relations Manager with 10+ years experience.
+Senior Hotel ve Guest Relations Manager with 10+ years experience.
 
 LANGUAGES
 English - Fluent (C2)
@@ -2099,14 +2099,14 @@ Team leadership and VIP guest relations management.
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 5 [#82/100]: Multilingual & Special Format CV #2', () => {
+  it('Category 5 [#82/100]: Multilingual ve Special Format CV #2', () => {
     const cv = `
 CURRICULUM VITAE
 Elena Petrova
 İzmir / Çeşme | elena@example.com | +90 533 111 22 02
 
 PROFESSIONAL SUMMARY
-Senior Hotel & Guest Relations Manager with 10+ years experience.
+Senior Hotel ve Guest Relations Manager with 10+ years experience.
 
 LANGUAGES
 English - Fluent (C2)
@@ -2128,14 +2128,14 @@ Team leadership and VIP guest relations management.
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 5 [#83/100]: Multilingual & Special Format CV #3', () => {
+  it('Category 5 [#83/100]: Multilingual ve Special Format CV #3', () => {
     const cv = `
 CURRICULUM VITAE
 Elena Petrova
 İzmir / Çeşme | elena@example.com | +90 533 111 22 03
 
 PROFESSIONAL SUMMARY
-Senior Hotel & Guest Relations Manager with 10+ years experience.
+Senior Hotel ve Guest Relations Manager with 10+ years experience.
 
 LANGUAGES
 English - Fluent (C2)
@@ -2157,14 +2157,14 @@ Team leadership and VIP guest relations management.
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 5 [#84/100]: Multilingual & Special Format CV #4', () => {
+  it('Category 5 [#84/100]: Multilingual ve Special Format CV #4', () => {
     const cv = `
 CURRICULUM VITAE
 Elena Petrova
 İzmir / Çeşme | elena@example.com | +90 533 111 22 04
 
 PROFESSIONAL SUMMARY
-Senior Hotel & Guest Relations Manager with 10+ years experience.
+Senior Hotel ve Guest Relations Manager with 10+ years experience.
 
 LANGUAGES
 English - Fluent (C2)
@@ -2186,14 +2186,14 @@ Team leadership and VIP guest relations management.
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 5 [#85/100]: Multilingual & Special Format CV #5', () => {
+  it('Category 5 [#85/100]: Multilingual ve Special Format CV #5', () => {
     const cv = `
 CURRICULUM VITAE
 Elena Petrova
 İzmir / Çeşme | elena@example.com | +90 533 111 22 05
 
 PROFESSIONAL SUMMARY
-Senior Hotel & Guest Relations Manager with 10+ years experience.
+Senior Hotel ve Guest Relations Manager with 10+ years experience.
 
 LANGUAGES
 English - Fluent (C2)
@@ -2215,14 +2215,14 @@ Team leadership and VIP guest relations management.
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 5 [#86/100]: Multilingual & Special Format CV #6', () => {
+  it('Category 5 [#86/100]: Multilingual ve Special Format CV #6', () => {
     const cv = `
 CURRICULUM VITAE
 Elena Petrova
 İzmir / Çeşme | elena@example.com | +90 533 111 22 06
 
 PROFESSIONAL SUMMARY
-Senior Hotel & Guest Relations Manager with 10+ years experience.
+Senior Hotel ve Guest Relations Manager with 10+ years experience.
 
 LANGUAGES
 English - Fluent (C2)
@@ -2244,14 +2244,14 @@ Team leadership and VIP guest relations management.
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 5 [#87/100]: Multilingual & Special Format CV #7', () => {
+  it('Category 5 [#87/100]: Multilingual ve Special Format CV #7', () => {
     const cv = `
 CURRICULUM VITAE
 Elena Petrova
 İzmir / Çeşme | elena@example.com | +90 533 111 22 07
 
 PROFESSIONAL SUMMARY
-Senior Hotel & Guest Relations Manager with 10+ years experience.
+Senior Hotel ve Guest Relations Manager with 10+ years experience.
 
 LANGUAGES
 English - Fluent (C2)
@@ -2273,14 +2273,14 @@ Team leadership and VIP guest relations management.
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 5 [#88/100]: Multilingual & Special Format CV #8', () => {
+  it('Category 5 [#88/100]: Multilingual ve Special Format CV #8', () => {
     const cv = `
 CURRICULUM VITAE
 Elena Petrova
 İzmir / Çeşme | elena@example.com | +90 533 111 22 08
 
 PROFESSIONAL SUMMARY
-Senior Hotel & Guest Relations Manager with 10+ years experience.
+Senior Hotel ve Guest Relations Manager with 10+ years experience.
 
 LANGUAGES
 English - Fluent (C2)
@@ -2302,14 +2302,14 @@ Team leadership and VIP guest relations management.
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 5 [#89/100]: Multilingual & Special Format CV #9', () => {
+  it('Category 5 [#89/100]: Multilingual ve Special Format CV #9', () => {
     const cv = `
 CURRICULUM VITAE
 Elena Petrova
 İzmir / Çeşme | elena@example.com | +90 533 111 22 09
 
 PROFESSIONAL SUMMARY
-Senior Hotel & Guest Relations Manager with 10+ years experience.
+Senior Hotel ve Guest Relations Manager with 10+ years experience.
 
 LANGUAGES
 English - Fluent (C2)
@@ -2331,14 +2331,14 @@ Team leadership and VIP guest relations management.
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 5 [#90/100]: Multilingual & Special Format CV #10', () => {
+  it('Category 5 [#90/100]: Multilingual ve Special Format CV #10', () => {
     const cv = `
 CURRICULUM VITAE
 Elena Petrova
 İzmir / Çeşme | elena@example.com | +90 533 111 22 10
 
 PROFESSIONAL SUMMARY
-Senior Hotel & Guest Relations Manager with 10+ years experience.
+Senior Hotel ve Guest Relations Manager with 10+ years experience.
 
 LANGUAGES
 English - Fluent (C2)
@@ -2360,14 +2360,14 @@ Team leadership and VIP guest relations management.
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 5 [#91/100]: Multilingual & Special Format CV #11', () => {
+  it('Category 5 [#91/100]: Multilingual ve Special Format CV #11', () => {
     const cv = `
 CURRICULUM VITAE
 Elena Petrova
 İzmir / Çeşme | elena@example.com | +90 533 111 22 11
 
 PROFESSIONAL SUMMARY
-Senior Hotel & Guest Relations Manager with 10+ years experience.
+Senior Hotel ve Guest Relations Manager with 10+ years experience.
 
 LANGUAGES
 English - Fluent (C2)
@@ -2389,14 +2389,14 @@ Team leadership and VIP guest relations management.
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 5 [#92/100]: Multilingual & Special Format CV #12', () => {
+  it('Category 5 [#92/100]: Multilingual ve Special Format CV #12', () => {
     const cv = `
 CURRICULUM VITAE
 Elena Petrova
 İzmir / Çeşme | elena@example.com | +90 533 111 22 12
 
 PROFESSIONAL SUMMARY
-Senior Hotel & Guest Relations Manager with 10+ years experience.
+Senior Hotel ve Guest Relations Manager with 10+ years experience.
 
 LANGUAGES
 English - Fluent (C2)
@@ -2418,14 +2418,14 @@ Team leadership and VIP guest relations management.
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 5 [#93/100]: Multilingual & Special Format CV #13', () => {
+  it('Category 5 [#93/100]: Multilingual ve Special Format CV #13', () => {
     const cv = `
 CURRICULUM VITAE
 Elena Petrova
 İzmir / Çeşme | elena@example.com | +90 533 111 22 13
 
 PROFESSIONAL SUMMARY
-Senior Hotel & Guest Relations Manager with 10+ years experience.
+Senior Hotel ve Guest Relations Manager with 10+ years experience.
 
 LANGUAGES
 English - Fluent (C2)
@@ -2447,14 +2447,14 @@ Team leadership and VIP guest relations management.
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 5 [#94/100]: Multilingual & Special Format CV #14', () => {
+  it('Category 5 [#94/100]: Multilingual ve Special Format CV #14', () => {
     const cv = `
 CURRICULUM VITAE
 Elena Petrova
 İzmir / Çeşme | elena@example.com | +90 533 111 22 14
 
 PROFESSIONAL SUMMARY
-Senior Hotel & Guest Relations Manager with 10+ years experience.
+Senior Hotel ve Guest Relations Manager with 10+ years experience.
 
 LANGUAGES
 English - Fluent (C2)
@@ -2476,14 +2476,14 @@ Team leadership and VIP guest relations management.
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 5 [#95/100]: Multilingual & Special Format CV #15', () => {
+  it('Category 5 [#95/100]: Multilingual ve Special Format CV #15', () => {
     const cv = `
 CURRICULUM VITAE
 Elena Petrova
 İzmir / Çeşme | elena@example.com | +90 533 111 22 15
 
 PROFESSIONAL SUMMARY
-Senior Hotel & Guest Relations Manager with 10+ years experience.
+Senior Hotel ve Guest Relations Manager with 10+ years experience.
 
 LANGUAGES
 English - Fluent (C2)
@@ -2505,14 +2505,14 @@ Team leadership and VIP guest relations management.
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 5 [#96/100]: Multilingual & Special Format CV #16', () => {
+  it('Category 5 [#96/100]: Multilingual ve Special Format CV #16', () => {
     const cv = `
 CURRICULUM VITAE
 Elena Petrova
 İzmir / Çeşme | elena@example.com | +90 533 111 22 16
 
 PROFESSIONAL SUMMARY
-Senior Hotel & Guest Relations Manager with 10+ years experience.
+Senior Hotel ve Guest Relations Manager with 10+ years experience.
 
 LANGUAGES
 English - Fluent (C2)
@@ -2534,14 +2534,14 @@ Team leadership and VIP guest relations management.
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 5 [#97/100]: Multilingual & Special Format CV #17', () => {
+  it('Category 5 [#97/100]: Multilingual ve Special Format CV #17', () => {
     const cv = `
 CURRICULUM VITAE
 Elena Petrova
 İzmir / Çeşme | elena@example.com | +90 533 111 22 17
 
 PROFESSIONAL SUMMARY
-Senior Hotel & Guest Relations Manager with 10+ years experience.
+Senior Hotel ve Guest Relations Manager with 10+ years experience.
 
 LANGUAGES
 English - Fluent (C2)
@@ -2563,14 +2563,14 @@ Team leadership and VIP guest relations management.
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 5 [#98/100]: Multilingual & Special Format CV #18', () => {
+  it('Category 5 [#98/100]: Multilingual ve Special Format CV #18', () => {
     const cv = `
 CURRICULUM VITAE
 Elena Petrova
 İzmir / Çeşme | elena@example.com | +90 533 111 22 18
 
 PROFESSIONAL SUMMARY
-Senior Hotel & Guest Relations Manager with 10+ years experience.
+Senior Hotel ve Guest Relations Manager with 10+ years experience.
 
 LANGUAGES
 English - Fluent (C2)
@@ -2592,14 +2592,14 @@ Team leadership and VIP guest relations management.
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 5 [#99/100]: Multilingual & Special Format CV #19', () => {
+  it('Category 5 [#99/100]: Multilingual ve Special Format CV #19', () => {
     const cv = `
 CURRICULUM VITAE
 Elena Petrova
 İzmir / Çeşme | elena@example.com | +90 533 111 22 19
 
 PROFESSIONAL SUMMARY
-Senior Hotel & Guest Relations Manager with 10+ years experience.
+Senior Hotel ve Guest Relations Manager with 10+ years experience.
 
 LANGUAGES
 English - Fluent (C2)
@@ -2621,14 +2621,14 @@ Team leadership and VIP guest relations management.
     expect(graph.getFirewallViolations()).toHaveLength(0);
   });
 
-  it('Category 5 [#100/100]: Multilingual & Special Format CV #20', () => {
+  it('Category 5 [#100/100]: Multilingual ve Special Format CV #20', () => {
     const cv = `
 CURRICULUM VITAE
 Elena Petrova
 İzmir / Çeşme | elena@example.com | +90 533 111 22 20
 
 PROFESSIONAL SUMMARY
-Senior Hotel & Guest Relations Manager with 10+ years experience.
+Senior Hotel ve Guest Relations Manager with 10+ years experience.
 
 LANGUAGES
 English - Fluent (C2)

@@ -1,5 +1,5 @@
 /**
- * Central Set Matching & Manual Input Engine for GirişimBee.
+ * Central Set Matching ve Manual Input Engine for GirişimBee.
  * Provides Turkish-normalized search, ranking (exact, prefix, word-start, substring),
  * catalog registry lookups, duplicate elimination, and canonical formatting.
  */

@@ -74,8 +74,8 @@ describe('GirişimBee Global Form / Combobox / Location / Set Sorting Forensic T
     }
   });
 
-  // Scenario 6 & 7: Istanbul Sides Priority
-  it('Scenario 6 & 7: İstanbul Anadolu Yakası is #1, İstanbul Avrupa Yakası is #2', () => {
+  // Scenario 6 ve 7: Istanbul Sides Priority
+  it('Scenario 6 ve 7: İstanbul Anadolu Yakası is #1, İstanbul Avrupa Yakası is #2', () => {
     const cities = getStandardCityOptions();
     expect(cities[0]).toBe('İstanbul Anadolu Yakası');
     expect(cities[1]).toBe('İstanbul Avrupa Yakası');
@@ -108,8 +108,8 @@ describe('GirişimBee Global Form / Combobox / Location / Set Sorting Forensic T
     }
   });
 
-  // Scenario 10 & 11: City -> district dependency and reset
-  it('Scenario 10 & 11: City -> district dependency and clearing behavior', () => {
+  // Scenario 10 ve 11: City -> district dependency and reset
+  it('Scenario 10 ve 11: City -> district dependency and clearing behavior', () => {
     expect(getStandardDistrictsForCity(null)).toEqual([]);
     expect(getStandardDistrictsForCity('')).toEqual([]);
     const ankaraDistricts = getStandardDistrictsForCity('Ankara');
@@ -132,8 +132,8 @@ describe('GirişimBee Global Form / Combobox / Location / Set Sorting Forensic T
     expect(values).toContain('Bölge Satış Müdürü');
   });
 
-  // Scenario 14 & 15: Custom value fallback & Canonical format
-  it('Scenario 14 & 15: Formats custom values with Title Case and maintains canonical separation', () => {
+  // Scenario 14 ve 15: Custom value fallback ve Canonical format
+  it('Scenario 14 ve 15: Formats custom values with Title Case and maintains canonical separation', () => {
     const formatted = formatCanonicalCustomValue('kıdemli ai danışmanı');
     expect(formatted).toBe('Kıdemli AI Danışmanı');
   });

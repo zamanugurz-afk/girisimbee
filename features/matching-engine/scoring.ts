@@ -152,7 +152,7 @@ function workTypeScore(seeker: string | null, hire: string | null): number | nul
  * - Istanbul Anadolu ↔ Istanbul Avrupa: 0.85 (85%)
  * - Same city, different district: 0.95 (95%)
  * - Different cities (e.g. Ankara ↔ Istanbul): 0.50 (50% - NEVER 0, NEVER filtered out)
- * - Empty / not specified: returns null (dimension skipped & renormalized)
+ * - Empty / not specified: returns null (dimension skipped ve renormalized)
  */
 export function locationScore(
   seekerCity: string | null,
@@ -206,7 +206,7 @@ export function locationScore(
  * Salary scoring (Weight: 3% - Never hard filter):
  * - Covers expectation: 1.0
  * - Close (within 20%): 0.8
- * - Missing / not specified: returns null (skipped & renormalized)
+ * - Missing / not specified: returns null (skipped ve renormalized)
  */
 export function salaryScore(
   seekerMin: number | null | undefined,
@@ -230,7 +230,7 @@ export function salaryScore(
  * Availability scoring (Weight: 2% - Never hard filter):
  * - Matching / immediate: 1.0
  * - Close: 0.8
- * - Not specified: returns null (skipped & renormalized)
+ * - Not specified: returns null (skipped ve renormalized)
  */
 export function availabilityScore(seeker: string | null | undefined, hire: string | null | undefined): number | null {
   const a = comparableText(seeker);

@@ -302,7 +302,7 @@ export function AuthMenu() {
                 className="flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
               >
                 <LayoutDashboard className="h-4 w-4 text-primary shrink-0" />
-                <span>Panel & Genel Bakış</span>
+                <span>Panel ve Genel Bakış</span>
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>

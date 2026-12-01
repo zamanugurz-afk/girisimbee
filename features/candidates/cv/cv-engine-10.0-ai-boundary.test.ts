@@ -1,6 +1,6 @@
 /**
  * GİRİŞİMBEE — CV EXTRACTION ENGINE 10.0
- * AI BOUNDARY & GATING INTEGRITY TEST SUITE
+ * AI BOUNDARY ve GATING INTEGRITY TEST SUITE
  * 
  * Verifies that:
  * 1. AI is strictly bounded by deterministic Evidence Graph provenance DAG.
@@ -16,7 +16,7 @@ import { buildCvEvidenceGraph, enforceEvidenceGraphFirewall } from './cv-evidenc
 import { cvContradictionEngine } from './cv-contradiction-engine';
 import type { AiCvExtractionPayload } from './cv.types';
 
-describe('CV Extraction Engine 10.0 — AI Boundary & Gating Integrity', () => {
+describe('CV Extraction Engine 10.0 — AI Boundary ve Gating Integrity', () => {
   it('AIB-01: Rejects unevidenced hallucinated role injected by external source', () => {
     const rawCv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Uğur Zaman

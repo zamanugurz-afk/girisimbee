@@ -3,7 +3,7 @@ import { extractDeterministicCv } from './cv-deterministic-extractor';
 import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 import { buildCvFieldProvenanceRecord } from './cv-evidence-graph';
 
-describe('CV Extraction Engine 13.0 — Field Evidence Contract & Quality Score Suite', () => {
+describe('CV Extraction Engine 13.0 — Field Evidence Contract ve Quality Score Suite', () => {
   it('enforces complete audit traceability and provenance contract on all fields', () => {
     const cvText = `Burcu Güler\nburcu@example.com | 0532 999 11 22\nAnkara / Çankaya\nİnsan Kaynakları Uzmanı\n\nÖZET\nKurumsal şirketlerde yetenek yönetimi ve bordro alanında 5 yıl deneyim.\n\nDENEYİM\nGlobal A.Ş. - İnsan Kaynakları Uzmanı (2019 - 2024)\n• İşe alım ve bordrolama\n\nEĞİTİM\nHacettepe Üniversitesi - Psikoloji (Lisans) - 2018\n\nBECERİLER\nBordro, SAP HR, İşe Alım, Mülakat`;
 

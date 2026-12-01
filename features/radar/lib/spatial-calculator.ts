@@ -53,14 +53,14 @@ export const SECTOR_CONSUMPTION_PROFILES: Record<string, SectorConsumptionProfil
   butcher: { requiredPopulation: 4600, frequencyLabel: 'Haftalık Alışveriş', upperSesAffinity: 1.15, midSesAffinity: 1.10, lowerSesAffinity: 0.85 },
   manav: { requiredPopulation: 4200, frequencyLabel: 'Haftalık Alışveriş', upperSesAffinity: 1.10, midSesAffinity: 1.10, lowerSesAffinity: 0.95 },
   stationery: { requiredPopulation: 5000, frequencyLabel: 'Dönemsel / Aylık İhtiyaç', upperSesAffinity: 1.15, midSesAffinity: 1.05, lowerSesAffinity: 0.90 },
-  dental_clinic: { requiredPopulation: 6000, frequencyLabel: 'Periyodik Sağlık & Bakım', upperSesAffinity: 1.40, midSesAffinity: 1.0, lowerSesAffinity: 0.70 },
+  dental_clinic: { requiredPopulation: 6000, frequencyLabel: 'Periyodik Sağlık ve Bakım', upperSesAffinity: 1.40, midSesAffinity: 1.0, lowerSesAffinity: 0.70 },
   real_estate: { requiredPopulation: 6000, frequencyLabel: 'Dönemsel Hizmet', upperSesAffinity: 1.25, midSesAffinity: 1.05, lowerSesAffinity: 0.75 },
   optician: { requiredPopulation: 7500, frequencyLabel: 'Yıllık / İhtiyaç Odaklı', upperSesAffinity: 1.20, midSesAffinity: 1.0, lowerSesAffinity: 0.80 },
-  pet_shop: { requiredPopulation: 7500, frequencyLabel: 'Aylık Mama & Bakım', upperSesAffinity: 1.50, midSesAffinity: 1.05, lowerSesAffinity: 0.50 },
+  pet_shop: { requiredPopulation: 7500, frequencyLabel: 'Aylık Mama ve Bakım', upperSesAffinity: 1.50, midSesAffinity: 1.05, lowerSesAffinity: 0.50 },
   dondurmaci: { requiredPopulation: 7500, frequencyLabel: 'Haftalık / Sezonluk Keyif', upperSesAffinity: 1.30, midSesAffinity: 1.10, lowerSesAffinity: 0.80 },
   cilingir: { requiredPopulation: 8000, frequencyLabel: 'Acil İhtiyaç Hizmeti', upperSesAffinity: 1.0, midSesAffinity: 1.0, lowerSesAffinity: 1.0 },
-  gym: { requiredPopulation: 8500, frequencyLabel: 'Aylık Üyelik & Spor', upperSesAffinity: 1.45, midSesAffinity: 1.05, lowerSesAffinity: 0.55 },
-  dry_cleaning: { requiredPopulation: 8500, frequencyLabel: 'Aylık Bakım & Temizlik', upperSesAffinity: 1.40, midSesAffinity: 1.0, lowerSesAffinity: 0.60 },
+  gym: { requiredPopulation: 8500, frequencyLabel: 'Aylık Üyelik ve Spor', upperSesAffinity: 1.45, midSesAffinity: 1.05, lowerSesAffinity: 0.55 },
+  dry_cleaning: { requiredPopulation: 8500, frequencyLabel: 'Aylık Bakım ve Temizlik', upperSesAffinity: 1.40, midSesAffinity: 1.0, lowerSesAffinity: 0.60 },
   insurance_agency: { requiredPopulation: 8500, frequencyLabel: 'Yıllık Poliçe Hizmeti', upperSesAffinity: 1.15, midSesAffinity: 1.05, lowerSesAffinity: 0.85 },
   kokorecci: { requiredPopulation: 9000, frequencyLabel: 'Gece / Seyrek Tüketim', upperSesAffinity: 0.75, midSesAffinity: 1.20, lowerSesAffinity: 1.20 },
   florist: { requiredPopulation: 9500, frequencyLabel: 'Özel Gün / Hediye Odaklı', upperSesAffinity: 1.45, midSesAffinity: 1.0, lowerSesAffinity: 0.55 },
@@ -69,64 +69,64 @@ export const SECTOR_CONSUMPTION_PROFILES: Record<string, SectorConsumptionProfil
   tatlici: { requiredPopulation: 11500, frequencyLabel: 'Özel Gün / Seyrek Tatlı Tüketimi', upperSesAffinity: 0.70, midSesAffinity: 1.25, lowerSesAffinity: 1.20 },
   lastikci: { requiredPopulation: 12000, frequencyLabel: 'Yıllık / Sezonluk Lastik Değişimi', upperSesAffinity: 0.95, midSesAffinity: 1.10, lowerSesAffinity: 1.05 },
   auto_gallery: { requiredPopulation: 15000, frequencyLabel: 'Çok Seyrek Araç Alım/Satım', upperSesAffinity: 1.10, midSesAffinity: 1.05, lowerSesAffinity: 0.85 },
-  travel_agency: { requiredPopulation: 16000, frequencyLabel: 'Yıllık Tatil & Vize', upperSesAffinity: 1.35, midSesAffinity: 1.0, lowerSesAffinity: 0.65 },
+  travel_agency: { requiredPopulation: 16000, frequencyLabel: 'Yıllık Tatil ve Vize', upperSesAffinity: 1.35, midSesAffinity: 1.0, lowerSesAffinity: 0.65 },
   law_firm: { requiredPopulation: 4500, frequencyLabel: 'Dönemsel Hukuki Danışmanlık', upperSesAffinity: 1.35, midSesAffinity: 1.0, lowerSesAffinity: 0.70 },
-  jewelry: { requiredPopulation: 9000, frequencyLabel: 'Yıllık & Özel Gün Alışverişi', upperSesAffinity: 1.35, midSesAffinity: 1.15, lowerSesAffinity: 0.90 },
+  jewelry: { requiredPopulation: 9000, frequencyLabel: 'Yıllık ve Özel Gün Alışverişi', upperSesAffinity: 1.35, midSesAffinity: 1.15, lowerSesAffinity: 0.90 },
   su_bayisi: { requiredPopulation: 6000, frequencyLabel: 'Haftalık Damacana Siparişi', upperSesAffinity: 1.05, midSesAffinity: 1.15, lowerSesAffinity: 1.10 },
   playstation_cafe: { requiredPopulation: 6500, frequencyLabel: 'Haftalık Sosyal Eğlence', upperSesAffinity: 1.10, midSesAffinity: 1.35, lowerSesAffinity: 1.40 },
-  internet_cafe: { requiredPopulation: 7500, frequencyLabel: 'Haftalık E-Spor & Oyun', upperSesAffinity: 0.90, midSesAffinity: 1.30, lowerSesAffinity: 1.45 },
-  parti_evi: { requiredPopulation: 8500, frequencyLabel: 'Aylık & Özel Gün Etkinliği', upperSesAffinity: 1.65, midSesAffinity: 1.20, lowerSesAffinity: 0.70 },
+  internet_cafe: { requiredPopulation: 7500, frequencyLabel: 'Haftalık E-Spor ve Oyun', upperSesAffinity: 0.90, midSesAffinity: 1.30, lowerSesAffinity: 1.45 },
+  parti_evi: { requiredPopulation: 8500, frequencyLabel: 'Aylık ve Özel Gün Etkinliği', upperSesAffinity: 1.65, midSesAffinity: 1.20, lowerSesAffinity: 0.70 },
   oto_ekspertiz: { requiredPopulation: 9500, frequencyLabel: 'Dönemsel Araç Alım Testi', upperSesAffinity: 1.15, midSesAffinity: 1.25, lowerSesAffinity: 1.10 },
   pilates_studio: { requiredPopulation: 6000, frequencyLabel: 'Haftada 2-3 Kez Spor', upperSesAffinity: 1.80, midSesAffinity: 1.20, lowerSesAffinity: 0.50 },
-  kitap_kafe: { requiredPopulation: 7000, frequencyLabel: 'Haftalık Çalışma & Okuma', upperSesAffinity: 1.60, midSesAffinity: 1.15, lowerSesAffinity: 0.60 },
-  tattoo_studio: { requiredPopulation: 9000, frequencyLabel: 'Özel & Sanatsal Hizmet', upperSesAffinity: 1.40, midSesAffinity: 1.20, lowerSesAffinity: 0.85 },
+  kitap_kafe: { requiredPopulation: 7000, frequencyLabel: 'Haftalık Çalışma ve Okuma', upperSesAffinity: 1.60, midSesAffinity: 1.15, lowerSesAffinity: 0.60 },
+  tattoo_studio: { requiredPopulation: 9000, frequencyLabel: 'Özel ve Sanatsal Hizmet', upperSesAffinity: 1.40, midSesAffinity: 1.20, lowerSesAffinity: 0.85 },
   dietitian: { requiredPopulation: 7000, frequencyLabel: 'Aylık Düzenli Beslenme Takibi', upperSesAffinity: 1.70, midSesAffinity: 1.15, lowerSesAffinity: 0.60 },
-  kargo_subesi: { requiredPopulation: 5000, frequencyLabel: 'Haftalık Kargo Teslimat & İade', upperSesAffinity: 1.30, midSesAffinity: 1.15, lowerSesAffinity: 0.95 },
+  kargo_subesi: { requiredPopulation: 5000, frequencyLabel: 'Haftalık Kargo Teslimat ve İade', upperSesAffinity: 1.30, midSesAffinity: 1.15, lowerSesAffinity: 0.95 },
   nail_art: { requiredPopulation: 5500, frequencyLabel: '3 Haftada Bir Bakım', upperSesAffinity: 1.75, midSesAffinity: 1.20, lowerSesAffinity: 0.60 },
-  guzellik_merkezi: { requiredPopulation: 6500, frequencyLabel: 'Aylık Cilt & Lazer Seansı', upperSesAffinity: 1.60, midSesAffinity: 1.15, lowerSesAffinity: 0.70 },
+  guzellik_merkezi: { requiredPopulation: 6500, frequencyLabel: 'Aylık Cilt ve Lazer Seansı', upperSesAffinity: 1.60, midSesAffinity: 1.15, lowerSesAffinity: 0.70 },
   surucu_kursu: { requiredPopulation: 9000, frequencyLabel: 'Dönemsel Ehliyet Eğitimi', upperSesAffinity: 1.05, midSesAffinity: 1.15, lowerSesAffinity: 1.15 },
   dil_kursu: { requiredPopulation: 10000, frequencyLabel: 'Dönemsel Yabancı Dil Eğitimi', upperSesAffinity: 1.60, midSesAffinity: 1.10, lowerSesAffinity: 0.60 },
-  etut_merkezi: { requiredPopulation: 7500, frequencyLabel: 'Yıllık Sınav & Kurs Programı', upperSesAffinity: 1.50, midSesAffinity: 1.20, lowerSesAffinity: 0.80 },
-  corbaci: { requiredPopulation: 6000, frequencyLabel: 'Haftalık & Gece Sıcak Tüketim', upperSesAffinity: 0.90, midSesAffinity: 1.25, lowerSesAffinity: 1.35 },
+  etut_merkezi: { requiredPopulation: 7500, frequencyLabel: 'Yıllık Sınav ve Kurs Programı', upperSesAffinity: 1.50, midSesAffinity: 1.20, lowerSesAffinity: 0.80 },
+  corbaci: { requiredPopulation: 6000, frequencyLabel: 'Haftalık ve Gece Sıcak Tüketim', upperSesAffinity: 0.90, midSesAffinity: 1.25, lowerSesAffinity: 1.35 },
   bufe_tost: { requiredPopulation: 3500, frequencyLabel: 'Haftada 2-3 Kez Hızlı Atıştırmalık', upperSesAffinity: 1.10, midSesAffinity: 1.25, lowerSesAffinity: 1.30 },
   kahvalti_salonu: { requiredPopulation: 7500, frequencyLabel: 'Hafta Sonu Aile Kahvaltısı', upperSesAffinity: 1.55, midSesAffinity: 1.15, lowerSesAffinity: 0.75 },
-  bubble_tea: { requiredPopulation: 6000, frequencyLabel: 'Haftalık İçecek & Tatlı Keyfi', upperSesAffinity: 1.60, midSesAffinity: 1.20, lowerSesAffinity: 0.70 },
+  bubble_tea: { requiredPopulation: 6000, frequencyLabel: 'Haftalık İçecek ve Tatlı Keyfi', upperSesAffinity: 1.60, midSesAffinity: 1.20, lowerSesAffinity: 0.70 },
   psikolog: { requiredPopulation: 7500, frequencyLabel: 'Haftalık / 2 Haftada Bir Seans', upperSesAffinity: 1.80, midSesAffinity: 1.15, lowerSesAffinity: 0.50 },
   noter: { requiredPopulation: 12000, frequencyLabel: 'Dönemsel Resmi İşlem', upperSesAffinity: 1.15, midSesAffinity: 1.05, lowerSesAffinity: 0.95 },
   mali_musavir: { requiredPopulation: 6000, frequencyLabel: 'Aylık Kurumsal Hizmet', upperSesAffinity: 1.35, midSesAffinity: 1.10, lowerSesAffinity: 0.85 },
-  motosiklet_servis: { requiredPopulation: 8500, frequencyLabel: 'Dönemsel Bakım & Ekipman', upperSesAffinity: 1.10, midSesAffinity: 1.25, lowerSesAffinity: 1.20 },
+  motosiklet_servis: { requiredPopulation: 8500, frequencyLabel: 'Dönemsel Bakım ve Ekipman', upperSesAffinity: 1.10, midSesAffinity: 1.25, lowerSesAffinity: 1.20 },
   oto_tuning: { requiredPopulation: 9000, frequencyLabel: 'Yıllık / İhtiyaç Odaklı Modifiye', upperSesAffinity: 1.25, midSesAffinity: 1.25, lowerSesAffinity: 1.05 },
-  outdoor_kamp: { requiredPopulation: 11000, frequencyLabel: 'Sezonluk Kamp & Doğa Sporları', upperSesAffinity: 1.50, midSesAffinity: 1.10, lowerSesAffinity: 0.65 },
+  outdoor_kamp: { requiredPopulation: 11000, frequencyLabel: 'Sezonluk Kamp ve Doğa Sporları', upperSesAffinity: 1.50, midSesAffinity: 1.10, lowerSesAffinity: 0.65 },
   muzik_kursu: { requiredPopulation: 8500, frequencyLabel: 'Haftalık Enstrüman Dersi', upperSesAffinity: 1.65, midSesAffinity: 1.10, lowerSesAffinity: 0.60 },
-  antika_vintage: { requiredPopulation: 12000, frequencyLabel: 'Özel İlgi & Koleksiyon', upperSesAffinity: 1.70, midSesAffinity: 1.05, lowerSesAffinity: 0.50 },
-  tobacco_shop: { requiredPopulation: 6000, frequencyLabel: 'Düzenli & Keyif Tüketimi', upperSesAffinity: 1.15, midSesAffinity: 1.20, lowerSesAffinity: 1.20 },
-  mimarlik_ofisi: { requiredPopulation: 8000, frequencyLabel: 'Dönemsel Dekorasyon & Proje', upperSesAffinity: 1.85, midSesAffinity: 1.10, lowerSesAffinity: 0.50 },
-  medikal_ortopedi: { requiredPopulation: 8500, frequencyLabel: 'Periyodik Sağlık & Bakım Cihazı', upperSesAffinity: 1.20, midSesAffinity: 1.05, lowerSesAffinity: 1.00 },
-  isitme_cihazi: { requiredPopulation: 14000, frequencyLabel: 'Yıllık Bakım & Cihaz Ayarı', upperSesAffinity: 1.25, midSesAffinity: 1.05, lowerSesAffinity: 0.90 },
-  pub_meyhane: { requiredPopulation: 6500, frequencyLabel: 'Haftalık Sosyalleşme & Keyif', upperSesAffinity: 1.70, midSesAffinity: 1.15, lowerSesAffinity: 0.60 },
-  waffle_cikolata: { requiredPopulation: 6000, frequencyLabel: 'Haftalık Tatlı & Çikolata', upperSesAffinity: 1.60, midSesAffinity: 1.20, lowerSesAffinity: 0.75 },
-  boutique: { requiredPopulation: 3500, frequencyLabel: 'Aylık Alışveriş & Moda', upperSesAffinity: 1.45, midSesAffinity: 1.15, lowerSesAffinity: 0.70 },
-  terzi: { requiredPopulation: 4500, frequencyLabel: 'Dönemsel Tadilat & Dikim', upperSesAffinity: 1.15, midSesAffinity: 1.10, lowerSesAffinity: 1.00 },
-  oto_elektrik: { requiredPopulation: 8000, frequencyLabel: 'Periyodik Akü & Elektrik Bakımı', upperSesAffinity: 1.05, midSesAffinity: 1.20, lowerSesAffinity: 1.15 },
+  antika_vintage: { requiredPopulation: 12000, frequencyLabel: 'Özel İlgi ve Koleksiyon', upperSesAffinity: 1.70, midSesAffinity: 1.05, lowerSesAffinity: 0.50 },
+  tobacco_shop: { requiredPopulation: 6000, frequencyLabel: 'Düzenli ve Keyif Tüketimi', upperSesAffinity: 1.15, midSesAffinity: 1.20, lowerSesAffinity: 1.20 },
+  mimarlik_ofisi: { requiredPopulation: 8000, frequencyLabel: 'Dönemsel Dekorasyon ve Proje', upperSesAffinity: 1.85, midSesAffinity: 1.10, lowerSesAffinity: 0.50 },
+  medikal_ortopedi: { requiredPopulation: 8500, frequencyLabel: 'Periyodik Sağlık ve Bakım Cihazı', upperSesAffinity: 1.20, midSesAffinity: 1.05, lowerSesAffinity: 1.00 },
+  isitme_cihazi: { requiredPopulation: 14000, frequencyLabel: 'Yıllık Bakım ve Cihaz Ayarı', upperSesAffinity: 1.25, midSesAffinity: 1.05, lowerSesAffinity: 0.90 },
+  pub_meyhane: { requiredPopulation: 6500, frequencyLabel: 'Haftalık Sosyalleşme ve Keyif', upperSesAffinity: 1.70, midSesAffinity: 1.15, lowerSesAffinity: 0.60 },
+  waffle_cikolata: { requiredPopulation: 6000, frequencyLabel: 'Haftalık Tatlı ve Çikolata', upperSesAffinity: 1.60, midSesAffinity: 1.20, lowerSesAffinity: 0.75 },
+  boutique: { requiredPopulation: 3500, frequencyLabel: 'Aylık Alışveriş ve Moda', upperSesAffinity: 1.45, midSesAffinity: 1.15, lowerSesAffinity: 0.70 },
+  terzi: { requiredPopulation: 4500, frequencyLabel: 'Dönemsel Tadilat ve Dikim', upperSesAffinity: 1.15, midSesAffinity: 1.10, lowerSesAffinity: 1.00 },
+  oto_elektrik: { requiredPopulation: 8000, frequencyLabel: 'Periyodik Akü ve Elektrik Bakımı', upperSesAffinity: 1.05, midSesAffinity: 1.20, lowerSesAffinity: 1.15 },
   kindergarten: { requiredPopulation: 6500, frequencyLabel: 'Haftalık / Aylık Okul Öncesi Eğitim', upperSesAffinity: 1.70, midSesAffinity: 1.20, lowerSesAffinity: 0.60 },
   software_agency: { requiredPopulation: 7500, frequencyLabel: 'Kurumsal Dijital Projeler', upperSesAffinity: 1.80, midSesAffinity: 1.10, lowerSesAffinity: 0.50 },
-  furniture: { requiredPopulation: 9000, frequencyLabel: 'Yıllık & Ev Kurulum Alışverişi', upperSesAffinity: 1.35, midSesAffinity: 1.15, lowerSesAffinity: 0.85 },
-  electronics: { requiredPopulation: 4000, frequencyLabel: 'Aylık Aksesuar & Hızlı Tamir', upperSesAffinity: 1.25, midSesAffinity: 1.20, lowerSesAffinity: 1.05 },
-  zuccaciye: { requiredPopulation: 4500, frequencyLabel: 'Aylık Ev Eşyası & Mutfak Gereçleri', upperSesAffinity: 1.10, midSesAffinity: 1.25, lowerSesAffinity: 1.20 },
-  hardware: { requiredPopulation: 5000, frequencyLabel: 'Dönemsel Tamirat & Nalburiye', upperSesAffinity: 1.10, midSesAffinity: 1.20, lowerSesAffinity: 1.15 },
-  perde: { requiredPopulation: 7000, frequencyLabel: 'Dönemsel Ev Tekstili & Perde', upperSesAffinity: 1.35, midSesAffinity: 1.15, lowerSesAffinity: 0.85 },
-  parfumeri: { requiredPopulation: 4500, frequencyLabel: 'Aylık Kozmetik & Bakım', upperSesAffinity: 1.55, midSesAffinity: 1.15, lowerSesAffinity: 0.70 },
-  shoe_store: { requiredPopulation: 5000, frequencyLabel: 'Mevsimlik Ayakkabı & Çanta', upperSesAffinity: 1.35, midSesAffinity: 1.20, lowerSesAffinity: 0.85 },
+  furniture: { requiredPopulation: 9000, frequencyLabel: 'Yıllık ve Ev Kurulum Alışverişi', upperSesAffinity: 1.35, midSesAffinity: 1.15, lowerSesAffinity: 0.85 },
+  electronics: { requiredPopulation: 4000, frequencyLabel: 'Aylık Aksesuar ve Hızlı Tamir', upperSesAffinity: 1.25, midSesAffinity: 1.20, lowerSesAffinity: 1.05 },
+  zuccaciye: { requiredPopulation: 4500, frequencyLabel: 'Aylık Ev Eşyası ve Mutfak Gereçleri', upperSesAffinity: 1.10, midSesAffinity: 1.25, lowerSesAffinity: 1.20 },
+  hardware: { requiredPopulation: 5000, frequencyLabel: 'Dönemsel Tamirat ve Nalburiye', upperSesAffinity: 1.10, midSesAffinity: 1.20, lowerSesAffinity: 1.15 },
+  perde: { requiredPopulation: 7000, frequencyLabel: 'Dönemsel Ev Tekstili ve Perde', upperSesAffinity: 1.35, midSesAffinity: 1.15, lowerSesAffinity: 0.85 },
+  parfumeri: { requiredPopulation: 4500, frequencyLabel: 'Aylık Kozmetik ve Bakım', upperSesAffinity: 1.55, midSesAffinity: 1.15, lowerSesAffinity: 0.70 },
+  shoe_store: { requiredPopulation: 5000, frequencyLabel: 'Mevsimlik Ayakkabı ve Çanta', upperSesAffinity: 1.35, midSesAffinity: 1.20, lowerSesAffinity: 0.85 },
   tup_bayisi: { requiredPopulation: 10000, frequencyLabel: 'Aylık Mutfak Tüpü Dağıtımı', upperSesAffinity: 0.70, midSesAffinity: 1.20, lowerSesAffinity: 1.45 },
-  kuruyemis: { requiredPopulation: 3500, frequencyLabel: 'Haftalık Taze Kuruyemiş & Kahve', upperSesAffinity: 1.25, midSesAffinity: 1.20, lowerSesAffinity: 1.10 },
-  hali_yikama: { requiredPopulation: 8500, frequencyLabel: 'Mevsimlik Halı & Koltuk Yıkama', upperSesAffinity: 1.25, midSesAffinity: 1.20, lowerSesAffinity: 1.00 },
+  kuruyemis: { requiredPopulation: 3500, frequencyLabel: 'Haftalık Taze Kuruyemiş ve Kahve', upperSesAffinity: 1.25, midSesAffinity: 1.20, lowerSesAffinity: 1.10 },
+  hali_yikama: { requiredPopulation: 8500, frequencyLabel: 'Mevsimlik Halı ve Koltuk Yıkama', upperSesAffinity: 1.25, midSesAffinity: 1.20, lowerSesAffinity: 1.00 },
   appliance_repair: { requiredPopulation: 8000, frequencyLabel: 'Acil Beyaz Eşya Servisi', upperSesAffinity: 1.10, midSesAffinity: 1.15, lowerSesAffinity: 1.10 },
-  photographer: { requiredPopulation: 7500, frequencyLabel: 'Dönemsel Vesikalık & Çekim', upperSesAffinity: 1.25, midSesAffinity: 1.15, lowerSesAffinity: 0.90 },
-  printing: { requiredPopulation: 9000, frequencyLabel: 'Kurumsal Matbaa & Baskı', upperSesAffinity: 1.30, midSesAffinity: 1.15, lowerSesAffinity: 0.90 },
-  cleaning_products: { requiredPopulation: 6500, frequencyLabel: 'Aylık Toptan Deterjan & Temizlik', upperSesAffinity: 1.05, midSesAffinity: 1.25, lowerSesAffinity: 1.25 },
-  toy_store: { requiredPopulation: 8000, frequencyLabel: 'Aylık & Hediye Oyuncak', upperSesAffinity: 1.50, midSesAffinity: 1.20, lowerSesAffinity: 0.75 },
-  bicycle_repair: { requiredPopulation: 9500, frequencyLabel: 'Sezonluk Bisiklet & Scooter Bakımı', upperSesAffinity: 1.35, midSesAffinity: 1.15, lowerSesAffinity: 0.85 },
-  aktar: { requiredPopulation: 5500, frequencyLabel: 'Aylık Doğal Bitki & Şifa Ürünleri', upperSesAffinity: 1.30, midSesAffinity: 1.15, lowerSesAffinity: 0.95 },
+  photographer: { requiredPopulation: 7500, frequencyLabel: 'Dönemsel Vesikalık ve Çekim', upperSesAffinity: 1.25, midSesAffinity: 1.15, lowerSesAffinity: 0.90 },
+  printing: { requiredPopulation: 9000, frequencyLabel: 'Kurumsal Matbaa ve Baskı', upperSesAffinity: 1.30, midSesAffinity: 1.15, lowerSesAffinity: 0.90 },
+  cleaning_products: { requiredPopulation: 6500, frequencyLabel: 'Aylık Toptan Deterjan ve Temizlik', upperSesAffinity: 1.05, midSesAffinity: 1.25, lowerSesAffinity: 1.25 },
+  toy_store: { requiredPopulation: 8000, frequencyLabel: 'Aylık ve Hediye Oyuncak', upperSesAffinity: 1.50, midSesAffinity: 1.20, lowerSesAffinity: 0.75 },
+  bicycle_repair: { requiredPopulation: 9500, frequencyLabel: 'Sezonluk Bisiklet ve Scooter Bakımı', upperSesAffinity: 1.35, midSesAffinity: 1.15, lowerSesAffinity: 0.85 },
+  aktar: { requiredPopulation: 5500, frequencyLabel: 'Aylık Doğal Bitki ve Şifa Ürünleri', upperSesAffinity: 1.30, midSesAffinity: 1.15, lowerSesAffinity: 0.95 },
 };
 
 export function computeRadarMetrics(
@@ -255,33 +255,33 @@ const SECTOR_CONCEPTS: Record<string, { upperSes: ConceptTemplate[]; standardSes
   cafe: {
     upperSes: [
       {
-        title: '3. Nesil Mikro-Kavurma & Sessiz Çalışma Alanı',
+        title: '3. Nesil Mikro-Kavurma ve Sessiz Çalışma Alanı',
         tag: 'Yüksek Kârlılık',
         description: 'Nitelikli tek köken çekirdekler, ergonomik priz/hızlı Wi-Fi altyapısı ve laptop dostu çalışma ortamı.',
-        targetAudience: 'Genç Profesyoneller & Freelance Çalışanlar',
+        targetAudience: 'Genç Profesyoneller ve Freelance Çalışanlar',
         suitabilityScore: 95,
       },
       {
-        title: 'Artisan Fırın & Şekersiz / Glutensiz Brunch',
-        tag: 'Trend & Yüksek Marj',
+        title: 'Artisan Fırın ve Şekersiz / Glutensiz Brunch',
+        tag: 'Trend ve Yüksek Marj',
         description: 'Taze ekşi mayalı fırın ürünleri, soğuk sıkım içecekler ve hafta sonu premium kahvaltı menüsü.',
-        targetAudience: 'Sağlık Bilinci Yüksek Kitle & Aileler',
+        targetAudience: 'Sağlık Bilinci Yüksek Kitle ve Aileler',
         suitabilityScore: 91,
       },
     ],
     standardSes: [
       {
-        title: 'Hızlı Al-Götür (Grab & Go) & Kahve Aboneliği',
+        title: 'Hızlı Al-Götür (Grab ve Go) & Kahve Aboneliği',
         tag: 'Yüksek Sürüm',
         description: 'Sabah iş saatlerinde ekspres servis, mobil ön sipariş ve avantajlı haftalık kahve paketleri.',
-        targetAudience: 'Toplu Taşıma & Ofis Yolcuları',
+        targetAudience: 'Toplu Taşıma ve Ofis Yolcuları',
         suitabilityScore: 92,
       },
       {
-        title: 'Tatlı & Yeni Nesil İçecek Füzyonu',
+        title: 'Tatlı ve Yeni Nesil İçecek Füzyonu',
         tag: 'Sosyal Çekim',
         description: 'Bubble tea, taze kruvasan sandviç ve sosyal medya etkileşimi yüksek tatlı menüsü.',
-        targetAudience: 'Öğrenciler & Genç Dinamik Kitle',
+        targetAudience: 'Öğrenciler ve Genç Dinamik Kitle',
         suitabilityScore: 88,
       },
     ],
@@ -289,33 +289,33 @@ const SECTOR_CONCEPTS: Record<string, { upperSes: ConceptTemplate[]; standardSes
   bakery: {
     upperSes: [
       {
-        title: 'Ekşi Mayalı Ekmek & Artisan Sandviç Bar',
+        title: 'Ekşi Mayalı Ekmek ve Artisan Sandviç Bar',
         tag: 'Günlük Sadakat',
         description: 'Geleneksel fermantasyonlu ekşi maya ekmekleri, gurme soğuk sandviçler ve sabah sıcak kahvaltı kutuları.',
-        targetAudience: 'Mahalle Sakinleri & Sağlıklı Yaşam Odaklılar',
+        targetAudience: 'Mahalle Sakinleri ve Sağlıklı Yaşam Odaklılar',
         suitabilityScore: 94,
       },
       {
-        title: 'Glutensiz & Diyabetik Butik Pastacılık',
+        title: 'Glutensiz ve Diyabetik Butik Pastacılık',
         tag: 'Niş Pazar',
         description: 'Diyetisyen onaylı rafine şekersiz tatlılar, özel un karışımları ve kişiye özel pasta siparişi.',
-        targetAudience: 'Özel Beslenenler & Kalori Bilinçli Kitle',
+        targetAudience: 'Özel Beslenenler ve Kalori Bilinçli Kitle',
         suitabilityScore: 89,
       },
     ],
     standardSes: [
       {
-        title: 'Sıcak Unlu Mamül & Çay / Kahvaltı İstasyonu',
+        title: 'Sıcak Unlu Mamül ve Çay / Kahvaltı İstasyonu',
         tag: 'Yüksek Frekans',
         description: 'Günün her saati taze poğaça, börek, simit ve çay eşliğinde hızlı ayaküstü kahvaltı.',
-        targetAudience: 'Çalışan Kitle & Sabah Yayaları',
+        targetAudience: 'Çalışan Kitle ve Sabah Yayaları',
         suitabilityScore: 93,
       },
       {
-        title: 'Taze Tatlı & Pasta / Özel Gün Butiği',
+        title: 'Taze Tatlı ve Pasta / Özel Gün Butiği',
         tag: 'Yüksek Sepet',
         description: 'Günlük taze pasta çeşitleri, kuru pasta paketleri ve uygun fiyatlı kutlama menüleri.',
-        targetAudience: 'Aileler & Mahalle Müdavimleri',
+        targetAudience: 'Aileler ve Mahalle Müdavimleri',
         suitabilityScore: 87,
       },
     ],
@@ -323,30 +323,30 @@ const SECTOR_CONCEPTS: Record<string, { upperSes: ConceptTemplate[]; standardSes
   pet_shop: {
     upperSes: [
       {
-        title: 'Doğal/Hipoalerjenik Mama & Butik Pet Kuaför',
+        title: 'Doğal/Hipoalerjenik Mama ve Butik Pet Kuaför',
         tag: 'Yüksek Sadakat',
         description: 'Randevulu tüy bakımı ve banyo, organik besinler ve adrese periyodik mama teslimat aboneliği.',
         targetAudience: 'Evcil Hayvan Sahibi Profesyoneller',
         suitabilityScore: 96,
       },
       {
-        title: 'Pet Oteli / Gündüz Bakım & Veteriner Danışmanlık',
+        title: 'Pet Oteli / Gündüz Bakım ve Veteriner Danışmanlık',
         tag: 'Katma Değerli',
         description: 'Seyahat dönemlerinde güvenli konaklama, sosyalleşme alanı ve temel sağlık takip hizmeti.',
-        targetAudience: 'Sık Seyahat Eden Çiftler & Aileler',
+        targetAudience: 'Sık Seyahat Eden Çiftler ve Aileler',
         suitabilityScore: 90,
       },
     ],
     standardSes: [
       {
-        title: 'Fiyat-Performans Mama & Hızlı Mahalle Servisi',
+        title: 'Fiyat-Performans Mama ve Hızlı Mahalle Servisi',
         tag: 'Düzenli Tüketim',
         description: 'Geniş marka yelpazesi, uygun fiyatlı kum/konserve paketleri ve WhatsApp üzerinden aynı gün teslimat.',
-        targetAudience: 'Mahalle Sakinleri & Aileler',
+        targetAudience: 'Mahalle Sakinleri ve Aileler',
         suitabilityScore: 92,
       },
       {
-        title: 'Aksesuar, Hijyen & Temel Bakım Merkezi',
+        title: 'Aksesuar, Hijyen ve Temel Bakım Merkezi',
         tag: 'Geniş Ürün Gamı',
         description: 'Tasma, oyuncak, taşıma çantası ve parazit/hijyen bakım ürünleri kombinasyonu.',
         targetAudience: 'Yeni Evcil Hayvan Edinenler',
@@ -357,17 +357,17 @@ const SECTOR_CONCEPTS: Record<string, { upperSes: ConceptTemplate[]; standardSes
   gym: {
     upperSes: [
       {
-        title: 'Birebir Reformer Pilates & Fonksiyonel Stüdyo',
+        title: 'Birebir Reformer Pilates ve Fonksiyonel Stüdyo',
         tag: 'Premium Üyelik',
         description: 'Küçük gruplarla kişiselleştirilmiş antrenman, postür düzeltme ve özel beslenme koçluğu.',
-        targetAudience: 'Plaza Çalışanları & Formuna Özen Gösterenler',
+        targetAudience: 'Plaza Çalışanları ve Formuna Özen Gösterenler',
         suitabilityScore: 95,
       },
       {
-        title: 'Wellness & Recovery / Sauna & Buz Banyosu',
-        tag: 'Trend & Lüks',
+        title: 'Wellness ve Recovery / Sauna ve Buz Banyosu',
+        tag: 'Trend ve Lüks',
         description: 'Egzersiz sonrası toparlanma terapileri, masaj ve bütünsel zindelik seansları.',
-        targetAudience: 'Spor Tutkunları & Yüksek Gelir Grubu',
+        targetAudience: 'Spor Tutkunları ve Yüksek Gelir Grubu',
         suitabilityScore: 88,
       },
     ],
@@ -376,14 +376,14 @@ const SECTOR_CONCEPTS: Record<string, { upperSes: ConceptTemplate[]; standardSes
         title: '24 Saat Açık Kartlı Akıllı Gym',
         tag: 'Düşük Maliyet',
         description: 'Personelsiz otomatik kart erişimi, esnek mesaili çalışanlar için modern kardiyo ve serbest ağırlık alanı.',
-        targetAudience: 'Gençler, Öğrenciler & Esnek Çalışanlar',
+        targetAudience: 'Gençler, Öğrenciler ve Esnek Çalışanlar',
         suitabilityScore: 93,
       },
       {
-        title: 'Kadınlara Özel Fitness & Grup Dersleri',
+        title: 'Kadınlara Özel Fitness ve Grup Dersleri',
         tag: 'Yüksek Talep',
         description: 'Zumba, step, spinning ve pilates grup seanslarıyla motive edici ve güvenli spor ortamı.',
-        targetAudience: 'Mahalle Kadınları & Genç Kızlar',
+        targetAudience: 'Mahalle Kadınları ve Genç Kızlar',
         suitabilityScore: 89,
       },
     ],
@@ -394,30 +394,30 @@ const SECTOR_CONCEPTS: Record<string, { upperSes: ConceptTemplate[]; standardSes
         title: 'Sağlıklı Kase (Bowl) & Akdeniz Mutfağı Ekspres',
         tag: 'Öğle Trafiği',
         description: 'Kalori ve protein dengeli taze kaseler, ızgara lezzetler ve kurumsal şirketlere toplu paket servis.',
-        targetAudience: 'Ofis Çalışanları & Sağlık Odaklılar',
+        targetAudience: 'Ofis Çalışanları ve Sağlık Odaklılar',
         suitabilityScore: 93,
       },
       {
-        title: 'Gurme Burger & Ev Yapımı Şarküteri Füzyonu',
+        title: 'Gurme Burger ve Ev Yapımı Şarküteri Füzyonu',
         tag: 'Deneyim Odaklı',
         description: 'Özel marine edilmiş etler, brioche ekmeği, el yapımı soslar ve akşam sosyal yemek deneyimi.',
-        targetAudience: 'Genç Gurmeler & Arkadaş Grupları',
+        targetAudience: 'Genç Gurmeler ve Arkadaş Grupları',
         suitabilityScore: 89,
       },
     ],
     standardSes: [
       {
-        title: 'Günün Ev Yemekleri & Hızlı Tabldot',
+        title: 'Günün Ev Yemekleri ve Hızlı Tabldot',
         tag: 'Sürekli Ciro',
         description: 'Anne eli lezzetinde zeytinyağlılar, sulu yemekler ve esnafa/ofislere ekonomik menüler.',
-        targetAudience: 'Çevre Esnafı & Çalışanlar',
+        targetAudience: 'Çevre Esnafı ve Çalışanlar',
         suitabilityScore: 94,
       },
       {
-        title: 'Sokak Lezzetleri & Gece Paket Servis İstasyonu',
+        title: 'Sokak Lezzetleri ve Gece Paket Servis İstasyonu',
         tag: 'Gece Hacmi',
         description: 'Tavuk pilav, köfte ekmek, dürüm çeşitleri ve 02:00’ye kadar süren paket operasyonu.',
-        targetAudience: 'Genç Nüfus & Gece Çalışanları',
+        targetAudience: 'Genç Nüfus ve Gece Çalışanları',
         suitabilityScore: 90,
       },
     ],
@@ -425,33 +425,33 @@ const SECTOR_CONCEPTS: Record<string, { upperSes: ConceptTemplate[]; standardSes
   hairdresser: {
     upperSes: [
       {
-        title: 'Medikal Manikür & Ekspres Nail Art Stüdyosu',
+        title: 'Medikal Manikür ve Ekspres Nail Art Stüdyosu',
         tag: 'Yüksek Frekans',
         description: 'Steril cihazlı medikal el/ayak bakımı, kalıcı oje ve VIP randevu deneyimi.',
-        targetAudience: 'İş Kadınları & Bakımına Düşkün Kitle',
+        targetAudience: 'İş Kadınları ve Bakımına Düşkün Kitle',
         suitabilityScore: 94,
       },
       {
-        title: 'Premium Erkek Saç Spa & Kişisel Stil Salonu',
+        title: 'Premium Erkek Saç Spa ve Kişisel Stil Salonu',
         tag: 'Yüksek Sepet',
         description: 'Saç/sakal terapisi, cilt bakımı ve kahve ikramlı rahatlatıcı salon atmosferi.',
-        targetAudience: 'Bakımlı Erkekler & Profesyoneller',
+        targetAudience: 'Bakımlı Erkekler ve Profesyoneller',
         suitabilityScore: 90,
       },
     ],
     standardSes: [
       {
-        title: 'Hızlı & Uygun Fiyatlı Aile Kuaförü',
+        title: 'Hızlı ve Uygun Fiyatlı Aile Kuaförü',
         tag: 'Geniş Kitle',
         description: 'Saç kesimi, boya ve fön işlemlerinde hızlı servis ve mahalle müdavimlerine özel fiyat avantajı.',
-        targetAudience: 'Aileler & Mahalle Sakinleri',
+        targetAudience: 'Aileler ve Mahalle Sakinleri',
         suitabilityScore: 92,
       },
       {
-        title: 'Özel Gün Türban & Gelin Başı Tasarım Salonu',
+        title: 'Özel Gün Türban ve Gelin Başı Tasarım Salonu',
         tag: 'Sezonluk Yüksek Gelir',
         description: 'Düğün, nişan ve mezuniyetler için profesyonel makyaj ve tasarım paketleri.',
-        targetAudience: 'Genç Kızlar & Düğün/Kutlama Hazırlığı Yapanlar',
+        targetAudience: 'Genç Kızlar ve Düğün/Kutlama Hazırlığı Yapanlar',
         suitabilityScore: 87,
       },
     ],
@@ -459,17 +459,17 @@ const SECTOR_CONCEPTS: Record<string, { upperSes: ConceptTemplate[]; standardSes
   market: {
     upperSes: [
       {
-        title: 'Gurme Şarküteri & Doğal / Organik Köy Ürünleri',
+        title: 'Gurme Şarküteri ve Doğal / Organik Köy Ürünleri',
         tag: 'Yüksek Sepet',
         description: 'Coğrafi işaretli peynirler, soğuk sıkım zeytinyağları, katkısız mezeler ve ithal soslar.',
         targetAudience: 'Gurme Damak Tadı Olan Aileler',
         suitabilityScore: 95,
       },
       {
-        title: 'Hızlı Butik Şarap, Peynir & Meze İstasyonu',
+        title: 'Hızlı Butik Şarap, Peynir ve Meze İstasyonu',
         tag: 'Akşam Trafiği',
         description: 'Akşam eve dönüş saatlerinde pratik atıştırmalık ve meze tabakları hazır paket satışı.',
-        targetAudience: 'Sosyal Çiftler & Misafir Ağırlayanlar',
+        targetAudience: 'Sosyal Çiftler ve Misafir Ağırlayanlar',
         suitabilityScore: 89,
       },
     ],
@@ -478,14 +478,14 @@ const SECTOR_CONCEPTS: Record<string, { upperSes: ConceptTemplate[]; standardSes
         title: '15 Dakikada WhatsApp / Telefon Mahalle Marketi',
         tag: 'Hızlı Servis',
         description: 'Temel gıda, manav ve acil ev ihtiyaçlarını doğrudan kapıya ulaştıran güvenilir mahalle bakkalı.',
-        targetAudience: 'Ev Hanımları & Yoğun Aileler',
+        targetAudience: 'Ev Hanımları ve Yoğun Aileler',
         suitabilityScore: 93,
       },
       {
         title: 'Toptan Fiyatına Perakende Temel Tüketim Marketi',
         tag: 'Hacimli Satış',
         description: 'Bakliyat, temizlik ve içecek ürünlerinde çoklu alım indirimleriyle bölge halkının tercihi olma.',
-        targetAudience: 'Geniş Aileler & Bütçe Odaklılar',
+        targetAudience: 'Geniş Aileler ve Bütçe Odaklılar',
         suitabilityScore: 88,
       },
     ],
@@ -493,30 +493,30 @@ const SECTOR_CONCEPTS: Record<string, { upperSes: ConceptTemplate[]; standardSes
   pharmacy: {
     upperSes: [
       {
-        title: 'Dermokozmetik & Bütünsel Sağlık Danışmanlığı',
+        title: 'Dermokozmetik ve Bütünsel Sağlık Danışmanlığı',
         tag: 'Yüksek Marj',
-        description: 'Cilt analiz seansları, premium vitamin & anti-aging takviyeleri ve uzman eczacı tavsiyesi.',
+        description: 'Cilt analiz seansları, premium vitamin ve anti-aging takviyeleri ve uzman eczacı tavsiyesi.',
         targetAudience: 'Cilt ve Sağlık Bilinci Yüksek Kitle',
         suitabilityScore: 95,
       },
       {
-        title: 'Anne-Bebek & Organik Bakım Ürünleri Köşesi',
+        title: 'Anne-Bebek ve Organik Bakım Ürünleri Köşesi',
         tag: 'Sadık Müşteri',
         description: 'Bebek beslenmesi, organik anne bakım ürünleri ve gelişim takip destek ürünleri.',
-        targetAudience: 'Yeni Anneler & Bebekli Aileler',
+        targetAudience: 'Yeni Anneler ve Bebekli Aileler',
         suitabilityScore: 91,
       },
     ],
     standardSes: [
       {
-        title: 'Geniş Reçeteli İlaç & Medikal Destek Merkezi',
+        title: 'Geniş Reçeteli İlaç ve Medikal Destek Merkezi',
         tag: 'Temel Sağlık',
         description: 'Hızlı ilaç temini, tansiyon/şeker ölçümü ve ortopedik medikal malzeme stoku.',
-        targetAudience: 'Mahalle Sakinleri & Yaşlı Nüfus',
+        targetAudience: 'Mahalle Sakinleri ve Yaşlı Nüfus',
         suitabilityScore: 94,
       },
       {
-        title: 'Bitkisel Çaylar & Ekonomik Takviye Edici Gıdalar',
+        title: 'Bitkisel Çaylar ve Ekonomik Takviye Edici Gıdalar',
         tag: 'Önleyici Sağlık',
         description: 'Bağışıklık güçlendirici doğal karışımlar, kış çayları ve uygun fiyatlı gıda takviyeleri.',
         targetAudience: 'Her Yaştan Bölge Sakini',
@@ -528,9 +528,9 @@ const SECTOR_CONCEPTS: Record<string, { upperSes: ConceptTemplate[]; standardSes
     upperSes: [
       {
         title: 'Deneyim ve Kalite Odaklı Butik Hizmet Noktası',
-        tag: 'Prestij & Marj',
+        tag: 'Prestij ve Marj',
         description: 'A/A+ gelir grubunun beklentilerine uygun, kişiselleştirilmiş ve dijitalleşmiş hizmet tasarımı.',
-        targetAudience: 'Bölge Sakinleri & Şehirli Profesyoneller',
+        targetAudience: 'Bölge Sakinleri ve Şehirli Profesyoneller',
         suitabilityScore: 92,
       },
     ],
@@ -539,7 +539,7 @@ const SECTOR_CONCEPTS: Record<string, { upperSes: ConceptTemplate[]; standardSes
         title: 'Fiyat-Performans ve Hızlı Teslimat Odaklı Girişim',
         tag: 'Yüksek Hacim',
         description: 'Bölgenin yoğun yaya trafiğine hitap eden, uygun maliyetli ve süratli hizmet modeli.',
-        targetAudience: 'Mahalle Halkı & Transit Geçenler',
+        targetAudience: 'Mahalle Halkı ve Transit Geçenler',
         suitabilityScore: 91,
       },
     ],
@@ -562,7 +562,7 @@ export interface SectorPopularityMeta {
 export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   {
     key: 'bakery',
-    label: 'Fırın & Ekmek / Unlu Mamüller',
+    label: 'Fırın ve Ekmek / Unlu Mamüller',
     emoji: '🥐',
     domainGroup: 'food',
     requiredPop: 2200,
@@ -574,7 +574,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'market',
-    label: 'Bakkal & Mahalle Marketi',
+    label: 'Bakkal ve Mahalle Marketi',
     emoji: '🛒',
     domainGroup: 'food',
     requiredPop: 1800,
@@ -586,7 +586,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'borekci',
-    label: 'Börekçi & Pide / Poğaça Salonu',
+    label: 'Börekçi ve Pide / Poğaça Salonu',
     emoji: '🥧',
     domainGroup: 'food',
     requiredPop: 2400,
@@ -598,7 +598,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'cigkofteci',
-    label: 'Çiğ Köfteci & Dürüm Evi',
+    label: 'Çiğ Köfteci ve Dürüm Evi',
     emoji: '🌯',
     domainGroup: 'food',
     requiredPop: 2500,
@@ -610,7 +610,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'hairdresser',
-    label: 'Kuaför, Berber & Güzellik Salonu',
+    label: 'Kuaför, Berber ve Güzellik Salonu',
     emoji: '💇',
     domainGroup: 'service',
     requiredPop: 2300,
@@ -622,7 +622,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'cafe',
-    label: 'Kafe, Kahve Dükkanı & Çay Ocağı',
+    label: 'Kafe, Kahve Dükkanı ve Çay Ocağı',
     emoji: '☕',
     domainGroup: 'food',
     requiredPop: 2800,
@@ -634,7 +634,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'restaurant',
-    label: 'Restoran, Lokanta & Ev Yemekleri',
+    label: 'Restoran, Lokanta ve Ev Yemekleri',
     emoji: '🍲',
     domainGroup: 'food',
     requiredPop: 2900,
@@ -646,7 +646,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'pharmacy',
-    label: 'Eczane & Medikal Ürünler',
+    label: 'Eczane ve Medikal Ürünler',
     emoji: '💊',
     domainGroup: 'service',
     requiredPop: 3500,
@@ -658,7 +658,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'donerci',
-    label: 'Dönerci & Kebap / Pide Salonu',
+    label: 'Dönerci ve Kebap / Pide Salonu',
     emoji: '🥙',
     domainGroup: 'food',
     requiredPop: 3200,
@@ -670,7 +670,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'dry_cleaning',
-    label: 'Kuru Temizleme, Terzi & Lostra',
+    label: 'Kuru Temizleme, Terzi ve Lostra',
     emoji: '🧺',
     domainGroup: 'service',
     requiredPop: 4500,
@@ -682,7 +682,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'butcher',
-    label: 'Kasap & Şarküteri / Tavukçu',
+    label: 'Kasap ve Şarküteri / Tavukçu',
     emoji: '🥩',
     domainGroup: 'food',
     requiredPop: 4200,
@@ -694,7 +694,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'manav',
-    label: 'Manav & Taze Meyve / Sebze',
+    label: 'Manav ve Taze Meyve / Sebze',
     emoji: '🍏',
     domainGroup: 'food',
     requiredPop: 3800,
@@ -706,7 +706,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'car_wash',
-    label: 'Oto Yıkama & Detailing / Kuaför',
+    label: 'Oto Yıkama ve Detailing / Kuaför',
     emoji: '🚗',
     domainGroup: 'service',
     requiredPop: 5000,
@@ -718,7 +718,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'stationery',
-    label: 'Kırtasiye, Kitap & Fotokopi / Baskı',
+    label: 'Kırtasiye, Kitap ve Fotokopi / Baskı',
     emoji: '📚',
     domainGroup: 'retail',
     requiredPop: 4800,
@@ -730,7 +730,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'electronics',
-    label: 'Telefon, GSM & Elektronik Tamir',
+    label: 'Telefon, GSM ve Elektronik Tamir',
     emoji: '📱',
     domainGroup: 'retail',
     requiredPop: 4600,
@@ -742,7 +742,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'tatlici',
-    label: 'Tatlıcı, Pastane & Baklavacı',
+    label: 'Tatlıcı, Pastane ve Baklavacı',
     emoji: '🍰',
     domainGroup: 'food',
     requiredPop: 5200,
@@ -754,7 +754,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'pet_shop',
-    label: 'Petshop & Veteriner / Evcil Hayvan',
+    label: 'Petshop ve Veteriner / Evcil Hayvan',
     emoji: '🐾',
     domainGroup: 'service',
     requiredPop: 5500,
@@ -766,7 +766,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'florist',
-    label: 'Çiçekçi & Tasarım Butik Atölye',
+    label: 'Çiçekçi ve Tasarım Butik Atölye',
     emoji: '💐',
     domainGroup: 'retail',
     requiredPop: 5800,
@@ -778,7 +778,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'cilingir',
-    label: 'Çilingir, Anahtarcı & Kilit Servisi',
+    label: 'Çilingir, Anahtarcı ve Kilit Servisi',
     emoji: '🔑',
     domainGroup: 'service',
     requiredPop: 6200,
@@ -790,7 +790,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'lastikci',
-    label: 'Lastikçi, Balans & Yol Yardım',
+    label: 'Lastikçi, Balans ve Yol Yardım',
     emoji: '🛞',
     domainGroup: 'service',
     requiredPop: 6000,
@@ -802,7 +802,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'dental_clinic',
-    label: 'Diş Kliniği & Ağız/Diş Sağlığı',
+    label: 'Diş Kliniği ve Ağız/Diş Sağlığı',
     emoji: '🦷',
     domainGroup: 'service',
     requiredPop: 6500,
@@ -814,7 +814,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'gym',
-    label: 'Fitness & Spor Salonu / Pilates',
+    label: 'Fitness ve Spor Salonu / Pilates',
     emoji: '🏋️',
     domainGroup: 'service',
     requiredPop: 7800,
@@ -826,7 +826,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'optician',
-    label: 'Optik & Gözlük Mağazası',
+    label: 'Optik ve Gözlük Mağazası',
     emoji: '👓',
     domainGroup: 'retail',
     requiredPop: 7200,
@@ -838,7 +838,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'zuccaciye',
-    label: 'Züccaciye & Ev Gereçleri / Plastik',
+    label: 'Züccaciye ve Ev Gereçleri / Plastik',
     emoji: '🍽️',
     domainGroup: 'retail',
     requiredPop: 6800,
@@ -850,7 +850,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'boutique',
-    label: 'Butik & Kadın/Erkek Giyim',
+    label: 'Butik ve Kadın/Erkek Giyim',
     emoji: '👗',
     domainGroup: 'retail',
     requiredPop: 6000,
@@ -862,7 +862,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'hardware',
-    label: 'Nalburiye, Hırdavat & Yapı Market',
+    label: 'Nalburiye, Hırdavat ve Yapı Market',
     emoji: '🔨',
     domainGroup: 'retail',
     requiredPop: 6200,
@@ -874,7 +874,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'dondurmaci',
-    label: 'Dondurmacı & Waffle Cafe',
+    label: 'Dondurmacı ve Waffle Cafe',
     emoji: '🍦',
     domainGroup: 'food',
     requiredPop: 6400,
@@ -886,7 +886,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'kokorecci',
-    label: 'Kokoreççi & Midyeci / Sokak Lezzeti',
+    label: 'Kokoreççi ve Midyeci / Sokak Lezzeti',
     emoji: '🍢',
     domainGroup: 'food',
     requiredPop: 6600,
@@ -898,7 +898,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'balikci',
-    label: 'Balıkçı & Balık Pişiricisi',
+    label: 'Balıkçı ve Balık Pişiricisi',
     emoji: '🐟',
     domainGroup: 'food',
     requiredPop: 7500,
@@ -910,7 +910,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'oto_elektrik',
-    label: 'Oto Elektrik, Akü & Far Servisi',
+    label: 'Oto Elektrik, Akü ve Far Servisi',
     emoji: '🔋',
     domainGroup: 'service',
     requiredPop: 8500,
@@ -922,7 +922,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'furniture',
-    label: 'Mobilya & Koltuk Döşeme / Tamir',
+    label: 'Mobilya ve Koltuk Döşeme / Tamir',
     emoji: '🛋️',
     domainGroup: 'retail',
     requiredPop: 8800,
@@ -934,7 +934,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'perde',
-    label: 'Perde, Mefruşat & Ev Tekstili',
+    label: 'Perde, Mefruşat ve Ev Tekstili',
     emoji: '🪟',
     domainGroup: 'retail',
     requiredPop: 8200,
@@ -946,7 +946,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'jewelry',
-    label: 'Kuyumcu & Sarraf / Altın & Takı',
+    label: 'Kuyumcu ve Sarraf / Altın ve Takı',
     emoji: '💍',
     domainGroup: 'retail',
     requiredPop: 9000,
@@ -958,7 +958,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'parfumeri',
-    label: 'Parfümeri, Kozmetik & Bakım',
+    label: 'Parfümeri, Kozmetik ve Bakım',
     emoji: '💄',
     domainGroup: 'retail',
     requiredPop: 8000,
@@ -970,7 +970,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'shoe_store',
-    label: 'Ayakkabıcı & Çanta / Deri Mağazası',
+    label: 'Ayakkabıcı ve Çanta / Deri Mağazası',
     emoji: '👠',
     domainGroup: 'retail',
     requiredPop: 8400,
@@ -982,7 +982,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'su_bayisi',
-    label: 'Su Bayisi & Damacana Dağıtım',
+    label: 'Su Bayisi ve Damacana Dağıtım',
     emoji: '💧',
     domainGroup: 'food',
     requiredPop: 7000,
@@ -994,7 +994,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'tup_bayisi',
-    label: 'Tüp & Mutfak Gaz Dağıtım Bayisi',
+    label: 'Tüp ve Mutfak Gaz Dağıtım Bayisi',
     emoji: '🔥',
     domainGroup: 'retail',
     requiredPop: 9500,
@@ -1006,7 +1006,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'kuruyemis',
-    label: 'Kuruyemişçi & Şekerleme / Kahve',
+    label: 'Kuruyemişçi ve Şekerleme / Kahve',
     emoji: '🥜',
     domainGroup: 'food',
     requiredPop: 7200,
@@ -1018,7 +1018,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'hali_yikama',
-    label: 'Halı Yıkama & Koltuk Temizleme',
+    label: 'Halı Yıkama ve Koltuk Temizleme',
     emoji: '🧼',
     domainGroup: 'service',
     requiredPop: 9000,
@@ -1030,7 +1030,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'appliance_repair',
-    label: 'Beyaz Eşya & Ev Aletleri Servisi',
+    label: 'Beyaz Eşya ve Ev Aletleri Servisi',
     emoji: '🔌',
     domainGroup: 'service',
     requiredPop: 9200,
@@ -1042,7 +1042,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'kindergarten',
-    label: 'Butik Anaokulu & Çocuk Oyun Evi',
+    label: 'Butik Anaokulu ve Çocuk Oyun Evi',
     emoji: '🧸',
     domainGroup: 'service',
     requiredPop: 8500,
@@ -1054,7 +1054,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'law_firm',
-    label: 'Avukatlık & Hukuk Danışmanlığı',
+    label: 'Avukatlık ve Hukuk Danışmanlığı',
     emoji: '⚖️',
     domainGroup: 'service',
     requiredPop: 9400,
@@ -1066,7 +1066,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'insurance_agency',
-    label: 'Sigorta Acentesi & Kasko / DASK',
+    label: 'Sigorta Acentesi ve Kasko / DASK',
     emoji: '🛡️',
     domainGroup: 'service',
     requiredPop: 9200,
@@ -1078,7 +1078,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'real_estate',
-    label: 'Emlak & Gayrimenkul Yatırım Ofisi',
+    label: 'Emlak ve Gayrimenkul Yatırım Ofisi',
     emoji: '🏢',
     domainGroup: 'service',
     requiredPop: 8600,
@@ -1090,7 +1090,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'photographer',
-    label: 'Fotoğrafçı & Vesikalık / Stüdyo',
+    label: 'Fotoğrafçı ve Vesikalık / Stüdyo',
     emoji: '📸',
     domainGroup: 'service',
     requiredPop: 9600,
@@ -1102,7 +1102,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'printing',
-    label: 'Matbaa, Etiket & Promosyon Baskı',
+    label: 'Matbaa, Etiket ve Promosyon Baskı',
     emoji: '🖨️',
     domainGroup: 'service',
     requiredPop: 9800,
@@ -1114,7 +1114,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'cleaning_products',
-    label: 'Temizlik Ürünleri & Kimyasalları',
+    label: 'Temizlik Ürünleri ve Kimyasalları',
     emoji: '🧽',
     domainGroup: 'retail',
     requiredPop: 9700,
@@ -1126,7 +1126,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'toy_store',
-    label: 'Oyuncakçı & Çocuk Gelişim Ürünleri',
+    label: 'Oyuncakçı ve Çocuk Gelişim Ürünleri',
     emoji: '🎯',
     domainGroup: 'retail',
     requiredPop: 9500,
@@ -1138,7 +1138,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'bicycle_repair',
-    label: 'Bisiklet & Scooter Satış / Tamir',
+    label: 'Bisiklet ve Scooter Satış / Tamir',
     emoji: '🚲',
     domainGroup: 'retail',
     requiredPop: 9900,
@@ -1150,7 +1150,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'aktar',
-    label: 'Aktar, Baharatçı & Şifalı Bitkiler',
+    label: 'Aktar, Baharatçı ve Şifalı Bitkiler',
     emoji: '🌿',
     domainGroup: 'retail',
     requiredPop: 8800,
@@ -1162,7 +1162,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'playstation_cafe',
-    label: 'Playstation & Konsol Oyun Salonu',
+    label: 'Playstation ve Konsol Oyun Salonu',
     emoji: '🎮',
     domainGroup: 'service',
     requiredPop: 6500,
@@ -1174,7 +1174,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'internet_cafe',
-    label: 'İnternet Cafe & E-Spor Gaming Arena',
+    label: 'İnternet Cafe ve E-Spor Gaming Arena',
     emoji: '🖥️',
     domainGroup: 'service',
     requiredPop: 7500,
@@ -1186,7 +1186,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'parti_evi',
-    label: 'Parti Evi & Çocuk Oyun / Etkinlik',
+    label: 'Parti Evi ve Çocuk Oyun / Etkinlik',
     emoji: '🎈',
     domainGroup: 'service',
     requiredPop: 8500,
@@ -1198,7 +1198,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'oto_ekspertiz',
-    label: 'Oto Ekspertiz & Dyno Test / Computest',
+    label: 'Oto Ekspertiz ve Dyno Test / Computest',
     emoji: '🔍',
     domainGroup: 'service',
     requiredPop: 9500,
@@ -1210,7 +1210,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'pilates_studio',
-    label: 'Reformer Pilates & Yoga Stüdyosu',
+    label: 'Reformer Pilates ve Yoga Stüdyosu',
     emoji: '🧘',
     domainGroup: 'service',
     requiredPop: 6000,
@@ -1222,7 +1222,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'kitap_kafe',
-    label: 'Kitap Kafe, Kütüphane & Çalışma Alanı',
+    label: 'Kitap Kafe, Kütüphane ve Çalışma Alanı',
     emoji: '📖',
     domainGroup: 'food',
     requiredPop: 7000,
@@ -1234,7 +1234,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'tattoo_studio',
-    label: 'Dövme & Piercing Stüdyosu',
+    label: 'Dövme ve Piercing Stüdyosu',
     emoji: '✒️',
     domainGroup: 'service',
     requiredPop: 9000,
@@ -1246,7 +1246,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'dietitian',
-    label: 'Diyetisyen, Beslenme & Zayıflama Kliniği',
+    label: 'Diyetisyen, Beslenme ve Zayıflama Kliniği',
     emoji: '🥗',
     domainGroup: 'service',
     requiredPop: 7000,
@@ -1258,7 +1258,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'kargo_subesi',
-    label: 'Kargo Şubesi & Dağıtım Merkezi',
+    label: 'Kargo Şubesi ve Dağıtım Merkezi',
     emoji: '📦',
     domainGroup: 'service',
     requiredPop: 5000,
@@ -1270,7 +1270,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'nail_art',
-    label: 'Nail Art & Protez Tırnak Butiği',
+    label: 'Nail Art ve Protez Tırnak Butiği',
     emoji: '💅',
     domainGroup: 'service',
     requiredPop: 5500,
@@ -1282,7 +1282,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'guzellik_merkezi',
-    label: 'Güzellik Merkezi & Lazer Epilasyon',
+    label: 'Güzellik Merkezi ve Lazer Epilasyon',
     emoji: '💆',
     domainGroup: 'service',
     requiredPop: 6500,
@@ -1294,7 +1294,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'surucu_kursu',
-    label: 'Sürücü Kursu & Ehliyet / Direksiyon',
+    label: 'Sürücü Kursu ve Ehliyet / Direksiyon',
     emoji: '🚗',
     domainGroup: 'service',
     requiredPop: 9000,
@@ -1306,7 +1306,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'dil_kursu',
-    label: 'Yabancı Dil Kursu & Akademi',
+    label: 'Yabancı Dil Kursu ve Akademi',
     emoji: '🌐',
     domainGroup: 'service',
     requiredPop: 10000,
@@ -1318,7 +1318,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'etut_merkezi',
-    label: 'Etüt Merkezi, YKS & LGS Hazırlık',
+    label: 'Etüt Merkezi, YKS ve LGS Hazırlık',
     emoji: '🎓',
     domainGroup: 'service',
     requiredPop: 7500,
@@ -1330,7 +1330,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'corbaci',
-    label: 'Çorbacı & Gece Lezzetleri / Paçacı',
+    label: 'Çorbacı ve Gece Lezzetleri / Paçacı',
     emoji: '🥣',
     domainGroup: 'food',
     requiredPop: 6000,
@@ -1342,7 +1342,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'bufe_tost',
-    label: 'Büfe, Tost & Sandviç / Kumru',
+    label: 'Büfe, Tost ve Sandviç / Kumru',
     emoji: '🥪',
     domainGroup: 'food',
     requiredPop: 3500,
@@ -1354,7 +1354,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'kahvalti_salonu',
-    label: 'Kahvaltı Salonu & Serpme Köy Kahvaltısı',
+    label: 'Kahvaltı Salonu ve Serpme Köy Kahvaltısı',
     emoji: '🍳',
     domainGroup: 'food',
     requiredPop: 7500,
@@ -1366,7 +1366,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'bubble_tea',
-    label: 'Bubble Tea, Smoothie & Meyve Suyu',
+    label: 'Bubble Tea, Smoothie ve Meyve Suyu',
     emoji: '🧋',
     domainGroup: 'food',
     requiredPop: 6000,
@@ -1378,7 +1378,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'psikolog',
-    label: 'Psikolog & Aile Danışmanlık Merkezi',
+    label: 'Psikolog ve Aile Danışmanlık Merkezi',
     emoji: '🧠',
     domainGroup: 'service',
     requiredPop: 7500,
@@ -1390,7 +1390,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'noter',
-    label: 'Noter & Resmi Onay Dairesi',
+    label: 'Noter ve Resmi Onay Dairesi',
     emoji: '📜',
     domainGroup: 'service',
     requiredPop: 12000,
@@ -1402,7 +1402,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'mali_musavir',
-    label: 'Mali Müşavir & Muhasebe Bürosu',
+    label: 'Mali Müşavir ve Muhasebe Bürosu',
     emoji: '💼',
     domainGroup: 'service',
     requiredPop: 6000,
@@ -1414,7 +1414,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'motosiklet_servis',
-    label: 'Motosiklet Servisi & Ekipman / Kask',
+    label: 'Motosiklet Servisi ve Ekipman / Kask',
     emoji: '🏍️',
     domainGroup: 'service',
     requiredPop: 8500,
@@ -1426,7 +1426,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'oto_tuning',
-    label: 'Oto Cam Filmi, PPF & Ses Sistemleri',
+    label: 'Oto Cam Filmi, PPF ve Ses Sistemleri',
     emoji: '🎛️',
     domainGroup: 'service',
     requiredPop: 9000,
@@ -1438,7 +1438,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'outdoor_kamp',
-    label: 'Kamp, Balıkçılık & Outdoor Mağazası',
+    label: 'Kamp, Balıkçılık ve Outdoor Mağazası',
     emoji: '🏕️',
     domainGroup: 'retail',
     requiredPop: 11000,
@@ -1450,7 +1450,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'muzik_kursu',
-    label: 'Müzik Kursu & Enstrüman Satışı',
+    label: 'Müzik Kursu ve Enstrüman Satışı',
     emoji: '🎸',
     domainGroup: 'service',
     requiredPop: 8500,
@@ -1462,7 +1462,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'antika_vintage',
-    label: 'Antika, Vintage & Plak Dükkanı',
+    label: 'Antika, Vintage ve Plak Dükkanı',
     emoji: '🏺',
     domainGroup: 'retail',
     requiredPop: 12000,
@@ -1474,7 +1474,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'tobacco_shop',
-    label: 'Tobacco Shop & Nargile / Puro',
+    label: 'Tobacco Shop ve Nargile / Puro',
     emoji: '🚬',
     domainGroup: 'retail',
     requiredPop: 6000,
@@ -1486,7 +1486,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'mimarlik_ofisi',
-    label: 'Mimarlık & İç Mimarlık Tasarım',
+    label: 'Mimarlık ve İç Mimarlık Tasarım',
     emoji: '🏛️',
     domainGroup: 'service',
     requiredPop: 8000,
@@ -1498,7 +1498,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'medikal_ortopedi',
-    label: 'Medikal & Ortopedi / Hasta Bakım',
+    label: 'Medikal ve Ortopedi / Hasta Bakım',
     emoji: '🏥',
     domainGroup: 'retail',
     requiredPop: 8500,
@@ -1510,7 +1510,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'isitme_cihazi',
-    label: 'İşitme Cihazları Satış & Uygulama',
+    label: 'İşitme Cihazları Satış ve Uygulama',
     emoji: '👂',
     domainGroup: 'service',
     requiredPop: 14000,
@@ -1522,7 +1522,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'pub_meyhane',
-    label: 'Pub, Meyhane & Bira Evi / Gastro',
+    label: 'Pub, Meyhane ve Bira Evi / Gastro',
     emoji: '🍺',
     domainGroup: 'food',
     requiredPop: 6500,
@@ -1534,7 +1534,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'waffle_cikolata',
-    label: 'Waffle & Butik Çikolata Atölyesi',
+    label: 'Waffle ve Butik Çikolata Atölyesi',
     emoji: '🍫',
     domainGroup: 'food',
     requiredPop: 6000,
@@ -1546,7 +1546,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'travel_agency',
-    label: 'Turizm & Seyahat Acentesi / Vize Ofisi',
+    label: 'Turizm ve Seyahat Acentesi / Vize Ofisi',
     emoji: '✈️',
     domainGroup: 'service',
     requiredPop: 8000,
@@ -1558,7 +1558,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'auto_gallery',
-    label: 'Oto Galeri & İkinci El Araç Alım/Satım',
+    label: 'Oto Galeri ve İkinci El Araç Alım/Satım',
     emoji: '🚗',
     domainGroup: 'service',
     requiredPop: 10000,
@@ -1570,7 +1570,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'terzi',
-    label: 'Terzi, Modaevi & Paça/Tadilat Atölyesi',
+    label: 'Terzi, Modaevi ve Paça/Tadilat Atölyesi',
     emoji: '🧵',
     domainGroup: 'service',
     requiredPop: 4000,
@@ -1582,7 +1582,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'software_agency',
-    label: 'Yazılım, Web Tasarım & Dijital Ajans',
+    label: 'Yazılım, Web Tasarım ve Dijital Ajans',
     emoji: '💻',
     domainGroup: 'service',
     requiredPop: 6500,
@@ -1594,7 +1594,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'corporate_office',
-    label: 'Kurumsal Şirket, Ofis & Genel Müdürlük',
+    label: 'Kurumsal Şirket, Ofis ve Genel Müdürlük',
     emoji: '🏢',
     domainGroup: 'service',
     requiredPop: 8000,
@@ -1606,7 +1606,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'medical_clinic',
-    label: 'Doktor, Poliklinik & Özel Muayenehane',
+    label: 'Doktor, Poliklinik ve Özel Muayenehane',
     emoji: '🩺',
     domainGroup: 'service',
     requiredPop: 5000,
@@ -1618,7 +1618,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'consulting_agency',
-    label: 'Danışmanlık & Kurumsal Hizmetler',
+    label: 'Danışmanlık ve Kurumsal Hizmetler',
     emoji: '💼',
     domainGroup: 'service',
     requiredPop: 7000,
@@ -1630,7 +1630,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'oto_tamir',
-    label: 'Oto Tamir, Bakım & Özel Servis',
+    label: 'Oto Tamir, Bakım ve Özel Servis',
     emoji: '🔧',
     domainGroup: 'service',
     requiredPop: 3500,
@@ -1642,7 +1642,7 @@ export const TURKEY_PROVINCE_TOP_50_TRADES: SectorPopularityMeta[] = [
   },
   {
     key: 'other_commercial',
-    label: 'Diğer Ticari İşletmeler & Ofisler',
+    label: 'Diğer Ticari İşletmeler ve Ofisler',
     emoji: '🏬',
     domainGroup: 'retail',
     requiredPop: 3000,
@@ -1667,7 +1667,7 @@ export function generateIntelligenceReport(
 ): RadarIntelligenceReport {
   const meta = RADAR_CATEGORIES[categoryKey] ?? {
     key: 'all' as RadarCategoryKey,
-    label: 'Tüm Sektörler & İşletmeler',
+    label: 'Tüm Sektörler ve İşletmeler',
     emoji: '🌐',
   };
 
@@ -1692,7 +1692,7 @@ export function generateIntelligenceReport(
     summaryAdvice = `${loc} çemberindeki ${popStr} kişilik nüfus ve ${trafficStr} gündüz sirkülasyonu, ${meta.label.toLowerCase()} sektörü için dengeli bir pazar yapısı sunuyor (${compCount} mevcut rakip). Kalite, hız ve modern marka diliyle öne çıkmak mümkündür.`;
   }
 
-  // 2. PAZAR AÇIĞI & ARZ/TALEP HESABI
+  // 2. PAZAR AÇIĞI ve ARZ/TALEP HESABI
   let marketGapScore = 0;
   let marketGapSummary = '';
 
@@ -1708,7 +1708,7 @@ export function generateIntelligenceReport(
     marketGapSummary = `Bölgede standart işletme sayısı doymuş görünse de (${compCount} rakip), ${demographics.sesGroup} kitlesinin aradığı kişiselleştirilmiş ve deneyim odaklı niş segmentte %${marketGapScore} arz açığı bulunmaktadır.`;
   }
 
-  // 3. DİNAMİK & YARATICI FIRSAT MOTORU (3 FARKLI SEKTÖR DİKEYİ: GIDA, HİZMET/SAĞLIK, PERAKENDE)
+  // 3. DİNAMİK ve YARATICI FIRSAT MOTORU (3 FARKLI SEKTÖR DİKEYİ: GIDA, HİZMET/SAĞLIK, PERAKENDE)
   const counts = sectorCounts || {};
 
   const evaluatedTrades = TURKEY_PROVINCE_TOP_50_TRADES.map((sec) => {
@@ -1790,7 +1790,7 @@ export function generateIntelligenceReport(
   let estimatedTicketSize = '';
 
   if (metrics.saturationScore >= 75) {
-    recommendedEntryStrategy = 'Hazır Devir veya Ortaklık (Düşük Risk & Oturmuş Ciro)';
+    recommendedEntryStrategy = 'Hazır Devir veya Ortaklık (Düşük Risk ve Oturmuş Ciro)';
     strategyRationale = `Bölgedeki yüksek işletme yoğunluğu ve ruhsat/tabela maliyetleri nedeniyle sıfırdan dükkan açmak yerine sitedeki devir fırsatlarını değerlendirmek 10-14 ay amortisman avantajı sağlar.`;
   } else if (metrics.saturationScore <= 35) {
     recommendedEntryStrategy = 'Sıfırdan Yeni Konsept Açılışı (Pazar Liderliği)';
@@ -1805,7 +1805,7 @@ export function generateIntelligenceReport(
   } else if (demographics.sesGroup.includes('B')) {
     estimatedTicketSize = '180₺ — 300₺ / Kişi (Dengeli Fiyat-Performans)';
   } else {
-    estimatedTicketSize = '120₺ — 200₺ / Kişi (Hızlı Tüketim & Sürüm)';
+    estimatedTicketSize = '120₺ — 200₺ / Kişi (Hızlı Tüketim ve Sürüm)';
   }
 
   return {
@@ -1858,230 +1858,230 @@ const TURKEY_CENSUS_INDEX: DistrictCensusMeta[] = [
   // ==========================================
   // 1. ADANA (TÜM İLÇE VE ANA TİCARİ ARTERLER)
   // ==========================================
-  { name: 'ziyapaşa', district: 'Seyhan', city: 'Adana', densityPerKm2: 16500, baseMahallePop: 32000, ilcePop: 800000, ses: 'A+ / A Grubu', age: 'Beyaz Yaka, Gastronomi & Alışveriş (%68)', traffic: '9.4 / 10 (Zirve Sirkülasyon)', daytimeMultiplier: 2.40 },
-  { name: 'barajyolu', district: 'Seyhan', city: 'Adana', densityPerKm2: 17200, baseMahallePop: 38000, ilcePop: 800000, ses: 'A / B Grubu', age: 'Üniversite & Gençlik (%73)', traffic: '9.3 / 10 (Çok Yoğun Öğrenci)', daytimeMultiplier: 2.10 },
-  { name: 'reşatbey', district: 'Seyhan', city: 'Adana', densityPerKm2: 15400, baseMahallePop: 26500, ilcePop: 800000, ses: 'A / B Grubu', age: 'Ofis, Butik & Şehirli (%65)', traffic: '9.1 / 10 (Yoğun Ticaret)', daytimeMultiplier: 1.90 },
-  { name: 'cemalpaşa', district: 'Seyhan', city: 'Adana', densityPerKm2: 14800, baseMahallePop: 29000, ilcePop: 800000, ses: 'A+ / A Grubu', age: 'Üst Gelir & Aile (%63)', traffic: '9.0 / 10 (Prestij)', daytimeMultiplier: 1.70 },
-  { name: 'kuruköprü', district: 'Seyhan', city: 'Adana', densityPerKm2: 18500, baseMahallePop: 27000, ilcePop: 800000, ses: 'B / C1 Grubu', age: 'Tarihi Çarşı & Toptan Ticaret (%58)', traffic: '9.5 / 10 (Tarihi Merkez)', daytimeMultiplier: 2.30 },
-  { name: 'tellidere', district: 'Seyhan', city: 'Adana', densityPerKm2: 14200, baseMahallePop: 39000, ilcePop: 800000, ses: 'B / C1 Grubu', age: 'Yoğun Yerleşim & Aile (%61)', traffic: '8.7 / 10 (Hareketli)', daytimeMultiplier: 1.25 },
-  { name: 'seyhan', district: 'Seyhan', city: 'Adana', densityPerKm2: 13800, baseMahallePop: 35000, ilcePop: 800000, ses: 'B / C1 Grubu', age: 'Geleneksel Ticaret & Aile (%60)', traffic: '9.0 / 10 (Yoğun)', daytimeMultiplier: 1.60 },
+  { name: 'ziyapaşa', district: 'Seyhan', city: 'Adana', densityPerKm2: 16500, baseMahallePop: 32000, ilcePop: 800000, ses: 'A+ / A Grubu', age: 'Beyaz Yaka, Gastronomi ve Alışveriş (%68)', traffic: '9.4 / 10 (Zirve Sirkülasyon)', daytimeMultiplier: 2.40 },
+  { name: 'barajyolu', district: 'Seyhan', city: 'Adana', densityPerKm2: 17200, baseMahallePop: 38000, ilcePop: 800000, ses: 'A / B Grubu', age: 'Üniversite ve Gençlik (%73)', traffic: '9.3 / 10 (Çok Yoğun Öğrenci)', daytimeMultiplier: 2.10 },
+  { name: 'reşatbey', district: 'Seyhan', city: 'Adana', densityPerKm2: 15400, baseMahallePop: 26500, ilcePop: 800000, ses: 'A / B Grubu', age: 'Ofis, Butik ve Şehirli (%65)', traffic: '9.1 / 10 (Yoğun Ticaret)', daytimeMultiplier: 1.90 },
+  { name: 'cemalpaşa', district: 'Seyhan', city: 'Adana', densityPerKm2: 14800, baseMahallePop: 29000, ilcePop: 800000, ses: 'A+ / A Grubu', age: 'Üst Gelir ve Aile (%63)', traffic: '9.0 / 10 (Prestij)', daytimeMultiplier: 1.70 },
+  { name: 'kuruköprü', district: 'Seyhan', city: 'Adana', densityPerKm2: 18500, baseMahallePop: 27000, ilcePop: 800000, ses: 'B / C1 Grubu', age: 'Tarihi Çarşı ve Toptan Ticaret (%58)', traffic: '9.5 / 10 (Tarihi Merkez)', daytimeMultiplier: 2.30 },
+  { name: 'tellidere', district: 'Seyhan', city: 'Adana', densityPerKm2: 14200, baseMahallePop: 39000, ilcePop: 800000, ses: 'B / C1 Grubu', age: 'Yoğun Yerleşim ve Aile (%61)', traffic: '8.7 / 10 (Hareketli)', daytimeMultiplier: 1.25 },
+  { name: 'seyhan', district: 'Seyhan', city: 'Adana', densityPerKm2: 13800, baseMahallePop: 35000, ilcePop: 800000, ses: 'B / C1 Grubu', age: 'Geleneksel Ticaret ve Aile (%60)', traffic: '9.0 / 10 (Yoğun)', daytimeMultiplier: 1.60 },
 
-  { name: 'turgut özal', district: 'Çukurova', city: 'Adana', densityPerKm2: 13500, baseMahallePop: 36000, ilcePop: 390000, ses: 'A+ / A Grubu', age: 'Modern Şehirli & Gastronomi (%67)', traffic: '9.3 / 10 (Çok Yoğun)', daytimeMultiplier: 1.95 },
-  { name: 'kenan evren', district: 'Çukurova', city: 'Adana', densityPerKm2: 12800, baseMahallePop: 34000, ilcePop: 390000, ses: 'A / B Grubu', age: 'Ticaret & Modern Aile (%64)', traffic: '9.0 / 10 (Yoğun)', daytimeMultiplier: 1.65 },
-  { name: 'güzelyalı', district: 'Çukurova', city: 'Adana', densityPerKm2: 11800, baseMahallePop: 31000, ilcePop: 390000, ses: 'A+ / A Grubu', age: 'Üst Gelir, Göl Kıyısı & Genç (%65)', traffic: '9.1 / 10 (Yüksek Cazibe)', daytimeMultiplier: 1.80 },
-  { name: 'süleyman demirel', district: 'Çukurova', city: 'Adana', densityPerKm2: 10500, baseMahallePop: 29500, ilcePop: 390000, ses: 'A / B Grubu', age: 'Yeni Nesil Gastronomi & Aile (%63)', traffic: '8.9 / 10 (Gelişen)', daytimeMultiplier: 1.55 },
-  { name: 'beyazevler', district: 'Çukurova', city: 'Adana', densityPerKm2: 12200, baseMahallePop: 28000, ilcePop: 390000, ses: 'A / B Grubu', age: 'Öğrenci & Göl Kıyısı (%68)', traffic: '9.0 / 10 (Sosyal Alan)', daytimeMultiplier: 1.70 },
-  { name: 'çukurova', district: 'Çukurova', city: 'Adana', densityPerKm2: 11200, baseMahallePop: 33000, ilcePop: 390000, ses: 'A / B Grubu', age: 'Modern Şehirli & Aile (%64)', traffic: '8.9 / 10 (Prestij)', daytimeMultiplier: 1.50 },
+  { name: 'turgut özal', district: 'Çukurova', city: 'Adana', densityPerKm2: 13500, baseMahallePop: 36000, ilcePop: 390000, ses: 'A+ / A Grubu', age: 'Modern Şehirli ve Gastronomi (%67)', traffic: '9.3 / 10 (Çok Yoğun)', daytimeMultiplier: 1.95 },
+  { name: 'kenan evren', district: 'Çukurova', city: 'Adana', densityPerKm2: 12800, baseMahallePop: 34000, ilcePop: 390000, ses: 'A / B Grubu', age: 'Ticaret ve Modern Aile (%64)', traffic: '9.0 / 10 (Yoğun)', daytimeMultiplier: 1.65 },
+  { name: 'güzelyalı', district: 'Çukurova', city: 'Adana', densityPerKm2: 11800, baseMahallePop: 31000, ilcePop: 390000, ses: 'A+ / A Grubu', age: 'Üst Gelir, Göl Kıyısı ve Genç (%65)', traffic: '9.1 / 10 (Yüksek Cazibe)', daytimeMultiplier: 1.80 },
+  { name: 'süleyman demirel', district: 'Çukurova', city: 'Adana', densityPerKm2: 10500, baseMahallePop: 29500, ilcePop: 390000, ses: 'A / B Grubu', age: 'Yeni Nesil Gastronomi ve Aile (%63)', traffic: '8.9 / 10 (Gelişen)', daytimeMultiplier: 1.55 },
+  { name: 'beyazevler', district: 'Çukurova', city: 'Adana', densityPerKm2: 12200, baseMahallePop: 28000, ilcePop: 390000, ses: 'A / B Grubu', age: 'Öğrenci ve Göl Kıyısı (%68)', traffic: '9.0 / 10 (Sosyal Alan)', daytimeMultiplier: 1.70 },
+  { name: 'çukurova', district: 'Çukurova', city: 'Adana', densityPerKm2: 11200, baseMahallePop: 33000, ilcePop: 390000, ses: 'A / B Grubu', age: 'Modern Şehirli ve Aile (%64)', traffic: '8.9 / 10 (Prestij)', daytimeMultiplier: 1.50 },
 
-  { name: 'kışla', district: 'Yüreğir', city: 'Adana', densityPerKm2: 12500, baseMahallePop: 31000, ilcePop: 410000, ses: 'B / C1 Grubu', age: 'AVM, Transit & Aile (%59)', traffic: '9.0 / 10 (Yoğun Sirkülasyon)', daytimeMultiplier: 1.80 },
-  { name: 'yavuzlar', district: 'Yüreğir', city: 'Adana', densityPerKm2: 13000, baseMahallePop: 34000, ilcePop: 410000, ses: 'B / C1 Grubu', age: 'Esnaf & Geleneksel Aile (%57)', traffic: '8.7 / 10 (Hareketli)', daytimeMultiplier: 1.30 },
-  { name: 'yüreğir', district: 'Yüreğir', city: 'Adana', densityPerKm2: 11800, baseMahallePop: 33000, ilcePop: 410000, ses: 'B / C1 Grubu', age: 'İş Gücü & Aile (%58)', traffic: '8.7 / 10 (Hareketli)', daytimeMultiplier: 1.35 },
+  { name: 'kışla', district: 'Yüreğir', city: 'Adana', densityPerKm2: 12500, baseMahallePop: 31000, ilcePop: 410000, ses: 'B / C1 Grubu', age: 'AVM, Transit ve Aile (%59)', traffic: '9.0 / 10 (Yoğun Sirkülasyon)', daytimeMultiplier: 1.80 },
+  { name: 'yavuzlar', district: 'Yüreğir', city: 'Adana', densityPerKm2: 13000, baseMahallePop: 34000, ilcePop: 410000, ses: 'B / C1 Grubu', age: 'Esnaf ve Geleneksel Aile (%57)', traffic: '8.7 / 10 (Hareketli)', daytimeMultiplier: 1.30 },
+  { name: 'yüreğir', district: 'Yüreğir', city: 'Adana', densityPerKm2: 11800, baseMahallePop: 33000, ilcePop: 410000, ses: 'B / C1 Grubu', age: 'İş Gücü ve Aile (%58)', traffic: '8.7 / 10 (Hareketli)', daytimeMultiplier: 1.35 },
 
-  { name: 'balcalı', district: 'Sarıçam', city: 'Adana', densityPerKm2: 9500, baseMahallePop: 28000, ilcePop: 230000, ses: 'A / B Grubu', age: 'Üniversite & Sağlık Personeli (%76)', traffic: '9.2 / 10 (Kampüs Trafiği)', daytimeMultiplier: 2.20 },
-  { name: 'sarıçam', district: 'Sarıçam', city: 'Adana', densityPerKm2: 8800, baseMahallePop: 29000, ilcePop: 230000, ses: 'B / C1 Grubu', age: 'Üniversite & Gelişen Aile (%62)', traffic: '8.6 / 10 (Gelişen)', daytimeMultiplier: 1.40 },
+  { name: 'balcalı', district: 'Sarıçam', city: 'Adana', densityPerKm2: 9500, baseMahallePop: 28000, ilcePop: 230000, ses: 'A / B Grubu', age: 'Üniversite ve Sağlık Personeli (%76)', traffic: '9.2 / 10 (Kampüs Trafiği)', daytimeMultiplier: 2.20 },
+  { name: 'sarıçam', district: 'Sarıçam', city: 'Adana', densityPerKm2: 8800, baseMahallePop: 29000, ilcePop: 230000, ses: 'B / C1 Grubu', age: 'Üniversite ve Gelişen Aile (%62)', traffic: '8.6 / 10 (Gelişen)', daytimeMultiplier: 1.40 },
 
-  { name: 'ceyhan', district: 'Ceyhan', city: 'Adana', densityPerKm2: 7800, baseMahallePop: 24000, ilcePop: 160000, ses: 'B / C1 Grubu', age: 'Esnaf, Tarım & Sanayi (%57)', traffic: '8.5 / 10 (Bölgesel Merkez)', daytimeMultiplier: 1.35 },
-  { name: 'kozan', district: 'Kozan', city: 'Adana', densityPerKm2: 7200, baseMahallePop: 22000, ilcePop: 135000, ses: 'B / C1 Grubu', age: 'Bölgesel Ticaret & Aile (%56)', traffic: '8.3 / 10 (Merkez Çarşı)', daytimeMultiplier: 1.30 },
-
-  // ==========================================
-  // 2. MERSİN & GAZİANTEP & HATAY
-  // ==========================================
-  { name: 'pozcu', district: 'Yenişehir', city: 'Mersin', densityPerKm2: 14500, baseMahallePop: 33000, ilcePop: 280000, ses: 'A+ / A Grubu', age: 'Şehirli Genç, Ofis & Gastronomi (%68)', traffic: '9.4 / 10 (Zirve Sirkülasyon)', daytimeMultiplier: 2.20 },
-  { name: 'yenişehir', district: 'Yenişehir', city: 'Mersin', densityPerKm2: 12500, baseMahallePop: 31000, ilcePop: 280000, ses: 'A / B Grubu', age: 'Marina, Üniversite & Aile (%64)', traffic: '9.1 / 10 (Yoğun)', daytimeMultiplier: 1.70 },
-  { name: 'mezitli', district: 'Mezitli', city: 'Mersin', densityPerKm2: 9800, baseMahallePop: 32000, ilcePop: 225000, ses: 'A / B Grubu', age: 'Sahil, Yazlıkçı & Modern Aile (%61)', traffic: '8.8 / 10 (Dinamik)', daytimeMultiplier: 1.45 },
-  { name: 'tarsus', district: 'Tarsus', city: 'Mersin', densityPerKm2: 8500, baseMahallePop: 29000, ilcePop: 350000, ses: 'B / C1 Grubu', age: 'Tarihi Çarşı, Sanayi & Aile (%58)', traffic: '8.7 / 10 (Bölgesel Merkez)', daytimeMultiplier: 1.40 },
-
-  { name: 'şahinbey', district: 'Şahinbey', city: 'Gaziantep', densityPerKm2: 14500, baseMahallePop: 42000, ilcePop: 940000, ses: 'B / C1 Grubu', age: 'Ticaret & Geniş Aile (%60)', traffic: '9.2 / 10 (Yüksek Hacim)', daytimeMultiplier: 1.50 },
-  { name: 'şehitkamil', district: 'Gaziantep', city: 'Gaziantep', densityPerKm2: 12800, baseMahallePop: 38000, ilcePop: 850000, ses: 'A / B Grubu', age: 'İbrahimli Üst Gelir & İş Dünyası (%63)', traffic: '9.1 / 10 (Prestij)', daytimeMultiplier: 1.60 },
-
-  { name: 'antakya', district: 'Antakya', city: 'Hatay', densityPerKm2: 10500, baseMahallePop: 26000, ilcePop: 390000, ses: 'B / C1 Grubu', age: 'Gastronomi, Kültür & Esnaf (%58)', traffic: '8.8 / 10 (Tarihi Merkez)', daytimeMultiplier: 1.45 },
-  { name: 'iskenderun', district: 'İskenderun', city: 'Hatay', densityPerKm2: 11500, baseMahallePop: 31000, ilcePop: 250000, ses: 'A / B Grubu', age: 'Liman, Sanayi, Sahil & Genç (%63)', traffic: '9.1 / 10 (Yoğun Ticaret)', daytimeMultiplier: 1.65 },
+  { name: 'ceyhan', district: 'Ceyhan', city: 'Adana', densityPerKm2: 7800, baseMahallePop: 24000, ilcePop: 160000, ses: 'B / C1 Grubu', age: 'Esnaf, Tarım ve Sanayi (%57)', traffic: '8.5 / 10 (Bölgesel Merkez)', daytimeMultiplier: 1.35 },
+  { name: 'kozan', district: 'Kozan', city: 'Adana', densityPerKm2: 7200, baseMahallePop: 22000, ilcePop: 135000, ses: 'B / C1 Grubu', age: 'Bölgesel Ticaret ve Aile (%56)', traffic: '8.3 / 10 (Merkez Çarşı)', daytimeMultiplier: 1.30 },
 
   // ==========================================
-  // 3. İSTANBUL (ANADOLU & AVRUPA)
+  // 2. MERSİN ve GAZİANTEP ve HATAY
   // ==========================================
-  { name: 'cevizli', district: 'Maltepe', city: 'İstanbul', densityPerKm2: 12800, baseMahallePop: 32850, ilcePop: 525000, ses: 'B / C1 Grubu', age: 'Çalışan Aile & Genç Nüfus (%62)', traffic: '8.7 / 10 (Yoğun Ticaret)', daytimeMultiplier: 1.35 },
-  { name: 'maltepe', district: 'Maltepe', city: 'İstanbul', densityPerKm2: 12400, baseMahallePop: 29400, ilcePop: 525000, ses: 'B / C1 Grubu', age: 'Çalışan & Genç Nüfus (%63)', traffic: '8.8 / 10 (Yoğun)', daytimeMultiplier: 1.30 },
-  { name: 'kartal', district: 'Kartal', city: 'İstanbul', densityPerKm2: 11200, baseMahallePop: 31200, ilcePop: 485000, ses: 'B / C1 Grubu', age: 'Çalışan Kitle & Aile (%60)', traffic: '8.5 / 10 (Hareketli)', daytimeMultiplier: 1.25 },
-  { name: 'moda', district: 'Kadıköy', city: 'İstanbul', densityPerKm2: 18500, baseMahallePop: 25400, ilcePop: 480000, ses: 'A+ / A Grubu', age: 'Genç Profesyonel & Üniversite (%68)', traffic: '9.4 / 10 (Çok Yoğun)', daytimeMultiplier: 1.85 },
-  { name: 'kadıköy', district: 'Kadıköy', city: 'İstanbul', densityPerKm2: 17800, baseMahallePop: 28500, ilcePop: 480000, ses: 'A+ / A Grubu', age: 'Genç Profesyonel & Üniversite (%66)', traffic: '9.5 / 10 (Zirve Sirkülasyon)', daytimeMultiplier: 2.20 },
-  { name: 'ataşehir', district: 'Ataşehir', city: 'İstanbul', densityPerKm2: 16200, baseMahallePop: 34800, ilcePop: 425000, ses: 'A / B Grubu', age: 'Finans, Plaza & Aile (%65)', traffic: '8.9 / 10 (Yoğun Ticaret)', daytimeMultiplier: 1.60 },
-  { name: 'üsküdar', district: 'Üsküdar', city: 'İstanbul', densityPerKm2: 14800, baseMahallePop: 26800, ilcePop: 520000, ses: 'B / C1 Grubu', age: 'Geleneksel Aile & Genç (%59)', traffic: '8.8 / 10 (Hareketli)', daytimeMultiplier: 1.45 },
-  { name: 'ümraniye', district: 'Ümraniye', city: 'İstanbul', densityPerKm2: 15600, baseMahallePop: 38200, ilcePop: 730000, ses: 'B / C1 Grubu', age: 'Ticaret & Yoğun Aile (%64)', traffic: '9.0 / 10 (Çok Hareketli)', daytimeMultiplier: 1.40 },
-  { name: 'pendik', district: 'Pendik', city: 'İstanbul', densityPerKm2: 10500, baseMahallePop: 36500, ilcePop: 750000, ses: 'B / C1 Grubu', age: 'Geniş Aile & Sanayi (%58)', traffic: '8.6 / 10 (Hareketli)', daytimeMultiplier: 1.20 },
-  { name: 'tuzla', district: 'Tuzla', city: 'İstanbul', densityPerKm2: 7800, baseMahallePop: 24500, ilcePop: 290000, ses: 'B / C1 Grubu', age: 'Sanayi, Marina & Aile (%57)', traffic: '8.3 / 10 (Dinamik)', daytimeMultiplier: 1.25 },
-  { name: 'beykoz', district: 'Beykoz', city: 'İstanbul', densityPerKm2: 5200, baseMahallePop: 18500, ilcePop: 250000, ses: 'A / B Grubu', age: 'Nitelikli Konut & Doğa (%55)', traffic: '7.8 / 10 (Bölgesel)', daytimeMultiplier: 1.15 },
+  { name: 'pozcu', district: 'Yenişehir', city: 'Mersin', densityPerKm2: 14500, baseMahallePop: 33000, ilcePop: 280000, ses: 'A+ / A Grubu', age: 'Şehirli Genç, Ofis ve Gastronomi (%68)', traffic: '9.4 / 10 (Zirve Sirkülasyon)', daytimeMultiplier: 2.20 },
+  { name: 'yenişehir', district: 'Yenişehir', city: 'Mersin', densityPerKm2: 12500, baseMahallePop: 31000, ilcePop: 280000, ses: 'A / B Grubu', age: 'Marina, Üniversite ve Aile (%64)', traffic: '9.1 / 10 (Yoğun)', daytimeMultiplier: 1.70 },
+  { name: 'mezitli', district: 'Mezitli', city: 'Mersin', densityPerKm2: 9800, baseMahallePop: 32000, ilcePop: 225000, ses: 'A / B Grubu', age: 'Sahil, Yazlıkçı ve Modern Aile (%61)', traffic: '8.8 / 10 (Dinamik)', daytimeMultiplier: 1.45 },
+  { name: 'tarsus', district: 'Tarsus', city: 'Mersin', densityPerKm2: 8500, baseMahallePop: 29000, ilcePop: 350000, ses: 'B / C1 Grubu', age: 'Tarihi Çarşı, Sanayi ve Aile (%58)', traffic: '8.7 / 10 (Bölgesel Merkez)', daytimeMultiplier: 1.40 },
 
-  { name: 'beşiktaş', district: 'Beşiktaş', city: 'İstanbul', densityPerKm2: 16400, baseMahallePop: 22600, ilcePop: 175000, ses: 'A+ / A Grubu', age: 'Beyaz Yaka & Üniversite (%72)', traffic: '9.7 / 10 (Zirve Sirkülasyon)', daytimeMultiplier: 2.80 },
-  { name: 'nişantaşı', district: 'Şişli', city: 'İstanbul', densityPerKm2: 19800, baseMahallePop: 24200, ilcePop: 275000, ses: 'A+ / A Grubu', age: 'Moda, Tasarım & Ofis (%70)', traffic: '9.6 / 10 (Çok Yoğun)', daytimeMultiplier: 2.80 },
-  { name: 'şişli', district: 'Şişli', city: 'İstanbul', densityPerKm2: 19200, baseMahallePop: 27000, ilcePop: 275000, ses: 'A / B Grubu', age: 'Beyaz Yaka & Şehirli (%67)', traffic: '9.5 / 10 (Yoğun)', daytimeMultiplier: 2.50 },
-  { name: 'bakırköy', district: 'Bakırköy', city: 'İstanbul', densityPerKm2: 15800, baseMahallePop: 28500, ilcePop: 225000, ses: 'A / B Grubu', age: 'Üst Gelir Aile & Emekli (%56)', traffic: '9.1 / 10 (Yoğun)', daytimeMultiplier: 1.75 },
-  { name: 'beyoğlu', district: 'Beyoğlu', city: 'İstanbul', densityPerKm2: 17500, baseMahallePop: 21500, ilcePop: 225000, ses: 'A / B Grubu', age: 'Turist, Sanat & Gençlik (%70)', traffic: '9.8 / 10 (Zirve Sirkülasyon)', daytimeMultiplier: 3.10 },
-  { name: 'fatih', district: 'Fatih', city: 'İstanbul', densityPerKm2: 24500, baseMahallePop: 26000, ilcePop: 380000, ses: 'B / C1 Grubu', age: 'Geleneksel Ticaret & Turizm (%61)', traffic: '9.4 / 10 (Tarihi Merkez)', daytimeMultiplier: 2.40 },
-  { name: 'sarıyer', district: 'Sarıyer', city: 'İstanbul', densityPerKm2: 6800, baseMahallePop: 21000, ilcePop: 350000, ses: 'A+ / A Grubu', age: 'Üst Gelir, Plaza & Aile (%63)', traffic: '8.7 / 10 (Prestij)', daytimeMultiplier: 1.60 },
-  { name: 'beylikdüzü', district: 'Beylikdüzü', city: 'İstanbul', densityPerKm2: 14200, baseMahallePop: 39500, ilcePop: 410000, ses: 'B / C1 Grubu', age: 'Yeni Nesil Aile & Genç (%64)', traffic: '8.7 / 10 (Gelişen Cazibe)', daytimeMultiplier: 1.25 },
-  { name: 'başakşehir', district: 'Başakşehir', city: 'İstanbul', densityPerKm2: 11500, baseMahallePop: 38000, ilcePop: 515000, ses: 'A / B Grubu', age: 'Modern Aile & Yatırımcı (%61)', traffic: '8.6 / 10 (Bölgesel Merkez)', daytimeMultiplier: 1.30 },
-  { name: 'esenyurt', district: 'Esenyurt', city: 'İstanbul', densityPerKm2: 22000, baseMahallePop: 46000, ilcePop: 980000, ses: 'C1 / C2 Grubu', age: 'Yoğun İş Gücü & Genç Aile (%66)', traffic: '9.1 / 10 (Yüksek Dinamizm)', daytimeMultiplier: 1.15 },
+  { name: 'şahinbey', district: 'Şahinbey', city: 'Gaziantep', densityPerKm2: 14500, baseMahallePop: 42000, ilcePop: 940000, ses: 'B / C1 Grubu', age: 'Ticaret ve Geniş Aile (%60)', traffic: '9.2 / 10 (Yüksek Hacim)', daytimeMultiplier: 1.50 },
+  { name: 'şehitkamil', district: 'Gaziantep', city: 'Gaziantep', densityPerKm2: 12800, baseMahallePop: 38000, ilcePop: 850000, ses: 'A / B Grubu', age: 'İbrahimli Üst Gelir ve İş Dünyası (%63)', traffic: '9.1 / 10 (Prestij)', daytimeMultiplier: 1.60 },
+
+  { name: 'antakya', district: 'Antakya', city: 'Hatay', densityPerKm2: 10500, baseMahallePop: 26000, ilcePop: 390000, ses: 'B / C1 Grubu', age: 'Gastronomi, Kültür ve Esnaf (%58)', traffic: '8.8 / 10 (Tarihi Merkez)', daytimeMultiplier: 1.45 },
+  { name: 'iskenderun', district: 'İskenderun', city: 'Hatay', densityPerKm2: 11500, baseMahallePop: 31000, ilcePop: 250000, ses: 'A / B Grubu', age: 'Liman, Sanayi, Sahil ve Genç (%63)', traffic: '9.1 / 10 (Yoğun Ticaret)', daytimeMultiplier: 1.65 },
+
+  // ==========================================
+  // 3. İSTANBUL (ANADOLU ve AVRUPA)
+  // ==========================================
+  { name: 'cevizli', district: 'Maltepe', city: 'İstanbul', densityPerKm2: 12800, baseMahallePop: 32850, ilcePop: 525000, ses: 'B / C1 Grubu', age: 'Çalışan Aile ve Genç Nüfus (%62)', traffic: '8.7 / 10 (Yoğun Ticaret)', daytimeMultiplier: 1.35 },
+  { name: 'maltepe', district: 'Maltepe', city: 'İstanbul', densityPerKm2: 12400, baseMahallePop: 29400, ilcePop: 525000, ses: 'B / C1 Grubu', age: 'Çalışan ve Genç Nüfus (%63)', traffic: '8.8 / 10 (Yoğun)', daytimeMultiplier: 1.30 },
+  { name: 'kartal', district: 'Kartal', city: 'İstanbul', densityPerKm2: 11200, baseMahallePop: 31200, ilcePop: 485000, ses: 'B / C1 Grubu', age: 'Çalışan Kitle ve Aile (%60)', traffic: '8.5 / 10 (Hareketli)', daytimeMultiplier: 1.25 },
+  { name: 'moda', district: 'Kadıköy', city: 'İstanbul', densityPerKm2: 18500, baseMahallePop: 25400, ilcePop: 480000, ses: 'A+ / A Grubu', age: 'Genç Profesyonel ve Üniversite (%68)', traffic: '9.4 / 10 (Çok Yoğun)', daytimeMultiplier: 1.85 },
+  { name: 'kadıköy', district: 'Kadıköy', city: 'İstanbul', densityPerKm2: 17800, baseMahallePop: 28500, ilcePop: 480000, ses: 'A+ / A Grubu', age: 'Genç Profesyonel ve Üniversite (%66)', traffic: '9.5 / 10 (Zirve Sirkülasyon)', daytimeMultiplier: 2.20 },
+  { name: 'ataşehir', district: 'Ataşehir', city: 'İstanbul', densityPerKm2: 16200, baseMahallePop: 34800, ilcePop: 425000, ses: 'A / B Grubu', age: 'Finans, Plaza ve Aile (%65)', traffic: '8.9 / 10 (Yoğun Ticaret)', daytimeMultiplier: 1.60 },
+  { name: 'üsküdar', district: 'Üsküdar', city: 'İstanbul', densityPerKm2: 14800, baseMahallePop: 26800, ilcePop: 520000, ses: 'B / C1 Grubu', age: 'Geleneksel Aile ve Genç (%59)', traffic: '8.8 / 10 (Hareketli)', daytimeMultiplier: 1.45 },
+  { name: 'ümraniye', district: 'Ümraniye', city: 'İstanbul', densityPerKm2: 15600, baseMahallePop: 38200, ilcePop: 730000, ses: 'B / C1 Grubu', age: 'Ticaret ve Yoğun Aile (%64)', traffic: '9.0 / 10 (Çok Hareketli)', daytimeMultiplier: 1.40 },
+  { name: 'pendik', district: 'Pendik', city: 'İstanbul', densityPerKm2: 10500, baseMahallePop: 36500, ilcePop: 750000, ses: 'B / C1 Grubu', age: 'Geniş Aile ve Sanayi (%58)', traffic: '8.6 / 10 (Hareketli)', daytimeMultiplier: 1.20 },
+  { name: 'tuzla', district: 'Tuzla', city: 'İstanbul', densityPerKm2: 7800, baseMahallePop: 24500, ilcePop: 290000, ses: 'B / C1 Grubu', age: 'Sanayi, Marina ve Aile (%57)', traffic: '8.3 / 10 (Dinamik)', daytimeMultiplier: 1.25 },
+  { name: 'beykoz', district: 'Beykoz', city: 'İstanbul', densityPerKm2: 5200, baseMahallePop: 18500, ilcePop: 250000, ses: 'A / B Grubu', age: 'Nitelikli Konut ve Doğa (%55)', traffic: '7.8 / 10 (Bölgesel)', daytimeMultiplier: 1.15 },
+
+  { name: 'beşiktaş', district: 'Beşiktaş', city: 'İstanbul', densityPerKm2: 16400, baseMahallePop: 22600, ilcePop: 175000, ses: 'A+ / A Grubu', age: 'Beyaz Yaka ve Üniversite (%72)', traffic: '9.7 / 10 (Zirve Sirkülasyon)', daytimeMultiplier: 2.80 },
+  { name: 'nişantaşı', district: 'Şişli', city: 'İstanbul', densityPerKm2: 19800, baseMahallePop: 24200, ilcePop: 275000, ses: 'A+ / A Grubu', age: 'Moda, Tasarım ve Ofis (%70)', traffic: '9.6 / 10 (Çok Yoğun)', daytimeMultiplier: 2.80 },
+  { name: 'şişli', district: 'Şişli', city: 'İstanbul', densityPerKm2: 19200, baseMahallePop: 27000, ilcePop: 275000, ses: 'A / B Grubu', age: 'Beyaz Yaka ve Şehirli (%67)', traffic: '9.5 / 10 (Yoğun)', daytimeMultiplier: 2.50 },
+  { name: 'bakırköy', district: 'Bakırköy', city: 'İstanbul', densityPerKm2: 15800, baseMahallePop: 28500, ilcePop: 225000, ses: 'A / B Grubu', age: 'Üst Gelir Aile ve Emekli (%56)', traffic: '9.1 / 10 (Yoğun)', daytimeMultiplier: 1.75 },
+  { name: 'beyoğlu', district: 'Beyoğlu', city: 'İstanbul', densityPerKm2: 17500, baseMahallePop: 21500, ilcePop: 225000, ses: 'A / B Grubu', age: 'Turist, Sanat ve Gençlik (%70)', traffic: '9.8 / 10 (Zirve Sirkülasyon)', daytimeMultiplier: 3.10 },
+  { name: 'fatih', district: 'Fatih', city: 'İstanbul', densityPerKm2: 24500, baseMahallePop: 26000, ilcePop: 380000, ses: 'B / C1 Grubu', age: 'Geleneksel Ticaret ve Turizm (%61)', traffic: '9.4 / 10 (Tarihi Merkez)', daytimeMultiplier: 2.40 },
+  { name: 'sarıyer', district: 'Sarıyer', city: 'İstanbul', densityPerKm2: 6800, baseMahallePop: 21000, ilcePop: 350000, ses: 'A+ / A Grubu', age: 'Üst Gelir, Plaza ve Aile (%63)', traffic: '8.7 / 10 (Prestij)', daytimeMultiplier: 1.60 },
+  { name: 'beylikdüzü', district: 'Beylikdüzü', city: 'İstanbul', densityPerKm2: 14200, baseMahallePop: 39500, ilcePop: 410000, ses: 'B / C1 Grubu', age: 'Yeni Nesil Aile ve Genç (%64)', traffic: '8.7 / 10 (Gelişen Cazibe)', daytimeMultiplier: 1.25 },
+  { name: 'başakşehir', district: 'Başakşehir', city: 'İstanbul', densityPerKm2: 11500, baseMahallePop: 38000, ilcePop: 515000, ses: 'A / B Grubu', age: 'Modern Aile ve Yatırımcı (%61)', traffic: '8.6 / 10 (Bölgesel Merkez)', daytimeMultiplier: 1.30 },
+  { name: 'esenyurt', district: 'Esenyurt', city: 'İstanbul', densityPerKm2: 22000, baseMahallePop: 46000, ilcePop: 980000, ses: 'C1 / C2 Grubu', age: 'Yoğun İş Gücü ve Genç Aile (%66)', traffic: '9.1 / 10 (Yüksek Dinamizm)', daytimeMultiplier: 1.15 },
 
   // ==========================================
   // 4. ANKARA
   // ==========================================
-  { name: 'çankaya', district: 'Çankaya', city: 'Ankara', densityPerKm2: 9500, baseMahallePop: 28400, ilcePop: 940000, ses: 'A / B Grubu', age: 'Bürokrat, Üniversite & Genç (%65)', traffic: '9.0 / 10 (Yoğun)', daytimeMultiplier: 1.65 },
-  { name: 'tunalı', district: 'Çankaya', city: 'Ankara', densityPerKm2: 11800, baseMahallePop: 23500, ilcePop: 940000, ses: 'A+ / A Grubu', age: 'Genç Profesyonel & Üniversite (%69)', traffic: '9.3 / 10 (Çok Yoğun)', daytimeMultiplier: 2.10 },
-  { name: 'çayyolu', district: 'Çankaya', city: 'Ankara', densityPerKm2: 6800, baseMahallePop: 32000, ilcePop: 940000, ses: 'A+ / A Grubu', age: 'Üst Düzey Yönetici & Modern Aile (%64)', traffic: '8.8 / 10 (Prestij)', daytimeMultiplier: 1.40 },
-  { name: 'yenimahalle', district: 'Yenimahalle', city: 'Ankara', densityPerKm2: 8400, baseMahallePop: 31000, ilcePop: 700000, ses: 'B / C1 Grubu', age: 'Memur, Aile & Çalışan (%60)', traffic: '8.6 / 10 (Hareketli)', daytimeMultiplier: 1.30 },
-  { name: 'keçiören', district: 'Keçiören', city: 'Ankara', densityPerKm2: 12500, baseMahallePop: 37500, ilcePop: 940000, ses: 'B / C1 Grubu', age: 'Geniş Aile & Esnaf (%58)', traffic: '8.8 / 10 (Yoğun Nüfus)', daytimeMultiplier: 1.15 },
-  { name: 'etimesgut', district: 'Etimesgut', city: 'Ankara', densityPerKm2: 7600, baseMahallePop: 33000, ilcePop: 620000, ses: 'B / C1 Grubu', age: 'Genç Aile & Kamu Çalışanı (%62)', traffic: '8.4 / 10 (Büyüyen)', daytimeMultiplier: 1.20 },
+  { name: 'çankaya', district: 'Çankaya', city: 'Ankara', densityPerKm2: 9500, baseMahallePop: 28400, ilcePop: 940000, ses: 'A / B Grubu', age: 'Bürokrat, Üniversite ve Genç (%65)', traffic: '9.0 / 10 (Yoğun)', daytimeMultiplier: 1.65 },
+  { name: 'tunalı', district: 'Çankaya', city: 'Ankara', densityPerKm2: 11800, baseMahallePop: 23500, ilcePop: 940000, ses: 'A+ / A Grubu', age: 'Genç Profesyonel ve Üniversite (%69)', traffic: '9.3 / 10 (Çok Yoğun)', daytimeMultiplier: 2.10 },
+  { name: 'çayyolu', district: 'Çankaya', city: 'Ankara', densityPerKm2: 6800, baseMahallePop: 32000, ilcePop: 940000, ses: 'A+ / A Grubu', age: 'Üst Düzey Yönetici ve Modern Aile (%64)', traffic: '8.8 / 10 (Prestij)', daytimeMultiplier: 1.40 },
+  { name: 'yenimahalle', district: 'Yenimahalle', city: 'Ankara', densityPerKm2: 8400, baseMahallePop: 31000, ilcePop: 700000, ses: 'B / C1 Grubu', age: 'Memur, Aile ve Çalışan (%60)', traffic: '8.6 / 10 (Hareketli)', daytimeMultiplier: 1.30 },
+  { name: 'keçiören', district: 'Keçiören', city: 'Ankara', densityPerKm2: 12500, baseMahallePop: 37500, ilcePop: 940000, ses: 'B / C1 Grubu', age: 'Geniş Aile ve Esnaf (%58)', traffic: '8.8 / 10 (Yoğun Nüfus)', daytimeMultiplier: 1.15 },
+  { name: 'etimesgut', district: 'Etimesgut', city: 'Ankara', densityPerKm2: 7600, baseMahallePop: 33000, ilcePop: 620000, ses: 'B / C1 Grubu', age: 'Genç Aile ve Kamu Çalışanı (%62)', traffic: '8.4 / 10 (Büyüyen)', daytimeMultiplier: 1.20 },
 
   // ==========================================
   // 5. İZMİR
   // ==========================================
-  { name: 'alsancak', district: 'Konak', city: 'İzmir', densityPerKm2: 14500, baseMahallePop: 26200, ilcePop: 330000, ses: 'A / B Grubu', age: 'Sosyal Gençlik & Ofis (%71)', traffic: '9.5 / 10 (Zirve Sirkülasyon)', daytimeMultiplier: 2.60 },
-  { name: 'karşıyaka', district: 'Karşıyaka', city: 'İzmir', densityPerKm2: 13800, baseMahallePop: 34500, ilcePop: 350000, ses: 'A / B Grubu', age: 'Şehirli Genç & Aile (%66)', traffic: '9.2 / 10 (Çok Yoğun)', daytimeMultiplier: 1.50 },
-  { name: 'bostanlı', district: 'Karşıyaka', city: 'İzmir', densityPerKm2: 12500, baseMahallePop: 28000, ilcePop: 350000, ses: 'A+ / A Grubu', age: 'Üst Gelir, Gastronomi & Sahil (%67)', traffic: '9.3 / 10 (Yüksek Cazibe)', daytimeMultiplier: 1.75 },
-  { name: 'bornova', district: 'Bornova', city: 'İzmir', densityPerKm2: 10800, baseMahallePop: 32000, ilcePop: 450000, ses: 'A / B Grubu', age: 'Öğrenci, Akademisyen & Aile (%68)', traffic: '9.1 / 10 (Üniversite Trafiği)', daytimeMultiplier: 1.80 },
-  { name: 'konak', district: 'Konak', city: 'İzmir', densityPerKm2: 13200, baseMahallePop: 28000, ilcePop: 330000, ses: 'B / C1 Grubu', age: 'Ticaret & Şehir Merkezi (%64)', traffic: '9.4 / 10 (Yoğun Merkez)', daytimeMultiplier: 2.20 },
-  { name: 'buca', district: 'Buca', city: 'İzmir', densityPerKm2: 14200, baseMahallePop: 38000, ilcePop: 520000, ses: 'B / C1 Grubu', age: 'Üniversite & Genç Nüfus (%67)', traffic: '8.9 / 10 (Yüksek Dinamizm)', daytimeMultiplier: 1.45 },
+  { name: 'alsancak', district: 'Konak', city: 'İzmir', densityPerKm2: 14500, baseMahallePop: 26200, ilcePop: 330000, ses: 'A / B Grubu', age: 'Sosyal Gençlik ve Ofis (%71)', traffic: '9.5 / 10 (Zirve Sirkülasyon)', daytimeMultiplier: 2.60 },
+  { name: 'karşıyaka', district: 'Karşıyaka', city: 'İzmir', densityPerKm2: 13800, baseMahallePop: 34500, ilcePop: 350000, ses: 'A / B Grubu', age: 'Şehirli Genç ve Aile (%66)', traffic: '9.2 / 10 (Çok Yoğun)', daytimeMultiplier: 1.50 },
+  { name: 'bostanlı', district: 'Karşıyaka', city: 'İzmir', densityPerKm2: 12500, baseMahallePop: 28000, ilcePop: 350000, ses: 'A+ / A Grubu', age: 'Üst Gelir, Gastronomi ve Sahil (%67)', traffic: '9.3 / 10 (Yüksek Cazibe)', daytimeMultiplier: 1.75 },
+  { name: 'bornova', district: 'Bornova', city: 'İzmir', densityPerKm2: 10800, baseMahallePop: 32000, ilcePop: 450000, ses: 'A / B Grubu', age: 'Öğrenci, Akademisyen ve Aile (%68)', traffic: '9.1 / 10 (Üniversite Trafiği)', daytimeMultiplier: 1.80 },
+  { name: 'konak', district: 'Konak', city: 'İzmir', densityPerKm2: 13200, baseMahallePop: 28000, ilcePop: 330000, ses: 'B / C1 Grubu', age: 'Ticaret ve Şehir Merkezi (%64)', traffic: '9.4 / 10 (Yoğun Merkez)', daytimeMultiplier: 2.20 },
+  { name: 'buca', district: 'Buca', city: 'İzmir', densityPerKm2: 14200, baseMahallePop: 38000, ilcePop: 520000, ses: 'B / C1 Grubu', age: 'Üniversite ve Genç Nüfus (%67)', traffic: '8.9 / 10 (Yüksek Dinamizm)', daytimeMultiplier: 1.45 },
 
   // ==========================================
-  // 6. GÜNEY MARMARA, EGE & AKDENİZ
+  // 6. GÜNEY MARMARA, EGE ve AKDENİZ
   // ==========================================
-  { name: 'özlüce', district: 'Nilüfer', city: 'Bursa', densityPerKm2: 8200, baseMahallePop: 32000, ilcePop: 540000, ses: 'A / B Grubu', age: 'Modern Aile & Gastronomi (%62)', traffic: '8.7 / 10 (Gelişen Cazibe)', daytimeMultiplier: 1.40 },
-  { name: 'nilüfer', district: 'Nilüfer', city: 'Bursa', densityPerKm2: 7800, baseMahallePop: 31000, ilcePop: 540000, ses: 'A / B Grubu', age: 'Beyaz Yaka & Modern Aile (%63)', traffic: '8.8 / 10 (Prestij)', daytimeMultiplier: 1.35 },
-  { name: 'osmangazi', district: 'Osmangazi', city: 'Bursa', densityPerKm2: 13500, baseMahallePop: 36000, ilcePop: 890000, ses: 'B / C1 Grubu', age: 'Tarihi Merkez & Ticaret (%60)', traffic: '9.2 / 10 (Yoğun Merkez)', daytimeMultiplier: 1.80 },
-  { name: 'yıldırım', district: 'Yıldırım', city: 'Bursa', densityPerKm2: 12800, baseMahallePop: 34000, ilcePop: 650000, ses: 'B / C1 Grubu', age: 'Geniş Aile & Esnaf (%58)', traffic: '8.8 / 10 (Hareketli)', daytimeMultiplier: 1.30 },
-  { name: 'bursa', district: 'Osmangazi', city: 'Bursa', densityPerKm2: 11000, baseMahallePop: 33000, ilcePop: 3100000, ses: 'A / B Grubu', age: 'Sanayi, Ticaret & Aile (%62)', traffic: '9.0 / 10 (Büyükşehir)', daytimeMultiplier: 1.55 },
+  { name: 'özlüce', district: 'Nilüfer', city: 'Bursa', densityPerKm2: 8200, baseMahallePop: 32000, ilcePop: 540000, ses: 'A / B Grubu', age: 'Modern Aile ve Gastronomi (%62)', traffic: '8.7 / 10 (Gelişen Cazibe)', daytimeMultiplier: 1.40 },
+  { name: 'nilüfer', district: 'Nilüfer', city: 'Bursa', densityPerKm2: 7800, baseMahallePop: 31000, ilcePop: 540000, ses: 'A / B Grubu', age: 'Beyaz Yaka ve Modern Aile (%63)', traffic: '8.8 / 10 (Prestij)', daytimeMultiplier: 1.35 },
+  { name: 'osmangazi', district: 'Osmangazi', city: 'Bursa', densityPerKm2: 13500, baseMahallePop: 36000, ilcePop: 890000, ses: 'B / C1 Grubu', age: 'Tarihi Merkez ve Ticaret (%60)', traffic: '9.2 / 10 (Yoğun Merkez)', daytimeMultiplier: 1.80 },
+  { name: 'yıldırım', district: 'Yıldırım', city: 'Bursa', densityPerKm2: 12800, baseMahallePop: 34000, ilcePop: 650000, ses: 'B / C1 Grubu', age: 'Geniş Aile ve Esnaf (%58)', traffic: '8.8 / 10 (Hareketli)', daytimeMultiplier: 1.30 },
+  { name: 'bursa', district: 'Osmangazi', city: 'Bursa', densityPerKm2: 11000, baseMahallePop: 33000, ilcePop: 3100000, ses: 'A / B Grubu', age: 'Sanayi, Ticaret ve Aile (%62)', traffic: '9.0 / 10 (Büyükşehir)', daytimeMultiplier: 1.55 },
 
-  { name: 'lara', district: 'Muratpaşa', city: 'Antalya', densityPerKm2: 8600, baseMahallePop: 33800, ilcePop: 520000, ses: 'A / B Grubu', age: 'Turist, Yabancı & Aile (%58)', traffic: '8.9 / 10 (Yüksek Sirkülasyon)', daytimeMultiplier: 1.80 },
-  { name: 'muratpaşa', district: 'Muratpaşa', city: 'Antalya', densityPerKm2: 9200, baseMahallePop: 31500, ilcePop: 520000, ses: 'A / B Grubu', age: 'Hizmet Sektörü, Turizm & Aile (%60)', traffic: '9.0 / 10 (Yoğun)', daytimeMultiplier: 1.70 },
-  { name: 'konyaaltı', district: 'Konyaaltı', city: 'Antalya', densityPerKm2: 6500, baseMahallePop: 28000, ilcePop: 210000, ses: 'A / B Grubu', age: 'Yabancı, Sahil & Genç (%62)', traffic: '8.7 / 10 (Turizm & Sahil)', daytimeMultiplier: 1.75 },
-  { name: 'alanya', district: 'Alanya', city: 'Antalya', densityPerKm2: 7200, baseMahallePop: 29000, ilcePop: 360000, ses: 'A / B Grubu', age: 'Turizm, Yabancı & Ticaret (%60)', traffic: '9.2 / 10 (Yüksek Sirkülasyon)', daytimeMultiplier: 2.10 },
-  { name: 'antalya', district: 'Muratpaşa', city: 'Antalya', densityPerKm2: 8500, baseMahallePop: 31000, ilcePop: 2700000, ses: 'A / B Grubu', age: 'Turizm, Hizmet & Genç (%62)', traffic: '9.1 / 10 (Büyükşehir)', daytimeMultiplier: 1.75 },
+  { name: 'lara', district: 'Muratpaşa', city: 'Antalya', densityPerKm2: 8600, baseMahallePop: 33800, ilcePop: 520000, ses: 'A / B Grubu', age: 'Turist, Yabancı ve Aile (%58)', traffic: '8.9 / 10 (Yüksek Sirkülasyon)', daytimeMultiplier: 1.80 },
+  { name: 'muratpaşa', district: 'Muratpaşa', city: 'Antalya', densityPerKm2: 9200, baseMahallePop: 31500, ilcePop: 520000, ses: 'A / B Grubu', age: 'Hizmet Sektörü, Turizm ve Aile (%60)', traffic: '9.0 / 10 (Yoğun)', daytimeMultiplier: 1.70 },
+  { name: 'konyaaltı', district: 'Konyaaltı', city: 'Antalya', densityPerKm2: 6500, baseMahallePop: 28000, ilcePop: 210000, ses: 'A / B Grubu', age: 'Yabancı, Sahil ve Genç (%62)', traffic: '8.7 / 10 (Turizm ve Sahil)', daytimeMultiplier: 1.75 },
+  { name: 'alanya', district: 'Alanya', city: 'Antalya', densityPerKm2: 7200, baseMahallePop: 29000, ilcePop: 360000, ses: 'A / B Grubu', age: 'Turizm, Yabancı ve Ticaret (%60)', traffic: '9.2 / 10 (Yüksek Sirkülasyon)', daytimeMultiplier: 2.10 },
+  { name: 'antalya', district: 'Muratpaşa', city: 'Antalya', densityPerKm2: 8500, baseMahallePop: 31000, ilcePop: 2700000, ses: 'A / B Grubu', age: 'Turizm, Hizmet ve Genç (%62)', traffic: '9.1 / 10 (Büyükşehir)', daytimeMultiplier: 1.75 },
 
-  { name: 'bodrum', district: 'Bodrum', city: 'Muğla', densityPerKm2: 4500, baseMahallePop: 19000, ilcePop: 195000, ses: 'A+ / A Grubu', age: 'Turist, Yabancı & Üst Gelir (%60)', traffic: '9.6 / 10 (Yüksek Sezon Sirkülasyonu)', daytimeMultiplier: 2.90 },
-  { name: 'fethiye', district: 'Fethiye', city: 'Muğla', densityPerKm2: 5200, baseMahallePop: 22000, ilcePop: 175000, ses: 'A / B Grubu', age: 'Turizm, Sahil & Yabancı (%59)', traffic: '9.0 / 10 (Dinamik Turizm)', daytimeMultiplier: 2.20 },
-  { name: 'marmaris', district: 'Marmaris', city: 'Muğla', densityPerKm2: 5800, baseMahallePop: 21000, ilcePop: 98000, ses: 'A / B Grubu', age: 'Turizm & Marina (%61)', traffic: '9.2 / 10 (Yoğun Sezon)', daytimeMultiplier: 2.40 },
-  { name: 'muğla', district: 'Menteşe', city: 'Muğla', densityPerKm2: 5500, baseMahallePop: 23000, ilcePop: 1050000, ses: 'A / B Grubu', age: 'Üniversite & Turizm (%63)', traffic: '8.8 / 10 (Bölgesel)', daytimeMultiplier: 1.60 },
+  { name: 'bodrum', district: 'Bodrum', city: 'Muğla', densityPerKm2: 4500, baseMahallePop: 19000, ilcePop: 195000, ses: 'A+ / A Grubu', age: 'Turist, Yabancı ve Üst Gelir (%60)', traffic: '9.6 / 10 (Yüksek Sezon Sirkülasyonu)', daytimeMultiplier: 2.90 },
+  { name: 'fethiye', district: 'Fethiye', city: 'Muğla', densityPerKm2: 5200, baseMahallePop: 22000, ilcePop: 175000, ses: 'A / B Grubu', age: 'Turizm, Sahil ve Yabancı (%59)', traffic: '9.0 / 10 (Dinamik Turizm)', daytimeMultiplier: 2.20 },
+  { name: 'marmaris', district: 'Marmaris', city: 'Muğla', densityPerKm2: 5800, baseMahallePop: 21000, ilcePop: 98000, ses: 'A / B Grubu', age: 'Turizm ve Marina (%61)', traffic: '9.2 / 10 (Yoğun Sezon)', daytimeMultiplier: 2.40 },
+  { name: 'muğla', district: 'Menteşe', city: 'Muğla', densityPerKm2: 5500, baseMahallePop: 23000, ilcePop: 1050000, ses: 'A / B Grubu', age: 'Üniversite ve Turizm (%63)', traffic: '8.8 / 10 (Bölgesel)', daytimeMultiplier: 1.60 },
 
-  { name: 'efeler', district: 'Efeler', city: 'Aydın', densityPerKm2: 8200, baseMahallePop: 31000, ilcePop: 300000, ses: 'B / C1 Grubu', age: 'Üniversite, Tarım & Aile (%61)', traffic: '8.8 / 10 (Hareketli)', daytimeMultiplier: 1.45 },
-  { name: 'kuşadası', district: 'Kuşadası', city: 'Aydın', densityPerKm2: 6800, baseMahallePop: 25000, ilcePop: 130000, ses: 'A / B Grubu', age: 'Liman, Turizm & Yazlıkçı (%58)', traffic: '9.1 / 10 (Turizm Trafiği)', daytimeMultiplier: 2.30 },
-  { name: 'aydın', district: 'Efeler', city: 'Aydın', densityPerKm2: 7800, baseMahallePop: 28000, ilcePop: 1150000, ses: 'B / C1 Grubu', age: 'Tarım, Sanayi & Aile (%60)', traffic: '8.7 / 10 (Bölgesel)', daytimeMultiplier: 1.40 },
+  { name: 'efeler', district: 'Efeler', city: 'Aydın', densityPerKm2: 8200, baseMahallePop: 31000, ilcePop: 300000, ses: 'B / C1 Grubu', age: 'Üniversite, Tarım ve Aile (%61)', traffic: '8.8 / 10 (Hareketli)', daytimeMultiplier: 1.45 },
+  { name: 'kuşadası', district: 'Kuşadası', city: 'Aydın', densityPerKm2: 6800, baseMahallePop: 25000, ilcePop: 130000, ses: 'A / B Grubu', age: 'Liman, Turizm ve Yazlıkçı (%58)', traffic: '9.1 / 10 (Turizm Trafiği)', daytimeMultiplier: 2.30 },
+  { name: 'aydın', district: 'Efeler', city: 'Aydın', densityPerKm2: 7800, baseMahallePop: 28000, ilcePop: 1150000, ses: 'B / C1 Grubu', age: 'Tarım, Sanayi ve Aile (%60)', traffic: '8.7 / 10 (Bölgesel)', daytimeMultiplier: 1.40 },
 
-  { name: 'pamukkale', district: 'Pamukkale', city: 'Denizli', densityPerKm2: 8900, baseMahallePop: 32000, ilcePop: 350000, ses: 'A / B Grubu', age: 'Üniversite, Sanayi & Aile (%64)', traffic: '9.0 / 10 (Yoğun)', daytimeMultiplier: 1.60 },
-  { name: 'denizli', district: 'Pamukkale', city: 'Denizli', densityPerKm2: 8500, baseMahallePop: 30000, ilcePop: 1060000, ses: 'B / C1 Grubu', age: 'Tekstil, Sanayi & Ticaret (%62)', traffic: '8.9 / 10 (Sanayi & Ticaret)', daytimeMultiplier: 1.50 },
+  { name: 'pamukkale', district: 'Pamukkale', city: 'Denizli', densityPerKm2: 8900, baseMahallePop: 32000, ilcePop: 350000, ses: 'A / B Grubu', age: 'Üniversite, Sanayi ve Aile (%64)', traffic: '9.0 / 10 (Yoğun)', daytimeMultiplier: 1.60 },
+  { name: 'denizli', district: 'Pamukkale', city: 'Denizli', densityPerKm2: 8500, baseMahallePop: 30000, ilcePop: 1060000, ses: 'B / C1 Grubu', age: 'Tekstil, Sanayi ve Ticaret (%62)', traffic: '8.9 / 10 (Sanayi ve Ticaret)', daytimeMultiplier: 1.50 },
 
-  { name: 'yunusemre', district: 'Yunusemre', city: 'Manisa', densityPerKm2: 9200, baseMahallePop: 34000, ilcePop: 265000, ses: 'B / C1 Grubu', age: 'Sanayi, Üniversite & Aile (%63)', traffic: '8.9 / 10 (Sanayi & Ticaret)', daytimeMultiplier: 1.50 },
-  { name: 'manisa', district: 'Yunusemre', city: 'Manisa', densityPerKm2: 8800, baseMahallePop: 31000, ilcePop: 1470000, ses: 'B / C1 Grubu', age: 'Sanayi & Tarım (%61)', traffic: '8.8 / 10 (Bölgesel)', daytimeMultiplier: 1.45 },
+  { name: 'yunusemre', district: 'Yunusemre', city: 'Manisa', densityPerKm2: 9200, baseMahallePop: 34000, ilcePop: 265000, ses: 'B / C1 Grubu', age: 'Sanayi, Üniversite ve Aile (%63)', traffic: '8.9 / 10 (Sanayi ve Ticaret)', daytimeMultiplier: 1.50 },
+  { name: 'manisa', district: 'Yunusemre', city: 'Manisa', densityPerKm2: 8800, baseMahallePop: 31000, ilcePop: 1470000, ses: 'B / C1 Grubu', age: 'Sanayi ve Tarım (%61)', traffic: '8.8 / 10 (Bölgesel)', daytimeMultiplier: 1.45 },
 
-  { name: 'karesi', district: 'Karesi', city: 'Balıkesir', densityPerKm2: 7800, baseMahallePop: 28000, ilcePop: 190000, ses: 'B / C1 Grubu', age: 'Esnaf, Memur & Aile (%59)', traffic: '8.6 / 10 (Bölgesel Merkez)', daytimeMultiplier: 1.35 },
-  { name: 'balıkesir', district: 'Karesi', city: 'Balıkesir', densityPerKm2: 7500, baseMahallePop: 27000, ilcePop: 1260000, ses: 'B / C1 Grubu', age: 'Tarım, Transit & Aile (%59)', traffic: '8.6 / 10 (Bölgesel)', daytimeMultiplier: 1.35 },
+  { name: 'karesi', district: 'Karesi', city: 'Balıkesir', densityPerKm2: 7800, baseMahallePop: 28000, ilcePop: 190000, ses: 'B / C1 Grubu', age: 'Esnaf, Memur ve Aile (%59)', traffic: '8.6 / 10 (Bölgesel Merkez)', daytimeMultiplier: 1.35 },
+  { name: 'balıkesir', district: 'Karesi', city: 'Balıkesir', densityPerKm2: 7500, baseMahallePop: 27000, ilcePop: 1260000, ses: 'B / C1 Grubu', age: 'Tarım, Transit ve Aile (%59)', traffic: '8.6 / 10 (Bölgesel)', daytimeMultiplier: 1.35 },
 
-  { name: 'çanakkale', district: 'Merkez', city: 'Çanakkale', densityPerKm2: 8200, baseMahallePop: 29000, ilcePop: 195000, ses: 'A / B Grubu', age: 'Üniversite, Turizm & Şehirli (%68)', traffic: '9.0 / 10 (Dinamik)', daytimeMultiplier: 1.70 },
+  { name: 'çanakkale', district: 'Merkez', city: 'Çanakkale', densityPerKm2: 8200, baseMahallePop: 29000, ilcePop: 195000, ses: 'A / B Grubu', age: 'Üniversite, Turizm ve Şehirli (%68)', traffic: '9.0 / 10 (Dinamik)', daytimeMultiplier: 1.70 },
 
   // ==========================================
-  // 7. KARADENİZ & TRAKYA & KOCAELİ
+  // 7. KARADENİZ ve TRAKYA ve KOCAELİ
   // ==========================================
-  { name: 'izmit', district: 'İzmit', city: 'Kocaeli', densityPerKm2: 9500, baseMahallePop: 27500, ilcePop: 375000, ses: 'B / C1 Grubu', age: 'Sanayi, Üniversite & Aile (%61)', traffic: '8.8 / 10 (Bölgesel Merkez)', daytimeMultiplier: 1.50 },
-  { name: 'gebze', district: 'Gebze', city: 'Kocaeli', densityPerKm2: 11000, baseMahallePop: 34000, ilcePop: 410000, ses: 'B / C1 Grubu', age: 'Sanayi, Teknoloji & İş Gücü (%63)', traffic: '8.9 / 10 (Sanayi & Ticaret)', daytimeMultiplier: 1.45 },
-  { name: 'kocaeli', district: 'İzmit', city: 'Kocaeli', densityPerKm2: 9800, baseMahallePop: 31000, ilcePop: 2100000, ses: 'B / C1 Grubu', age: 'Sanayi & Üniversite (%62)', traffic: '9.0 / 10 (Sanayi Devi)', daytimeMultiplier: 1.50 },
+  { name: 'izmit', district: 'İzmit', city: 'Kocaeli', densityPerKm2: 9500, baseMahallePop: 27500, ilcePop: 375000, ses: 'B / C1 Grubu', age: 'Sanayi, Üniversite ve Aile (%61)', traffic: '8.8 / 10 (Bölgesel Merkez)', daytimeMultiplier: 1.50 },
+  { name: 'gebze', district: 'Gebze', city: 'Kocaeli', densityPerKm2: 11000, baseMahallePop: 34000, ilcePop: 410000, ses: 'B / C1 Grubu', age: 'Sanayi, Teknoloji ve İş Gücü (%63)', traffic: '8.9 / 10 (Sanayi ve Ticaret)', daytimeMultiplier: 1.45 },
+  { name: 'kocaeli', district: 'İzmit', city: 'Kocaeli', densityPerKm2: 9800, baseMahallePop: 31000, ilcePop: 2100000, ses: 'B / C1 Grubu', age: 'Sanayi ve Üniversite (%62)', traffic: '9.0 / 10 (Sanayi Devi)', daytimeMultiplier: 1.50 },
 
-  { name: 'serdivan', district: 'Serdivan', city: 'Sakarya', densityPerKm2: 8500, baseMahallePop: 32000, ilcePop: 160000, ses: 'A / B Grubu', age: 'Üniversite, Gençlik & Gastronomi (%72)', traffic: '9.2 / 10 (Zirve Sirkülasyon)', daytimeMultiplier: 2.10 },
-  { name: 'adapazarı', district: 'Adapazarı', city: 'Sakarya', densityPerKm2: 9800, baseMahallePop: 31000, ilcePop: 280000, ses: 'B / C1 Grubu', age: 'Ticaret, Çarşı & Aile (%60)', traffic: '8.9 / 10 (Yoğun Çarşı)', daytimeMultiplier: 1.55 },
-  { name: 'sakarya', district: 'Adapazarı', city: 'Sakarya', densityPerKm2: 8800, baseMahallePop: 29000, ilcePop: 1080000, ses: 'B / C1 Grubu', age: 'Sanayi, Tarım & Genç (%61)', traffic: '8.8 / 10 (Bölgesel)', daytimeMultiplier: 1.45 },
+  { name: 'serdivan', district: 'Serdivan', city: 'Sakarya', densityPerKm2: 8500, baseMahallePop: 32000, ilcePop: 160000, ses: 'A / B Grubu', age: 'Üniversite, Gençlik ve Gastronomi (%72)', traffic: '9.2 / 10 (Zirve Sirkülasyon)', daytimeMultiplier: 2.10 },
+  { name: 'adapazarı', district: 'Adapazarı', city: 'Sakarya', densityPerKm2: 9800, baseMahallePop: 31000, ilcePop: 280000, ses: 'B / C1 Grubu', age: 'Ticaret, Çarşı ve Aile (%60)', traffic: '8.9 / 10 (Yoğun Çarşı)', daytimeMultiplier: 1.55 },
+  { name: 'sakarya', district: 'Adapazarı', city: 'Sakarya', densityPerKm2: 8800, baseMahallePop: 29000, ilcePop: 1080000, ses: 'B / C1 Grubu', age: 'Sanayi, Tarım ve Genç (%61)', traffic: '8.8 / 10 (Bölgesel)', daytimeMultiplier: 1.45 },
 
-  { name: 'çorlu', district: 'Çorlu', city: 'Tekirdağ', densityPerKm2: 11200, baseMahallePop: 36000, ilcePop: 290000, ses: 'B / C1 Grubu', age: 'Sanayi, Ticaret & Genç Aile (%65)', traffic: '9.1 / 10 (Yüksek Hacim)', daytimeMultiplier: 1.60 },
-  { name: 'tekirdağ', district: 'Süleymanpaşa', city: 'Tekirdağ', densityPerKm2: 8900, baseMahallePop: 29000, ilcePop: 1150000, ses: 'B / C1 Grubu', age: 'Sanayi, Liman & Sahil (%62)', traffic: '8.8 / 10 (Bölgesel)', daytimeMultiplier: 1.45 },
+  { name: 'çorlu', district: 'Çorlu', city: 'Tekirdağ', densityPerKm2: 11200, baseMahallePop: 36000, ilcePop: 290000, ses: 'B / C1 Grubu', age: 'Sanayi, Ticaret ve Genç Aile (%65)', traffic: '9.1 / 10 (Yüksek Hacim)', daytimeMultiplier: 1.60 },
+  { name: 'tekirdağ', district: 'Süleymanpaşa', city: 'Tekirdağ', densityPerKm2: 8900, baseMahallePop: 29000, ilcePop: 1150000, ses: 'B / C1 Grubu', age: 'Sanayi, Liman ve Sahil (%62)', traffic: '8.8 / 10 (Bölgesel)', daytimeMultiplier: 1.45 },
 
-  { name: 'edirne', district: 'Merkez', city: 'Edirne', densityPerKm2: 8600, baseMahallePop: 27000, ilcePop: 190000, ses: 'A / B Grubu', age: 'Üniversite, Sınır Ticareti & Turizm (%67)', traffic: '9.1 / 10 (Hareketli Sınır Kenti)', daytimeMultiplier: 1.80 },
-  { name: 'kırklareli', district: 'Merkez', city: 'Kırklareli', densityPerKm2: 6800, baseMahallePop: 22000, ilcePop: 110000, ses: 'B / C1 Grubu', age: 'Üniversite & Memur (%62)', traffic: '8.3 / 10 (Sakin Şehir)', daytimeMultiplier: 1.30 },
-  { name: 'yalova', district: 'Merkez', city: 'Yalova', densityPerKm2: 8400, baseMahallePop: 28000, ilcePop: 150000, ses: 'A / B Grubu', age: 'Sahil, Turizm & Yazlıkçı (%60)', traffic: '8.8 / 10 (Dinamik)', daytimeMultiplier: 1.50 },
+  { name: 'edirne', district: 'Merkez', city: 'Edirne', densityPerKm2: 8600, baseMahallePop: 27000, ilcePop: 190000, ses: 'A / B Grubu', age: 'Üniversite, Sınır Ticareti ve Turizm (%67)', traffic: '9.1 / 10 (Hareketli Sınır Kenti)', daytimeMultiplier: 1.80 },
+  { name: 'kırklareli', district: 'Merkez', city: 'Kırklareli', densityPerKm2: 6800, baseMahallePop: 22000, ilcePop: 110000, ses: 'B / C1 Grubu', age: 'Üniversite ve Memur (%62)', traffic: '8.3 / 10 (Sakin Şehir)', daytimeMultiplier: 1.30 },
+  { name: 'yalova', district: 'Merkez', city: 'Yalova', densityPerKm2: 8400, baseMahallePop: 28000, ilcePop: 150000, ses: 'A / B Grubu', age: 'Sahil, Turizm ve Yazlıkçı (%60)', traffic: '8.8 / 10 (Dinamik)', daytimeMultiplier: 1.50 },
 
-  { name: 'atakum', district: 'Atakum', city: 'Samsun', densityPerKm2: 8800, baseMahallePop: 33000, ilcePop: 245000, ses: 'A / B Grubu', age: 'Sahil, Üniversite & Aile (%66)', traffic: '8.9 / 10 (Yüksek Dinamizm)', daytimeMultiplier: 1.60 },
-  { name: 'ilkadım', district: 'İlkadım', city: 'Samsun', densityPerKm2: 12500, baseMahallePop: 35000, ilcePop: 340000, ses: 'B / C1 Grubu', age: 'Ticaret, Çarşı & Aile (%59)', traffic: '9.2 / 10 (Yoğun Ticaret)', daytimeMultiplier: 1.70 },
+  { name: 'atakum', district: 'Atakum', city: 'Samsun', densityPerKm2: 8800, baseMahallePop: 33000, ilcePop: 245000, ses: 'A / B Grubu', age: 'Sahil, Üniversite ve Aile (%66)', traffic: '8.9 / 10 (Yüksek Dinamizm)', daytimeMultiplier: 1.60 },
+  { name: 'ilkadım', district: 'İlkadım', city: 'Samsun', densityPerKm2: 12500, baseMahallePop: 35000, ilcePop: 340000, ses: 'B / C1 Grubu', age: 'Ticaret, Çarşı ve Aile (%59)', traffic: '9.2 / 10 (Yoğun Ticaret)', daytimeMultiplier: 1.70 },
   { name: 'samsun', district: 'İlkadım', city: 'Samsun', densityPerKm2: 9500, baseMahallePop: 31000, ilcePop: 1370000, ses: 'B / C1 Grubu', age: 'Karadeniz Metropolü (%62)', traffic: '9.0 / 10 (Bölgesel Lider)', daytimeMultiplier: 1.55 },
 
-  { name: 'ortahisar', district: 'Ortahisar', city: 'Trabzon', densityPerKm2: 10200, baseMahallePop: 31000, ilcePop: 340000, ses: 'B / C1 Grubu', age: 'Üniversite, Turizm & Ticaret (%62)', traffic: '9.1 / 10 (Bölgesel Merkez)', daytimeMultiplier: 1.70 },
-  { name: 'trabzon', district: 'Ortahisar', city: 'Trabzon', densityPerKm2: 9200, baseMahallePop: 29000, ilcePop: 820000, ses: 'B / C1 Grubu', age: 'Ticaret, Turizm & Aile (%61)', traffic: '9.0 / 10 (Bölgesel Lider)', daytimeMultiplier: 1.65 },
+  { name: 'ortahisar', district: 'Ortahisar', city: 'Trabzon', densityPerKm2: 10200, baseMahallePop: 31000, ilcePop: 340000, ses: 'B / C1 Grubu', age: 'Üniversite, Turizm ve Ticaret (%62)', traffic: '9.1 / 10 (Bölgesel Merkez)', daytimeMultiplier: 1.70 },
+  { name: 'trabzon', district: 'Ortahisar', city: 'Trabzon', densityPerKm2: 9200, baseMahallePop: 29000, ilcePop: 820000, ses: 'B / C1 Grubu', age: 'Ticaret, Turizm ve Aile (%61)', traffic: '9.0 / 10 (Bölgesel Lider)', daytimeMultiplier: 1.65 },
 
-  { name: 'ordu', district: 'Altınordu', city: 'Ordu', densityPerKm2: 8400, baseMahallePop: 28000, ilcePop: 240000, ses: 'B / C1 Grubu', age: 'Fındık Ticareti, Sahil & Aile (%59)', traffic: '8.7 / 10 (Hareketli)', daytimeMultiplier: 1.40 },
-  { name: 'giresun', district: 'Merkez', city: 'Giresun', densityPerKm2: 7800, baseMahallePop: 25000, ilcePop: 145000, ses: 'B / C1 Grubu', age: 'Sahil, Üniversite & Aile (%60)', traffic: '8.5 / 10 (Bölgesel)', daytimeMultiplier: 1.35 },
-  { name: 'rize', district: 'Merkez', city: 'Rize', densityPerKm2: 8500, baseMahallePop: 27000, ilcePop: 150000, ses: 'B / C1 Grubu', age: 'Çay Sanayi, Üniversite & Ticaret (%60)', traffic: '8.8 / 10 (Canlı Çarşı)', daytimeMultiplier: 1.45 },
-  { name: 'artvin', district: 'Merkez', city: 'Artvin', densityPerKm2: 5200, baseMahallePop: 18000, ilcePop: 36000, ses: 'B / C1 Grubu', age: 'Memur, Doğa & Üniversite (%63)', traffic: '8.1 / 10 (Bölgesel)', daytimeMultiplier: 1.25 },
+  { name: 'ordu', district: 'Altınordu', city: 'Ordu', densityPerKm2: 8400, baseMahallePop: 28000, ilcePop: 240000, ses: 'B / C1 Grubu', age: 'Fındık Ticareti, Sahil ve Aile (%59)', traffic: '8.7 / 10 (Hareketli)', daytimeMultiplier: 1.40 },
+  { name: 'giresun', district: 'Merkez', city: 'Giresun', densityPerKm2: 7800, baseMahallePop: 25000, ilcePop: 145000, ses: 'B / C1 Grubu', age: 'Sahil, Üniversite ve Aile (%60)', traffic: '8.5 / 10 (Bölgesel)', daytimeMultiplier: 1.35 },
+  { name: 'rize', district: 'Merkez', city: 'Rize', densityPerKm2: 8500, baseMahallePop: 27000, ilcePop: 150000, ses: 'B / C1 Grubu', age: 'Çay Sanayi, Üniversite ve Ticaret (%60)', traffic: '8.8 / 10 (Canlı Çarşı)', daytimeMultiplier: 1.45 },
+  { name: 'artvin', district: 'Merkez', city: 'Artvin', densityPerKm2: 5200, baseMahallePop: 18000, ilcePop: 36000, ses: 'B / C1 Grubu', age: 'Memur, Doğa ve Üniversite (%63)', traffic: '8.1 / 10 (Bölgesel)', daytimeMultiplier: 1.25 },
 
-  { name: 'bolu', district: 'Merkez', city: 'Bolu', densityPerKm2: 7600, baseMahallePop: 27000, ilcePop: 220000, ses: 'A / B Grubu', age: 'Üniversite, Turizm & Aile (%65)', traffic: '8.8 / 10 (Canlı Cadde)', daytimeMultiplier: 1.50 },
-  { name: 'düzce', district: 'Merkez', city: 'Düzce', densityPerKm2: 8200, baseMahallePop: 29000, ilcePop: 250000, ses: 'B / C1 Grubu', age: 'Sanayi, Üniversite & Aile (%62)', traffic: '8.7 / 10 (Gelişen)', daytimeMultiplier: 1.40 },
-  { name: 'zonguldak', district: 'Merkez', city: 'Zonguldak', densityPerKm2: 7900, baseMahallePop: 26000, ilcePop: 105000, ses: 'B / C1 Grubu', age: 'Maden, Üniversite & Çarşı (%60)', traffic: '8.6 / 10 (Yoğun Merkez)', daytimeMultiplier: 1.35 },
-  { name: 'karabük', district: 'Merkez', city: 'Karabük', densityPerKm2: 7400, baseMahallePop: 25000, ilcePop: 135000, ses: 'B / C1 Grubu', age: 'Sanayi & Üniversite (%64)', traffic: '8.6 / 10 (Öğrenci & Çarşı)', daytimeMultiplier: 1.40 },
-  { name: 'bartın', district: 'Merkez', city: 'Bartın', densityPerKm2: 6800, baseMahallePop: 23000, ilcePop: 85000, ses: 'B / C1 Grubu', age: 'Çarşı, Üniversite & Sahil (%60)', traffic: '8.3 / 10 (Bölgesel)', daytimeMultiplier: 1.30 },
-  { name: 'kastamonu', district: 'Merkez', city: 'Kastamonu', densityPerKm2: 7100, baseMahallePop: 25000, ilcePop: 155000, ses: 'B / C1 Grubu', age: 'Tarihi Çarşı, Üniversite & Memur (%59)', traffic: '8.4 / 10 (Bölgesel Merkez)', daytimeMultiplier: 1.30 },
-  { name: 'sinop', district: 'Merkez', city: 'Sinop', densityPerKm2: 6200, baseMahallePop: 21000, ilcePop: 68000, ses: 'A / B Grubu', age: 'Turizm, Emekli & Üniversite (%63)', traffic: '8.4 / 10 (Turizm & Sahil)', daytimeMultiplier: 1.45 },
-  { name: 'amasya', district: 'Merkez', city: 'Amasya', densityPerKm2: 7300, baseMahallePop: 24000, ilcePop: 150000, ses: 'B / C1 Grubu', age: 'Tarih, Turizm & Aile (%59)', traffic: '8.5 / 10 (Turistik)', daytimeMultiplier: 1.35 },
-  { name: 'çorum', district: 'Merkez', city: 'Çorum', densityPerKm2: 8400, baseMahallePop: 29000, ilcePop: 300000, ses: 'B / C1 Grubu', age: 'Sanayi, Ticaret & Esnaf (%60)', traffic: '8.7 / 10 (Ticari Merkez)', daytimeMultiplier: 1.40 },
-  { name: 'tokat', district: 'Merkez', city: 'Tokat', densityPerKm2: 7500, baseMahallePop: 26000, ilcePop: 165000, ses: 'B / C1 Grubu', age: 'Üniversite, Tarım & Çarşı (%61)', traffic: '8.5 / 10 (Bölgesel)', daytimeMultiplier: 1.35 },
-  { name: 'gümüşhane', district: 'Merkez', city: 'Gümüşhane', densityPerKm2: 5400, baseMahallePop: 17000, ilcePop: 42000, ses: 'B / C1 Grubu', age: 'Üniversite & Memur (%66)', traffic: '8.1 / 10 (Öğrenci Kenti)', daytimeMultiplier: 1.30 },
-  { name: 'bayburt', district: 'Merkez', city: 'Bayburt', densityPerKm2: 4800, baseMahallePop: 15000, ilcePop: 45000, ses: 'C1 / C2 Grubu', age: 'Esnaf, Tarım & Memur (%56)', traffic: '7.8 / 10 (Sakin)', daytimeMultiplier: 1.20 },
+  { name: 'bolu', district: 'Merkez', city: 'Bolu', densityPerKm2: 7600, baseMahallePop: 27000, ilcePop: 220000, ses: 'A / B Grubu', age: 'Üniversite, Turizm ve Aile (%65)', traffic: '8.8 / 10 (Canlı Cadde)', daytimeMultiplier: 1.50 },
+  { name: 'düzce', district: 'Merkez', city: 'Düzce', densityPerKm2: 8200, baseMahallePop: 29000, ilcePop: 250000, ses: 'B / C1 Grubu', age: 'Sanayi, Üniversite ve Aile (%62)', traffic: '8.7 / 10 (Gelişen)', daytimeMultiplier: 1.40 },
+  { name: 'zonguldak', district: 'Merkez', city: 'Zonguldak', densityPerKm2: 7900, baseMahallePop: 26000, ilcePop: 105000, ses: 'B / C1 Grubu', age: 'Maden, Üniversite ve Çarşı (%60)', traffic: '8.6 / 10 (Yoğun Merkez)', daytimeMultiplier: 1.35 },
+  { name: 'karabük', district: 'Merkez', city: 'Karabük', densityPerKm2: 7400, baseMahallePop: 25000, ilcePop: 135000, ses: 'B / C1 Grubu', age: 'Sanayi ve Üniversite (%64)', traffic: '8.6 / 10 (Öğrenci ve Çarşı)', daytimeMultiplier: 1.40 },
+  { name: 'bartın', district: 'Merkez', city: 'Bartın', densityPerKm2: 6800, baseMahallePop: 23000, ilcePop: 85000, ses: 'B / C1 Grubu', age: 'Çarşı, Üniversite ve Sahil (%60)', traffic: '8.3 / 10 (Bölgesel)', daytimeMultiplier: 1.30 },
+  { name: 'kastamonu', district: 'Merkez', city: 'Kastamonu', densityPerKm2: 7100, baseMahallePop: 25000, ilcePop: 155000, ses: 'B / C1 Grubu', age: 'Tarihi Çarşı, Üniversite ve Memur (%59)', traffic: '8.4 / 10 (Bölgesel Merkez)', daytimeMultiplier: 1.30 },
+  { name: 'sinop', district: 'Merkez', city: 'Sinop', densityPerKm2: 6200, baseMahallePop: 21000, ilcePop: 68000, ses: 'A / B Grubu', age: 'Turizm, Emekli ve Üniversite (%63)', traffic: '8.4 / 10 (Turizm ve Sahil)', daytimeMultiplier: 1.45 },
+  { name: 'amasya', district: 'Merkez', city: 'Amasya', densityPerKm2: 7300, baseMahallePop: 24000, ilcePop: 150000, ses: 'B / C1 Grubu', age: 'Tarih, Turizm ve Aile (%59)', traffic: '8.5 / 10 (Turistik)', daytimeMultiplier: 1.35 },
+  { name: 'çorum', district: 'Merkez', city: 'Çorum', densityPerKm2: 8400, baseMahallePop: 29000, ilcePop: 300000, ses: 'B / C1 Grubu', age: 'Sanayi, Ticaret ve Esnaf (%60)', traffic: '8.7 / 10 (Ticari Merkez)', daytimeMultiplier: 1.40 },
+  { name: 'tokat', district: 'Merkez', city: 'Tokat', densityPerKm2: 7500, baseMahallePop: 26000, ilcePop: 165000, ses: 'B / C1 Grubu', age: 'Üniversite, Tarım ve Çarşı (%61)', traffic: '8.5 / 10 (Bölgesel)', daytimeMultiplier: 1.35 },
+  { name: 'gümüşhane', district: 'Merkez', city: 'Gümüşhane', densityPerKm2: 5400, baseMahallePop: 17000, ilcePop: 42000, ses: 'B / C1 Grubu', age: 'Üniversite ve Memur (%66)', traffic: '8.1 / 10 (Öğrenci Kenti)', daytimeMultiplier: 1.30 },
+  { name: 'bayburt', district: 'Merkez', city: 'Bayburt', densityPerKm2: 4800, baseMahallePop: 15000, ilcePop: 45000, ses: 'C1 / C2 Grubu', age: 'Esnaf, Tarım ve Memur (%56)', traffic: '7.8 / 10 (Sakin)', daytimeMultiplier: 1.20 },
 
   // ==========================================
-  // 8. İÇ, DOĞU & GÜNEYDOĞU ANADOLU TÜM İLLER
+  // 8. İÇ, DOĞU ve GÜNEYDOĞU ANADOLU TÜM İLLER
   // ==========================================
-  { name: 'selçuklu', district: 'Selçuklu', city: 'Konya', densityPerKm2: 8200, baseMahallePop: 36000, ilcePop: 690000, ses: 'B / C1 Grubu', age: 'Üniversite, Sanayi & Aile (%61)', traffic: '8.7 / 10 (Büyüyen)', daytimeMultiplier: 1.35 },
-  { name: 'konya', district: 'Selçuklu', city: 'Konya', densityPerKm2: 8500, baseMahallePop: 34000, ilcePop: 2300000, ses: 'B / C1 Grubu', age: 'Sanayi, Tarım & Aile (%60)', traffic: '8.9 / 10 (Büyükşehir)', daytimeMultiplier: 1.45 },
+  { name: 'selçuklu', district: 'Selçuklu', city: 'Konya', densityPerKm2: 8200, baseMahallePop: 36000, ilcePop: 690000, ses: 'B / C1 Grubu', age: 'Üniversite, Sanayi ve Aile (%61)', traffic: '8.7 / 10 (Büyüyen)', daytimeMultiplier: 1.35 },
+  { name: 'konya', district: 'Selçuklu', city: 'Konya', densityPerKm2: 8500, baseMahallePop: 34000, ilcePop: 2300000, ses: 'B / C1 Grubu', age: 'Sanayi, Tarım ve Aile (%60)', traffic: '8.9 / 10 (Büyükşehir)', daytimeMultiplier: 1.45 },
 
-  { name: 'melikgazi', district: 'Melikgazi', city: 'Kayseri', densityPerKm2: 9800, baseMahallePop: 35000, ilcePop: 600000, ses: 'A / B Grubu', age: 'Ticaret, Plaza & Aile (%63)', traffic: '9.1 / 10 (Yoğun Ticaret)', daytimeMultiplier: 1.65 },
-  { name: 'kayseri', district: 'Melikgazi', city: 'Kayseri', densityPerKm2: 9200, baseMahallePop: 33000, ilcePop: 1450000, ses: 'B / C1 Grubu', age: 'Sanayi & Ticaret (%61)', traffic: '9.0 / 10 (Büyükşehir)', daytimeMultiplier: 1.55 },
+  { name: 'melikgazi', district: 'Melikgazi', city: 'Kayseri', densityPerKm2: 9800, baseMahallePop: 35000, ilcePop: 600000, ses: 'A / B Grubu', age: 'Ticaret, Plaza ve Aile (%63)', traffic: '9.1 / 10 (Yoğun Ticaret)', daytimeMultiplier: 1.65 },
+  { name: 'kayseri', district: 'Melikgazi', city: 'Kayseri', densityPerKm2: 9200, baseMahallePop: 33000, ilcePop: 1450000, ses: 'B / C1 Grubu', age: 'Sanayi ve Ticaret (%61)', traffic: '9.0 / 10 (Büyükşehir)', daytimeMultiplier: 1.55 },
 
-  { name: 'tepebaşı', district: 'Tepebaşı', city: 'Eskişehir', densityPerKm2: 9800, baseMahallePop: 31000, ilcePop: 390000, ses: 'A / B Grubu', age: 'Öğrenci, Genç & Kültür (%69)', traffic: '9.1 / 10 (Öğrenci & Dinamik)', daytimeMultiplier: 1.85 },
-  { name: 'eskişehir', district: 'Tepebaşı', city: 'Eskişehir', densityPerKm2: 9500, baseMahallePop: 30000, ilcePop: 900000, ses: 'A / B Grubu', age: 'Üniversite & Şehirli (%68)', traffic: '9.1 / 10 (Kültür & Gençlik)', daytimeMultiplier: 1.80 },
+  { name: 'tepebaşı', district: 'Tepebaşı', city: 'Eskişehir', densityPerKm2: 9800, baseMahallePop: 31000, ilcePop: 390000, ses: 'A / B Grubu', age: 'Öğrenci, Genç ve Kültür (%69)', traffic: '9.1 / 10 (Öğrenci ve Dinamik)', daytimeMultiplier: 1.85 },
+  { name: 'eskişehir', district: 'Tepebaşı', city: 'Eskişehir', densityPerKm2: 9500, baseMahallePop: 30000, ilcePop: 900000, ses: 'A / B Grubu', age: 'Üniversite ve Şehirli (%68)', traffic: '9.1 / 10 (Kültür ve Gençlik)', daytimeMultiplier: 1.80 },
 
-  { name: 'sivas', district: 'Merkez', city: 'Sivas', densityPerKm2: 8200, baseMahallePop: 29000, ilcePop: 385000, ses: 'B / C1 Grubu', age: 'Üniversite, Sanayi & Aile (%60)', traffic: '8.7 / 10 (Bölgesel Merkez)', daytimeMultiplier: 1.40 },
-  { name: 'erzincan', district: 'Merkez', city: 'Erzincan', densityPerKm2: 6900, baseMahallePop: 24000, ilcePop: 160000, ses: 'B / C1 Grubu', age: 'Tarım, Üniversite & Asker (%60)', traffic: '8.4 / 10 (Bölgesel)', daytimeMultiplier: 1.30 },
-  { name: 'erzurum', district: 'Yakutiye', city: 'Erzurum', densityPerKm2: 8800, baseMahallePop: 31000, ilcePop: 760000, ses: 'B / C1 Grubu', age: 'Üniversite, Kış Turizmi & Ticaret (%63)', traffic: '9.0 / 10 (Doğu Lideri)', daytimeMultiplier: 1.65 },
-  { name: 'sarıkamış', district: 'Sarıkamış', city: 'Kars', densityPerKm2: 2400, baseMahallePop: 4200, ilcePop: 38000, ses: 'B / C1 Grubu', age: 'Kış Turizmi, Asker, Üniversite & Yerel Halk (%58)', traffic: '8.4 / 10 (Kayak Sezonu & Çarşı)', daytimeMultiplier: 1.40 },
-  { name: 'kars', district: 'Merkez', city: 'Kars', densityPerKm2: 6800, baseMahallePop: 23000, ilcePop: 118000, ses: 'B / C1 Grubu', age: 'Turizm, Üniversite & Çarşı (%62)', traffic: '8.6 / 10 (Kış & Turizm)', daytimeMultiplier: 1.45 },
-  { name: 'ağrı', district: 'Merkez', city: 'Ağrı', densityPerKm2: 6400, baseMahallePop: 22000, ilcePop: 150000, ses: 'C1 / C2 Grubu', age: 'Genç Nüfus, Sınır & Esnaf (%55)', traffic: '8.3 / 10 (Çarşı Trafiği)', daytimeMultiplier: 1.25 },
-  { name: 'iğdır', district: 'Merkez', city: 'Iğdır', densityPerKm2: 6800, baseMahallePop: 23000, ilcePop: 145000, ses: 'B / C1 Grubu', age: 'Sınır Ticareti & Tarım (%59)', traffic: '8.6 / 10 (Hareketli Sınır)', daytimeMultiplier: 1.40 },
-  { name: 'ardahan', district: 'Merkez', city: 'Ardahan', densityPerKm2: 4500, baseMahallePop: 14000, ilcePop: 42000, ses: 'B / C1 Grubu', age: 'Memur, Hayvancılık & Asker (%57)', traffic: '7.7 / 10 (Sakin)', daytimeMultiplier: 1.20 },
+  { name: 'sivas', district: 'Merkez', city: 'Sivas', densityPerKm2: 8200, baseMahallePop: 29000, ilcePop: 385000, ses: 'B / C1 Grubu', age: 'Üniversite, Sanayi ve Aile (%60)', traffic: '8.7 / 10 (Bölgesel Merkez)', daytimeMultiplier: 1.40 },
+  { name: 'erzincan', district: 'Merkez', city: 'Erzincan', densityPerKm2: 6900, baseMahallePop: 24000, ilcePop: 160000, ses: 'B / C1 Grubu', age: 'Tarım, Üniversite ve Asker (%60)', traffic: '8.4 / 10 (Bölgesel)', daytimeMultiplier: 1.30 },
+  { name: 'erzurum', district: 'Yakutiye', city: 'Erzurum', densityPerKm2: 8800, baseMahallePop: 31000, ilcePop: 760000, ses: 'B / C1 Grubu', age: 'Üniversite, Kış Turizmi ve Ticaret (%63)', traffic: '9.0 / 10 (Doğu Lideri)', daytimeMultiplier: 1.65 },
+  { name: 'sarıkamış', district: 'Sarıkamış', city: 'Kars', densityPerKm2: 2400, baseMahallePop: 4200, ilcePop: 38000, ses: 'B / C1 Grubu', age: 'Kış Turizmi, Asker, Üniversite ve Yerel Halk (%58)', traffic: '8.4 / 10 (Kayak Sezonu ve Çarşı)', daytimeMultiplier: 1.40 },
+  { name: 'kars', district: 'Merkez', city: 'Kars', densityPerKm2: 6800, baseMahallePop: 23000, ilcePop: 118000, ses: 'B / C1 Grubu', age: 'Turizm, Üniversite ve Çarşı (%62)', traffic: '8.6 / 10 (Kış ve Turizm)', daytimeMultiplier: 1.45 },
+  { name: 'ağrı', district: 'Merkez', city: 'Ağrı', densityPerKm2: 6400, baseMahallePop: 22000, ilcePop: 150000, ses: 'C1 / C2 Grubu', age: 'Genç Nüfus, Sınır ve Esnaf (%55)', traffic: '8.3 / 10 (Çarşı Trafiği)', daytimeMultiplier: 1.25 },
+  { name: 'iğdır', district: 'Merkez', city: 'Iğdır', densityPerKm2: 6800, baseMahallePop: 23000, ilcePop: 145000, ses: 'B / C1 Grubu', age: 'Sınır Ticareti ve Tarım (%59)', traffic: '8.6 / 10 (Hareketli Sınır)', daytimeMultiplier: 1.40 },
+  { name: 'ardahan', district: 'Merkez', city: 'Ardahan', densityPerKm2: 4500, baseMahallePop: 14000, ilcePop: 42000, ses: 'B / C1 Grubu', age: 'Memur, Hayvancılık ve Asker (%57)', traffic: '7.7 / 10 (Sakin)', daytimeMultiplier: 1.20 },
 
-  { name: 'malatya', district: 'Yeşilyurt', city: 'Malatya', densityPerKm2: 8900, baseMahallePop: 31000, ilcePop: 810000, ses: 'B / C1 Grubu', age: 'Kayısı Sanayi, Üniversite & Aile (%61)', traffic: '8.9 / 10 (Bölgesel Merkez)', daytimeMultiplier: 1.50 },
-  { name: 'elazığ', district: 'Merkez', city: 'Elazığ', densityPerKm2: 8700, baseMahallePop: 30000, ilcePop: 440000, ses: 'B / C1 Grubu', age: 'Üniversite, Sağlık & Ticaret (%62)', traffic: '8.9 / 10 (Bölgesel Merkez)', daytimeMultiplier: 1.55 },
-  { name: 'van', district: 'İpekyolu', city: 'Van', densityPerKm2: 9500, baseMahallePop: 34000, ilcePop: 1150000, ses: 'B / C1 Grubu', age: 'Genç Nüfus, Sınır Ticareti & Aile (%59)', traffic: '9.2 / 10 (Doğu Metropolü)', daytimeMultiplier: 1.70 },
-  { name: 'muş', district: 'Merkez', city: 'Muş', densityPerKm2: 6200, baseMahallePop: 21000, ilcePop: 120000, ses: 'C1 / C2 Grubu', age: 'Geniş Aile & Tarım (%56)', traffic: '8.2 / 10 (Çarşı)', daytimeMultiplier: 1.25 },
-  { name: 'bitlis', district: 'Tatvan', city: 'Bitlis', densityPerKm2: 6500, baseMahallePop: 22000, ilcePop: 95000, ses: 'B / C1 Grubu', age: 'Van Gölü Ticareti & Esnaf (%58)', traffic: '8.4 / 10 (Transit)', daytimeMultiplier: 1.30 },
-  { name: 'bingöl', district: 'Merkez', city: 'Bingöl', densityPerKm2: 6800, baseMahallePop: 23000, ilcePop: 170000, ses: 'B / C1 Grubu', age: 'Üniversite & Esnaf (%60)', traffic: '8.4 / 10 (Bölgesel)', daytimeMultiplier: 1.30 },
-  { name: 'tunceli', district: 'Merkez', city: 'Tunceli', densityPerKm2: 5200, baseMahallePop: 16000, ilcePop: 38000, ses: 'A / B Grubu', age: 'Eğitimli, Üniversite & Doğa (%70)', traffic: '8.2 / 10 (Genç & Dinamik)', daytimeMultiplier: 1.40 },
-  { name: 'hakkari', district: 'Yüksekova', city: 'Hakkari', densityPerKm2: 6500, baseMahallePop: 23000, ilcePop: 120000, ses: 'C1 / C2 Grubu', age: 'Genç İş Gücü & Sınır (%58)', traffic: '8.4 / 10 (Hareketli Sınır)', daytimeMultiplier: 1.30 },
+  { name: 'malatya', district: 'Yeşilyurt', city: 'Malatya', densityPerKm2: 8900, baseMahallePop: 31000, ilcePop: 810000, ses: 'B / C1 Grubu', age: 'Kayısı Sanayi, Üniversite ve Aile (%61)', traffic: '8.9 / 10 (Bölgesel Merkez)', daytimeMultiplier: 1.50 },
+  { name: 'elazığ', district: 'Merkez', city: 'Elazığ', densityPerKm2: 8700, baseMahallePop: 30000, ilcePop: 440000, ses: 'B / C1 Grubu', age: 'Üniversite, Sağlık ve Ticaret (%62)', traffic: '8.9 / 10 (Bölgesel Merkez)', daytimeMultiplier: 1.55 },
+  { name: 'van', district: 'İpekyolu', city: 'Van', densityPerKm2: 9500, baseMahallePop: 34000, ilcePop: 1150000, ses: 'B / C1 Grubu', age: 'Genç Nüfus, Sınır Ticareti ve Aile (%59)', traffic: '9.2 / 10 (Doğu Metropolü)', daytimeMultiplier: 1.70 },
+  { name: 'muş', district: 'Merkez', city: 'Muş', densityPerKm2: 6200, baseMahallePop: 21000, ilcePop: 120000, ses: 'C1 / C2 Grubu', age: 'Geniş Aile ve Tarım (%56)', traffic: '8.2 / 10 (Çarşı)', daytimeMultiplier: 1.25 },
+  { name: 'bitlis', district: 'Tatvan', city: 'Bitlis', densityPerKm2: 6500, baseMahallePop: 22000, ilcePop: 95000, ses: 'B / C1 Grubu', age: 'Van Gölü Ticareti ve Esnaf (%58)', traffic: '8.4 / 10 (Transit)', daytimeMultiplier: 1.30 },
+  { name: 'bingöl', district: 'Merkez', city: 'Bingöl', densityPerKm2: 6800, baseMahallePop: 23000, ilcePop: 170000, ses: 'B / C1 Grubu', age: 'Üniversite ve Esnaf (%60)', traffic: '8.4 / 10 (Bölgesel)', daytimeMultiplier: 1.30 },
+  { name: 'tunceli', district: 'Merkez', city: 'Tunceli', densityPerKm2: 5200, baseMahallePop: 16000, ilcePop: 38000, ses: 'A / B Grubu', age: 'Eğitimli, Üniversite ve Doğa (%70)', traffic: '8.2 / 10 (Genç ve Dinamik)', daytimeMultiplier: 1.40 },
+  { name: 'hakkari', district: 'Yüksekova', city: 'Hakkari', densityPerKm2: 6500, baseMahallePop: 23000, ilcePop: 120000, ses: 'C1 / C2 Grubu', age: 'Genç İş Gücü ve Sınır (%58)', traffic: '8.4 / 10 (Hareketli Sınır)', daytimeMultiplier: 1.30 },
 
-  { name: 'kayapınar', district: 'Kayapınar', city: 'Diyarbakır', densityPerKm2: 11500, baseMahallePop: 39000, ilcePop: 420000, ses: 'A / B Grubu', age: 'Yeni Şehir, Plaza & Genç Aile (%65)', traffic: '9.2 / 10 (Gelişen Cazibe)', daytimeMultiplier: 1.65 },
-  { name: 'diyarbakır', district: 'Kayapınar', city: 'Diyarbakır', densityPerKm2: 11000, baseMahallePop: 37000, ilcePop: 1800000, ses: 'B / C1 Grubu', age: 'Ticaret, Üniversite & Genç Nüfus (%64)', traffic: '9.3 / 10 (Büyükşehir)', daytimeMultiplier: 1.70 },
+  { name: 'kayapınar', district: 'Kayapınar', city: 'Diyarbakır', densityPerKm2: 11500, baseMahallePop: 39000, ilcePop: 420000, ses: 'A / B Grubu', age: 'Yeni Şehir, Plaza ve Genç Aile (%65)', traffic: '9.2 / 10 (Gelişen Cazibe)', daytimeMultiplier: 1.65 },
+  { name: 'diyarbakır', district: 'Kayapınar', city: 'Diyarbakır', densityPerKm2: 11000, baseMahallePop: 37000, ilcePop: 1800000, ses: 'B / C1 Grubu', age: 'Ticaret, Üniversite ve Genç Nüfus (%64)', traffic: '9.3 / 10 (Büyükşehir)', daytimeMultiplier: 1.70 },
 
-  { name: 'haliliye', district: 'Haliliye', city: 'Şanlıurfa', densityPerKm2: 12000, baseMahallePop: 41000, ilcePop: 395000, ses: 'B / C1 Grubu', age: 'Geniş Aile & Ticaret (%58)', traffic: '8.9 / 10 (Yoğun)', daytimeMultiplier: 1.45 },
-  { name: 'şanlıurfa', district: 'Haliliye', city: 'Şanlıurfa', densityPerKm2: 11500, baseMahallePop: 39000, ilcePop: 2200000, ses: 'B / C1 Grubu', age: 'Tarih, Tarım & Genç Nüfus (%60)', traffic: '9.1 / 10 (Büyükşehir)', daytimeMultiplier: 1.55 },
+  { name: 'haliliye', district: 'Haliliye', city: 'Şanlıurfa', densityPerKm2: 12000, baseMahallePop: 41000, ilcePop: 395000, ses: 'B / C1 Grubu', age: 'Geniş Aile ve Ticaret (%58)', traffic: '8.9 / 10 (Yoğun)', daytimeMultiplier: 1.45 },
+  { name: 'şanlıurfa', district: 'Haliliye', city: 'Şanlıurfa', densityPerKm2: 11500, baseMahallePop: 39000, ilcePop: 2200000, ses: 'B / C1 Grubu', age: 'Tarih, Tarım ve Genç Nüfus (%60)', traffic: '9.1 / 10 (Büyükşehir)', daytimeMultiplier: 1.55 },
 
-  { name: 'mardin', district: 'Artuklu', city: 'Mardin', densityPerKm2: 8900, baseMahallePop: 30000, ilcePop: 870000, ses: 'B / C1 Grubu', age: 'Turizm, Gastronomi & Ticaret (%61)', traffic: '9.1 / 10 (Turizm & Cazibe)', daytimeMultiplier: 1.85 },
-  { name: 'batman', district: 'Merkez', city: 'Batman', densityPerKm2: 12200, baseMahallePop: 39000, ilcePop: 460000, ses: 'B / C1 Grubu', age: 'Petrol Sanayi, Genç Nüfus & Ticaret (%66)', traffic: '9.2 / 10 (Yüksek Sirkülasyon)', daytimeMultiplier: 1.65 },
-  { name: 'adıyaman', district: 'Merkez', city: 'Adıyaman', densityPerKm2: 8200, baseMahallePop: 28000, ilcePop: 320000, ses: 'B / C1 Grubu', age: 'Tarım, Esnaf & Aile (%58)', traffic: '8.5 / 10 (Bölgesel)', daytimeMultiplier: 1.35 },
-  { name: 'siirt', district: 'Merkez', city: 'Siirt', densityPerKm2: 7800, baseMahallePop: 26000, ilcePop: 175000, ses: 'B / C1 Grubu', age: 'Üniversite, Fıstık Ticareti & Aile (%59)', traffic: '8.6 / 10 (Canlı Çarşı)', daytimeMultiplier: 1.40 },
-  { name: 'şırnak', district: 'Cizre', city: 'Şırnak', densityPerKm2: 8500, baseMahallePop: 29000, ilcePop: 155000, ses: 'B / C1 Grubu', age: 'Transit Lojistik, Sınır & Ticaret (%61)', traffic: '8.9 / 10 (Lojistik Koridoru)', daytimeMultiplier: 1.50 },
+  { name: 'mardin', district: 'Artuklu', city: 'Mardin', densityPerKm2: 8900, baseMahallePop: 30000, ilcePop: 870000, ses: 'B / C1 Grubu', age: 'Turizm, Gastronomi ve Ticaret (%61)', traffic: '9.1 / 10 (Turizm ve Cazibe)', daytimeMultiplier: 1.85 },
+  { name: 'batman', district: 'Merkez', city: 'Batman', densityPerKm2: 12200, baseMahallePop: 39000, ilcePop: 460000, ses: 'B / C1 Grubu', age: 'Petrol Sanayi, Genç Nüfus ve Ticaret (%66)', traffic: '9.2 / 10 (Yüksek Sirkülasyon)', daytimeMultiplier: 1.65 },
+  { name: 'adıyaman', district: 'Merkez', city: 'Adıyaman', densityPerKm2: 8200, baseMahallePop: 28000, ilcePop: 320000, ses: 'B / C1 Grubu', age: 'Tarım, Esnaf ve Aile (%58)', traffic: '8.5 / 10 (Bölgesel)', daytimeMultiplier: 1.35 },
+  { name: 'siirt', district: 'Merkez', city: 'Siirt', densityPerKm2: 7800, baseMahallePop: 26000, ilcePop: 175000, ses: 'B / C1 Grubu', age: 'Üniversite, Fıstık Ticareti ve Aile (%59)', traffic: '8.6 / 10 (Canlı Çarşı)', daytimeMultiplier: 1.40 },
+  { name: 'şırnak', district: 'Cizre', city: 'Şırnak', densityPerKm2: 8500, baseMahallePop: 29000, ilcePop: 155000, ses: 'B / C1 Grubu', age: 'Transit Lojistik, Sınır ve Ticaret (%61)', traffic: '8.9 / 10 (Lojistik Koridoru)', daytimeMultiplier: 1.50 },
 
-  { name: 'isparta', district: 'Merkez', city: 'Isparta', densityPerKm2: 8400, baseMahallePop: 29000, ilcePop: 270000, ses: 'A / B Grubu', age: 'Gül Sanayi, Üniversite & Gençlik (%69)', traffic: '9.0 / 10 (Öğrenci & Dinamik)', daytimeMultiplier: 1.75 },
-  { name: 'burdur', district: 'Merkez', city: 'Burdur', densityPerKm2: 6800, baseMahallePop: 22000, ilcePop: 115000, ses: 'B / C1 Grubu', age: 'Üniversite & Memur (%61)', traffic: '8.3 / 10 (Sakin Merkez)', daytimeMultiplier: 1.30 },
-  { name: 'afyonkarahisar', district: 'Merkez', city: 'Afyonkarahisar', densityPerKm2: 8600, baseMahallePop: 30000, ilcePop: 325000, ses: 'B / C1 Grubu', age: 'Termal Turizm, Gastronomi & Transit (%60)', traffic: '8.9 / 10 (Transit & Ticaret)', daytimeMultiplier: 1.60 },
-  { name: 'aksaray', district: 'Merkez', city: 'Aksaray', densityPerKm2: 8500, baseMahallePop: 29000, ilcePop: 320000, ses: 'B / C1 Grubu', age: 'Otomotiv Sanayi & Ticaret (%62)', traffic: '8.8 / 10 (Hareketli)', daytimeMultiplier: 1.45 },
-  { name: 'niğde', district: 'Merkez', city: 'Niğde', densityPerKm2: 7600, baseMahallePop: 26000, ilcePop: 235000, ses: 'B / C1 Grubu', age: 'Üniversite & Tarım (%60)', traffic: '8.5 / 10 (Bölgesel)', daytimeMultiplier: 1.35 },
-  { name: 'nevşehir', district: 'Merkez', city: 'Nevşehir', densityPerKm2: 7200, baseMahallePop: 24000, ilcePop: 155000, ses: 'A / B Grubu', age: 'Kapadokya Turizmi & Hizmet (%64)', traffic: '9.4 / 10 (Global Turizm)', daytimeMultiplier: 2.50 },
-  { name: 'kırşehir', district: 'Merkez', city: 'Kırşehir', densityPerKm2: 7300, baseMahallePop: 24000, ilcePop: 160000, ses: 'B / C1 Grubu', age: 'Üniversite & Esnaf (%61)', traffic: '8.4 / 10 (Bölgesel)', daytimeMultiplier: 1.30 },
-  { name: 'kırıkkale', district: 'Merkez', city: 'Kırıkkale', densityPerKm2: 8200, baseMahallePop: 28000, ilcePop: 200000, ses: 'B / C1 Grubu', age: 'Savunma Sanayi & Üniversite (%62)', traffic: '8.7 / 10 (Sanayi)', daytimeMultiplier: 1.40 },
-  { name: 'yozgat', district: 'Merkez', city: 'Yozgat', densityPerKm2: 6600, baseMahallePop: 22000, ilcePop: 110000, ses: 'B / C1 Grubu', age: 'Memur, Üniversite & Tarım (%59)', traffic: '8.2 / 10 (Bölgesel)', daytimeMultiplier: 1.25 },
-  { name: 'çankırı', district: 'Merkez', city: 'Çankırı', densityPerKm2: 6400, baseMahallePop: 21000, ilcePop: 98000, ses: 'B / C1 Grubu', age: 'Tuz Sanayi & Üniversite (%60)', traffic: '8.2 / 10 (Sakin)', daytimeMultiplier: 1.25 },
-  { name: 'karaman', district: 'Merkez', city: 'Karaman', densityPerKm2: 7800, baseMahallePop: 27000, ilcePop: 200000, ses: 'B / C1 Grubu', age: 'Gıda Sanayi & Bisküvi (%61)', traffic: '8.6 / 10 (Sanayi & Ticaret)', daytimeMultiplier: 1.35 },
+  { name: 'isparta', district: 'Merkez', city: 'Isparta', densityPerKm2: 8400, baseMahallePop: 29000, ilcePop: 270000, ses: 'A / B Grubu', age: 'Gül Sanayi, Üniversite ve Gençlik (%69)', traffic: '9.0 / 10 (Öğrenci ve Dinamik)', daytimeMultiplier: 1.75 },
+  { name: 'burdur', district: 'Merkez', city: 'Burdur', densityPerKm2: 6800, baseMahallePop: 22000, ilcePop: 115000, ses: 'B / C1 Grubu', age: 'Üniversite ve Memur (%61)', traffic: '8.3 / 10 (Sakin Merkez)', daytimeMultiplier: 1.30 },
+  { name: 'afyonkarahisar', district: 'Merkez', city: 'Afyonkarahisar', densityPerKm2: 8600, baseMahallePop: 30000, ilcePop: 325000, ses: 'B / C1 Grubu', age: 'Termal Turizm, Gastronomi ve Transit (%60)', traffic: '8.9 / 10 (Transit ve Ticaret)', daytimeMultiplier: 1.60 },
+  { name: 'aksaray', district: 'Merkez', city: 'Aksaray', densityPerKm2: 8500, baseMahallePop: 29000, ilcePop: 320000, ses: 'B / C1 Grubu', age: 'Otomotiv Sanayi ve Ticaret (%62)', traffic: '8.8 / 10 (Hareketli)', daytimeMultiplier: 1.45 },
+  { name: 'niğde', district: 'Merkez', city: 'Niğde', densityPerKm2: 7600, baseMahallePop: 26000, ilcePop: 235000, ses: 'B / C1 Grubu', age: 'Üniversite ve Tarım (%60)', traffic: '8.5 / 10 (Bölgesel)', daytimeMultiplier: 1.35 },
+  { name: 'nevşehir', district: 'Merkez', city: 'Nevşehir', densityPerKm2: 7200, baseMahallePop: 24000, ilcePop: 155000, ses: 'A / B Grubu', age: 'Kapadokya Turizmi ve Hizmet (%64)', traffic: '9.4 / 10 (Global Turizm)', daytimeMultiplier: 2.50 },
+  { name: 'kırşehir', district: 'Merkez', city: 'Kırşehir', densityPerKm2: 7300, baseMahallePop: 24000, ilcePop: 160000, ses: 'B / C1 Grubu', age: 'Üniversite ve Esnaf (%61)', traffic: '8.4 / 10 (Bölgesel)', daytimeMultiplier: 1.30 },
+  { name: 'kırıkkale', district: 'Merkez', city: 'Kırıkkale', densityPerKm2: 8200, baseMahallePop: 28000, ilcePop: 200000, ses: 'B / C1 Grubu', age: 'Savunma Sanayi ve Üniversite (%62)', traffic: '8.7 / 10 (Sanayi)', daytimeMultiplier: 1.40 },
+  { name: 'yozgat', district: 'Merkez', city: 'Yozgat', densityPerKm2: 6600, baseMahallePop: 22000, ilcePop: 110000, ses: 'B / C1 Grubu', age: 'Memur, Üniversite ve Tarım (%59)', traffic: '8.2 / 10 (Bölgesel)', daytimeMultiplier: 1.25 },
+  { name: 'çankırı', district: 'Merkez', city: 'Çankırı', densityPerKm2: 6400, baseMahallePop: 21000, ilcePop: 98000, ses: 'B / C1 Grubu', age: 'Tuz Sanayi ve Üniversite (%60)', traffic: '8.2 / 10 (Sakin)', daytimeMultiplier: 1.25 },
+  { name: 'karaman', district: 'Merkez', city: 'Karaman', densityPerKm2: 7800, baseMahallePop: 27000, ilcePop: 200000, ses: 'B / C1 Grubu', age: 'Gıda Sanayi ve Bisküvi (%61)', traffic: '8.6 / 10 (Sanayi ve Ticaret)', daytimeMultiplier: 1.35 },
 
-  { name: 'kütahya', district: 'Merkez', city: 'Kütahya', densityPerKm2: 8100, baseMahallePop: 28000, ilcePop: 280000, ses: 'B / C1 Grubu', age: 'Porselen Sanayi, Üniversite & Çarşı (%62)', traffic: '8.7 / 10 (Ticari)', daytimeMultiplier: 1.40 },
-  { name: 'uşak', district: 'Merkez', city: 'Uşak', densityPerKm2: 8300, baseMahallePop: 29000, ilcePop: 260000, ses: 'B / C1 Grubu', age: 'Deri, Tekstil & Üniversite (%62)', traffic: '8.7 / 10 (Sanayi & Ticaret)', daytimeMultiplier: 1.45 },
-  { name: 'bilecik', district: 'Merkez', city: 'Bilecik', densityPerKm2: 6900, baseMahallePop: 23000, ilcePop: 85000, ses: 'B / C1 Grubu', age: 'Seramik Sanayi & Üniversite (%63)', traffic: '8.4 / 10 (Sanayi)', daytimeMultiplier: 1.35 },
+  { name: 'kütahya', district: 'Merkez', city: 'Kütahya', densityPerKm2: 8100, baseMahallePop: 28000, ilcePop: 280000, ses: 'B / C1 Grubu', age: 'Porselen Sanayi, Üniversite ve Çarşı (%62)', traffic: '8.7 / 10 (Ticari)', daytimeMultiplier: 1.40 },
+  { name: 'uşak', district: 'Merkez', city: 'Uşak', densityPerKm2: 8300, baseMahallePop: 29000, ilcePop: 260000, ses: 'B / C1 Grubu', age: 'Deri, Tekstil ve Üniversite (%62)', traffic: '8.7 / 10 (Sanayi ve Ticaret)', daytimeMultiplier: 1.45 },
+  { name: 'bilecik', district: 'Merkez', city: 'Bilecik', densityPerKm2: 6900, baseMahallePop: 23000, ilcePop: 85000, ses: 'B / C1 Grubu', age: 'Seramik Sanayi ve Üniversite (%63)', traffic: '8.4 / 10 (Sanayi)', daytimeMultiplier: 1.35 },
 
-  { name: 'kahramanmaraş', district: 'Onikişubat', city: 'Kahramanmaraş', densityPerKm2: 9500, baseMahallePop: 33000, ilcePop: 1180000, ses: 'B / C1 Grubu', age: 'Tekstil, Dondurma & Sanayi (%60)', traffic: '8.9 / 10 (Sanayi & Ticaret)', daytimeMultiplier: 1.50 },
-  { name: 'osmaniye', district: 'Merkez', city: 'Osmaniye', densityPerKm2: 8800, baseMahallePop: 30000, ilcePop: 285000, ses: 'B / C1 Grubu', age: 'Demir-Çelik, Yer Fıstığı & Aile (%59)', traffic: '8.7 / 10 (Sanayi & Ticaret)', daytimeMultiplier: 1.40 },
-  { name: 'kilis', district: 'Merkez', city: 'Kilis', densityPerKm2: 8200, baseMahallePop: 27000, ilcePop: 145000, ses: 'B / C1 Grubu', age: 'Zeytin, Sınır Ticareti & Üniversite (%61)', traffic: '8.6 / 10 (Sınır Dinamizmi)', daytimeMultiplier: 1.35 },
+  { name: 'kahramanmaraş', district: 'Onikişubat', city: 'Kahramanmaraş', densityPerKm2: 9500, baseMahallePop: 33000, ilcePop: 1180000, ses: 'B / C1 Grubu', age: 'Tekstil, Dondurma ve Sanayi (%60)', traffic: '8.9 / 10 (Sanayi ve Ticaret)', daytimeMultiplier: 1.50 },
+  { name: 'osmaniye', district: 'Merkez', city: 'Osmaniye', densityPerKm2: 8800, baseMahallePop: 30000, ilcePop: 285000, ses: 'B / C1 Grubu', age: 'Demir-Çelik, Yer Fıstığı ve Aile (%59)', traffic: '8.7 / 10 (Sanayi ve Ticaret)', daytimeMultiplier: 1.40 },
+  { name: 'kilis', district: 'Merkez', city: 'Kilis', densityPerKm2: 8200, baseMahallePop: 27000, ilcePop: 145000, ses: 'B / C1 Grubu', age: 'Zeytin, Sınır Ticareti ve Üniversite (%61)', traffic: '8.6 / 10 (Sınır Dinamizmi)', daytimeMultiplier: 1.35 },
 ];
 
 export function resolveDemographicProfile(
@@ -2138,7 +2138,7 @@ export function resolveDemographicProfile(
   const baseMahallePop = matchedMeta ? matchedMeta.baseMahallePop : 18000;
   const maxDistrictPop = matchedMeta ? matchedMeta.ilcePop : 350000;
   const ses = matchedMeta ? matchedMeta.ses : 'B / C1 Grubu';
-  const age = matchedMeta ? matchedMeta.age : 'Çalışan Aile & Genç Nüfus (%60)';
+  const age = matchedMeta ? matchedMeta.age : 'Çalışan Aile ve Genç Nüfus (%60)';
   const traffic = matchedMeta ? matchedMeta.traffic : '8.5 / 10 (Hareketli)';
   const daytimeMult = matchedMeta ? matchedMeta.daytimeMultiplier : 1.30;
 

@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-10-01T00:00:00.000Z",
+  "cycleId": "2026-10-01",
+  "versionCode": "2026.10",
+  "monthName": "Ekim",
+  "year": 2026,
+  "lastVerifiedDate": "1 Ekim 2026",
+  "nextSyncAt": "2026-11-01T00:00:00.000Z",
+  "durationMs": 42150,
+  "radar": {
+    "syncedDistricts": 81,
+    "totalPois": 185420
+  },
+  "trends": {
+    "added": 48
+  },
+  "modulesUpdated": [
+    "Resmi Mevzuat & Harç Konfigürasyonu (T.C. Resmi Gazete & MERSİS)",
+    "İş Kurma Asistanı Finansal & 81 İlçe Kira Rayiçleri (TCMB & Zingat/Endeksa)",
+    "Hukuk Asistanı Başvuru & MERSİS Harçları (6102 TTK & Harçlar Tebliği)",
+    "Hibe & Teşvik KOSGEB / SGK / Genç Girişimci Parametreleri (193 GVK Md. 20)",
+    "Lokasyon Radarı Mekânsal & Demografik Önbellek Snapshot (Overpass POI & TÜİK)",
+    "Trend İş Fikirleri Kataloğu (Google Trends & CB Insights)"
+  ],
+  "status": "SUCCESS"
+}

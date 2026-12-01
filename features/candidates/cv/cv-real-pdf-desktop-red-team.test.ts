@@ -11,7 +11,7 @@ describe('Real CV Binary Files Desktop Forensic Red Team Suite', () => {
   const service = new CvService();
 
   // Test 1: CV - UĞUR ZAMAN (4).pdf
-  it('Real Document 1: "CV - UĞUR ZAMAN (4).pdf" Forensic Inspection & Zero Contamination', async () => {
+  it('Real Document 1: "CV - UĞUR ZAMAN (4).pdf" Forensic Inspection ve Zero Contamination', async () => {
     const filePath = 'C:/Users/ugurz/Desktop/CV - UĞUR ZAMAN (4).pdf';
     if (!fs.existsSync(filePath)) {
       console.warn('[SKIP: File not on Desktop]:', filePath);
@@ -21,7 +21,7 @@ describe('Real CV Binary Files Desktop Forensic Red Team Suite', () => {
     const buffer = fs.readFileSync(filePath);
     const fileName = 'CV - UĞUR ZAMAN (4).pdf';
 
-    // 1. Text & Spatial Extraction
+    // 1. Text ve Spatial Extraction
     const extracted = await extractCvText(buffer, fileName, 'application/pdf');
     expect(extracted.text.length).toBeGreaterThan(500);
 
@@ -30,7 +30,7 @@ describe('Real CV Binary Files Desktop Forensic Red Team Suite', () => {
     expect(detRes.fullName).toBe('Uğur Zaman');
     expect(detRes.fullName).not.toBe('Eğitim');
 
-    // 3. Evidence Graph & Firewall
+    // 3. Evidence Graph ve Firewall
     const graph = buildCvEvidenceGraph({
       rawText: extracted.text,
       rawExtraction: detRes,
@@ -65,7 +65,7 @@ describe('Real CV Binary Files Desktop Forensic Red Team Suite', () => {
   });
 
   // Test 2: CV BURAK BATIL ÖZDEMİR.pdf
-  it('Real Document 2: "CV BURAK BATIL ÖZDEMİR.pdf" Forensic Inspection & Zero Contamination', async () => {
+  it('Real Document 2: "CV BURAK BATIL ÖZDEMİR.pdf" Forensic Inspection ve Zero Contamination', async () => {
     const filePath = 'C:/Users/ugurz/Desktop/CV BURAK BATIL ÖZDEMİR.pdf';
     if (!fs.existsSync(filePath)) {
       console.warn('[SKIP: File not on Desktop]:', filePath);
@@ -75,7 +75,7 @@ describe('Real CV Binary Files Desktop Forensic Red Team Suite', () => {
     const buffer = fs.readFileSync(filePath);
     const fileName = 'CV BURAK BATIL ÖZDEMİR.pdf';
 
-    // 1. Text & Spatial Extraction
+    // 1. Text ve Spatial Extraction
     const extracted = await extractCvText(buffer, fileName, 'application/pdf');
     expect(extracted.text.length).toBeGreaterThan(100);
 

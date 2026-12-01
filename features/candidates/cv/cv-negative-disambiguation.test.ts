@@ -6,7 +6,7 @@ import {
 import { mapCvToCanonicalTaxonomy } from '@/features/candidates/cv/cv-taxonomy-mapper';
 import { buildProfileDraftFromCanonicalResult } from '@/features/candidates/cv/cv-profile-builder';
 
-describe('CV Extraction Negative Tests & Disambiguation Suite', () => {
+describe('CV Extraction Negative Tests ve Disambiguation Suite', () => {
   // 1. University Name under Education MUST NOT become a Company in Experiences
   it('Negative 1: University name in education section is NEVER extracted as a company', () => {
     const cv = `
@@ -178,6 +178,6 @@ Operasyonel KPI ve ekip yönetimi.
     expect(cleanHeaderLine('=== MESLEKİ DENEYİM ===')).toBe('MESLEKİ DENEYİM');
     expect(cleanHeaderLine('● Core Competencies ●')).toBe('Core Competencies');
     expect(cleanHeaderLine('[EĞİTİM BİLGİLERİ]')).toBe('EĞİTİM BİLGİLERİ');
-    expect(cleanHeaderLine('## EDUCATION & QUALIFICATIONS')).toBe('EDUCATION & QUALIFICATIONS');
+    expect(cleanHeaderLine('## EDUCATION ve QUALIFICATIONS')).toBe('EDUCATION ve QUALIFICATIONS');
   });
 });

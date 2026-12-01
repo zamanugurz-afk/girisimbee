@@ -191,7 +191,7 @@ const TOOLS_BY_THEME: Record<string, readonly string[]> = {
     'Ticimax / İkas / IdeaSoft',
     'Logo POS',
     'Kasa / POS Sistemleri',
-    'Barkod & Stok Takip',
+    'Barkod ve Stok Takip',
     'Excel',
   ],
   lojistik: [
@@ -216,7 +216,7 @@ const TOOLS_BY_THEME: Record<string, readonly string[]> = {
     'Siemens TIA Portal (PLC)',
     'SCADA Sistemleri',
     'Mastercam',
-    'Matlab & Simulink',
+    'Matlab ve Simulink',
     'MES (Üretim Yürütme)',
     'Minitab',
     'MS Project / Primavera',
@@ -235,13 +235,13 @@ const TOOLS_BY_THEME: Record<string, readonly string[]> = {
     'Rhino 3D',
     'V-Ray',
     'Navisworks',
-    'Excel (Hakediş & Metraj)',
+    'Excel (Hakediş ve Metraj)',
   ],
   saglik: [
     'HBYS (Hastane Bilgi Yönetim Sistemi)',
     'SGK Medula Portalı',
     'E-Nabız / E-Reçete',
-    'Teletıp & PACS (Radyoloji)',
+    'Teletıp ve PACS (Radyoloji)',
     'İlaç Takip Sistemi (İTS)',
     'Fonet / Probel / Sisoft',
     'SPSS İstatistik',
@@ -252,9 +252,9 @@ const TOOLS_BY_THEME: Record<string, readonly string[]> = {
     'UYAP Avukat Portalı',
     'Kazancı Hukuk Otomasyonu',
     'Lexpera Hukuk Bilgi Sistemi',
-    'Corpus Mevzuat & İçtihat',
+    'Corpus Mevzuat ve İçtihat',
     'Synergy Hukuk Otomasyonu',
-    'MS Word & Office',
+    'MS Word ve Office',
     'E-İmza Uygulamaları',
     'Excel',
   ],
@@ -274,18 +274,18 @@ const TOOLS_BY_THEME: Record<string, readonly string[]> = {
   egitim: [
     'Google Classroom',
     'Moodle',
-    'Zoom & MS Teams',
-    'MEBBİS & e-Okul',
+    'Zoom ve MS Teams',
+    'MEBBİS ve e-Okul',
     'EBA',
     'Canva for Education',
-    'Kahoot & Mentimeter',
+    'Kahoot ve Mentimeter',
     'Akıllı Tahta Yazılımları',
     'Turnitin / İthenticate',
     'PowerPoint',
   ],
   yonetim: [
     'Power BI / Tableau',
-    'Excel (Finansal & Stratejik Modelleme)',
+    'Excel (Finansal ve Stratejik Modelleme)',
     'SAP / ERP',
     'PowerPoint',
     'Jira / Asana / ClickUp',
@@ -310,8 +310,8 @@ const TOOLS_BY_THEME: Record<string, readonly string[]> = {
     'Excel',
   ],
   tarim: [
-    'Sera & Sulama Otomasyon Sistemleri',
-    'Çiftlik & Stok Kayıt Yazılımları',
+    'Sera ve Sulama Otomasyon Sistemleri',
+    'Çiftlik ve Stok Kayıt Yazılımları',
     'SAP',
     'Excel',
     'WhatsApp Business',
@@ -373,7 +373,7 @@ export function suggestTools(input: OccupationalProfileInput): string[] {
     }
   }
 
-  // 4. Sector & Theme Tools (ALWAYS added for the sector & role context)
+  // 4. Sector ve Theme Tools (ALWAYS added for the sector ve role context)
   const themes = themeKeysForTools(context.sector, context.role);
   for (const theme of themes) {
     for (const value of (TOOLS_BY_THEME[theme] ?? [])) {

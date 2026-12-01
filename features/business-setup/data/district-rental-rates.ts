@@ -14,7 +14,7 @@ export interface CityRentalRate {
 export const RENTAL_RATES_METADATA = {
   lastUpdatedMonth: 'Eylül 2026',
   version: '2026.09-v2',
-  dataSource: 'Girişimbee Ticari Gayrimenkul Endeksi, TÜİK, Sahibinden & Endeksa 2026 Verileri',
+  dataSource: 'Girişimbee Ticari Gayrimenkul Endeksi, TÜİK, Sahibinden ve Endeksa 2026 Verileri',
   nextScheduledUpdate: 'Ekim 2026',
 };
 

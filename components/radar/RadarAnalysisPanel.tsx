@@ -108,6 +108,7 @@ export function RadarAnalysisPanel({ data, isLoading }: RadarAnalysisPanelProps)
                   <span>Merkeze {listing.distanceMeters} metre</span>
                   <Link
                     href={listing.href}
+                    prefetch={true}
                     className="inline-flex items-center gap-1 font-bold text-amber-600 hover:text-amber-700 dark:text-amber-400"
                   >
                     <span>İlanı İncele</span>

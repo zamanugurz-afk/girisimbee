@@ -1,9 +1,33 @@
 import { z } from 'zod';
 import { emailSchema } from '@/lib/domain/validation';
-import { PHONE_REGEX, SLUG_REGEX } from '@/lib/domain/base';
+import { SLUG_REGEX } from '@/lib/domain/base';
+import {
+  isReservedUsername,
+  isValidTurkishMobilePhone,
+  normalizeTurkishPhone,
+} from '@/lib/domain/phone';
 
 const requiredConsent = (message: string) =>
   z.boolean().refine((value) => value === true, { message });
+
+const usernameField = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .min(3, 'Kullanıcı adı en az 3 karakter olmalı.')
+  .max(30, 'Kullanıcı adı en fazla 30 karakter olabilir.')
+  .regex(SLUG_REGEX, 'Kullanıcı adı yalnızca küçük harf, rakam ve tire içerebilir.')
+  .refine((value) => !isReservedUsername(value), {
+    message: 'Bu kullanıcı adı sistem tarafından ayrılmıştır. Lütfen farklı bir kullanıcı adı seçin.',
+  });
+
+const turkishMobilePhoneField = z
+  .string()
+  .trim()
+  .refine((value) => isValidTurkishMobilePhone(value), {
+    message: 'Geçerli bir Türkiye cep telefonu numarası girin. (örn. 05XX XXX XX XX)',
+  })
+  .transform((value) => normalizeTurkishPhone(value));
 
 export const registerSchema = z
   .object({
@@ -17,17 +41,8 @@ export const registerSchema = z
       .trim()
       .min(2, 'Soyad en az 2 karakter olmalı.')
       .max(50, 'Soyad en fazla 50 karakter olabilir.'),
-    username: z
-      .string()
-      .trim()
-      .toLowerCase()
-      .min(3, 'Kullanıcı adı en az 3 karakter olmalı.')
-      .max(30, 'Kullanıcı adı en fazla 30 karakter olabilir.')
-      .regex(SLUG_REGEX, 'Kullanıcı adı yalnızca küçük harf, rakam ve tire içerebilir.'),
-    phone: z
-      .string()
-      .trim()
-      .regex(PHONE_REGEX, 'Geçerli bir telefon numarası girin. (örn. 05xxxxxxxxx)'),
+    username: usernameField,
+    phone: turkishMobilePhoneField,
     email: emailSchema.transform((value) => value.trim().toLowerCase()),
     password: z
       .string()
@@ -87,17 +102,8 @@ export const corporateRegisterSchema = z
       .trim()
       .min(2, 'Yetkili soyadı en az 2 karakter olmalı.')
       .max(50, 'Yetkili soyadı en fazla 50 karakter olabilir.'),
-    username: z
-      .string()
-      .trim()
-      .toLowerCase()
-      .min(3, 'Kullanıcı adı en az 3 karakter olmalı.')
-      .max(30, 'Kullanıcı adı en fazla 30 karakter olabilir.')
-      .regex(SLUG_REGEX, 'Kullanıcı adı yalnızca küçük harf, rakam ve tire içerebilir.'),
-    phone: z
-      .string()
-      .trim()
-      .regex(PHONE_REGEX, 'Geçerli bir telefon numarası girin. (örn. 05xxxxxxxxx)'),
+    username: usernameField,
+    phone: turkishMobilePhoneField,
     email: emailSchema.transform((value) => value.trim().toLowerCase()),
     password: z
       .string()

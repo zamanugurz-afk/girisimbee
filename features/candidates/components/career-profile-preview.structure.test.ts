@@ -11,7 +11,7 @@ function read(rel: string): string {
   return readFileSync(path.join(ROOT, rel), 'utf8');
 }
 
-describe('CareerProfilePreview 2-column card structure & Design System Compliance', () => {
+describe('CareerProfilePreview 2-column card structure ve Design System Compliance', () => {
   const source = read('features/candidates/components/CareerProfilePreview.tsx');
   const mapper = read('features/listings/mappers/listing-detail.mapper.ts');
 
@@ -28,7 +28,7 @@ describe('CareerProfilePreview 2-column card structure & Design System Complianc
 
   it('3. renders EĞİTİM, SERTİFİKA / DİL and ÇALIŞMA TERCİHLERİ in left column', () => {
     expect(source).toContain("<span>{isHire ? 'ARANAN EĞİTİM' : 'EĞİTİM'}</span>");
-    expect(source).toContain("<span>{isHire ? 'ARANAN DİL & SERTİFİKA' : 'SERTİFİKA / DİL'}</span>");
+    expect(source).toContain("<span>{isHire ? 'ARANAN DİL ve SERTİFİKA' : 'SERTİFİKA / DİL'}</span>");
     expect(source).toContain("<span>{isHire ? 'ÇALIŞMA ŞARTLARI' : 'ÇALIŞMA TERCİHLERİ'}</span>");
   });
 

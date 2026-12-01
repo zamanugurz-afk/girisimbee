@@ -161,7 +161,7 @@ const INVESTMENT_BLOCK_CUSTOM_KEYS = new Set([
   'investorAiAnalysis',
 ]);
 
-/** Shown as feature cards on Digital & AI detail — omit from flat fact rows. */
+/** Shown as feature cards on Digital ve AI detail — omit from flat fact rows. */
 const DIGITAL_AI_CAPABILITY_FACT_KEYS = new Set(['capabilities']);
 
 /** Never surface intent flags or direct contact channels on public facts. */

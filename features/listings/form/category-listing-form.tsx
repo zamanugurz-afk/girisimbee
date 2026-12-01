@@ -2579,7 +2579,7 @@ export function CategoryListingForm({
               },
             ];
           }
-          // Pre-fill preferredCity & preferredDistrict from residence if empty
+          // Pre-fill preferredCity ve preferredDistrict from residence if empty
           if (!next.preferredCity && next.residenceCity) {
             next.preferredCity = next.residenceCity;
             if (!next.preferredDistrict && next.residenceDistrict) {
@@ -2594,7 +2594,7 @@ export function CategoryListingForm({
           if (!next.preferredRoles && next.desiredRole) {
             next.preferredRoles = [next.desiredRole];
           }
-          // Pre-fill educationLevel from sector & role if empty
+          // Pre-fill educationLevel from sector ve role if empty
           if (!next.educationLevel) {
             next.educationLevel = inferEducationLevel(
               String(next.primarySector ?? next.sector ?? ''),
@@ -2901,7 +2901,7 @@ export function CategoryListingForm({
               <Shield className="h-4 w-4 text-blue-600 shrink-0" />
               <div className="min-w-0">
                 <p className="font-semibold text-slate-900 dark:text-zinc-100 text-xs truncate">
-                  KVKK Uyumlu & Güvenli
+                  KVKK Uyumlu ve Güvenli
                 </p>
                 <p className="text-[11px] text-slate-500 dark:text-zinc-400 truncate">
                   Kişisel verileriniz güvende.

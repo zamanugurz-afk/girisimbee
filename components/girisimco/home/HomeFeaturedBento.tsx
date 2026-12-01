@@ -176,7 +176,7 @@ export function HomeFeaturedBento() {
               <div className="mt-3.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h3 className="font-display text-lg font-bold text-foreground">
-                    Senior Full-Stack Developer (Next.js & Cloud Architecture)
+                    Senior Full-Stack Developer (Next.js ve Cloud Architecture)
                   </h3>
                   <p className="mt-1 text-xs text-muted-foreground">
                     Global ölçekte 500.000+ kullanıcıya hizmet veren B2B platformunun çekirdek mimari ekibine katılın.

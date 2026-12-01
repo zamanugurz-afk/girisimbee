@@ -8,7 +8,7 @@ function read(rel: string): string {
   return readFileSync(path.join(ROOT, rel), 'utf8');
 }
 
-describe('Messaging Performance & Post-Login Redirection Verification', () => {
+describe('Messaging Performance ve Post-Login Redirection Verification', () => {
   it('1. GET /api/conversations uses batch queries and has zero sequential auto-heal loop', () => {
     const routeSource = read('app/api/conversations/route.ts');
     // Ensure the heavy N+1 auto_heal loop is removed

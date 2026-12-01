@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { extractDeterministicCv } from './cv-deterministic-extractor';
 import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 
-describe('CV Extraction Engine 13.0 — Experience, Education & Location Isolation Suite', () => {
-  // 1. Experience 3-Point Anchoring & Responsibility Bullet Firewall (Phase 6)
-  describe('Phase 6: Experience Resolver Anchoring & Responsibility Isolation', () => {
+describe('CV Extraction Engine 13.0 — Experience, Education ve Location Isolation Suite', () => {
+  // 1. Experience 3-Point Anchoring ve Responsibility Bullet Firewall (Phase 6)
+  describe('Phase 6: Experience Resolver Anchoring ve Responsibility Isolation', () => {
     it('verifies responsibility bullets (- • | ;) do NOT create duplicate experiences', () => {
       const cvText = `Ali Vural\nali@example.com | 0532 999 11 22\nİstanbul / Kadıköy\nFrontend Geliştirici\n\nDENEYİM\nTech Global A.Ş. - Frontend Geliştirici (2019 - 2024)\n• React ve TypeScript ile mikro ön yüz mimarisi geliştirilmesi\n- REST ve GraphQL API entegrasyonlarının yapılması\n| CI/CD süreçlerinin yönetimi ve test otomasyonu\n; Performans optimizasyonu ve kod incelemeleri\n\nEĞİTİM\nİTÜ - Bilgisayar Mühendisliği (2019)`;
 
@@ -45,8 +45,8 @@ describe('CV Extraction Engine 13.0 — Experience, Education & Location Isolati
     });
   });
 
-  // 3. Location Purity & Zero Defaulting (Phase 8)
-  describe('Phase 8: Location Purity & Zero Defaulting', () => {
+  // 3. Location Purity ve Zero Defaulting (Phase 8)
+  describe('Phase 8: Location Purity ve Zero Defaulting', () => {
     it('returns empty string for missing location without defaulting to Istanbul/Maltepe', () => {
       const cvText = `Derya Şen\nderya@example.com | 0532 777 88 99\n\nDENEYİM\nUzaktan Çalışma A.Ş. - Yazılım Mühendisi (2020 - 2024)`;
 

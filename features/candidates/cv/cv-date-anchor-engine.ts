@@ -15,7 +15,7 @@ export interface ParsedDateAnchor {
 }
 
 const MONTH_NORMALIZATION_MAP: Record<string, number> = {
-  // Turkish full & short
+  // Turkish full ve short
   ocak: 1, oca: 1, 'oc ak': 1, 'oc.': 1,
   subat: 2, sub: 2, 's ubat': 2, 'sub.': 2,
   mart: 3, mar: 3, 'mar.': 3,
@@ -28,7 +28,7 @@ const MONTH_NORMALIZATION_MAP: Record<string, number> = {
   ekim: 10, eki: 10, 'eki m': 10, 'ek im': 10, 'eki.': 10,
   kasim: 11, kas: 11, 'kas im': 11, 'ka sim': 11, 'kas.': 11,
   aralik: 12, ara: 12, 'ara lik': 12, 'ar alik': 12, 'ara.': 12,
-  // English full & short
+  // English full ve short
   january: 1, jan: 1,
   february: 2, feb: 2,
   march: 3,

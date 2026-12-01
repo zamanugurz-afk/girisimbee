@@ -50,8 +50,8 @@ describe('Business Transfer Matching Engine', () => {
         monthlyRent: 35000,
         businessAge: 4,
         employeeCount: 3,
-        operationalStatus: 'Aktif Faaliyette (Cirolu & Müşterili)',
-        transferScope: ['Demirbaşlar & Ekipmanlar', 'İşletme Ruhsatı & İzinler', 'Mevcut Ürün Stoku'],
+        operationalStatus: 'Aktif Faaliyette (Cirolu ve Müşterili)',
+        transferScope: ['Demirbaşlar ve Ekipmanlar', 'İşletme Ruhsatı ve İzinler', 'Mevcut Ürün Stoku'],
       },
     };
 
@@ -62,7 +62,7 @@ describe('Business Transfer Matching Engine', () => {
       city: 'İstanbul',
       district: 'Kadıköy',
       operationalPreference: 'Kendisi İşletecek',
-      preferredStatus: 'Aktif Faaliyette (Cirolu & Müşterili)',
+      preferredStatus: 'Aktif Faaliyette (Cirolu ve Müşterili)',
     });
 
     const opp = extractBusinessTransferOpportunity(oppListing as Listing);

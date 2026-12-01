@@ -62,7 +62,7 @@ Yatırım, ürün geliştirme ekibini genişletmek, enterprise satış kanalın�
   ],
   owner: {
     name: 'Kerem Yılmaz',
-    role: 'Kurucu & CEO',
+    role: 'Kurucu ve CEO',
     initials: 'KY',
     verified: true,
     memberSince: 'Mart 2024',
@@ -75,7 +75,7 @@ Yatırım, ürün geliştirme ekibini genişletmek, enterprise satış kanalın�
     verified: true,
     trust: { user: true, company: false, investor: false },
     href: '#',
-    subtitle: 'Kurucu & CEO',
+    subtitle: 'Kurucu ve CEO',
   },
   activity: [
     { id: 'act1', text: 'Elif K. ilgilendi', time: '12 dk önce' },

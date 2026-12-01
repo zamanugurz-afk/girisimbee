@@ -5,7 +5,7 @@ export interface ListingCategoryTheme {
   categoryId: string;
   name: string;
   colorHex: string;
-  // Card & Container borders:
+  // Card ve Container borders:
   cardBorder: string;
   cardGlow: string;
   headerBorder: string;
@@ -16,7 +16,7 @@ export interface ListingCategoryTheme {
   stepperActiveText: string;
   stepperActiveNumberBg: string;
   stepperActiveNumberText: string;
-  // Center form header & accents:
+  // Center form header ve accents:
   stepBadgeBg: string;
   stepBadgeText: string;
   categoryLabelText: string;
@@ -193,7 +193,7 @@ export const LISTING_CATEGORY_THEMES: Record<string, ListingCategoryTheme> = {
   },
   [CATEGORY_IDS.dijitalAi]: {
     categoryId: CATEGORY_IDS.dijitalAi,
-    name: 'Dijital & AI',
+    name: 'Dijital ve AI',
     colorHex: '#8B5CF6',
     cardBorder: 'border-purple-300/80 dark:border-purple-800/80',
     cardGlow: 'shadow-[0_4px_24px_-4px_rgba(139,92,246,0.12)]',

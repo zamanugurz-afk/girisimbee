@@ -3,7 +3,7 @@ import { extractDeterministicCv } from './cv-deterministic-extractor';
 import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 import { buildCvEvidenceGraph } from './cv-evidence-graph';
 
-describe('CV Extraction Engine 9.0 — 100 Multilingual & Mixed-Language CV Matrix Suite', () => {
+describe('CV Extraction Engine 9.0 — 100 Multilingual ve Mixed-Language CV Matrix Suite', () => {
   it('[MULTILINGUAL_1/100] Correctly resolves Hans Müller with DE / Mixed structure', () => {
     const cv = `
 Hans Müller
@@ -75,7 +75,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -104,7 +104,7 @@ WORK EXPERIENCE
 Google Ireland Ltd. - Head of Product Management (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -191,7 +191,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -220,7 +220,7 @@ WORK EXPERIENCE
 Inditex S.A. - Director de Operaciones (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -307,7 +307,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -336,7 +336,7 @@ WORK EXPERIENCE
 BNP Paribas S.A. - Directeur Financier (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -423,7 +423,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -452,7 +452,7 @@ WORK EXPERIENCE
 Siemens AG - Senior Software Engineer (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -539,7 +539,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -568,7 +568,7 @@ WORK EXPERIENCE
 Turkcell Global Bilgi A.Ş. - Çağrı Merkezi Operasyon Müdürü (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -655,7 +655,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -684,7 +684,7 @@ WORK EXPERIENCE
 Google Ireland Ltd. - Head of Product Management (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -771,7 +771,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -800,7 +800,7 @@ WORK EXPERIENCE
 Inditex S.A. - Director de Operaciones (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -887,7 +887,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -916,7 +916,7 @@ WORK EXPERIENCE
 BNP Paribas S.A. - Directeur Financier (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -1003,7 +1003,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -1032,7 +1032,7 @@ WORK EXPERIENCE
 Siemens AG - Senior Software Engineer (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -1119,7 +1119,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -1148,7 +1148,7 @@ WORK EXPERIENCE
 Turkcell Global Bilgi A.Ş. - Çağrı Merkezi Operasyon Müdürü (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -1235,7 +1235,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -1264,7 +1264,7 @@ WORK EXPERIENCE
 Google Ireland Ltd. - Head of Product Management (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -1351,7 +1351,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -1380,7 +1380,7 @@ WORK EXPERIENCE
 Inditex S.A. - Director de Operaciones (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -1467,7 +1467,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -1496,7 +1496,7 @@ WORK EXPERIENCE
 BNP Paribas S.A. - Directeur Financier (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -1583,7 +1583,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -1612,7 +1612,7 @@ WORK EXPERIENCE
 Siemens AG - Senior Software Engineer (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -1699,7 +1699,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -1728,7 +1728,7 @@ WORK EXPERIENCE
 Turkcell Global Bilgi A.Ş. - Çağrı Merkezi Operasyon Müdürü (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -1815,7 +1815,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -1844,7 +1844,7 @@ WORK EXPERIENCE
 Google Ireland Ltd. - Head of Product Management (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -1931,7 +1931,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -1960,7 +1960,7 @@ WORK EXPERIENCE
 Inditex S.A. - Director de Operaciones (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -2047,7 +2047,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -2076,7 +2076,7 @@ WORK EXPERIENCE
 BNP Paribas S.A. - Directeur Financier (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -2163,7 +2163,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -2192,7 +2192,7 @@ WORK EXPERIENCE
 Siemens AG - Senior Software Engineer (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -2279,7 +2279,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -2308,7 +2308,7 @@ WORK EXPERIENCE
 Turkcell Global Bilgi A.Ş. - Çağrı Merkezi Operasyon Müdürü (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -2395,7 +2395,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -2424,7 +2424,7 @@ WORK EXPERIENCE
 Google Ireland Ltd. - Head of Product Management (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -2511,7 +2511,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -2540,7 +2540,7 @@ WORK EXPERIENCE
 Inditex S.A. - Director de Operaciones (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -2627,7 +2627,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -2656,7 +2656,7 @@ WORK EXPERIENCE
 BNP Paribas S.A. - Directeur Financier (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -2743,7 +2743,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -2772,7 +2772,7 @@ WORK EXPERIENCE
 Siemens AG - Senior Software Engineer (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);
@@ -2859,7 +2859,7 @@ Bölgesel operasyonların yürütülmesi ve stratejik hedeflerin gerçekleştiri
 ACADEMIC BACKGROUND
 İstanbul Teknik Üniversitesi - Mühendislik Lisans (2010 - 2014)
 
-SKILLS & EXPERTISE
+SKILLS ve EXPERTISE
 Liderlik, Bütçe Yönetimi, Stratejik Planlama
 `;
     const res = extractDeterministicCv(cv);
@@ -2888,7 +2888,7 @@ WORK EXPERIENCE
 Turkcell Global Bilgi A.Ş. - Çağrı Merkezi Operasyon Müdürü (2017 - 2024)
 System engineering and cloud deployment architecture.
 
-KOMPETENZEN & SKILLS
+KOMPETENZEN ve SKILLS
 Python, Go, CI/CD, Problem Solving
 `;
     const res = extractDeterministicCv(cv);

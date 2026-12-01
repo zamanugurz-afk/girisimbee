@@ -38,7 +38,7 @@ function createMockDocxBuffer(xmlContent: string): Buffer {
   return Buffer.concat([header, fileNameBuffer, compressedXml]);
 }
 
-describe('CV Extraction 4.0 — Browser E2E Form Hydration & Wizard Navigation Suite', () => {
+describe('CV Extraction 4.0 — Browser E2E Form Hydration ve Wizard Navigation Suite', () => {
   const realisticLines = [
     'Oguzhan Kaya',
     'Istanbul, Kadikoy',
@@ -56,7 +56,7 @@ describe('CV Extraction 4.0 — Browser E2E Form Hydration & Wizard Navigation S
   it('verifies End-to-End PDF Upload -> Extraction -> 4-Step Form Hydration -> Step Navigation -> Live Preview Hydration', async () => {
     const pdfBuffer = createMockCvPdfBuffer(realisticLines);
 
-    // 1. Ingestion & Extraction via CV Service
+    // 1. Ingestion ve Extraction via CV Service
     const draft = await cvService.processCvBuffer({
       buffer: pdfBuffer,
       fileName: 'oguzhan_kaya_cv.pdf',
@@ -71,7 +71,7 @@ describe('CV Extraction 4.0 — Browser E2E Form Hydration & Wizard Navigation S
     expect(values.city).toBe('İstanbul');
     expect(values.residenceDistrict).toBe('Kadıköy');
 
-    // 3. Validate Step 2 Form Fields (Deneyimler & Eğitim)
+    // 3. Validate Step 2 Form Fields (Deneyimler ve Eğitim)
     expect(values.experiences?.length).toBe(2);
     expect(values.experiences?.[0].company).toContain('Trendyol');
     expect(values.experiences?.[0].startYear).toBe(2021);
@@ -79,7 +79,7 @@ describe('CV Extraction 4.0 — Browser E2E Form Hydration & Wizard Navigation S
     expect(values.experiences?.[1].company).toContain('Hepsiburada');
     expect(values.educationLevel).toBe('Lisans');
 
-    // 4. Validate Step 3 Form Fields (Diller & Sertifikalar)
+    // 4. Validate Step 3 Form Fields (Diller ve Sertifikalar)
     expect(values.languages).toContain('İngilizce');
     expect(values.certificates).toContain('AWS Certified');
 
@@ -102,7 +102,7 @@ describe('CV Extraction 4.0 — Browser E2E Form Hydration & Wizard Navigation S
     expect(previewData.residenceDistrict).toBe('Kadıköy');
     expect(previewData.experiences?.length).toBe(2);
 
-    // 7. Test User Form Modifications (Simulating user editing city & role in UI)
+    // 7. Test User Form Modifications (Simulating user editing city ve role in UI)
     const updatedValues: CareerProfileFormValues = {
       ...values,
       role: 'Kıdemli Bulut Mimarı',

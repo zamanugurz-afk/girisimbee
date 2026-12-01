@@ -13,7 +13,7 @@ import {
 } from './cv-text-extractor';
 import { compressCareerSummaryMeaningfully } from '@/features/candidates/lib/career-summary';
 
-describe('Turkish Character Encoding & Mojibake Repair Engine', () => {
+describe('Turkish Character Encoding ve Mojibake Repair Engine', () => {
   it('correctly repairs double-encoded UTF-8 mojibake strings', () => {
     const corrupted =
       'YÃ¶netim ve MÃ¼ÅŸteri Ä°liÅŸkileri DirektÃ¶rÃ¼ | Ã‡alÄ±ÅŸan GeliÅŸimi | SaÄŸlÄ±k ve Ä°letiÅŸim';

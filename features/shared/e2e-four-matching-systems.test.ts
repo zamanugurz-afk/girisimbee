@@ -87,7 +87,7 @@ describe('End-to-End Real Scenario Verification across all 4 Matching Systems', 
   }
 
   // ==========================================
-  // A & C. KARİYER MATCHING GERÇEK TESTİ
+  // A ve C. KARİYER MATCHING GERÇEK TESTİ
   // ==========================================
   it('Kariyer Matching: Evaluates Employer 01-03 against Candidate 01-03 with full ranking and location parity', async () => {
     const emp01User = ids.user('test-emp-01');
@@ -346,9 +346,9 @@ describe('End-to-End Real Scenario Verification across all 4 Matching Systems', 
   });
 
   // ==========================================
-  // E. DİJİTAL & AI MATCHING GERÇEK TESTİ
+  // E. DİJİTAL ve AI MATCHING GERÇEK TESTİ
   // ==========================================
-  it('Dijital & AI Matching: Evaluates Consumer 01 vs Solution 01, validates ranking, detail and self-match', async () => {
+  it('Dijital ve AI Matching: Evaluates Consumer 01 vs Solution 01, validates ranking, detail and self-match', async () => {
     // Solution 01: Restaurant AI CRM, Restoran, KOBİ, CRM/Otomasyon/Analitik/Müşteri Yönetimi, SaaS, Abonelik, İstanbul, 30.000 TL
     const sol01 = helperCreateListing({
       categoryId: CATEGORY_IDS.dijitalAi,
@@ -361,7 +361,7 @@ describe('End-to-End Real Scenario Verification across all 4 Matching Systems', 
         solutionType: 'SaaS ürünü',
         deliveryModel: 'Abonelik (SaaS)',
         targetAudience: 'KOBİ',
-        capabilities: ['CRM', 'İş Akışı Otomasyonu', 'Analitik & Raporlama', 'Müşteri Yönetimi'],
+        capabilities: ['CRM', 'İş Akışı Otomasyonu', 'Analitik ve Raporlama', 'Müşteri Yönetimi'],
         priceRange: '20.000 - 50.000 TL',
         industry: 'Restoran',
         supportedLanguages: ['Türkçe'],
@@ -413,13 +413,13 @@ describe('End-to-End Real Scenario Verification across all 4 Matching Systems', 
       categoryId: CATEGORY_IDS.bayilikAl,
       listingTypeId: FRANCHISE_LISTING_TYPE_IDS.give,
       title: 'BurgerLab Franchise Fırsatı',
-      industry: 'Cafe & Restoran',
+      industry: 'Cafe ve Restoran',
       city: 'İstanbul',
       location: 'Kadıköy, İstanbul',
       customFields: {
         companyName: 'BurgerLab Inc.',
-        sector: 'Cafe & Restoran',
-        businessCategory: 'Cafe & Restoran',
+        sector: 'Cafe ve Restoran',
+        businessCategory: 'Cafe ve Restoran',
         totalInvestment: 1500000,
         availableCities: ['İstanbul'],
         experienceRequirement: '1-3 yıl işletme deneyimi',

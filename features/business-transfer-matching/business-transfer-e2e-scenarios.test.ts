@@ -14,7 +14,7 @@ import {
   CREATE_LISTING_VENTURE_SUB_OPTIONS,
 } from '@/components/girisimco/listing/create-listing-career.data';
 
-describe('GİRİŞİMBEE — Business Transfer E2E Route & Form Wizard Scenarios', () => {
+describe('GİRİŞİMBEE — Business Transfer E2E Route ve Form Wizard Scenarios', () => {
   // TEST 1: Girişim Hub → İşletme Devri → İşletmemi Devretmek İstiyorum → Step 1 açılıyor
   it('TEST 1: Girişim Hub → İşletme Devri → İşletmemi Devretmek İstiyorum → Step 1 opens correctly', () => {
     // 1. Hub Pillar check
@@ -29,7 +29,7 @@ describe('GİRİŞİMBEE — Business Transfer E2E Route & Form Wizard Scenarios
     expect(sellOption).toBeDefined();
     expect(sellOption?.label).toBe('İşletmemi Devretmek İstiyorum');
 
-    // 3. Category & Type Resolution
+    // 3. Category ve Type Resolution
     const resolvedCatId = categoryRegistry.resolveCategoryId('isletme-devri');
     expect(resolvedCatId).toBe(CATEGORY_IDS.isletmeDevri);
 
@@ -108,8 +108,8 @@ describe('GİRİŞİMBEE — Business Transfer E2E Route & Form Wizard Scenarios
         profitMargin: '%20 - %30',
         businessAge: 3,
         employeeCount: 4,
-        operationalStatus: 'Aktif Faaliyette (Cirolu & Müşterili)',
-        transferScope: ['Demirbaşlar & Ekipmanlar', 'İşletme Ruhsatı & İzinler'],
+        operationalStatus: 'Aktif Faaliyette (Cirolu ve Müşterili)',
+        transferScope: ['Demirbaşlar ve Ekipmanlar', 'İşletme Ruhsatı ve İzinler'],
         reasonForTransfer: 'Şehir / Yurt Dışı Değişikliği',
       },
       tags: ['Kafe', 'Devir'],
@@ -143,7 +143,7 @@ describe('GİRİŞİMBEE — Business Transfer E2E Route & Form Wizard Scenarios
         preferredBusinessTypes: ['Kafe / Restoran / Yeme-İçme'],
         preferredSectors: ['Gıda / Restoran'],
         budgetMax: 1500000,
-        preferredStatus: 'Aktif Faaliyette (Cirolu & Müşterili)',
+        preferredStatus: 'Aktif Faaliyette (Cirolu ve Müşterili)',
         operationalPreference: 'Kendisi İşletecek',
         district: 'Kadıköy',
         relevantExperience: '5 Yıl Kafe İşletmeciliği',

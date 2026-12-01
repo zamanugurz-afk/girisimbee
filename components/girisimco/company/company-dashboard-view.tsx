@@ -376,7 +376,7 @@ export function CompanyDashboardView({ slug }: CompanyDashboardViewProps) {
                   <div>
                     <h2 className="text-sm sm:text-[15px] font-bold text-foreground flex items-center gap-2">
                       <Briefcase className="w-4 h-4 text-emerald-600" />
-                      <span>Şirketin Açık İlanları & Pozisyon Havuzu</span>
+                      <span>Şirketin Açık İlanları ve Pozisyon Havuzu</span>
                     </h2>
                     <p className="text-xs text-muted-foreground mt-0.5">Şirket adına açılan iş pozisyonlarını ve ilanları tek ekrandan yönetin.</p>
                   </div>
@@ -472,7 +472,7 @@ export function CompanyDashboardView({ slug }: CompanyDashboardViewProps) {
                   <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-zinc-800">
                     <h3 className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center gap-1.5">
                       <Users className="w-4 h-4 text-emerald-600" />
-                      <span>Ekip & Yetkiler</span>
+                      <span>Ekip ve Yetkiler</span>
                     </h3>
                     <span className="text-[11px] font-semibold text-muted-foreground">
                       {data.members.length} Yetkili

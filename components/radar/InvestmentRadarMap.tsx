@@ -98,7 +98,7 @@ export default function InvestmentRadarMap({
         },
       );
 
-      // 2. Google Haritalar Uydu & Hibrit Katmanı
+      // 2. Google Haritalar Uydu ve Hibrit Katmanı
       const googleHybrid = L.tileLayer(
         'https://mt{s}.google.com/vt/lyrs=y&hl=tr&x={x}&y={y}&z={z}',
         {

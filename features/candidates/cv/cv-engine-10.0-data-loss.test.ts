@@ -1,6 +1,6 @@
 /**
  * GİRİŞİMBEE — CV EXTRACTION ENGINE 10.0
- * DATA LOSS & TOKEN TRACKING GATE TEST SUITE
+ * DATA LOSS ve TOKEN TRACKING GATE TEST SUITE
  * 
  * Verifies that zero information loss or silent token destruction occurs
  * during binary ingestion, normalization, unrolling, extraction, taxonomy mapping,
@@ -13,7 +13,7 @@ import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 import { normalizeCvText } from './cv-turkish-encoding';
 import { buildProfileDraftFromCanonicalResult } from './cv-profile-builder';
 
-describe('CV Extraction Engine 10.0 — Data Loss & Token Tracking Gate', () => {
+describe('CV Extraction Engine 10.0 — Data Loss ve Token Tracking Gate', () => {
   it('DL-01: Preserves complex tech acronyms and symbols (C++, C#, .NET, CI/CD, A/B)', () => {
     const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Berkant Özdemir

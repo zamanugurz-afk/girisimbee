@@ -139,7 +139,7 @@ export function AccountListingStatsModal({
               <p className="mt-2 font-display text-2xl font-bold tracking-tight text-foreground tabular-nums">
                 {inquiries}
               </p>
-              <p className="mt-1 text-[11px] text-muted-foreground">İletişim & başvuru</p>
+              <p className="mt-1 text-[11px] text-muted-foreground">İletişim ve başvuru</p>
             </div>
 
             <div className="rounded-xl border border-border/80 bg-muted/20 p-4 transition-all hover:bg-muted/40 dark:border-zinc-800">

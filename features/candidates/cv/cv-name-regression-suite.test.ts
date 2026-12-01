@@ -13,7 +13,7 @@ import { formValuesToCustomFields } from '@/features/career-profile/career-profi
 import { valuesFromCareerSource } from '@/features/career-profile/completion';
 import { toSafeCareerPreviewInput } from '@/features/career-profile/preview';
 
-describe('CV Name Extraction & Form Hydration Comprehensive Regression Suite', () => {
+describe('CV Name Extraction ve Form Hydration Comprehensive Regression Suite', () => {
   // TEST 1: CV: KİŞİSEL BİLGİLER \n Uğur Zaman
   it('TEST 1: extracts "Uğur Zaman" under KİŞİSEL BİLGİLER', () => {
     const cvText = `KİŞİSEL BİLGİLER\nUğur Zaman\n0532 000 00 00\nugur@example.com\nİstanbul / Maltepe`;
@@ -250,7 +250,7 @@ GENESYS Mİ4BİZ ALOTECH MONİTERA ORACLE RİGHTNOW BOOMSONAR`;
       expect((exp.role || '').toLowerCase()).not.toContain('felsefe');
     }
 
-    // Tools & Skills
+    // Tools ve Skills
     expect(det.tools).toContain('Genesys');
     expect(det.tools).toContain('Mi4Biz');
     expect(det.tools).toContain('AloTech');

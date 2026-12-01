@@ -45,7 +45,7 @@ export interface SectorLegalRoadmap {
   sectorId: string;
   sectorName: string;
   emoji: string;
-  categoryGroup: 'Finans & Hizmet' | 'Yeme - İçme' | 'Kişisel Bakım & Sağlık' | 'Perakende & Zanaat' | 'Otomotiv & Sanayi';
+  categoryGroup: 'Finans ve Hizmet' | 'Yeme - İçme' | 'Kişisel Bakım ve Sağlık' | 'Perakende ve Zanaat' | 'Otomotiv ve Sanayi';
   totalEstimatedLegalCost: number;
   estimatedTotalDays: string;
   statutoryCapitalRequirement: StatutoryCapitalRequirement;

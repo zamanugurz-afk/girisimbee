@@ -8,7 +8,7 @@ import { normalizeCvText } from './cv-turkish-encoding';
 import { buildProfileDraftFromCanonicalResult, dedupeNormalizedStrings } from './cv-profile-builder';
 import type { CanonicalTaxonomyMappingResult } from './cv.types';
 
-describe('CV Candidate Full Name Extraction & Section Heading Rejection', () => {
+describe('CV Candidate Full Name Extraction ve Section Heading Rejection', () => {
   it('correctly extracts "Uğur Zaman" and rejects "KİŞİSEL BİLGİLER" heading', () => {
     const cvText = `
 KİŞİSEL BİLGİLER
@@ -93,7 +93,7 @@ Yazılım Geliştirici - ABC Bilişim A.Ş.
   });
 });
 
-describe('Turkish Character & Mojibake Normalization Engine (normalizeCvText)', () => {
+describe('Turkish Character ve Mojibake Normalization Engine (normalizeCvText)', () => {
   it('preserves valid Turkish characters perfectly', () => {
     const validTerms = [
       'Çalışma',

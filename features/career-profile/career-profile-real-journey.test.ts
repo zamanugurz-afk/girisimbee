@@ -18,16 +18,16 @@ import { CareerProfileService } from './career-profile.service';
 import { MockListingRepository } from '@/features/listings/repository/mock/listing.repository.mock';
 import { ids } from '@/lib/domain/ids';
 
-describe('GİRİŞİMBEE — Real User Journey & Production Pipeline End-to-End Audit Suite', () => {
+describe('GİRİŞİMBEE — Real User Journey ve Production Pipeline End-to-End Audit Suite', () => {
   const mockListingRepo = new MockListingRepository();
   const careerService = new CareerProfileService(mockListingRepo);
 
   const SAMPLE_REAL_CV = `Uğur Zaman\nugur.zaman@example.com | 0532 999 88 77\nİstanbul / Maltepe\nÇağrı Merkezi Operasyon Müdürü\n\nÖZET\nBüyük ölçekli inbound/outbound çağrı merkezi ve telemarketing operasyonlarında 10+ yıl liderlik deneyimi.\n\nİŞ DENEYİMİ\nIGS Türkiye - Çağrı Merkezi Operasyon Müdürü (2018 - 2024)\n• 150+ kişilik operasyon ekibinin yönetimi, KPI takibi ve ciro optimizasyonu\n• Telemarketing ve müşteri memnuniyeti süreçlerinin geliştirilmesi\n\nGedik Yatırım - Takım Lideri (2014 - 2018)\n• Finansal satış ekibi liderliği ve çağrı kalite standartlarının oluşturulması\n\nEĞİTİM\nAnadolu Üniversitesi - İktisadi ve İdari Bilimler Fakültesi - İşletme (Lisans) - 2013\n\nBECERİLER\nÇağrı Merkezi Yönetimi, Ekip Liderliği, KPI Yönetimi, Telemarketing, CRM, Süreç İyileştirme\n\nYABANCI DİLLER\nİngilizce (İleri Seviye)`;
 
   // --------------------------------------------------------------------------
-  // STEP 1 & 2: CV UPLOAD & DETERMINISTIC ANALYSIS
+  // STEP 1 ve 2: CV UPLOAD ve DETERMINISTIC ANALYSIS
   // --------------------------------------------------------------------------
-  it('Journey Step 1 & 2: CV Upload, Binary Validation, KVKK Masking & Deterministic Extraction', async () => {
+  it('Journey Step 1 ve 2: CV Upload, Binary Validation, KVKK Masking ve Deterministic Extraction', async () => {
     const buffer = Buffer.from(SAMPLE_REAL_CV, 'utf-8');
     const startTime = performance.now();
 
@@ -56,9 +56,9 @@ describe('GİRİŞİMBEE — Real User Journey & Production Pipeline End-to-End 
   });
 
   // --------------------------------------------------------------------------
-  // STEP 3 & 4: CAREER PROFILE REVIEW & USER OVERRIDES
+  // STEP 3 ve 4: CAREER PROFILE REVIEW ve USER OVERRIDES
   // --------------------------------------------------------------------------
-  it('Journey Step 3 & 4: Review Screen & User Override (Operasyon Direktörü) with Evidence Preservation', () => {
+  it('Journey Step 3 ve 4: Review Screen ve User Override (Operasyon Direktörü) with Evidence Preservation', () => {
     // 1. Initial State from CV
     const initialRoleField = createProvenanceField(
       'Çağrı Merkezi Operasyon Müdürü',
@@ -85,9 +85,9 @@ describe('GİRİŞİMBEE — Real User Journey & Production Pipeline End-to-End 
   });
 
   // --------------------------------------------------------------------------
-  // STEP 5: MASTER CAREER PROFILE PERSISTENCE & INTENT PROJECTIONS
+  // STEP 5: MASTER CAREER PROFILE PERSISTENCE ve INTENT PROJECTIONS
   // --------------------------------------------------------------------------
-  it('Journey Step 5: Master Career Profile Persistence & Intent Projections (Seek, Hire, Partner)', async () => {
+  it('Journey Step 5: Master Career Profile Persistence ve Intent Projections (Seek, Hire, Partner)', async () => {
     const userId = ids.user('user_ugur_zaman');
 
     const formValues = {
@@ -135,7 +135,7 @@ describe('GİRİŞİMBEE — Real User Journey & Production Pipeline End-to-End 
     expect(savedRecord.kind).toBe('seek');
     expect(savedRecord.values.desiredRole).toBe('Operasyon Direktörü');
 
-    // Build Master Career Profile & extract 3 intent projections
+    // Build Master Career Profile ve extract 3 intent projections
     const masterProfile: MasterCareerProfile = {
       id: savedRecord.listingId,
       userId,
@@ -182,7 +182,7 @@ describe('GİRİŞİMBEE — Real User Journey & Production Pipeline End-to-End 
   // --------------------------------------------------------------------------
   // STEP 6: REAL JOB MATCHING
   // --------------------------------------------------------------------------
-  it('Journey Step 6: Deterministic Job Match Calculation & Match Reasons', () => {
+  it('Journey Step 6: Deterministic Job Match Calculation ve Match Reasons', () => {
     const masterProfile: MasterCareerProfile = {
       id: 'prof_ugur',
       userId: 'user_ugur',
@@ -244,9 +244,9 @@ describe('GİRİŞİMBEE — Real User Journey & Production Pipeline End-to-End 
   });
 
   // --------------------------------------------------------------------------
-  // STEP 7 & 8 & 9: APPLICATION AUTO-FILL, OVERRIDE & SUBMIT
+  // STEP 7 ve 8 ve 9: APPLICATION AUTO-FILL, OVERRIDE ve SUBMIT
   // --------------------------------------------------------------------------
-  it('Journey Step 7, 8 & 9: Application Auto-fill, Override Isolation & Frozen Submission', () => {
+  it('Journey Step 7, 8 ve 9: Application Auto-fill, Override Isolation ve Frozen Submission', () => {
     const masterProfile: MasterCareerProfile = {
       id: 'prof_ugur',
       userId: 'user_ugur',
@@ -287,7 +287,7 @@ describe('GİRİŞİMBEE — Real User Journey & Production Pipeline End-to-End 
     expect(draft.snapshotFromMasterProfile.primaryRole).toBe('Operasyon Direktörü');
     expect(draft.status).toBe('DRAFT');
 
-    // Step 8: Apply Application-Specific Override (Custom note & customized role title)
+    // Step 8: Apply Application-Specific Override (Custom note ve customized role title)
     const customizedDraft = applyApplicationOverride({
       draft,
       fieldName: 'primaryRole',
@@ -359,9 +359,9 @@ describe('GİRİŞİMBEE — Real User Journey & Production Pipeline End-to-End 
   });
 
   // --------------------------------------------------------------------------
-  // STEP 11 & 12: MULTI-USER ISOLATION & AUTHORIZATION
+  // STEP 11 ve 12: MULTI-USER ISOLATION ve AUTHORIZATION
   // --------------------------------------------------------------------------
-  it('Journey Step 11 & 12: Multi-User Isolation & Zero Data Leakage', () => {
+  it('Journey Step 11 ve 12: Multi-User Isolation ve Zero Data Leakage', () => {
     const userA_Profile: MasterCareerProfile = {
       id: 'prof_A',
       userId: 'user_alice',
@@ -404,7 +404,7 @@ describe('GİRİŞİMBEE — Real User Journey & Production Pipeline End-to-End 
       version: 1,
     };
 
-    // User A & User B records are completely segregated
+    // User A ve User B records are completely segregated
     expect(userA_Profile.userId).not.toBe(userB_Profile.userId);
     expect(userA_Profile.fullName.value).not.toBe(userB_Profile.fullName.value);
     expect(userA_Profile.skills.value).not.toEqual(userB_Profile.skills.value);

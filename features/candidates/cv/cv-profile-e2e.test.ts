@@ -7,7 +7,7 @@ import { valuesFromCareerSource } from '@/features/career-profile/completion';
 import { toSafeCareerPreviewInput } from '@/features/career-profile/preview';
 import type { CareerProfileFormValues } from '@/features/career-profile/types';
 
-describe('CV Extraction 2.0 - End-to-End Profile Mapping & Preview Test', () => {
+describe('CV Extraction 2.0 - End-to-End Profile Mapping ve Preview Test', () => {
   it('preserves all items seamlessly through the full lifecycle', () => {
     const rawCvText = `
 Uğur Zaman - Maltepe / İstanbul
@@ -51,7 +51,7 @@ EĞİTİM
 Marmara Üniversitesi - Sermaye Piyasası ve Borsa (Yüksek Lisans) - 2022
 Anadolu Üniversitesi - Kamu Yönetimi (Lisans) - 2015
 
-YETKİNLİKLER & ARAÇLAR
+YETKİNLİKLER ve ARAÇLAR
 Satış Yönetimi, Operasyon Yönetimi, Çağrı Merkezi Yönetimi, Yeni Müşteri Kazanımı, Saha Satış Yönetimi, Ekip ve Performans Yönetimi, Lead Generation, Bütçe Yönetimi, CRM, MS Excel
 
 DİLLER

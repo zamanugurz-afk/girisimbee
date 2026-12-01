@@ -4,7 +4,7 @@ import type { Listing } from '@/features/listings/types/listing.entity.types';
 
 export const CURATED_LISTING_TEMPLATES = [
   // =========================================================================
-  // 1. GİRİŞİM & YATIRIM ARAYAN (yatirim-bul) - 5 İlan
+  // 1. GİRİŞİM ve YATIRIM ARAYAN (yatirim-bul) - 5 İlan
   // =========================================================================
   {
     categorySlug: 'yatirim-bul',
@@ -13,12 +13,12 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Filo yönetimi ve gerçek zamanlı dinamik rota optimizasyonu sağlayan yapay zeka platformumuz, son 6 ayda %35 MRR büyümesi yakaladı. Avrupa pazarına açılım ve makine öğrenimi model altyapısının güçlendirilmesi amacıyla 1.500.000 TL tohum yatırım aranmaktadır.',
     city: 'İstanbul',
     district: 'Maslak',
-    industry: 'Yapay Zeka & SaaS',
+    industry: 'Yapay Zeka ve SaaS',
     remotePolicy: 'hybrid',
     imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80',
     customFields: {
       businessName: 'RoutePulse AI Logistics',
-      sector: 'Yapay Zeka & SaaS',
+      sector: 'Yapay Zeka ve SaaS',
       investmentAmount: '1.500.000 TL',
       valuation: '15.000.000 TL',
       shareOffered: '%10',
@@ -35,32 +35,32 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Yüz tanıma, liveness check ve çipli kimlik okuma teknolojilerini tek bir SDK altında toplayan siber güvenlik girişimimiz, pre-seed turunu kapatmak üzeredir. 4 aktif ödeme kuruluşu entegrasyonu tamamlanmıştır.',
     city: 'Ankara',
     district: 'Çankaya',
-    industry: 'Fintech & Siber Güvenlik',
+    industry: 'Fintech ve Siber Güvenlik',
     remotePolicy: 'remote',
     imageUrl: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80',
     customFields: {
       businessName: 'VeriTrust BioAuth Labs',
-      sector: 'Fintech & Siber Güvenlik',
+      sector: 'Fintech ve Siber Güvenlik',
       investmentAmount: '2.800.000 TL',
       valuation: '28.000.000 TL',
       shareOffered: '%10',
-      stage: 'MVP Aşaması & İlk Müşteriler',
+      stage: 'MVP Aşaması ve İlk Müşteriler',
       contactName: 'VeriTrust Labs',
     },
   },
   {
     categorySlug: 'yatirim-bul',
     title: 'Güneş Enerjisi Santralleri İçin Otonom Dron ve Termal Denetim Sistemi',
-    shortDescription: 'GES sahalarındaki hücre kırıklarını ve panel arızalarını dakikalar içinde tespit eden patentli IoT & AI platformu.',
+    shortDescription: 'GES sahalarındaki hücre kırıklarını ve panel arızalarını dakikalar içinde tespit eden patentli IoT ve AI platformu.',
     longDescription: 'Türkiye ve MENA bölgesinde 420 MW kurulu güce sahip santrallerde başarıyla uygulanan otonom denetim teknolojimiz, bakım maliyetlerini %40 azaltmaktadır. Seri üretim ve global pazarlama için köprü turu başlatılmıştır.',
     city: 'İzmir',
     district: 'Bornova',
-    industry: 'Temiz Enerji & IoT',
+    industry: 'Temiz Enerji ve IoT',
     remotePolicy: 'onsite',
     imageUrl: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=700&q=80',
     customFields: {
       businessName: 'SolarScan Otonom Sistemler',
-      sector: 'Temiz Enerji & IoT',
+      sector: 'Temiz Enerji ve IoT',
       investmentAmount: '4.500.000 TL',
       valuation: '45.000.000 TL',
       shareOffered: '%10',
@@ -75,12 +75,12 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Açık bankacılık lisanslı partnerler üzerinden tüm banka hesap hareketlerini ve e-faturaları tek ekranda toplayan mikro-SaaS ürünümüz, aylık 210.000 TL tekrarlayan gelire ulaşmıştır.',
     city: 'İstanbul',
     district: 'Kadıköy',
-    industry: 'Fintech & Muhasebe',
+    industry: 'Fintech ve Muhasebe',
     remotePolicy: 'remote',
     imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80',
     customFields: {
       businessName: 'HesapMatik Finansal Teknolojiler',
-      sector: 'Fintech & Muhasebe',
+      sector: 'Fintech ve Muhasebe',
       investmentAmount: '3.000.000 TL',
       valuation: '30.000.000 TL',
       shareOffered: '%10',
@@ -119,7 +119,7 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Portföyünde 14 başarılı teknoloji girişimi bulunan melek yatırım ağımız; B2B yazılım, yapay zeka ve siber güvenlik alanında ilk gelirlerini elde etmiş girişimleri değerlendirmektedir.',
     city: 'İstanbul',
     district: 'Levent',
-    industry: 'Girişim Sermayesi & Melek Yatırım',
+    industry: 'Girişim Sermayesi ve Melek Yatırım',
     remotePolicy: 'remote',
     imageUrl: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -137,7 +137,7 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Geniş perakende ve dağıtım ağına sahip holding iştirakimiz, e-ticaret lojistiği ve depo otomasyonu alanındaki ölçeklenme aşamasındaki girişimlere 5.000.000 TL’ye kadar yatırım yapmaktadır.',
     city: 'İstanbul',
     district: 'Ataşehir',
-    industry: 'E-Ticaret & Lojistik',
+    industry: 'E-Ticaret ve Lojistik',
     remotePolicy: 'hybrid',
     imageUrl: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -154,7 +154,7 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Avrupa Yeşil Mutabakatı uyumlu, karbon kredisi ve enerji verimliliği odaklı yenilikçi projelere 1.000.000 TL ile 3.500.000 TL arasında tohum yatırımı sunuyoruz.',
     city: 'Ankara',
     district: 'Bilkent',
-    industry: 'İklim & Temiz Teknoloji',
+    industry: 'İklim ve Temiz Teknoloji',
     remotePolicy: 'remote',
     imageUrl: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -188,13 +188,13 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Prototipleri hazır ve metrik testleri olumlu olan bağımsız oyun geliştirici stüdyolarına 750.000 TL - 2.000.000 TL aralığında fonlama ve yayıncılık mentorluğu sunulmaktadır.',
     city: 'İzmir',
     district: 'Urla',
-    industry: 'Oyun & Eğlence',
+    industry: 'Oyun ve Eğlence',
     remotePolicy: 'remote',
     imageUrl: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=80',
     customFields: {
       businessName: 'PixelPlay Gaming Ventures',
       investmentRange: '750.000 - 2.000.000 TL',
-      preferredStages: 'Prototip & Test Aşaması',
+      preferredStages: 'Prototip ve Test Aşaması',
       contactName: 'PixelPlay Yatırım Masası',
     },
   },
@@ -209,7 +209,7 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Yargıtay kararları ve sözleşmeler üzerinde çalışan LLM tabanlı legaltech girişimimizde ürün tasarımı ve iş geliştirme tarafı tamamlanmıştır. Python, LangChain ve bulut mimarilerinde deneyimli CTO ortak arıyoruz.',
     city: 'İstanbul',
     district: 'Kadıköy',
-    industry: 'LegalTech & AI',
+    industry: 'LegalTech ve AI',
     remotePolicy: 'remote',
     imageUrl: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -222,12 +222,12 @@ export const CURATED_LISTING_TEMPLATES = [
   },
   {
     categorySlug: 'ortak-bul',
-    title: 'Organik Kozmetik ve Cilt Bakım Markası İçin Büyüme & Pazarlama Ortağı',
+    title: 'Organik Kozmetik ve Cilt Bakım Markası İçin Büyüme ve Pazarlama Ortağı',
     shortDescription: 'Sağlık Bakanlığı bildirimli 12 SKU ürünü hazır, e-ticaret operasyonunu büyütecek %20 ortak aranmaktadır.',
     longDescription: 'Formülasyon ve üretim altyapısı kurulu markamız için Meta reklamları, influencer iş birlikleri ve pazar yeri yönetiminde uzman, performansa dayalı büyüme ortağı arıyoruz.',
     city: 'İzmir',
     district: 'Alsancak',
-    industry: 'E-Ticaret & Kozmetik',
+    industry: 'E-Ticaret ve Kozmetik',
     remotePolicy: 'hybrid',
     imageUrl: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -244,12 +244,12 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: '5 adet endüstriyel SLS ve SLA 3D yazıcı parkuru bulunan tesisimize, B2B müşteri kazanımı ve ihale süreçlerini yönetecek sektör tecrübeli kurucu ortak arıyoruz.',
     city: 'Kocaeli',
     district: 'Gebze',
-    industry: 'İmalat & 3D Teknolojileri',
+    industry: 'İmalat ve 3D Teknolojileri',
     remotePolicy: 'onsite',
     imageUrl: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80',
     customFields: {
       businessName: 'ProtoTech İleri İmalat',
-      partnershipType: 'B2B Satış & İş Geliştirme Ortağı',
+      partnershipType: 'B2B Satış ve İş Geliştirme Ortağı',
       equityShare: '%30 Hisse',
       contactName: 'ProtoTech Yönetim',
     },
@@ -257,11 +257,11 @@ export const CURATED_LISTING_TEMPLATES = [
   {
     categorySlug: 'ortak-bul',
     title: 'Fitness ve Beslenme Mobil Uygulaması İçin UI/UX ve Ürün Tasarımı Ortağı',
-    shortDescription: '50K organik indirmeye sahip iOS & Android uygulamamızı yeniden tasarlayacak tasarım lideri aranıyor.',
+    shortDescription: '50K organik indirmeye sahip iOS ve Android uygulamamızı yeniden tasarlayacak tasarım lideri aranıyor.',
     longDescription: 'Abonelik geliri üreten mobil wellness uygulamamızın onboarding akışlarını, mikro-etkileşimlerini ve gamification sistemini sıfırdan kurgulayacak vizyoner tasarım ortağı aranmaktadır.',
     city: 'İstanbul',
     district: 'Beşiktaş',
-    industry: 'Mobil Uygulama & Sağlık',
+    industry: 'Mobil Uygulama ve Sağlık',
     remotePolicy: 'remote',
     imageUrl: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -274,11 +274,11 @@ export const CURATED_LISTING_TEMPLATES = [
   {
     categorySlug: 'ortak-bul',
     title: 'Almanya ve Avrupa Pazarına Açılan E-İhracat Girişimine Operasyon Ortağı',
-    shortDescription: 'Amazon DE ve Otto üzerinden satış yapan ev tekstili markamıza Avrupa depo & lojistik ortağı.',
+    shortDescription: 'Amazon DE ve Otto üzerinden satış yapan ev tekstili markamıza Avrupa depo ve lojistik ortağı.',
     longDescription: 'Aylık 45.000 Euro ciroya sahip e-ihracat operasyonumuz için gümrükleme, FBA envanter yönetimi ve Avrupa müşteri ilişkilerini koordine edecek ortak arıyoruz.',
     city: 'Bursa',
     district: 'Nilüfer',
-    industry: 'E-İhracat & Tekstil',
+    industry: 'E-İhracat ve Tekstil',
     remotePolicy: 'remote',
     imageUrl: 'https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -290,7 +290,7 @@ export const CURATED_LISTING_TEMPLATES = [
   },
 
   // =========================================================================
-  // 4. FRANCHISE & BAYİLİK (franchise) - 5 İlan
+  // 4. FRANCHISE ve BAYİLİK (franchise) - 5 İlan
   // =========================================================================
   {
     categorySlug: 'franchise',
@@ -299,15 +299,15 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Türkiye genelinde 16 aktif şubesi bulunan markamız; AVM ve ana cadde lokasyonları için yatırımcılara anahtar teslim mimari proje, barista eğitimi ve haftalık taze kavrulmuş çekirdek tedariği sunmaktadır.',
     city: 'İstanbul',
     district: 'Kadıköy',
-    industry: 'Yeme & İçme',
+    industry: 'Yeme ve İçme',
     remotePolicy: 'onsite',
     imageUrl: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&q=80',
     customFields: {
-      businessName: 'Roast & Roast Artisan Coffee',
+      businessName: 'Roast ve Roast Artisan Coffee',
       franchiseFee: '450.000 TL',
       totalInvestment: '2.200.000 - 3.000.000 TL',
       roiDuration: '14 - 18 Ay',
-      contactName: 'Roast & Roast Franchise Masası',
+      contactName: 'Roast ve Roast Franchise Masası',
     },
   },
   {
@@ -317,7 +317,7 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'İkinci el araç pazarının güvenilir ekspertiz markası olarak, 81 il ve ilçe merkezlerinde bölge korumalı yeni bayilikler veriyoruz.',
     city: 'Ankara',
     district: 'Yenimahalle',
-    industry: 'Otomotiv & Ekspertiz',
+    industry: 'Otomotiv ve Ekspertiz',
     remotePolicy: 'onsite',
     imageUrl: 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -335,7 +335,7 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Sadece 70 m² alanda 2 antrenör ile ayda 180.000 TL net kar potansiyeline sahip butik spor stüdyosu franchise modeli.',
     city: 'İzmir',
     district: 'Karşıyaka',
-    industry: 'Spor & Sağlık',
+    industry: 'Spor ve Sağlık',
     remotePolicy: 'onsite',
     imageUrl: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -353,11 +353,11 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Çocuk gelişim kulübü ve teknoloji atölyesi konseptinde, velilerden düzenli aylık abonelik modeliyle çalışan prestijli eğitim bayiliği.',
     city: 'Bursa',
     district: 'Nilüfer',
-    industry: 'Eğitim & Teknoloji',
+    industry: 'Eğitim ve Teknoloji',
     remotePolicy: 'onsite',
     imageUrl: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80',
     customFields: {
-      businessName: 'RoboKids Akıl & Bilim Atölyeleri',
+      businessName: 'RoboKids Akıl ve Bilim Atölyeleri',
       franchiseFee: '300.000 TL',
       totalInvestment: '1.400.000 TL',
       roiDuration: '12 - 15 Ay',
@@ -371,7 +371,7 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Minimal alan ve yüksek sipariş devir hızıyla tasarlanmış, karlılığı kanıtlanmış modern fast-casual restoran zinciri.',
     city: 'Antalya',
     district: 'Muratpaşa',
-    industry: 'Yeme & İçme',
+    industry: 'Yeme ve İçme',
     remotePolicy: 'onsite',
     imageUrl: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -393,7 +393,7 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Moda ana arter üzerinde 4 yıldır aralıksız hizmet veren, yüksek paket servis puanlarına ve günlük 18.000 - 25.000 TL ciro ortalamasına sahip kafe. Tüm profesyonel espresso makineleri ve mutfak ekipmanları dahildir.',
     city: 'İstanbul',
     district: 'Kadıköy',
-    industry: 'Yeme & İçme',
+    industry: 'Yeme ve İçme',
     remotePolicy: 'onsite',
     imageUrl: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -412,7 +412,7 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Cilt bakım ve saç bakım kategorilerinde en çok satanlar listesinde yer alan tescilli e-ticaret markamız, şirket hisseleri veya marka varlığı olarak devredilecektir. Depo stoğu fiyata dahildir.',
     city: 'İstanbul',
     district: 'Şişli',
-    industry: 'E-Ticaret & Kozmetik',
+    industry: 'E-Ticaret ve Kozmetik',
     remotePolicy: 'remote',
     imageUrl: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -430,11 +430,11 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Plazalar bölgesinde 8 yıldır aktif, 3.800+ kayıtlı kurumsal danışanı olan klinik. FDA onaylı lazer ve cilt bakım cihazları eksiksiz devredilecektir.',
     city: 'İstanbul',
     district: 'Beşiktaş',
-    industry: 'Sağlık & Güzellik',
+    industry: 'Sağlık ve Güzellik',
     remotePolicy: 'onsite',
     imageUrl: 'https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=700&q=80',
     customFields: {
-      businessName: 'Levent Estetik & Wellness',
+      businessName: 'Levent Estetik ve Wellness',
       transferPrice: '4.750.000 TL',
       monthlyRent: '70.000 TL',
       monthlyRevenue: '580.000 TL',
@@ -468,7 +468,7 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Beşiktaş merkezde ana artere yakın konumda, 4 personeli ve oturmuş bölgesel dağıtım hacmi ile düzenli kar üreten kargo acentesi.',
     city: 'İstanbul',
     district: 'Beşiktaş',
-    industry: 'Lojistik & Kargo',
+    industry: 'Lojistik ve Kargo',
     remotePolicy: 'onsite',
     imageUrl: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -486,7 +486,7 @@ export const CURATED_LISTING_TEMPLATES = [
   // =========================================================================
   {
     categorySlug: 'ise-al',
-    title: 'Senior Full-Stack Developer (Next.js & Node.js / TypeScript)',
+    title: 'Senior Full-Stack Developer (Next.js ve Node.js / TypeScript)',
     shortDescription: 'Global B2B SaaS platformumuzun çekirdek mimarisini yönetecek, mikroservis deneyimli yazılım mühendisi arıyoruz.',
     longDescription: 'Yüksek trafikli SaaS ürünümüzde ölçeklenebilir backend servisleri ve modern frontend arayüzleri geliştirecek; PostgreSQL, Redis, Next.js ve AWS teknolojilerinde en az 4 yıl deneyimli ekip arkadaşı arıyoruz.',
     city: 'İstanbul',
@@ -505,12 +505,12 @@ export const CURATED_LISTING_TEMPLATES = [
   },
   {
     categorySlug: 'ise-al',
-    title: 'Yapay Zeka ve Makine Öğrenimi Mühendisi (NLP & LLM Odaklı)',
-    shortDescription: 'Büyük dil modellerini kurumsal verilerle özelleştirecek (RAG & Fine-Tuning) AI Engineer aranıyor.',
+    title: 'Yapay Zeka ve Makine Öğrenimi Mühendisi (NLP ve LLM Odaklı)',
+    shortDescription: 'Büyük dil modellerini kurumsal verilerle özelleştirecek (RAG ve Fine-Tuning) AI Engineer aranıyor.',
     longDescription: 'Python, PyTorch, LangChain ve vektör veritabanları ile kurumsal yapay zeka asistanları geliştirecek deneyimli makine öğrenimi mühendisi arayışımız bulunmaktadır.',
     city: 'Ankara',
     district: 'ODTÜ Teknokent',
-    industry: 'Yapay Zeka & Veri Bilimi',
+    industry: 'Yapay Zeka ve Veri Bilimi',
     remotePolicy: 'hybrid',
     imageUrl: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -528,7 +528,7 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Meta Ads, Google Ads ve TikTok reklamlarında ileri düzey optimizasyon, A/B testi ve funnel analitiği yapabilen büyüme lideri arıyoruz.',
     city: 'İstanbul',
     district: 'Levent',
-    industry: 'Dijital Pazarlama & E-Ticaret',
+    industry: 'Dijital Pazarlama ve E-Ticaret',
     remotePolicy: 'remote',
     imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -541,12 +541,12 @@ export const CURATED_LISTING_TEMPLATES = [
   },
   {
     categorySlug: 'ise-al',
-    title: 'Kıdemli UI/UX ve Ürün Tasarımcısı (Figma & Design Systems)',
+    title: 'Kıdemli UI/UX ve Ürün Tasarımcısı (Figma ve Design Systems)',
     shortDescription: 'Fintech ve mobil uygulamalarımız için kullanıcı dostu, modern arayüzler ve mikro-etkileşimler tasarlayacak Product Designer.',
     longDescription: 'Kullanıcı araştırması, wireframe, interaktif prototip ve tasarım sistemi dokümantasyonunu uçtan uca yürütecek kreatif ürün tasarımcısı.',
     city: 'İzmir',
     district: 'Bayraklı',
-    industry: 'Tasarım & UI/UX',
+    industry: 'Tasarım ve UI/UX',
     remotePolicy: 'remote',
     imageUrl: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -581,16 +581,16 @@ export const CURATED_LISTING_TEMPLATES = [
   // =========================================================================
   {
     categorySlug: 'is-bul',
-    title: 'Senior Cloud & DevOps Mühendisi (AWS, Kubernetes, Terraform)',
+    title: 'Senior Cloud ve DevOps Mühendisi (AWS, Kubernetes, Terraform)',
     shortDescription: '6+ yıl deneyimli DevOps mühendisi; CI/CD pipeline, konteyner orkestrasyonu ve bulut maliyet optimizasyonu sunar.',
     longDescription: 'Yüksek erişilebilirlikli mikroservis mimarileri, multi-cloud stratejileri ve güvenlik otomasyonlarında kanıtlanmış başarıya sahip uzman mühendis tam zamanlı veya kontratlı roller aramaktadır.',
     city: 'İstanbul',
     district: 'Kadıköy',
-    industry: 'DevOps & Bulut Bilişim',
+    industry: 'DevOps ve Bulut Bilişim',
     remotePolicy: 'remote',
     imageUrl: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=700&q=80',
     customFields: {
-      candidateTitle: 'Kıdemli DevOps & Bulut Mimarı',
+      candidateTitle: 'Kıdemli DevOps ve Bulut Mimarı',
       expectedSalary: '115.000 TL / Ay',
       skills: 'AWS, Kubernetes, Docker, Terraform, GitHub Actions',
       contactName: 'Kıdemli DevOps Mühendisi',
@@ -598,7 +598,7 @@ export const CURATED_LISTING_TEMPLATES = [
   },
   {
     categorySlug: 'is-bul',
-    title: 'Kıdemli Mobil Uygulama Geliştirici (Flutter & iOS Swift)',
+    title: 'Kıdemli Mobil Uygulama Geliştirici (Flutter ve iOS Swift)',
     shortDescription: '10+ yayınlanmış mağaza uygulaması referanslı, temiz kod ve performans odaklı mobil yazılımcı.',
     longDescription: 'Fintech, e-ticaret ve sağlık alanında sıfırdan mobil uygulama geliştirme, native modül entegrasyonu ve App Store / Play Store optimizasyonu deneyimi.',
     city: 'Ankara',
@@ -620,11 +620,11 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Büyük veri setleri üzerinden kohort analizi, kullanıcı churn tahmini ve yönetim dashboardları oluşturma konusunda tecrübeli veri analisti.',
     city: 'İzmir',
     district: 'Bornova',
-    industry: 'Veri Analitiği & İş Zekası',
+    industry: 'Veri Analitiği ve İş Zekası',
     remotePolicy: 'remote',
     imageUrl: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=700&q=80',
     customFields: {
-      candidateTitle: 'Data Analyst & BI Specialist',
+      candidateTitle: 'Data Analyst ve BI Specialist',
       expectedSalary: '70.000 TL / Ay',
       skills: 'SQL, Python, Power BI, Tableau, Google Analytics 4',
       contactName: 'Veri Analisti',
@@ -637,11 +637,11 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Teknoloji girişimleri ve e-ticaret markaları için 0’dan topluluk oluşturma, video kurgu ve marka dili konumlandırması yapan yaratıcı içerik üreticisi.',
     city: 'İstanbul',
     district: 'Beşiktaş',
-    industry: 'Sosyal Medya & İçerik',
+    industry: 'Sosyal Medya ve İçerik',
     remotePolicy: 'remote',
     imageUrl: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=700&q=80',
     customFields: {
-      candidateTitle: 'Content & Social Media Strategist',
+      candidateTitle: 'Content ve Social Media Strategist',
       expectedSalary: '55.000 TL / Ay',
       skills: 'CapCut, Premiere Pro, SEO Copywriting, LinkedIn B2B',
       contactName: 'İçerik Stratejisti',
@@ -666,7 +666,7 @@ export const CURATED_LISTING_TEMPLATES = [
   },
 
   // =========================================================================
-  // 8. HİZMETLER & USTALAR (hizmetler) - 5 İlan
+  // 8. HİZMETLER ve USTALAR (hizmetler) - 5 İlan
   // =========================================================================
   {
     categorySlug: 'hizmetler',
@@ -675,11 +675,11 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: '22 yıllık şantiye ve mekan uygulama tecrübemizle; belediye yangın yönetmeliğine tam uyumlu paslanmaz çelik havalandırma, yangına dayanıklı alçıpan bölme duvar, dekoratif tavan ve su/elektrik kırım işlerini taahhütlü sözleşmeyle yapıyoruz.',
     city: 'İstanbul',
     district: 'Kadıköy',
-    industry: 'İnşaat, Tadilat & Dekorasyon',
+    industry: 'İnşaat, Tadilat ve Dekorasyon',
     remotePolicy: 'onsite',
     imageUrl: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80',
     customFields: {
-      businessName: 'Usta Mimarlık & Şantiye Ekibi',
+      businessName: 'Usta Mimarlık ve Şantiye Ekibi',
       servicePricing: 'm² Başına 3.200 TL’den Başlayan Çözümler',
       serviceScope: 'Alçıpan, Havalandırma, Zemin Epoksi, Seramik, Asma Tavan',
       contactName: 'Hasan Usta (Şantiye Şefi)',
@@ -687,16 +687,16 @@ export const CURATED_LISTING_TEMPLATES = [
   },
   {
     categorySlug: 'hizmetler',
-    title: '18 Yıllık Antep Usulü Ocakbaşı, Yaprak Döner & Taş Fırın Lahmacun Ustası',
+    title: '18 Yıllık Antep Usulü Ocakbaşı, Yaprak Döner ve Taş Fırın Lahmacun Ustası',
     shortDescription: 'Et terbiye, zırh kıyması, odun ateşinde taş fırın lahmacun ve özel marinasyonlu yaprak döner takma uzmanı başusta.',
     longDescription: 'Gaziantep mutfağı kökenli, kurumsal restoran zincirlerinde ve butik ocakbaşılarda 18 yıl mutfak şefliği yapmış; maliyet reçetesi (food cost) çıkarabilen, hijyen ve ustalık belgelerine tam sahip baş usta yeni açılacak veya kadro yenileyen işletmeler için hizmet vermektedir.',
     city: 'İstanbul',
     district: 'Fatih',
-    industry: 'Gastronomi & Mutfak Sanatları',
+    industry: 'Gastronomi ve Mutfak Sanatları',
     remotePolicy: 'onsite',
     imageUrl: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=80',
     customFields: {
-      businessName: 'Mehmet Usta Gastronomi & Danışmanlık',
+      businessName: 'Mehmet Usta Gastronomi ve Danışmanlık',
       servicePricing: '55.000 TL – 68.000 TL / Ay (veya Mutfak Kurulum Danışmanlığı)',
       serviceScope: 'Ocakbaşı, Zırh Kebabı, Yaprak Döner, Taş Fırın Pide/Lahmacun Reçetesi',
       contactName: 'Mehmet Usta',
@@ -704,12 +704,12 @@ export const CURATED_LISTING_TEMPLATES = [
   },
   {
     categorySlug: 'hizmetler',
-    title: 'Endüstriyel Elektrik Panosu, Trifaze Hat Çekimi & Akıllı Aydınlatma Ustası',
+    title: 'Endüstriyel Elektrik Panosu, Trifaze Hat Çekimi ve Akıllı Aydınlatma Ustası',
     shortDescription: 'İmalathane, kafe, fırın ve oto servisleri için yüksek akım elektrik panosu montajı, kompanzasyon ve jeneratör altyapısı.',
     longDescription: 'Yetkili Elektrik Teknisyeni ve Ustalık Belgesi sahibi ekibimizle; TEDAŞ/BEDAŞ proje onayına uygun trifaze sanayi hattı çekimi, kaçak akım rölesi ve yangın güvenlik panoları kurulumu yapılmaktadır. 7/24 arıza müdahale garantisi.',
     city: 'Ankara',
     district: 'Ostim',
-    industry: 'Elektrik & Otomasyon',
+    industry: 'Elektrik ve Otomasyon',
     remotePolicy: 'onsite',
     imageUrl: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -726,11 +726,11 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Kendi 450 m² marangoz atölyemizde meşe, ceviz ve masif ahşaptan özel kafe masaları, espresso bar tezgahları, ahşap tavan çıtaları ve mağaza sergileme vitrinleri üretiyoruz. 3D çizim ve montaj dahil teslim.',
     city: 'Bursa',
     district: 'Nilüfer',
-    industry: 'Mobilya, Ahşap & Marangozluk',
+    industry: 'Mobilya, Ahşap ve Marangozluk',
     remotePolicy: 'onsite',
     imageUrl: 'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=700&q=80',
     customFields: {
-      businessName: 'Sanat Ahşap & Marangoz Atölyesi',
+      businessName: 'Sanat Ahşap ve Marangoz Atölyesi',
       servicePricing: 'Özel İmalat Proje Fiyatlandırması',
       serviceScope: 'Bar Tezgahı, Masif Masa, Mağaza Rafı, Akustik Ahşap Kaplama',
       contactName: 'Mustafa Usta (Zanaatkar Marangoz)',
@@ -743,7 +743,7 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Bosch Car Service ve yetkili servis kökenli, 16 yıllık Alman/Japon grubu araç tecrübesi olan; TSE 13805 belgeli ekspertiz ve mekanik bakım atölyelerinde istihdam edilmek veya mekanik bakım departmanı kurmak için hazır başusta.',
     city: 'Antalya',
     district: 'Kepez',
-    industry: 'Otomotiv Sanayi & Ekspertiz',
+    industry: 'Otomotiv Sanayi ve Ekspertiz',
     remotePolicy: 'onsite',
     imageUrl: 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -764,7 +764,7 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'WhatsApp, Web ve Instagram DM kanallarına tam entegre, insan müdahalesine gerek kalmadan %82 müşteri sorununu anında çözen yeni nesil SaaS platformu.',
     city: 'İstanbul',
     district: 'Maslak',
-    industry: 'Yapay Zeka & Müşteri Hizmetleri',
+    industry: 'Yapay Zeka ve Müşteri Hizmetleri',
     remotePolicy: 'remote',
     imageUrl: 'https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -781,7 +781,7 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Shopify, Ticimax ve WooCommerce mağazaları için tek tıkla ürün fotoğraflarını analiz edip yüksek dönüşümlü satış metinleri üreten platform.',
     city: 'Ankara',
     district: 'Çankaya',
-    industry: 'E-Ticaret & Yapay Zeka',
+    industry: 'E-Ticaret ve Yapay Zeka',
     remotePolicy: 'remote',
     imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -797,7 +797,7 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Sosyal medya üreticileri ve pazarlama ekipleri için ses tanıma, animasyonlu altyazı ve b-roll ekleme işlemlerini otomatikleştiren yerli AI çözümü.',
     city: 'İstanbul',
     district: 'Kadıköy',
-    industry: 'Video & Medya Teknolojileri',
+    industry: 'Video ve Medya Teknolojileri',
     remotePolicy: 'remote',
     imageUrl: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -813,7 +813,7 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Türkçe konuşmaları %98 doğrulukla metne döken, toplantı özetini e-posta ile katılımcılara gönderen kurumsal verimlilik yazılımı.',
     city: 'İzmir',
     district: 'Konak',
-    industry: 'Verimlilik & Kurumsal AI',
+    industry: 'Verimlilik ve Kurumsal AI',
     remotePolicy: 'remote',
     imageUrl: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80',
     customFields: {
@@ -829,7 +829,7 @@ export const CURATED_LISTING_TEMPLATES = [
     longDescription: 'Yazılım ekipleri için kod kalitesini artıran, OWASP Top 10 açıklarını tarayan ve refactoring önerileri sunan AI DevOps çözümü.',
     city: 'Eskişehir',
     district: 'Tepebaşı',
-    industry: 'Yazılım & Developer Tools',
+    industry: 'Yazılım ve Developer Tools',
     remotePolicy: 'remote',
     imageUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=80',
     customFields: {

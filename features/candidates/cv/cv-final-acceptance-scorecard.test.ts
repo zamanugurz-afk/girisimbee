@@ -41,7 +41,7 @@ function createMockDocxBuffer(xmlContent: string): Buffer {
   return Buffer.concat([header, fileNameBuffer, compressedXml]);
 }
 
-describe('GİRİŞİMBEE — FINAL CV EXTRACTION ACCEPTANCE AUDIT & SCORECARD SUITE', () => {
+describe('GİRİŞİMBEE — FINAL CV EXTRACTION ACCEPTANCE AUDIT ve SCORECARD SUITE', () => {
   // Comprehensive field-level ground truth validation across representative real-world archetypes
   const auditCorpus = [
     {
@@ -283,11 +283,11 @@ describe('GİRİŞİMBEE — FINAL CV EXTRACTION ACCEPTANCE AUDIT & SCORECARD SU
         nameMatches++;
       }
 
-      // 2. City & District
+      // 2. City ve District
       if (formValues.city === tc.city) cityMatches++;
       if (formValues.residenceDistrict === tc.district) districtMatches++;
 
-      // 3. Role & Sector
+      // 3. Role ve Sector
       if (formValues.role && formValues.role !== 'Bilinmiyor') roleMatches++;
       if (formValues.sector === tc.sector || (tc.id === 'AUDIT_10' && (formValues.sector === 'Gıda / Restoran' || formValues.sector === 'Turizm / Otelcilik'))) {
         sectorMatches++;
@@ -295,7 +295,7 @@ describe('GİRİŞİMBEE — FINAL CV EXTRACTION ACCEPTANCE AUDIT & SCORECARD SU
         console.log(`[SECTOR MISMATCH in ${tc.id}] expected: "${tc.sector}", got: "${formValues.sector}"`);
       }
 
-      // 4. Companies & Experiences
+      // 4. Companies ve Experiences
       if (tc.companies.length === 0) {
         // Zero experience case (Fresh Grad)
         if (!formValues.experiences || formValues.experiences.length === 0) {
@@ -325,7 +325,7 @@ describe('GİRİŞİMBEE — FINAL CV EXTRACTION ACCEPTANCE AUDIT & SCORECARD SU
       // 5. Education
       if (formValues.educationLevel === tc.eduDegree) eduMatches++;
 
-      // 6. Skills & Tools
+      // 6. Skills ve Tools
       const profSkillsArr = typeof formValues.professionalSkills === 'string'
         ? formValues.professionalSkills.split(/[,\n]/).map((s) => s.trim())
         : (formValues.professionalSkillsList || []);
@@ -426,7 +426,7 @@ describe('GİRİŞİMBEE — FINAL CV EXTRACTION ACCEPTANCE AUDIT & SCORECARD SU
 
     const pdfBuffer = createMockPdfBuffer(pdfLines);
 
-    // Step 0: Upload & Parse
+    // Step 0: Upload ve Parse
     const draft = await cvService.processCvBuffer({
       buffer: pdfBuffer,
       fileName: 'gulfem_yilmaz_cv.pdf',
@@ -441,7 +441,7 @@ describe('GİRİŞİMBEE — FINAL CV EXTRACTION ACCEPTANCE AUDIT & SCORECARD SU
     expect(values.city).toBe('İstanbul');
     expect(values.residenceDistrict).toBe('Kadıköy');
 
-    // Step 2: Deneyimler & Eğitim Hydration
+    // Step 2: Deneyimler ve Eğitim Hydration
     expect(values.experiences?.length).toBe(2);
     expect(values.experiences?.[0].company).toBe('Trendyol Tech');
     expect(values.experiences?.[0].startYear).toBe(2021);
@@ -449,7 +449,7 @@ describe('GİRİŞİMBEE — FINAL CV EXTRACTION ACCEPTANCE AUDIT & SCORECARD SU
     expect(values.experiences?.[0].responsibilities).toContain('mikroservis');
     expect(values.educationLevel).toBe('Lisans');
 
-    // Step 3: Diller, Sertifikalar & Yetkinlikler
+    // Step 3: Diller, Sertifikalar ve Yetkinlikler
     expect(values.languages).toContain('İngilizce');
     expect(values.certificates).toContain('AWS Certified Solutions Architect');
     expect(values.tools).toContain('Docker');
@@ -468,7 +468,7 @@ describe('GİRİŞİMBEE — FINAL CV EXTRACTION ACCEPTANCE AUDIT & SCORECARD SU
     expect(previewData.residenceDistrict).toBe('Kadıköy');
     expect(previewData.experiences?.length).toBe(2);
 
-    // Step 5: Back-Navigation & User Editing (Simulating user changing city & role)
+    // Step 5: Back-Navigation ve User Editing (Simulating user changing city ve role)
     const modifiedValues: CareerProfileFormValues = {
       ...values,
       role: 'Kıdemli Bulut Mimarı',
@@ -489,7 +489,7 @@ describe('GİRİŞİMBEE — FINAL CV EXTRACTION ACCEPTANCE AUDIT & SCORECARD SU
     expect(modifiedPreview.experiences?.length).toBe(2);
   });
 
-  // 3. DOCX End-to-End Formatting & XML Table Parsing
+  // 3. DOCX End-to-End Formatting ve XML Table Parsing
   it('verifies DOCX table, bullet hierarchy and paragraph extraction with zero data loss', async () => {
     const docxXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">

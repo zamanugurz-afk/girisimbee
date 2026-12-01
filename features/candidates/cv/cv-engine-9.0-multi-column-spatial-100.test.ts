@@ -3,7 +3,7 @@ import { extractDeterministicCv } from './cv-deterministic-extractor';
 import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 import { buildCvEvidenceGraph } from './cv-evidence-graph';
 
-describe('CV Extraction Engine 9.0 — 100 Multi-Column & Spatial Reconstruction Suite', () => {
+describe('CV Extraction Engine 9.0 — 100 Multi-Column ve Spatial Reconstruction Suite', () => {
   it('[SPATIAL_1/100] Multi-Column Spatial Reconstruction: Zeynep Karaca (Kıdemli Frontend Mimarı)', () => {
     const cv = `
 ========================================

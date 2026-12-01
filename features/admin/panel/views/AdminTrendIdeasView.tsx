@@ -117,7 +117,7 @@ export function AdminTrendIdeasView() {
 
   return (
     <AdminPageShell
-      title="Aylık Trend & Yeni Nesil İş Fikirleri"
+      title="Aylık Trend ve Yeni Nesil İş Fikirleri"
       description="Her ayın 1'inde Avrupa ve dünya trend radarlarından toplanan, fizibilitesi yapılmış modelleri onaylayıp yayına alma merkezi."
       action={
         <div className="flex items-center gap-2.5">
@@ -140,7 +140,7 @@ export function AdminTrendIdeasView() {
             className="rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold shadow-sm shadow-amber-500/20"
           >
             <RefreshCw className={`mr-1.5 h-3.5 w-3.5 ${scanning ? 'animate-spin' : ''}`} />
-            {scanning ? 'Trendler Taranıyor…' : 'Dünya & Avrupa Trendlerini Tara'}
+            {scanning ? 'Trendler Taranıyor…' : 'Dünya ve Avrupa Trendlerini Tara'}
           </Button>
         </div>
       }
@@ -184,7 +184,7 @@ export function AdminTrendIdeasView() {
         />
         <AdminReportCard
           title="Taranan Coğrafyalar"
-          value="AB & Global"
+          value="AB ve Global"
           description="Almanya, İngiltere, Fransa, İskandinavya"
           icon={Globe}
         />
@@ -201,7 +201,7 @@ export function AdminTrendIdeasView() {
               : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800'
           }`}
         >
-          Taslak & Onay Bekleyen Modeller ({drafts.length})
+          Taslak ve Onay Bekleyen Modeller ({drafts.length})
         </button>
 
         <button
@@ -232,7 +232,7 @@ export function AdminTrendIdeasView() {
                 Şu an sırada bekleyen taslak fikir yok
               </p>
               <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1 mb-4">
-                Yeni fikirleri havuzdan çekmek için &quot;Dünya & Avrupa Trendlerini Tara&quot; butonuna tıklayabilirsiniz.
+                Yeni fikirleri havuzdan çekmek için &quot;Dünya ve Avrupa Trendlerini Tara&quot; butonuna tıklayabilirsiniz.
               </p>
               <Button size="sm" onClick={handleScanGlobal} disabled={scanning} className="rounded-xl">
                 Şimdi Tara

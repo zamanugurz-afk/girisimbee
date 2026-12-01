@@ -45,13 +45,13 @@ export async function getTrendEditionOverview(): Promise<TrendEditionInfo> {
       'Fransa (Paris)',
       'Hollanda (Amsterdam)',
       'Kuzey Avrupa (Kopenhag, Stokholm)',
-      'Kuzey Amerika (Körfez Bölgesi & New York)',
+      'Kuzey Amerika (Körfez Bölgesi ve New York)',
     ],
   };
 }
 
 /**
- * Global & Avrupa Trend Radarı:
+ * Global ve Avrupa Trend Radarı:
  * Her ay başında otomatik (Cron) veya admin panelinden tek tıkla tetiklenerek
  * Avrupa ve dünyada yükselen en yeni fizibilitesi yapılmış modelleri taslak havuzuna ekler.
  */
@@ -65,9 +65,9 @@ export async function scanAndEnqueueGlobalTrends(): Promise<{ added: number; tot
       monthEdition: 'Aralık 2026 Taslak',
       isFeaturedThisMonth: false,
       title: 'Ticari Alanlar İçin Gece Otonom Zemin Temizleme Filosu',
-      tagline: 'İsveç ve Norveç AVM & hastane modeli; insansız lidar robot filosuyla mesai dışı zemin sterilizasyon hizmeti.',
+      tagline: 'İsveç ve Norveç AVM ve hastane modeli; insansız lidar robot filosuyla mesai dışı zemin sterilizasyon hizmeti.',
       imageUrl: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
-      category: 'Akıllı Teknoloji & Enerji',
+      category: 'Akıllı Teknoloji ve Enerji',
       businessModelBadge: 'B2B Gece Hizmeti',
       capitalRange: '150.000 - 220.000 ₺',
       profitMarginBadge: '%68 Net Marj',
@@ -88,17 +88,17 @@ export async function scanAndEnqueueGlobalTrends(): Promise<{ added: number; tot
       setupProfile: {
         minimumSpaceM2: 20,
         requiredStaffCount: 1,
-        coreEquipments: ['2 Adet Endüstriyel Otonom Lidar Zemin Robotu', 'Hızlı Şarj & Deşarj İstasyonu', 'Servis Minibüsü'],
+        coreEquipments: ['2 Adet Endüstriyel Otonom Lidar Zemin Robotu', 'Hızlı Şarj ve Deşarj İstasyonu', 'Servis Minibüsü'],
       },
     },
     {
       id: 'kahve-posasi-biyomalzeme',
       monthEdition: 'Aralık 2026 Taslak',
       isFeaturedThisMonth: false,
-      title: 'Kafelerden Kahve Posası Toplama & Biyokompozit Ürün Üretimi',
+      title: 'Kafelerden Kahve Posası Toplama ve Biyokompozit Ürün Üretimi',
       tagline: 'Berlin ve Milano kafelerinde yükselen yeşil döngü; atık kahve posalarını koku emici briket ve saksıya dönüştürme.',
       imageUrl: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1200&q=80',
-      category: 'Lojistik & Yeşil Enerji',
+      category: 'Lojistik ve Yeşil Enerji',
       businessModelBadge: 'Sıfır Atık Üretim',
       capitalRange: '70.000 - 110.000 ₺',
       profitMarginBadge: '%74 Net Marj',
@@ -119,7 +119,7 @@ export async function scanAndEnqueueGlobalTrends(): Promise<{ added: number; tot
       setupProfile: {
         minimumSpaceM2: 25,
         requiredStaffCount: 1,
-        coreEquipments: ['Düşük Isılı Kurutma Fırını', 'Masaüstü Hidrolik Pres & Kalıp Seti', 'Elektrikli Kargo Bisikleti'],
+        coreEquipments: ['Düşük Isılı Kurutma Fırını', 'Masaüstü Hidrolik Pres ve Kalıp Seti', 'Elektrikli Kargo Bisikleti'],
       },
     },
   ];

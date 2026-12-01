@@ -460,7 +460,7 @@ export function AuthProvider({
             ownerId: ids.user(userId),
             name: input.companyData.name,
             slug: compSlug,
-            industry: input.companyData.industry || 'Hizmet & Ticaret',
+            industry: input.companyData.industry || 'Hizmet ve Ticaret',
             city: input.companyData.city || 'İstanbul',
             contactEmail: email,
             description: `${input.companyData.name} kurumsal iş yeri profili.`,

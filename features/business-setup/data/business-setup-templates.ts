@@ -20,44 +20,44 @@ export function calculateDynamicEquipmentQty(
 }
 
 export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
-  // ================= 1. FİNANS & HİZMET =================
+  // ================= 1. FİNANS ve HİZMET =================
   'sigorta-acentesi': {
     id: 'sigorta-acentesi',
     name: 'Sigorta Acentesi',
     emoji: '🛡️',
-    categoryGroup: 'Finans & Hizmet',
+    categoryGroup: 'Finans ve Hizmet',
     defaultM2: 45,
     fitoutCostPerM2: 2800,
     legalBasis: 'Sigorta Acenteleri Yönetmeliği Madde 9 (SEDDK 2026 Tebliği)',
     statutoryCapital: 4149275,
     mandatoryLegalItems: [
       { name: 'TOBB Sigorta Acenteleri Levha Kayıt Bedeli', cost: 85000, description: 'TOBB / SAİK resmi levha tescil harcı' },
-      { name: 'Limited Şirket Kuruluşu & Sicil Gazetesi İlanı', cost: 42000, description: 'Ticaret Sicil Gazetesi ilanı ve noter tasdikleri' },
+      { name: 'Limited Şirket Kuruluşu ve Sicil Gazetesi İlanı', cost: 42000, description: 'Ticaret Sicil Gazetesi ilanı ve noter tasdikleri' },
       { name: 'Mesleki Sorumluluk Sigortası (Yıllık Poliçe)', cost: 30000, description: 'SEDDK zorunlu mesleki teminat poliçesi' },
       { name: 'Belediye İşyeri Açma ve Çalışma Ruhsatı', cost: 14000, description: 'İlçe belediyesi ticari müessese harcı' },
-      { name: 'İtfaiye Yangın & Tahliye Uygunluk Raporu', cost: 6500, description: 'Yangın güvenliği onay belgesi' }
+      { name: 'İtfaiye Yangın ve Tahliye Uygunluk Raporu', cost: 6500, description: 'Yangın güvenliği onay belgesi' }
     ],
     equipments: [
-      { id: 'fire_ext', name: 'Yangın Söndürme Tüpü & İlk Yardım Seti (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100, regulatoryNote: 'Yangın Yönetmeliği Md. 99 (Her 100 m² için 1 adet 6kg tüp).' },
-      { id: 'archive_cab', name: 'Kilitli Ağır Hizmet Çelik Arşiv & Kıymetli Evrak Kasası', category: 'mandatory', unitCost: 16500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', regulatoryNote: 'SEDDK poliçe ve teminat evrakları güvenlik şartı.' },
-      { id: 'pc_setup', name: 'Çift Monitörlü Personel Masası & Acente İş İstasyonu', category: 'core_tech', unitCost: 34000, defaultQty: 2, minQty: 1, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 25, description: 'Masa, koltuk, çift monitörlü PC ve UPS içeren çalışma istasyonu.' },
-      { id: 'scanner_printer', name: 'Yüksek Hızlı Çok Fonksiyonlu Lazer Yazıcı & ADF Tarayıcı', category: 'core_tech', unitCost: 18500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
+      { id: 'fire_ext', name: 'Yangın Söndürme Tüpü ve İlk Yardım Seti (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100, regulatoryNote: 'Yangın Yönetmeliği Md. 99 (Her 100 m² için 1 adet 6kg tüp).' },
+      { id: 'archive_cab', name: 'Kilitli Ağır Hizmet Çelik Arşiv ve Kıymetli Evrak Kasası', category: 'mandatory', unitCost: 16500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', regulatoryNote: 'SEDDK poliçe ve teminat evrakları güvenlik şartı.' },
+      { id: 'pc_setup', name: 'Çift Monitörlü Personel Masası ve Acente İş İstasyonu', category: 'core_tech', unitCost: 34000, defaultQty: 2, minQty: 1, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 25, description: 'Masa, koltuk, çift monitörlü PC ve UPS içeren çalışma istasyonu.' },
+      { id: 'scanner_printer', name: 'Yüksek Hızlı Çok Fonksiyonlu Lazer Yazıcı ve ADF Tarayıcı', category: 'core_tech', unitCost: 18500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
       { id: 'cctv_kit', name: 'Gece Görüşlü NVR Güvenlik Kamera Kiti', category: 'core_tech', unitCost: 18000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 75, description: 'İşyeri güvenliği ve 30 günlük kayıt cihazı.' },
-      { id: 'cash_drawer', name: 'Kilitli Para Çekmecesi & Sahte Para Dedektörü', category: 'core_tech', unitCost: 6500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
-      { id: 'manager_desk', name: 'Yönetici & Acente Müdürü Makam Masası ve Koltuk Takımı', category: 'furniture', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Takım' },
+      { id: 'cash_drawer', name: 'Kilitli Para Çekmecesi ve Sahte Para Dedektörü', category: 'core_tech', unitCost: 6500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
+      { id: 'manager_desk', name: 'Yönetici ve Acente Müdürü Makam Masası ve Koltuk Takımı', category: 'furniture', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Takım' },
       { id: 'guest_lounge', name: 'Müşteri Karşılama ve Poliçe İnceleme Koltuk Grubu (İkili + 2 Berjer)', category: 'furniture', unitCost: 18500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 50, description: 'Müşteri ağırlama deri koltuk ve sehpa takımı.' },
-      { id: 'file_cabinet', name: 'Kilitli Personel Dosya & Klasör Dolapları', category: 'furniture', unitCost: 8500, defaultQty: 2, minQty: 0, isLocked: false, unitLabel: 'Ünite', scalesWithM2: true, m2Ratio: 30 },
+      { id: 'file_cabinet', name: 'Kilitli Personel Dosya ve Klasör Dolapları', category: 'furniture', unitCost: 8500, defaultQty: 2, minQty: 0, isLocked: false, unitLabel: 'Ünite', scalesWithM2: true, m2Ratio: 30 },
       { id: 'ac_unit', name: 'Inverter Split Klima (18.000 BTU A+++)', category: 'appliances', unitCost: 29500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 45 },
-      { id: 'coffee_tea', name: 'Otomatik Çay & Çekirdek Kahve İkram Makinesi', category: 'appliances', unitCost: 9500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
+      { id: 'coffee_tea', name: 'Otomatik Çay ve Çekirdek Kahve İkram Makinesi', category: 'appliances', unitCost: 9500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
       { id: 'water_dispenser', name: 'Arıtmalı Sıcak-Soğuk Su Sebili', category: 'appliances', unitCost: 6800, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
       { id: 'led_signboard', name: 'LED Işıklı Pleksi Kutu Harf Dış Cephe Tabelası', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
     ],
     initialInventoryCost: 12000,
     initialInventoryDescription: 'Poliçe basım kağıtları, kurumsal dosya, kaşe, matbu evrak ve ofis kırtasiye başlangıç paketi.',
-    softwareLicenseCost: { annual: 32000, monthlyMaintenance: 2400, name: 'Sigorta Acente Ekranları & Çoklu Teklif ERP Lisansı (Polisoft/Acente24)' },
+    softwareLicenseCost: { annual: 32000, monthlyMaintenance: 2400, name: 'Sigorta Acente Ekranları ve Çoklu Teklif ERP Lisansı (Polisoft/Acente24)' },
     recommendedStaff: [
       { role: 'Teknik Müdür (4 Yıl Lisans + SEGEM + 2 Yıl Deneyim)', count: 1, avgSalary: 65000, isMandatory: true, allowOwnerFulfillment: true },
-      { role: 'Teknik Personel & Satış Uzmanı (SEGEM)', count: 1, avgSalary: 38000, isMandatory: false }
+      { role: 'Teknik Personel ve Satış Uzmanı (SEGEM)', count: 1, avgSalary: 38000, isMandatory: false }
     ],
     breakEvenMetric: { label: 'Günlük Tanzim Edilen Poliçe Adedi', unitPrice: 3800, targetUnitsPerDay: 8, unitLabel: 'Poliçe / Gün' },
     revenueModel: {
@@ -80,41 +80,41 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'emlak-gayrimenkul': {
     id: 'emlak-gayrimenkul',
-    name: 'Emlak & Gayrimenkul Ofisi',
+    name: 'Emlak ve Gayrimenkul Ofisi',
     emoji: '🏢',
-    categoryGroup: 'Finans & Hizmet',
+    categoryGroup: 'Finans ve Hizmet',
     defaultM2: 50,
     fitoutCostPerM2: 3000,
     legalBasis: 'Ticaret Bakanlığı Taşınmaz Ticareti Yönetmeliği',
     statutoryCapital: 100000,
     mandatoryLegalItems: [
-      { name: 'Taşınmaz Ticareti Yetki Belgesi & Oda Tescili', cost: 28000, description: 'Ticaret İl Müdürlüğü yetkilendirme harçları' },
-      { name: 'Şirket Kuruluş & Vergi Levhası Onayları', cost: 20000, description: 'Ticaret sicil ilanları' },
+      { name: 'Taşınmaz Ticareti Yetki Belgesi ve Oda Tescili', cost: 28000, description: 'Ticaret İl Müdürlüğü yetkilendirme harçları' },
+      { name: 'Şirket Kuruluş ve Vergi Levhası Onayları', cost: 20000, description: 'Ticaret sicil ilanları' },
       { name: 'Belediye İşyeri Ruhsat Harcı', cost: 12000, description: 'Belediye açılış ruhsatı' }
     ],
     equipments: [
       { id: 'led_showcase', name: 'Işıklı Pleksi Cam İlan Vitrini Panoları (A4/A3 LED Askı Seti)', category: 'mandatory', unitCost: 28000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', regulatoryNote: 'Taşınmaz Ticareti Yönetmeliği vitrin standartları.' },
       { id: 'fire_ext', name: 'Yangın Söndürme Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100, regulatoryNote: 'Yangın Yönetmeliği Md. 99.' },
-      { id: 'meeting_table', name: 'Sözleşme & Müzakere Toplantı Masası Grubu (6 Kişilik)', category: 'furniture', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Takım' },
-      { id: 'consultant_desks', name: 'Danışman Çalışma Masası, Koltuk & PC İstasyonu', category: 'furniture', unitCost: 24000, defaultQty: 2, minQty: 1, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 25 },
-      { id: 'presentation_tv', name: '55 inç 4K Ultra HD Portföy & Proje Sunum Ekranı', category: 'core_tech', unitCost: 19500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
+      { id: 'meeting_table', name: 'Sözleşme ve Müzakere Toplantı Masası Grubu (6 Kişilik)', category: 'furniture', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Takım' },
+      { id: 'consultant_desks', name: 'Danışman Çalışma Masası, Koltuk ve PC İstasyonu', category: 'furniture', unitCost: 24000, defaultQty: 2, minQty: 1, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 25 },
+      { id: 'presentation_tv', name: '55 inç 4K Ultra HD Portföy ve Proje Sunum Ekranı', category: 'core_tech', unitCost: 19500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
       { id: 'guest_lounge', name: 'Müşteri Karşılama Lounge Koltuk Seti', category: 'furniture', unitCost: 16500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 50 },
       { id: 'safe_box', name: 'Çelik Para ve Tapu Evrak Kasası', category: 'core_tech', unitCost: 12000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
       { id: 'ac_unit', name: 'Inverter Split Klima (18.000 BTU)', category: 'appliances', unitCost: 29500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 45 },
-      { id: 'coffee_tea', name: 'Otomatik Çay & Kahve Makinesi & Su Sebili', category: 'appliances', unitCost: 12000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
-      { id: 'led_signboard', name: 'LED Dış Cephe Işıklı Tabela & Kurumsal Cam Giydirme', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
+      { id: 'coffee_tea', name: 'Otomatik Çay ve Kahve Makinesi ve Su Sebili', category: 'appliances', unitCost: 12000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
+      { id: 'led_signboard', name: 'LED Dış Cephe Işıklı Tabela ve Kurumsal Cam Giydirme', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
     ],
     initialInventoryCost: 8500,
     initialInventoryDescription: 'Sözleşme koçanları, yetki belgeleri, branda, afiş ve kurumsal kırtasiye seti.',
-    softwareLicenseCost: { annual: 24000, monthlyMaintenance: 1800, name: 'Emlak Portalları Entegre CRM & Sözleşme Yönetim Paketi' },
+    softwareLicenseCost: { annual: 24000, monthlyMaintenance: 1800, name: 'Emlak Portalları Entegre CRM ve Sözleşme Yönetim Paketi' },
     recommendedStaff: [
       { role: 'Sorumlu Emlak Danışmanı (Seviye 5 MYK)', count: 1, avgSalary: 50000, isMandatory: true, allowOwnerFulfillment: true },
       { role: 'Saha Satış Danışmanı', count: 1, avgSalary: 32000, isMandatory: false }
     ],
-    breakEvenMetric: { label: 'Aylık Kiralama & Satış İşlemi', unitPrice: 35000, targetUnitsPerDay: 0.25, unitLabel: 'İşlem / Ay' },
+    breakEvenMetric: { label: 'Aylık Kiralama ve Satış İşlemi', unitPrice: 35000, targetUnitsPerDay: 0.25, unitLabel: 'İşlem / Ay' },
     revenueModel: {
       periodType: 'monthly',
-      volumeLabel: 'Aylık Kiralama & Satış İşlem Sayısı',
+      volumeLabel: 'Aylık Kiralama ve Satış İşlem Sayısı',
       unitLabel: 'İşlem',
       priceLabel: 'İşlem Başına Ortalama Hizmet Bedeli',
       defaultVolume: 6,
@@ -131,32 +131,32 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'muhasebe-smmm': {
     id: 'muhasebe-smmm',
-    name: 'Mali Müşavirlik & SMMM Bürosu',
+    name: 'Mali Müşavirlik ve SMMM Bürosu',
     emoji: '📊',
-    categoryGroup: 'Finans & Hizmet',
+    categoryGroup: 'Finans ve Hizmet',
     defaultM2: 50,
     fitoutCostPerM2: 2800,
-    legalBasis: '3568 Sayılı SMMM Kanunu & TÜRMOB Yönetmelikleri',
+    legalBasis: '3568 Sayılı SMMM Kanunu ve TÜRMOB Yönetmelikleri',
     statutoryCapital: 50000,
     mandatoryLegalItems: [
-      { name: 'SMMM Oda Giriş Harcı & Büro Tescil Belgesi', cost: 48000, description: 'İl SMMM Odası kayıt harçları' },
+      { name: 'SMMM Oda Giriş Harcı ve Büro Tescil Belgesi', cost: 48000, description: 'İl SMMM Odası kayıt harçları' },
       { name: 'Şirket/Büro Kuruluş Masrafları', cost: 16000, description: 'Vergi levhası ve noter defter tasdikleri' }
     ],
     equipments: [
       { id: 'archive_system', name: 'Kilitli Çelik Mükellef Evrak Arşiv Dolapları', category: 'mandatory', unitCost: 22000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 35, regulatoryNote: 'TÜRMOB mükellef evrak gizliliği standardı.' },
       { id: 'fire_ext', name: 'Yangın Söndürme Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100 },
       { id: 'scanner', name: 'Yüksek Hızlı Çift Taraflı ADF Belge Tarayıcı (Günde 5000 Sayfa)', category: 'core_tech', unitCost: 22500, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
-      { id: 'pc_setup', name: 'Müşavir & Personel Çift Ekranlı Çalışma İstasyonu', category: 'core_tech', unitCost: 26000, defaultQty: 2, minQty: 1, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 25 },
-      { id: 'manager_desk', name: 'SMMM Yönetici Makam Masası & Deri Koltuk', category: 'furniture', unitCost: 24000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Takım' },
-      { id: 'guest_chairs', name: 'Mükellef Görüşme Koltukları & Sehpa Takımı', category: 'furniture', unitCost: 14000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 50 },
+      { id: 'pc_setup', name: 'Müşavir ve Personel Çift Ekranlı Çalışma İstasyonu', category: 'core_tech', unitCost: 26000, defaultQty: 2, minQty: 1, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 25 },
+      { id: 'manager_desk', name: 'SMMM Yönetici Makam Masası ve Deri Koltuk', category: 'furniture', unitCost: 24000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Takım' },
+      { id: 'guest_chairs', name: 'Mükellef Görüşme Koltukları ve Sehpa Takımı', category: 'furniture', unitCost: 14000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 50 },
       { id: 'ups', name: 'Kesintisiz Güç Kaynağı (Online 3 kVA UPS)', category: 'core_tech', unitCost: 16500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
       { id: 'ac_unit', name: 'Inverter Split Klima (18.000 BTU)', category: 'appliances', unitCost: 29500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 45 },
-      { id: 'tea_water', name: 'Çay Makinesi & Arıtmalı Su Sebili', category: 'appliances', unitCost: 9500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
+      { id: 'tea_water', name: 'Çay Makinesi ve Arıtmalı Su Sebili', category: 'appliances', unitCost: 9500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
       { id: 'signboard', name: 'Pirinç / Pleksi Kurumsal Dış Tabela', category: 'core_tech', unitCost: 18000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
     ],
     initialInventoryCost: 9500,
     initialInventoryDescription: 'e-İmza tokenları, arşivleme klasörleri, fatura basım kağıtları ve kırtasiye stoku.',
-    softwareLicenseCost: { annual: 36000, monthlyMaintenance: 2600, name: 'Bulut Müşavir Muhasebe Paketi & e-İmza Altyapısı (Luca/Zirve)' },
+    softwareLicenseCost: { annual: 36000, monthlyMaintenance: 2600, name: 'Bulut Müşavir Muhasebe Paketi ve e-İmza Altyapısı (Luca/Zirve)' },
     recommendedStaff: [
       { role: 'SMMM Mesul Müdür', count: 1, avgSalary: 70000, isMandatory: true, allowOwnerFulfillment: true },
       { role: 'Muhasebe Meslek Elemanı', count: 1, avgSalary: 36000, isMandatory: false }
@@ -181,32 +181,32 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'hukuk-burosu': {
     id: 'hukuk-burosu',
-    name: 'Hukuk & Avukatlık Bürosu',
+    name: 'Hukuk ve Avukatlık Bürosu',
     emoji: '⚖️',
-    categoryGroup: 'Finans & Hizmet',
+    categoryGroup: 'Finans ve Hizmet',
     defaultM2: 60,
     fitoutCostPerM2: 3400,
-    legalBasis: '1136 Sayılı Avukatlık Kanunu & TBB Yönetmelikleri',
+    legalBasis: '1136 Sayılı Avukatlık Kanunu ve TBB Yönetmelikleri',
     statutoryCapital: 50000,
     mandatoryLegalItems: [
-      { name: 'Baro Levha Tescil & Giriş Harçları', cost: 42000, description: 'İl Barosu büro açılış tescili' },
-      { name: 'Büro Vergi Açılış & Noter Giderleri', cost: 15000, description: 'Resmi tasdikler' }
+      { name: 'Baro Levha Tescil ve Giriş Harçları', cost: 42000, description: 'İl Barosu büro açılış tescili' },
+      { name: 'Büro Vergi Açılış ve Noter Giderleri', cost: 15000, description: 'Resmi tasdikler' }
     ],
     equipments: [
       { id: 'archive_steel', name: 'Dava Dosyaları Çelik Kilitli Arşivleme Dolap Sistemi', category: 'mandatory', unitCost: 19500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 35, regulatoryNote: 'Baro müvekkil dosya gizliliği şartı.' },
-      { id: 'fire_ext', name: 'Yangın Tüpü & İlk Yardım Seti', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 100 },
-      { id: 'lawyer_desk', name: 'Klasik Avukat Makam Masası & Hakiki Deri Yönetici Koltuğu', category: 'furniture', unitCost: 32000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Takım' },
-      { id: 'meeting_suite', name: '8 Kişilik Müvekkil Müzakere & Arabuluculuk Toplantı Masası', category: 'furniture', unitCost: 32000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Takım' },
+      { id: 'fire_ext', name: 'Yangın Tüpü ve İlk Yardım Seti', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 100 },
+      { id: 'lawyer_desk', name: 'Klasik Avukat Makam Masası ve Hakiki Deri Yönetici Koltuğu', category: 'furniture', unitCost: 32000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Takım' },
+      { id: 'meeting_suite', name: '8 Kişilik Müvekkil Müzakere ve Arabuluculuk Toplantı Masası', category: 'furniture', unitCost: 32000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Takım' },
       { id: 'library_cabinets', name: 'Ahşap Kütüphane Dolapları (Hukuk İçtihatları İçin)', category: 'furniture', unitCost: 18000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 40 },
       { id: 'pc_setup', name: 'UYAP Uyumlu e-İmza Terminalleri, PC ve Çalışma Masası', category: 'core_tech', unitCost: 28000, defaultQty: 2, minQty: 1, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 30 },
-      { id: 'guest_berjer', name: 'Misafir Deri Berjer Takımı & Sehpa', category: 'furniture', unitCost: 16000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 50 },
+      { id: 'guest_berjer', name: 'Misafir Deri Berjer Takımı ve Sehpa', category: 'furniture', unitCost: 16000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 50 },
       { id: 'ac_unit', name: 'Inverter Split Klima (18.000 BTU)', category: 'appliances', unitCost: 29500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 45 },
-      { id: 'coffee_machine', name: 'Çekirdek Kahve & Çay Makinesi & Su Sebili', category: 'appliances', unitCost: 12000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
+      { id: 'coffee_machine', name: 'Çekirdek Kahve ve Çay Makinesi ve Su Sebili', category: 'appliances', unitCost: 12000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
       { id: 'brass_sign', name: 'Pirinç Dış Büro Tabelası', category: 'core_tech', unitCost: 15000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
     ],
     initialInventoryCost: 11000,
     initialInventoryDescription: 'Dava dosyası gömlekleri, vekaletname evrakları, kurumsal antetli kağıt ve mühür.',
-    softwareLicenseCost: { annual: 18000, monthlyMaintenance: 1300, name: 'UYAP Entegre İcra/Dava & İçtihat Otomasyonu' },
+    softwareLicenseCost: { annual: 18000, monthlyMaintenance: 1300, name: 'UYAP Entegre İcra/Dava ve İçtihat Otomasyonu' },
     recommendedStaff: [
       { role: 'Ruhsatlı Avukat', count: 1, avgSalary: 65000, isMandatory: true, allowOwnerFulfillment: true },
       { role: 'Hukuk Katibi / Asistan', count: 1, avgSalary: 28000, isMandatory: false }
@@ -231,28 +231,28 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'yazilim-ajans': {
     id: 'yazilim-ajans',
-    name: 'Yazılım & Dijital Ajans',
+    name: 'Yazılım ve Dijital Ajans',
     emoji: '💻',
-    categoryGroup: 'Finans & Hizmet',
+    categoryGroup: 'Finans ve Hizmet',
     defaultM2: 70,
     fitoutCostPerM2: 3200,
     legalBasis: 'Türk Ticaret Kanunu (Şirket Kuruluş Esasları)',
     statutoryCapital: 50000,
     mandatoryLegalItems: [
-      { name: 'Şirket Kuruluşu & Marka Tescil Başvurusu', cost: 26000, description: 'Ticaret odası ve TÜRKPATENT başvurusu' }
+      { name: 'Şirket Kuruluşu ve Marka Tescil Başvurusu', cost: 26000, description: 'Ticaret odası ve TÜRKPATENT başvurusu' }
     ],
     equipments: [
       { id: 'fire_ext', name: 'Yangın Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100 },
-      { id: 'workstations', name: 'Ergonomik Yükseklik Ayarlı Geliştirici Masaları & Koltuk', category: 'furniture', unitCost: 18000, defaultQty: 4, minQty: 1, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 18 },
-      { id: 'network_server', name: 'Gigabit Yönetilebilir Switch & Firewall Ağ Kabini', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set' },
-      { id: 'meeting_screen', name: '65 inç 4K Ultra HD Proje & Sunum Ekranı + Cam Yazı Tahtası', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
-      { id: 'lounge_corner', name: 'Lounge Dinlenme Koltuk Takımı & Sehpa', category: 'furniture', unitCost: 18000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 60 },
-      { id: 'coffee_bar', name: 'İtalyan Çekirdek Kahve Makinesi & Arıtmalı Su Sebili', category: 'appliances', unitCost: 14000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
+      { id: 'workstations', name: 'Ergonomik Yükseklik Ayarlı Geliştirici Masaları ve Koltuk', category: 'furniture', unitCost: 18000, defaultQty: 4, minQty: 1, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 18 },
+      { id: 'network_server', name: 'Gigabit Yönetilebilir Switch ve Firewall Ağ Kabini', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set' },
+      { id: 'meeting_screen', name: '65 inç 4K Ultra HD Proje ve Sunum Ekranı + Cam Yazı Tahtası', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
+      { id: 'lounge_corner', name: 'Lounge Dinlenme Koltuk Takımı ve Sehpa', category: 'furniture', unitCost: 18000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 60 },
+      { id: 'coffee_bar', name: 'İtalyan Çekirdek Kahve Makinesi ve Arıtmalı Su Sebili', category: 'appliances', unitCost: 14000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
       { id: 'ac_unit', name: 'Inverter Split Klima (24.000 BTU)', category: 'appliances', unitCost: 34000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 45 }
     ],
     initialInventoryCost: 6000,
     initialInventoryDescription: 'Sunucu kabloları, test cihazları ve ofis sarf malzemeleri.',
-    softwareLicenseCost: { annual: 48000, monthlyMaintenance: 3800, name: 'Tasarım & Geliştirme Lisans Paketi (Adobe CC, Figma, Jira, AWS)' },
+    softwareLicenseCost: { annual: 48000, monthlyMaintenance: 3800, name: 'Tasarım ve Geliştirme Lisans Paketi (Adobe CC, Figma, Jira, AWS)' },
     recommendedStaff: [
       { role: 'Kıdemli Yazılım / Tasarım Uzmanı', count: 2, avgSalary: 75000, isMandatory: true }
     ],
@@ -277,7 +277,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   // ================= 2. YEME - İÇME =================
   'kafe-kahve': {
     id: 'kafe-kahve',
-    name: 'Kafe & 3. Nesil Kahveci',
+    name: 'Kafe ve 3. Nesil Kahveci',
     emoji: '☕',
     categoryGroup: 'Yeme - İçme',
     defaultM2: 70,
@@ -285,37 +285,37 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     legalBasis: '5996 Sayılı Veteriner Hizmetleri, Bitki Sağlığı, Gıda ve Yem Kanunu',
     statutoryCapital: 100000,
     mandatoryLegalItems: [
-      { name: 'Tarım İlçe İşletme Kayıt & Hijyen Onayı', cost: 18000, description: 'Gıda satış ve üretim izni' },
-      { name: 'İtfaiye Yangın & Baca Uygunluk Raporu', cost: 16000, description: 'Ruhsat denetimi' },
+      { name: 'Tarım İlçe İşletme Kayıt ve Hijyen Onayı', cost: 18000, description: 'Gıda satış ve üretim izni' },
+      { name: 'İtfaiye Yangın ve Baca Uygunluk Raporu', cost: 16000, description: 'Ruhsat denetimi' },
       { name: 'Belediye İşyeri Açma Ruhsatı', cost: 15000, description: 'İşyeri tescili' }
     ],
     equipments: [
-      { id: 'hood_system', name: 'Endüstriyel Karbon Filtreli Davlumbaz & Havalandırma', category: 'mandatory', unitCost: 58000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Sistem', regulatoryNote: 'İtfaiye ve belediye hijyen şartı.' },
-      { id: 'fire_ext', name: 'Yangın Söndürme Tüpleri & İlk Yardım Kiti', category: 'mandatory', unitCost: 4500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 100, regulatoryNote: 'Yangın Yönetmeliği Md. 99.' },
+      { id: 'hood_system', name: 'Endüstriyel Karbon Filtreli Davlumbaz ve Havalandırma', category: 'mandatory', unitCost: 58000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Sistem', regulatoryNote: 'İtfaiye ve belediye hijyen şartı.' },
+      { id: 'fire_ext', name: 'Yangın Söndürme Tüpleri ve İlk Yardım Kiti', category: 'mandatory', unitCost: 4500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 100, regulatoryNote: 'Yangın Yönetmeliği Md. 99.' },
       { id: 'espresso_machine', name: '2 Gruplu Profesyonel Espresso Makinesi (İtalyan)', category: 'machinery', unitCost: 135000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
-      { id: 'grinders', name: 'On-Demand Otomatik Espresso & Filtre Değirmenleri (2 Adet)', category: 'machinery', unitCost: 36000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'grinders', name: 'On-Demand Otomatik Espresso ve Filtre Değirmenleri (2 Adet)', category: 'machinery', unitCost: 36000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'ice_maker', name: 'Sanayi Tipi Paslanmaz Çelik Buz Makinesi (Günde 40kg)', category: 'appliances', unitCost: 38000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
-      { id: 'cake_cooler', name: 'Camlı Soğutmalı Pasta & Tatlı Teşhir Dolabı', category: 'appliances', unitCost: 45000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
-      { id: 'bar_fridge', name: 'Tezgah Altı Şişe & Meşrubat Soğutucu Dolap', category: 'appliances', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
+      { id: 'cake_cooler', name: 'Camlı Soğutmalı Pasta ve Tatlı Teşhir Dolabı', category: 'appliances', unitCost: 45000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
+      { id: 'bar_fridge', name: 'Tezgah Altı Şişe ve Meşrubat Soğutucu Dolap', category: 'appliances', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
       { id: 'water_filter', name: 'Ters Ozmoz Endüstriyel Su Arıtma Sistemi (Mineral Ayarlı)', category: 'appliances', unitCost: 22000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
       { id: 'dish_washer', name: 'Sanayi Tipi 2 Dakikalık Hızlı Bulaşık Makinesi', category: 'appliances', unitCost: 34000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
-      { id: 'cafe_furniture', name: '4 Kişilik Masif Ahşap & Metal Kafe Masa-Sandalye Takımları', category: 'furniture', unitCost: 9500, defaultQty: 8, minQty: 2, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 8 },
-      { id: 'pos_cash', name: 'Restoran Bulut Dokunmatik POS, Para Çekmecesi & Barkod Okuyucu', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'cafe_furniture', name: '4 Kişilik Masif Ahşap ve Metal Kafe Masa-Sandalye Takımları', category: 'furniture', unitCost: 9500, defaultQty: 8, minQty: 2, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 8 },
+      { id: 'pos_cash', name: 'Restoran Bulut Dokunmatik POS, Para Çekmecesi ve Barkod Okuyucu', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'sound_system', name: 'Tavan Tipi Homojen Ambiyans Müzik Ses Sistemi', category: 'core_tech', unitCost: 14000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
       { id: 'ac_unit', name: 'Salon Tipi Ticari Inverter Klima (24.000 BTU)', category: 'appliances', unitCost: 38000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 50 },
-      { id: 'led_signboard', name: 'Dış Cephe Işıklı Kutu Harf Tabela & Tente Gölgelendirme', category: 'core_tech', unitCost: 32000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' }
+      { id: 'led_signboard', name: 'Dış Cephe Işıklı Kutu Harf Tabela ve Tente Gölgelendirme', category: 'core_tech', unitCost: 32000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' }
     ],
     initialInventoryCost: 75000,
     initialInventoryDescription: 'Nitelikli çekirdek kahveler, bitkisel/özel sütler, şuruplar, karton bardaklar, pasta ve tatlı ilk hammadde stoku.',
-    softwareLicenseCost: { annual: 18000, monthlyMaintenance: 1400, name: 'Restoran Bulut POS & QR Menü Adisyon Otomasyonu' },
+    softwareLicenseCost: { annual: 18000, monthlyMaintenance: 1400, name: 'Restoran Bulut POS ve QR Menü Adisyon Otomasyonu' },
     recommendedStaff: [
       { role: 'Barista / Mutfak Sorumlusu', count: 2, avgSalary: 35000, isMandatory: true, allowOwnerFulfillment: true },
       { role: 'Servis Personeli', count: 1, avgSalary: 26000, isMandatory: false }
     ],
-    breakEvenMetric: { label: 'Günlük Kahve & Tatlı Siparişi', unitPrice: 220, targetUnitsPerDay: 70, unitLabel: 'Sipariş / Gün' },
+    breakEvenMetric: { label: 'Günlük Kahve ve Tatlı Siparişi', unitPrice: 220, targetUnitsPerDay: 70, unitLabel: 'Sipariş / Gün' },
     revenueModel: {
       periodType: 'daily',
-      volumeLabel: 'Günlük Kahve & Tatlı Müşterisi',
+      volumeLabel: 'Günlük Kahve ve Tatlı Müşterisi',
       unitLabel: 'Müşteri',
       priceLabel: 'Ortalama Kişi Başı Adisyon Tutarı',
       defaultVolume: 90,
@@ -333,45 +333,45 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'restoran-lokanta': {
     id: 'restoran-lokanta',
-    name: 'Restoran & Lokanta',
+    name: 'Restoran ve Lokanta',
     emoji: '🍽️',
     categoryGroup: 'Yeme - İçme',
     defaultM2: 120,
     fitoutCostPerM2: 5800,
-    legalBasis: 'Gıda Hijyen Yönetmeliği & İtfaiye Yangın Proje Esasları',
+    legalBasis: 'Gıda Hijyen Yönetmeliği ve İtfaiye Yangın Proje Esasları',
     statutoryCapital: 150000,
     mandatoryLegalItems: [
-      { name: 'Sulu Filtreli Baca & Çatı Çıkış Onayı', cost: 48000, description: 'Belediye çevre müdürlüğü baca projesi' },
-      { name: 'Gıda Sicil & İşyeri Açma Harcı', cost: 24000, description: 'Ruhsatlandırma' },
+      { name: 'Sulu Filtreli Baca ve Çatı Çıkış Onayı', cost: 48000, description: 'Belediye çevre müdürlüğü baca projesi' },
+      { name: 'Gıda Sicil ve İşyeri Açma Harcı', cost: 24000, description: 'Ruhsatlandırma' },
       { name: 'Yangın Söndürme Tesisat Projesi', cost: 18000, description: 'İtfaiye onay harçları' }
     ],
     equipments: [
-      { id: 'water_hood', name: 'Sulu Sistem Endüstriyel Davlumbaz & Karbon Filtre', category: 'mandatory', unitCost: 98000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Sistem', regulatoryNote: 'İtfaiye ve çevre duman tahliye şartı.' },
+      { id: 'water_hood', name: 'Sulu Sistem Endüstriyel Davlumbaz ve Karbon Filtre', category: 'mandatory', unitCost: 98000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Sistem', regulatoryNote: 'İtfaiye ve çevre duman tahliye şartı.' },
       { id: 'hood_fire', name: 'Davlumbaz İçi Otomatik Yangın Söndürme Nozul Kiti', category: 'mandatory', unitCost: 32000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Sistem' },
-      { id: 'fire_ext', name: 'Yangın Söndürme Tüpleri & İlk Yardım Kiti', category: 'mandatory', unitCost: 4500, defaultQty: 2, minQty: 1, isLocked: true, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 100 },
-      { id: 'cooker_4', name: '4 Gözlü Sanayi Tipi Kuzine & Gazlı Döküm Ocaklar', category: 'machinery', unitCost: 72000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'fire_ext', name: 'Yangın Söndürme Tüpleri ve İlk Yardım Kiti', category: 'mandatory', unitCost: 4500, defaultQty: 2, minQty: 1, isLocked: true, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 100 },
+      { id: 'cooker_4', name: '4 Gözlü Sanayi Tipi Kuzine ve Gazlı Döküm Ocaklar', category: 'machinery', unitCost: 72000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'deep_fryer', name: 'Endüstriyel Çift Sepetli Fritöz (2x10L)', category: 'machinery', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
       { id: 'deep_freeze', name: 'Sanayi Tipi Çift Kapılı Paslanmaz Dik Soğutucu ve Dondurucu', category: 'appliances', unitCost: 65000, defaultQty: 2, minQty: 1, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 80 },
-      { id: 'prep_tables', name: 'Paslanmaz Çelik Hazırlık Tezgahları & Evyeler (3 Adet)', category: 'furniture', unitCost: 38000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'prep_tables', name: 'Paslanmaz Çelik Hazırlık Tezgahları ve Evyeler (3 Adet)', category: 'furniture', unitCost: 38000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'dish_guillotine', name: 'Giyotin Tip Sanayi Bulaşık Makinesi', category: 'appliances', unitCost: 48000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
       { id: 'tableware_set', name: 'Porselen Tabak, Çatal-Bıçak, Bardak ve Servis Ekipmanları Seti', category: 'furniture', unitCost: 38000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Full Set', scalesWithM2: true, m2Ratio: 100 },
       { id: 'dining_tables', name: '4 Kişilik Restoran Masaları ve Konforlu Döşemeli Sandalyeler', category: 'furniture', unitCost: 12000, defaultQty: 14, minQty: 4, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 8 },
-      { id: 'kds_pos', name: 'Mutfak KDS Ekranı, Garson El Terminalleri & Ana POS Kasası', category: 'core_tech', unitCost: 36000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
-      { id: 'safe_box', name: 'Kilitli Çelik Kasa & Sahte Para Dedektörü', category: 'core_tech', unitCost: 12000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
+      { id: 'kds_pos', name: 'Mutfak KDS Ekranı, Garson El Terminalleri ve Ana POS Kasası', category: 'core_tech', unitCost: 36000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'safe_box', name: 'Kilitli Çelik Kasa ve Sahte Para Dedektörü', category: 'core_tech', unitCost: 12000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
       { id: 'ac_salon', name: 'Salon Tipi Güçlü Inverter Klima (28.000 BTU)', category: 'appliances', unitCost: 44000, defaultQty: 2, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 60 },
-      { id: 'led_facade', name: 'Dış Cephe LED Işıklı Tabela & Karşılama Bankosu', category: 'core_tech', unitCost: 34000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' }
+      { id: 'led_facade', name: 'Dış Cephe LED Işıklı Tabela ve Karşılama Bankosu', category: 'core_tech', unitCost: 34000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' }
     ],
     initialInventoryCost: 135000,
     initialInventoryDescription: 'Karkas et, sıvı yağ, bakliyat, un, sebze, baharat, meşrubat ve paket servis ambalaj stoku.',
-    softwareLicenseCost: { annual: 26000, monthlyMaintenance: 2100, name: 'Mutfak KDS Ekranı & Garson El Terminali Restoran ERP' },
+    softwareLicenseCost: { annual: 26000, monthlyMaintenance: 2100, name: 'Mutfak KDS Ekranı ve Garson El Terminali Restoran ERP' },
     recommendedStaff: [
       { role: 'Mutfak Şefi / Aşçı', count: 1, avgSalary: 55000, isMandatory: true, allowOwnerFulfillment: true },
-      { role: 'Aşçı Yardımcısı & Bulaşıkçı', count: 2, avgSalary: 28000, isMandatory: true }
+      { role: 'Aşçı Yardımcısı ve Bulaşıkçı', count: 2, avgSalary: 28000, isMandatory: true }
     ],
     breakEvenMetric: { label: 'Günlük Ana Yemek Porsiyonu', unitPrice: 380, targetUnitsPerDay: 60, unitLabel: 'Porsiyon / Gün' },
     revenueModel: {
       periodType: 'daily',
-      volumeLabel: 'Günlük Ana Yemek & Adisyon Sayısı',
+      volumeLabel: 'Günlük Ana Yemek ve Adisyon Sayısı',
       unitLabel: 'Müşteri',
       priceLabel: 'Ortalama Kişi Başı Hesap Tutarı',
       defaultVolume: 85,
@@ -389,7 +389,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'donerci-kebapci': {
     id: 'donerci-kebapci',
-    name: 'Dönerci & Fast-Food Kebap',
+    name: 'Dönerci ve Fast-Food Kebap',
     emoji: '🥙',
     categoryGroup: 'Yeme - İçme',
     defaultM2: 85,
@@ -398,31 +398,31 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     statutoryCapital: 100000,
     mandatoryLegalItems: [
       { name: 'Müstakil Baca Çatı Tahliye Uygunluğu', cost: 42000, description: 'Duman tahliye proje izni' },
-      { name: 'Belediye Ruhsat & Hijyen Harçları', cost: 20000, description: 'İşyeri ruhsatı' }
+      { name: 'Belediye Ruhsat ve Hijyen Harçları', cost: 20000, description: 'İşyeri ruhsatı' }
     ],
     equipments: [
-      { id: 'hood_system', name: 'Sulu Filtreli Davlumbaz & Çatı Tahliye Bacası', category: 'mandatory', unitCost: 65000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Sistem' },
+      { id: 'hood_system', name: 'Sulu Filtreli Davlumbaz ve Çatı Tahliye Bacası', category: 'mandatory', unitCost: 65000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Sistem' },
       { id: 'fire_ext', name: 'Yangın Söndürme Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100 },
-      { id: 'doner_burner', name: '4 Radyanlı Motorlu Gazlı Döner Ocağı & Otomatik Bıçak/Robot', category: 'machinery', unitCost: 54000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
-      { id: 'fryer_toast', name: 'Sanayi Tipi Çiftli Fritöz & Döküm Tost Makinesi', category: 'machinery', unitCost: 26000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
+      { id: 'doner_burner', name: '4 Radyanlı Motorlu Gazlı Döner Ocağı ve Otomatik Bıçak/Robot', category: 'machinery', unitCost: 54000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'fryer_toast', name: 'Sanayi Tipi Çiftli Fritöz ve Döküm Tost Makinesi', category: 'machinery', unitCost: 26000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
       { id: 'salad_bar', name: 'Soğutmalı Salata Barı ve Meze Tezgahı', category: 'appliances', unitCost: 36000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
-      { id: 'beverage_cooler', name: 'Dik Camlı Meşrubat & Ayran Soğutma Dolabı', category: 'appliances', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
-      { id: 'tables_set', name: 'Dönerci Masa & Sandalye Takımları (4 Kişilik)', category: 'furniture', unitCost: 8500, defaultQty: 9, minQty: 2, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 9 },
-      { id: 'pos_cash', name: 'Dokunmatik Paket Servis POS Terminali & Para Çekmecesi', category: 'core_tech', unitCost: 22000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'beverage_cooler', name: 'Dik Camlı Meşrubat ve Ayran Soğutma Dolabı', category: 'appliances', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
+      { id: 'tables_set', name: 'Dönerci Masa ve Sandalye Takımları (4 Kişilik)', category: 'furniture', unitCost: 8500, defaultQty: 9, minQty: 2, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 9 },
+      { id: 'pos_cash', name: 'Dokunmatik Paket Servis POS Terminali ve Para Çekmecesi', category: 'core_tech', unitCost: 22000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'ac_unit', name: 'Inverter Split Klima (24.000 BTU)', category: 'appliances', unitCost: 34000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 50 },
-      { id: 'led_signboard', name: 'Dış LED Işıklı Tabela & Karşılama Teşhiri', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
+      { id: 'led_signboard', name: 'Dış LED Işıklı Tabela ve Karşılama Teşhiri', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
     ],
     initialInventoryCost: 95000,
     initialInventoryDescription: 'Yaprak et/tavuk döner takımı, lavaş, ekmek, patates, soslar ve ambalaj malzemeleri.',
-    softwareLicenseCost: { annual: 16000, monthlyMaintenance: 1200, name: 'Paket Servis & Hızlı Sipariş POS Otomasyonu' },
+    softwareLicenseCost: { annual: 16000, monthlyMaintenance: 1200, name: 'Paket Servis ve Hızlı Sipariş POS Otomasyonu' },
     recommendedStaff: [
       { role: 'Döner Ustası', count: 1, avgSalary: 52000, isMandatory: true, allowOwnerFulfillment: true },
       { role: 'Paket / Kurye Personeli', count: 2, avgSalary: 28000, isMandatory: false }
     ],
-    breakEvenMetric: { label: 'Günlük Döner & Dürüm Porsiyonu', unitPrice: 260, targetUnitsPerDay: 75, unitLabel: 'Dürüm / Gün' },
+    breakEvenMetric: { label: 'Günlük Döner ve Dürüm Porsiyonu', unitPrice: 260, targetUnitsPerDay: 75, unitLabel: 'Dürüm / Gün' },
     revenueModel: {
       periodType: 'daily',
-      volumeLabel: 'Günlük Döner & Dürüm Porsiyonu',
+      volumeLabel: 'Günlük Döner ve Dürüm Porsiyonu',
       unitLabel: 'Porsiyon',
       priceLabel: 'Ortalama Dürüm / Menü Tutarı',
       defaultVolume: 120,
@@ -440,7 +440,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'cigkofte-subesi': {
     id: 'cigkofte-subesi',
-    name: 'Çiğköfte & Hızlı Dürüm Şubesi',
+    name: 'Çiğköfte ve Hızlı Dürüm Şubesi',
     emoji: '🌯',
     categoryGroup: 'Yeme - İçme',
     defaultM2: 35,
@@ -448,29 +448,29 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     legalBasis: 'Belediye 3. Sınıf Gayrisıhhi Müessese Yönetmeliği',
     statutoryCapital: 50000,
     mandatoryLegalItems: [
-      { name: 'Gıda Satış Sicil & Belediye Harçları', cost: 14000, description: 'İşletme tescil onayı' }
+      { name: 'Gıda Satış Sicil ve Belediye Harçları', cost: 14000, description: 'İşletme tescil onayı' }
     ],
     equipments: [
-      { id: 'fire_ext', name: 'Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Kiti', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100, regulatoryNote: 'Yangın Yönetmeliği Md. 99.' },
-      { id: 'cigkofte_counter', name: 'Camlı, LED Işıklı & Statik Soğutmalı Çiğköfte Sunum Tezgahı', category: 'appliances', unitCost: 38000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
-      { id: 'drink_cooler', name: 'Dik Camlı Meşrubat & Ayran Soğutma Dolabı', category: 'appliances', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
-      { id: 'tables_chairs', name: '4 Kişilik Kompakt Çiğköfte Masa & Sandalye Takımları', category: 'furniture', unitCost: 7500, defaultQty: 4, minQty: 1, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 8 },
-      { id: 'pos_cash', name: 'Dokunmatik Hızlı Satış POS Terminali & Kilitli Para Çekmecesi', category: 'core_tech', unitCost: 19500, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'fire_ext', name: 'Yangın Söndürme Tüpü (6kg ABC) ve İlk Yardım Kiti', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100, regulatoryNote: 'Yangın Yönetmeliği Md. 99.' },
+      { id: 'cigkofte_counter', name: 'Camlı, LED Işıklı ve Statik Soğutmalı Çiğköfte Sunum Tezgahı', category: 'appliances', unitCost: 38000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
+      { id: 'drink_cooler', name: 'Dik Camlı Meşrubat ve Ayran Soğutma Dolabı', category: 'appliances', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
+      { id: 'tables_chairs', name: '4 Kişilik Kompakt Çiğköfte Masa ve Sandalye Takımları', category: 'furniture', unitCost: 7500, defaultQty: 4, minQty: 1, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 8 },
+      { id: 'pos_cash', name: 'Dokunmatik Hızlı Satış POS Terminali ve Kilitli Para Çekmecesi', category: 'core_tech', unitCost: 19500, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'tea_samovar', name: 'Endüstriyel Çay Otomatı / Semaver', category: 'appliances', unitCost: 6500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
       { id: 'ac_unit', name: 'Inverter Split Klima (12.000 BTU)', category: 'appliances', unitCost: 24000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 40 },
       { id: 'cctv_kit', name: '4 Kameralı Gece Görüşlü Güvenlik Sistemi', category: 'core_tech', unitCost: 16000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
-      { id: 'led_signboard', name: 'Dış Cephe LED Işıklı Çiğköfte Tabelası & Cam Giydirme', category: 'core_tech', unitCost: 24000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
+      { id: 'led_signboard', name: 'Dış Cephe LED Işıklı Çiğköfte Tabelası ve Cam Giydirme', category: 'core_tech', unitCost: 24000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
     ],
     initialInventoryCost: 40000,
     initialInventoryDescription: 'İlk çiğköfte partisi, lavaşlar, yeşillikler, nar ekşisi, soslar ve servis ambalajları.',
-    softwareLicenseCost: { annual: 9500, monthlyMaintenance: 750, name: 'Hızlı Paketleme & Barkodlu POS Terminali' },
+    softwareLicenseCost: { annual: 9500, monthlyMaintenance: 750, name: 'Hızlı Paketleme ve Barkodlu POS Terminali' },
     recommendedStaff: [
       { role: 'Usta / Dürüm Hazırlama Personeli', count: 1, avgSalary: 32000, isMandatory: true, allowOwnerFulfillment: true }
     ],
     breakEvenMetric: { label: 'Günlük Porsiyon / Dürüm Satışı', unitPrice: 140, targetUnitsPerDay: 60, unitLabel: 'Dürüm / Gün' },
     revenueModel: {
       periodType: 'daily',
-      volumeLabel: 'Günlük Dürüm & Paket Siparişi',
+      volumeLabel: 'Günlük Dürüm ve Paket Siparişi',
       unitLabel: 'Sipariş',
       priceLabel: 'Ortalama Dürüm / Sipariş Tutarı',
       defaultVolume: 95,
@@ -488,36 +488,36 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'firin-unlu-mamuller': {
     id: 'firin-unlu-mamuller',
-    name: 'Fırın & Unlu Mamüller',
+    name: 'Fırın ve Unlu Mamüller',
     emoji: '🥖',
     categoryGroup: 'Yeme - İçme',
     defaultM2: 110,
     fitoutCostPerM2: 5500,
-    legalBasis: 'Sanayi Kapasite Raporu & Ekmek Üretim Tebliği',
+    legalBasis: 'Sanayi Kapasite Raporu ve Ekmek Üretim Tebliği',
     statutoryCapital: 200000,
     mandatoryLegalItems: [
-      { name: 'Kapasite Raporu & Sanayi Elektriği Proje İzni', cost: 45000, description: 'Sanayi İl Müdürlüğü tescili' },
+      { name: 'Kapasite Raporu ve Sanayi Elektriği Proje İzni', cost: 45000, description: 'Sanayi İl Müdürlüğü tescili' },
       { name: 'Gıda Üretim İzin Harçları', cost: 26000, description: 'Tarım Bakanlığı kayıt' }
     ],
     equipments: [
       { id: 'fire_ext', name: 'Yangın Söndürme Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 2, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100 },
-      { id: 'deck_oven', name: 'Katlı Taş Tabanlı / Döner Arabalı Ekmek & Pasta Fırını', category: 'machinery', unitCost: 195000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
-      { id: 'spiral_mixer', name: '50kg Spiral Hamur Yoğurma Kazanı & Yuvarlama Makinesi', category: 'machinery', unitCost: 65000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
-      { id: 'heated_counter', name: 'Isıtmalı Camlı Börek, Poğaça & Simit Teşhir Tezgahları', category: 'furniture', unitCost: 48000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
-      { id: 'cake_cooler', name: 'Soğutmalı Yaş Pasta & Sütlü Tatlı Teşhir Dolabı', category: 'appliances', unitCost: 45000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
-      { id: 'bread_slicer', name: 'Ekmek Dilimleme Makinesi & Terazi Entegre Hızlı POS', category: 'machinery', unitCost: 32000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
-      { id: 'tea_service', name: 'Çay/Kahve İkram Tezgahı & Oturma Masaları', category: 'furniture', unitCost: 22000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 40 },
+      { id: 'deck_oven', name: 'Katlı Taş Tabanlı / Döner Arabalı Ekmek ve Pasta Fırını', category: 'machinery', unitCost: 195000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
+      { id: 'spiral_mixer', name: '50kg Spiral Hamur Yoğurma Kazanı ve Yuvarlama Makinesi', category: 'machinery', unitCost: 65000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
+      { id: 'heated_counter', name: 'Isıtmalı Camlı Börek, Poğaça ve Simit Teşhir Tezgahları', category: 'furniture', unitCost: 48000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
+      { id: 'cake_cooler', name: 'Soğutmalı Yaş Pasta ve Sütlü Tatlı Teşhir Dolabı', category: 'appliances', unitCost: 45000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
+      { id: 'bread_slicer', name: 'Ekmek Dilimleme Makinesi ve Terazi Entegre Hızlı POS', category: 'machinery', unitCost: 32000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'tea_service', name: 'Çay/Kahve İkram Tezgahı ve Oturma Masaları', category: 'furniture', unitCost: 22000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 40 },
       { id: 'ac_unit', name: 'Inverter Split Klima (24.000 BTU)', category: 'appliances', unitCost: 34000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 50 },
-      { id: 'led_signboard', name: 'Dış Cephe Işıklı Tabela & Aydınlatma Spotları', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' }
+      { id: 'led_signboard', name: 'Dış Cephe Işıklı Tabela ve Aydınlatma Spotları', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' }
     ],
     initialInventoryCost: 110000,
     initialInventoryDescription: 'Un çuvalları, maya, susam, yağ, şeker, peynir, kıyma ve fırın ambalaj stoku.',
-    softwareLicenseCost: { annual: 14000, monthlyMaintenance: 1100, name: 'Terazi Entegre Hızlı Kasa & Üretim Takip Yazılımı' },
+    softwareLicenseCost: { annual: 14000, monthlyMaintenance: 1100, name: 'Terazi Entegre Hızlı Kasa ve Üretim Takip Yazılımı' },
     recommendedStaff: [
-      { role: 'Fırın & Hamurkar Ustası', count: 1, avgSalary: 58000, isMandatory: true, allowOwnerFulfillment: true },
+      { role: 'Fırın ve Hamurkar Ustası', count: 1, avgSalary: 58000, isMandatory: true, allowOwnerFulfillment: true },
       { role: 'Satış / Kasa Elemanı', count: 2, avgSalary: 26000, isMandatory: false }
     ],
-    breakEvenMetric: { label: 'Günlük Ekmek & Unlu Mamul Satışı', unitPrice: 65, targetUnitsPerDay: 380, unitLabel: 'Fiş / Gün' },
+    breakEvenMetric: { label: 'Günlük Ekmek ve Unlu Mamul Satışı', unitPrice: 65, targetUnitsPerDay: 380, unitLabel: 'Fiş / Gün' },
     revenueModel: {
       periodType: 'daily',
       volumeLabel: 'Günlük Müşteri / Fiş Sayısı',
@@ -538,47 +538,47 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'waffle-cikolata': {
     id: 'waffle-cikolata',
-    name: 'Waffle & Butik Tatlıcı',
+    name: 'Waffle ve Butik Tatlıcı',
     emoji: '🧇',
     categoryGroup: 'Yeme - İçme',
     defaultM2: 45,
     fitoutCostPerM2: 4200,
-    legalBasis: '5996 Sayılı Veteriner Hizmetleri, Bitki Sağlığı, Gıda ve Yem Kanunu & Hijyen Yönetmeliği',
+    legalBasis: '5996 Sayılı Veteriner Hizmetleri, Bitki Sağlığı, Gıda ve Yem Kanunu ve Hijyen Yönetmeliği',
     statutoryCapital: 50000,
     mandatoryLegalItems: [
       { name: 'İlçe Tarım Gıda İşletme Kayıt Belgesi', cost: 16000, description: 'Gıda üretim ve satış izni' },
-      { name: 'İtfaiye Yangın & Havalandırma Raporu', cost: 14000, description: 'İşyeri açma ruhsatı ön şartı' },
+      { name: 'İtfaiye Yangın ve Havalandırma Raporu', cost: 14000, description: 'İşyeri açma ruhsatı ön şartı' },
       { name: 'Belediye İşyeri Açma ve Çalışma Ruhsatı', cost: 14000, description: 'Ruhsat ve çevre temizlik harçları' },
     ],
     equipments: [
-      { id: 'hood_system', name: 'Karbon Filtreli Davlumbaz & Koku Tahliye Havalandırma', category: 'mandatory', unitCost: 42000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Sistem', regulatoryNote: 'İtfaiye ve belediye hijyen şartı.' },
-      { id: 'fire_ext', name: 'Yangın Söndürme Tüpleri & İlk Yardım Kiti', category: 'mandatory', unitCost: 4500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 100 },
+      { id: 'hood_system', name: 'Karbon Filtreli Davlumbaz ve Koku Tahliye Havalandırma', category: 'mandatory', unitCost: 42000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Sistem', regulatoryNote: 'İtfaiye ve belediye hijyen şartı.' },
+      { id: 'fire_ext', name: 'Yangın Söndürme Tüpleri ve İlk Yardım Kiti', category: 'mandatory', unitCost: 4500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 100 },
       { id: 'waffle_iron', name: 'Çift Gözlü Döküm Endüstriyel Waffle Pişirme Makineleri (2 Adet)', category: 'machinery', unitCost: 38000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set' },
       { id: 'crepe_machine', name: 'Profesyonel Elektrikli Pleyt Krep Makinesi', category: 'machinery', unitCost: 16500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
-      { id: 'chocolate_melter', name: '3 Gözlü Paslanmaz Çikolata Eritme & Şelale Ünitesi', category: 'machinery', unitCost: 29000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
-      { id: 'topping_cooler', name: 'Soğutmalı Camlı Meyve, Çerez & Topping Teşhir Barı (12 Gastronom)', category: 'appliances', unitCost: 36000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Ünite' },
+      { id: 'chocolate_melter', name: '3 Gözlü Paslanmaz Çikolata Eritme ve Şelale Ünitesi', category: 'machinery', unitCost: 29000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'topping_cooler', name: 'Soğutmalı Camlı Meyve, Çerez ve Topping Teşhir Barı (12 Gastronom)', category: 'appliances', unitCost: 36000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Ünite' },
       { id: 'ice_cream_freezer', name: 'Statik Soğutmalı Dondurma Teşhir Dolabı (6-8 Küvet)', category: 'appliances', unitCost: 44000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
-      { id: 'undercounter_fridge', name: 'Tezgah Altı Paslanmaz Soğutucu Dolap & Hazırlık Masası', category: 'appliances', unitCost: 28000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
-      { id: 'blender_milkshake', name: 'Endüstriyel Bar Blender & Milkshake Mikseri', category: 'machinery', unitCost: 18500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
-      { id: 'dish_washer', name: 'Sanayi Tipi Bardak & Tabak Yıkama Makinesi', category: 'appliances', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
-      { id: 'cafe_furniture', name: 'Waffle & Tatlı Masaları, Döşemeli Berjer & Sandalye Seti', category: 'furniture', unitCost: 8500, defaultQty: 6, minQty: 2, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 8 },
-      { id: 'pos_cash', name: 'Dokunmatik Restoran POS, Termal Adisyon Yazıcı & Kasa', category: 'core_tech', unitCost: 24000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'undercounter_fridge', name: 'Tezgah Altı Paslanmaz Soğutucu Dolap ve Hazırlık Masası', category: 'appliances', unitCost: 28000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
+      { id: 'blender_milkshake', name: 'Endüstriyel Bar Blender ve Milkshake Mikseri', category: 'machinery', unitCost: 18500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
+      { id: 'dish_washer', name: 'Sanayi Tipi Bardak ve Tabak Yıkama Makinesi', category: 'appliances', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
+      { id: 'cafe_furniture', name: 'Waffle ve Tatlı Masaları, Döşemeli Berjer ve Sandalye Seti', category: 'furniture', unitCost: 8500, defaultQty: 6, minQty: 2, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 8 },
+      { id: 'pos_cash', name: 'Dokunmatik Restoran POS, Termal Adisyon Yazıcı ve Kasa', category: 'core_tech', unitCost: 24000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'ac_unit', name: 'Inverter Split Klima (18.000 BTU)', category: 'appliances', unitCost: 29500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 45 },
-      { id: 'led_signboard', name: 'LED Işıklı Neon & Kutu Harf Tabela', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
+      { id: 'led_signboard', name: 'LED Işıklı Neon ve Kutu Harf Tabela', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
     ],
     initialInventoryCost: 65000,
     initialInventoryDescription: 'Belçika waffle harcı, birinci sınıf sütlü/bitter/beyaz kuvertür çikolata, taze meyveler (çilek, muz, kivi), fındık/fıstık ezmesi, dondurma ve özel servis kutuları.',
-    softwareLicenseCost: { annual: 16000, monthlyMaintenance: 1200, name: 'Restoran Bulut POS & QR Menü Sistemi' },
+    softwareLicenseCost: { annual: 16000, monthlyMaintenance: 1200, name: 'Restoran Bulut POS ve QR Menü Sistemi' },
     recommendedStaff: [
-      { role: 'Waffle & Tatlı Ustası', count: 1, avgSalary: 38000, isMandatory: true, allowOwnerFulfillment: true },
-      { role: 'Servis & Kasa Personeli', count: 1, avgSalary: 26000, isMandatory: false },
+      { role: 'Waffle ve Tatlı Ustası', count: 1, avgSalary: 38000, isMandatory: true, allowOwnerFulfillment: true },
+      { role: 'Servis ve Kasa Personeli', count: 1, avgSalary: 26000, isMandatory: false },
     ],
-    breakEvenMetric: { label: 'Günlük Waffle & Tatlı Porsiyonu', unitPrice: 240, targetUnitsPerDay: 55, unitLabel: 'Porsiyon / Gün' },
+    breakEvenMetric: { label: 'Günlük Waffle ve Tatlı Porsiyonu', unitPrice: 240, targetUnitsPerDay: 55, unitLabel: 'Porsiyon / Gün' },
     revenueModel: {
       periodType: 'daily',
       volumeLabel: 'Günlük Waffle / Krep / Tatlı Satışı',
       unitLabel: 'Porsiyon',
-      priceLabel: 'Ortalama Porsiyon & İçecek Fiyatı',
+      priceLabel: 'Ortalama Porsiyon ve İçecek Fiyatı',
       defaultVolume: 75,
       minVolume: 25,
       maxVolume: 250,
@@ -592,49 +592,49 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     monthlyAccountingFee: 3200,
   },
 
-  // ================= 3. KİŞİSEL BAKIM & SAĞLIK =================
+  // ================= 3. KİŞİSEL BAKIM ve SAĞLIK =================
   'eczane-medikal': {
     id: 'eczane-medikal',
     name: 'Eczane',
     emoji: '💊',
-    categoryGroup: 'Kişisel Bakım & Sağlık',
+    categoryGroup: 'Kişisel Bakım ve Sağlık',
     defaultM2: 75,
     fitoutCostPerM2: 4800,
     legalBasis: '6197 Sayılı Eczacılar ve Eczaneler Hakkında Kanun (TİTCK)',
     statutoryCapital: 250000,
     mandatoryLegalItems: [
       { name: 'Sağlık Bakanlığı Eczane Açılış Ruhsatı', cost: 48000, description: 'İl Sağlık Müdürlüğü uygunluk harcı' },
-      { name: 'Eczacı Odası Kayıt & Tescil Bedeli', cost: 26000, description: 'Resmi oda tescili' }
+      { name: 'Eczacı Odası Kayıt ve Tescil Bedeli', cost: 26000, description: 'Resmi oda tescili' }
     ],
     equipments: [
       { id: 'fire_ext', name: 'Yangın Söndürme Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100 },
       { id: 'pharma_fridge', name: 'Dijital Dereceli Aşı ve İlaç Buzdolabı (+2°C / +8°C)', category: 'mandatory', unitCost: 52000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', regulatoryNote: 'Bakanlık soğuk zincir aşı ve ilaç saklama standardı.' },
-      { id: 'safe_red', name: 'Kilitli Çelik Kırmızı & Yeşil Reçete Kasası', category: 'mandatory', unitCost: 19500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', regulatoryNote: 'Uyuşturucu ve psikotrop ilaçlar kilitli kasada tutulmalıdır.' },
-      { id: 'lab_set', name: 'Majistral Laboratuvar Tezgahı, Hassas Terazi & Saf Su Kiti', category: 'mandatory', unitCost: 38000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', regulatoryNote: 'Majistral ilaç hazırlama alanı yasal zorunludur.' },
+      { id: 'safe_red', name: 'Kilitli Çelik Kırmızı ve Yeşil Reçete Kasası', category: 'mandatory', unitCost: 19500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', regulatoryNote: 'Uyuşturucu ve psikotrop ilaçlar kilitli kasada tutulmalıdır.' },
+      { id: 'lab_set', name: 'Majistral Laboratuvar Tezgahı, Hassas Terazi ve Saf Su Kiti', category: 'mandatory', unitCost: 38000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', regulatoryNote: 'Majistral ilaç hazırlama alanı yasal zorunludur.' },
       { id: 'pharma_drawers', name: 'Kademeli Raylı İlaç Çekmece Blokları (24 Çekmeceli Sistem)', category: 'furniture', unitCost: 115000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Sistem', scalesWithM2: true, m2Ratio: 75 },
-      { id: 'display_shelves', name: 'LED Aydınlatmalı Cam Eczane Teşhir Dolapları & Gondol Raflar', category: 'furniture', unitCost: 65000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Sistem', scalesWithM2: true, m2Ratio: 40 },
+      { id: 'display_shelves', name: 'LED Aydınlatmalı Cam Eczane Teşhir Dolapları ve Gondol Raflar', category: 'furniture', unitCost: 65000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Sistem', scalesWithM2: true, m2Ratio: 40 },
       { id: 'service_counter', name: 'Eczane Reçete Karşılama ve Hasta Danışmanlık Bankosu (2 Kişilik)', category: 'furniture', unitCost: 32000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Takım' },
-      { id: 'weigh_station', name: 'Boy-Kilo Ölçerli Dijital Eczane Baskülü & Otomatik Tansiyon Aleti', category: 'core_tech', unitCost: 22000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
+      { id: 'weigh_station', name: 'Boy-Kilo Ölçerli Dijital Eczane Baskülü ve Otomatik Tansiyon Aleti', category: 'core_tech', unitCost: 22000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
       { id: 'pc_medula', name: 'TEB Medula Uyumlu PC, Barkod Okuyucu ve Reçete Yazıcısı', category: 'core_tech', unitCost: 22000, defaultQty: 2, minQty: 1, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 40 },
       { id: 'ups_pharma', name: 'Kesintisiz Güç Kaynağı (Online 3 kVA UPS)', category: 'core_tech', unitCost: 16500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
       { id: 'patient_chairs', name: 'Müşteri Bekleme Deri Koltuk Grubu', category: 'furniture', unitCost: 14000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 50 },
       { id: 'ac_unit', name: 'Inverter Split Klima (24.000 BTU)', category: 'appliances', unitCost: 34000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 50 },
-      { id: 'e_logo_sign', name: 'Standart LED Işıklı Eczane "E" Logosu & Dış Işıklı Tabela', category: 'core_tech', unitCost: 38000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', regulatoryNote: 'Sağlık Bakanlığı standart Eczane ve E logosu zorunluluğu.' },
+      { id: 'e_logo_sign', name: 'Standart LED Işıklı Eczane "E" Logosu ve Dış Işıklı Tabela', category: 'core_tech', unitCost: 38000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', regulatoryNote: 'Sağlık Bakanlığı standart Eczane ve E logosu zorunluluğu.' },
       { id: 'cctv_kit', name: 'Gece Görüşlü NVR Güvenlik Sistemi', category: 'core_tech', unitCost: 22000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 75 }
     ],
     initialInventoryCost: 580000,
     initialInventoryDescription: 'Ecza deposundan ilk ruhsatlı reçeteli ilaçlar, OTC vitaminler, dermokozmetik, bebek maması ve medikal ilk ürün stok paketi.',
-    softwareLicenseCost: { annual: 26000, monthlyMaintenance: 1900, name: 'TEB Medula & İTS İlaç Takip Sistemi Otomasyonu' },
+    softwareLicenseCost: { annual: 26000, monthlyMaintenance: 1900, name: 'TEB Medula ve İTS İlaç Takip Sistemi Otomasyonu' },
     recommendedStaff: [
       { role: 'Mesul Müdür Eczacı', count: 1, avgSalary: 75000, isMandatory: true, allowOwnerFulfillment: true },
       { role: 'Eczane Teknisyeni / Kalfası', count: 2, avgSalary: 36000, isMandatory: true }
     ],
-    breakEvenMetric: { label: 'Günlük Reçete & OTC Satış Adedi', unitPrice: 420, targetUnitsPerDay: 75, unitLabel: 'Reçete / Gün' },
+    breakEvenMetric: { label: 'Günlük Reçete ve OTC Satış Adedi', unitPrice: 420, targetUnitsPerDay: 75, unitLabel: 'Reçete / Gün' },
     revenueModel: {
       periodType: 'daily',
-      volumeLabel: 'Günlük Hasta & Reçete Sayısı',
+      volumeLabel: 'Günlük Hasta ve Reçete Sayısı',
       unitLabel: 'Hasta / Reçete',
-      priceLabel: 'Reçete & OTC Ortalama Sepet Tutarı',
+      priceLabel: 'Reçete ve OTC Ortalama Sepet Tutarı',
       defaultVolume: 90,
       minVolume: 35,
       maxVolume: 220,
@@ -650,33 +650,33 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'kuafor-guzellik': {
     id: 'kuafor-guzellik',
-    name: 'Kuaför & Güzellik Merkezi',
+    name: 'Kuaför ve Güzellik Merkezi',
     emoji: '💇‍♀️',
-    categoryGroup: 'Kişisel Bakım & Sağlık',
+    categoryGroup: 'Kişisel Bakım ve Sağlık',
     defaultM2: 80,
     fitoutCostPerM2: 4000,
-    legalBasis: 'MEB Ustalık Mevzuatı & Güzellik Salonları Yönetmeliği',
+    legalBasis: 'MEB Ustalık Mevzuatı ve Güzellik Salonları Yönetmeliği',
     statutoryCapital: 100000,
     mandatoryLegalItems: [
-      { name: 'Ustalık Belgesi Tescil & Esnaf Odası Harcı', cost: 24000, description: 'Ruhsat şartı' },
-      { name: 'Belediye Çevre Hijyen & Açılış İzni', cost: 15000, description: 'Gayrisıhhi müessese harcı' }
+      { name: 'Ustalık Belgesi Tescil ve Esnaf Odası Harcı', cost: 24000, description: 'Ruhsat şartı' },
+      { name: 'Belediye Çevre Hijyen ve Açılış İzni', cost: 15000, description: 'Gayrisıhhi müessese harcı' }
     ],
     equipments: [
       { id: 'fire_ext', name: 'Yangın Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100 },
       { id: 'ventilation', name: 'Özel Kimyasal Koku Tahliye Havalandırması', category: 'mandatory', unitCost: 48000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Sistem', regulatoryNote: 'Kuaför kimyasal buhar tahliye zorunluluğu.' },
       { id: 'autoclave', name: 'B Tipi Otoklav / UV Alet Sterilizatörü', category: 'mandatory', unitCost: 24000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', regulatoryNote: 'Alet sterilizasyon şartı.' },
-      { id: 'hair_stations', name: 'Hidrolik Kuaför Koltuğu & Aynalı LED Tezgah Takımı', category: 'furniture', unitCost: 24000, defaultQty: 4, minQty: 1, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 20 },
+      { id: 'hair_stations', name: 'Hidrolik Kuaför Koltuğu ve Aynalı LED Tezgah Takımı', category: 'furniture', unitCost: 24000, defaultQty: 4, minQty: 1, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 20 },
       { id: 'wash_station', name: 'Seramik Masajlı Saç Yıkama Koltukları', category: 'furniture', unitCost: 28000, defaultQty: 2, minQty: 1, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 40 },
-      { id: 'hair_dryers', name: 'Ayaklı Vapozon Buhar Makinesi & Profesyonel Fön Makineleri Seti', category: 'machinery', unitCost: 22000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
-      { id: 'beauty_bed', name: 'Cilt Bakım & Ağda/Lazer Odası Yatağı ve Taburesi', category: 'furniture', unitCost: 18000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 50 },
-      { id: 'lounge_chairs', name: 'Müşteri Bekleme Lounge Koltukları & Çay/Kahve İkram Barı', category: 'furniture', unitCost: 16000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 50 },
-      { id: 'pos_cash', name: 'Randevu POS Terminali & Kilitli Para Kasası', category: 'core_tech', unitCost: 18000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'hair_dryers', name: 'Ayaklı Vapozon Buhar Makinesi ve Profesyonel Fön Makineleri Seti', category: 'machinery', unitCost: 22000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'beauty_bed', name: 'Cilt Bakım ve Ağda/Lazer Odası Yatağı ve Taburesi', category: 'furniture', unitCost: 18000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 50 },
+      { id: 'lounge_chairs', name: 'Müşteri Bekleme Lounge Koltukları ve Çay/Kahve İkram Barı', category: 'furniture', unitCost: 16000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 50 },
+      { id: 'pos_cash', name: 'Randevu POS Terminali ve Kilitli Para Kasası', category: 'core_tech', unitCost: 18000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'ac_unit', name: 'Inverter Split Klima (24.000 BTU)', category: 'appliances', unitCost: 34000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 45 },
-      { id: 'led_signboard', name: 'LED Işıklı Mağaza Tabelası & Vitrin Görselleri', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
+      { id: 'led_signboard', name: 'LED Işıklı Mağaza Tabelası ve Vitrin Görselleri', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
     ],
     initialInventoryCost: 52000,
     initialInventoryDescription: 'Profesyonel saç boyaları, açıcılar, keratin bakım setleri, şampuanlar, sir ağda ve tek kullanımlık havlu stoku.',
-    softwareLicenseCost: { annual: 12000, monthlyMaintenance: 950, name: 'Salon Randevu, Müşteri Sadakat & SMS CRM Paketi' },
+    softwareLicenseCost: { annual: 12000, monthlyMaintenance: 950, name: 'Salon Randevu, Müşteri Sadakat ve SMS CRM Paketi' },
     recommendedStaff: [
       { role: 'Usta Kuaför / Uzman Estetisyen', count: 2, avgSalary: 42000, isMandatory: true, allowOwnerFulfillment: true },
       { role: 'Yardımcı / Kalfa', count: 1, avgSalary: 26000, isMandatory: false }
@@ -702,36 +702,36 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'dis-klinigi': {
     id: 'dis-klinigi',
-    name: 'Diş Kliniği & Muayenehane',
+    name: 'Diş Kliniği ve Muayenehane',
     emoji: '🦷',
-    categoryGroup: 'Kişisel Bakım & Sağlık',
+    categoryGroup: 'Kişisel Bakım ve Sağlık',
     defaultM2: 100,
     fitoutCostPerM2: 6200,
     legalBasis: 'Ağız ve Diş Sağlığı Hizmeti Sunulan Özel Sağlık Kuruluşları Yönetmeliği',
     statutoryCapital: 300000,
     mandatoryLegalItems: [
-      { name: 'İl Sağlık Müdürlüğü Klinik Ruhsatı & Tescil', cost: 58000, description: 'Sağlık Bakanlığı onay harçları' },
+      { name: 'İl Sağlık Müdürlüğü Klinik Ruhsatı ve Tescil', cost: 58000, description: 'Sağlık Bakanlığı onay harçları' },
       { name: 'Kurşun Kaplama Radyasyon Güvenlik Raporu (TAEK/TENMAK)', cost: 32000, description: 'Röntgen odası lisansı' }
     ],
     equipments: [
       { id: 'fire_ext', name: 'Yangın Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100 },
-      { id: 'dental_unit', name: 'Entegre Diş Hekimi Koltuk Üniti, Reflektör & Kreşuar', category: 'machinery', unitCost: 260000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 60 },
-      { id: 'autoclave_med', name: 'B Sınıfı Vakumlu Medikal Otoklav & Paketleme Cihazı', category: 'mandatory', unitCost: 52000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', regulatoryNote: 'Tıbbi aletlerin sterilizasyonu için zorunlu cihaz.' },
-      { id: 'air_compressor', name: 'Medikal Yağsız ve Sessiz Hava Kompresörü & Aspiratör', category: 'mandatory', unitCost: 36000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet' },
-      { id: 'lead_lining', name: 'Kurşun Kaplama Duvar Panelleri & Koruma Önlükleri', category: 'mandatory', unitCost: 28000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', regulatoryNote: 'Radyasyon güvenliği standardı.' },
-      { id: 'stools_cabinets', name: 'Hekim Tabureleri & Tıbbi Paslanmaz Çekmece Dolapları', category: 'furniture', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 50 },
-      { id: 'reception_lounge', name: 'Hasta Karşılama Bankosu, Bekleme Koltukları & 55 inç TV', category: 'furniture', unitCost: 34000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'dental_unit', name: 'Entegre Diş Hekimi Koltuk Üniti, Reflektör ve Kreşuar', category: 'machinery', unitCost: 260000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 60 },
+      { id: 'autoclave_med', name: 'B Sınıfı Vakumlu Medikal Otoklav ve Paketleme Cihazı', category: 'mandatory', unitCost: 52000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', regulatoryNote: 'Tıbbi aletlerin sterilizasyonu için zorunlu cihaz.' },
+      { id: 'air_compressor', name: 'Medikal Yağsız ve Sessiz Hava Kompresörü ve Aspiratör', category: 'mandatory', unitCost: 36000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet' },
+      { id: 'lead_lining', name: 'Kurşun Kaplama Duvar Panelleri ve Koruma Önlükleri', category: 'mandatory', unitCost: 28000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', regulatoryNote: 'Radyasyon güvenliği standardı.' },
+      { id: 'stools_cabinets', name: 'Hekim Tabureleri ve Tıbbi Paslanmaz Çekmece Dolapları', category: 'furniture', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 50 },
+      { id: 'reception_lounge', name: 'Hasta Karşılama Bankosu, Bekleme Koltukları ve 55 inç TV', category: 'furniture', unitCost: 34000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'ac_unit', name: 'Inverter Split Klima (24.000 BTU)', category: 'appliances', unitCost: 34000, defaultQty: 2, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 50 },
       { id: 'signboard', name: 'Kurumsal Klinik Dış Tabelası', category: 'core_tech', unitCost: 24000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
     ],
     initialInventoryCost: 150000,
     initialInventoryDescription: 'Kompozit dolgu setleri, kanal eğeleri, ölçü maddeleri, anestezi ampulleri, cerrahi eldiven ve steril sarf malzeme ilk stoku.',
-    softwareLicenseCost: { annual: 24000, monthlyMaintenance: 1800, name: 'Dental Klinik Yönetim & Dijital Hasta Takip Sistemi' },
+    softwareLicenseCost: { annual: 24000, monthlyMaintenance: 1800, name: 'Dental Klinik Yönetim ve Dijital Hasta Takip Sistemi' },
     recommendedStaff: [
       { role: 'Diş Hekimi (Mesul Müdür)', count: 1, avgSalary: 85000, isMandatory: true, allowOwnerFulfillment: true },
       { role: 'Ağız ve Diş Sağlığı Teknikeri', count: 1, avgSalary: 36000, isMandatory: true }
     ],
-    breakEvenMetric: { label: 'Günlük Tedavi & Dolgu / Bakım Sayısı', unitPrice: 2200, targetUnitsPerDay: 4, unitLabel: 'Hasta / Gün' },
+    breakEvenMetric: { label: 'Günlük Tedavi ve Dolgu / Bakım Sayısı', unitPrice: 2200, targetUnitsPerDay: 4, unitLabel: 'Hasta / Gün' },
     revenueModel: {
       periodType: 'daily',
       volumeLabel: 'Günlük Tedavi Gören Hasta Sayısı',
@@ -752,9 +752,9 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'optik-magazasi': {
     id: 'optik-magazasi',
-    name: 'Optik & Gözlük Mağazası',
+    name: 'Optik ve Gözlük Mağazası',
     emoji: '👓',
-    categoryGroup: 'Kişisel Bakım & Sağlık',
+    categoryGroup: 'Kişisel Bakım ve Sağlık',
     defaultM2: 60,
     fitoutCostPerM2: 4500,
     legalBasis: '5193 Sayılı Optisyenlik Hakkında Kanun',
@@ -765,24 +765,24 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     equipments: [
       { id: 'fire_ext', name: 'Yangın Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100 },
       { id: 'lensmeter', name: 'Dijital Odaklama Cihazı (Fokometre)', category: 'mandatory', unitCost: 42000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', regulatoryNote: '5193 Sayılı Kanun gereği zorunlu cihaz.' },
-      { id: 'lens_edger', name: 'Otomatik Cam Kesim & Kanal Açma Makinesi', category: 'machinery', unitCost: 175000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
-      { id: 'display_cabinets', name: 'Kilitli & LED Aydınlatmalı Gözlük Teşhir Vitrinleri & Aynalar', category: 'furniture', unitCost: 75000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Sistem', scalesWithM2: true, m2Ratio: 35 },
+      { id: 'lens_edger', name: 'Otomatik Cam Kesim ve Kanal Açma Makinesi', category: 'machinery', unitCost: 175000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
+      { id: 'display_cabinets', name: 'Kilitli ve LED Aydınlatmalı Gözlük Teşhir Vitrinleri ve Aynalar', category: 'furniture', unitCost: 75000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Sistem', scalesWithM2: true, m2Ratio: 35 },
       { id: 'trial_tables', name: 'Gözlük Deneme Masaları ve Deri Koltuklar', category: 'furniture', unitCost: 22000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 40 },
-      { id: 'pos_medula', name: 'Medula Optik Entegre Bilgisayar & Barkod Okuyucu', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'pos_medula', name: 'Medula Optik Entegre Bilgisayar ve Barkod Okuyucu', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'ac_unit', name: 'Inverter Split Klima (18.000 BTU)', category: 'appliances', unitCost: 29500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 45 },
-      { id: 'led_signboard', name: 'Optik Işıklı Dış Tabela & Vitrin Spotları', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
+      { id: 'led_signboard', name: 'Optik Işıklı Dış Tabela ve Vitrin Spotları', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
     ],
     initialInventoryCost: 240000,
     initialInventoryDescription: 'Optik reçeteli çerçeveler, güneş gözlükleri, hazır stok camlar, kontak lensler ve solüsyon ilk stok paketi.',
-    softwareLicenseCost: { annual: 16000, monthlyMaintenance: 1200, name: 'Optik Medula & ÜTS Ürün Takip Sistemi Yazılımı' },
+    softwareLicenseCost: { annual: 16000, monthlyMaintenance: 1200, name: 'Optik Medula ve ÜTS Ürün Takip Sistemi Yazılımı' },
     recommendedStaff: [
       { role: 'Mesul Müdür Optisyen', count: 1, avgSalary: 55000, isMandatory: true, allowOwnerFulfillment: true },
       { role: 'Satış Danışmanı', count: 1, avgSalary: 30000, isMandatory: false }
     ],
-    breakEvenMetric: { label: 'Günlük Gözlük & Cam Satış Adedi', unitPrice: 2400, targetUnitsPerDay: 3, unitLabel: 'Gözlük / Gün' },
+    breakEvenMetric: { label: 'Günlük Gözlük ve Cam Satış Adedi', unitPrice: 2400, targetUnitsPerDay: 3, unitLabel: 'Gözlük / Gün' },
     revenueModel: {
       periodType: 'daily',
-      volumeLabel: 'Günlük Gözlük & Cam Satış Adedi',
+      volumeLabel: 'Günlük Gözlük ve Cam Satış Adedi',
       unitLabel: 'Gözlük',
       priceLabel: 'Ortalama Gözlük / Çerçeve Tutarı',
       defaultVolume: 5,
@@ -800,9 +800,9 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'pilates-yoga': {
     id: 'pilates-yoga',
-    name: 'Pilates, Yoga & PT Stüdyosu',
+    name: 'Pilates, Yoga ve PT Stüdyosu',
     emoji: '🧘‍♀️',
-    categoryGroup: 'Kişisel Bakım & Sağlık',
+    categoryGroup: 'Kişisel Bakım ve Sağlık',
     defaultM2: 80,
     fitoutCostPerM2: 3800,
     legalBasis: 'Özel Beden Eğitimi ve Spor Tesisleri Yönetmeliği',
@@ -811,17 +811,17 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       { name: 'Gençlik ve Spor İl Müdürlüğü Tesis İzni', cost: 26000, description: 'Antrenörlük belgesi ve tesis uygunluğu' }
     ],
     equipments: [
-      { id: 'fire_firstaid', name: 'Yangın Tüpü & İlk Yardım Seti', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 100, regulatoryNote: 'Tesis güvenlik şartı.' },
-      { id: 'reformer', name: 'Ahşap Reformer & Tower/Cadillac Pilates Aleti', category: 'machinery', unitCost: 46000, defaultQty: 4, minQty: 1, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 18 },
-      { id: 'mat_props', name: 'Matlar, Direnç Bantları, Toplar & Yoga Blokları Seti', category: 'furniture', unitCost: 18000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 40 },
+      { id: 'fire_firstaid', name: 'Yangın Tüpü ve İlk Yardım Seti', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 100, regulatoryNote: 'Tesis güvenlik şartı.' },
+      { id: 'reformer', name: 'Ahşap Reformer ve Tower/Cadillac Pilates Aleti', category: 'machinery', unitCost: 46000, defaultQty: 4, minQty: 1, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 18 },
+      { id: 'mat_props', name: 'Matlar, Direnç Bantları, Toplar ve Yoga Blokları Seti', category: 'furniture', unitCost: 18000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 40 },
       { id: 'wall_mirrors', name: 'Boydan Boya Güvenli Pilates/Dans Aynaları (Duvar Kaplama)', category: 'furniture', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Sistem', scalesWithM2: true, m2Ratio: 40 },
       { id: 'lockers', name: 'Soyunma Odası Kilitli Çelik Dolapları', category: 'furniture', unitCost: 16000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 40 },
       { id: 'turnstile_pos', name: 'Turnike / Kartlı Geçiş ve Üye Takip Bilgisayarı', category: 'core_tech', unitCost: 22000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
-      { id: 'sound_ac', name: 'Ambiyans Ses Sistemi & Inverter Klima (24.000 BTU)', category: 'appliances', unitCost: 38000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 50 }
+      { id: 'sound_ac', name: 'Ambiyans Ses Sistemi ve Inverter Klima (24.000 BTU)', category: 'appliances', unitCost: 38000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 50 }
     ],
     initialInventoryCost: 16000,
     initialInventoryDescription: 'Pilates çorapları, matlar, direnç bantları ve dezenfektan havlu sarf malzemeleri.',
-    softwareLicenseCost: { annual: 11000, monthlyMaintenance: 850, name: 'Üye Takip, Turnike & Online Ders Rezervasyon Yazılımı' },
+    softwareLicenseCost: { annual: 11000, monthlyMaintenance: 850, name: 'Üye Takip, Turnike ve Online Ders Rezervasyon Yazılımı' },
     recommendedStaff: [
       { role: 'Sertifikalı Pilates/Yoga Eğitmeni', count: 2, avgSalary: 38000, isMandatory: true, allowOwnerFulfillment: true }
     ],
@@ -843,35 +843,35 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     monthlyAccountingFee: 2600,
   },
 
-  // ================= 4. PERAKENDE & MAĞAZACILIK =================
+  // ================= 4. PERAKENDE ve MAĞAZACILIK =================
   'market-bakkal': {
     id: 'market-bakkal',
-    name: 'Market & Mini Süpermarket',
+    name: 'Market ve Mini Süpermarket',
     emoji: '🛒',
-    categoryGroup: 'Perakende & Mağazacılık',
+    categoryGroup: 'Perakende ve Mağazacılık',
     defaultM2: 100,
     fitoutCostPerM2: 3400,
     legalBasis: 'Ticari İşyeri Açma ve TAPDK Tütün-Alkol Mevzuatı',
     statutoryCapital: 100000,
     mandatoryLegalItems: [
-      { name: 'TAPDK Belgesi & Belediye İşyeri Ruhsatı', cost: 28000, description: 'Ruhsat ve tütün satış izinleri' }
+      { name: 'TAPDK Belgesi ve Belediye İşyeri Ruhsatı', cost: 28000, description: 'Ruhsat ve tütün satış izinleri' }
     ],
     equipments: [
       { id: 'cam_system', name: 'Gece Görüşlü NVR Güvenlik Kamera Sistemi', category: 'mandatory', unitCost: 24000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Sistem', scalesWithM2: true, m2Ratio: 75, regulatoryNote: 'İşyeri güvenlik standardı.' },
       { id: 'fire_ext', name: 'Yangın Söndürme Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100 },
-      { id: 'dairy_cooler', name: '3 Metre Sütlük & Şarküteri Soğutma Dolabı', category: 'appliances', unitCost: 85000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 75 },
+      { id: 'dairy_cooler', name: '3 Metre Sütlük ve Şarküteri Soğutma Dolabı', category: 'appliances', unitCost: 85000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 75 },
       { id: 'deep_freeze_ugur', name: 'Camlı Dondurma ve Donuk Gıda Derin Dondurucu', category: 'appliances', unitCost: 32000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 75 },
       { id: 'shelves', name: 'Ağır Hizmet Duvar ve Orta Market Rafları', category: 'furniture', unitCost: 18000, defaultQty: 10, minQty: 2, isLocked: false, unitLabel: 'Ünite', scalesWithM2: true, m2Ratio: 10 },
-      { id: 'pos_scale', name: 'Barkod Okuyuculu Dokunmatik Kasa Bankosu, Terazi & Para Çekmecesi', category: 'core_tech', unitCost: 36000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 80 },
+      { id: 'pos_scale', name: 'Barkod Okuyuculu Dokunmatik Kasa Bankosu, Terazi ve Para Çekmecesi', category: 'core_tech', unitCost: 36000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 80 },
       { id: 'rfid_gates', name: 'Manyetik Ürün Güvenlik Kapı Antenleri', category: 'core_tech', unitCost: 24000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
       { id: 'ac_unit', name: 'Inverter Split Klima (24.000 BTU)', category: 'appliances', unitCost: 34000, defaultQty: 2, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 50 },
-      { id: 'led_signboard', name: 'Dış Cephe Işıklı Tabela & Spot Aydınlatma', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' }
+      { id: 'led_signboard', name: 'Dış Cephe Işıklı Tabela ve Spot Aydınlatma', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' }
     ],
     initialInventoryCost: 310000,
     initialInventoryDescription: 'Kuru gıda, süt ve süt ürünleri, içecek, temizlik, bisküvi, şarküteri ve temel tüketim maddeleri ilk reyon dolumu.',
-    softwareLicenseCost: { annual: 16000, monthlyMaintenance: 1200, name: 'Market Hızlı Barkod Satış, Terazi & Stok ERP' },
+    softwareLicenseCost: { annual: 16000, monthlyMaintenance: 1200, name: 'Market Hızlı Barkod Satış, Terazi ve Stok ERP' },
     recommendedStaff: [
-      { role: 'Kasiyer & Reyon Elemanı', count: 2, avgSalary: 28000, isMandatory: true, allowOwnerFulfillment: true }
+      { role: 'Kasiyer ve Reyon Elemanı', count: 2, avgSalary: 28000, isMandatory: true, allowOwnerFulfillment: true }
     ],
     breakEvenMetric: { label: 'Günlük Market Kasa Fiş Sayısı', unitPrice: 190, targetUnitsPerDay: 95, unitLabel: 'Fiş / Gün' },
     revenueModel: {
@@ -894,26 +894,26 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'butik-giyim': {
     id: 'butik-giyim',
-    name: 'Butik Giyim & Moda Mağazası',
+    name: 'Butik Giyim ve Moda Mağazası',
     emoji: '👗',
-    categoryGroup: 'Perakende & Mağazacılık',
+    categoryGroup: 'Perakende ve Mağazacılık',
     defaultM2: 75,
     fitoutCostPerM2: 3800,
-    legalBasis: 'Ticaret Odası Esnaf Sicil & Fiyat Etiketi Tebliği',
+    legalBasis: 'Ticaret Odası Esnaf Sicil ve Fiyat Etiketi Tebliği',
     statutoryCapital: 75000,
     mandatoryLegalItems: [
-      { name: 'Ticaret Sicil & Belediye Açılış Harçları', cost: 20000, description: 'İşyeri tescili' }
+      { name: 'Ticaret Sicil ve Belediye Açılış Harçları', cost: 20000, description: 'İşyeri tescili' }
     ],
     equipments: [
       { id: 'fire_ext', name: 'Yangın Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100 },
-      { id: 'rfid_gates', name: 'Manyetik Ürün Güvenlik Kapı Antenleri & 2000 Adet Alarm Butonu', category: 'mandatory', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', regulatoryNote: 'Mağaza ürün koruma standardı.' },
-      { id: 'hanger_stands', name: 'Özel Tasarım Işıklı Askılık ve Raf Duvar Üniteleri & Orta Masalar', category: 'furniture', unitCost: 42000, defaultQty: 2, minQty: 1, isLocked: false, unitLabel: 'Sistem', scalesWithM2: true, m2Ratio: 35 },
+      { id: 'rfid_gates', name: 'Manyetik Ürün Güvenlik Kapı Antenleri ve 2000 Adet Alarm Butonu', category: 'mandatory', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', regulatoryNote: 'Mağaza ürün koruma standardı.' },
+      { id: 'hanger_stands', name: 'Özel Tasarım Işıklı Askılık ve Raf Duvar Üniteleri ve Orta Masalar', category: 'furniture', unitCost: 42000, defaultQty: 2, minQty: 1, isLocked: false, unitLabel: 'Sistem', scalesWithM2: true, m2Ratio: 35 },
       { id: 'fitting_room', name: 'Aynalı ve LED Aydınlatmalı Prova Kabinleri (Perdeli/Kapılı)', category: 'furniture', unitCost: 16000, defaultQty: 2, minQty: 1, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 35 },
       { id: 'mannequins', name: 'Vitrin Mankenleri (Full Beden Bayan/Erkek - 4 Adet)', category: 'furniture', unitCost: 14000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 40 },
-      { id: 'pos_cash', name: 'Kasa Masası, Varyantlı Barkod Okuyucu & Para Çekmecesi', category: 'core_tech', unitCost: 22000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'pos_cash', name: 'Kasa Masası, Varyantlı Barkod Okuyucu ve Para Çekmecesi', category: 'core_tech', unitCost: 22000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'steamer', name: 'Sanayi Tipi Askılı Buharlı Kıyafet Ütüsü', category: 'appliances', unitCost: 12000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
       { id: 'ac_unit', name: 'Inverter Split Klima (18.000 BTU)', category: 'appliances', unitCost: 29500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 45 },
-      { id: 'led_signboard', name: 'Işıklı Kutu Harf Butik Tabelası & Vitrin Spotları', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' }
+      { id: 'led_signboard', name: 'Işıklı Kutu Harf Butik Tabelası ve Vitrin Spotları', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' }
     ],
     initialInventoryCost: 180000,
     initialInventoryDescription: 'İlk sezon koleksiyonu (Elbise, ceket, pantolon, gömlek, çanta, kemer ve aksesuar askı stoku).',
@@ -942,12 +942,12 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'petshop-urunleri': {
     id: 'petshop-urunleri',
-    name: 'Petshop & Evcil Hayvan Ürünleri',
+    name: 'Petshop ve Evcil Hayvan Ürünleri',
     emoji: '🐾',
-    categoryGroup: 'Perakende & Mağazacılık',
+    categoryGroup: 'Perakende ve Mağazacılık',
     defaultM2: 60,
     fitoutCostPerM2: 3200,
-    legalBasis: '5199 Sayılı Hayvanları Koruma Kanunu & İl Tarım Ruhsatı',
+    legalBasis: '5199 Sayılı Hayvanları Koruma Kanunu ve İl Tarım Ruhsatı',
     statutoryCapital: 75000,
     mandatoryLegalItems: [
       { name: 'İl Tarım Ev ve Süs Hayvanları Satış Ruhsatı', cost: 20000, description: 'Tarım İl Müdürlüğü harçları' }
@@ -956,21 +956,21 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       { id: 'fire_ext', name: 'Yangın Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100 },
       { id: 'carbon_vent', name: 'Karbon Filtreli Koku Tahliye Havalandırma Sistemi', category: 'mandatory', unitCost: 35000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Sistem', regulatoryNote: 'İl Tarım koku ve hijyen yönetmeliği şartı.' },
       { id: 'steel_shelves', name: 'Ağır Yük Çelik Mama Rafları ve Ahşap Aksesuar Teşhir Üniteleri', category: 'furniture', unitCost: 16000, defaultQty: 6, minQty: 2, isLocked: false, unitLabel: 'Ünite', scalesWithM2: true, m2Ratio: 10 },
-      { id: 'pos_cash', name: 'Barkod POS Kasası, Para Çekmecesi & Barkod Okuyucu', category: 'core_tech', unitCost: 22000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'pos_cash', name: 'Barkod POS Kasası, Para Çekmecesi ve Barkod Okuyucu', category: 'core_tech', unitCost: 22000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'ac_unit', name: 'Inverter Split Klima (18.000 BTU)', category: 'appliances', unitCost: 29500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 45 },
       { id: 'cctv_kit', name: '4 Kameralı Gece Görüşlü Güvenlik Kamerası', category: 'core_tech', unitCost: 16000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
       { id: 'led_signboard', name: 'LED Işıklı Petshop Tabelası', category: 'core_tech', unitCost: 24000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
     ],
     initialInventoryCost: 135000,
     initialInventoryDescription: 'Kedi/köpek mamaları, kumlar, tasmalar, oyuncaklar, ödül mamaları ve bakım ürünleri.',
-    softwareLicenseCost: { annual: 11000, monthlyMaintenance: 850, name: 'Petshop Barkod Satış & Son Kullanma Tarihi Takip Yazılımı' },
+    softwareLicenseCost: { annual: 11000, monthlyMaintenance: 850, name: 'Petshop Barkod Satış ve Son Kullanma Tarihi Takip Yazılımı' },
     recommendedStaff: [
-      { role: 'Satış & Reyon Danışmanı', count: 1, avgSalary: 28000, isMandatory: false, allowOwnerFulfillment: true }
+      { role: 'Satış ve Reyon Danışmanı', count: 1, avgSalary: 28000, isMandatory: false, allowOwnerFulfillment: true }
     ],
-    breakEvenMetric: { label: 'Günlük Mama & Aksesuar Sepeti', unitPrice: 520, targetUnitsPerDay: 20, unitLabel: 'Sepet / Gün' },
+    breakEvenMetric: { label: 'Günlük Mama ve Aksesuar Sepeti', unitPrice: 520, targetUnitsPerDay: 20, unitLabel: 'Sepet / Gün' },
     revenueModel: {
       periodType: 'daily',
-      volumeLabel: 'Günlük Mama & Aksesuar Müşterisi',
+      volumeLabel: 'Günlük Mama ve Aksesuar Müşterisi',
       unitLabel: 'Sepet',
       priceLabel: 'Ortalama Müşteri Sepet Tutarı',
       defaultVolume: 30,
@@ -988,35 +988,35 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'kirtasiye-kitap': {
     id: 'kirtasiye-kitap',
-    name: 'Kırtasiye, Kitap & Dijital Baskı',
+    name: 'Kırtasiye, Kitap ve Dijital Baskı',
     emoji: '📚',
-    categoryGroup: 'Perakende & Mağazacılık',
+    categoryGroup: 'Perakende ve Mağazacılık',
     defaultM2: 70,
     fitoutCostPerM2: 3000,
-    legalBasis: 'Esnaf Sicil & Yazar Kasa Tescil Mevzuatı',
+    legalBasis: 'Esnaf Sicil ve Yazar Kasa Tescil Mevzuatı',
     statutoryCapital: 50000,
     mandatoryLegalItems: [
-      { name: 'Oda Kaydı & Belediye Ruhsatı', cost: 16000, description: 'Esnaf tescil harçları' }
+      { name: 'Oda Kaydı ve Belediye Ruhsatı', cost: 16000, description: 'Esnaf tescil harçları' }
     ],
     equipments: [
       { id: 'fire_ext', name: 'Yangın Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100 },
       { id: 'copier_heavy', name: 'Yüksek Hızlı A3/A4 Renkli Lazer Çok Fonksiyonlu Fotokopi Makinesi', category: 'core_tech', unitCost: 85000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
-      { id: 'binding_mach', name: 'Spiralleme, Laminasyon & Giyotin Kağıt Kesme Tezgahı', category: 'appliances', unitCost: 16000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
+      { id: 'binding_mach', name: 'Spiralleme, Laminasyon ve Giyotin Kağıt Kesme Tezgahı', category: 'appliances', unitCost: 16000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
       { id: 'book_racks', name: 'Ahşap Kitaplıklar, Kalem Standları ve Kırtasiye Rafları', category: 'furniture', unitCost: 14000, defaultQty: 6, minQty: 2, isLocked: false, unitLabel: 'Ünite', scalesWithM2: true, m2Ratio: 12 },
-      { id: 'pos_cash', name: 'Kasa POS, Barkod Okuyucu & Kilitli Para Kasası', category: 'core_tech', unitCost: 22000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'pos_cash', name: 'Kasa POS, Barkod Okuyucu ve Kilitli Para Kasası', category: 'core_tech', unitCost: 22000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'ac_unit', name: 'Inverter Split Klima (18.000 BTU)', category: 'appliances', unitCost: 29500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 45 },
       { id: 'led_signboard', name: 'LED Işıklı Kırtasiye Tabelası', category: 'core_tech', unitCost: 24000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
     ],
     initialInventoryCost: 110000,
     initialInventoryDescription: 'Defterler, kalemler, boyalar, fotokopi kağıtları, sınav hazırlık kitapları ve ofis kırtasiyesi.',
-    softwareLicenseCost: { annual: 9500, monthlyMaintenance: 750, name: 'Kırtasiye Hızlı Kasa & Fotokopi Sayaç Takip Programı' },
+    softwareLicenseCost: { annual: 9500, monthlyMaintenance: 750, name: 'Kırtasiye Hızlı Kasa ve Fotokopi Sayaç Takip Programı' },
     recommendedStaff: [
       { role: 'Kırtasiye ve Baskı Elemanı', count: 1, avgSalary: 28000, isMandatory: false, allowOwnerFulfillment: true }
     ],
-    breakEvenMetric: { label: 'Günlük Kasa Fiş & Fotokopi İşlemi', unitPrice: 120, targetUnitsPerDay: 85, unitLabel: 'Fiş / Gün' },
+    breakEvenMetric: { label: 'Günlük Kasa Fiş ve Fotokopi İşlemi', unitPrice: 120, targetUnitsPerDay: 85, unitLabel: 'Fiş / Gün' },
     revenueModel: {
       periodType: 'daily',
-      volumeLabel: 'Günlük Kırtasiye & Baskı Müşterisi',
+      volumeLabel: 'Günlük Kırtasiye ve Baskı Müşterisi',
       unitLabel: 'Müşteri',
       priceLabel: 'Ortalama Müşteri Fiş Tutarı',
       defaultVolume: 110,
@@ -1034,9 +1034,9 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'cicekci-botanik': {
     id: 'cicekci-botanik',
-    name: 'Çiçekçi & Botanik Tasarım',
+    name: 'Çiçekçi ve Botanik Tasarım',
     emoji: '💐',
-    categoryGroup: 'Perakende & Mağazacılık',
+    categoryGroup: 'Perakende ve Mağazacılık',
     defaultM2: 50,
     fitoutCostPerM2: 3200,
     legalBasis: 'Perakende Ticaret Ruhsatı',
@@ -1047,22 +1047,22 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     equipments: [
       { id: 'fire_ext', name: 'Yangın Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100 },
       { id: 'flower_fridge', name: 'Çift Camlı Kesme Çiçek Soğutma Dolabı (Sıcaklık ve Nem Kontrollü)', category: 'appliances', unitCost: 58000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 50 },
-      { id: 'craft_table', name: 'Ahşap/Mermer Buket Tasarım Tezgahı & Paketleme Standı', category: 'furniture', unitCost: 18000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
+      { id: 'craft_table', name: 'Ahşap/Mermer Buket Tasarım Tezgahı ve Paketleme Standı', category: 'furniture', unitCost: 18000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
       { id: 'plant_stands', name: 'Saksı Bitkileri Merdiven Rafları ve Askılıklar', category: 'furniture', unitCost: 14000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 25 },
-      { id: 'pos_cash', name: 'Kasa POS, Para Çekmecesi & Barkod Okuyucu', category: 'core_tech', unitCost: 19500, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'pos_cash', name: 'Kasa POS, Para Çekmecesi ve Barkod Okuyucu', category: 'core_tech', unitCost: 19500, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'ac_unit', name: 'Inverter Split Klima (18.000 BTU)', category: 'appliances', unitCost: 29500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 45 },
       { id: 'led_signboard', name: 'LED Işıklı Botanik Tabelası', category: 'core_tech', unitCost: 24000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
     ],
     initialInventoryCost: 45000,
     initialInventoryDescription: 'Kesme güller, orkideler, saksı bitkileri, ithal çiçekler, ambalaj kağıtları ve süsleme kurdeleleri.',
-    softwareLicenseCost: { annual: 8500, monthlyMaintenance: 650, name: 'Çiçek Sipariş, Web Entegrasyon & Kurye Takip Yazılımı' },
+    softwareLicenseCost: { annual: 8500, monthlyMaintenance: 650, name: 'Çiçek Sipariş, Web Entegrasyon ve Kurye Takip Yazılımı' },
     recommendedStaff: [
       { role: 'Çiçek Tasarım Ustası', count: 1, avgSalary: 36000, isMandatory: true, allowOwnerFulfillment: true }
     ],
-    breakEvenMetric: { label: 'Günlük Buket & Çiçek Siparişi', unitPrice: 480, targetUnitsPerDay: 15, unitLabel: 'Sipariş / Gün' },
+    breakEvenMetric: { label: 'Günlük Buket ve Çiçek Siparişi', unitPrice: 480, targetUnitsPerDay: 15, unitLabel: 'Sipariş / Gün' },
     revenueModel: {
       periodType: 'daily',
-      volumeLabel: 'Günlük Buket & Çiçek Siparişi',
+      volumeLabel: 'Günlük Buket ve Çiçek Siparişi',
       unitLabel: 'Sipariş',
       priceLabel: 'Buket Başına Ortalama Sipariş Tutarı',
       defaultVolume: 22,
@@ -1080,35 +1080,35 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'telefon-aksesuar': {
     id: 'telefon-aksesuar',
-    name: 'Cep Telefonu, Aksesuar & Teknik Servis',
+    name: 'Cep Telefonu, Aksesuar ve Teknik Servis',
     emoji: '📱',
-    categoryGroup: 'Perakende & Mağazacılık',
+    categoryGroup: 'Perakende ve Mağazacılık',
     defaultM2: 40,
     fitoutCostPerM2: 3400,
     legalBasis: 'Satış Sonrası Hizmetler Yönetmeliği (Ticaret Bakanlığı)',
     statutoryCapital: 50000,
     mandatoryLegalItems: [
-      { name: 'Ustalık Tescili & Belediye Ruhsatı', cost: 16000, description: 'Teknik servis tescili' }
+      { name: 'Ustalık Tescili ve Belediye Ruhsatı', cost: 16000, description: 'Teknik servis tescili' }
     ],
     equipments: [
       { id: 'fire_ext', name: 'Yangın Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100 },
       { id: 'esd_bench', name: 'ESD Antistatik Topraklamalı Servis Masası', category: 'mandatory', unitCost: 19500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 25, regulatoryNote: 'Statik elektrik koruma standardı.' },
-      { id: 'solder_station', name: 'Sıcak Hava Lehim İstasyonu, Dijital Mikroskop & Ekran Ayırıcı', category: 'machinery', unitCost: 32000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'solder_station', name: 'Sıcak Hava Lehim İstasyonu, Dijital Mikroskop ve Ekran Ayırıcı', category: 'machinery', unitCost: 32000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'case_stands', name: 'Işıklı Kılıf Duvar Panelleri ve Cam Kilitli Telefon Vitrinleri', category: 'furniture', unitCost: 36000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Sistem', scalesWithM2: true, m2Ratio: 25 },
-      { id: 'pos_cash', name: 'Barkod POS Kasası & Kilitli Para Kasası', category: 'core_tech', unitCost: 22000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'pos_cash', name: 'Barkod POS Kasası ve Kilitli Para Kasası', category: 'core_tech', unitCost: 22000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'ac_unit', name: 'Inverter Split Klima (18.000 BTU)', category: 'appliances', unitCost: 29500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 40 },
-      { id: 'led_signboard', name: 'LED Işıklı Servis & Aksesuar Tabelası', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
+      { id: 'led_signboard', name: 'LED Işıklı Servis ve Aksesuar Tabelası', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
     ],
     initialInventoryCost: 95000,
     initialInventoryDescription: 'Ekranlar, bataryalar, şarj aletleri, kılıflar, kırılmaz camlar ve soket yedek parçaları.',
-    softwareLicenseCost: { annual: 11000, monthlyMaintenance: 850, name: 'Teknik Servis Cihaz Takip, Barkod & SMS Bildirim Yazılımı' },
+    softwareLicenseCost: { annual: 11000, monthlyMaintenance: 850, name: 'Teknik Servis Cihaz Takip, Barkod ve SMS Bildirim Yazılımı' },
     recommendedStaff: [
       { role: 'Mobil Cihaz Teknikeri', count: 1, avgSalary: 40000, isMandatory: true, allowOwnerFulfillment: true }
     ],
-    breakEvenMetric: { label: 'Günlük Tamir & Aksesuar Satışı', unitPrice: 420, targetUnitsPerDay: 18, unitLabel: 'İşlem / Gün' },
+    breakEvenMetric: { label: 'Günlük Tamir ve Aksesuar Satışı', unitPrice: 420, targetUnitsPerDay: 18, unitLabel: 'İşlem / Gün' },
     revenueModel: {
       periodType: 'daily',
-      volumeLabel: 'Günlük Tamir & Aksesuar Satışı',
+      volumeLabel: 'Günlük Tamir ve Aksesuar Satışı',
       unitLabel: 'İşlem',
       priceLabel: 'İşlem Başına Ortalama Tutar',
       defaultVolume: 24,
@@ -1124,34 +1124,34 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     monthlyAccountingFee: 2600,
   },
 
-  // ================= 5. OTOMOTİV & SANAYİ =================
+  // ================= 5. OTOMOTİV ve SANAYİ =================
   'oto-ekspertiz': {
     id: 'oto-ekspertiz',
     name: 'Oto Ekspertiz İstasyonu',
     emoji: '🔍',
-    categoryGroup: 'Otomotiv & Sanayi',
+    categoryGroup: 'Otomotiv ve Sanayi',
     defaultM2: 180,
     fitoutCostPerM2: 4800,
     legalBasis: 'TSE HYB 13805 Standardı (Ticaret Bakanlığı 2. El Araç Yönetmeliği)',
     statutoryCapital: 200000,
     mandatoryLegalItems: [
-      { name: 'TSE Hizmet Yeterlilik Belgesi Harcı & Kalibrasyon', cost: 65000, description: 'TSE HYB resmi tescili' },
+      { name: 'TSE Hizmet Yeterlilik Belgesi Harcı ve Kalibrasyon', cost: 65000, description: 'TSE HYB resmi tescili' },
       { name: 'Belediye Gayrisıhhi Müessese Ruhsatı', cost: 26000, description: 'İşyeri açma harcı' }
     ],
     equipments: [
       { id: 'fire_ext', name: 'Yangın Söndürme Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 2, minQty: 2, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100, regulatoryNote: 'Yangın Yönetmeliği Md. 99.' },
       { id: 'dyno_test', name: '4x4 Dinamometre Motor Gücü Test Cihazı', category: 'machinery', unitCost: 340000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Hat' },
-      { id: 'brake_test', name: 'Fren Test, Süspansiyon & Yanal Kayma Parkuru', category: 'machinery', unitCost: 260000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Hat' },
-      { id: 'exhaust_vent', name: 'Egzoz Gazı Tahliye & Havalandırma Sistemi', category: 'mandatory', unitCost: 48000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Sistem', regulatoryNote: 'TSE 13805 zorunlu havalandırma standardı.' },
-      { id: 'paint_meter', name: 'Dijital Boya Kalınlık Ölçüm Cihazları (2 Adet) & OBD Arıza Tespit Cihazı', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set' },
+      { id: 'brake_test', name: 'Fren Test, Süspansiyon ve Yanal Kayma Parkuru', category: 'machinery', unitCost: 260000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Hat' },
+      { id: 'exhaust_vent', name: 'Egzoz Gazı Tahliye ve Havalandırma Sistemi', category: 'mandatory', unitCost: 48000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Sistem', regulatoryNote: 'TSE 13805 zorunlu havalandırma standardı.' },
+      { id: 'paint_meter', name: 'Dijital Boya Kalınlık Ölçüm Cihazları (2 Adet) ve OBD Arıza Tespit Cihazı', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set' },
       { id: 'car_lift', name: 'Araç Altı İnceleme Lifti (4 Tonluk Hidrolik Lift)', category: 'machinery', unitCost: 95000, defaultQty: 2, minQty: 1, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 90 },
-      { id: 'lounge_tv', name: 'Müşteri Bekleme Salonu Koltukları, 55 inç Canlı Test İzleme TV & Çay Barı', category: 'furniture', unitCost: 32000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
-      { id: 'pos_cash', name: 'Raporlama Bilgisayarı, Lazer Yazıcı & POS Kasası', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'lounge_tv', name: 'Müşteri Bekleme Salonu Koltukları, 55 inç Canlı Test İzleme TV ve Çay Barı', category: 'furniture', unitCost: 32000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
+      { id: 'pos_cash', name: 'Raporlama Bilgisayarı, Lazer Yazıcı ve POS Kasası', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'led_signboard', name: 'TSE Standartlarında Dış Cephe Işıklı Totem ve Tabela', category: 'core_tech', unitCost: 36000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' }
     ],
     initialInventoryCost: 24000,
     initialInventoryDescription: 'Araç içi koruma kılıfları, test etiketleri, kalibrasyon sıvıları ve raporlama kağıtları.',
-    softwareLicenseCost: { annual: 36000, monthlyMaintenance: 2800, name: 'TSE & Noter Entegre Bulut Oto Ekspertiz Raporlama Yazılımı' },
+    softwareLicenseCost: { annual: 36000, monthlyMaintenance: 2800, name: 'TSE ve Noter Entegre Bulut Oto Ekspertiz Raporlama Yazılımı' },
     recommendedStaff: [
       { role: 'Mesleki Yeterlilik Belgeli Ekspertiz Uzmanı', count: 2, avgSalary: 48000, isMandatory: true, allowOwnerFulfillment: true }
     ],
@@ -1176,15 +1176,15 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'oto-yikama': {
     id: 'oto-yikama',
-    name: 'Oto Yıkama & Detailing (Kuaför)',
+    name: 'Oto Yıkama ve Detailing (Kuaför)',
     emoji: '🚿',
-    categoryGroup: 'Otomotiv & Sanayi',
+    categoryGroup: 'Otomotiv ve Sanayi',
     defaultM2: 150,
     fitoutCostPerM2: 4000,
-    legalBasis: 'İSKİ / Su ve Kanalizasyon İdaresi Atık Su Ön Arıtma & Deşarj Yönetmeliği',
+    legalBasis: 'İSKİ / Su ve Kanalizasyon İdaresi Atık Su Ön Arıtma ve Deşarj Yönetmeliği',
     statutoryCapital: 100000,
     mandatoryLegalItems: [
-      { name: 'Atık Su Deşarj İzni & İSKİ Kanal Bağlantı Onayı', cost: 52000, description: 'Çevre arıtma izni' },
+      { name: 'Atık Su Deşarj İzni ve İSKİ Kanal Bağlantı Onayı', cost: 52000, description: 'Çevre arıtma izni' },
       { name: 'Ruhsat Harçları', cost: 18000, description: 'Oto yıkama ruhsatı' }
     ],
     equipments: [
@@ -1193,18 +1193,18 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       { id: 'wash_pumps', name: '200 Bar Sıcak/Soğuk Sanayi Tipi Basınçlı Yıkama Makineleri', category: 'machinery', unitCost: 24000, defaultQty: 2, minQty: 1, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 75 },
       { id: 'foam_tank', name: 'Paslanmaz Köpük Tankı (60L) ve 500L Kompresör', category: 'appliances', unitCost: 34000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'vac_cleaners', name: '3 Motorlu Islak-Kuru Sanayi Tipi Süpürgeler', category: 'appliances', unitCost: 11000, defaultQty: 2, minQty: 1, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 75 },
-      { id: 'detailing_kit', name: 'Detailing Pasta-Cila & Koltuk Yıkama/Kurutma Makinesi', category: 'machinery', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
-      { id: 'waiting_room', name: 'Müşteri Bekleme Odası Mobilyaları & Çay Otomatı', category: 'furniture', unitCost: 18000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
-      { id: 'pos_cash', name: 'Kasa POS & Para Çekmecesi', category: 'core_tech', unitCost: 16000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
-      { id: 'led_signboard', name: 'Dış LED Tabela & Kameralar', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' }
+      { id: 'detailing_kit', name: 'Detailing Pasta-Cila ve Koltuk Yıkama/Kurutma Makinesi', category: 'machinery', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
+      { id: 'waiting_room', name: 'Müşteri Bekleme Odası Mobilyaları ve Çay Otomatı', category: 'furniture', unitCost: 18000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
+      { id: 'pos_cash', name: 'Kasa POS ve Para Çekmecesi', category: 'core_tech', unitCost: 16000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'led_signboard', name: 'Dış LED Tabela ve Kameralar', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' }
     ],
     initialInventoryCost: 40000,
     initialInventoryDescription: 'Oto şampuanları, jant temizleyiciler, cila pastaları, seramik kaplama kimyasalları ve mikrofiber bezler.',
-    softwareLicenseCost: { annual: 9500, monthlyMaintenance: 750, name: 'Oto Yıkama Hızlı Fiş, Randevu & Abone Takip Yazılımı' },
+    softwareLicenseCost: { annual: 9500, monthlyMaintenance: 750, name: 'Oto Yıkama Hızlı Fiş, Randevu ve Abone Takip Yazılımı' },
     recommendedStaff: [
-      { role: 'Yıkama & Detailing Ustası', count: 2, avgSalary: 34000, isMandatory: true, allowOwnerFulfillment: true }
+      { role: 'Yıkama ve Detailing Ustası', count: 2, avgSalary: 34000, isMandatory: true, allowOwnerFulfillment: true }
     ],
-    breakEvenMetric: { label: 'Günlük Yıkanan & Detailing Yapılan Araç', unitPrice: 450, targetUnitsPerDay: 22, unitLabel: 'Araç / Gün' },
+    breakEvenMetric: { label: 'Günlük Yıkanan ve Detailing Yapılan Araç', unitPrice: 450, targetUnitsPerDay: 22, unitLabel: 'Araç / Gün' },
     revenueModel: {
       periodType: 'daily',
       volumeLabel: 'Günlük Yıkanan Araç Sayısı',
@@ -1225,15 +1225,15 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'lastik-servisi': {
     id: 'lastik-servisi',
-    name: 'Lastik Tamir, Balans & Satış Servisi',
+    name: 'Lastik Tamir, Balans ve Satış Servisi',
     emoji: '🛞',
-    categoryGroup: 'Otomotiv & Sanayi',
+    categoryGroup: 'Otomotiv ve Sanayi',
     defaultM2: 120,
     fitoutCostPerM2: 3800,
     legalBasis: 'Ömrünü Tamamlamış Lastiklerin Kontrolü Yönetmeliği (Çevre Bakanlığı)',
     statutoryCapital: 100000,
     mandatoryLegalItems: [
-      { name: 'Ustalık Tescil & Atık Depolama Ruhsatı', cost: 24000, description: 'Ruhsat harçları' }
+      { name: 'Ustalık Tescil ve Atık Depolama Ruhsatı', cost: 24000, description: 'Ruhsat harçları' }
     ],
     equipments: [
       { id: 'fire_ext', name: 'Yangın Söndürme Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 2, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100 },
@@ -1242,19 +1242,19 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       { id: 'balancer', name: 'Dijital 3D Ekranlı Lastik Balans Makinesi', category: 'machinery', unitCost: 65000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
       { id: 'jacks_set', name: '3 Tonluk Düşük Profil Hidrolik Krikolar ve Sehpa Seti', category: 'machinery', unitCost: 24000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'hotel_racks', name: 'Lastik Oteli Ağır Yük Depolama Rafları', category: 'furniture', unitCost: 32000, defaultQty: 2, minQty: 0, isLocked: false, unitLabel: 'Sistem', scalesWithM2: true, m2Ratio: 50 },
-      { id: 'pos_cash', name: 'Kasa, Bilgisayar & Para Çekmecesi', category: 'core_tech', unitCost: 18000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'pos_cash', name: 'Kasa, Bilgisayar ve Para Çekmecesi', category: 'core_tech', unitCost: 18000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'led_signboard', name: 'Dış Cephe Lastik Servis Tabelası', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
     ],
     initialInventoryCost: 160000,
     initialInventoryDescription: 'Yazlık/kışlık sıfır lastikler, siboplar, kurşun balans ağırlıkları, yama ve fitil tamir kitleri.',
-    softwareLicenseCost: { annual: 11000, monthlyMaintenance: 850, name: 'Lastik Oteli, Barkod & Hızlı Servis Takip Programı' },
+    softwareLicenseCost: { annual: 11000, monthlyMaintenance: 850, name: 'Lastik Oteli, Barkod ve Hızlı Servis Takip Programı' },
     recommendedStaff: [
       { role: 'Lastik ve Balans Ustası', count: 2, avgSalary: 36000, isMandatory: true, allowOwnerFulfillment: true }
     ],
     breakEvenMetric: { label: 'Günlük Lastik Değişim / Tamir Sayısı', unitPrice: 650, targetUnitsPerDay: 12, unitLabel: 'İşlem / Gün' },
     revenueModel: {
       periodType: 'daily',
-      volumeLabel: 'Günlük Lastik & Servis İşlemi',
+      volumeLabel: 'Günlük Lastik ve Servis İşlemi',
       unitLabel: 'Araç',
       priceLabel: 'Araç Başına Ortalama Servis Tutarı',
       defaultVolume: 18,
@@ -1272,31 +1272,31 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'kuru-temizleme': {
     id: 'kuru-temizleme',
-    name: 'Kuru Temizleme & Lostra / Terzi',
+    name: 'Kuru Temizleme ve Lostra / Terzi',
     emoji: '👔',
-    categoryGroup: 'Otomotiv & Sanayi',
+    categoryGroup: 'Otomotiv ve Sanayi',
     defaultM2: 65,
     fitoutCostPerM2: 4200,
     legalBasis: 'Çevre, Şehircilik ve İklim Değişikliği Bakanlığı VOC Emisyon Esasları',
     statutoryCapital: 100000,
     mandatoryLegalItems: [
-      { name: 'Buhar Kazanı & Emisyon Uygunluk İzni', cost: 28000, description: 'Belediye çevre ruhsatı' }
+      { name: 'Buhar Kazanı ve Emisyon Uygunluk İzni', cost: 28000, description: 'Belediye çevre ruhsatı' }
     ],
     equipments: [
       { id: 'fire_ext', name: 'Yangın Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100 },
       { id: 'dry_clean_machine', name: 'Kapalı Devre Çevre Dostu Kuru Temizleme Makinesi (12-15 kg)', category: 'machinery', unitCost: 280000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
-      { id: 'steam_iron', name: 'Vakumlu ve Üflemeli Buharlı Paskala Ütü Tezgahı & Buhar Kazanı', category: 'appliances', unitCost: 48000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
+      { id: 'steam_iron', name: 'Vakumlu ve Üflemeli Buharlı Paskala Ütü Tezgahı ve Buhar Kazanı', category: 'appliances', unitCost: 48000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
       { id: 'conveyor', name: 'Motorlu Döner Elbise Askı Konveyörü (150-200 Parça)', category: 'furniture', unitCost: 42000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 50 },
-      { id: 'stain_remover', name: 'Leke Çıkarma Tezgahı & Terzi Dikiş Makinesi', category: 'machinery', unitCost: 32000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
-      { id: 'counter_pos', name: 'Karşılama Bankosu, Parça Barkod Yazıcısı & Kasa POS', category: 'core_tech', unitCost: 22000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'stain_remover', name: 'Leke Çıkarma Tezgahı ve Terzi Dikiş Makinesi', category: 'machinery', unitCost: 32000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'counter_pos', name: 'Karşılama Bankosu, Parça Barkod Yazıcısı ve Kasa POS', category: 'core_tech', unitCost: 22000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'ac_unit', name: 'Inverter Split Klima (18.000 BTU)', category: 'appliances', unitCost: 29500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 45 },
       { id: 'led_signboard', name: 'LED Işıklı Kuru Temizleme Tabelası', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' }
     ],
     initialInventoryCost: 45000,
     initialInventoryDescription: 'Perkloretilen / hidrokarbon solventler, leke çıkarıcı kimyasallar, elbise poşetleri ve askılar.',
-    softwareLicenseCost: { annual: 11000, monthlyMaintenance: 850, name: 'Kuru Temizleme Parça Takip, Barkod & SMS Otomasyonu' },
+    softwareLicenseCost: { annual: 11000, monthlyMaintenance: 850, name: 'Kuru Temizleme Parça Takip, Barkod ve SMS Otomasyonu' },
     recommendedStaff: [
-      { role: 'Kuru Temizleme & Ütü Ustası', count: 1, avgSalary: 40000, isMandatory: true, allowOwnerFulfillment: true }
+      { role: 'Kuru Temizleme ve Ütü Ustası', count: 1, avgSalary: 40000, isMandatory: true, allowOwnerFulfillment: true }
     ],
     breakEvenMetric: { label: 'Günlük Kuru Temizleme Parça Sayısı', unitPrice: 260, targetUnitsPerDay: 30, unitLabel: 'Parça / Gün' },
     revenueModel: {
@@ -1320,36 +1320,36 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   // ================= 26. KREŞ & GÜNDÜZ BAKIMEVİ =================
   'kres-gunduz-bakimevi': {
     id: 'kres-gunduz-bakimevi',
-    name: 'Kreş & Gündüz Bakımevi / Anaokulu',
+    name: 'Kreş ve Gündüz Bakımevi / Anaokulu',
     emoji: '👶',
-    categoryGroup: 'Finans & Hizmet',
+    categoryGroup: 'Finans ve Hizmet',
     defaultM2: 220,
     fitoutCostPerM2: 3500,
     legalBasis: 'Aile ve Sosyal Hizmetler Bakanlığı Özel Kreş ve Gündüz Bakımevleri Yönetmeliği',
     statutoryCapital: 300000,
     mandatoryLegalItems: [
-      { name: 'Aile Bakanlığı Açılış İzin Harcı & Ruhsatı', cost: 45000, description: 'İl Aile ve Sosyal Hizmetler Müdürlüğü onay harcı' },
-      { name: 'İtfaiye Yangın & Çift Kaçış Merdiveni Uygunluk Raporu', cost: 18000, description: 'Bina tahliye ve yangın güvenlik onayı' },
-      { name: 'İl Sağlık Müdürlüğü Hijyen & Kapasite Raporu', cost: 12000, description: 'Grup odaları hava debisi ve aydınlatma onayı' },
+      { name: 'Aile Bakanlığı Açılış İzin Harcı ve Ruhsatı', cost: 45000, description: 'İl Aile ve Sosyal Hizmetler Müdürlüğü onay harcı' },
+      { name: 'İtfaiye Yangın ve Çift Kaçış Merdiveni Uygunluk Raporu', cost: 18000, description: 'Bina tahliye ve yangın güvenlik onayı' },
+      { name: 'İl Sağlık Müdürlüğü Hijyen ve Kapasite Raporu', cost: 12000, description: 'Grup odaları hava debisi ve aydınlatma onayı' },
       { name: 'Ticaret Sicil Şirket Kuruluş Harçları', cost: 24000, description: 'Ana sözleşme ve tescil' }
     ],
     equipments: [
-      { id: 'fire_ext', name: 'Yangın Söndürme Tüpü & Yangın Dolabı (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 3, minQty: 2, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 75, regulatoryNote: 'Özel Kreş Yönetmeliği yangın güvenlik şartı.' },
+      { id: 'fire_ext', name: 'Yangın Söndürme Tüpü ve Yangın Dolabı (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 3, minQty: 2, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 75, regulatoryNote: 'Özel Kreş Yönetmeliği yangın güvenlik şartı.' },
       { id: 'cctv_parent', name: 'Ebeveyn Canlı İzleme NVR Güvenlik Kamera Sistemi (16 Kamera)', category: 'core_tech', unitCost: 38000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', description: 'Tüm sınıfları ve bahçeyi kaydeden yüksek çözünürlüklü IP kamera seti.' },
-      { id: 'kids_furniture', name: 'Ahşap Ergonomik Çocuk Aktivite Masası & Sandalye Seti (4 Grup)', category: 'furniture', unitCost: 42000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 50 },
-      { id: 'soft_play', name: 'Yumuşak Zemin Kaplama, Top Havuzu & Eğitici Oyun Alanı', category: 'machinery', unitCost: 55000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
-      { id: 'beds_rest', name: 'İstiflenebilir Anti-Bakteriyel Çocuk Yatakları & Uyku Seti (30 Adet)', category: 'furniture', unitCost: 36000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
-      { id: 'kitchen_inox', name: 'Paslanmaz Çelik Kreş Mutfak & Yemekhane Ekipmanları', category: 'appliances', unitCost: 65000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
-      { id: 'smart_board', name: 'Etkileşimli Akıllı Eğitim Tahtası & Ses Sistemi', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
-      { id: 'ac_system', name: 'Merkezi Havalandırma & Filtreli Inverter Klimalar', category: 'appliances', unitCost: 58000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 80 }
+      { id: 'kids_furniture', name: 'Ahşap Ergonomik Çocuk Aktivite Masası ve Sandalye Seti (4 Grup)', category: 'furniture', unitCost: 42000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 50 },
+      { id: 'soft_play', name: 'Yumuşak Zemin Kaplama, Top Havuzu ve Eğitici Oyun Alanı', category: 'machinery', unitCost: 55000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'beds_rest', name: 'İstiflenebilir Anti-Bakteriyel Çocuk Yatakları ve Uyku Seti (30 Adet)', category: 'furniture', unitCost: 36000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'kitchen_inox', name: 'Paslanmaz Çelik Kreş Mutfak ve Yemekhane Ekipmanları', category: 'appliances', unitCost: 65000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'smart_board', name: 'Etkileşimli Akıllı Eğitim Tahtası ve Ses Sistemi', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
+      { id: 'ac_system', name: 'Merkezi Havalandırma ve Filtreli Inverter Klimalar', category: 'appliances', unitCost: 58000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 80 }
     ],
     initialInventoryCost: 35000,
     initialInventoryDescription: 'Montessori materyalleri, boyama setleri, hijyen sarf malzemeleri ve ilk yardım kitleri.',
-    softwareLicenseCost: { annual: 18000, monthlyMaintenance: 1200, name: 'Kreş Ebeveyn İletişim, Yemek & Yoklama Otomasyonu' },
+    softwareLicenseCost: { annual: 18000, monthlyMaintenance: 1200, name: 'Kreş Ebeveyn İletişim, Yemek ve Yoklama Otomasyonu' },
     recommendedStaff: [
       { role: 'Kurum Müdürü (Çocuk Gelişimi / Okul Öncesi Lisans)', count: 1, avgSalary: 60000, isMandatory: true, allowOwnerFulfillment: true },
-      { role: 'Okul Öncesi Öğretmeni & Eğitmen', count: 2, avgSalary: 42000, isMandatory: true },
-      { role: 'Yardımcı Bakıcı & Mutfak Personeli', count: 1, avgSalary: 30000, isMandatory: true }
+      { role: 'Okul Öncesi Öğretmeni ve Eğitmen', count: 2, avgSalary: 42000, isMandatory: true },
+      { role: 'Yardımcı Bakıcı ve Mutfak Personeli', count: 1, avgSalary: 30000, isMandatory: true }
     ],
     breakEvenMetric: { label: 'Aylık Kayıtlı Öğrenci Sayısı', unitPrice: 18000, targetUnitsPerDay: 20, unitLabel: 'Öğrenci' },
     revenueModel: {
@@ -1370,34 +1370,34 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     monthlyAccountingFee: 4000,
   },
 
-  // ================= 27. KURYE & LOJİSTİK =================
+  // ================= 27. KURYE ve LOJİSTİK =================
   'lojistik-kurye': {
     id: 'lojistik-kurye',
-    name: 'Kurye Dağıtım & Şehir İçi Lojistik',
+    name: 'Kurye Dağıtım ve Şehir İçi Lojistik',
     emoji: '🛵',
-    categoryGroup: 'Finans & Hizmet',
+    categoryGroup: 'Finans ve Hizmet',
     defaultM2: 40,
     fitoutCostPerM2: 2200,
     legalBasis: 'Ulaştırma ve Altyapı Bakanlığı Kargo ve Kurye Yönetmeliği (P2 / K1)',
     statutoryCapital: 100000,
     mandatoryLegalItems: [
       { name: 'Ulaştırma Bakanlığı P2 / Kurye Yetki Belgesi Harcı', cost: 65000, description: 'Şehir içi kargo/kurye işletme yetkilendirmesi' },
-      { name: 'Şirket Kuruluş & Vergi Levhası', cost: 20000, description: 'Ticaret Sicil tescili' },
+      { name: 'Şirket Kuruluş ve Vergi Levhası', cost: 20000, description: 'Ticaret Sicil tescili' },
       { name: 'Belediye İşyeri Ruhsat Harcı', cost: 10000, description: 'Lojistik ofis ruhsatı' }
     ],
     equipments: [
       { id: 'fire_ext', name: 'Yangın Söndürme Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100 },
-      { id: 'dispatch_server', name: 'Kurye Rota Optimizasyon Sunucusu & Çoklu Çağrı PC İstasyonu', category: 'core_tech', unitCost: 32000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', description: 'Canlı GPS kurye haritası ve sipariş dağıtım terminali.' },
-      { id: 'barcode_scanners', name: 'Endüstriyel El Terminalleri & Barkod/Karekod Okuyucular (4 Adet)', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
-      { id: 'secure_racks', name: 'Kilitli Emanet & Paket Ayrıştırma Raf Sistemi', category: 'furniture', unitCost: 18000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'dispatch_server', name: 'Kurye Rota Optimizasyon Sunucusu ve Çoklu Çağrı PC İstasyonu', category: 'core_tech', unitCost: 32000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', description: 'Canlı GPS kurye haritası ve sipariş dağıtım terminali.' },
+      { id: 'barcode_scanners', name: 'Endüstriyel El Terminalleri ve Barkod/Karekod Okuyucular (4 Adet)', category: 'core_tech', unitCost: 28000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'secure_racks', name: 'Kilitli Emanet ve Paket Ayrıştırma Raf Sistemi', category: 'furniture', unitCost: 18000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'courier_gear', name: 'Kurye Güvenlik Ekipman Seti (DOT Kask, Reflektörlü Mont, Termal Çantalar - 4 Kurye)', category: 'mandatory', unitCost: 24000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
-      { id: 'cctv_kit', name: 'Güvenlik Kamera Sistemi (Ofis & Depo)', category: 'core_tech', unitCost: 16000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' }
+      { id: 'cctv_kit', name: 'Güvenlik Kamera Sistemi (Ofis ve Depo)', category: 'core_tech', unitCost: 16000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' }
     ],
     initialInventoryCost: 18000,
     initialInventoryDescription: 'Kargo zarfları, hava kabarcıklı poşetler, bantlar ve fatura fiş ruloları.',
-    softwareLicenseCost: { annual: 24000, monthlyMaintenance: 1600, name: 'Canlı Kurye Takip, Mobil Sürücü Uygulaması & Müşteri Takip API' },
+    softwareLicenseCost: { annual: 24000, monthlyMaintenance: 1600, name: 'Canlı Kurye Takip, Mobil Sürücü Uygulaması ve Müşteri Takip API' },
     recommendedStaff: [
-      { role: 'Operasyon & Filo Sorumlusu', count: 1, avgSalary: 45000, isMandatory: true, allowOwnerFulfillment: true },
+      { role: 'Operasyon ve Filo Sorumlusu', count: 1, avgSalary: 45000, isMandatory: true, allowOwnerFulfillment: true },
       { role: 'Motorlu Kurye', count: 3, avgSalary: 35000, isMandatory: true }
     ],
     breakEvenMetric: { label: 'Günlük Teslim Edilen Paket / Gönderi', unitPrice: 75, targetUnitsPerDay: 85, unitLabel: 'Paket / Gün' },
@@ -1419,36 +1419,36 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     monthlyAccountingFee: 3000,
   },
 
-  // ================= 28. MİMARLIK & MÜHENDİSLİK =================
+  // ================= 28. MİMARLIK ve MÜHENDİSLİK =================
   'mimarlik-muhendislik': {
     id: 'mimarlik-muhendislik',
-    name: 'Mimarlık & Mühendislik Proje Ofisi',
+    name: 'Mimarlık ve Mühendislik Proje Ofisi',
     emoji: '📐',
-    categoryGroup: 'Finans & Hizmet',
+    categoryGroup: 'Finans ve Hizmet',
     defaultM2: 55,
     fitoutCostPerM2: 2800,
     legalBasis: 'TMMOB Mimarlar Odası / İnşaat Mühendisleri Odası Büro Tescil Belgesi (BTB)',
     statutoryCapital: 50000,
     mandatoryLegalItems: [
-      { name: 'TMMOB Oda Kayıt & Büro Tescil Belgesi (BTB) Harcı', cost: 22000, description: 'Oda serbest mimarlık/mühendislik tescili' },
-      { name: 'Limited Şirket / Şahıs Kuruluş & Tescil Harcı', cost: 18000, description: 'Ticaret Sicil tescili' },
+      { name: 'TMMOB Oda Kayıt ve Büro Tescil Belgesi (BTB) Harcı', cost: 22000, description: 'Oda serbest mimarlık/mühendislik tescili' },
+      { name: 'Limited Şirket / Şahıs Kuruluş ve Tescil Harcı', cost: 18000, description: 'Ticaret Sicil tescili' },
       { name: 'Belediye İşyeri Ruhsat Harcı', cost: 9500, description: 'Ofis çalışma ruhsatı' }
     ],
     equipments: [
       { id: 'fire_ext', name: 'Yangın Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100 },
-      { id: 'render_workstations', name: 'Yüksek Performanslı 3D Render & BIM İş İstasyonları (Çift Monitör - 2 Adet)', category: 'core_tech', unitCost: 75000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', description: 'RTX ekran kartlı, 64GB RAM mimari çizim ve render PC takımları.' },
+      { id: 'render_workstations', name: 'Yüksek Performanslı 3D Render ve BIM İş İstasyonları (Çift Monitör - 2 Adet)', category: 'core_tech', unitCost: 75000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', description: 'RTX ekran kartlı, 64GB RAM mimari çizim ve render PC takımları.' },
       { id: 'plotter_a0', name: 'A0 Geniş Format Renkli Mühendislik Plotter / Çizici', category: 'machinery', unitCost: 65000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
-      { id: 'plan_archive', name: 'Çelik Yatay Pafta & Proje Arşiv Dolabı', category: 'furniture', unitCost: 18000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
-      { id: 'meeting_table', name: 'Müşteri Proje Sunum & Müzakere Toplantı Masası Grubu', category: 'furniture', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Takım' },
+      { id: 'plan_archive', name: 'Çelik Yatay Pafta ve Proje Arşiv Dolabı', category: 'furniture', unitCost: 18000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'meeting_table', name: 'Müşteri Proje Sunum ve Müzakere Toplantı Masası Grubu', category: 'furniture', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Takım' },
       { id: 'presentation_screen', name: '55 inç 4K 3D Render ve Proje Sunum Ekranı', category: 'core_tech', unitCost: 19500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
       { id: 'ac_unit', name: 'Inverter Split Klima (18.000 BTU)', category: 'appliances', unitCost: 29500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 45 }
     ],
     initialInventoryCost: 12000,
     initialInventoryDescription: 'A0/A1 plotter rulo kağıtları, kartuşlar, numune malzeme katalogları ve kurumsal dosyalar.',
-    softwareLicenseCost: { annual: 48000, monthlyMaintenance: 2800, name: 'BIM / CAD & 3D Mimari Modelleme Lisans Paketi (Autodesk Revit / Archicad / Lumion)' },
+    softwareLicenseCost: { annual: 48000, monthlyMaintenance: 2800, name: 'BIM / CAD ve 3D Mimari Modelleme Lisans Paketi (Autodesk Revit / Archicad / Lumion)' },
     recommendedStaff: [
       { role: 'Yönetici Mimar / İnşaat Mühendisi (İmza Yetkili)', count: 1, avgSalary: 70000, isMandatory: true, allowOwnerFulfillment: true },
-      { role: '3D Görselleştirme & Çizim Teknikeri', count: 1, avgSalary: 42000, isMandatory: false }
+      { role: '3D Görselleştirme ve Çizim Teknikeri', count: 1, avgSalary: 42000, isMandatory: false }
     ],
     breakEvenMetric: { label: 'Aylık Tamamlanan Proje Sayısı', unitPrice: 75000, targetUnitsPerDay: 1, unitLabel: 'Proje / Ay' },
     revenueModel: {
@@ -1469,10 +1469,10 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     monthlyAccountingFee: 3200,
   },
 
-  // ================= 29. PASTANE & TATLICI =================
+  // ================= 29. PASTANE ve TATLICI =================
   'tatlici-pastane': {
     id: 'tatlici-pastane',
-    name: 'Pastane, Tatlıcı & Butik Fırın',
+    name: 'Pastane, Tatlıcı ve Butik Fırın',
     emoji: '🍰',
     categoryGroup: 'Yeme - İçme',
     defaultM2: 75,
@@ -1485,27 +1485,27 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       { name: 'İtfaiye Baca ve Yangın Uygunluk Raporu', cost: 9000, description: 'Fırın bacası onay raporu' }
     ],
     equipments: [
-      { id: 'fire_ext', name: 'Yangın Söndürme Tüpü (6kg ABC) & Yangın Battaniyesi', category: 'mandatory', unitCost: 4500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 75 },
+      { id: 'fire_ext', name: 'Yangın Söndürme Tüpü (6kg ABC) ve Yangın Battaniyesi', category: 'mandatory', unitCost: 4500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 75 },
       { id: 'cake_showcase', name: 'Nem Ayarlı LED Işıklı Yatay Pasta Teşhir Dolabı (2.5 Metre)', category: 'appliances', unitCost: 78000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', description: 'Pastaların kurumasını önleyen cam vitrinli buzdolabı.' },
-      { id: 'convection_oven', name: 'Konveksiyonel 4 Tepsili Buharlı Pasta & Börek Fırını', category: 'machinery', unitCost: 65000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
-      { id: 'planetary_mixer', name: 'Planet Mikser (20 Litre) & Hamur Yoğurma Makinesi', category: 'machinery', unitCost: 38000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'convection_oven', name: 'Konveksiyonel 4 Tepsili Buharlı Pasta ve Börek Fırını', category: 'machinery', unitCost: 65000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
+      { id: 'planetary_mixer', name: 'Planet Mikser (20 Litre) ve Hamur Yoğurma Makinesi', category: 'machinery', unitCost: 38000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'inox_workbenches', name: 'Paslanmaz Çelik Mermer Tezgahlı Çalışma Bankoları', category: 'furniture', unitCost: 32000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
-      { id: 'espresso_tea', name: 'Çift Gruplu Espresso Kahve Makinesi & Otomatik Çay Kazanı', category: 'appliances', unitCost: 42000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
-      { id: 'patisserie_tables', name: 'İç & Dış Mekan Müşteri Masaları ve Sandalyeleri (6 Masa Takımı)', category: 'furniture', unitCost: 36000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 20 },
-      { id: 'pos_counter', name: 'Dokunmatik Kasa POS, Barkodlu Terazi & Çekmece', category: 'core_tech', unitCost: 24000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'espresso_tea', name: 'Çift Gruplu Espresso Kahve Makinesi ve Otomatik Çay Kazanı', category: 'appliances', unitCost: 42000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
+      { id: 'patisserie_tables', name: 'İç ve Dış Mekan Müşteri Masaları ve Sandalyeleri (6 Masa Takımı)', category: 'furniture', unitCost: 36000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Takım', scalesWithM2: true, m2Ratio: 20 },
+      { id: 'pos_counter', name: 'Dokunmatik Kasa POS, Barkodlu Terazi ve Çekmece', category: 'core_tech', unitCost: 24000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'ac_unit', name: 'Inverter Split Klima (18.000 BTU)', category: 'appliances', unitCost: 29500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 45 }
     ],
     initialInventoryCost: 65000,
     initialInventoryDescription: 'Un, tereyağı, Belçika çikolatası, fıstık, meyve püreleri, pasta kutuları ve ambalaj malzemeleri.',
-    softwareLicenseCost: { annual: 12000, monthlyMaintenance: 950, name: 'Pastane Adisyon, Reçete Maliyet & Hızlı Satış POS Yazılımı' },
+    softwareLicenseCost: { annual: 12000, monthlyMaintenance: 950, name: 'Pastane Adisyon, Reçete Maliyet ve Hızlı Satış POS Yazılımı' },
     recommendedStaff: [
-      { role: 'Baş Pastacı & Tatlı Ustası', count: 1, avgSalary: 55000, isMandatory: true, allowOwnerFulfillment: true },
-      { role: 'Servis, Barista & Kasa Personeli', count: 1, avgSalary: 32000, isMandatory: true }
+      { role: 'Baş Pastacı ve Tatlı Ustası', count: 1, avgSalary: 55000, isMandatory: true, allowOwnerFulfillment: true },
+      { role: 'Servis, Barista ve Kasa Personeli', count: 1, avgSalary: 32000, isMandatory: true }
     ],
     breakEvenMetric: { label: 'Günlük Satılan Pasta / Tatlı Porsiyonu', unitPrice: 150, targetUnitsPerDay: 50, unitLabel: 'Porsiyon / Gün' },
     revenueModel: {
       periodType: 'daily',
-      volumeLabel: 'Günlük Satılan Pasta & Tatlı Porsiyon Sayısı',
+      volumeLabel: 'Günlük Satılan Pasta ve Tatlı Porsiyon Sayısı',
       unitLabel: 'Porsiyon',
       priceLabel: 'Porsiyon Başına Ortalama Satış Fiyatı',
       defaultVolume: 90,
@@ -1524,9 +1524,9 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   // ================= 30. PSİKOLOJİK DANIŞMANLIK =================
   'psikolojik-danismanlik': {
     id: 'psikolojik-danismanlik',
-    name: 'Psikolojik Danışmanlık & Terapi',
+    name: 'Psikolojik Danışmanlık ve Terapi',
     emoji: '🧠',
-    categoryGroup: 'Kişisel Bakım & Sağlık',
+    categoryGroup: 'Kişisel Bakım ve Sağlık',
     defaultM2: 55,
     fitoutCostPerM2: 2600,
     legalBasis: 'İl Sağlık Müdürlüğü ve Aile ve Sosyal Hizmetler İl Müdürlüğü Danışmanlık Yönetmeliği',
@@ -1538,17 +1538,17 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     ],
     equipments: [
       { id: 'fire_ext', name: 'Yangın Tüpü (6kg ABC)', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100 },
-      { id: 'acoustic_panels', name: 'Akustik Ses Yalıtımlı Terapi Odası Kapı & Duvar Panelleri', category: 'furniture', unitCost: 28000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', description: 'Danışan gizliliği için ses yalıtım sistemi.' },
-      { id: 'therapy_armchairs', name: 'Ortopedik Konforlu Terapi Koltuk Grubu & Sehpa Seti', category: 'furniture', unitCost: 24000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Takım' },
+      { id: 'acoustic_panels', name: 'Akustik Ses Yalıtımlı Terapi Odası Kapı ve Duvar Panelleri', category: 'furniture', unitCost: 28000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', description: 'Danışan gizliliği için ses yalıtım sistemi.' },
+      { id: 'therapy_armchairs', name: 'Ortopedik Konforlu Terapi Koltuk Grubu ve Sehpa Seti', category: 'furniture', unitCost: 24000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Takım' },
       { id: 'white_noise', name: 'Beyaz Gürültü (White Noise) Ses Maskeleme Cihazı', category: 'core_tech', unitCost: 6500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet' },
-      { id: 'psychology_tests', name: 'Akredite Psikolojik Test & Değerlendirme Materyalleri Kiti', category: 'core_tech', unitCost: 18000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
-      { id: 'reception_lounge', name: 'Danışan Bekleme Odası Koltukları & Dinlendirici Işık Ünitesi', category: 'furniture', unitCost: 16000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Takım' },
-      { id: 'pc_setup', name: 'Danışan Kayıt PC, Yazıcı & Kilitli Gizli Evrak Arşivi', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'psychology_tests', name: 'Akredite Psikolojik Test ve Değerlendirme Materyalleri Kiti', category: 'core_tech', unitCost: 18000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'reception_lounge', name: 'Danışan Bekleme Odası Koltukları ve Dinlendirici Işık Ünitesi', category: 'furniture', unitCost: 16000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Takım' },
+      { id: 'pc_setup', name: 'Danışan Kayıt PC, Yazıcı ve Kilitli Gizli Evrak Arşivi', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'ac_unit', name: 'Inverter Split Klima (18.000 BTU)', category: 'appliances', unitCost: 29500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 45 }
     ],
     initialInventoryCost: 8000,
     initialInventoryDescription: 'Danışan formları, test materyalleri, aromaterapi difüzörleri ve ikram paketleri.',
-    softwareLicenseCost: { annual: 10000, monthlyMaintenance: 750, name: 'Danışan Randevu, Online Terapi Entegrasyonu & KVKK Uyumlu Not Yazılımı' },
+    softwareLicenseCost: { annual: 10000, monthlyMaintenance: 750, name: 'Danışan Randevu, Online Terapi Entegrasyonu ve KVKK Uyumlu Not Yazılımı' },
     recommendedStaff: [
       { role: 'Uzman Klinik Psikolog / Aile Danışmanı', count: 1, avgSalary: 65000, isMandatory: true, allowOwnerFulfillment: true }
     ],
@@ -1574,33 +1574,33 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   // ================= 31. SÜRÜCÜ KURSU =================
   'surucu-kursu': {
     id: 'surucu-kursu',
-    name: 'Sürücü Kursu & MTSK Merkezi',
+    name: 'Sürücü Kursu ve MTSK Merkezi',
     emoji: '🚗',
-    categoryGroup: 'Finans & Hizmet',
+    categoryGroup: 'Finans ve Hizmet',
     defaultM2: 140,
     fitoutCostPerM2: 3000,
     legalBasis: 'MEB Özel Motorlu Taşıt Sürücüleri Kursu Yönetmeliği',
     statutoryCapital: 250000,
     mandatoryLegalItems: [
-      { name: 'MEB Özel Öğretim Kurumu Açılış İzin Harcı & Ruhsatı', cost: 42000, description: 'İl Milli Eğitim Müdürlüğü açılış tescili' },
+      { name: 'MEB Özel Öğretim Kurumu Açılış İzin Harcı ve Ruhsatı', cost: 42000, description: 'İl Milli Eğitim Müdürlüğü açılış tescili' },
       { name: 'İtfaiye ve MEB Derslik Uygunluk Raporu', cost: 16000, description: 'Tahliye ve aydınlatma onayı' },
       { name: 'Şirket Kuruluş ve Ticaret Sicil Gazetesi', cost: 22000, description: 'Şirket ana sözleşme tescili' }
     ],
     equipments: [
-      { id: 'fire_ext', name: 'Yangın Söndürme Tüpü & İlkyardım Dolabı', category: 'mandatory', unitCost: 4500, defaultQty: 2, minQty: 2, isLocked: true, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 75 },
+      { id: 'fire_ext', name: 'Yangın Söndürme Tüpü ve İlkyardım Dolabı', category: 'mandatory', unitCost: 4500, defaultQty: 2, minQty: 2, isLocked: true, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 75 },
       { id: 'driver_simulator', name: 'MEB Onaylı 3 Ekranlı Sürücü Eğitim Simülatörü', category: 'machinery', unitCost: 95000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', description: 'MEB mevzuatınca zorunlu simülatör cihazı.' },
-      { id: 'classroom_desks', name: 'Trafik & İlkyardım Derslik Sıraları & Sandalyeleri (20 Kişilik)', category: 'furniture', unitCost: 34000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set' },
+      { id: 'classroom_desks', name: 'Trafik ve İlkyardım Derslik Sıraları ve Sandalyeleri (20 Kişilik)', category: 'furniture', unitCost: 34000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set' },
       { id: 'engine_cutout_model', name: 'Kesit Motor ve Şanzıman Mekanik Eğitim Maketi', category: 'core_tech', unitCost: 22000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet' },
-      { id: 'smart_board_meb', name: 'Derslik Akıllı Tahta & Projeksiyon Sistemi', category: 'core_tech', unitCost: 24000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
+      { id: 'smart_board_meb', name: 'Derslik Akıllı Tahta ve Projeksiyon Sistemi', category: 'core_tech', unitCost: 24000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set' },
       { id: 'admin_furniture', name: 'Müdür Odası, Öğretmenler Odası ve Kayıt Masaları', category: 'furniture', unitCost: 32000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
-      { id: 'ac_unit', name: 'Derslik & İdare Inverter Klimalar (2 Adet)', category: 'appliances', unitCost: 48000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 70 }
+      { id: 'ac_unit', name: 'Derslik ve İdare Inverter Klimalar (2 Adet)', category: 'appliances', unitCost: 48000, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 70 }
     ],
     initialInventoryCost: 15000,
     initialInventoryDescription: 'Trafik ders kitapları, ilkyardım mankenleri, makbuzlar ve MEBBİS formları.',
-    softwareLicenseCost: { annual: 16000, monthlyMaintenance: 1100, name: 'MEBBİS Entegre Sürücü Kursu Otomasyonu, e-Sınav & Ders Takip Yazılımı' },
+    softwareLicenseCost: { annual: 16000, monthlyMaintenance: 1100, name: 'MEBBİS Entegre Sürücü Kursu Otomasyonu, e-Sınav ve Ders Takip Yazılımı' },
     recommendedStaff: [
       { role: 'Kurum Müdürü (MEB Şartlarını Taşıyan Lisans Mezunu)', count: 1, avgSalary: 55000, isMandatory: true, allowOwnerFulfillment: true },
-      { role: 'Direksiyon & Trafik Usta Öğreticisi', count: 2, avgSalary: 40000, isMandatory: true }
+      { role: 'Direksiyon ve Trafik Usta Öğreticisi', count: 2, avgSalary: 40000, isMandatory: true }
     ],
     breakEvenMetric: { label: 'Aylık Yeni Ehliyet Kursiyer Kaydı', unitPrice: 16000, targetUnitsPerDay: 18, unitLabel: 'Kursiyer / Ay' },
     revenueModel: {
@@ -1624,9 +1624,9 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   // ================= 32. VETERİNER KLİNİĞİ =================
   'veteriner-klinigi': {
     id: 'veteriner-klinigi',
-    name: 'Veteriner Kliniği & Hayvan Hastanesi',
+    name: 'Veteriner Kliniği ve Hayvan Hastanesi',
     emoji: '🩺',
-    categoryGroup: 'Kişisel Bakım & Sağlık',
+    categoryGroup: 'Kişisel Bakım ve Sağlık',
     defaultM2: 85,
     fitoutCostPerM2: 4800,
     legalBasis: 'Tarım ve Orman Bakanlığı Veteriner Teşhis ve Tedavi Merkezleri Yönetmeliği',
@@ -1638,27 +1638,27 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       { name: 'Belediye İşyeri Açma Ruhsatı', cost: 12000, description: 'Sıhhi müessese ruhsatı' }
     ],
     equipments: [
-      { id: 'fire_ext', name: 'Yangın Söndürme Tüpü & Medikal Atık Kutusu', category: 'mandatory', unitCost: 4500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 85 },
+      { id: 'fire_ext', name: 'Yangın Söndürme Tüpü ve Medikal Atık Kutusu', category: 'mandatory', unitCost: 4500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 85 },
       { id: 'dr_xray', name: 'Yüksek Frekanslı Dijital Veteriner Röntgen (DR) Sistemi', category: 'machinery', unitCost: 240000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', description: 'Kurşun zırhlı oda için doğrudan dijital röntgen dedektörü ve jeneratör.' },
-      { id: 'blood_analyzer', name: 'Otomatik Veteriner Biyokimya & Hemogram Kan Sayım Cihazı', category: 'core_tech', unitCost: 110000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
-      { id: 'operation_table', name: 'Paslanmaz Hidrolik Cerrahi Operasyon Masası & Tavan Skialitik Lambası', category: 'machinery', unitCost: 48000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Takım' },
-      { id: 'autoclave_vet', name: 'B Sınıfı Medikal Otoklav Sterilizatör & Cerrahi El Aletleri Seti', category: 'appliances', unitCost: 38000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
-      { id: 'icu_cages', name: 'Paslanmaz Çelik Hasta Hayvan Post-Op & Yoğun Bakım Kafes Ünitesi (6 Bölmeli)', category: 'furniture', unitCost: 36000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'blood_analyzer', name: 'Otomatik Veteriner Biyokimya ve Hemogram Kan Sayım Cihazı', category: 'core_tech', unitCost: 110000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'operation_table', name: 'Paslanmaz Hidrolik Cerrahi Operasyon Masası ve Tavan Skialitik Lambası', category: 'machinery', unitCost: 48000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Takım' },
+      { id: 'autoclave_vet', name: 'B Sınıfı Medikal Otoklav Sterilizatör ve Cerrahi El Aletleri Seti', category: 'appliances', unitCost: 38000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'icu_cages', name: 'Paslanmaz Çelik Hasta Hayvan Post-Op ve Yoğun Bakım Kafes Ünitesi (6 Bölmeli)', category: 'furniture', unitCost: 36000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'vaccine_fridge', name: 'Dijital Sıcaklık Takip Kayıtlı Aşı ve İlaç Medikal Buzdolabı', category: 'appliances', unitCost: 28000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Adet' },
-      { id: 'examination_table', name: 'Muayene Masası, Hasta Tartısı & Otoskop/Oftalmoskop Kiti', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
+      { id: 'examination_table', name: 'Muayene Masası, Hasta Tartısı ve Otoskop/Oftalmoskop Kiti', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },
       { id: 'ac_unit', name: 'Inverter Split Klima (18.000 BTU)', category: 'appliances', unitCost: 29500, defaultQty: 1, minQty: 0, isLocked: false, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 45 }
     ],
     initialInventoryCost: 85000,
     initialInventoryDescription: 'Aşılar, antibiyotikler, anestezi ilaçları, serumlar, bandaj ve cerrahi sarf malzemeleri.',
-    softwareLicenseCost: { annual: 16000, monthlyMaintenance: 1200, name: 'Veteriner Hasta Takip, Aşı Hatırlatma, Çip & e-Reçete (İTS/ATS) Entegrasyonu' },
+    softwareLicenseCost: { annual: 16000, monthlyMaintenance: 1200, name: 'Veteriner Hasta Takip, Aşı Hatırlatma, Çip ve e-Reçete (İTS/ATS) Entegrasyonu' },
     recommendedStaff: [
       { role: 'Sorumlu Veteriner Hekim (Klinik Sahibi)', count: 1, avgSalary: 75000, isMandatory: true, allowOwnerFulfillment: true },
-      { role: 'Veteriner Sağlık Teknikeri & Yardımcı', count: 1, avgSalary: 38000, isMandatory: false }
+      { role: 'Veteriner Sağlık Teknikeri ve Yardımcı', count: 1, avgSalary: 38000, isMandatory: false }
     ],
-    breakEvenMetric: { label: 'Günlük Muayene, Aşı & Operasyon Sayısı', unitPrice: 1250, targetUnitsPerDay: 6, unitLabel: 'İşlem / Gün' },
+    breakEvenMetric: { label: 'Günlük Muayene, Aşı ve Operasyon Sayısı', unitPrice: 1250, targetUnitsPerDay: 6, unitLabel: 'İşlem / Gün' },
     revenueModel: {
       periodType: 'daily',
-      volumeLabel: 'Günlük Tamamlanan Muayene, Aşı & Tedavi Sayısı',
+      volumeLabel: 'Günlük Tamamlanan Muayene, Aşı ve Tedavi Sayısı',
       unitLabel: 'İşlem',
       priceLabel: 'İşlem Başına Ortalama Veterinerlik Hizmet Geliri',
       defaultVolume: 14,
@@ -1674,15 +1674,15 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     monthlyAccountingFee: 3200,
   },
 
-  // ================= YENİ EKLENEN 22 POPÜLER MESLEK & SEKTÖR =================
+  // ================= YENİ EKLENEN 22 POPÜLER MESLEK ve SEKTÖR =================
   'bubble-tea-bar': {
   "id": "bubble-tea-bar",
-  "name": "Bubble Tea & Özel İçecek Barı",
+  "name": "Bubble Tea ve Özel İçecek Barı",
   "emoji": "🧋",
   "categoryGroup": "Yeme - İçme",
   "defaultM2": 35,
   "fitoutCostPerM2": 3800,
-  "legalBasis": "5996 Sayılı Gıda ve Yem Kanunu & İlçe Tarım İşletme Kayıt Tebliği",
+  "legalBasis": "5996 Sayılı Gıda ve Yem Kanunu ve İlçe Tarım İşletme Kayıt Tebliği",
   "statutoryCapital": 50000,
   "mandatoryLegalItems": [
     {
@@ -1696,7 +1696,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "description": "İlçe belediyesi ticari işletme ruhsat harcı"
     },
     {
-      "name": "İtfaiye Yangın & Tahliye Uygunluk Raporu",
+      "name": "İtfaiye Yangın ve Tahliye Uygunluk Raporu",
       "cost": 7500,
       "description": "İşyeri yangın güvenliği onay raporu"
     }
@@ -1704,7 +1704,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_ext",
-      "name": "Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Seti",
+      "name": "Yangın Söndürme Tüpü (6kg ABC) ve İlk Yardım Seti",
       "category": "mandatory",
       "unitCost": 3500,
       "defaultQty": 1,
@@ -1737,7 +1737,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "fructose_dispenser",
-      "name": "Hassas Dijital Fruktoz & Şurup Dozajlama Dispenseri (16 Buton)",
+      "name": "Hassas Dijital Fruktoz ve Şurup Dozajlama Dispenseri (16 Buton)",
       "category": "machinery",
       "unitCost": 19500,
       "defaultQty": 1,
@@ -1747,7 +1747,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "tea_brewer",
-      "name": "Otomatik Çay Demleme & Sıcak Tutma Termos İstasyonu (3 Gözlü)",
+      "name": "Otomatik Çay Demleme ve Sıcak Tutma Termos İstasyonu (3 Gözlü)",
       "category": "machinery",
       "unitCost": 22000,
       "defaultQty": 1,
@@ -1777,7 +1777,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "undercounter_fridge",
-      "name": "Tezgah Altı Paslanmaz Bar Soğutucusu & Gastronom Küvetler",
+      "name": "Tezgah Altı Paslanmaz Bar Soğutucusu ve Gastronom Küvetler",
       "category": "appliances",
       "unitCost": 32000,
       "defaultQty": 1,
@@ -1787,7 +1787,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "pos_system",
-      "name": "Dokunmatik POS Kasa, Barkod Okuyucu & Termal Sipariş Yazıcı",
+      "name": "Dokunmatik POS Kasa, Barkod Okuyucu ve Termal Sipariş Yazıcı",
       "category": "core_tech",
       "unitCost": 22000,
       "defaultQty": 1,
@@ -1797,7 +1797,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "bar_seating",
-      "name": "Gençlik Konsepti Bar Tabureleri & Küçük Bistro Masalar",
+      "name": "Gençlik Konsepti Bar Tabureleri ve Küçük Bistro Masalar",
       "category": "furniture",
       "unitCost": 6500,
       "defaultQty": 4,
@@ -1809,7 +1809,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "neon_signboard",
-      "name": "Işıklı Neon Tabela & Dijital Menü Board Ekranı",
+      "name": "Işıklı Neon Tabela ve Dijital Menü Board Ekranı",
       "category": "core_tech",
       "unitCost": 24000,
       "defaultQty": 1,
@@ -1835,18 +1835,18 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 14000,
     "monthlyMaintenance": 1100,
-    "name": "Restoran Bulut POS, Sadakat Kart & Online Paket Entegrasyonu"
+    "name": "Restoran Bulut POS, Sadakat Kart ve Online Paket Entegrasyonu"
   },
   "recommendedStaff": [
     {
-      "role": "Bubble Tea Baristası & Hazırlık Görevlisi",
+      "role": "Bubble Tea Baristası ve Hazırlık Görevlisi",
       "count": 1,
       "avgSalary": 32000,
       "isMandatory": true,
       "allowOwnerFulfillment": true
     },
     {
-      "role": "Kasa & Sipariş Karşılama Elemanı",
+      "role": "Kasa ve Sipariş Karşılama Elemanı",
       "count": 1,
       "avgSalary": 26000,
       "isMandatory": false
@@ -1860,7 +1860,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   },
   "revenueModel": {
     "periodType": "daily",
-    "volumeLabel": "Günlük Bubble Tea & Özel İçecek Satışı",
+    "volumeLabel": "Günlük Bubble Tea ve Özel İçecek Satışı",
     "unitLabel": "Bardak",
     "priceLabel": "Ortalama Bardak Fiyatı",
     "defaultVolume": 120,
@@ -1878,21 +1878,21 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'butik-burger': {
   "id": "butik-burger",
-  "name": "Butik Burger & Sokak Lezzetleri",
+  "name": "Butik Burger ve Sokak Lezzetleri",
   "emoji": "🍔",
   "categoryGroup": "Yeme - İçme",
   "defaultM2": 65,
   "fitoutCostPerM2": 4500,
-  "legalBasis": "Gıda Hijyen Yönetmeliği & İlçe Tarım ve Orman Müdürlüğü Kayıt Tebliği",
+  "legalBasis": "Gıda Hijyen Yönetmeliği ve İlçe Tarım ve Orman Müdürlüğü Kayıt Tebliği",
   "statutoryCapital": 50000,
   "mandatoryLegalItems": [
     {
-      "name": "İlçe Tarım Gıda Üretim & Satış Kayıt Belgesi",
+      "name": "İlçe Tarım Gıda Üretim ve Satış Kayıt Belgesi",
       "cost": 18000,
       "description": "Et ve sıcak yemek işleme resmi ruhsatı"
     },
     {
-      "name": "İtfaiye Baca, Davlumbaz & Yangın Raporu",
+      "name": "İtfaiye Baca, Davlumbaz ve Yangın Raporu",
       "cost": 18000,
       "description": "Ağır duman/koku tahliye uygunluk izni"
     },
@@ -1905,7 +1905,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "exhaust_hood",
-      "name": "Elektrostatik Filtreli Paslanmaz Sanayi Davlumbaz & Emiş Motoru",
+      "name": "Elektrostatik Filtreli Paslanmaz Sanayi Davlumbaz ve Emiş Motoru",
       "category": "mandatory",
       "unitCost": 65000,
       "defaultQty": 1,
@@ -1967,7 +1967,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "meat_grinder",
-      "name": "Soğutmalı Paslanmaz Kıyma Makinesi & Smash Burger Presi",
+      "name": "Soğutmalı Paslanmaz Kıyma Makinesi ve Smash Burger Presi",
       "category": "machinery",
       "unitCost": 32000,
       "defaultQty": 1,
@@ -1977,7 +1977,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "drink_cooler",
-      "name": "Çift Kapılı Dik Camlı Meşrubat & Sos Teşhir Dolabı",
+      "name": "Çift Kapılı Dik Camlı Meşrubat ve Sos Teşhir Dolabı",
       "category": "appliances",
       "unitCost": 34000,
       "defaultQty": 1,
@@ -1987,7 +1987,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "pos_kitchen",
-      "name": "Dokunmatik Kasa POS + Mutfak KDS Ekranı & Adisyon Yazıcı",
+      "name": "Dokunmatik Kasa POS + Mutfak KDS Ekranı ve Adisyon Yazıcı",
       "category": "core_tech",
       "unitCost": 28000,
       "defaultQty": 1,
@@ -1997,7 +1997,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "dining_tables",
-      "name": "Endüstriyel Ahşap/Metal Burger Masaları & Sandalye Grubu (8 Takım)",
+      "name": "Endüstriyel Ahşap/Metal Burger Masaları ve Sandalye Grubu (8 Takım)",
       "category": "furniture",
       "unitCost": 9500,
       "defaultQty": 8,
@@ -2021,7 +2021,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "signboard",
-      "name": "Retro Işıklı Kutu Harf Tabela & Cephe Aydınlatması",
+      "name": "Retro Işıklı Kutu Harf Tabela ve Cephe Aydınlatması",
       "category": "core_tech",
       "unitCost": 32000,
       "defaultQty": 1,
@@ -2039,20 +2039,20 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   },
   "recommendedStaff": [
     {
-      "role": "Smash Burger Ustası & Şef",
+      "role": "Smash Burger Ustası ve Şef",
       "count": 1,
       "avgSalary": 45000,
       "isMandatory": true,
       "allowOwnerFulfillment": true
     },
     {
-      "role": "Fritöz / Hazırlık & Paketleme Elemanı",
+      "role": "Fritöz / Hazırlık ve Paketleme Elemanı",
       "count": 1,
       "avgSalary": 30000,
       "isMandatory": false
     },
     {
-      "role": "Kasa & Salon Görevlisi",
+      "role": "Kasa ve Salon Görevlisi",
       "count": 1,
       "avgSalary": 26000,
       "isMandatory": false
@@ -2066,7 +2066,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   },
   "revenueModel": {
     "periodType": "daily",
-    "volumeLabel": "Günlük Burger & Yan Lezzet Siparişi",
+    "volumeLabel": "Günlük Burger ve Yan Lezzet Siparişi",
     "unitLabel": "Menü",
     "priceLabel": "Ortalama Menü Fiş Tutarı",
     "defaultVolume": 110,
@@ -2084,12 +2084,12 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'dondurma-gelato': {
   "id": "dondurma-gelato",
-  "name": "Artisan Dondurmacı & Gelato Barı",
+  "name": "Artisan Dondurmacı ve Gelato Barı",
   "emoji": "🍨",
   "categoryGroup": "Yeme - İçme",
   "defaultM2": 40,
   "fitoutCostPerM2": 4000,
-  "legalBasis": "5996 Sayılı Gıda Güvenliği Kanunu & Süt Ürünleri Hijyen Tebliği",
+  "legalBasis": "5996 Sayılı Gıda Güvenliği Kanunu ve Süt Ürünleri Hijyen Tebliği",
   "statutoryCapital": 50000,
   "mandatoryLegalItems": [
     {
@@ -2103,7 +2103,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "description": "Ruhsat ve çevre temizlik harcı"
     },
     {
-      "name": "İtfaiye Yangın & Güvenlik Raporu",
+      "name": "İtfaiye Yangın ve Güvenlik Raporu",
       "cost": 7500,
       "description": "Yangın güvenliği uygunluk onayı"
     }
@@ -2111,7 +2111,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_ext",
-      "name": "Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Seti",
+      "name": "Yangın Söndürme Tüpü (6kg ABC) ve İlk Yardım Seti",
       "category": "mandatory",
       "unitCost": 3500,
       "defaultQty": 1,
@@ -2123,7 +2123,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "gelato_machine",
-      "name": "İtalyan Tipi Endüstriyel Dondurma & Gelato Yapıcı (Batch Freezer)",
+      "name": "İtalyan Tipi Endüstriyel Dondurma ve Gelato Yapıcı (Batch Freezer)",
       "category": "machinery",
       "unitCost": 185000,
       "defaultQty": 1,
@@ -2134,7 +2134,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "pasteurizer",
-      "name": "Süt Pastörizatörü & Dondurma Miks Hazırlama Kazanı (30 Litre)",
+      "name": "Süt Pastörizatörü ve Dondurma Miks Hazırlama Kazanı (30 Litre)",
       "category": "machinery",
       "unitCost": 65000,
       "defaultQty": 1,
@@ -2164,7 +2164,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "waffle_cone",
-      "name": "Külah Pişirme & Kıvırma Makinesi (Taze Kornet)",
+      "name": "Külah Pişirme ve Kıvırma Makinesi (Taze Kornet)",
       "category": "machinery",
       "unitCost": 14000,
       "defaultQty": 1,
@@ -2174,7 +2174,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "pos_cash",
-      "name": "Dokunmatik Satış POS & Hızlı Kasa Terminali",
+      "name": "Dokunmatik Satış POS ve Hızlı Kasa Terminali",
       "category": "core_tech",
       "unitCost": 22000,
       "defaultQty": 1,
@@ -2184,7 +2184,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "outdoor_seating",
-      "name": "Renkli Dış Mekan Bistro Masa & Sandalye Seti (4 Takım)",
+      "name": "Renkli Dış Mekan Bistro Masa ve Sandalye Seti (4 Takım)",
       "category": "furniture",
       "unitCost": 7500,
       "defaultQty": 4,
@@ -2222,18 +2222,18 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 12000,
     "monthlyMaintenance": 950,
-    "name": "Hızlı Kasa & Terazi Entegre Perakende Satış Yazılımı"
+    "name": "Hızlı Kasa ve Terazi Entegre Perakende Satış Yazılımı"
   },
   "recommendedStaff": [
     {
-      "role": "Dondurma & Gelato Ustası",
+      "role": "Dondurma ve Gelato Ustası",
       "count": 1,
       "avgSalary": 42000,
       "isMandatory": true,
       "allowOwnerFulfillment": true
     },
     {
-      "role": "Satış & Servis Elemanı",
+      "role": "Satış ve Servis Elemanı",
       "count": 1,
       "avgSalary": 26000,
       "isMandatory": false
@@ -2247,7 +2247,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   },
   "revenueModel": {
     "periodType": "daily",
-    "volumeLabel": "Günlük Porsiyon Dondurma & Tatlı Satışı",
+    "volumeLabel": "Günlük Porsiyon Dondurma ve Tatlı Satışı",
     "unitLabel": "Porsiyon",
     "priceLabel": "Ortalama Porsiyon Fiyatı",
     "defaultVolume": 140,
@@ -2265,12 +2265,12 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'kahvalti-borek-salonu': {
   "id": "kahvalti-borek-salonu",
-  "name": "Kahvaltı & Serpme Börek Salonu",
+  "name": "Kahvaltı ve Serpme Börek Salonu",
   "emoji": "🍳",
   "categoryGroup": "Yeme - İçme",
   "defaultM2": 90,
   "fitoutCostPerM2": 3200,
-  "legalBasis": "Gıda Hijyen Yönetmeliği & İlçe Tarım ve Orman Müdürlüğü Kaydı",
+  "legalBasis": "Gıda Hijyen Yönetmeliği ve İlçe Tarım ve Orman Müdürlüğü Kaydı",
   "statutoryCapital": 50000,
   "mandatoryLegalItems": [
     {
@@ -2279,7 +2279,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "description": "Sıcak kahvaltı ve unlu mamul sunum izni"
     },
     {
-      "name": "İtfaiye Yangın & Baca Uygunluk Raporu",
+      "name": "İtfaiye Yangın ve Baca Uygunluk Raporu",
       "cost": 14000,
       "description": "Mutfak havalandırma ve güvenlik onayı"
     },
@@ -2292,7 +2292,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_ext",
-      "name": "Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Kiti",
+      "name": "Yangın Söndürme Tüpü (6kg ABC) ve İlk Yardım Kiti",
       "category": "mandatory",
       "unitCost": 4500,
       "defaultQty": 2,
@@ -2304,7 +2304,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "heated_borek_display",
-      "name": "Isıtmalı Camlı Çift Katlı Börek & Poğaça Teşhir Tezgahı (180 cm)",
+      "name": "Isıtmalı Camlı Çift Katlı Börek ve Poğaça Teşhir Tezgahı (180 cm)",
       "category": "furniture",
       "unitCost": 44000,
       "defaultQty": 1,
@@ -2324,7 +2324,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "kitchen_range",
-      "name": "4 Gözlü Sanayi Tipi Ocak & Menemen/Sahanda Yumurta İstasyonu",
+      "name": "4 Gözlü Sanayi Tipi Ocak ve Menemen/Sahanda Yumurta İstasyonu",
       "category": "machinery",
       "unitCost": 32000,
       "defaultQty": 1,
@@ -2354,7 +2354,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "breakfast_tables",
-      "name": "Geniş Serpme Kahvaltı Masaları & Ahşap Sandalye Takımları (12 Takım)",
+      "name": "Geniş Serpme Kahvaltı Masaları ve Ahşap Sandalye Takımları (12 Takım)",
       "category": "furniture",
       "unitCost": 8500,
       "defaultQty": 12,
@@ -2366,7 +2366,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "pos_system",
-      "name": "Dokunmatik Restoran POS, Garson El Terminali & Adisyon Yazıcı",
+      "name": "Dokunmatik Restoran POS, Garson El Terminali ve Adisyon Yazıcı",
       "category": "core_tech",
       "unitCost": 26000,
       "defaultQty": 1,
@@ -2388,7 +2388,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "signboard",
-      "name": "Işıklı Dış Cephe Tabela & Giriş Totemi",
+      "name": "Işıklı Dış Cephe Tabela ve Giriş Totemi",
       "category": "core_tech",
       "unitCost": 28000,
       "defaultQty": 1,
@@ -2402,7 +2402,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 16000,
     "monthlyMaintenance": 1200,
-    "name": "Restoran Masalı POS & Stok Takip Sistemi"
+    "name": "Restoran Masalı POS ve Stok Takip Sistemi"
   },
   "recommendedStaff": [
     {
@@ -2419,21 +2419,21 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "isMandatory": false
     },
     {
-      "role": "Mutfak Yardımcısı & Bulaşık",
+      "role": "Mutfak Yardımcısı ve Bulaşık",
       "count": 1,
       "avgSalary": 24000,
       "isMandatory": false
     }
   ],
   "breakEvenMetric": {
-    "label": "Günlük Serpme & Hızlı Kahvaltı Masası",
+    "label": "Günlük Serpme ve Hızlı Kahvaltı Masası",
     "unitPrice": 350,
     "targetUnitsPerDay": 45,
     "unitLabel": "Masa / Gün"
   },
   "revenueModel": {
     "periodType": "daily",
-    "volumeLabel": "Günlük Kahvaltı & Börek Masası",
+    "volumeLabel": "Günlük Kahvaltı ve Börek Masası",
     "unitLabel": "Masa",
     "priceLabel": "Ortalama Masa / Fiş Tutarı",
     "defaultVolume": 85,
@@ -2443,7 +2443,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     "avgTicketPrice": 350,
     "grossMarginPercent": 60,
     "daysPerMonth": 30,
-    "description": "Hafta içi hızlı börek/poğaça & çay kahvaltısı, hafta sonu zengin serpme aile kahvaltıları."
+    "description": "Hafta içi hızlı börek/poğaça ve çay kahvaltısı, hafta sonu zengin serpme aile kahvaltıları."
   },
   "monthlyUtilitiesEstimate": 16000,
   "monthlyAccountingFee": 3200
@@ -2451,12 +2451,12 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'corbaci-paca': {
   "id": "corbaci-paca",
-  "name": "Tarihi Gece Çorbacısı & Paça Salonu",
+  "name": "Tarihi Gece Çorbacısı ve Paça Salonu",
   "emoji": "🥣",
   "categoryGroup": "Yeme - İçme",
   "defaultM2": 80,
   "fitoutCostPerM2": 3600,
-  "legalBasis": "Gıda Hijyen Yönetmeliği & 24 Saat Çalışma Belediye İzni",
+  "legalBasis": "Gıda Hijyen Yönetmeliği ve 24 Saat Çalışma Belediye İzni",
   "statutoryCapital": 50000,
   "mandatoryLegalItems": [
     {
@@ -2470,7 +2470,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "description": "Gece açık kalabilme resmi ruhsat harcı"
     },
     {
-      "name": "İtfaiye Yangın & Baca Uygunluk Raporu",
+      "name": "İtfaiye Yangın ve Baca Uygunluk Raporu",
       "cost": 16000,
       "description": "Sürekli kaynayan kazanlar için baca onayı"
     }
@@ -2478,7 +2478,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_ext",
-      "name": "Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Kiti",
+      "name": "Yangın Söndürme Tüpü (6kg ABC) ve İlk Yardım Kiti",
       "category": "mandatory",
       "unitCost": 4500,
       "defaultQty": 2,
@@ -2520,7 +2520,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "meat_cooler",
-      "name": "Büyük Boy Paslanmaz Et & Kemik Suyu Soğuk Depolama Dolabı",
+      "name": "Büyük Boy Paslanmaz Et ve Kemik Suyu Soğuk Depolama Dolabı",
       "category": "appliances",
       "unitCost": 42000,
       "defaultQty": 1,
@@ -2540,7 +2540,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "dining_sets",
-      "name": "Geleneksel Ahşap Çorbacı Masaları & Deri Sandalyeler (10 Takım)",
+      "name": "Geleneksel Ahşap Çorbacı Masaları ve Deri Sandalyeler (10 Takım)",
       "category": "furniture",
       "unitCost": 8000,
       "defaultQty": 10,
@@ -2552,7 +2552,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "pos_cash",
-      "name": "Dokunmatik Kasa POS & Adisyon Yazıcı",
+      "name": "Dokunmatik Kasa POS ve Adisyon Yazıcı",
       "category": "core_tech",
       "unitCost": 22000,
       "defaultQty": 1,
@@ -2574,7 +2574,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "neon_sign",
-      "name": "Gece Görünürlüğü Yüksek Işıklı Neon & Kutu Harf Tabela",
+      "name": "Gece Görünürlüğü Yüksek Işıklı Neon ve Kutu Harf Tabela",
       "category": "core_tech",
       "unitCost": 28000,
       "defaultQty": 1,
@@ -2588,11 +2588,11 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 14000,
     "monthlyMaintenance": 1100,
-    "name": "Restoran POS & Gece Vardiyası Kasa Raporlama Sistemi"
+    "name": "Restoran POS ve Gece Vardiyası Kasa Raporlama Sistemi"
   },
   "recommendedStaff": [
     {
-      "role": "Gündüz Çorba & Mutfak Ustası",
+      "role": "Gündüz Çorba ve Mutfak Ustası",
       "count": 1,
       "avgSalary": 45000,
       "isMandatory": true,
@@ -2619,7 +2619,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   },
   "revenueModel": {
     "periodType": "daily",
-    "volumeLabel": "Günlük Kase Çorba & Yan Ürün Satışı",
+    "volumeLabel": "Günlük Kase Çorba ve Yan Ürün Satışı",
     "unitLabel": "Kase",
     "priceLabel": "Ortalama Kase Fiyatı",
     "defaultVolume": 180,
@@ -2637,12 +2637,12 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'guzellik-lazer-merkezi': {
   "id": "guzellik-lazer-merkezi",
-  "name": "Güzellik & Lazer Epilasyon Merkezi",
+  "name": "Güzellik ve Lazer Epilasyon Merkezi",
   "emoji": "💄",
-  "categoryGroup": "Kişisel Bakım & Sağlık",
+  "categoryGroup": "Kişisel Bakım ve Sağlık",
   "defaultM2": 85,
   "fitoutCostPerM2": 3800,
-  "legalBasis": "Güzellik Salonları Yönetmeliği (Sağlık Bakanlığı & Belediye Tebliği)",
+  "legalBasis": "Güzellik Salonları Yönetmeliği (Sağlık Bakanlığı ve Belediye Tebliği)",
   "statutoryCapital": 100000,
   "mandatoryLegalItems": [
     {
@@ -2656,7 +2656,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "description": "Ruhsat ve mekan uygunluk harçları"
     },
     {
-      "name": "İtfaiye Yangın & Havalandırma Raporu",
+      "name": "İtfaiye Yangın ve Havalandırma Raporu",
       "cost": 8500,
       "description": "Lazer odaları havalandırma uygunluk onayı"
     }
@@ -2664,7 +2664,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_ext",
-      "name": "Yangın Söndürme Tüpleri & Acil Müdahale Kiti",
+      "name": "Yangın Söndürme Tüpleri ve Acil Müdahale Kiti",
       "category": "mandatory",
       "unitCost": 4500,
       "defaultQty": 2,
@@ -2687,7 +2687,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "hydrafacial_machine",
-      "name": "14 Fonksiyonlu Medikal Cilt Bakımı & Hydrafacial Cihazı",
+      "name": "14 Fonksiyonlu Medikal Cilt Bakımı ve Hydrafacial Cihazı",
       "category": "machinery",
       "unitCost": 48000,
       "defaultQty": 1,
@@ -2697,7 +2697,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "motorized_beds",
-      "name": "3 Motorlu Uzaktan Kumandalı Estetik Tedavi & Sedye Koltuğu",
+      "name": "3 Motorlu Uzaktan Kumandalı Estetik Tedavi ve Sedye Koltuğu",
       "category": "furniture",
       "unitCost": 26000,
       "defaultQty": 2,
@@ -2707,7 +2707,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "autoclave_sterilizer",
-      "name": "B Sınıfı Medikal Otoklav & Kuru Hava Sterilizasyon Cihazı",
+      "name": "B Sınıfı Medikal Otoklav ve Kuru Hava Sterilizasyon Cihazı",
       "category": "machinery",
       "unitCost": 32000,
       "defaultQty": 1,
@@ -2718,7 +2718,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "lounge_reception",
-      "name": "Estetik Karşılama Bankosu & VIP Müşteri Bekleme Lounge Grubu",
+      "name": "Estetik Karşılama Bankosu ve VIP Müşteri Bekleme Lounge Grubu",
       "category": "furniture",
       "unitCost": 34000,
       "defaultQty": 1,
@@ -2750,7 +2750,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "signboard",
-      "name": "Lüks Pleksi Gold Işıklı Dış Tabela & Cam Giydirme",
+      "name": "Lüks Pleksi Gold Işıklı Dış Tabela ve Cam Giydirme",
       "category": "core_tech",
       "unitCost": 28000,
       "defaultQty": 1,
@@ -2764,7 +2764,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 16000,
     "monthlyMaintenance": 1200,
-    "name": "Güzellik Merkezi Randevu, Seans Takip, SMS Hatırlatma & Kasa ERP Yazılımı"
+    "name": "Güzellik Merkezi Randevu, Seans Takip, SMS Hatırlatma ve Kasa ERP Yazılımı"
   },
   "recommendedStaff": [
     {
@@ -2781,7 +2781,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "isMandatory": false
     },
     {
-      "role": "Danışma & Randevu Karşılama",
+      "role": "Danışma ve Randevu Karşılama",
       "count": 1,
       "avgSalary": 26000,
       "isMandatory": false
@@ -2795,7 +2795,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   },
   "revenueModel": {
     "periodType": "daily",
-    "volumeLabel": "Günlük Ortalama Seans & Paket Satışı",
+    "volumeLabel": "Günlük Ortalama Seans ve Paket Satışı",
     "unitLabel": "Seans",
     "priceLabel": "Seans / Paket Başı Ortalama Tutar",
     "defaultVolume": 12,
@@ -2813,9 +2813,9 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'nail-art-protez-tirnak': {
   "id": "nail-art-protez-tirnak",
-  "name": "Nail Art & Protez Tırnak Stüdyosu",
+  "name": "Nail Art ve Protez Tırnak Stüdyosu",
   "emoji": "💅",
-  "categoryGroup": "Kişisel Bakım & Sağlık",
+  "categoryGroup": "Kişisel Bakım ve Sağlık",
   "defaultM2": 40,
   "fitoutCostPerM2": 3200,
   "legalBasis": "Güzellik ve Kişisel Bakım Salonları Hijyen Yönetmeliği",
@@ -2832,7 +2832,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "description": "Belediye güzellik hizmetleri açılış ruhsatı"
     },
     {
-      "name": "İtfaiye Yangın & Tahliye Uygunluk Raporu",
+      "name": "İtfaiye Yangın ve Tahliye Uygunluk Raporu",
       "cost": 6500,
       "description": "İşyeri yangın onay belgesi"
     }
@@ -2840,7 +2840,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_ext",
-      "name": "Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Seti",
+      "name": "Yangın Söndürme Tüpü (6kg ABC) ve İlk Yardım Seti",
       "category": "mandatory",
       "unitCost": 3500,
       "defaultQty": 1,
@@ -2852,7 +2852,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "nail_desks",
-      "name": "Toz Emiş Motorlu Profesyonel Manikür & Nail Art Masası (2 Takım)",
+      "name": "Toz Emiş Motorlu Profesyonel Manikür ve Nail Art Masası (2 Takım)",
       "category": "furniture",
       "unitCost": 22000,
       "defaultQty": 2,
@@ -2884,7 +2884,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "pedicure_spa_chair",
-      "name": "Masajlı & Jakuzili Pedikür Spa Koltuğu",
+      "name": "Masajlı ve Jakuzili Pedikür Spa Koltuğu",
       "category": "furniture",
       "unitCost": 36000,
       "defaultQty": 1,
@@ -2894,7 +2894,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "sterilizer_oven",
-      "name": "Kuru Hava Sterilizatörü & Ultrasonik Alet Temizleyici",
+      "name": "Kuru Hava Sterilizatörü ve Ultrasonik Alet Temizleyici",
       "category": "machinery",
       "unitCost": 18000,
       "defaultQty": 1,
@@ -2905,7 +2905,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "guest_couch",
-      "name": "Estetik Misafir Bekleme Koltuğu & Sehpa",
+      "name": "Estetik Misafir Bekleme Koltuğu ve Sehpa",
       "category": "furniture",
       "unitCost": 16000,
       "defaultQty": 1,
@@ -2915,7 +2915,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "pos_cash",
-      "name": "Dokunmatik POS Kasa & Randevu Ekranı",
+      "name": "Dokunmatik POS Kasa ve Randevu Ekranı",
       "category": "core_tech",
       "unitCost": 22000,
       "defaultQty": 1,
@@ -2937,7 +2937,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "neon_sign",
-      "name": "Estetik Neon Yazılı Duvar Dekoru & Işıklı Dış Tabela",
+      "name": "Estetik Neon Yazılı Duvar Dekoru ve Işıklı Dış Tabela",
       "category": "core_tech",
       "unitCost": 22000,
       "defaultQty": 1,
@@ -2951,11 +2951,11 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 12000,
     "monthlyMaintenance": 950,
-    "name": "Online Randevu, Instagram Entegrasyonu & Müşteri Takip Sistemi"
+    "name": "Online Randevu, Instagram Entegrasyonu ve Müşteri Takip Sistemi"
   },
   "recommendedStaff": [
     {
-      "role": "Kıdemli Nail Art & Protez Tırnak Uzmanı",
+      "role": "Kıdemli Nail Art ve Protez Tırnak Uzmanı",
       "count": 1,
       "avgSalary": 38000,
       "isMandatory": true,
@@ -2976,7 +2976,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   },
   "revenueModel": {
     "periodType": "daily",
-    "volumeLabel": "Günlük Nail Art & Protez Tırnak İşlemi",
+    "volumeLabel": "Günlük Nail Art ve Protez Tırnak İşlemi",
     "unitLabel": "İşlem",
     "priceLabel": "İşlem Başına Ortalama Tutar",
     "defaultVolume": 15,
@@ -2994,16 +2994,16 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'diyetisyen-beslenme-klinigi': {
   "id": "diyetisyen-beslenme-klinigi",
-  "name": "Diyetisyen & Beslenme Danışmanlığı",
+  "name": "Diyetisyen ve Beslenme Danışmanlığı",
   "emoji": "🥗",
-  "categoryGroup": "Kişisel Bakım & Sağlık",
+  "categoryGroup": "Kişisel Bakım ve Sağlık",
   "defaultM2": 45,
   "fitoutCostPerM2": 2800,
-  "legalBasis": "Sağlık Meslek Mensupları Yönetmeliği & İl Sağlık Müdürlüğü Uygunluk Belgesi",
+  "legalBasis": "Sağlık Meslek Mensupları Yönetmeliği ve İl Sağlık Müdürlüğü Uygunluk Belgesi",
   "statutoryCapital": 50000,
   "mandatoryLegalItems": [
     {
-      "name": "Beslenme ve Diyetetik Lisans Diploması & Sağlık Bakanlığı Tescili",
+      "name": "Beslenme ve Diyetetik Lisans Diploması ve Sağlık Bakanlığı Tescili",
       "cost": 18000,
       "description": "Resmi diyetisyenlik meslek tescili"
     },
@@ -3021,7 +3021,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_ext",
-      "name": "Yangın Söndürme Tüpü & İlk Yardım Kiti",
+      "name": "Yangın Söndürme Tüpü ve İlk Yardım Kiti",
       "category": "mandatory",
       "unitCost": 3500,
       "defaultQty": 1,
@@ -3054,7 +3054,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "dietitian_desk",
-      "name": "Diyetisyen Makam Masası & Ergonomik Hekim Koltuğu",
+      "name": "Diyetisyen Makam Masası ve Ergonomik Hekim Koltuğu",
       "category": "furniture",
       "unitCost": 24000,
       "defaultQty": 1,
@@ -3064,7 +3064,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "client_chairs",
-      "name": "Danışan Görüşme Koltukları & Sehpa Takımı",
+      "name": "Danışan Görüşme Koltukları ve Sehpa Takımı",
       "category": "furniture",
       "unitCost": 14000,
       "defaultQty": 1,
@@ -3074,7 +3074,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "pc_setup",
-      "name": "Diyet Yazılımı Entegre PC, Monitör & Renkli Grafik Rapor Yazıcısı",
+      "name": "Diyet Yazılımı Entegre PC, Monitör ve Renkli Grafik Rapor Yazıcısı",
       "category": "core_tech",
       "unitCost": 26000,
       "defaultQty": 1,
@@ -3096,7 +3096,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "water_coffee",
-      "name": "Detoks Su Sebili & Bitki Çayı / Kahve İkram İstasyonu",
+      "name": "Detoks Su Sebili ve Bitki Çayı / Kahve İkram İstasyonu",
       "category": "appliances",
       "unitCost": 9500,
       "defaultQty": 1,
@@ -3120,7 +3120,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 16000,
     "monthlyMaintenance": 1200,
-    "name": "Diyetisyen Danışan Takip, Kalori/Makro Hesaplama & Mobil Danışan Uygulaması"
+    "name": "Diyetisyen Danışan Takip, Kalori/Makro Hesaplama ve Mobil Danışan Uygulaması"
   },
   "recommendedStaff": [
     {
@@ -3131,7 +3131,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "allowOwnerFulfillment": true
     },
     {
-      "role": "Klinik Sekreteri & Danışan İletişim",
+      "role": "Klinik Sekreteri ve Danışan İletişim",
       "count": 1,
       "avgSalary": 26000,
       "isMandatory": false
@@ -3145,7 +3145,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   },
   "revenueModel": {
     "periodType": "daily",
-    "volumeLabel": "Günlük Danışan & Diyet Paketi Seansı",
+    "volumeLabel": "Günlük Danışan ve Diyet Paketi Seansı",
     "unitLabel": "Seans",
     "priceLabel": "Seans Başı Ortalama Gelir",
     "defaultVolume": 8,
@@ -3163,16 +3163,16 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'yeni-nesil-berber': {
   "id": "yeni-nesil-berber",
-  "name": "Yeni Nesil Berber & Erkek Bakım Salonu",
+  "name": "Yeni Nesil Berber ve Erkek Bakım Salonu",
   "emoji": "💈",
-  "categoryGroup": "Kişisel Bakım & Sağlık",
+  "categoryGroup": "Kişisel Bakım ve Sağlık",
   "defaultM2": 50,
   "fitoutCostPerM2": 3400,
-  "legalBasis": "Berberler ve Kuaförler Odası Standartları & Belediye Ruhsatı",
+  "legalBasis": "Berberler ve Kuaförler Odası Standartları ve Belediye Ruhsatı",
   "statutoryCapital": 50000,
   "mandatoryLegalItems": [
     {
-      "name": "Ustalık Belgesi & Esnaf Odası Kayıt Harçları",
+      "name": "Ustalık Belgesi ve Esnaf Odası Kayıt Harçları",
       "cost": 16000,
       "description": "Erkek berberliği resmi ustalık tescili"
     },
@@ -3190,7 +3190,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_ext",
-      "name": "Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Kiti",
+      "name": "Yangın Söndürme Tüpü (6kg ABC) ve İlk Yardım Kiti",
       "category": "mandatory",
       "unitCost": 3500,
       "defaultQty": 1,
@@ -3214,7 +3214,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "barber_stations",
-      "name": "Işıklı Aynalı Ahşap Berber Tezgahı & Lavabo Ünitesi (3 İstasyon)",
+      "name": "Işıklı Aynalı Ahşap Berber Tezgahı ve Lavabo Ünitesi (3 İstasyon)",
       "category": "furniture",
       "unitCost": 28000,
       "defaultQty": 3,
@@ -3226,7 +3226,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "hair_wash_unit",
-      "name": "Seramik Masajlı Saç Yıkama Koltuğu & Bataryası",
+      "name": "Seramik Masajlı Saç Yıkama Koltuğu ve Bataryası",
       "category": "furniture",
       "unitCost": 22000,
       "defaultQty": 1,
@@ -3236,7 +3236,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "uv_sterilizer",
-      "name": "UV Sterilizatör & Sıcak Havlu Isıtıcı Dolabı",
+      "name": "UV Sterilizatör ve Sıcak Havlu Isıtıcı Dolabı",
       "category": "machinery",
       "unitCost": 14000,
       "defaultQty": 1,
@@ -3247,7 +3247,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "clipper_set",
-      "name": "Profesyonel Kablosuz Tıraş & Saç Kesim Makineleri (Wahl/Panasonic)",
+      "name": "Profesyonel Kablosuz Tıraş ve Saç Kesim Makineleri (Wahl/Panasonic)",
       "category": "machinery",
       "unitCost": 18000,
       "defaultQty": 1,
@@ -3257,7 +3257,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "waiting_lounge",
-      "name": "Deri Chesterfield Müşteri Bekleme Koltuğu & Sehpa",
+      "name": "Deri Chesterfield Müşteri Bekleme Koltuğu ve Sehpa",
       "category": "furniture",
       "unitCost": 22000,
       "defaultQty": 1,
@@ -3267,7 +3267,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "pos_cash",
-      "name": "Dokunmatik Kasa POS & Randevu Takip Ekranı",
+      "name": "Dokunmatik Kasa POS ve Randevu Takip Ekranı",
       "category": "core_tech",
       "unitCost": 22000,
       "defaultQty": 1,
@@ -3289,7 +3289,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "barber_pole",
-      "name": "Dönen Işıklı Orijinal Berber Direği (Barber Pole) & Dış Tabela",
+      "name": "Dönen Işıklı Orijinal Berber Direği (Barber Pole) ve Dış Tabela",
       "category": "core_tech",
       "unitCost": 24000,
       "defaultQty": 1,
@@ -3303,7 +3303,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 12000,
     "monthlyMaintenance": 950,
-    "name": "Berber Online Randevu, SMS Hatırlatma & Gelir-Gider Programı"
+    "name": "Berber Online Randevu, SMS Hatırlatma ve Gelir-Gider Programı"
   },
   "recommendedStaff": [
     {
@@ -3321,14 +3321,14 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     }
   ],
   "breakEvenMetric": {
-    "label": "Günlük Tamamlanan Saç & Sakal Tıraşı",
+    "label": "Günlük Tamamlanan Saç ve Sakal Tıraşı",
     "unitPrice": 350,
     "targetUnitsPerDay": 10,
     "unitLabel": "Tıraş / Gün"
   },
   "revenueModel": {
     "periodType": "daily",
-    "volumeLabel": "Günlük Saç, Sakal & Cilt Bakım Tıraşı",
+    "volumeLabel": "Günlük Saç, Sakal ve Cilt Bakım Tıraşı",
     "unitLabel": "Tıraş",
     "priceLabel": "İşlem Başına Ortalama Ücret",
     "defaultVolume": 24,
@@ -3346,16 +3346,16 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'nalbur-yapi-market': {
   "id": "nalbur-yapi-market",
-  "name": "Nalbur & Yapı Hırdavat Marketi",
+  "name": "Nalbur ve Yapı Hırdavat Marketi",
   "emoji": "🔨",
-  "categoryGroup": "Perakende & Zanaat",
+  "categoryGroup": "Perakende ve Zanaat",
   "defaultM2": 120,
   "fitoutCostPerM2": 2400,
-  "legalBasis": "Ticaret Bakanlığı Perakende Ticaret Kanunu & İtfaiye Yanıcı Madde Güvenlik Tebliği",
+  "legalBasis": "Ticaret Bakanlığı Perakende Ticaret Kanunu ve İtfaiye Yanıcı Madde Güvenlik Tebliği",
   "statutoryCapital": 50000,
   "mandatoryLegalItems": [
     {
-      "name": "Ticaret / Esnaf Odası Kaydı & Vergi Tescili",
+      "name": "Ticaret / Esnaf Odası Kaydı ve Vergi Tescili",
       "cost": 18000,
       "description": "Hırdavat ve yapı malzemeleri tescili"
     },
@@ -3365,7 +3365,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "description": "Ruhsat harcı ve çevre temizlik vergisi"
     },
     {
-      "name": "İtfaiye Yangın & Kimyasal/Tiner Depolama Raporu",
+      "name": "İtfaiye Yangın ve Kimyasal/Tiner Depolama Raporu",
       "cost": 12000,
       "description": "Yanıcı boya ve tiner güvenlik raporu"
     }
@@ -3373,7 +3373,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_ext",
-      "name": "Yangın Söndürme Tüpleri (6kg KKT & Köpüklü)",
+      "name": "Yangın Söndürme Tüpleri (6kg KKT ve Köpüklü)",
       "category": "mandatory",
       "unitCost": 4500,
       "defaultQty": 2,
@@ -3397,7 +3397,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "paint_mixer",
-      "name": "Otomatik Bilgisayarlı Boya Renk Karıştırma & Çalkalama Makinesi",
+      "name": "Otomatik Bilgisayarlı Boya Renk Karıştırma ve Çalkalama Makinesi",
       "category": "machinery",
       "unitCost": 78000,
       "defaultQty": 1,
@@ -3407,7 +3407,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "tool_display_boards",
-      "name": "Perfore Delikli El Aletleri & Hırdavat Askı Panoları",
+      "name": "Perfore Delikli El Aletleri ve Hırdavat Askı Panoları",
       "category": "furniture",
       "unitCost": 24000,
       "defaultQty": 1,
@@ -3427,7 +3427,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "pos_barcode",
-      "name": "Barkod Okuyuculu Hızlı Satış POS Kasa & Etiket Yazıcı",
+      "name": "Barkod Okuyuculu Hızlı Satış POS Kasa ve Etiket Yazıcı",
       "category": "core_tech",
       "unitCost": 26000,
       "defaultQty": 1,
@@ -3459,7 +3459,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "signboard",
-      "name": "Büyük Boy Işıklı Dış Cephe Tabela & Giriş Totemi",
+      "name": "Büyük Boy Işıklı Dış Cephe Tabela ve Giriş Totemi",
       "category": "core_tech",
       "unitCost": 32000,
       "defaultQty": 1,
@@ -3473,7 +3473,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 16000,
     "monthlyMaintenance": 1200,
-    "name": "Hırdavat Barkodlu Stok Takip, Cari Hesap & e-Fatura ERP Programı"
+    "name": "Hırdavat Barkodlu Stok Takip, Cari Hesap ve e-Fatura ERP Programı"
   },
   "recommendedStaff": [
     {
@@ -3484,7 +3484,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "allowOwnerFulfillment": true
     },
     {
-      "role": "Depo & Sevkiyat Elemanı",
+      "role": "Depo ve Sevkiyat Elemanı",
       "count": 1,
       "avgSalary": 28000,
       "isMandatory": false
@@ -3516,12 +3516,12 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'kuyumcu-sarraf': {
   "id": "kuyumcu-sarraf",
-  "name": "Kuyumcu & Sarrafiye Mağazası",
+  "name": "Kuyumcu ve Sarrafiye Mağazası",
   "emoji": "💍",
-  "categoryGroup": "Perakende & Zanaat",
+  "categoryGroup": "Perakende ve Zanaat",
   "defaultM2": 35,
   "fitoutCostPerM2": 6000,
-  "legalBasis": "Kuyum Ticareti Hakkında Yönetmelik (Ticaret Bakanlığı & MASAK Tebliği)",
+  "legalBasis": "Kuyum Ticareti Hakkında Yönetmelik (Ticaret Bakanlığı ve MASAK Tebliği)",
   "statutoryCapital": 1000000,
   "mandatoryLegalItems": [
     {
@@ -3530,12 +3530,12 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "description": "Resmi kuyumculuk yetki belgesi harcı"
     },
     {
-      "name": "MASAK Uyum & Kimlik Doğrulama Altyapı Tescili",
+      "name": "MASAK Uyum ve Kimlik Doğrulama Altyapı Tescili",
       "cost": 25000,
       "description": "Mali suçları önleme resmi bildirim sistemi"
     },
     {
-      "name": "Kuyumcular Odası Kayıt & Ustalık Tescili",
+      "name": "Kuyumcular Odası Kayıt ve Ustalık Tescili",
       "cost": 28000,
       "description": "Oda levha kayıt ve teminat onayı"
     },
@@ -3545,7 +3545,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "description": "1. Sınıf güvenlikli kuyumcu ruhsatı"
     },
     {
-      "name": "İl Emniyet Panik Butonu & Alarm Hat Entegrasyonu",
+      "name": "İl Emniyet Panik Butonu ve Alarm Hat Entegrasyonu",
       "cost": 18000,
       "description": "Polis imdat doğrudan hat entegrasyonu"
     }
@@ -3553,7 +3553,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_ext",
-      "name": "Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Kiti",
+      "name": "Yangın Söndürme Tüpü (6kg ABC) ve İlk Yardım Kiti",
       "category": "mandatory",
       "unitCost": 3500,
       "defaultQty": 1,
@@ -3565,7 +3565,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "bulletproof_glass",
-      "name": "BR4 Seviye Kurşun Geçirmez Vitrin & Banko Camı",
+      "name": "BR4 Seviye Kurşun Geçirmez Vitrin ve Banko Camı",
       "category": "mandatory",
       "unitCost": 85000,
       "defaultQty": 1,
@@ -3576,7 +3576,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "heavy_safe",
-      "name": "Kademeli Zırhlı Çelik Para & Altın Kasası (2.5 Ton Ağır Gövde)",
+      "name": "Kademeli Zırhlı Çelik Para ve Altın Kasası (2.5 Ton Ağır Gövde)",
       "category": "mandatory",
       "unitCost": 140000,
       "defaultQty": 1,
@@ -3608,7 +3608,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "showcase_led",
-      "name": "Özel Işıklı Kadife & Deri Mücevher Teşhir Bankoları",
+      "name": "Özel Işıklı Kadife ve Deri Mücevher Teşhir Bankoları",
       "category": "furniture",
       "unitCost": 65000,
       "defaultQty": 1,
@@ -3618,7 +3618,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "gold_pos",
-      "name": "Kuyumcu ERP, Canlı Altın/Döviz Ekranı & Barkodlu POS",
+      "name": "Kuyumcu ERP, Canlı Altın/Döviz Ekranı ve Barkodlu POS",
       "category": "core_tech",
       "unitCost": 32000,
       "defaultQty": 1,
@@ -3640,7 +3640,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "signboard",
-      "name": "Lüks Pirinç & LED Işıklı Kutu Harf Tabela",
+      "name": "Lüks Pirinç ve LED Işıklı Kutu Harf Tabela",
       "category": "core_tech",
       "unitCost": 38000,
       "defaultQty": 1,
@@ -3654,7 +3654,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 24000,
     "monthlyMaintenance": 1800,
-    "name": "Canlı Kapalıçarşı Altın Kurları Entegre Kuyumcu POS & Stok Takip ERP"
+    "name": "Canlı Kapalıçarşı Altın Kurları Entegre Kuyumcu POS ve Stok Takip ERP"
   },
   "recommendedStaff": [
     {
@@ -3665,14 +3665,14 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "allowOwnerFulfillment": true
     },
     {
-      "role": "Satış Danışmanı & Kasa Görevlisi",
+      "role": "Satış Danışmanı ve Kasa Görevlisi",
       "count": 1,
       "avgSalary": 35000,
       "isMandatory": false
     }
   ],
   "breakEvenMetric": {
-    "label": "Günlük Sarrafiye & Takı İşlem Hacmi",
+    "label": "Günlük Sarrafiye ve Takı İşlem Hacmi",
     "unitPrice": 4200,
     "targetUnitsPerDay": 8,
     "unitLabel": "İşlem / Gün"
@@ -3697,16 +3697,16 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'zuccaciye-ev-esyalari': {
   "id": "zuccaciye-ev-esyalari",
-  "name": "Züccaciye & Ev Eşyaları Mağazası",
+  "name": "Züccaciye ve Ev Eşyaları Mağazası",
   "emoji": "🍽️",
-  "categoryGroup": "Perakende & Zanaat",
+  "categoryGroup": "Perakende ve Zanaat",
   "defaultM2": 90,
   "fitoutCostPerM2": 2200,
-  "legalBasis": "Perakende Ticaretin Düzenlenmesi Hakkında Kanun & Belediye Ruhsatı",
+  "legalBasis": "Perakende Ticaretin Düzenlenmesi Hakkında Kanun ve Belediye Ruhsatı",
   "statutoryCapital": 50000,
   "mandatoryLegalItems": [
     {
-      "name": "Ticaret Odası Kaydı & Vergi Levhası Onayları",
+      "name": "Ticaret Odası Kaydı ve Vergi Levhası Onayları",
       "cost": 18000,
       "description": "Züccaciye perakende tescili"
     },
@@ -3724,7 +3724,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_ext",
-      "name": "Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Kiti",
+      "name": "Yangın Söndürme Tüpü (6kg ABC) ve İlk Yardım Kiti",
       "category": "mandatory",
       "unitCost": 3500,
       "defaultQty": 2,
@@ -3736,7 +3736,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "glass_shelves",
-      "name": "Spot Aydınlatmalı Cam & Ahşap Züccaciye Teşhir Rafları (25 Metretül)",
+      "name": "Spot Aydınlatmalı Cam ve Ahşap Züccaciye Teşhir Rafları (25 Metretül)",
       "category": "furniture",
       "unitCost": 48000,
       "defaultQty": 1,
@@ -3748,7 +3748,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "middle_display_islands",
-      "name": "Orta Reyon Teşhir Masaları & Porselen Sunum Adaları",
+      "name": "Orta Reyon Teşhir Masaları ve Porselen Sunum Adaları",
       "category": "furniture",
       "unitCost": 28000,
       "defaultQty": 1,
@@ -3758,7 +3758,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "packing_station",
-      "name": "Hediye Paketi & Balonlu Naylon Ambalajlama Tezgahı",
+      "name": "Hediye Paketi ve Balonlu Naylon Ambalajlama Tezgahı",
       "category": "furniture",
       "unitCost": 12000,
       "defaultQty": 1,
@@ -3768,7 +3768,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "pos_barcode",
-      "name": "Barkod Okuyuculu Hızlı Kasa POS & Fiş Yazıcı",
+      "name": "Barkod Okuyuculu Hızlı Kasa POS ve Fiş Yazıcı",
       "category": "core_tech",
       "unitCost": 22000,
       "defaultQty": 1,
@@ -3800,7 +3800,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "signboard",
-      "name": "Işıklı Dış Cephe Tabela & Vitrin Spotları",
+      "name": "Işıklı Dış Cephe Tabela ve Vitrin Spotları",
       "category": "core_tech",
       "unitCost": 28000,
       "defaultQty": 1,
@@ -3814,18 +3814,18 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 14000,
     "monthlyMaintenance": 1100,
-    "name": "Perakende Barkodlu Stok Takip & Çoklu Kasa Programı"
+    "name": "Perakende Barkodlu Stok Takip ve Çoklu Kasa Programı"
   },
   "recommendedStaff": [
     {
-      "role": "Mağaza Müdürü & Satış Danışmanı",
+      "role": "Mağaza Müdürü ve Satış Danışmanı",
       "count": 1,
       "avgSalary": 38000,
       "isMandatory": true,
       "allowOwnerFulfillment": true
     },
     {
-      "role": "Kasa & Paketleme Elemanı",
+      "role": "Kasa ve Paketleme Elemanı",
       "count": 1,
       "avgSalary": 26000,
       "isMandatory": false
@@ -3857,16 +3857,16 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'dijital-baski-matbaa': {
   "id": "dijital-baski-matbaa",
-  "name": "Dijital Baskı & Matbaa Merkezi",
+  "name": "Dijital Baskı ve Matbaa Merkezi",
   "emoji": "🖨️",
-  "categoryGroup": "Perakende & Zanaat",
+  "categoryGroup": "Perakende ve Zanaat",
   "defaultM2": 70,
   "fitoutCostPerM2": 2600,
-  "legalBasis": "Basım ve Yayın Faaliyetleri Mevzuatı & Belediye Ruhsatı",
+  "legalBasis": "Basım ve Yayın Faaliyetleri Mevzuatı ve Belediye Ruhsatı",
   "statutoryCapital": 50000,
   "mandatoryLegalItems": [
     {
-      "name": "Ticaret Odası Basım & Yayıncılık Meslek Kaydı",
+      "name": "Ticaret Odası Basım ve Yayıncılık Meslek Kaydı",
       "cost": 18000,
       "description": "Matbaacılık ve dijital baskı tescili"
     },
@@ -3876,7 +3876,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "description": "İşletme çalışma ruhsatı harçları"
     },
     {
-      "name": "İtfaiye Yangın & Kağıt Depolama Güvenlik Raporu",
+      "name": "İtfaiye Yangın ve Kağıt Depolama Güvenlik Raporu",
       "cost": 8500,
       "description": "Kağıt ve kimyasal mürekkep yangın onayı"
     }
@@ -3884,7 +3884,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_ext",
-      "name": "Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Kiti",
+      "name": "Yangın Söndürme Tüpü (6kg ABC) ve İlk Yardım Kiti",
       "category": "mandatory",
       "unitCost": 4500,
       "defaultQty": 2,
@@ -3896,7 +3896,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "plotter_printer",
-      "name": "Geniş Format Eko-Solvent Dijital Baskı & Folyo Kesici Plotter (160 cm)",
+      "name": "Geniş Format Eko-Solvent Dijital Baskı ve Folyo Kesici Plotter (160 cm)",
       "category": "machinery",
       "unitCost": 165000,
       "defaultQty": 1,
@@ -3907,7 +3907,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "copier_production",
-      "name": "Yüksek Hızlı Renkli Dijital Üretim Fotokopi & Baskı İstasyonu",
+      "name": "Yüksek Hızlı Renkli Dijital Üretim Fotokopi ve Baskı İstasyonu",
       "category": "machinery",
       "unitCost": 95000,
       "defaultQty": 1,
@@ -3927,7 +3927,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "laminator_binder",
-      "name": "Sıcak-Soğuk Rulo Selefon & Spiral Ciltleme Makinesi",
+      "name": "Sıcak-Soğuk Rulo Selefon ve Spiral Ciltleme Makinesi",
       "category": "machinery",
       "unitCost": 26000,
       "defaultQty": 1,
@@ -3947,7 +3947,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "pos_cash",
-      "name": "Dokunmatik POS Kasa & Sipariş Takip Terminali",
+      "name": "Dokunmatik POS Kasa ve Sipariş Takip Terminali",
       "category": "core_tech",
       "unitCost": 22000,
       "defaultQty": 1,
@@ -3983,25 +3983,25 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 22000,
     "monthlyMaintenance": 1600,
-    "name": "Adobe Creative Cloud Kurumsal Lisansı & RIP Baskı Yazılımı"
+    "name": "Adobe Creative Cloud Kurumsal Lisansı ve RIP Baskı Yazılımı"
   },
   "recommendedStaff": [
     {
-      "role": "Grafik Tasarımcı & Baskı Operatörü",
+      "role": "Grafik Tasarımcı ve Baskı Operatörü",
       "count": 1,
       "avgSalary": 42000,
       "isMandatory": true,
       "allowOwnerFulfillment": true
     },
     {
-      "role": "Baskı Sonrası / Uygulama & Teslimat Elemanı",
+      "role": "Baskı Sonrası / Uygulama ve Teslimat Elemanı",
       "count": 1,
       "avgSalary": 28000,
       "isMandatory": false
     }
   ],
   "breakEvenMetric": {
-    "label": "Günlük Tamamlanan Baskı & Reklam Siparişi",
+    "label": "Günlük Tamamlanan Baskı ve Reklam Siparişi",
     "unitPrice": 750,
     "targetUnitsPerDay": 8,
     "unitLabel": "Sipariş / Gün"
@@ -4026,12 +4026,12 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'dil-okulu-kurs': {
   "id": "dil-okulu-kurs",
-  "name": "Yabancı Dil Kursu & Sınav Hazırlık",
+  "name": "Yabancı Dil Kursu ve Sınav Hazırlık",
   "emoji": "📚",
-  "categoryGroup": "Finans & Hizmet",
+  "categoryGroup": "Finans ve Hizmet",
   "defaultM2": 160,
   "fitoutCostPerM2": 2800,
-  "legalBasis": "MEB Özel Öğretim Kurumları Kanunu & Standartlar Yönergesi",
+  "legalBasis": "MEB Özel Öğretim Kurumları Kanunu ve Standartlar Yönergesi",
   "statutoryCapital": 100000,
   "mandatoryLegalItems": [
     {
@@ -4040,17 +4040,17 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "description": "Milli Eğitim Bakanlığı resmi kurum açılış izni"
     },
     {
-      "name": "İlçe İtfaiye Yangın Merdiveni & Tahliye Raporu",
+      "name": "İlçe İtfaiye Yangın Merdiveni ve Tahliye Raporu",
       "cost": 22000,
       "description": "Öğrenci güvenliği ve yangın merdiveni onayı"
     },
     {
-      "name": "İl Sağlık Müdürlüğü Mekansal Hijyen & Havalandırma İzni",
+      "name": "İl Sağlık Müdürlüğü Mekansal Hijyen ve Havalandırma İzni",
       "cost": 16000,
       "description": "Derslik aydınlatma ve temiz hava onayı"
     },
     {
-      "name": "Belediye İşyeri Ruhsatı & Numarataj",
+      "name": "Belediye İşyeri Ruhsatı ve Numarataj",
       "cost": 18000,
       "description": "Eğitim kurumu ticari ruhsat harcı"
     }
@@ -4058,7 +4058,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_system",
-      "name": "Yangın Söndürme Dolabı, Tüpler & Yangın İkaz Butonları",
+      "name": "Yangın Söndürme Dolabı, Tüpler ve Yangın İkaz Butonları",
       "category": "mandatory",
       "unitCost": 28000,
       "defaultQty": 1,
@@ -4069,7 +4069,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "smart_boards",
-      "name": "İnteraktif Akıllı Dokunmatik Tahtalar & Projeksiyon (4 Derslik)",
+      "name": "İnteraktif Akıllı Dokunmatik Tahtalar ve Projeksiyon (4 Derslik)",
       "category": "core_tech",
       "unitCost": 36000,
       "defaultQty": 4,
@@ -4081,7 +4081,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "student_desks",
-      "name": "Ergonomik Öğrenci Sandalye & Kolçaklı Yazı Masası (60 Adet)",
+      "name": "Ergonomik Öğrenci Sandalye ve Kolçaklı Yazı Masası (60 Adet)",
       "category": "furniture",
       "unitCost": 1800,
       "defaultQty": 60,
@@ -4093,7 +4093,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "teachers_room",
-      "name": "Öğretmenler Odası Masa, Koltuk & Kilitli Dolap Seti",
+      "name": "Öğretmenler Odası Masa, Koltuk ve Kilitli Dolap Seti",
       "category": "furniture",
       "unitCost": 28000,
       "defaultQty": 1,
@@ -4103,7 +4103,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "reception_desk",
-      "name": "Giriş Kayıt Kabul Bankosu & Bekleme Koltuk Grubu",
+      "name": "Giriş Kayıt Kabul Bankosu ve Bekleme Koltuk Grubu",
       "category": "furniture",
       "unitCost": 32000,
       "defaultQty": 1,
@@ -4113,7 +4113,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "pc_admin",
-      "name": "MEBBİS & Öğrenci Kayıt Yönetim PC İstasyonları (2 Adet)",
+      "name": "MEBBİS ve Öğrenci Kayıt Yönetim PC İstasyonları (2 Adet)",
       "category": "core_tech",
       "unitCost": 24000,
       "defaultQty": 2,
@@ -4149,7 +4149,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 24000,
     "monthlyMaintenance": 1800,
-    "name": "MEB Uyumlu Öğrenci Bilgi Sistemi, Yoklama, Online Test & Veli SMS Portalı"
+    "name": "MEB Uyumlu Öğrenci Bilgi Sistemi, Yoklama, Online Test ve Veli SMS Portalı"
   },
   "recommendedStaff": [
     {
@@ -4182,7 +4182,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     "periodType": "monthly",
     "volumeLabel": "Aylık Kayıtlı Aktif Öğrenci Sayısı",
     "unitLabel": "Öğrenci",
-    "priceLabel": "Aylık Kurs & Eğitim Ücreti",
+    "priceLabel": "Aylık Kurs ve Eğitim Ücreti",
     "defaultVolume": 85,
     "minVolume": 25,
     "maxVolume": 250,
@@ -4198,9 +4198,9 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'turizm-seyahat-acentesi': {
   "id": "turizm-seyahat-acentesi",
-  "name": "Turizm & Seyahat Acentesi (TÜRSAB)",
+  "name": "Turizm ve Seyahat Acentesi (TÜRSAB)",
   "emoji": "✈️",
-  "categoryGroup": "Finans & Hizmet",
+  "categoryGroup": "Finans ve Hizmet",
   "defaultM2": 50,
   "fitoutCostPerM2": 2800,
   "legalBasis": "1618 Sayılı Seyahat Acentaları ve Seyahat Acentaları Birliği Kanunu",
@@ -4212,7 +4212,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "description": "Bakanlık resmi seyahat acentası unvan tescili"
     },
     {
-      "name": "TÜRSAB Giriş Aidatı & Levha Kayıt Harcı",
+      "name": "TÜRSAB Giriş Aidatı ve Levha Kayıt Harcı",
       "cost": 85000,
       "description": "TÜRSAB sicil kayıt bedeli"
     },
@@ -4235,7 +4235,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_ext",
-      "name": "Yangın Söndürme Tüpü & İlk Yardım Seti (6kg ABC)",
+      "name": "Yangın Söndürme Tüpü ve İlk Yardım Seti (6kg ABC)",
       "category": "mandatory",
       "unitCost": 3500,
       "defaultQty": 1,
@@ -4247,7 +4247,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "booking_desks",
-      "name": "Biletleme & Satış Danışmanı Masası, Koltuk ve PC İstasyonu (2 Takım)",
+      "name": "Biletleme ve Satış Danışmanı Masası, Koltuk ve PC İstasyonu (2 Takım)",
       "category": "furniture",
       "unitCost": 26000,
       "defaultQty": 2,
@@ -4259,7 +4259,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "manager_desk",
-      "name": "Acente Müdürü Makam Masası & Deri Koltuk Takımı",
+      "name": "Acente Müdürü Makam Masası ve Deri Koltuk Takımı",
       "category": "furniture",
       "unitCost": 26000,
       "defaultQty": 1,
@@ -4269,7 +4269,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "tour_presentation_tv",
-      "name": "55 inç 4K Ultra HD Turizm & Otel Sunum Ekranı",
+      "name": "55 inç 4K Ultra HD Turizm ve Otel Sunum Ekranı",
       "category": "core_tech",
       "unitCost": 19500,
       "defaultQty": 1,
@@ -4291,7 +4291,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "scanner_printer",
-      "name": "Hızlı Lazer Renkli Yazıcı, Vize Evrak Tarayıcı & POS Terminali",
+      "name": "Hızlı Lazer Renkli Yazıcı, Vize Evrak Tarayıcı ve POS Terminali",
       "category": "core_tech",
       "unitCost": 22000,
       "defaultQty": 1,
@@ -4327,7 +4327,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 28000,
     "monthlyMaintenance": 2200,
-    "name": "GDS Uçak Bileti (Amadeus/Sabre/Galileo), B2B Otel & Turizm ERP Portalı"
+    "name": "GDS Uçak Bileti (Amadeus/Sabre/Galileo), B2B Otel ve Turizm ERP Portalı"
   },
   "recommendedStaff": [
     {
@@ -4338,21 +4338,21 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "allowOwnerFulfillment": true
     },
     {
-      "role": "Biletleme & Rezervasyon Satış Uzmanı",
+      "role": "Biletleme ve Rezervasyon Satış Uzmanı",
       "count": 1,
       "avgSalary": 35000,
       "isMandatory": false
     }
   ],
   "breakEvenMetric": {
-    "label": "Günlük Tamamlanan Uçak Bileti & Tur Rezervasyonu",
+    "label": "Günlük Tamamlanan Uçak Bileti ve Tur Rezervasyonu",
     "unitPrice": 6500,
     "targetUnitsPerDay": 5,
     "unitLabel": "Rezervasyon / Gün"
   },
   "revenueModel": {
     "periodType": "daily",
-    "volumeLabel": "Günlük Satılan Bilet, Otel & Tur Sayısı",
+    "volumeLabel": "Günlük Satılan Bilet, Otel ve Tur Sayısı",
     "unitLabel": "Rezervasyon",
     "priceLabel": "Ortalama Rezervasyon Tutarı",
     "defaultVolume": 12,
@@ -4370,16 +4370,16 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'parti-cocuk-oyun-evi': {
   "id": "parti-cocuk-oyun-evi",
-  "name": "Çocuk Oyun Evi & Doğum Günü Atölyesi",
+  "name": "Çocuk Oyun Evi ve Doğum Günü Atölyesi",
   "emoji": "🎈",
-  "categoryGroup": "Finans & Hizmet",
+  "categoryGroup": "Finans ve Hizmet",
   "defaultM2": 120,
   "fitoutCostPerM2": 3400,
-  "legalBasis": "Çocuk Oyun Alanları Güvenlik Standardı (TS EN 1176/1177) & Belediye Ruhsatı",
+  "legalBasis": "Çocuk Oyun Alanları Güvenlik Standardı (TS EN 1176/1177) ve Belediye Ruhsatı",
   "statutoryCapital": 50000,
   "mandatoryLegalItems": [
     {
-      "name": "Oyun Alanı TSE EN 1176 Güvenlik & Darbe Emici Zemin Uygunluğu",
+      "name": "Oyun Alanı TSE EN 1176 Güvenlik ve Darbe Emici Zemin Uygunluğu",
       "cost": 22000,
       "description": "TSE onaylı çocuk güvenlik sertifikası"
     },
@@ -4389,7 +4389,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "description": "Eğlence ve oyun evi işletme ruhsatı"
     },
     {
-      "name": "İtfaiye Yangın & Acil Tahliye Raporu",
+      "name": "İtfaiye Yangın ve Acil Tahliye Raporu",
       "cost": 12000,
       "description": "Çocuk mekanları yangın güvenliği onayı"
     }
@@ -4397,7 +4397,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_ext",
-      "name": "Yangın Söndürme Tüpleri & Çocuk İlk Yardım Donanımı",
+      "name": "Yangın Söndürme Tüpleri ve Çocuk İlk Yardım Donanımı",
       "category": "mandatory",
       "unitCost": 4500,
       "defaultQty": 2,
@@ -4409,7 +4409,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "softplay_arena",
-      "name": "Modüler Çift Katlı Softplay Top Havuzu, Trambolin & Kaydırak Parkuru",
+      "name": "Modüler Çift Katlı Softplay Top Havuzu, Trambolin ve Kaydırak Parkuru",
       "category": "machinery",
       "unitCost": 145000,
       "defaultQty": 1,
@@ -4420,7 +4420,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "workshop_tables",
-      "name": "Çocuk Ahşap Sanat/Atölye Masaları & Renkli Sandalyeler (4 Takım)",
+      "name": "Çocuk Ahşap Sanat/Atölye Masaları ve Renkli Sandalyeler (4 Takım)",
       "category": "furniture",
       "unitCost": 12000,
       "defaultQty": 4,
@@ -4430,7 +4430,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "party_room_setup",
-      "name": "Tematik Doğum Günü Kutlama Masası, Fon Perdesi & LED Işıklandırma",
+      "name": "Tematik Doğum Günü Kutlama Masası, Fon Perdesi ve LED Işıklandırma",
       "category": "furniture",
       "unitCost": 28000,
       "defaultQty": 1,
@@ -4440,7 +4440,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "parent_cafe_tables",
-      "name": "Ebeveyn Bekleme Kafe Masaları & Konforlu Sandalyeler (6 Takım)",
+      "name": "Ebeveyn Bekleme Kafe Masaları ve Konforlu Sandalyeler (6 Takım)",
       "category": "furniture",
       "unitCost": 8500,
       "defaultQty": 6,
@@ -4462,7 +4462,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "pos_entry",
-      "name": "Saatlik Giriş / Biletleme POS Kasa & Turnike/Kart Sistemi",
+      "name": "Saatlik Giriş / Biletleme POS Kasa ve Turnike/Kart Sistemi",
       "category": "core_tech",
       "unitCost": 24000,
       "defaultQty": 1,
@@ -4498,7 +4498,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 14000,
     "monthlyMaintenance": 1100,
-    "name": "Oyun Evi Süre Takip, Doğum Günü Rezervasyon & Kasa Yazılımı"
+    "name": "Oyun Evi Süre Takip, Doğum Günü Rezervasyon ve Kasa Yazılımı"
   },
   "recommendedStaff": [
     {
@@ -4541,16 +4541,16 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'oto-kiralama-rentacar': {
   "id": "oto-kiralama-rentacar",
-  "name": "Oto Kiralama & Rent A Car Ofisi",
+  "name": "Oto Kiralama ve Rent A Car Ofisi",
   "emoji": "🚘",
-  "categoryGroup": "Finans & Hizmet",
+  "categoryGroup": "Finans ve Hizmet",
   "defaultM2": 45,
   "fitoutCostPerM2": 3000,
-  "legalBasis": "Kiralık Araç Bildirim Sistemi (KABİS) & Ticaret Bakanlığı Yetki Belgesi",
+  "legalBasis": "Kiralık Araç Bildirim Sistemi (KABİS) ve Ticaret Bakanlığı Yetki Belgesi",
   "statutoryCapital": 250000,
   "mandatoryLegalItems": [
     {
-      "name": "İl Emniyet Müdürlüğü KABİS Sistem Entegrasyonu & Onayı",
+      "name": "İl Emniyet Müdürlüğü KABİS Sistem Entegrasyonu ve Onayı",
       "cost": 16000,
       "description": "Emniyet Genel Müdürlüğü resmi kiralık araç bildirim sistemi"
     },
@@ -4573,7 +4573,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_ext",
-      "name": "Yangın Söndürme Tüpü & İlk Yardım Seti",
+      "name": "Yangın Söndürme Tüpü ve İlk Yardım Seti",
       "category": "mandatory",
       "unitCost": 3500,
       "defaultQty": 1,
@@ -4596,7 +4596,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "rental_desks",
-      "name": "KABİS Entegre Rezervasyon & Sözleşme Çalışma Masası ve PC",
+      "name": "KABİS Entegre Rezervasyon ve Sözleşme Çalışma Masası ve PC",
       "category": "furniture",
       "unitCost": 26000,
       "defaultQty": 2,
@@ -4620,7 +4620,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "pos_provizyon",
-      "name": "Mail Order & Kredi Kartı Depozito Provizyon Destekli POS Terminali",
+      "name": "Mail Order ve Kredi Kartı Depozito Provizyon Destekli POS Terminali",
       "category": "core_tech",
       "unitCost": 18000,
       "defaultQty": 1,
@@ -4630,7 +4630,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "gps_tracking_hub",
-      "name": "Filo GPS Araç Takip & Uzaktan Motor Kilitleme Yazılım İstasyonu",
+      "name": "Filo GPS Araç Takip ve Uzaktan Motor Kilitleme Yazılım İstasyonu",
       "category": "core_tech",
       "unitCost": 24000,
       "defaultQty": 1,
@@ -4652,7 +4652,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "signboard",
-      "name": "LED Işıklı Kurumsal Dış Tabela & Yol Yönlendirme Panosu",
+      "name": "LED Işıklı Kurumsal Dış Tabela ve Yol Yönlendirme Panosu",
       "category": "core_tech",
       "unitCost": 28000,
       "defaultQty": 1,
@@ -4666,7 +4666,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 22000,
     "monthlyMaintenance": 1600,
-    "name": "KABİS Entegre Rent a Car Filo, Sözleşme, Findex & Provizyon ERP Programı"
+    "name": "KABİS Entegre Rent a Car Filo, Sözleşme, Findex ve Provizyon ERP Programı"
   },
   "recommendedStaff": [
     {
@@ -4677,7 +4677,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "allowOwnerFulfillment": true
     },
     {
-      "role": "Araç Teslimat & Karşılama Personeli",
+      "role": "Araç Teslimat ve Karşılama Personeli",
       "count": 1,
       "avgSalary": 28000,
       "isMandatory": false
@@ -4709,12 +4709,12 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'oto-yedek-parca': {
   "id": "oto-yedek-parca",
-  "name": "Oto Yedek Parça & Akü Satış",
+  "name": "Oto Yedek Parça ve Akü Satış",
   "emoji": "⚙️",
-  "categoryGroup": "Perakende & Zanaat",
+  "categoryGroup": "Perakende ve Zanaat",
   "defaultM2": 80,
   "fitoutCostPerM2": 2400,
-  "legalBasis": "Motorlu Araçlar Yedek Parça Ticareti Tebliği & Belediye Ruhsatı",
+  "legalBasis": "Motorlu Araçlar Yedek Parça Ticareti Tebliği ve Belediye Ruhsatı",
   "statutoryCapital": 50000,
   "mandatoryLegalItems": [
     {
@@ -4728,7 +4728,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "description": "İşletme çalışma ruhsatı harcı"
     },
     {
-      "name": "İtfaiye Yangın & Akü/Yağ Güvenlik Raporu",
+      "name": "İtfaiye Yangın ve Akü/Yağ Güvenlik Raporu",
       "cost": 8500,
       "description": "Akü asidi ve yağ depolama yangın onayı"
     }
@@ -4736,7 +4736,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_ext",
-      "name": "Yangın Söndürme Tüpü (6kg KKT) & İlk Yardım Seti",
+      "name": "Yangın Söndürme Tüpü (6kg KKT) ve İlk Yardım Seti",
       "category": "mandatory",
       "unitCost": 4500,
       "defaultQty": 2,
@@ -4760,7 +4760,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "battery_tester",
-      "name": "Dijital Akü Test, Yükleme & Hızlı Şarj Cihazı İstasyonu",
+      "name": "Dijital Akü Test, Yükleme ve Hızlı Şarj Cihazı İstasyonu",
       "category": "machinery",
       "unitCost": 22000,
       "defaultQty": 1,
@@ -4770,7 +4770,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "epc_pc",
-      "name": "Orijinal Şasi No (VIN) & TecDoc Parça Arama Bilgisayar İstasyonu",
+      "name": "Orijinal Şasi No (VIN) ve TecDoc Parça Arama Bilgisayar İstasyonu",
       "category": "core_tech",
       "unitCost": 28000,
       "defaultQty": 2,
@@ -4782,7 +4782,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "pos_barcode",
-      "name": "Barkod Okuyuculu Hızlı Kasa POS, Fiş & e-Arşiv Yazıcı",
+      "name": "Barkod Okuyuculu Hızlı Kasa POS, Fiş ve e-Arşiv Yazıcı",
       "category": "core_tech",
       "unitCost": 22000,
       "defaultQty": 1,
@@ -4792,7 +4792,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "counter_desk",
-      "name": "Ağır Hizmet Müşteri Tezgahı & Karşılama Bankosu",
+      "name": "Ağır Hizmet Müşteri Tezgahı ve Karşılama Bankosu",
       "category": "furniture",
       "unitCost": 18000,
       "defaultQty": 1,
@@ -4814,7 +4814,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "signboard",
-      "name": "LED Işıklı Dış Tabela & Akü Markaları Panosu",
+      "name": "LED Işıklı Dış Tabela ve Akü Markaları Panosu",
       "category": "core_tech",
       "unitCost": 28000,
       "defaultQty": 1,
@@ -4828,7 +4828,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 24000,
     "monthlyMaintenance": 1800,
-    "name": "TecDoc / Parça Katalogu Entegre Oto Yedek Parça ERP & e-Fatura Sistemi"
+    "name": "TecDoc / Parça Katalogu Entegre Oto Yedek Parça ERP ve e-Fatura Sistemi"
   },
   "recommendedStaff": [
     {
@@ -4839,21 +4839,21 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "allowOwnerFulfillment": true
     },
     {
-      "role": "Depo & Sevkiyat / Kurye Personeli",
+      "role": "Depo ve Sevkiyat / Kurye Personeli",
       "count": 1,
       "avgSalary": 28000,
       "isMandatory": false
     }
   ],
   "breakEvenMetric": {
-    "label": "Günlük Satılan Yedek Parça & Bakım Kalemi",
+    "label": "Günlük Satılan Yedek Parça ve Bakım Kalemi",
     "unitPrice": 850,
     "targetUnitsPerDay": 20,
     "unitLabel": "Parça / Gün"
   },
   "revenueModel": {
     "periodType": "daily",
-    "volumeLabel": "Günlük Satılan Yedek Parça & Ürün Kalemi",
+    "volumeLabel": "Günlük Satılan Yedek Parça ve Ürün Kalemi",
     "unitLabel": "Parça",
     "priceLabel": "Parça Başına Ortalama Satış Tutarı",
     "defaultVolume": 40,
@@ -4871,21 +4871,21 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'dijital-pazarlama-ajansi': {
   "id": "dijital-pazarlama-ajansi",
-  "name": "Dijital Pazarlama & Sosyal Medya Ajansı",
+  "name": "Dijital Pazarlama ve Sosyal Medya Ajansı",
   "emoji": "📢",
-  "categoryGroup": "Finans & Hizmet",
+  "categoryGroup": "Finans ve Hizmet",
   "defaultM2": 60,
   "fitoutCostPerM2": 3000,
-  "legalBasis": "Türk Ticaret Kanunu & Fikir ve Sanat Eserleri Kanunu",
+  "legalBasis": "Türk Ticaret Kanunu ve Fikir ve Sanat Eserleri Kanunu",
   "statutoryCapital": 50000,
   "mandatoryLegalItems": [
     {
-      "name": "Ticaret Odası Reklam & Dijital Medya Faaliyet Tescili",
+      "name": "Ticaret Odası Reklam ve Dijital Medya Faaliyet Tescili",
       "cost": 18000,
       "description": "Reklam ajansı ve dijital pazarlama tescili"
     },
     {
-      "name": "Vergi Dairesi Açılış & e-Fatura Kayıtları",
+      "name": "Vergi Dairesi Açılış ve e-Fatura Kayıtları",
       "cost": 12000,
       "description": "Elektronik fatura ve mali mühür onayı"
     },
@@ -4898,7 +4898,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_ext",
-      "name": "Yangın Söndürme Tüpü & İlk Yardım Seti",
+      "name": "Yangın Söndürme Tüpü ve İlk Yardım Seti",
       "category": "mandatory",
       "unitCost": 3500,
       "defaultQty": 1,
@@ -4910,7 +4910,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "creative_desks",
-      "name": "Ergonomik Yükseklik Ayarlı Ajans Çalışma Masaları & Fileli Koltuklar (4 İstasyon)",
+      "name": "Ergonomik Yükseklik Ayarlı Ajans Çalışma Masaları ve Fileli Koltuklar (4 İstasyon)",
       "category": "furniture",
       "unitCost": 18000,
       "defaultQty": 4,
@@ -4922,7 +4922,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "design_macs",
-      "name": "Yüksek Performanslı Video Kurgu & Grafik Tasarım İstasyonları (iMac / M-Serisi)",
+      "name": "Yüksek Performanslı Video Kurgu ve Grafik Tasarım İstasyonları (iMac / M-Serisi)",
       "category": "core_tech",
       "unitCost": 55000,
       "defaultQty": 2,
@@ -4932,7 +4932,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "studio_lighting_camera",
-      "name": "Stüdyo Fotoğraf & Video Çekim Kiti (4K Kamera, Softbox Işıklar & Mikrofon)",
+      "name": "Stüdyo Fotoğraf ve Video Çekim Kiti (4K Kamera, Softbox Işıklar ve Mikrofon)",
       "category": "core_tech",
       "unitCost": 45000,
       "defaultQty": 1,
@@ -4942,7 +4942,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "client_meeting_table",
-      "name": "Müşteri Sunum & Strateji Toplantı Masası (8 Kişilik) + 55 inç Sunum TV",
+      "name": "Müşteri Sunum ve Strateji Toplantı Masası (8 Kişilik) + 55 inç Sunum TV",
       "category": "furniture",
       "unitCost": 38000,
       "defaultQty": 1,
@@ -4952,7 +4952,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "lounge_coffee",
-      "name": "Ajans Kahve Barı & Relax Müşteri Koltuk Grubu",
+      "name": "Ajans Kahve Barı ve Relax Müşteri Koltuk Grubu",
       "category": "furniture",
       "unitCost": 22000,
       "defaultQty": 1,
@@ -4974,7 +4974,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "signboard",
-      "name": "Neon Işıklı Kurumsal Ajans Dış & İç Tabelası",
+      "name": "Neon Işıklı Kurumsal Ajans Dış ve İç Tabelası",
       "category": "core_tech",
       "unitCost": 24000,
       "defaultQty": 1,
@@ -4988,7 +4988,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 32000,
     "monthlyMaintenance": 2400,
-    "name": "Adobe Creative Cloud Team, Meta Ads/Google Analytics Dashboard & Semrush SEO Yazılımı"
+    "name": "Adobe Creative Cloud Team, Meta Ads/Google Analytics Dashboard ve Semrush SEO Yazılımı"
   },
   "recommendedStaff": [
     {
@@ -4999,13 +4999,13 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "allowOwnerFulfillment": true
     },
     {
-      "role": "Sosyal Medya Yöneticisi & İçerik Üreticisi",
+      "role": "Sosyal Medya Yöneticisi ve İçerik Üreticisi",
       "count": 1,
       "avgSalary": 35000,
       "isMandatory": false
     },
     {
-      "role": "Grafik Tasarımcı & Video Kurgucu",
+      "role": "Grafik Tasarımcı ve Video Kurgucu",
       "count": 1,
       "avgSalary": 38000,
       "isMandatory": false
@@ -5037,16 +5037,16 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'mobilya-dekorasyon': {
   "id": "mobilya-dekorasyon",
-  "name": "Butik Mobilya & Ev Dekorasyonu",
+  "name": "Butik Mobilya ve Ev Dekorasyonu",
   "emoji": "🛋️",
-  "categoryGroup": "Perakende & Zanaat",
+  "categoryGroup": "Perakende ve Zanaat",
   "defaultM2": 140,
   "fitoutCostPerM2": 2600,
-  "legalBasis": "Tüketicinin Korunması Hakkında Kanun & Belediye Ruhsatı",
+  "legalBasis": "Tüketicinin Korunması Hakkında Kanun ve Belediye Ruhsatı",
   "statutoryCapital": 50000,
   "mandatoryLegalItems": [
     {
-      "name": "Ticaret Odası Mobilya & Ev Eşyaları Perakende Tescili",
+      "name": "Ticaret Odası Mobilya ve Ev Eşyaları Perakende Tescili",
       "cost": 18000,
       "description": "Mobilya ve dekorasyon ticaret tescili"
     },
@@ -5056,7 +5056,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "description": "Büyük mağaza açılış ruhsatı harcı"
     },
     {
-      "name": "İtfaiye Yangın & Ahşap Güvenlik Raporu",
+      "name": "İtfaiye Yangın ve Ahşap Güvenlik Raporu",
       "cost": 12000,
       "description": "Ahşap ve döşeme yangın uygunluk onayı"
     }
@@ -5064,7 +5064,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_ext",
-      "name": "Yangın Söndürme Tüpü (6kg ABC) & Yangın Dolabı",
+      "name": "Yangın Söndürme Tüpü (6kg ABC) ve Yangın Dolabı",
       "category": "mandatory",
       "unitCost": 6500,
       "defaultQty": 2,
@@ -5088,7 +5088,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "interior_design_desk",
-      "name": "İç Mimar & Tasarımcı Görüşme Masası, PC ve Kumaş Numune Standı",
+      "name": "İç Mimar ve Tasarımcı Görüşme Masası, PC ve Kumaş Numune Standı",
       "category": "furniture",
       "unitCost": 32000,
       "defaultQty": 1,
@@ -5098,7 +5098,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "pos_barcode",
-      "name": "Barkodlu Kasa POS & Taksitli Satış Terminali",
+      "name": "Barkodlu Kasa POS ve Taksitli Satış Terminali",
       "category": "core_tech",
       "unitCost": 22000,
       "defaultQty": 1,
@@ -5134,7 +5134,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 18000,
     "monthlyMaintenance": 1400,
-    "name": "Mobilya Sipariş, Özel Ölçü Üretim & Sevkiyat ERP Programı"
+    "name": "Mobilya Sipariş, Özel Ölçü Üretim ve Sevkiyat ERP Programı"
   },
   "recommendedStaff": [
     {
@@ -5145,7 +5145,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "allowOwnerFulfillment": true
     },
     {
-      "role": "Satış Danışmanı & Müşteri Temsilcisi",
+      "role": "Satış Danışmanı ve Müşteri Temsilcisi",
       "count": 1,
       "avgSalary": 30000,
       "isMandatory": false
@@ -5159,7 +5159,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   },
   "revenueModel": {
     "periodType": "monthly",
-    "volumeLabel": "Aylık Satılan Mobilya & Dekorasyon Takımı",
+    "volumeLabel": "Aylık Satılan Mobilya ve Dekorasyon Takımı",
     "unitLabel": "Takım",
     "priceLabel": "Takım / Sipariş Başı Ortalama Tutar",
     "defaultVolume": 15,
@@ -5177,12 +5177,12 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'cilingir-anahtar': {
   "id": "cilingir-anahtar",
-  "name": "Çilingir & Güvenlik Kilit Atölyesi",
+  "name": "Çilingir ve Güvenlik Kilit Atölyesi",
   "emoji": "🔑",
-  "categoryGroup": "Perakende & Zanaat",
+  "categoryGroup": "Perakende ve Zanaat",
   "defaultM2": 30,
   "fitoutCostPerM2": 2400,
-  "legalBasis": "Çilingirlik ve Kilitçilik Mesleki Yeterlilik Standartları & Emniyet Bildirimi",
+  "legalBasis": "Çilingirlik ve Kilitçilik Mesleki Yeterlilik Standartları ve Emniyet Bildirimi",
   "statutoryCapital": 50000,
   "mandatoryLegalItems": [
     {
@@ -5204,7 +5204,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_ext",
-      "name": "Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Kiti",
+      "name": "Yangın Söndürme Tüpü (6kg ABC) ve İlk Yardım Kiti",
       "category": "mandatory",
       "unitCost": 3500,
       "defaultQty": 1,
@@ -5227,7 +5227,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "auto_key_programmer",
-      "name": "İmmobilizer Oto Çipli Anahtar Kopyalama & Kodlama Cihazı",
+      "name": "İmmobilizer Oto Çipli Anahtar Kopyalama ve Kodlama Cihazı",
       "category": "machinery",
       "unitCost": 45000,
       "defaultQty": 1,
@@ -5247,7 +5247,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "mobile_locksmith_kit",
-      "name": "Acil Kapı Açma & Maymuncuk Çilingir El Takımı Çantası",
+      "name": "Acil Kapı Açma ve Maymuncuk Çilingir El Takımı Çantası",
       "category": "machinery",
       "unitCost": 16000,
       "defaultQty": 1,
@@ -5257,7 +5257,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "counter_desk",
-      "name": "Atölye Çalışma Tezgahı, Mengene & Kasa",
+      "name": "Atölye Çalışma Tezgahı, Mengene ve Kasa",
       "category": "furniture",
       "unitCost": 14000,
       "defaultQty": 1,
@@ -5267,7 +5267,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "pos_cash",
-      "name": "Mobil Saha Destekli POS Terminali & Yazar Kasa",
+      "name": "Mobil Saha Destekli POS Terminali ve Yazar Kasa",
       "category": "core_tech",
       "unitCost": 16000,
       "defaultQty": 1,
@@ -5277,7 +5277,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "signboard",
-      "name": "LED Işıklı Anahtar Tasarımlı Dış Tabela & Gece Totemi",
+      "name": "LED Işıklı Anahtar Tasarımlı Dış Tabela ve Gece Totemi",
       "category": "core_tech",
       "unitCost": 22000,
       "defaultQty": 1,
@@ -5291,7 +5291,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 12000,
     "monthlyMaintenance": 950,
-    "name": "Oto İmmobilizer PIN Kod & Müşteri İşlem Kayıt Yazılımı"
+    "name": "Oto İmmobilizer PIN Kod ve Müşteri İşlem Kayıt Yazılımı"
   },
   "recommendedStaff": [
     {
@@ -5309,14 +5309,14 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     }
   ],
   "breakEvenMetric": {
-    "label": "Günlük Anahtar Kopyalama & Kapı Açma Servisi",
+    "label": "Günlük Anahtar Kopyalama ve Kapı Açma Servisi",
     "unitPrice": 380,
     "targetUnitsPerDay": 8,
     "unitLabel": "İşlem / Gün"
   },
   "revenueModel": {
     "periodType": "daily",
-    "volumeLabel": "Günlük Anahtar Kopyalama & Çilingir Servisi",
+    "volumeLabel": "Günlük Anahtar Kopyalama ve Çilingir Servisi",
     "unitLabel": "İşlem",
     "priceLabel": "İşlem Başına Ortalama Gelir",
     "defaultVolume": 20,
@@ -5334,12 +5334,12 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'oto-tamir-mekanik': {
   "id": "oto-tamir-mekanik",
-  "name": "Oto Tamir & Mekanik Bakım Servisi",
+  "name": "Oto Tamir ve Mekanik Bakım Servisi",
   "emoji": "🔧",
-  "categoryGroup": "Otomotiv & Sanayi",
+  "categoryGroup": "Otomotiv ve Sanayi",
   "defaultM2": 110,
   "fitoutCostPerM2": 2800,
-  "legalBasis": "TSE 12047 Yetkili/Özel Servis Standardı & Belediye Sanayi Ruhsatı",
+  "legalBasis": "TSE 12047 Yetkili/Özel Servis Standardı ve Belediye Sanayi Ruhsatı",
   "statutoryCapital": 50000,
   "mandatoryLegalItems": [
     {
@@ -5353,7 +5353,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "description": "Sanayi sitesi işyeri açma ruhsatı"
     },
     {
-      "name": "İtfaiye Yangın & Atık Yağ Depolama Raporu",
+      "name": "İtfaiye Yangın ve Atık Yağ Depolama Raporu",
       "cost": 14000,
       "description": "Atık motor yağı bertaraf ve yangın onayı"
     }
@@ -5361,7 +5361,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "equipments": [
     {
       "id": "fire_ext",
-      "name": "Yangın Söndürme Tüpleri (6kg KKT & Köpüklü)",
+      "name": "Yangın Söndürme Tüpleri (6kg KKT ve Köpüklü)",
       "category": "mandatory",
       "unitCost": 4500,
       "defaultQty": 2,
@@ -5384,7 +5384,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "diagnostic_scanner",
-      "name": "Universal Arıza Tespit & Beyin Kodlama Cihazı (Launch/Autel)",
+      "name": "Universal Arıza Tespit ve Beyin Kodlama Cihazı (Launch/Autel)",
       "category": "core_tech",
       "unitCost": 45000,
       "defaultQty": 1,
@@ -5394,7 +5394,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "tool_chest",
-      "name": "Dolu Mekanik Takım Arabası & Lokma/Anahtar Setleri (7 Çekmeceli)",
+      "name": "Dolu Mekanik Takım Arabası ve Lokma/Anahtar Setleri (7 Çekmeceli)",
       "category": "machinery",
       "unitCost": 34000,
       "defaultQty": 1,
@@ -5404,7 +5404,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "oil_drainer",
-      "name": "Pnömatik Atık Yağ Emiş & Boşaltma Tankı (80 Litre)",
+      "name": "Pnömatik Atık Yağ Emiş ve Boşaltma Tankı (80 Litre)",
       "category": "machinery",
       "unitCost": 16500,
       "defaultQty": 1,
@@ -5424,7 +5424,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "office_desk",
-      "name": "Müşteri Kabul Masası, PC İstasyonu & Koltuk",
+      "name": "Müşteri Kabul Masası, PC İstasyonu ve Koltuk",
       "category": "furniture",
       "unitCost": 18000,
       "defaultQty": 1,
@@ -5434,7 +5434,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     },
     {
       "id": "pos_cash",
-      "name": "POS Kasa & e-Fatura Terminali",
+      "name": "POS Kasa ve e-Fatura Terminali",
       "category": "core_tech",
       "unitCost": 22000,
       "defaultQty": 1,
@@ -5458,7 +5458,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   "softwareLicenseCost": {
     "annual": 16000,
     "monthlyMaintenance": 1200,
-    "name": "Oto Servis İş Emri, Parça Maliyet & Müşteri Takip Programı"
+    "name": "Oto Servis İş Emri, Parça Maliyet ve Müşteri Takip Programı"
   },
   "recommendedStaff": [
     {
@@ -5469,23 +5469,23 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       "allowOwnerFulfillment": true
     },
     {
-      "role": "Mekanik Kalfası & Bakım Elemanı",
+      "role": "Mekanik Kalfası ve Bakım Elemanı",
       "count": 1,
       "avgSalary": 35000,
       "isMandatory": false
     }
   ],
   "breakEvenMetric": {
-    "label": "Günlük Periyodik Bakım & Onarım Aracı",
+    "label": "Günlük Periyodik Bakım ve Onarım Aracı",
     "unitPrice": 1800,
     "targetUnitsPerDay": 4,
     "unitLabel": "Araç / Gün"
   },
   "revenueModel": {
     "periodType": "daily",
-    "volumeLabel": "Günlük Bakım & Tamir Yapılan Araç Sayısı",
+    "volumeLabel": "Günlük Bakım ve Tamir Yapılan Araç Sayısı",
     "unitLabel": "Araç",
-    "priceLabel": "Araç Başına Ortalama İşçilik & Bakım Tutarı",
+    "priceLabel": "Araç Başına Ortalama İşçilik ve Bakım Tutarı",
     "defaultVolume": 8,
     "minVolume": 2,
     "maxVolume": 25,
@@ -5516,14 +5516,14 @@ export function getTemplatesByCategoryGroup(groupName: string): BusinessTemplate
   return BUSINESS_SETUP_TEMPLATES.filter((t) => t.categoryGroup === groupName);
 }
 
-export function getAllCategoryGroups(): ('Finans & Hizmet' | 'Yeme - İçme' | 'Kişisel Bakım & Sağlık' | 'Perakende & Zanaat' | 'Perakende & Mağazacılık' | 'Otomotiv & Sanayi')[] {
+export function getAllCategoryGroups(): ('Finans ve Hizmet' | 'Yeme - İçme' | 'Kişisel Bakım ve Sağlık' | 'Perakende ve Zanaat' | 'Perakende ve Mağazacılık' | 'Otomotiv ve Sanayi')[] {
   return [
-    'Finans & Hizmet',
+    'Finans ve Hizmet',
     'Yeme - İçme',
-    'Kişisel Bakım & Sağlık',
-    'Perakende & Zanaat',
-    'Perakende & Mağazacılık',
-    'Otomotiv & Sanayi'
+    'Kişisel Bakım ve Sağlık',
+    'Perakende ve Zanaat',
+    'Perakende ve Mağazacılık',
+    'Otomotiv ve Sanayi'
   ];
 }
 
@@ -5537,32 +5537,32 @@ export interface SmartEquipmentPreset {
 }
 
 export const SMART_EQUIPMENT_DICTIONARY: SmartEquipmentPreset[] = [
-  // Masalar & Mobilya
-  { keywords: ['masa', 'makam', 'yönetici'], name: 'Yönetici Makam Masası & Deri Koltuk Takımı', category: 'furniture', suggestedUnitCost: 26000, unitLabel: 'Takım', description: 'Görüşmeler için lüks yönetici çalışma masası ve döner koltuk.' },
+  // Masalar ve Mobilya
+  { keywords: ['masa', 'makam', 'yönetici'], name: 'Yönetici Makam Masası ve Deri Koltuk Takımı', category: 'furniture', suggestedUnitCost: 26000, unitLabel: 'Takım', description: 'Görüşmeler için lüks yönetici çalışma masası ve döner koltuk.' },
   { keywords: ['masa', 'çalışma', 'ofis', 'personel'], name: 'Modüler Personel Çalışma Masası', category: 'furniture', suggestedUnitCost: 9500, unitLabel: 'Adet', description: 'Kablo kanallı ve çekmeceli ofis çalışma masası.' },
-  { keywords: ['masa', 'bekleme', 'sehpa'], name: 'Müşteri Bekleme Masası & Zigon Sehpa Seti', category: 'furniture', suggestedUnitCost: 7500, unitLabel: 'Set', description: 'Misafir karşılama ve dergi sehpaları.' },
-  { keywords: ['masa', 'toplantı', 'müzakere'], name: '8 Kişilik Oval Toplantı & Müzakere Masası', category: 'furniture', suggestedUnitCost: 32000, unitLabel: 'Takım', description: 'Priz kutulu kurumsal toplantı masası.' },
-  { keywords: ['masa', 'restoran', 'yemek', 'kafe', 'çiğköfte'], name: 'Restoran / Kafe Yemek Masası & 4 Sandalye', category: 'furniture', suggestedUnitCost: 8500, unitLabel: 'Takım', description: 'Ahşap/metal dayanıklı müşteri yemek masası.' },
+  { keywords: ['masa', 'bekleme', 'sehpa'], name: 'Müşteri Bekleme Masası ve Zigon Sehpa Seti', category: 'furniture', suggestedUnitCost: 7500, unitLabel: 'Set', description: 'Misafir karşılama ve dergi sehpaları.' },
+  { keywords: ['masa', 'toplantı', 'müzakere'], name: '8 Kişilik Oval Toplantı ve Müzakere Masası', category: 'furniture', suggestedUnitCost: 32000, unitLabel: 'Takım', description: 'Priz kutulu kurumsal toplantı masası.' },
+  { keywords: ['masa', 'restoran', 'yemek', 'kafe', 'çiğköfte'], name: 'Restoran / Kafe Yemek Masası ve 4 Sandalye', category: 'furniture', suggestedUnitCost: 8500, unitLabel: 'Takım', description: 'Ahşap/metal dayanıklı müşteri yemek masası.' },
 
   // Koltuklar
   { keywords: ['koltuk', 'berjer', 'dinlenme', 'bekleme', 'lounge'], name: 'Müşteri Bekleme Lounge Koltuk Grubu (İkili + Tekli)', category: 'furniture', suggestedUnitCost: 18500, unitLabel: 'Takım', description: 'Misafirler için konforlu bekleme koltuğu seti.' },
   { keywords: ['koltuk', 'personel', 'çalışma', 'fileli'], name: 'Ortopedik Fileli Yönetici / Personel Koltuğu', category: 'furniture', suggestedUnitCost: 6500, unitLabel: 'Adet', description: 'Bel destekli ayarlanabilir ofis sandalyesi.' },
 
-  // İklimlendirme & Klimalar
+  // İklimlendirme ve Klimalar
   { keywords: ['klima', 'inverter', 'soğutma', 'ısıtma'], name: 'İnverter Split Klima (18.000 BTU A+++)', category: 'appliances', suggestedUnitCost: 29500, unitLabel: 'Adet', description: 'Enerji tasarruflu sessiz mekan iklimlendirme.' },
   { keywords: ['klima', 'salon', 'büyük'], name: 'Salon Tipi Ayaklı Ticari Klima (24.000 BTU)', category: 'appliances', suggestedUnitCost: 38000, unitLabel: 'Adet', description: 'Geniş ticari mekanlar için yüksek debili klima.' },
   { keywords: ['hava perdesi', 'kapı', 'perde'], name: 'Otomatik Giriş Kapısı Hava Perdesi (120 cm)', category: 'appliances', suggestedUnitCost: 15000, unitLabel: 'Adet', description: 'Giriş kapısından toz, koku ve ısı kaybını önleyen hava akımı.' },
 
-  // Çay & Kahve & İkram
-  { keywords: ['kahve', 'çay', 'ikram', 'otomat'], name: 'Otomatik Çay & Kahve İkram Makinesi', category: 'appliances', suggestedUnitCost: 9500, unitLabel: 'Adet', description: 'Müşteriler için taze çekirdekten kahve ve çay otomatı.' },
+  // Çay ve Kahve & İkram
+  { keywords: ['kahve', 'çay', 'ikram', 'otomat'], name: 'Otomatik Çay ve Kahve İkram Makinesi', category: 'appliances', suggestedUnitCost: 9500, unitLabel: 'Adet', description: 'Müşteriler için taze çekirdekten kahve ve çay otomatı.' },
   { keywords: ['su', 'sebil', 'arıtma'], name: 'Arıtmalı Sıcak-Soğuk Su Sebili', category: 'appliances', suggestedUnitCost: 6800, unitLabel: 'Adet', description: 'Şebekeye bağlı filtreli sıcak/soğuk su makinesi.' },
   { keywords: ['çay kazanı', 'sanayi'], name: 'Endüstriyel 3 Demlikli Bakır Çay Kazanı', category: 'appliances', suggestedUnitCost: 18000, unitLabel: 'Adet', description: 'Yoğun işletmeler için tam otomatik çay ocağı.' },
 
   // Sağlık, Tartı & Baskül
-  { keywords: ['tartı', 'baskül', 'boy', 'kilo', 'tansiyon'], name: 'Boy-Kilo Ölçerli Dijital Eczane Tartısı & Tansiyon Kiti', category: 'core_tech', suggestedUnitCost: 22000, unitLabel: 'Set', description: 'Müşteriler için boy, kilo, yağ oranı ve tansiyon ölçüm istasyonu.' },
+  { keywords: ['tartı', 'baskül', 'boy', 'kilo', 'tansiyon'], name: 'Boy-Kilo Ölçerli Dijital Eczane Tartısı ve Tansiyon Kiti', category: 'core_tech', suggestedUnitCost: 22000, unitLabel: 'Set', description: 'Müşteriler için boy, kilo, yağ oranı ve tansiyon ölçüm istasyonu.' },
   { keywords: ['terazi', 'barkodlu', 'market'], name: 'Fiyat Hesaplamalı Barkodlu Terazi (30 kg)', category: 'core_tech', suggestedUnitCost: 18000, unitLabel: 'Adet', description: 'Market ve şarküteri için etiket basan hassas terazi.' },
 
-  // Güvenlik, Kasa & Enerji
+  // Güvenlik, Kasa ve Enerji
   { keywords: ['kasa', 'çelik', 'para'], name: 'Kilitli Ağır Hizmet Çelik Para ve Evrak Kasası', category: 'core_tech', suggestedUnitCost: 16500, unitLabel: 'Adet', description: 'Yangına ve darbelere dayanıklı şifreli çelik kasa.' },
   { keywords: ['kamera', 'güvenlik', 'kayıt', 'cctv'], name: '8 Kameralı Gece Görüşlü Güvenlik Kamera Seti + NVR', category: 'core_tech', suggestedUnitCost: 22000, unitLabel: 'Set', description: 'Cep telefonundan izlenebilir 4K gece görüşlü güvenlik sistemi.' },
   { keywords: ['alarm', 'kapı', 'ürün koruma'], name: 'Akusto-Manyetik Mağaza Ürün Koruma Kapı Anteni', category: 'core_tech', suggestedUnitCost: 24000, unitLabel: 'Set', description: 'Hırsızlığa karşı ürün alarmlarını tespit eden kapı anteni.' },
@@ -5570,11 +5570,11 @@ export const SMART_EQUIPMENT_DICTIONARY: SmartEquipmentPreset[] = [
   { keywords: ['jeneratör', 'benzinli', 'elektrik'], name: 'Otomatik Transfer Panolu 8.5 kVA Benzinli Jeneratör', category: 'machinery', suggestedUnitCost: 42000, unitLabel: 'Adet', description: 'Elektrik kesintisinde anında devreye giren güç ünitesi.' },
   { keywords: ['para sayma', 'sahte para'], name: 'Otomatik Sahte Para Tespit ve Karışık Para Sayma Makinesi', category: 'core_tech', suggestedUnitCost: 14000, unitLabel: 'Adet', description: 'TL, USD ve EUR için UV/manyetik dedektörlü sayıcı.' },
 
-  // Ses & Görüntü
-  { keywords: ['ses', 'müzik', 'hoparlör'], name: 'Bluetooth & Tavan Tipi Mağaza / Kafe Ambiyans Ses Sistemi', category: 'core_tech', suggestedUnitCost: 14000, unitLabel: 'Set', description: 'Mekan geneline homojen müzik yayını sağlayan tavan hoparlörleri ve amfi.' },
-  { keywords: ['tv', 'televizyon', 'ekran', 'akıllı'], name: '55 inç 4K UHD Akıllı Bilgilendirme TV & Askı Aparatı', category: 'core_tech', suggestedUnitCost: 19500, unitLabel: 'Adet', description: 'Müşteri bekleme alanı için akıllı televizyon.' },
+  // Ses ve Görüntü
+  { keywords: ['ses', 'müzik', 'hoparlör'], name: 'Bluetooth ve Tavan Tipi Mağaza / Kafe Ambiyans Ses Sistemi', category: 'core_tech', suggestedUnitCost: 14000, unitLabel: 'Set', description: 'Mekan geneline homojen müzik yayını sağlayan tavan hoparlörleri ve amfi.' },
+  { keywords: ['tv', 'televizyon', 'ekran', 'akıllı'], name: '55 inç 4K UHD Akıllı Bilgilendirme TV ve Askı Aparatı', category: 'core_tech', suggestedUnitCost: 19500, unitLabel: 'Adet', description: 'Müşteri bekleme alanı için akıllı televizyon.' },
 
-  // Tabela & Aydınlatma
+  // Tabela ve Aydınlatma
   { keywords: ['tabela', 'led', 'ışıklı', 'reklam'], name: 'LED Işıklı Pleksi Kutu Harf Dış Cephe Tabelası', category: 'core_tech', suggestedUnitCost: 28000, unitLabel: 'Adet', description: 'Kurumsal dış cephe ışıklı mağaza tabelası.' },
   { keywords: ['aydınlatma', 'spot', 'ray'], name: 'Ray Spot LED Mağaza Aydınlatma Seti (10 Spot + Raylar)', category: 'furniture', suggestedUnitCost: 18000, unitLabel: 'Set', description: 'Ürünleri ve reyonları öne çıkaran profesyonel sıcak ışık spotları.' },
 ];

@@ -5,7 +5,7 @@ import {
 } from '@/features/radar/services/overpass-poi.service';
 import { RADAR_CATEGORIES } from '@/features/radar/config/radar.config';
 
-describe('Investment Radar — Sector Census & Consistency Regression Test', () => {
+describe('Investment Radar — Sector Census ve Consistency Regression Test', () => {
   it(
     'guarantees that initial master area census computes non-zero realistic counts for standard urban sectors',
     async () => {

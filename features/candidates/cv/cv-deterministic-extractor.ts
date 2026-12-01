@@ -27,7 +27,7 @@ import {
 } from './cv-relationship-engine';
 
 // ============================================================================
-// CONSTANTS & REGEXES
+// CONSTANTS ve REGEXES
 // ============================================================================
 
 export const COMMON_TURKISH_DISTRICTS: Record<string, { city: string; district: string }> = {
@@ -249,7 +249,7 @@ const UNIVERSITY_NAME_MAP: Record<string, string> = {
 };
 
 export const KNOWN_TOOLS_DICTIONARY: Record<string, string> = {
-  // Office & Productivity
+  // Office ve Productivity
   excel: 'MS Excel',
   'ms excel': 'MS Excel',
   'microsoft excel': 'MS Excel',
@@ -266,7 +266,7 @@ export const KNOWN_TOOLS_DICTIONARY: Record<string, string> = {
   'google docs': 'Google Workspace',
   'google sheets': 'Google Workspace',
 
-  // BI, Data & Analytics
+  // BI, Data ve Analytics
   'power bi': 'Power BI',
   powerbi: 'Power BI',
   tableau: 'Tableau',
@@ -275,7 +275,7 @@ export const KNOWN_TOOLS_DICTIONARY: Record<string, string> = {
   semrush: 'SEMrush',
   ahrefs: 'Ahrefs',
 
-  // CRM, ERP & Operations
+  // CRM, ERP ve Operations
   crm: 'CRM',
   'crm sistemleri': 'CRM Sistemleri',
   erp: 'ERP',
@@ -304,7 +304,7 @@ export const KNOWN_TOOLS_DICTIONARY: Record<string, string> = {
   netsis: 'Netsis',
   mikro: 'Mikro',
 
-  // Project Management & Collaboration
+  // Project Management ve Collaboration
   jira: 'Jira',
   confluence: 'Confluence',
   trello: 'Trello',
@@ -317,7 +317,7 @@ export const KNOWN_TOOLS_DICTIONARY: Record<string, string> = {
   photoshop: 'Adobe Photoshop',
   illustrator: 'Adobe Illustrator',
 
-  // Tech, Cloud & Engineering
+  // Tech, Cloud ve Engineering
   git: 'Git',
   github: 'GitHub',
   gitlab: 'GitLab',
@@ -540,7 +540,7 @@ export const KNOWN_SECTOR_KEYWORDS: Record<string, string> = {
 
 // Direct Skill Alias Mapping (English + Turkish to Canonical Skill)
 export const KNOWN_SKILL_ALIASES: Record<string, string> = {
-  // Sales & Business Dev
+  // Sales ve Business Dev
   'satış yönetimi': 'Satış Yönetimi',
   'sales management': 'Satış Yönetimi',
   'saha satış yönetimi': 'Saha Satış Yönetimi',
@@ -564,7 +564,7 @@ export const KNOWN_SKILL_ALIASES: Record<string, string> = {
   'pazarlık ve müzakere': 'Pazarlık ve Müzakere',
   'negotiation': 'Pazarlık ve Müzakere',
 
-  // Operations & Management
+  // Operations ve Management
   'operasyon yönetimi': 'Operasyon Yönetimi',
   'operations management': 'Operasyon Yönetimi',
   'çağrı merkezi': 'Çağrı Merkezi Yönetimi',
@@ -610,7 +610,7 @@ export const KNOWN_SKILL_ALIASES: Record<string, string> = {
   'customer service': 'Müşteri Hizmetleri',
   'kurumsal müşteri yönetimi': 'Kurumsal Müşteri Yönetimi',
 
-  // Finance & Analysis
+  // Finance ve Analysis
   'finansal analiz': 'Finansal Analiz',
   'financial analysis': 'Finansal Analiz',
   'finansal yönetim': 'Finansal Yönetim',
@@ -622,7 +622,7 @@ export const KNOWN_SKILL_ALIASES: Record<string, string> = {
   'raporlama': 'Raporlama',
   'reporting': 'Raporlama',
 
-  // Tech & Digital Marketing
+  // Tech ve Digital Marketing
   'yazılım geliştirme': 'Yazılım Geliştirme',
   'software development': 'Yazılım Geliştirme',
   'dijital pazarlama': 'Dijital Pazarlama',
@@ -649,7 +649,7 @@ export const KNOWN_SKILL_ALIASES: Record<string, string> = {
 };
 
 export const KNOWN_CERTIFICATES_MAP: Record<string, string> = {
-  // Cyber Security & IT
+  // Cyber Security ve IT
   ceh: 'CEH',
   oscp: 'OSCP',
   'iso 27001': 'ISO 27001',
@@ -660,7 +660,7 @@ export const KNOWN_CERTIFICATES_MAP: Record<string, string> = {
   ccnp: 'Cisco CCNP',
   ccna: 'Cisco CCNA',
 
-  // Project & Management & Quality
+  // Project ve Management ve Quality
   pmp: 'PMP (Project Management Professional)',
   scrum: 'Scrum Master',
   'scrum master': 'Scrum Master',
@@ -671,13 +671,13 @@ export const KNOWN_CERTIFICATES_MAP: Record<string, string> = {
   'yalin uretim': 'Yalın Üretim',
   'iso 9001': 'ISO 9001 Kalite Yönetimi',
 
-  // Cloud & Tech
+  // Cloud ve Tech
   aws: 'AWS Certified',
   'aws certified': 'AWS Certified',
   azure: 'Microsoft Certified: Azure',
   'google cloud': 'Google Cloud Certified',
 
-  // Quality, Food & Automotive
+  // Quality, Food ve Automotive
   haccp: 'HACCP Gıda Güvenliği',
   'iso 22000': 'ISO 22000',
   'hijyen belgesi': 'Hijyen Belgesi',
@@ -686,7 +686,7 @@ export const KNOWN_CERTIFICATES_MAP: Record<string, string> = {
   cka: 'CKA',
   isg: 'İSG Belgesi',
 
-  // Finance, Insurance & Legal
+  // Finance, Insurance ve Legal
   segem: 'SEGEM',
   spl: 'SPL',
   'bireysel emeklilik': 'Bireysel Emeklilik Aracılığı (BES)',
@@ -699,7 +699,7 @@ export const KNOWN_CERTIFICATES_MAP: Record<string, string> = {
   'spk turev': 'SPK Türev Araçlar',
   'spk gayrimenkul degerleme': 'SPK Gayrimenkul Değerleme Lisansı',
 
-  // Transport & Logistics
+  // Transport ve Logistics
   'src 1': 'SRC 1',
   'src 2': 'SRC 2',
   'src 3': 'SRC 3',
@@ -717,7 +717,7 @@ export const KNOWN_CERTIFICATES_MAP: Record<string, string> = {
   'ody 4': 'ODY 4',
   adr: 'ADR',
 
-  // Education & Language
+  // Education ve Language
   'pedagojik formasyon': 'Pedagojik Formasyon',
   toefl: 'TOEFL',
   ielts: 'IELTS',
@@ -799,7 +799,7 @@ export function isRoleTitle(line: string): boolean {
     return false;
   }
 
-  // Block responsibility & demographic patterns
+  // Block responsibility ve demographic patterns
   if (
     norm.includes('surecleri') ||
     norm.includes('sureclerinin') ||
@@ -1204,7 +1204,7 @@ export function extractDeterministicLocations(text: string): {
 }
 
 // ============================================================================
-// 2. DATE & PERIOD DETERMINISTIC PARSER
+// 2. DATE ve PERIOD DETERMINISTIC PARSER
 // ============================================================================
 
 export interface ParsedDateRange {
@@ -2096,7 +2096,7 @@ export function extractDeterministicExperiences(text: string): RawExtractedExper
 }
 
 // ============================================================================
-// 5. SKILLS, TOOLS & SECTORS DETERMINISTIC PARSER
+// 5. SKILLS, TOOLS ve SECTORS DETERMINISTIC PARSER
 // ============================================================================
 
 export function extractDeterministicSkillsAndTools(text: string): {
@@ -2225,7 +2225,7 @@ export function extractDeterministicSkillsAndTools(text: string): {
       const clean = formatTurkishTitle(l);
       if (!roles.includes(clean)) roles.push(clean);
     } else if (i < topLines.length - 1) {
-      // Check multi-line header role (e.g. "Ekonomi & Finans \n Uzmanı")
+      // Check multi-line header role (e.g. "Ekonomi ve Finans \n Uzmanı")
       const combined = `${l} ${topLines[i + 1]}`.trim();
       if (isRoleTitle(combined) && !isRoleTitle(l) && !isPureDateLine(combined)) {
         const clean = formatTurkishTitle(combined);
@@ -2277,7 +2277,7 @@ export function extractDeterministicSkillsAndTools(text: string): {
     }
   }
 
-  // 5. Section-based Skills Parsing (Block & Inline headers)
+  // 5. Section-based Skills Parsing (Block ve Inline headers)
   let inSkillsSection = false;
   const sectionProfessionalSkills: string[] = [];
   const sectionTechnicalSkills: string[] = [];
@@ -2438,7 +2438,7 @@ export function extractDeterministicSkillsAndTools(text: string): {
 }
 
 // ============================================================================
-// 6. LANGUAGES & CERTIFICATES DETERMINISTIC PARSER
+// 6. LANGUAGES ve CERTIFICATES DETERMINISTIC PARSER
 // ============================================================================
 
 export function extractDeterministicLanguagesAndCerts(text: string): {
@@ -2548,7 +2548,7 @@ export function generateDeterministicSummary(input: {
 }
 
 // ============================================================================
-// 7.5. DETERMINISTIC DEMOGRAPHICS PARSER (Gender & Birth Date)
+// 7.5. DETERMINISTIC DEMOGRAPHICS PARSER (Gender ve Birth Date)
 // ============================================================================
 
 const TURKISH_MALE_FIRST_NAMES = new Set([

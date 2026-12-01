@@ -26,12 +26,12 @@ function franchiseListing(overrides: Partial<Listing> = {}): Listing {
     shortDescription: 'Franchise fırsatı.',
     status: 'published',
     city: 'İstanbul',
-    industry: 'Gıda & İçecek',
+    industry: 'Gıda ve İçecek',
     publishedAt: '2026-08-01T00:00:00.000Z',
     customFields: {
       companyName: 'Kahve Dünyası',
-      sector: 'Gıda & İçecek',
-      businessCategory: 'Cafe & Restoran',
+      sector: 'Gıda ve İçecek',
+      businessCategory: 'Cafe ve Restoran',
       totalInvestment: 1000000,
       minCapitalRequirement: 750000,
       availableCities: ['İstanbul', 'İzmir'],
@@ -152,7 +152,7 @@ describe('FranchiseMatchService', () => {
       city: 'İstanbul',
       location: 'İstanbul',
       country: 'Türkiye',
-      industry: 'Gıda & İçecek',
+      industry: 'Gıda ve İçecek',
       employeeCount: '11-50',
       foundedYear: 2020,
       contactEmail: null,
@@ -168,9 +168,9 @@ describe('FranchiseMatchService', () => {
 
     const opp = franchiseListing({
       id: ids.listing('opp-food'),
-      title: 'Burger & Fries Franchise',
+      title: 'Burger ve Fries Franchise',
       customFields: {
-        sector: 'Gıda & İçecek',
+        sector: 'Gıda ve İçecek',
         businessCategory: 'Fast food / Quick service',
         totalInvestment: 800000,
         availableCities: ['İstanbul'],

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildProfileDraftFromCanonicalResult } from '@/features/candidates/cv/cv-profile-builder';
 import type { CanonicalTaxonomyMappingResult } from '@/features/candidates/cv/cv.types';
 
-describe('CV Extraction 2.0 - Zero Hallucination & Preference Guard Tests', () => {
+describe('CV Extraction 2.0 - Zero Hallucination ve Preference Guard Tests', () => {
   it('strictly keeps future user preferences empty and unforced', () => {
     const canonical: CanonicalTaxonomyMappingResult = {
       primaryRole: 'Yazılım Mühendisi',

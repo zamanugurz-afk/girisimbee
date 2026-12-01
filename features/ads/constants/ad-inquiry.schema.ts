@@ -1,5 +1,5 @@
 /**
- * Reklam & işbirliği — veri modeli (Supabase).
+ * Reklam ve işbirliği — veri modeli (Supabase).
  *
  * Tablolar:
  * 1) marketplace_ad_inquiries  — public form talepleri (MARKET + özel işbirliği)

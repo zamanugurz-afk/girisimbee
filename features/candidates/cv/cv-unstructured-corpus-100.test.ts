@@ -46,7 +46,7 @@ function createMockDocx(xmlContent: string): Buffer {
 
 describe('GİRİŞİMBEE — CV EXTRACTION 4.0: UNIVERSAL UNSTRUCTURED INTELLIGENCE (100 FIXTURES)', () => {
   // ==========================================================================
-  // CATEGORY 1: 20 COMPLETELY UNSTRUCTURED & FREE-TEXT CVS (No Section Headers)
+  // CATEGORY 1: 20 COMPLETELY UNSTRUCTURED ve FREE-TEXT CVS (No Section Headers)
   // ==========================================================================
   describe('Category 1: 20 Completely Unstructured Free-Text CVs (Formats A-J)', () => {
     const freeTextFixtures = [
@@ -603,7 +603,7 @@ Seyir Güvenliği, ECDIS, ISM Kod, GMDSS
   // ==========================================================================
   // CATEGORY 2: 50 SIMULATED PDF CVS (Two-Column, Sidebar, Header/Footer Noise)
   // ==========================================================================
-  describe('Category 2: 50 Simulated PDF CV Matrix (Spatial & Sectionless)', () => {
+  describe('Category 2: 50 Simulated PDF CV Matrix (Spatial ve Sectionless)', () => {
     const pdfCandidates = [
       { name: 'Alişan Demir', city: 'İstanbul', dist: 'Maltepe', role: 'Yazılım Geliştirici', comp: 'Trendyol Tech A.Ş.', sch: 'Yıldız Teknik Üniversitesi', sec: 'Bilişim / Yazılım' },
       { name: 'Buse Nur Kaya', city: 'Ankara', dist: 'Çankaya', role: 'Finans Uzmanı', comp: 'Ziraat Bankası', sch: 'Hacettepe Üniversitesi', sec: 'Finans / Bankacılık' },
@@ -692,7 +692,7 @@ Seyir Güvenliği, ECDIS, ISM Kod, GMDSS
   // ==========================================================================
   // CATEGORY 3: 30 SIMULATED DOCX CVS (Tables, Headings, Unstructured XML)
   // ==========================================================================
-  describe('Category 3: 30 Simulated DOCX CV Matrix (Paragraphs & Tables)', () => {
+  describe('Category 3: 30 Simulated DOCX CV Matrix (Paragraphs ve Tables)', () => {
     const docxCandidates = [
       { name: 'Ahmet Faruk Yener', city: 'İstanbul', dist: 'Beşiktaş', role: 'Mobil Uygulama Geliştirici', comp: 'Trendyol Tech', sch: 'Boğaziçi Üniversitesi' },
       { name: 'Berrin Yılmaz', city: 'Ankara', dist: 'Çankaya', role: 'Veri Bilimci', comp: 'Aselsan A.Ş.', sch: 'Orta Doğu Teknik Üniversitesi' },
@@ -762,9 +762,9 @@ Seyir Güvenliği, ECDIS, ISM Kod, GMDSS
   });
 
   // ==========================================================================
-  // CATEGORY 4: 10 ADVERSARIAL & NEGATIVE DISAMBIGUATION CVS
+  // CATEGORY 4: 10 ADVERSARIAL ve NEGATIVE DISAMBIGUATION CVS
   // ==========================================================================
-  describe('Category 4: 10 Adversarial & Negative Disambiguation Scenarios', () => {
+  describe('Category 4: 10 Adversarial ve Negative Disambiguation Scenarios', () => {
     it('ADV-01: Name "Fatih Kaya" is NEVER mistaken for İstanbul / Fatih district', () => {
       const text = `Fatih Kaya\nAnkara / Çankaya\nfatih@example.com | 0532 111 22 33\nFinans Uzmanı\nZiraat Bankası 2020 - 2024\nAnkara Üniversitesi - İşletme - 2016-2020`;
       const res = extractDeterministicCv(text);

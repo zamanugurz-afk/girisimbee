@@ -3,7 +3,7 @@ import { extractDeterministicCv } from './cv-deterministic-extractor';
 import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 import { scoreCandidateName, scoreCandidateRole, scoreCandidateSector } from './cv-candidate-scorer';
 
-describe('CV Extraction Engine 13.0 — Name, Role & Sector Deep Purity & Adversarial Suite', () => {
+describe('CV Extraction Engine 13.0 — Name, Role ve Sector Deep Purity ve Adversarial Suite', () => {
   // 1. Name Resolver Adversarial Tests (Phase 3)
   describe('Phase 3: Name Resolver Adversarial Forensic', () => {
     it('disqualifies reference person when reference section appears first', () => {
@@ -49,8 +49,8 @@ describe('CV Extraction Engine 13.0 — Name, Role & Sector Deep Purity & Advers
     });
   });
 
-  // 2. Role Extraction & Taxonomy Independence (Phase 4)
-  describe('Phase 4: Role Extraction & Raw Title Preservation', () => {
+  // 2. Role Extraction ve Taxonomy Independence (Phase 4)
+  describe('Phase 4: Role Extraction ve Raw Title Preservation', () => {
     it('preserves non-taxonomy niche role via desiredRoleOther and Diğer', () => {
       const cvText = `Ali Yılmaz\nali@example.com | 0532 111 00 22\nİstanbul / Kadıköy\nAgile Release Train Engineer\n\nDENEYİM\nFintech A.Ş. - Agile Release Train Engineer (2019 - 2024)`;
       const det = extractDeterministicCv(cvText);
@@ -71,8 +71,8 @@ describe('CV Extraction Engine 13.0 — Name, Role & Sector Deep Purity & Advers
     });
   });
 
-  // 3. Sector Extraction & Strict Zone Isolation (Phase 5)
-  describe('Phase 5: Sector Extraction & Extreme Degree Isolation', () => {
+  // 3. Sector Extraction ve Strict Zone Isolation (Phase 5)
+  describe('Phase 5: Sector Extraction ve Extreme Degree Isolation', () => {
     const adversarialDegrees = [
       { degree: 'Kamu Yönetimi Lisans', expectedSectorNot: 'Kamu / Belediye' },
       { degree: 'Turizm ve Otel İşletmeciliği', expectedSectorNot: 'Turizm / Otelcilik' },

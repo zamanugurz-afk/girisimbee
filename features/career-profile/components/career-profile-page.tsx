@@ -87,19 +87,19 @@ export function CareerProfilePage({
 
   const personaLabels: Record<CareerPersonaKind, { title: string; badge: string; icon: typeof Briefcase; color: string }> = {
     seek: {
-      title: 'İş Arayan & Kariyer Profilim',
+      title: 'İş Arayan ve Kariyer Profilim',
       badge: '💼 İş Bulmak İstiyorum',
       icon: Briefcase,
       color: 'bg-blue-500/10 text-blue-600 border-blue-500/30',
     },
     hire: {
-      title: 'İşveren & İşe Alım Profilim',
+      title: 'İşveren ve İşe Alım Profilim',
       badge: '👥 İşe Almak İstiyorum',
       icon: Users,
       color: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30',
     },
     partner: {
-      title: 'Kurucu Ortak & Girişimcilik Profilim',
+      title: 'Kurucu Ortak ve Girişimcilik Profilim',
       badge: '🤝 Ortaklık Yapmak İstiyorum',
       icon: Handshake,
       color: 'bg-amber-500/10 text-amber-600 border-amber-500/30',

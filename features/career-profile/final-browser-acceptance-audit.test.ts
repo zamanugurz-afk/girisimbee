@@ -24,7 +24,7 @@ describe('GİRİŞİMBEE — SON BROWSER ACCEPTANCE TEST (UĞUR ZAMAN CV)', () =
     const pdfBuffer = fs.readFileSync(cvPath);
 
     // =========================================================================
-    // 1. CV YÜKLE & ANALİZ (STEP 1 & 2)
+    // 1. CV YÜKLE ve ANALİZ (STEP 1 ve 2)
     // =========================================================================
     const draftResult = await cvService.processCvBuffer({
       buffer: pdfBuffer,
@@ -127,7 +127,7 @@ describe('GİRİŞİMBEE — SON BROWSER ACCEPTANCE TEST (UĞUR ZAMAN CV)', () =
     expect(profCount).toBeGreaterThanOrEqual(5);
     expect(totalSkills).toBeGreaterThanOrEqual(6);
 
-    // 7. LOCATION & SUMMARY
+    // 7. LOCATION ve SUMMARY
     expect(formState.city).toBe('İstanbul');
     expect(formState.candidateTraits?.length).toBeGreaterThan(100);
 
@@ -145,7 +145,7 @@ describe('GİRİŞİMBEE — SON BROWSER ACCEPTANCE TEST (UĞUR ZAMAN CV)', () =
     expect(filledKeys).toContain('candidateTraits');
 
     // =========================================================================
-    // 9. DB SAVE & REFRESH PERSISTENCE (STEP 4 & 5)
+    // 9. DB SAVE ve REFRESH PERSISTENCE (STEP 4 ve 5)
     // =========================================================================
     const customFields = formValuesToCustomFields('seek', formState);
     const repo = new MockListingRepository();
@@ -179,7 +179,7 @@ describe('GİRİŞİMBEE — SON BROWSER ACCEPTANCE TEST (UĞUR ZAMAN CV)', () =
     expect(reloaded?.candidateTraits?.length).toBeGreaterThan(100);
 
     // =========================================================================
-    // 10. PREVIEW & EXPAND KONTROLÜ (STEP 6)
+    // 10. PREVIEW ve EXPAND KONTROLÜ (STEP 6)
     // =========================================================================
     const preview = toSafeCareerPreviewInput({
       kind: 'seek',
@@ -205,7 +205,7 @@ describe('GİRİŞİMBEE — SON BROWSER ACCEPTANCE TEST (UĞUR ZAMAN CV)', () =
     expect(degrees).toHaveLength(2);
 
     // =========================================================================
-    // 11. LISTING PROPAGATION & ISOLATION TEST
+    // 11. LISTING PROPAGATION ve ISOLATION TEST
     // =========================================================================
     // Profile -> Listing: values are passed to createListing
     const listingDraftFields = formValuesToCustomFields('seek', reloaded!);

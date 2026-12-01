@@ -19,12 +19,12 @@ export const DIGITAL_SOLUTION_MATCH_WEIGHTS: Record<DigitalSolutionMatchDimensio
 
 export const DIGITAL_SOLUTION_DIMENSION_LABELS: Record<DigitalSolutionMatchDimensionKey, string> = {
   sector: 'Sektör Uyumu',
-  targetAudience: 'Hedef Kitle & Ölçek',
-  capabilities: 'Yetenek & Özellikler',
+  targetAudience: 'Hedef Kitle ve Ölçek',
+  capabilities: 'Yetenek ve Özellikler',
   solutionType: 'Çözüm Türü',
   deliveryModel: 'Teslim Modeli',
   location: 'Lokasyon Uyumu',
-  priceRange: 'Fiyat & Bütçe',
+  priceRange: 'Fiyat ve Bütçe',
   language: 'Dil Desteği',
 };
 

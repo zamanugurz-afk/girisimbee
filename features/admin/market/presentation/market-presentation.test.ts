@@ -24,7 +24,7 @@ import { CREATE_LISTING_PICKER_ORDER } from '@/components/girisimco/listing/crea
 import { HOME_CATEGORIES } from '@/components/girisimco/home/home-marketplace.data';
 
 describe('Girişimbee MARKET presentation', () => {
-  it('keeps Fırsatlar → MARKET routes isolated from Digital & AI and create listing', () => {
+  it('keeps Fırsatlar → MARKET routes isolated from Digital ve AI and create listing', () => {
     expect(NAV_LINKS.find((link) => link.label === 'Fırsat ve Çözümler')?.href).toBe('/market');
     expect(getFooterLinks()['Fırsat ve Çözümler']?.map((link) => [link.label, link.href])).toContainEqual(
       ['Girişimbee MARKET', '/market'],
@@ -38,7 +38,7 @@ describe('Girişimbee MARKET presentation', () => {
       'Girişimbee MARKET',
     );
     expect(CREATE_LISTING_VENTURE_COPY.options.map((item) => item.label)).not.toContain(
-      'Dijital & AI Çözümleri',
+      'Dijital ve AI Çözümleri',
     );
   });
 
@@ -94,7 +94,7 @@ describe('Girişimbee MARKET presentation', () => {
     expect(published.map((item) => `/market/${item.id}`).every(isMarketSafePublicHref)).toBe(true);
   });
 
-  it('does not surface Yatırım Arıyorum, career matching, or Digital & AI under MARKET', () => {
+  it('does not surface Yatırım Arıyorum, career matching, or Digital ve AI under MARKET', () => {
     const labels = [
       ...NAV_LINKS.map((link) => link.label),
       ...Object.values(getFooterLinks()).flat().map((link) => link.label),

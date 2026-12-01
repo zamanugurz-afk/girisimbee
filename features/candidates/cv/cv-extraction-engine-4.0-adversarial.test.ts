@@ -11,7 +11,7 @@ import { mapCvToCanonicalTaxonomy } from '@/features/candidates/cv/cv-taxonomy-m
 import { cvService } from '@/features/candidates/cv/cv.service';
 import { UGUR_ZAMAN_CV_TEXT } from '@/features/candidates/cv/cv-real-world-ugur-zaman.test';
 
-describe('CV Extraction Engine 4.0 — Production-Grade Adversarial & Property Test Suite', () => {
+describe('CV Extraction Engine 4.0 — Production-Grade Adversarial ve Property Test Suite', () => {
   // ==========================================================================
   // PROPERTY 1: Section Headings are NEVER Extracted as Candidate Name
   // ==========================================================================
@@ -106,9 +106,9 @@ Anadolu Üniversitesi
   });
 
   // ==========================================================================
-  // PROPERTY 4: Skill Extraction & Proficiency Normalization
+  // PROPERTY 4: Skill Extraction ve Proficiency Normalization
   // ==========================================================================
-  describe('Property 4: Explicit Skill Normalization & Proficiency Suffix Stripping', () => {
+  describe('Property 4: Explicit Skill Normalization ve Proficiency Suffix Stripping', () => {
     it('normalizes "Satış Yönetimi - Uzman" to "Satış Yönetimi" without trailing proficiency or separators', () => {
       const skillsAndTools = extractDeterministicSkillsAndTools(UGUR_ZAMAN_CV_TEXT);
       expect(skillsAndTools.professionalSkills).toContain('Satış Yönetimi');
@@ -135,7 +135,7 @@ Anadolu Üniversitesi
   // ==========================================================================
   // PROPERTY 5: Experience Consolidation (No Bullet/Date Fragmentation)
   // ==========================================================================
-  describe('Property 5: Experience Consolidation & Anti-Fragmentation', () => {
+  describe('Property 5: Experience Consolidation ve Anti-Fragmentation', () => {
     it('extracts exactly 6 consolidated work experiences for Uğur Zaman CV', () => {
       const experiences = extractDeterministicExperiences(UGUR_ZAMAN_CV_TEXT);
       expect(experiences).toHaveLength(6);
@@ -159,7 +159,7 @@ Anadolu Üniversitesi
   // ==========================================================================
   // PROPERTY 6: Multi-Format Ingestion (PDF, DOCX, TXT, RTF)
   // ==========================================================================
-  describe('Property 6: Multi-Format Support & Corruption Rejection', () => {
+  describe('Property 6: Multi-Format Support ve Corruption Rejection', () => {
     it('detects and extracts plain text correctly', async () => {
       const buf = Buffer.from(UGUR_ZAMAN_CV_TEXT, 'utf-8');
       const result = await extractCvText(buf, 'cv.txt', 'text/plain');

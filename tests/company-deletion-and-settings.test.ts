@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { getCompanyService } from '@/lib/persistence/container';
 import type { UserId, CompanyId } from '@/lib/domain/ids';
 
-describe('Company Settings & Deletion Workflow Suite', () => {
+describe('Company Settings ve Deletion Workflow Suite', () => {
   const testUserId = 'test-owner-id' as UserId;
   let companyId: CompanyId;
 
@@ -13,7 +13,7 @@ describe('Company Settings & Deletion Workflow Suite', () => {
       name: 'Test Kahve Zinciri A.Ş.',
       slug: 'test-kahve-' + Date.now(),
       description: 'Test açıklama',
-      industry: 'Yeme-İçme & Kafe',
+      industry: 'Yeme-İçme ve Kafe',
     });
     companyId = created.id;
   });

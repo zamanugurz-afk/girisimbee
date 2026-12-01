@@ -3,11 +3,11 @@
     "id": "robotik-bahce-otonom-peyzaj",
     "monthEdition": "Aralık 2026 Taslak",
     "isFeaturedThisMonth": false,
-    "title": "Robotik Çim Biçme & Otonom Bahçe Bakım Filosu",
+    "title": "Robotik Çim Biçme ve Otonom Bahçe Bakım Filosu",
     "tagline": "Almanya ve Hollanda'da popülerleşen; müstakil sitelere RTK-GPS otonom robot filosuyla periyodik bahçe bakım aboneliği.",
     "imageUrl": "https://images.unsplash.com/photo-1558904541-efa8c4a08931?auto=format&fit=crop&w=1200&q=80",
-    "category": "Akıllı Teknoloji & Enerji",
-    "businessModelBadge": "Abonelik & Hizmet",
+    "category": "Akıllı Teknoloji ve Enerji",
+    "businessModelBadge": "Abonelik ve Hizmet",
     "capitalRange": "120.000 - 180.000 ₺",
     "profitMarginBadge": "%65 Net Marj",
     "sourceRegion": "Almanya / Hollanda",
@@ -30,7 +30,7 @@
       "coreEquipments": [
         "2-4 Adet Kablosuz RTK-GPS Robot Çim Biçme Makinesi",
         "Servis Aracı",
-        "Kenar Düzeltme & Havalandırma Ekipmanları"
+        "Kenar Düzeltme ve Havalandırma Ekipmanları"
       ]
     }
   },
@@ -38,10 +38,10 @@
     "id": "dongusel-moda-kiralama-studyo",
     "monthEdition": "Aralık 2026 Taslak",
     "isFeaturedThisMonth": false,
-    "title": "Lüks & Özel Gün Kıyafet Kiralama ve Dolaşım Stüdyosu",
+    "title": "Lüks ve Özel Gün Kıyafet Kiralama ve Dolaşım Stüdyosu",
     "tagline": "Kopenhag ve Paris'te hızla büyüyen 'Circular Wardrobe' modeli; gardıroptaki lüks parçaları komisyonla kiralama ağı.",
     "imageUrl": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80",
-    "category": "Zanaat & Hatıra",
+    "category": "Zanaat ve Hatıra",
     "businessModelBadge": "Döngüsel Ekonomi",
     "capitalRange": "90.000 - 150.000 ₺",
     "profitMarginBadge": "%58 Net Marj",
@@ -76,8 +76,8 @@
     "title": "Ortak Alanlar İçin Modüler Akustik Odak Kabinleri",
     "tagline": "Londra ve Zürih'te coworking ve kafe trendi; sessiz telefon görüşmesi ve odaklanma için ses yalıtımlı modüler kabin kiralama.",
     "imageUrl": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
-    "category": "Dijital Hizmet & Gastronomi",
-    "businessModelBadge": "Donanım & Kiralama",
+    "category": "Dijital Hizmet ve Gastronomi",
+    "businessModelBadge": "Donanım ve Kiralama",
     "capitalRange": "160.000 - 240.000 ₺",
     "profitMarginBadge": "%60 Net Marj",
     "sourceRegion": "İngiltere / İsviçre",
@@ -99,7 +99,7 @@
       "requiredStaffCount": 1,
       "coreEquipments": [
         "Modüler Ses Yalıtım Panelleri",
-        "Havalandırma & LED Aydınlatma Kiti",
+        "Havalandırma ve LED Aydınlatma Kiti",
         "Rezervasyon Donanımı"
       ]
     }
@@ -109,9 +109,9 @@
     "monthEdition": "Aralık 2026 Taslak",
     "isFeaturedThisMonth": false,
     "title": "Ticari Alanlar İçin Gece Otonom Zemin Temizleme Filosu",
-    "tagline": "İsveç ve Norveç AVM & hastane modeli; insansız lidar robot filosuyla mesai dışı zemin sterilizasyon hizmeti.",
+    "tagline": "İsveç ve Norveç AVM ve hastane modeli; insansız lidar robot filosuyla mesai dışı zemin sterilizasyon hizmeti.",
     "imageUrl": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
-    "category": "Akıllı Teknoloji & Enerji",
+    "category": "Akıllı Teknoloji ve Enerji",
     "businessModelBadge": "B2B Gece Hizmeti",
     "capitalRange": "150.000 - 220.000 ₺",
     "profitMarginBadge": "%68 Net Marj",
@@ -134,7 +134,7 @@
       "requiredStaffCount": 1,
       "coreEquipments": [
         "2 Adet Endüstriyel Otonom Lidar Zemin Robotu",
-        "Hızlı Şarj & Deşarj İstasyonu",
+        "Hızlı Şarj ve Deşarj İstasyonu",
         "Servis Minibüsü"
       ]
     }
@@ -143,10 +143,10 @@
     "id": "kahve-posasi-biyomalzeme",
     "monthEdition": "Aralık 2026 Taslak",
     "isFeaturedThisMonth": false,
-    "title": "Kafelerden Kahve Posası Toplama & Biyokompozit Ürün Üretimi",
+    "title": "Kafelerden Kahve Posası Toplama ve Biyokompozit Ürün Üretimi",
     "tagline": "Berlin ve Milano kafelerinde yükselen yeşil döngü; atık kahve posalarını koku emici briket ve saksıya dönüştürme.",
     "imageUrl": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1200&q=80",
-    "category": "Lojistik & Yeşil Enerji",
+    "category": "Lojistik ve Yeşil Enerji",
     "businessModelBadge": "Sıfır Atık Üretim",
     "capitalRange": "70.000 - 110.000 ₺",
     "profitMarginBadge": "%74 Net Marj",
@@ -169,7 +169,7 @@
       "requiredStaffCount": 1,
       "coreEquipments": [
         "Düşük Isılı Kurutma Fırını",
-        "Masaüstü Hidrolik Pres & Kalıp Seti",
+        "Masaüstü Hidrolik Pres ve Kalıp Seti",
         "Elektrikli Kargo Bisikleti"
       ]
     }

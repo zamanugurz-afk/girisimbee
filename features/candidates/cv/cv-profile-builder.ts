@@ -69,7 +69,7 @@ export function buildProfileDraftFromCanonicalResult(
   const safeFullName = rawFullName && !isForbiddenNameCandidate(rawFullName) ? rawFullName : '';
 
   const formValues: Partial<CareerProfileFormValues> = {
-    // 1. Role & Sector (extracted from historical CV data)
+    // 1. Role ve Sector (extracted from historical CV data)
     role: normalizeCvText(canonical.primaryRole || ''),
     desiredRole: normalizeCvText(canonical.primaryRole || ''),
     roles: dedupeNormalizedStrings(
@@ -89,7 +89,7 @@ export function buildProfileDraftFromCanonicalResult(
           : [],
     ),
 
-    // 2. Experience History & Level
+    // 2. Experience History ve Level
     experienceLevel,
     experiences: canonical.experiences.map((exp) => ({
       ...exp,
@@ -100,7 +100,7 @@ export function buildProfileDraftFromCanonicalResult(
       achievements: normalizeCvText(exp.achievements),
     })),
 
-    // 3. Skills & Tools (deduplicated & normalized)
+    // 3. Skills ve Tools (deduplicated ve normalized)
     professionalSkills: dedupeNormalizedStrings(canonical.professionalSkills).join(', '),
     professionalSkillsList: dedupeNormalizedStrings(canonical.professionalSkills),
     technicalSkills: dedupeNormalizedStrings(canonical.technicalSkills).join(', '),
@@ -108,7 +108,7 @@ export function buildProfileDraftFromCanonicalResult(
     tools: dedupeNormalizedStrings(canonical.tools).join(', '),
     toolsList: dedupeNormalizedStrings(canonical.tools),
 
-    // 4. Education, Languages & Certificates
+    // 4. Education, Languages ve Certificates
     educationLevel: canonical.educationLevel || 'Lisans',
     educationField: normalizeCvText(canonical.educationField || ''),
     educationHistory: canonical.educationList.map((edu) => ({
@@ -131,7 +131,7 @@ export function buildProfileDraftFromCanonicalResult(
       1000,
     ),
 
-    // 6.5. Demographics & Identity (from CV)
+    // 6.5. Demographics ve Identity (from CV)
     fullName: safeFullName,
     profileGender: canonical.gender || '',
     birthDate: canonical.birthDate || '',

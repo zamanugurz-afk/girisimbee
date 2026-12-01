@@ -5,9 +5,9 @@
 export const CONTACT_EMAILS = {
   /** Primary mailbox / SMTP sender */
   info: 'info@girisimbee.com',
-  /** Support & general contact */
+  /** Support ve general contact */
   support: 'destek@girisimbee.com',
-  /** Advertising & partnership inquiries */
+  /** Advertising ve partnership inquiries */
   ads: 'reklam@girisimbee.com',
 } as const;
 

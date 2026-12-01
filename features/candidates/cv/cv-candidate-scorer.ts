@@ -1,6 +1,6 @@
 /**
  * GİRİŞİMBEE — CV EXTRACTION ENGINE 11.0
- * CANDIDATE SCORING & POSITIVE / NEGATIVE EVIDENCE ENGINE
+ * CANDIDATE SCORING ve POSITIVE / NEGATIVE EVIDENCE ENGINE
  * 
  * Implements a dual Positive Evidence vs Negative Evidence decision system
  * for every extracted entity (Name, Role, Sector, Location, Experience, Education).
@@ -190,7 +190,7 @@ export function classifyCandidateSemantic(candidate: string): SemanticClassifica
 }
 
 /**
- * Multi-factor Scoring for Candidate Full Name with Positive Identity Evidence & Semantic Disqualification.
+ * Multi-factor Scoring for Candidate Full Name with Positive Identity Evidence ve Semantic Disqualification.
  */
 export function scoreCandidateName(
   candidate: string,
@@ -725,7 +725,7 @@ export function scoreCandidateSkill(
     };
   }
 
-  // 5. Check corporate entity & company brand names
+  // 5. Check corporate entity ve company brand names
   const KNOWN_CORP_BRANDS = new Set([
     'tusas', 'aselsan', 'roketsan', 'havelsan', 'trendyol', 'hepsiburada', 'getir',
     'defacto', 'lc waikiki', 'siemens', 'bosch', 'midpoint', 'big chefs', 'garanti',

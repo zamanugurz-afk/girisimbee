@@ -114,7 +114,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -270,7 +270,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -426,7 +426,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -582,7 +582,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -738,7 +738,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -894,7 +894,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -1050,7 +1050,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -1206,7 +1206,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -1362,7 +1362,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -1518,7 +1518,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -1674,7 +1674,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -1830,7 +1830,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -1986,7 +1986,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -2142,7 +2142,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -2298,7 +2298,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -2454,7 +2454,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -2610,7 +2610,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -2766,7 +2766,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -2922,7 +2922,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -3078,7 +3078,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -3234,7 +3234,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -3390,7 +3390,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -3546,7 +3546,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -3702,7 +3702,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -3858,7 +3858,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -4014,7 +4014,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -4170,7 +4170,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -4326,7 +4326,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -4482,7 +4482,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -4638,7 +4638,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -4794,7 +4794,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -4950,7 +4950,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -5106,7 +5106,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -5262,7 +5262,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -5418,7 +5418,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -5574,7 +5574,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -5730,7 +5730,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -5886,7 +5886,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -6042,7 +6042,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -6198,7 +6198,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -6354,7 +6354,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -6510,7 +6510,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -6666,7 +6666,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -6822,7 +6822,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -6978,7 +6978,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -7134,7 +7134,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -7290,7 +7290,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -7446,7 +7446,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -7602,7 +7602,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -7758,7 +7758,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -7914,7 +7914,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -8070,7 +8070,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -8226,7 +8226,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -8382,7 +8382,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -8538,7 +8538,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -8694,7 +8694,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -8850,7 +8850,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -9006,7 +9006,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -9162,7 +9162,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -9318,7 +9318,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -9474,7 +9474,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -9630,7 +9630,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -9786,7 +9786,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -9942,7 +9942,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -10098,7 +10098,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -10254,7 +10254,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -10410,7 +10410,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -10566,7 +10566,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -10722,7 +10722,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -10878,7 +10878,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -11034,7 +11034,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -11190,7 +11190,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -11346,7 +11346,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -11502,7 +11502,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -11658,7 +11658,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -11814,7 +11814,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -11970,7 +11970,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -12126,7 +12126,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -12282,7 +12282,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -12438,7 +12438,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -12594,7 +12594,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -12750,7 +12750,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -12906,7 +12906,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -13062,7 +13062,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -13218,7 +13218,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -13374,7 +13374,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -13530,7 +13530,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -13686,7 +13686,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -13842,7 +13842,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -13998,7 +13998,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -14154,7 +14154,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -14310,7 +14310,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -14466,7 +14466,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -14622,7 +14622,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -14778,7 +14778,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -14934,7 +14934,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -15090,7 +15090,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -15246,7 +15246,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -15402,7 +15402,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Dokuz Eylül Üniversitesi - Endüstri Mühendisliği (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);
@@ -15558,7 +15558,7 @@ Responsible for strategic initiatives and execution across regional operations.
 EDUCATION
 Bilkent Üniversitesi - Elektrik Elektronik (2010 - 2014)
 
-CORE COMPETENCIES & SKILLS
+CORE COMPETENCIES ve SKILLS
 Leadership, Strategic Planning, Financial Analysis, Process Optimization
 `;
     const res = extractDeterministicCv(cv);

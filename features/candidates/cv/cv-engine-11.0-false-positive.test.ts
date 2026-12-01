@@ -3,7 +3,7 @@ import { extractDeterministicCv } from './cv-deterministic-extractor';
 import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 import { extractCandidateName } from './cv-name-extractor';
 
-describe('CV Extraction Engine 11.0 — Zero False Positive Budget & Anti-Hallucination Suite', () => {
+describe('CV Extraction Engine 11.0 — Zero False Positive Budget ve Anti-Hallucination Suite', () => {
   // --------------------------------------------------------------------------
   // 1. HEADLESS CVs (No candidate name in document)
   // --------------------------------------------------------------------------
@@ -39,7 +39,7 @@ Müdür Yardımcısı - Finansbank (2020 - 2024)
   });
 
   // --------------------------------------------------------------------------
-  // 2. LOCATION ISOLATION & ZERO DEFAULTING
+  // 2. LOCATION ISOLATION ve ZERO DEFAULTING
   // --------------------------------------------------------------------------
   it('False Positive 3: CV without location NEVER defaults to "İstanbul"', () => {
     const noLocCv = `

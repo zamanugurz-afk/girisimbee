@@ -27,7 +27,7 @@ export function AccountFollowersCard({
           </span>
           <div>
             <h3 className="font-display text-base font-bold tracking-tight text-slate-950 dark:text-white">
-              Takip & Ağım
+              Takip ve Ağım
             </h3>
             <p className="text-xs text-slate-500 dark:text-zinc-400">
               Takipçi ve takip ettikleriniz.

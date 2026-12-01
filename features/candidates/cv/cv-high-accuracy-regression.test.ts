@@ -17,7 +17,7 @@ import {
 import { buildProfileDraftFromCanonicalResult } from '@/features/candidates/cv/cv-profile-builder';
 import type { AiCvExtractionPayload } from '@/features/candidates/cv/cv.types';
 
-describe('CV High Accuracy & Pipeline Regression Suite', () => {
+describe('CV High Accuracy ve Pipeline Regression Suite', () => {
   const sampleRealisticCv = `
 Canberk Yılmaz
 Kıdemli Yazılım Mühendisi / Senior Software Engineer
@@ -40,7 +40,7 @@ ABC Bilişim Hizmetleri | Yazılım Uzmanı | 2017 - 2021
 EĞİTİM
 İstanbul Teknik Üniversitesi - Bilgisayar Mühendisliği (Lisans) | 2013 - 2017
 
-YETKİNLİKLER & ARAÇLAR
+YETKİNLİKLER ve ARAÇLAR
 Teknik Yetkinlikler: TypeScript, React, Next.js, Node.js, Go, Python, PostgreSQL, Redis, Docker, Kubernetes, AWS, GraphQL, REST API, Microservices
 Araçlar: Git, Jira, Figma, Postman, Linux, VS Code
 Mesleki Yetkinlikler: Çevik Yönetim (Agile/Scrum), Ekip Liderliği, Kod İnceleme, Sistem Mimarisi
@@ -92,7 +92,7 @@ SERTİFİKALAR
     expect(signals.certificates.some((c) => c.toLowerCase().includes('aws') || c.toLowerCase().includes('scrum'))).toBe(true);
   });
 
-  // 6. Raw title -> Taxonomy mapping & ambiguity detection
+  // 6. Raw title -> Taxonomy mapping ve ambiguity detection
   it('6. maps English/Turkish raw titles to canonical taxonomy', () => {
     const match1 = matchCanonicalPosition('Senior Software Engineer');
     expect(match1.canonical).toBe('Yazılım Geliştirici');
@@ -164,7 +164,7 @@ SERTİFİKALAR
     expect(piiResult.piiMaskedCount).toBeGreaterThan(0);
   });
 
-  // 11. PDF extraction with Hex strings & CID font support
+  // 11. PDF extraction with Hex strings ve CID font support
   it('11. extracts PDF text containing hex-encoded strings and standard TJ commands', async () => {
     const hexStream = `
 BT
@@ -229,7 +229,7 @@ ET
     expect(fallback.languages.length).toBeGreaterThan(0);
   });
 
-  // 14. Profile builder data preservation & exact category metrics
+  // 14. Profile builder data preservation ve exact category metrics
   it('14. calculates exact category breakdown and preserves all extracted fields in draftValues', () => {
     const signals = extractDeterministicCvSignals(sampleRealisticCv);
     const aiResult = fallbackDeterministicAiExtraction(sampleRealisticCv, signals);

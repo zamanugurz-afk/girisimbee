@@ -144,7 +144,7 @@ export function ProfileSettingsForm() {
 
       <div className="space-y-2">
         <Label htmlFor="headline">Başlık</Label>
-        <Input id="headline" placeholder="Örn. SaaS Kurucusu & Yatırımcı" {...form.register('headline')} />
+        <Input id="headline" placeholder="Örn. SaaS Kurucusu ve Yatırımcı" {...form.register('headline')} />
       </div>
 
       <div className="space-y-2">

@@ -52,7 +52,7 @@ export function CompanySidebar({ slug }: CompanySidebarProps) {
       items: [
         {
           id: 'overview',
-          label: 'Genel Bakış & İlanlar',
+          label: 'Genel Bakış ve İlanlar',
           href: `/company/${slug}/dashboard`,
           icon: LayoutDashboard,
           active: pathname === `/company/${slug}/dashboard` && activeTab === 'listings',
@@ -67,14 +67,14 @@ export function CompanySidebar({ slug }: CompanySidebarProps) {
         },
         {
           id: 'team',
-          label: 'Ekip & Yetkiler',
+          label: 'Ekip ve Yetkiler',
           href: `/company/${slug}/dashboard?tab=team`,
           icon: Users,
           active: activeTab === 'team',
         },
         {
           id: 'followers',
-          label: 'Takipçiler & İlgi',
+          label: 'Takipçiler ve İlgi',
           href: `/company/${slug}/dashboard?tab=followers`,
           icon: Heart,
           active: activeTab === 'followers',
@@ -82,7 +82,7 @@ export function CompanySidebar({ slug }: CompanySidebarProps) {
       ],
     },
     {
-      title: 'İLAN & İŞLEMLER',
+      title: 'İLAN ve İŞLEMLER',
       items: [
         {
           id: 'post-job',
@@ -113,7 +113,7 @@ export function CompanySidebar({ slug }: CompanySidebarProps) {
         },
         {
           id: 'verification',
-          label: 'Doğrulama & Belgeler',
+          label: 'Doğrulama ve Belgeler',
           href: `/company/${slug}/dashboard?tab=verification`,
           icon: ShieldCheck,
           active: activeTab === 'verification',

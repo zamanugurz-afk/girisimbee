@@ -1,6 +1,6 @@
 /**
  * GİRİŞİMBEE — CV EXTRACTION ENGINE 11.0
- * COMPLETE FIELD PROVENANCE & DATA CONTRACT SYSTEM
+ * COMPLETE FIELD PROVENANCE ve DATA CONTRACT SYSTEM
  * 
  * Provides an immutable, fully traceable audit record for every extracted
  * candidate attribute. Every field explicitly documents its:

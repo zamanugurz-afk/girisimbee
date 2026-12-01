@@ -12,7 +12,7 @@ import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 import { buildProfileDraftFromCanonicalResult } from './cv-profile-builder';
 import { cvService } from './cv.service';
 
-describe('CV Extraction Engine 6.0 — Property Invariants & Adversarial Validation', () => {
+describe('CV Extraction Engine 6.0 — Property Invariants ve Adversarial Validation', () => {
   // ==========================================
   // SECTION 1: 10 CORE PROPERTY INVARIANTS
   // ==========================================
@@ -388,7 +388,7 @@ Doktor Takvimi A.Ş. - Dijital Pazarlama Yöneticisi (2020 - 2024)
     // 4. Experience Level
     expect(draft.formValues.experienceLevel).toBe('Yönetici');
 
-    // 5. Experiences Count & Consolidation (Exactly 6, never 11)
+    // 5. Experiences Count ve Consolidation (Exactly 6, never 11)
     expect(draft.formValues.experiences).toHaveLength(6);
     expect(draft.formValues.experiences[0].company).toContain('IGS Türkiye');
     expect(draft.formValues.experiences[1].company).toContain('Gedik');

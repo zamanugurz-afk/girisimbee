@@ -25,7 +25,7 @@ describe('Unified Card Listing Mapper Tests', () => {
         monthlyRevenue: '75.000 TL',
         commitment: 'Tam Zamanlı',
         partnershipTypes: ['Teknik Kurucu Ortak', 'Stratejik Ortak'],
-        professionalSkills: ['Satış & İş Geliştirme', 'Dijital Pazarlama', 'Liderlik'],
+        professionalSkills: ['Satış ve İş Geliştirme', 'Dijital Pazarlama', 'Liderlik'],
         technicalSkills: ['Python', 'SQL', 'Figma'],
         tools: ['CRM', 'ERP', 'Excel'],
         problem: 'KOBİ’lerin finansal nakit akışını yönetmede yaşadığı operasyonel verimsizlikler.',
@@ -46,7 +46,7 @@ describe('Unified Card Listing Mapper Tests', () => {
     expect(detail.partnershipCard?.equityOffered).toBe(25);
     expect(detail.partnershipCard?.stage).toBe('MVP - Gelir Üreten');
     expect(detail.partnershipCard?.monthlyRevenue).toBe('75.000 TL');
-    expect(detail.partnershipCard?.professionalSkills).toContain('Satış & İş Geliştirme');
+    expect(detail.partnershipCard?.professionalSkills).toContain('Satış ve İş Geliştirme');
     expect(detail.partnershipCard?.technicalSkills).toContain('Python');
     expect(detail.partnershipCard?.tools).toContain('CRM');
   });
@@ -57,13 +57,13 @@ describe('Unified Card Listing Mapper Tests', () => {
       categoryId: CATEGORY_IDS.franchise,
       listingTypeId: LISTING_TYPE_IDS.franchiseGiveDefault,
       moduleKey: 'franchise',
-      title: 'Brew & Go Coffee Franchise',
+      title: 'Brew ve Go Coffee Franchise',
       slug: 'brew-and-go-coffee',
       status: 'published',
       customFields: {
-        companyName: 'Brew & Go Coffee',
+        companyName: 'Brew ve Go Coffee',
         establishmentYear: 2018,
-        franchiseModel: 'Cadde & AVM Mağazası',
+        franchiseModel: 'Cadde ve AVM Mağazası',
         sector: 'Gıda / Kafe',
         branchCount: 45,
         totalInvestment: '850.000 TL',
@@ -90,7 +90,7 @@ describe('Unified Card Listing Mapper Tests', () => {
 
     expect(detail.category.id).toBe('franchise');
     expect(detail.franchiseCard).toBeDefined();
-    expect(detail.franchiseCard?.companyName).toBe('Brew & Go Coffee');
+    expect(detail.franchiseCard?.companyName).toBe('Brew ve Go Coffee');
     expect(detail.franchiseCard?.branchCount).toBe(45);
     expect(detail.franchiseCard?.totalInvestment).toBe('850.000 TL');
     expect(detail.franchiseCard?.profitMargin).toBe(40);
@@ -109,7 +109,7 @@ describe('Unified Card Listing Mapper Tests', () => {
       status: 'published',
       customFields: {
         businessName: 'OptiLog AI Technologies',
-        sector: 'Yapay Zeka & Lojistik',
+        sector: 'Yapay Zeka ve Lojistik',
         stage: 'Canlı MVP / Gelir Üreten',
         productStatus: 'Pazarda Aktif',
         investmentAmount: '2.500.000 TL',
@@ -119,7 +119,7 @@ describe('Unified Card Listing Mapper Tests', () => {
         customerCount: '14 Aktif B2B Müşteri',
         problem: 'Geleneksel filo dağıtımında rota verimsizliği operasyon maliyetlerini %30 artırıyor.',
         solution: 'Gerçek zamanlı trafik ve yük optimizasyonu yapan derin öğrenme tabanlı AI motoru.',
-        useOfFunds: ['Yazılım Geliştirme', 'Pazarlama & Büyüme', 'Ekip İstihdamı'],
+        useOfFunds: ['Yazılım Geliştirme', 'Pazarlama ve Büyüme', 'Ekip İstihdamı'],
       },
     });
 
@@ -136,7 +136,7 @@ describe('Unified Card Listing Mapper Tests', () => {
     expect(detail.investmentCard?.fundingAmount).toBe('2.500.000 TL');
     expect(detail.investmentCard?.equityOffered).toBe('10%');
     expect(detail.investmentCard?.valuation).toBe('25.000.000 TL');
-    expect(detail.investmentCard?.sector).toBe('Yapay Zeka & Lojistik');
+    expect(detail.investmentCard?.sector).toBe('Yapay Zeka ve Lojistik');
     expect(detail.investmentCard?.problem).toContain('Geleneksel filo dağıtımında');
     expect(detail.investmentCard?.solution).toContain('Gerçek zamanlı trafik');
   });

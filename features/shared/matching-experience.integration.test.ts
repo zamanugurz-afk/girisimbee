@@ -13,7 +13,7 @@ import { assertNoDigitalSolutionContactLeak } from '@/features/digital-solution-
 import { assertNoFranchiseContactLeak } from '@/features/franchise-matching/adapters/public-card';
 import { NAV_LINKS, getFooterLinks } from '@/features/shared/constants/navigation';
 
-describe('Unified Matching Experience & Integration Quality Gates', () => {
+describe('Unified Matching Experience ve Integration Quality Gates', () => {
   it('all 4 matching systems maintain exact independent weights', () => {
     // 1. Career: 25 + 12 + 8 + 15 + 15 + 10 + 10 + 3 + 2 = 100
     const careerSum = Object.values(CAREER_MATCH_WEIGHTS).reduce((a, b) => a + b, 0);
@@ -23,7 +23,7 @@ describe('Unified Matching Experience & Integration Quality Gates', () => {
     const partnershipSum = Object.values(PARTNERSHIP_MATCH_WEIGHTS).reduce((a, b) => a + b, 0);
     expect(partnershipSum).toBe(100);
 
-    // 3. Digital & AI: 25 + 20 + 20 + 15 + 10 + 5 + 3 + 2 = 100
+    // 3. Digital ve AI: 25 + 20 + 20 + 15 + 10 + 5 + 3 + 2 = 100
     const digitalSum = Object.values(DIGITAL_SOLUTION_MATCH_WEIGHTS).reduce((a, b) => a + b, 0);
     expect(digitalSum).toBe(100);
 

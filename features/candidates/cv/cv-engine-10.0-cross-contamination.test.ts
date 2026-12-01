@@ -1,6 +1,6 @@
 /**
  * GİRİŞİMBEE — CV EXTRACTION ENGINE 10.0
- * 30x30 CROSS-CONTAMINATION & FIREWALL ISOLATION MATRIX
+ * 30x30 CROSS-CONTAMINATION ve FIREWALL ISOLATION MATRIX
  * 
  * Verifies that zero cross-field leakage occurs across all 30 section sources
  * and 30 canonical target destinations.
@@ -13,7 +13,7 @@ import { buildCvEvidenceGraph, enforceEvidenceGraphFirewall } from './cv-evidenc
 
 describe('CV Extraction Engine 10.0 — 30x30 Cross-Contamination Matrix', () => {
   describe('Section Source 1: Education Degree', () => {
-    it('Matrix Vector #1: Education Degree Isolation & Negative Assertions', () => {
+    it('Matrix Vector #1: Education Degree Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -36,7 +36,7 @@ Ankara Üniversitesi
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -53,7 +53,7 @@ Ankara Üniversitesi
     });
   });
   describe('Section Source 2: Referee Contact', () => {
-    it('Matrix Vector #2: Referee Contact Isolation & Negative Assertions', () => {
+    it('Matrix Vector #2: Referee Contact Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -78,7 +78,7 @@ E-posta: ahmet.yilmaz@odtu.edu.tr
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -95,7 +95,7 @@ E-posta: ahmet.yilmaz@odtu.edu.tr
     });
   });
   describe('Section Source 3: Skill Level Suffix', () => {
-    it('Matrix Vector #3: Skill Level Suffix Isolation & Negative Assertions', () => {
+    it('Matrix Vector #3: Skill Level Suffix Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -119,7 +119,7 @@ BECERİLER
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -136,7 +136,7 @@ BECERİLER
     });
   });
   describe('Section Source 4: Company Name Suffix', () => {
-    it('Matrix Vector #4: Company Name Suffix Isolation & Negative Assertions', () => {
+    it('Matrix Vector #4: Company Name Suffix Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -160,7 +160,7 @@ Yazılım Mimarı
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -177,7 +177,7 @@ Yazılım Mimarı
     });
   });
   describe('Section Source 5: Language Entry', () => {
-    it('Matrix Vector #5: Language Entry Isolation & Negative Assertions', () => {
+    it('Matrix Vector #5: Language Entry Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -200,7 +200,7 @@ Almanca (B1 - Orta)
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -217,7 +217,7 @@ Almanca (B1 - Orta)
     });
   });
   describe('Section Source 6: Driving License', () => {
-    it('Matrix Vector #6: Driving License Isolation & Negative Assertions', () => {
+    it('Matrix Vector #6: Driving License Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -240,7 +240,7 @@ Askerlik Durumu: Yapıldı
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -257,7 +257,7 @@ Askerlik Durumu: Yapıldı
     });
   });
   describe('Section Source 7: Certifications Section', () => {
-    it('Matrix Vector #7: Certifications Section Isolation & Negative Assertions', () => {
+    it('Matrix Vector #7: Certifications Section Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -280,7 +280,7 @@ AWS Certified Solutions Architect
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -296,8 +296,8 @@ AWS Certified Solutions Architect
       
     });
   });
-  describe('Section Source 8: Hobbies & Interests', () => {
-    it('Matrix Vector #8: Hobbies & Interests Isolation & Negative Assertions', () => {
+  describe('Section Source 8: Hobbies ve Interests', () => {
+    it('Matrix Vector #8: Hobbies ve Interests Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -319,7 +319,7 @@ Doğa Yürüyüşü, Satranç, Klasik Müzik
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -336,7 +336,7 @@ Doğa Yürüyüşü, Satranç, Klasik Müzik
     });
   });
   describe('Section Source 9: Publications', () => {
-    it('Matrix Vector #9: Publications Isolation & Negative Assertions', () => {
+    it('Matrix Vector #9: Publications Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -358,7 +358,7 @@ YAYINLAR
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -375,7 +375,7 @@ YAYINLAR
     });
   });
   describe('Section Source 10: Projects', () => {
-    it('Matrix Vector #10: Projects Isolation & Negative Assertions', () => {
+    it('Matrix Vector #10: Projects Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -397,7 +397,7 @@ Akıllı Şehir Trafik Yönetim Sistemi (TÜBİTAK 1001)
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -414,7 +414,7 @@ Akıllı Şehir Trafik Yönetim Sistemi (TÜBİTAK 1001)
     });
   });
   describe('Section Source 11: Volunteer Experience', () => {
-    it('Matrix Vector #11: Volunteer Experience Isolation & Negative Assertions', () => {
+    it('Matrix Vector #11: Volunteer Experience Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -436,7 +436,7 @@ TEGV - Eğitim Gönüllüsü (2021 - 2022)
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -452,8 +452,8 @@ TEGV - Eğitim Gönüllüsü (2021 - 2022)
       
     });
   });
-  describe('Section Source 12: Seminars & Workshops', () => {
-    it('Matrix Vector #12: Seminars & Workshops Isolation & Negative Assertions', () => {
+  describe('Section Source 12: Seminars ve Workshops', () => {
+    it('Matrix Vector #12: Seminars ve Workshops Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -475,7 +475,7 @@ Agile Summit Istanbul 2023 Katılımcısı
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -491,8 +491,8 @@ Agile Summit Istanbul 2023 Katılımcısı
       
     });
   });
-  describe('Section Source 13: Awards & Honors', () => {
-    it('Matrix Vector #13: Awards & Honors Isolation & Negative Assertions', () => {
+  describe('Section Source 13: Awards ve Honors', () => {
+    it('Matrix Vector #13: Awards ve Honors Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -514,7 +514,7 @@ En Başarılı Ar-Ge Projesi Birincilik Ödülü (2022)
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -531,7 +531,7 @@ En Başarılı Ar-Ge Projesi Birincilik Ödülü (2022)
     });
   });
   describe('Section Source 14: Organization / Memberships', () => {
-    it('Matrix Vector #14: Organization / Memberships Isolation & Negative Assertions', () => {
+    it('Matrix Vector #14: Organization / Memberships Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -553,7 +553,7 @@ Türkiye Bilişim Derneği (TBD) Asil Üyesi
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -570,7 +570,7 @@ Türkiye Bilişim Derneği (TBD) Asil Üyesi
     });
   });
   describe('Section Source 15: Social Links', () => {
-    it('Matrix Vector #15: Social Links Isolation & Negative Assertions', () => {
+    it('Matrix Vector #15: Social Links Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -583,7 +583,7 @@ Yazılım Geliştirici
 Turkcell Teknoloji
 • Dağıtık mikroservis sistemleri ve bulut entegrasyonu.
 
-SOSYAL MEDYA & PORTFOLYO
+SOSYAL MEDYA ve PORTFOLYO
 github.com/candidate-dev
 medium.com/@candidate
 `;
@@ -593,7 +593,7 @@ medium.com/@candidate
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -610,7 +610,7 @@ medium.com/@candidate
     });
   });
   describe('Section Source 16: Objective Statement', () => {
-    it('Matrix Vector #16: Objective Statement Isolation & Negative Assertions', () => {
+    it('Matrix Vector #16: Objective Statement Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -632,7 +632,7 @@ Yenilikçi teknolojilerle global ölçekte değer üretmek.
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -649,7 +649,7 @@ Yenilikçi teknolojilerle global ölçekte değer üretmek.
     });
   });
   describe('Section Source 17: Test Scores', () => {
-    it('Matrix Vector #17: Test Scores Isolation & Negative Assertions', () => {
+    it('Matrix Vector #17: Test Scores Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -672,7 +672,7 @@ ALES: 88.50 (2021)
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -689,7 +689,7 @@ ALES: 88.50 (2021)
     });
   });
   describe('Section Source 18: Patents', () => {
-    it('Matrix Vector #18: Patents Isolation & Negative Assertions', () => {
+    it('Matrix Vector #18: Patents Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -711,7 +711,7 @@ TR202201948 - Otonom Nesne Algılama Yöntemi (Tescilli)
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -728,7 +728,7 @@ TR202201948 - Otonom Nesne Algılama Yöntemi (Tescilli)
     });
   });
   describe('Section Source 19: Military Status', () => {
-    it('Matrix Vector #19: Military Status Isolation & Negative Assertions', () => {
+    it('Matrix Vector #19: Military Status Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -750,7 +750,7 @@ Muaf (Sağlık Raporlu - 2020)
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -767,7 +767,7 @@ Muaf (Sağlık Raporlu - 2020)
     });
   });
   describe('Section Source 20: Marital Status', () => {
-    it('Matrix Vector #20: Marital Status Isolation & Negative Assertions', () => {
+    it('Matrix Vector #20: Marital Status Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -789,7 +789,7 @@ Bekar / Çocuksuz
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -806,7 +806,7 @@ Bekar / Çocuksuz
     });
   });
   describe('Section Source 21: Coursework', () => {
-    it('Matrix Vector #21: Coursework Isolation & Negative Assertions', () => {
+    it('Matrix Vector #21: Coursework Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -828,7 +828,7 @@ ALINAN KURSLAR
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -845,7 +845,7 @@ ALINAN KURSLAR
     });
   });
   describe('Section Source 22: Address Details', () => {
-    it('Matrix Vector #22: Address Details Isolation & Negative Assertions', () => {
+    it('Matrix Vector #22: Address Details Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -867,7 +867,7 @@ Atatürk Cad. Güneş Sok. No:14 D:5 Bornova / İzmir
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -884,7 +884,7 @@ Atatürk Cad. Güneş Sok. No:14 D:5 Bornova / İzmir
     });
   });
   describe('Section Source 23: Header Artifacts', () => {
-    it('Matrix Vector #23: Header Artifacts Isolation & Negative Assertions', () => {
+    it('Matrix Vector #23: Header Artifacts Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -905,7 +905,7 @@ Turkcell Teknoloji
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -922,7 +922,7 @@ Turkcell Teknoloji
     });
   });
   describe('Section Source 24: Footer Artifacts', () => {
-    it('Matrix Vector #24: Footer Artifacts Isolation & Negative Assertions', () => {
+    it('Matrix Vector #24: Footer Artifacts Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -943,7 +943,7 @@ Sayfa 1 / 3 — Bu özgeçmiş Girişimbee formatında hazırlanmıştır.
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -960,7 +960,7 @@ Sayfa 1 / 3 — Bu özgeçmiş Girişimbee formatında hazırlanmıştır.
     });
   });
   describe('Section Source 25: Sidebar Notes', () => {
-    it('Matrix Vector #25: Sidebar Notes Isolation & Negative Assertions', () => {
+    it('Matrix Vector #25: Sidebar Notes Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -982,7 +982,7 @@ Esnek çalışma saatlerine ve hibrit modele uygundur.
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -999,7 +999,7 @@ Esnek çalışma saatlerine ve hibrit modele uygundur.
     });
   });
   describe('Section Source 26: Tools List', () => {
-    it('Matrix Vector #26: Tools List Isolation & Negative Assertions', () => {
+    it('Matrix Vector #26: Tools List Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -1021,7 +1021,7 @@ Jira, Confluence, Figma, Postman, Git
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -1038,7 +1038,7 @@ Jira, Confluence, Figma, Postman, Git
     });
   });
   describe('Section Source 27: Soft Skills', () => {
-    it('Matrix Vector #27: Soft Skills Isolation & Negative Assertions', () => {
+    it('Matrix Vector #27: Soft Skills Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -1060,7 +1060,7 @@ Problem Çözme, Analitik Düşünme, Takım Çalışması
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -1077,7 +1077,7 @@ Problem Çözme, Analitik Düşünme, Takım Çalışması
     });
   });
   describe('Section Source 28: Job Summary', () => {
-    it('Matrix Vector #28: Job Summary Isolation & Negative Assertions', () => {
+    it('Matrix Vector #28: Job Summary Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -1099,7 +1099,7 @@ PROFESYONEL ÖZET
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -1116,7 +1116,7 @@ PROFESYONEL ÖZET
     });
   });
   describe('Section Source 29: Identity Header', () => {
-    it('Matrix Vector #29: Identity Header Isolation & Negative Assertions', () => {
+    it('Matrix Vector #29: Identity Header Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -1138,7 +1138,7 @@ T.C. Kimlik No: ***********
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');
@@ -1155,7 +1155,7 @@ T.C. Kimlik No: ***********
     });
   });
   describe('Section Source 30: Legal Disclaimer', () => {
-    it('Matrix Vector #30: Legal Disclaimer Isolation & Negative Assertions', () => {
+    it('Matrix Vector #30: Legal Disclaimer Isolation ve Negative Assertions', () => {
       const cv = `KİŞİSEL BİLGİLER
 Adı Soyadı: Tarık Barış
 Telefon: +90 532 111 22 33
@@ -1177,7 +1177,7 @@ Verilerimin saklanmasını ve işlenmesini onaylıyorum.
       const reconciled = enforceEvidenceGraphFirewall(payload, graph);
       const canonical = mapCvToCanonicalTaxonomy(reconciled);
 
-      // Identity & Contact Invariants
+      // Identity ve Contact Invariants
       expect(canonical.fullName).toBe('Tarık Barış');
       expect(canonical.residenceCity).toBe('İzmir');
       expect(canonical.phone).toBe('+90 532 111 22 33');

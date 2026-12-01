@@ -723,7 +723,7 @@ export function InvestmentRadarClient() {
                       ) : (
                         <div className="p-2 space-y-1">
                           <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground px-2 py-1">
-                            Popüler Lokasyonlar & İlçeler
+                            Popüler Lokasyonlar ve İlçeler
                           </p>
                           {TURKEY_POPULAR_DISTRICTS.slice(0, 6).map((loc) => (
                             <button
@@ -861,7 +861,7 @@ export function InvestmentRadarClient() {
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="text-base shrink-0">🌐</span>
-                      <span className="text-xs truncate">Tüm Sektörler & İşletmeler</span>
+                      <span className="text-xs truncate">Tüm Sektörler ve İşletmeler</span>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
                       {totalAreaBusinesses > 0 ? (
@@ -964,7 +964,7 @@ export function InvestmentRadarClient() {
 
             {/* Sol Alt Bilgi Kartı */}
             <div className="p-3 rounded-xl bg-slate-100/70 dark:bg-zinc-800/50 border border-slate-200/70 dark:border-zinc-700/60 text-[11px] text-muted-foreground leading-relaxed space-y-1">
-              <div>💡 <strong>Çift Sektör Analizi:</strong> En fazla 2 sektör seçerek haritada aynı anda (🔴 Kırmızı & 🔵 Mavi) karşılaştırabilirsiniz.</div>
+              <div>💡 <strong>Çift Sektör Analizi:</strong> En fazla 2 sektör seçerek haritada aynı anda (🔴 Kırmızı ve 🔵 Mavi) karşılaştırabilirsiniz.</div>
             </div>
           </div>
 
@@ -1059,7 +1059,7 @@ export function InvestmentRadarClient() {
                 <div className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500 shadow-xs animate-pulse" />
                   <span className="font-medium text-slate-700 dark:text-zinc-300">
-                    Devir & Ortaklık ({radarData?.listingsInRadius.length || 0})
+                    Devir ve Ortaklık ({radarData?.listingsInRadius.length || 0})
                   </span>
                 </div>
                 {selectedCategories.length === 2 ? (

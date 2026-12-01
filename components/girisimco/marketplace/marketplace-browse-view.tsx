@@ -280,7 +280,7 @@ export function MarketplaceBrowseView({
   };
 
   return (
-    <div className="gc-header-offset bg-background">
+    <div className="gc-header-offset min-w-0 overflow-x-hidden bg-background">
       <div className="relative overflow-hidden border-b border-border/70 bg-gradient-to-b from-card/60 to-background backdrop-blur-md">
         <div
           className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full blur-[120px] opacity-[0.035] dark:opacity-[0.05]"
@@ -366,7 +366,7 @@ export function MarketplaceBrowseView({
           </div>
           <div className="relative flex items-center gap-2 bg-background px-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">
             <span className="h-1.5 w-1.5 rounded-full bg-amber-500/90" />
-            <span>Tüm Güncel İlanlar & Fırsatlar</span>
+            <span>Tüm Güncel İlanlar ve Fırsatlar</span>
             <span className="h-1.5 w-1.5 rounded-full bg-sky-500/90" />
           </div>
         </div>

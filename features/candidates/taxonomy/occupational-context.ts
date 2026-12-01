@@ -605,7 +605,7 @@ export function familyCoreTools(family: RoleFamily | null): string[] {
     salesField: ['Salesforce CRM', 'Logo CRM', 'Saha Satış Otomasyonu', 'Excel'],
     salesManager: ['Salesforce CRM', 'HubSpot CRM', 'Power BI', 'Excel (Satış Analitiği)'],
     regionalManager: ['Salesforce CRM', 'Power BI', 'ERP / Bütçe Yönetimi', 'Excel'],
-    factory: ['MES (Üretim Takip Sistemi)', 'Barkod & Seri No Takip', 'İş Emri Otomasyonu'],
+    factory: ['MES (Üretim Takip Sistemi)', 'Barkod ve Seri No Takip', 'İş Emri Otomasyonu'],
     shiftSupervisor: ['MES (Üretim Takip Sistemi)', 'SAP PP', 'Excel', 'İş Emri Takip'],
     productionLead: ['SAP PP', 'MES (Üretim Yürütme)', 'AutoCAD', 'Excel', 'MS Project'],
     hr: ['Kariyer.net İşveren', 'LinkedIn Recruiter', 'Kolay İK', 'Logo J-HR / Bordro', 'Excel', 'Outlook'],

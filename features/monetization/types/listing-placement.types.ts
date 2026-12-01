@@ -86,14 +86,14 @@ export const FRANCHISE_PUBLISH_CONFIG = {
   ],
 } as const;
 
-/** Dijital & AI listing publish fee (30 days). */
+/** Dijital ve AI listing publish fee (30 days). */
 export const DIGITAL_AI_PUBLISH_CONFIG = {
   slug: 'dijital_ai_publish' as const,
-  name: 'Dijital & AI İlan Paketi',
+  name: 'Dijital ve AI İlan Paketi',
   priceCents: 100_000,
   durationDays: 30,
   benefits: [
-    'Dijital & AI kategorisinde yayın',
+    'Dijital ve AI kategorisinde yayın',
     '30 gün yayında kalma',
     'Süre sonunda 1.000 TL ile yeniden yayın',
   ],

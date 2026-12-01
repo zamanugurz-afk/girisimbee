@@ -39,11 +39,11 @@ const ROLE_ALIASES: Record<string, string> = {
   'system administrator': 'Sistem Yöneticisi',
   'cyber security specialist': 'Siber Güvenlik Uzmanı',
   'cyber security analyst': 'Siber Güvenlik Uzmanı',
-  'cyber security & soc lead': 'Siber Güvenlik Uzmanı',
+  'cyber security ve soc lead': 'Siber Güvenlik Uzmanı',
   'soc analyst': 'Siber Güvenlik Uzmanı',
   'cloud architect': 'DevOps Mühendisi',
   'security architect': 'Siber Güvenlik Uzmanı',
-  'cloud infrastructure & security architect': 'DevOps Mühendisi',
+  'cloud infrastructure ve security architect': 'DevOps Mühendisi',
   'cloud infrastructure and security architect': 'DevOps Mühendisi',
   'software architect': 'Yazılım Geliştirici',
   'softwareentwickler': 'Yazılım Geliştirici',
@@ -73,8 +73,8 @@ const ROLE_ALIASES: Record<string, string> = {
   'sınıf öğretmeni': 'Öğretmen',
   'öğretmen': 'Öğretmen',
   'eğitmen': 'Eğitmen',
-  'manisa yatırım operasyonları & portföy kazanımı': 'Finans Uzmanı',
-  'yatırım operasyonları & portföy kazanımı': 'Finans Uzmanı',
+  'manisa yatırım operasyonları ve portföy kazanımı': 'Finans Uzmanı',
+  'yatırım operasyonları ve portföy kazanımı': 'Finans Uzmanı',
   'yatırım operasyonları': 'Finans Uzmanı',
   'guest relations': 'Müşteri İlişkileri Yöneticisi',
   'guest relations director': 'Müşteri İlişkileri Yöneticisi',
@@ -145,7 +145,7 @@ const ROLE_ALIASES: Record<string, string> = {
   'kıdemli denetim uzmanı': 'Denetçi',
   'denetim uzmanı': 'Denetçi',
 
-  // Sales & Marketing
+  // Sales ve Marketing
   'sales specialist': 'Satış Uzmanı',
   'sales executive': 'Satış Uzmanı',
   'sales representative': 'Satış Temsilcisi',
@@ -178,14 +178,14 @@ const ROLE_ALIASES: Record<string, string> = {
   'social media specialist': 'Sosyal Medya Uzmanı',
   'brand manager': 'Marka Yöneticisi',
 
-  // Product & Project Management
+  // Product ve Project Management
   'product manager': 'Ürün Yöneticisi',
   'product owner': 'Ürün Sahibi',
   'project manager': 'Proje Yöneticisi',
   'scrum master': 'Scrum Master',
   'agile coach': 'Agile Koç',
 
-  // HR & Operations
+  // HR ve Operations
   'hr specialist': 'İnsan Kaynakları Uzmanı',
   'human resources specialist': 'İnsan Kaynakları Uzmanı',
   'recruiter': 'İşe Alım Uzmanı',
@@ -194,7 +194,7 @@ const ROLE_ALIASES: Record<string, string> = {
   'operations specialist': 'Operasyon Uzmanı',
   'operations manager': 'Operasyon Müdürü',
 
-  // Finance & Accounting
+  // Finance ve Accounting
   'accountant': 'Muhasebe Uzmanı',
   'accounting specialist': 'Muhasebe Uzmanı',
   'financial analyst': 'Finansal Analist',
@@ -217,7 +217,7 @@ const ROLE_ALIASES: Record<string, string> = {
   'graphic designer': 'Grafik Tasarımcı',
   'product designer': 'Ürün Tasarımcısı',
 
-  // Customer Service & Operations & Sales Management
+  // Customer Service ve Operations ve Sales Management
   'customer success specialist': 'Müşteri Başarı Uzmanı',
   'customer support specialist': 'Müşteri Temsilcisi',
   'call center agent': 'Çağrı Merkezi Temsilcisi',
@@ -272,10 +272,10 @@ const ROLE_ALIASES: Record<string, string> = {
   'assistant general manager': 'Genel Müdür Yardımcısı',
   'vice president': 'Genel Müdür Yardımcısı',
 
-  // Insurance & Operations & Consulting
+  // Insurance ve Operations ve Consulting
   'sigorta danışmanı': 'Sigorta Danışmanı',
   'uzman sigorta danışmanı': 'Sigorta Danışmanı',
-  'uzman sigorta danışmanı & operasyon uzmanı': 'Sigorta Danışmanı',
+  'uzman sigorta danışmanı ve operasyon uzmanı': 'Sigorta Danışmanı',
   'sigorta uzmanı': 'Sigorta Danışmanı',
   'sigorta teknik uzmanı': 'Sigorta Danışmanı',
   'asistans ve operasyon uzmanı': 'Operasyon Uzmanı',
@@ -299,10 +299,10 @@ const ROLE_ALIASES: Record<string, string> = {
   'mutfak koordinatörü': 'Aşçı',
   'mimar': 'Mimar',
   'şantiye şefi': 'Şantiye Şefi',
-  'mimar & şantiye şefi': 'Şantiye Şefi',
+  'mimar ve şantiye şefi': 'Şantiye Şefi',
   'avukat': 'Avukat',
   'hukuk müşaviri': 'Hukuk Danışmanı',
-  'avukat & hukuk müşaviri': 'Avukat',
+  'avukat ve hukuk müşaviri': 'Avukat',
   'tedarik zinciri müdürü': 'Tedarik Zinciri Müdürü',
   'yapay zeka mühendisi': 'Yapay zeka / ML mühendisi',
   'yapay zeka uzmanı': 'Yapay zeka / ML mühendisi',
@@ -374,11 +374,9 @@ const ROLE_ALIASES: Record<string, string> = {
   'ulusal zincir mağazalar satış müdürü': 'Satış Müdürü',
   'finansal denetim stajyeri': 'Denetim Uzmanı',
 
-  // Finance, Economics, Banking & Investment
-  'ekonomi & finans uzmanı': 'Finans Uzmanı',
+  // Finance, Economics, Banking ve Investment
   'ekonomi ve finans uzmanı': 'Finans Uzmanı',
   'ekonomi ve finans': 'Finans Uzmanı',
-  'ekonomi & finans': 'Finans Uzmanı',
   'finans uzmanı': 'Finans Uzmanı',
   'finansal analist': 'Finansal Analist',
   'finans analisti': 'Finansal Analist',
@@ -389,7 +387,7 @@ const ROLE_ALIASES: Record<string, string> = {
   'portföy danışmanı': 'Finans Uzmanı',
   'menkul değerler uzmanı': 'Finans Uzmanı',
 
-  // Engineering & Technical
+  // Engineering ve Technical
   'civil engineer': 'İnşaat Mühendisi',
   'inşaat mühendisi': 'İnşaat Mühendisi',
   'mechanical engineer': 'Makine Mühendisi',
@@ -400,7 +398,7 @@ const ROLE_ALIASES: Record<string, string> = {
   'industrial engineer': 'Endüstri Mühendisi',
   'endüstri mühendisi': 'Endüstri Mühendisi',
 
-  // Logistics & Supply Chain
+  // Logistics ve Supply Chain
   'logistics specialist': 'Lojistik Uzmanı',
   'lojistik uzmanı': 'Lojistik Uzmanı',
   'warehouse manager': 'Depo Müdürü',
@@ -416,18 +414,18 @@ const ROLE_ALIASES: Record<string, string> = {
   'pharmacist': 'Eczacı',
   'eczacı': 'Eczacı',
 
-  // Legal & Compliance
+  // Legal ve Compliance
   'legal counsel': 'Hukuk Danışmanı',
   'hukuk danışmanı': 'Hukuk Danışmanı',
   'compliance specialist': 'Uyum Uzmanı',
   'uyum uzmanı': 'Uyum Uzmanı',
 
-  // Education & Academics
+  // Education ve Academics
   'öğretim görevlisi': 'Eğitmen / öğretmen',
   'academician': 'Eğitmen / öğretmen',
   'akademisyen': 'Eğitmen / öğretmen',
 
-  // Retail & Hospitality
+  // Retail ve Hospitality
   'store manager': 'Mağaza Müdürü',
   'cashier': 'Kasiyer',
   'kasiyer': 'Kasiyer',
@@ -436,7 +434,7 @@ const ROLE_ALIASES: Record<string, string> = {
   'receptionist': 'Resepsiyonist',
   'resepsiyonist': 'Resepsiyonist',
 
-  // Quality & Testing
+  // Quality ve Testing
   'quality assurance engineer': 'Yazılım Test Mühendisi',
   'quality control specialist': 'Kalite Kontrol Uzmanı',
   'kalite kontrol uzmanı': 'Kalite Kontrol Uzmanı',
@@ -1012,7 +1010,7 @@ export function mapCvToCanonicalTaxonomy(
     };
   });
 
-  // 4. Skills & Tools
+  // 4. Skills ve Tools
   const KNOWN_UPPERCASE_ACRONYMS = new Set([
     'SIEM', 'AWS', 'GCP', 'SAP', 'CRM', 'ERP', 'SQL', 'API', 'CI/CD', 'SEO', 'HR', 'IT', 'BI', 'SPSS', 'ETL', 'REST', 'JIRA', 'HTML', 'CSS', 'CAD', 'CAM', 'CNC', 'PLC', 'GIS', 'BIM', 'ADR', 'SRC', 'IFRS', 'SPK', 'SMMM', 'CEH', 'OSCP', 'CISA', 'CISM', 'CISSP', 'CCNA', 'CCNP', 'PMP', 'TOGAF', 'PDKS', 'ISO', 'HACCP', 'EDR', 'SOC', 'SCADA', 'IATF', 'MEB', 'UDY', 'ODY', 'YDS', 'TOEFL', 'IELTS', 'CKA'
   ]);
@@ -1038,7 +1036,7 @@ export function mapCvToCanonicalTaxonomy(
 
   const tools = (payload.tools || []).map(formatSkillOrTool);
 
-  // 5. Education & Languages
+  // 5. Education ve Languages
   let educationLevel = '';
   const eduFieldParts: string[] = [];
 

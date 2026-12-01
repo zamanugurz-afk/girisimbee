@@ -5,6 +5,17 @@ export type VehicleType = 'personal_car' | 'light_commercial' | 'motorcycle' | '
 export type TimeCommitment = 'full_time' | 'part_time' | 'weekend_project' | 'team_managed';
 
 export type VentureCategory =
+  | 'Evcil Hayvan ve Yaşam'
+  | 'Deneyim ve Etkinlik'
+  | 'Zanaat ve Hatıra'
+  | 'Tasarım ve Hediyelik'
+  | 'Kozmetik ve Deneyim'
+  | 'Yayıncılık ve Çocuk'
+  | 'Otomotiv ve Mobil Enerji'
+  | 'Otomotiv ve Yerinde Servis'
+  | 'Yiyecek ve İçecek'
+  | 'Teknoloji ve Dijital Servis'
+  | 'Hizmet ve Temizlik'
   | 'Evcil Hayvan & Yaşam'
   | 'Deneyim & Etkinlik'
   | 'Zanaat & Hatıra'
@@ -82,7 +93,7 @@ export const DEFAULT_VENTURE_DRAFT: VentureIdeaDraft = {
   authorName: '',
   authorCity: 'İstanbul',
   title: '',
-  category: 'Deneyim & Etkinlik',
+  category: 'Deneyim ve Etkinlik',
   oneLiner: '',
   whyItWorks: '',
   targetAudience: '',

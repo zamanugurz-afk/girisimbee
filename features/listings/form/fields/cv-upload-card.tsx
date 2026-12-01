@@ -151,7 +151,7 @@ export function CvUploadCard({
                 )}
               </div>
               <span className="rounded-full bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700 dark:bg-sky-500/20 dark:text-sky-300">
-                Hızlı & Önerilen
+                Hızlı ve Önerilen
               </span>
             </div>
 

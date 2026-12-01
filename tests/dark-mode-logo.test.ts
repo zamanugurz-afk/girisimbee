@@ -3,7 +3,7 @@ import { BRAND_SYMBOL_SRC, BRAND_SYMBOL_DARK_SRC } from '@/components/girisimco/
 import fs from 'fs';
 import path from 'path';
 
-describe('Dark Mode Logo & Brand Asset Verification Suite', () => {
+describe('Dark Mode Logo ve Brand Asset Verification Suite', () => {
   it('verifies both light and dark brand symbol assets exist in public/brand/', () => {
     const lightPath = path.join(process.cwd(), 'public', BRAND_SYMBOL_SRC);
     const darkPath = path.join(process.cwd(), 'public', BRAND_SYMBOL_DARK_SRC);

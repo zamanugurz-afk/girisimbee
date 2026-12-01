@@ -11,9 +11,9 @@ import {
 import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 import { cvService } from './cv.service';
 
-describe('CV Extraction Engine 7.0 — Fuzz, Malformed Inputs & Mutation Resilience', () => {
+describe('CV Extraction Engine 7.0 — Fuzz, Malformed Inputs ve Mutation Resilience', () => {
   // ==========================================
-  // SECTION 1: MALFORMED INPUTS & CORRUPTED FILES
+  // SECTION 1: MALFORMED INPUTS ve CORRUPTED FILES
   // ==========================================
 
   it('Malformed 1: Rejects 0-byte empty buffer gracefully without unhandled exception', async () => {
@@ -64,7 +64,7 @@ describe('CV Extraction Engine 7.0 — Fuzz, Malformed Inputs & Mutation Resilie
   });
 
   // ==========================================
-  // SECTION 2: FUZZ MUTATION & STRUCTURAL INVARIANTS
+  // SECTION 2: FUZZ MUTATION ve STRUCTURAL INVARIANTS
   // ==========================================
 
   it('Fuzz 1: Adding random pipe separators inside descriptions does not inflate experience count', () => {

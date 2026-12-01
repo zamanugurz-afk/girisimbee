@@ -30,7 +30,7 @@ import { prepareSupabaseWrite } from '@/lib/persistence/supabase-payload';
 import type { Listing } from '@/features/listings/types/listing.entity.types';
 import { ids } from '@/lib/domain/ids';
 
-describe('GİRİŞİMBEE — Business Transfer Step 1 Conditional Taxonomy & Matching (13 Tests)', () => {
+describe('GİRİŞİMBEE — Business Transfer Step 1 Conditional Taxonomy ve Matching (13 Tests)', () => {
   // TEST 1: Hiç işletme türü seçilmedi → sektör alanı görünmez / boş liste üretir
   it('TEST 1: When no business type is selected, sector union is empty', () => {
     const emptySectors = getSectorsForBusinessTypes([]);
@@ -243,8 +243,8 @@ describe('GİRİŞİMBEE — Business Transfer Step 1 Conditional Taxonomy & Mat
         sector: 'Gıda / Restoran',
         transferPrice: 800000,
         monthlyRent: 30000,
-        operationalStatus: 'Aktif Faaliyette (Cirolu & Müşterili)',
-        transferScope: ['Demirbaşlar & Ekipmanlar'],
+        operationalStatus: 'Aktif Faaliyette (Cirolu ve Müşterili)',
+        transferScope: ['Demirbaşlar ve Ekipmanlar'],
       },
     };
 
@@ -257,7 +257,7 @@ describe('GİRİŞİMBEE — Business Transfer Step 1 Conditional Taxonomy & Mat
       preferredBusinessTypes: ['Kafe / Restoran / Yeme-İçme'],
       preferredSectors: ['Gıda / Restoran'],
       operationalPreference: 'Kendisi İşletecek',
-      preferredStatus: 'Aktif Faaliyette (Cirolu & Müşterili)',
+      preferredStatus: 'Aktif Faaliyette (Cirolu ve Müşterili)',
     });
 
     const matchResult = calculateBusinessTransferMatch(seeker, opportunity);
@@ -306,7 +306,7 @@ describe('GİRİŞİMBEE — Business Transfer Step 1 Conditional Taxonomy & Mat
     expect(getPrimarySectorForBusinessType('İnşaat / Gayrimenkul')).toBe('İnşaat / Gayrimenkul');
   });
 
-  // TEST 15: DB Mapping & Foreign Key Persistence Safety
+  // TEST 15: DB Mapping ve Foreign Key Persistence Safety
   it('TEST 15: Business transfer listing maps to valid DB categories and null module_key without foreign key or enum errors', () => {
     const transferListing = {
       id: 'a0000001-0001-4000-8000-000000000001',

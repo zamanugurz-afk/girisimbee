@@ -1,5 +1,5 @@
 /**
- * Activity — immutable audit & live activity feed events.
+ * Activity — immutable audit ve live activity feed events.
  *
  * Purpose: Power "Canlı aktivite" feed, analytics, audit trail.
  * Relations: actor User; polymorphic target entity.

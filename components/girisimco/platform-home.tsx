@@ -14,7 +14,14 @@ import { PlatformHero } from '@/components/girisimco/hero/PlatformHero';
 import { useHeroStats } from '@/features/home';
 import { HomeMarketSection } from '@/components/girisimco/home/HomeMarketSection';
 import { HomeUnifiedCockpitSection } from '@/components/girisimco/home/HomeUnifiedCockpitSection';
+import { HomeGirisimbeeReferansSection } from '@/components/girisimco/home/HomeGirisimbeeReferansSection';
 import { HomeTrendBusinessIdeasSection } from '@/components/girisimco/home/HomeTrendBusinessIdeasSection';
+import {
+  GC_PAGE_CONTAINER_CLASS,
+  GC_BENTO_TITLE_SIZE_CLASS,
+  GC_BENTO_DESC_SIZE_CLASS,
+} from '@/components/girisimco/home/layout-scale.config';
+import { cn } from '@/lib/utils';
 
 export function PlatformHome() {
   const { counts, isLoading } = useHeroStats();
@@ -51,8 +58,8 @@ export function PlatformHome() {
             <PlatformHero className="min-h-0" />
           </div>
 
-          {/* 2. ALT ALAN: 4'LÜ BENTO KARTLARI (TAM STANDART 1280PX GRID ÇİZGİSİNE HİZALI & SOLA GÖRE ORTALANMIŞ) */}
-          <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 lg:px-8 shrink-0 mt-8 sm:mt-10 lg:mt-12 mb-3 sm:mb-5">
+          {/* 2. ALT ALAN: 4'LÜ BENTO KARTLARI (TAM STANDART GRID ÇİZGİSİNE HİZALI & SOLA GÖRE ORTALANMIŞ) */}
+          <div className={cn("relative z-10 mx-auto w-full px-4 sm:px-6 lg:px-8 shrink-0 mt-8 sm:mt-10 lg:mt-12 mb-3 sm:mb-5", GC_PAGE_CONTAINER_CLASS)}>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {/* Kariyer */}
               <div className="group relative bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-lg hover:border-emerald-500/40 hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between cursor-pointer">
@@ -65,8 +72,8 @@ export function PlatformHome() {
                     </span>
                   </div>
                   <div>
-                    <h4 className="text-[16px] font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors duration-200">Kariyer ve İş Fırsatları</h4>
-                    <p className="text-[13.5px] text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed min-h-[38px]">Yeteneklerinizi sergileyin, doğru iş fırsatlarıyla buluşun.</p>
+                    <h4 className={cn("font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors duration-200", GC_BENTO_TITLE_SIZE_CLASS)}>Kariyer ve İş Fırsatları</h4>
+                    <p className={cn("text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed min-h-[38px]", GC_BENTO_DESC_SIZE_CLASS)}>Yeteneklerinizi sergileyin, doğru iş fırsatlarıyla buluşun.</p>
                   </div>
                 </div>
                 <div className="relative z-1 pointer-events-none mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-[12.5px] text-zinc-400">
@@ -85,8 +92,8 @@ export function PlatformHome() {
                     </span>
                   </div>
                   <div>
-                    <h4 className="text-[16px] font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors duration-200">Ortaklık ve Devir</h4>
-                    <p className="text-[13.5px] text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed min-h-[38px]">Ortaklık ve işletme devri fırsatlarını keşfedin veya kendi fırsatınızı yayınlayın.</p>
+                    <h4 className={cn("font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors duration-200", GC_BENTO_TITLE_SIZE_CLASS)}>Ortaklık ve Devir</h4>
+                    <p className={cn("text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed min-h-[38px]", GC_BENTO_DESC_SIZE_CLASS)}>Ortaklık ve işletme devri fırsatlarını keşfedin veya kendi fırsatınızı yayınlayın.</p>
                   </div>
                 </div>
                 <div className="relative z-1 pointer-events-none mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-[12.5px] text-zinc-400">
@@ -105,8 +112,8 @@ export function PlatformHome() {
                     </span>
                   </div>
                   <div>
-                    <h4 className="text-[16px] font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors duration-200">Franchise ve Bayilik</h4>
-                    <p className="text-[13.5px] text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed min-h-[38px]">Kanıtlanmış iş modelleriyle kendi işletmenizi kurun veya markanızı büyütün.</p>
+                    <h4 className={cn("font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors duration-200", GC_BENTO_TITLE_SIZE_CLASS)}>Franchise ve Bayilik</h4>
+                    <p className={cn("text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed min-h-[38px]", GC_BENTO_DESC_SIZE_CLASS)}>Kanıtlanmış iş modelleriyle kendi işletmenizi kurun veya markanızı büyütün.</p>
                   </div>
                 </div>
                 <div className="relative z-1 pointer-events-none mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-[12.5px] text-zinc-400">
@@ -127,10 +134,10 @@ export function PlatformHome() {
                     </span>
                   </div>
                   <div>
-                    <h4 className="text-[16px] font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-200">
+                    <h4 className={cn("font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-200", GC_BENTO_TITLE_SIZE_CLASS)}>
                       Ustalar ve Hizmetler
                     </h4>
-                    <p className="text-[13.5px] text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed min-h-[38px]">
+                    <p className={cn("text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed min-h-[38px]", GC_BENTO_DESC_SIZE_CLASS)}>
                       Temizlikten tesisata, nakliyeden tadilata aradığınız tüm yerel usta ve hizmetleri keşfedin.
                     </p>
                   </div>
@@ -171,10 +178,11 @@ export function PlatformHome() {
             />
           </div>
 
-          {/* İÇERİK BİLEŞENLERİ (1. MARKET, 2. BİRLEŞİK KOKPİT, 3. TREND & YENİ NESİL İŞ FİKİRLERİ) */}
+          {/* İÇERİK BİLEŞENLERİ (1. MARKET, 2. BİRLEŞİK KOKPİT, 3. BENİM REFERANSIM, 4. TREND & YENİ NESİL İŞ FİKİRLERİ) */}
           <div className="relative z-10 space-y-10 sm:space-y-16">
             <HomeMarketSection />
             <HomeUnifiedCockpitSection />
+            <HomeGirisimbeeReferansSection />
             <HomeTrendBusinessIdeasSection />
           </div>
         </div>

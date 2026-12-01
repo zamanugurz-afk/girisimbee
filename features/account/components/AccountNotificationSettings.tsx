@@ -94,7 +94,7 @@ export function AccountNotificationSettings({
             Ticari Elektronik İleti ve İzinli Pazarlama (İYS)
           </h3>
           <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-            ETK & İYS Uyumlu
+            ETK ve İYS Uyumlu
           </span>
         </div>
         <p className="mt-1 text-xs leading-relaxed text-muted-foreground">

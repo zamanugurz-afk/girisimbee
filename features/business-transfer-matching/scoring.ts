@@ -22,10 +22,10 @@ export const BUSINESS_TRANSFER_MATCH_WEIGHTS: Record<BusinessTransferMatchDimens
 
 export const BUSINESS_TRANSFER_DIMENSION_LABELS: Record<BusinessTransferMatchDimensionKey, string> = {
   sector: 'Sektör Uyumu',
-  budget: 'Bütçe & Devir Bedeli Uyumu',
+  budget: 'Bütçe ve Devir Bedeli Uyumu',
   location: 'Lokasyon Uyumu',
   businessType: 'İşletme Türü Uyumu',
-  operations: 'Faaliyet & Yönetim Modeli',
+  operations: 'Faaliyet ve Yönetim Modeli',
 };
 
 export function scoreSector(

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-describe('Company Dashboard Architecture & Navigation Integrity Suite', () => {
+describe('Company Dashboard Architecture ve Navigation Integrity Suite', () => {
   const companySlug = 'kahve-duragi';
 
   const companyNavSections = [
@@ -14,7 +14,7 @@ describe('Company Dashboard Architecture & Navigation Integrity Suite', () => {
       ],
     },
     {
-      title: 'İLAN & İŞLEMLER',
+      title: 'İLAN ve İŞLEMLER',
       items: [
         { id: 'post-job', href: `/ilan/olustur?category=ise-al` },
         { id: 'listings', href: `/company/${companySlug}/dashboard?tab=listings` },

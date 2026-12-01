@@ -15,12 +15,12 @@ import { buildHydratedCustomFieldsFromCvDraft } from './cv-form-hydrator';
 import { maskCvPii } from './cv-pii-masker';
 import { calculateCvQualityScore } from './cv-quality-score';
 
-describe('CV Extraction Engine 8.0 — Ultimate Forensic & Invariant Red Team Suite', () => {
+describe('CV Extraction Engine 8.0 — Ultimate Forensic ve Invariant Red Team Suite', () => {
 
   // ==========================================================================
   // 1. DELIMITER FORENSICS (Phase 6)
   // ==========================================================================
-  describe('Phase 6: Delimiter Forensics & Strong Anchor Invariants', () => {
+  describe('Phase 6: Delimiter Forensics ve Strong Anchor Invariants', () => {
     const delimiters = ['|', ' | ', '•', '●', '▪', '-', '–', '—', '/', ':', ';', '  |  '];
 
     delimiters.forEach((delim, idx) => {
@@ -73,7 +73,7 @@ Tüm operasyon süreçlerinin yönetimi.
   // ==========================================================================
   // 2. NAME RESOLUTION DEEP FORENSIC (Phase 7)
   // ==========================================================================
-  describe('Phase 7: Name Resolution Scoring & Negative Signal Immunity', () => {
+  describe('Phase 7: Name Resolution Scoring ve Negative Signal Immunity', () => {
     it('Rejects section headers, corporate titles, cities and degrees from fullName', () => {
       const forbiddenPool = [
         'Eğitim', 'Deneyim', 'İş Deneyimi', 'Beceriler', 'Yetkinlikler',
@@ -106,9 +106,9 @@ Backend servislerinin geliştirilmesi.
   });
 
   // ==========================================================================
-  // 3. SECTOR RESOLUTION FORENSIC & DEGREE ISOLATION (Phase 8 & Phase 12)
+  // 3. SECTOR RESOLUTION FORENSIC ve DEGREE ISOLATION (Phase 8 ve Phase 12)
   // ==========================================================================
-  describe('Phase 8 & 12: Sector Resolution & Education Degree Firewall', () => {
+  describe('Phase 8 ve 12: Sector Resolution ve Education Degree Firewall', () => {
     const degrees = [
       { degree: 'Kamu Yönetimi Lisans', trueRole: 'Satış Müdürü', trueSec: 'Hızlı Tüketim / FMCG', comp: 'Eti Gıda Sanayi A.Ş.' },
       { degree: 'Turizm ve Otel İşletmeciliği', trueRole: 'Yazılım Geliştirici', trueSec: 'Bilişim / Yazılım', comp: 'Getir Teknoloji A.Ş.' },
@@ -146,7 +146,7 @@ Departman yönetimi ve stratejik operasyonlar.
   // ==========================================================================
   // 4. REFERENCE FIREWALL (Phase 13)
   // ==========================================================================
-  describe('Phase 13: Reference Namespace Firewall & Identity Leakage Prevention', () => {
+  describe('Phase 13: Reference Namespace Firewall ve Identity Leakage Prevention', () => {
     it('Referees, referee phones, and referee emails NEVER leak into candidate identity', () => {
       const cv = `
 Şener Şen
@@ -158,7 +158,7 @@ DENEYİM
 Sahne yönetimi ve oyunculuk.
 
 REFERANSLAR
-Ertem Eğilmez - Yapımcı & Yönetmen
+Ertem Eğilmez - Yapımcı ve Yönetmen
 Telefon: 0532 999 88 77
 E-posta: ertem@arzu-film.com
 
@@ -177,9 +177,9 @@ Telefon: 0533 888 77 66
   });
 
   // ==========================================================================
-  // 5. MALFORMED & HOSTILE INPUTS (Phase 20)
+  // 5. MALFORMED ve HOSTILE INPUTS (Phase 20)
   // ==========================================================================
-  describe('Phase 20: Malformed & Hostile Input Immunity', () => {
+  describe('Phase 20: Malformed ve Hostile Input Immunity', () => {
     it('Gracefully handles empty strings, whitespace, and null bytes without throwing or hallucinating', () => {
       const emptyRes = extractDeterministicCv('');
       expect(emptyRes.fullName).toBeUndefined();
@@ -346,7 +346,7 @@ Oyun Atölyesi Sanat Prodüksiyon A.Ş. - Genel Sanat Yönetmeni (2005 - 2024)
   // ==========================================================================
   // 7. CONTROLLED MUTATION TESTING (Phase 22)
   // ==========================================================================
-  describe('Phase 22: Mutation Testing & Localized Impact Isolation', () => {
+  describe('Phase 22: Mutation Testing ve Localized Impact Isolation', () => {
     it('Mutating education field from "Kamu Yönetimi" to "Turizm" changes only education, NOT sector', () => {
       const cvKamu = `
 Ali Sunal

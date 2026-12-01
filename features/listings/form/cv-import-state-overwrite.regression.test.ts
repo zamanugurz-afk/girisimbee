@@ -11,7 +11,7 @@ import { matchCanonicalPosition } from '@/features/candidates/cv/cv-taxonomy-map
 import { normalizeListingTitle } from '@/features/listings/lib/listing-content-quality';
 import type { CvProfileDraftResult } from '@/features/candidates/cv/cv.types';
 
-describe('CV Import State Ownership & Render Guard Regression Suite', () => {
+describe('CV Import State Ownership ve Render Guard Regression Suite', () => {
   // CASE 1: API -> Hydrator -> React State -> DynamicField -> DOM
   it('CASE 1: Guarantees fullName flows intact from API to Hydrator to State to DynamicField/DOM without being blanked', () => {
     const mockCvDraft: CvProfileDraftResult = {

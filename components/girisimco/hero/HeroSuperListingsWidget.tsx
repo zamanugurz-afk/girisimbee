@@ -37,7 +37,7 @@ const DEFAULT_SUPER_LISTINGS: HeroSuperListingItem[] = [
   {
     id: 'super-1',
     title: 'Seed Turu Arayan Yapay Zeka SaaS Girişimi',
-    category: 'Girişim & Yatırım',
+    category: 'Girişim ve Yatırım',
     categoryIcon: Rocket,
     companyName: 'ScaleUp AI Labs',
     priceOrBudget: '₺1.5M Yatırım',
@@ -49,8 +49,8 @@ const DEFAULT_SUPER_LISTINGS: HeroSuperListingItem[] = [
   },
   {
     id: 'super-2',
-    title: 'Senior Full-Stack & AI Engineer Ortaklığı',
-    category: 'Kariyer & CTO',
+    title: 'Senior Full-Stack ve AI Engineer Ortaklığı',
+    category: 'Kariyer ve CTO',
     categoryIcon: Briefcase,
     companyName: 'FinTech Solutions',
     priceOrBudget: 'Hisse + Maaş',
@@ -62,8 +62,8 @@ const DEFAULT_SUPER_LISTINGS: HeroSuperListingItem[] = [
   },
   {
     id: 'super-3',
-    title: 'B2B Lojistik & Dağıtım Stratejik İş Ortaklığı',
-    category: 'Ortaklık & Devir',
+    title: 'B2B Lojistik ve Dağıtım Stratejik İş Ortaklığı',
+    category: 'Ortaklık ve Devir',
     categoryIcon: Handshake,
     companyName: 'LogiConnect TR',
     priceOrBudget: '%25 Ortaklık',
@@ -76,7 +76,7 @@ const DEFAULT_SUPER_LISTINGS: HeroSuperListingItem[] = [
   {
     id: 'super-4',
     title: 'Kurumsal Dijital Pazarlama ve Büyüme Çözümü',
-    category: 'Çözümler & Reklam',
+    category: 'Çözümler ve Reklam',
     categoryIcon: Sparkles,
     companyName: 'GrowthBee Studio',
     priceOrBudget: 'Özel Fiyat',

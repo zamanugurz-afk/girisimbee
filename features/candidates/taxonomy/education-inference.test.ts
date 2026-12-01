@@ -4,7 +4,7 @@ import {
   sortEducationLevelsByRelevance,
 } from '@/features/candidates/taxonomy/career-taxonomy';
 
-describe('inferEducationLevel & sortEducationLevelsByRelevance', () => {
+describe('inferEducationLevel ve sortEducationLevelsByRelevance', () => {
   it('correctly maps medical, healthcare, doctor roles to Lisans', () => {
     expect(inferEducationLevel('Sağlık', 'Doktor')).toBe('Lisans');
     expect(inferEducationLevel('Sağlık', 'Diş Hekimi')).toBe('Lisans');
@@ -29,7 +29,7 @@ describe('inferEducationLevel & sortEducationLevelsByRelevance', () => {
     expect(inferEducationLevel('Holding / Yönetim', 'Genel Müdür')).toBe('Lisans');
   });
 
-  it('correctly maps academic & doctorate roles', () => {
+  it('correctly maps academic ve doctorate roles', () => {
     expect(inferEducationLevel('Eğitim', 'Akademisyen')).toBe('Doktora');
     expect(inferEducationLevel('Eğitim', 'Profesör')).toBe('Doktora');
     expect(inferEducationLevel('Eğitim', 'Doçent')).toBe('Doktora');

@@ -10,6 +10,20 @@ const nextConfig = {
   },
   experimental: {
     serverComponentsExternalPackages: ['pdf-parse'],
+    optimizePackageImports: [
+      'lucide-react',
+      'date-fns',
+      '@radix-ui/react-dialog',
+      '@radix-ui/react-dropdown-menu',
+      '@radix-ui/react-tooltip',
+      '@radix-ui/react-popover',
+      '@radix-ui/react-select',
+      '@radix-ui/react-tabs',
+      '@radix-ui/react-accordion',
+      '@radix-ui/react-avatar',
+      '@radix-ui/react-toast',
+      'framer-motion',
+    ],
   },
   eslint: {
     ignoreDuringBuilds: true,
@@ -36,6 +50,9 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: '/super-vitrin', destination: '/kesfet?urgent=1', permanent: false },
+      { source: '/ustalar', destination: '/kategori/hizmetler', permanent: false },
+      { source: '/hizmetler', destination: '/kategori/hizmetler', permanent: false },
       { source: '/dijital-ai', destination: '/market', permanent: false },
       { source: '/kategori/dijital-ai', destination: '/market', permanent: false },
       { source: '/ilanlar', destination: '/kesfet', permanent: false },

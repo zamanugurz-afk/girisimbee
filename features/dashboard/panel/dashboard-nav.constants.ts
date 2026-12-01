@@ -86,7 +86,7 @@ export const DASHBOARD_NAV_SECTIONS: readonly DashboardNavSection[] = [
     ],
   },
   {
-    title: 'İLAN & İLETİŞİM',
+    title: 'İLAN ve İLETİŞİM',
     items: [
       {
         id: 'ilanlarim',
@@ -121,7 +121,7 @@ export const DASHBOARD_NAV_SECTIONS: readonly DashboardNavSection[] = [
     ],
   },
   {
-    title: 'HESAP & GÜVENLİK',
+    title: 'HESAP ve GÜVENLİK',
     items: [
       {
         id: 'profil',
@@ -131,14 +131,14 @@ export const DASHBOARD_NAV_SECTIONS: readonly DashboardNavSection[] = [
       },
       {
         id: 'guvenlik',
-        label: 'Güvenlik & Doğrulamalar',
+        label: 'Güvenlik ve Doğrulamalar',
         href: DASHBOARD_ROUTES.guvenlik,
         icon: 'Shield',
       },
     ],
   },
   {
-    title: 'PAKETLER & AYARLAR',
+    title: 'PAKETLER ve AYARLAR',
     items: [
       {
         id: 'paketlerim',

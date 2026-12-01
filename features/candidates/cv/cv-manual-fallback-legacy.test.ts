@@ -4,7 +4,7 @@ import { MockListingRepository } from '@/features/listings/repository/mock/listi
 import { ids } from '@/lib/domain/ids';
 import { calculateCareerProfileCompletion } from '@/features/career-profile/completion';
 
-describe('Manual Fallback & Legacy Compatibility QA', () => {
+describe('Manual Fallback ve Legacy Compatibility QA', () => {
   it('allows manual profile creation without CV and calculates accurate profile completion', async () => {
     const ownerId = ids.user('legacy-user-1');
     const repo = new MockListingRepository();

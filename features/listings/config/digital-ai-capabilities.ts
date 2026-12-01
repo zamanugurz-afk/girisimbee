@@ -1,5 +1,5 @@
 /**
- * Digital & AI capability modules — feature-card content for create flow + detail.
+ * Digital ve AI capability modules — feature-card content for create flow + detail.
  * Each module mirrors the reference pattern: icon + title + rich description.
  */
 export interface DigitalAiCapability {
@@ -46,35 +46,35 @@ export const DIGITAL_AI_CAPABILITIES: DigitalAiCapability[] = [
   },
   {
     id: 'analytics',
-    title: 'Veri Analitiği & Raporlama',
+    title: 'Veri Analitiği ve Raporlama',
     description:
       'Ürün, satış veya operasyon verisini panellerde özetler. KPI takibi ve öngörü için hazır metrikler sunar.',
     icon: 'BarChart3',
   },
   {
     id: 'chatbot',
-    title: 'Chatbot & Müşteri Desteği',
+    title: 'Chatbot ve Müşteri Desteği',
     description:
       '7/24 yanıt, SSS ve yönlendirme. İnsan desteğine eskalasyon ile müşteri deneyimini hızlandırır.',
     icon: 'MessageSquare',
   },
   {
     id: 'integrations',
-    title: 'Entegrasyon & API',
+    title: 'Entegrasyon ve API',
     description:
       'CRM, ERP, e-ticaret ve mesajlaşma araçlarına bağlanır. Webhook ve REST API ile veri akışını yönetir.',
     icon: 'Plug',
   },
   {
     id: 'personalization',
-    title: 'Kişiselleştirme & Öneri',
+    title: 'Kişiselleştirme ve Öneri',
     description:
       'Kullanıcı davranışına göre içerik, ürün veya aksiyon önerir. Segmentasyon ve A/B testleri ile iyileştirir.',
     icon: 'Brain',
   },
   {
     id: 'compliance',
-    title: 'Güvenlik & Uyumluluk Etiketleri',
+    title: 'Güvenlik ve Uyumluluk Etiketleri',
     description:
       'Hassas veri, KVKK ve erişim kurallarını etiketler. Riskli içerik veya işlemler için uyarı ve denetim izi bırakır.',
     icon: 'ShieldCheck',

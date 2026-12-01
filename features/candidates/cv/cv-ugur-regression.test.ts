@@ -32,12 +32,12 @@ describe('CV Extraction 2.0 - Real Uğur Zaman CV Regression Test', () => {
     expect(draft.formValues.educationField).toContain('Marmara');
     expect(draft.formValues.educationField).toContain('Anadolu');
 
-    // 3. Location & Summary
+    // 3. Location ve Summary
     expect(draft.formValues.city).toBe('İstanbul');
     expect(draft.formValues.residenceCity).toBe('İstanbul');
     expect(draft.formValues.candidateTraits).toContain('19 yıllık');
 
-    // 4. Skills & Tools
+    // 4. Skills ve Tools
     expect(draft.categoriesFound.skills).toBeGreaterThanOrEqual(8);
     expect(draft.formValues.professionalSkillsList?.length).toBeGreaterThanOrEqual(6);
 

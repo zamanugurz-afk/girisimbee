@@ -45,7 +45,7 @@ function franchiseListing() {
     customFields: {
       companyName: 'KafeX',
       sector: 'Gıda',
-      businessCategory: 'Cafe & Restoran',
+      businessCategory: 'Cafe ve Restoran',
       totalInvestment: 750000,
       franchiseFee: 150000,
       availableCities: ['İstanbul', 'Ankara'],
@@ -114,9 +114,9 @@ describe('franchise presentation', () => {
     expect(item.title).toBe(listing.title);
     expect(item.location).toContain('İstanbul');
     expect(display.detail).toContain('Gıda');
-    expect(display.detail).toContain('Cafe & Restoran');
+    expect(display.detail).toContain('Cafe ve Restoran');
     expect(display.detail).toContain('750.000');
-    expect(details.businessCategory).toBe('Cafe & Restoran');
+    expect(details.businessCategory).toBe('Cafe ve Restoran');
     expect(details.totalInvestment).toBe(750000);
     expect(JSON.stringify(item)).not.toMatch(/05551234567|gizli@example.com|contactPhone|customFields/);
   });

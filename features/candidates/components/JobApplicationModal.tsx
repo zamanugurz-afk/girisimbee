@@ -385,7 +385,7 @@ export function JobApplicationModal({
                     </div>
 
                     <div>
-                      <Label className="text-xs">Uzmanlık & Beceriler</Label>
+                      <Label className="text-xs">Uzmanlık ve Beceriler</Label>
                       <Input
                         value={draftSkills}
                         onChange={(e) => setDraftSkills(e.target.value)}
@@ -479,7 +479,7 @@ export function JobApplicationModal({
                       <div className="space-y-1 pt-1">
                         <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-1">
                           <Sparkles className="h-3 w-3 text-emerald-600" />
-                          Uzmanlık & Beceriler
+                          Uzmanlık ve Beceriler
                         </p>
                         <p className="text-xs text-slate-700 dark:text-slate-300">
                           {profileData.professionalSkills}

@@ -21,7 +21,7 @@ describe('CV Canonical Taxonomy Mapping QA', () => {
     expect(matchCanonicalPosition('Marketing Specialist').canonical).toBe('Pazarlama Uzmanı');
     expect(matchCanonicalPosition('Digital Marketing Specialist').canonical).toBe('Dijital Pazarlama Uzmanı');
 
-    // 4. Product & HR roles
+    // 4. Product ve HR roles
     expect(matchCanonicalPosition('Product Manager').canonical).toBe('Ürün Yöneticisi');
     expect(matchCanonicalPosition('HR Specialist').canonical).toBe('İnsan Kaynakları Uzmanı');
   });
@@ -39,14 +39,14 @@ describe('CV Canonical Taxonomy Mapping QA', () => {
     const payload = {
       experiences: [
         {
-          role: 'Business Growth & Customer Success Lead',
+          role: 'Business Growth ve Customer Success Lead',
           sector: 'SaaS',
           durationYears: 3,
           startYear: 2021,
           endYear: 2024,
         },
       ],
-      roles: ['Business Growth & Customer Success Lead'],
+      roles: ['Business Growth ve Customer Success Lead'],
       sectors: ['SaaS'],
       skills: ['TypeScript', 'Client Management'],
       tools: ['HubSpot'],
@@ -63,7 +63,7 @@ describe('CV Canonical Taxonomy Mapping QA', () => {
     expect(result.ambiguousItems.length).toBeGreaterThanOrEqual(1);
     expect(
       result.ambiguousItems.some((item) =>
-        item.raw.includes('Business Growth & Customer Success Lead'),
+        item.raw.includes('Business Growth ve Customer Success Lead'),
       ),
     ).toBe(true);
     expect(result.canonicalConfidence).toBeLessThan(1.0);

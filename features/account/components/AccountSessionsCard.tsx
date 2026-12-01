@@ -34,7 +34,7 @@ export function AccountSessionsCard({ sessions }: { sessions: AccountSecuritySes
   return (
     <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/90 sm:p-6 transition-all">
       <h2 className="font-display text-base font-bold text-slate-950 dark:text-white">
-        Aktif Oturumlar & Cihaz Geçmişi
+        Aktif Oturumlar ve Cihaz Geçmişi
       </h2>
       <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
         Son girişlerinizin cihaz, konum ve IP özeti.

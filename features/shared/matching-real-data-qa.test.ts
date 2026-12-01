@@ -12,7 +12,7 @@ import { assertNoPartnershipContactLeak } from '@/features/partnership-matching/
 import { assertNoDigitalSolutionContactLeak } from '@/features/digital-solution-matching/adapters/public-card';
 import { assertNoFranchiseContactLeak } from '@/features/franchise-matching/adapters/public-card';
 
-describe('Real Data QA & End-to-End Verification across all 4 Matching Systems', () => {
+describe('Real Data QA ve End-to-End Verification across all 4 Matching Systems', () => {
   // ==========================================
   // 1. KARİYER REAL SCENARIO QA
   // ==========================================
@@ -264,11 +264,11 @@ describe('Real Data QA & End-to-End Verification across all 4 Matching Systems',
   // ==========================================
   describe('3. Franchise Matching Real Scenarios', () => {
     const seeker: FranchiseSeekerProfile = {
-      sector: 'Cafe & Restoran',
+      sector: 'Cafe ve Restoran',
       city: 'İstanbul Anadolu',
       minimumInvestment: 1000000,
       maximumInvestment: 2000000,
-      businessCategory: 'Cafe & Restoran',
+      businessCategory: 'Cafe ve Restoran',
       experience: '3-5 yıl işletme deneyimi',
       mallPreference: true,
       streetStorePreference: true,
@@ -281,8 +281,8 @@ describe('Real Data QA & End-to-End Verification across all 4 Matching Systems',
       slug: 'f-1',
       title: 'Cafe Franchise',
       companyName: 'Cafe Brand',
-      sector: 'Cafe & Restoran',
-      businessCategory: 'Cafe & Restoran',
+      sector: 'Cafe ve Restoran',
+      businessCategory: 'Cafe ve Restoran',
       totalInvestment: 1500000,
       minCapitalRequirement: 1200000,
       franchiseFee: 300000,
@@ -342,14 +342,14 @@ describe('Real Data QA & End-to-End Verification across all 4 Matching Systems',
   });
 
   // ==========================================
-  // 4. DİJİTAL & AI REAL SCENARIO QA
+  // 4. DİJİTAL ve AI REAL SCENARIO QA
   // ==========================================
-  describe('4. Dijital & AI Matching Real Scenarios', () => {
+  describe('4. Dijital ve AI Matching Real Scenarios', () => {
     const consumer: DigitalSolutionConsumerProfile = {
       industry: 'Restoran',
       companySize: '11-50',
       targetAudienceHints: ['KOBİ', 'Startup'],
-      neededCapabilities: ['CRM', 'İş Akışı Otomasyonu', 'Analitik & Raporlama'],
+      neededCapabilities: ['CRM', 'İş Akışı Otomasyonu', 'Analitik ve Raporlama'],
       preferredSolutionTypes: ['SaaS ürünü'],
       preferredDeliveryModels: ['Abonelik (SaaS)'],
       priceBudget: '5.000 - 25.000 TL',
@@ -360,14 +360,14 @@ describe('Real Data QA & End-to-End Verification across all 4 Matching Systems',
 
     const solution: DigitalSolutionProfile = {
       listingId: 'd-1',
-      title: 'Restoran & Cafe Operasyon ve CRM SaaS',
+      title: 'Restoran ve Cafe Operasyon ve CRM SaaS',
       shortDescription: 'Restoranlar için sipariş, CRM ve analitik çözümü.',
       solutionType: 'SaaS ürünü',
       deliveryModel: 'Abonelik (SaaS)',
       targetAudience: 'KOBİ',
       priceRange: '5.000 - 25.000 TL',
       demoUrl: 'https://demo.restosmart.com',
-      capabilities: ['CRM', 'İş Akışı Otomasyonu', 'Analitik & Raporlama'],
+      capabilities: ['CRM', 'İş Akışı Otomasyonu', 'Analitik ve Raporlama'],
       supportedLanguages: ['Türkçe', 'İngilizce'],
       industry: 'Restoran',
       city: 'İstanbul',
@@ -397,9 +397,9 @@ describe('Real Data QA & End-to-End Verification across all 4 Matching Systems',
   });
 
   // ==========================================
-  // 5. PUBLIC CARD PRIVACY & ANTI-LEAK QA
+  // 5. PUBLIC CARD PRIVACY ve ANTI-LEAK QA
   // ==========================================
-  describe('5. Public DTO Privacy & Anti-Leak QA', () => {
+  describe('5. Public DTO Privacy ve Anti-Leak QA', () => {
     it('prevents contact, identity, or customFields leak across all 4 modules', () => {
       const leakedItem = {
         title: 'Leaked Card',

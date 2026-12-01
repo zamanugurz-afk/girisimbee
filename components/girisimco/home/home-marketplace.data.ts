@@ -47,7 +47,7 @@ export const HOME_CATEGORIES_CATALOG = [
     href: '/market',
     label: 'Girişimbee Market',
     color: '#F59E0B',
-    audience: 'Fırsat & Çözümler',
+    audience: 'Fırsat ve Çözümler',
     shortCue: 'Kurumsal çözümler',
     hint: 'Girişiminiz için doğrulanmış ödeme, bulut, reklam ve hukuki çözümleri inceleyin.',
   },

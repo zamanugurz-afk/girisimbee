@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-describe('header search logic & url routing', () => {
+describe('header search logic ve url routing', () => {
   it('encodes simple queries to /ara?q=...', () => {
     const query = 'kahve';
     const href = `/ara?q=${encodeURIComponent(query.trim())}`;

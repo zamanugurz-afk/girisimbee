@@ -141,7 +141,7 @@ export function classifyEntityToken(
     return { id: `tok_${lineIndex}`, type: 'PHONE', text, normalized: norm, lineIndex, confidence: 0.98 };
   }
 
-  // 4. LinkedIn & URL
+  // 4. LinkedIn ve URL
   if (/linkedin\.com\/(?:in|pub|profile)\/[a-zA-Z0-9_-]+/i.test(text)) {
     return { id: `tok_${lineIndex}`, type: 'LINKEDIN', text, normalized: norm, lineIndex, confidence: 0.99 };
   }
@@ -149,7 +149,7 @@ export function classifyEntityToken(
     return { id: `tok_${lineIndex}`, type: 'URL', text, normalized: norm, lineIndex, confidence: 0.95 };
   }
 
-  // 5. University & Education Institution (Negative check for Company)
+  // 5. University ve Education Institution (Negative check for Company)
   const isUniversity = KNOWN_UNIVERSITIES.some((u) => norm.includes(u));
   if (isUniversity) {
     return { id: `tok_${lineIndex}`, type: 'UNIVERSITY', text, normalized: norm, lineIndex, confidence: 0.98 };
@@ -187,7 +187,7 @@ export function classifyEntityToken(
     }
   }
 
-  // 8. Language & Level: e.g. "İngilizce - C1", "English: Advanced", "Almanca (B2)"
+  // 8. Language ve Level: e.g. "İngilizce - C1", "English: Advanced", "Almanca (B2)"
   for (const lang of KNOWN_LANGUAGES) {
     if (norm.includes(lang)) {
       let matchedLevel: string | undefined;
@@ -218,7 +218,7 @@ export function classifyEntityToken(
     return { id: `tok_${lineIndex}`, type: 'COMPANY', text, normalized: norm, lineIndex, confidence: 0.97 };
   }
 
-  // 10. Role Title (Multi-Signal Ontology & Aliases)
+  // 10. Role Title (Multi-Signal Ontology ve Aliases)
   if (UNIVERSAL_ROLE_ALIASES[norm]) {
     return {
       id: `tok_${lineIndex}`,

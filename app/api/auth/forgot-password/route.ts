@@ -30,8 +30,16 @@ function isRateLimitError(message: string): boolean {
   );
 }
 
+function hasServiceRoleKey(): boolean {
+  return Boolean(
+    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
+    || process.env.SUPABASE_SECRET_KEY?.trim(),
+  );
+}
+
 /** Custom Girisimbee-branded mail (Resend or SMTP) — avoids Supabase Auth "Girişimco" From. */
 function preferCustomMail(): boolean {
+  if (!hasServiceRoleKey()) return false;
   if (process.env.RESEND_API_KEY?.trim()) return true;
   return Boolean(
     process.env.SMTP_HOST?.trim()
@@ -134,43 +142,43 @@ export async function POST(request: Request) {
   // Custom SMTP path does NOT email action_link; it builds an app /auth/callback?token_hash=… URL.
   const redirectTo = `${origin}${AUTH_ROUTES.callback}?type=recovery&next=${encodeURIComponent(AUTH_ROUTES.resetPassword)}`;
 
-  let user: AuthUserLite | null = null;
-  try {
-    user = await findAuthUserByEmail(email);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'auth lookup failed';
-    console.error('[forgot-password] user lookup failed', message);
-    return apiError(
-      /invalid api key|invalid jwt|not authorized|service.role/i.test(message)
-        ? 'Sunucu kimlik yapılandırması hatalı (Supabase service role). Destek ile iletişime geçin.'
-        : 'Şifre sıfırlama şu an kullanılamıyor. Lütfen biraz sonra tekrar deneyin.',
-      500,
-    );
-  }
+  let adminLookupSucceeded = false;
+  if (hasServiceRoleKey()) {
+    let user: AuthUserLite | null = null;
+    try {
+      user = await findAuthUserByEmail(email);
+      adminLookupSucceeded = true;
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'auth lookup failed';
+      console.warn('[forgot-password] admin lookup unavailable, falling back to Supabase Auth mailer:', message);
+    }
 
-  if (!user) {
-    return ok({
-      sent: true,
-      message:
-        'E-posta adresinize şifre sıfırlama bağlantısı gönderdik. Gelen kutusu ve spam klasörünü kontrol edin.',
-    });
-  }
+    if (adminLookupSucceeded) {
+      if (!user) {
+        return ok({
+          sent: true,
+          message:
+            'E-posta adresinize şifre sıfırlama bağlantısı gönderdik. Gelen kutusu ve spam klasörünü kontrol edin.',
+        });
+      }
 
-  const providers = providersOf(user);
-  const hasEmail = providers.includes('email');
-  const hasGoogle = providers.includes('google');
-  if (hasGoogle && !hasEmail) {
-    return apiError(
-      'Bu hesap Google ile oluşturulmuş. Şifre sıfırlamak yerine “Google ile giriş yap” kullanın.',
-      400,
-      { code: 'google_only_account' },
-    );
+      const providers = providersOf(user);
+      const hasEmail = providers.includes('email');
+      const hasGoogle = providers.includes('google');
+      if (hasGoogle && !hasEmail) {
+        return apiError(
+          'Bu hesap Google ile oluşturulmuş. Şifre sıfırlamak yerine “Google ile giriş yap” kullanın.',
+          400,
+          { code: 'google_only_account' },
+        );
+      }
+    }
   }
 
   // Prefer app-owned mail so From = "Girisimbee" (Supabase Auth still branded Girişimco).
   // Do NOT fall through to resetPasswordForEmail after generateLink/SMTP failure —
   // that double-hits Supabase rate limits and hides the real mail error.
-  if (preferCustomMail()) {
+  if (adminLookupSucceeded && preferCustomMail()) {
     try {
       const admin = createServiceRoleClient();
       const { data, error } = await admin.auth.admin.generateLink({

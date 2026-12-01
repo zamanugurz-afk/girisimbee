@@ -6,7 +6,7 @@ import { buildHydratedCustomFieldsFromCvDraft } from '@/features/candidates/cv/c
 import { buildProfileDraftFromCanonicalResult } from '@/features/candidates/cv/cv-profile-builder';
 import { getAllTaxonomyPositions, getPositionsForSector } from '@/features/candidates/taxonomy/career-taxonomy';
 
-describe('CV Extraction Engine 13.0 — Production Round 2 & 3 Forensic Regression Suite', () => {
+describe('CV Extraction Engine 13.0 — Production Round 2 ve 3 Forensic Regression Suite', () => {
   it('A) Name Regression: Blocks non-person noise/team/metric phrases from being chosen as names', () => {
     const invalidNames = [
       'Satı Ekibiveperformans',

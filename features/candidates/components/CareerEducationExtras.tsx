@@ -74,7 +74,7 @@ export function CareerEducationExtras({
     [sector, role, roleOther],
   );
 
-  // Auto-match education level from sector & role if currently empty
+  // Auto-match education level from sector ve role if currently empty
   useEffect(() => {
     if (!educationLevel && suggestedEducationLevel) {
       onChange({ educationLevel: suggestedEducationLevel });

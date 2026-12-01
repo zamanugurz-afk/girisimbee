@@ -13,7 +13,7 @@ import { mapCvToCanonicalTaxonomy } from '@/features/candidates/cv/cv-taxonomy-m
 import { cvService } from '@/features/candidates/cv/cv.service';
 import { UGUR_ZAMAN_CV_TEXT } from '@/features/candidates/cv/cv-real-world-ugur-zaman.test';
 
-describe('CV Extraction Engine 5.0 — 100-Scenario Adversarial & Golden Test Corpus', () => {
+describe('CV Extraction Engine 5.0 — 100-Scenario Adversarial ve Golden Test Corpus', () => {
 
   // =========================================================================
   // CATEGORY 1: Cross-Contamination Stress Tests (1 - 10)
@@ -181,9 +181,9 @@ EĞİTİM
   });
 
   // =========================================================================
-  // CATEGORY 2: Name Extraction Edge Cases & Forbidden Headings (11 - 20)
+  // CATEGORY 2: Name Extraction Edge Cases ve Forbidden Headings (11 - 20)
   // =========================================================================
-  describe('Category 2: Name Extraction Edge Cases & Forbidden Headings (11-20)', () => {
+  describe('Category 2: Name Extraction Edge Cases ve Forbidden Headings (11-20)', () => {
     it('2.1: Header with uppercase "EĞİTİM" above name', () => {
       const cv = `EĞİTİM\nMARMARA ÜNİVERSİTESİ\n\nKİŞİSEL BİLGİLER\nUğur Zaman\nMaltepe, İstanbul`;
       expect(extractCandidateName(cv)).toBe('Uğur Zaman');
@@ -238,17 +238,17 @@ EĞİTİM
   });
 
   // =========================================================================
-  // CATEGORY 3: Professional Role & Headline Resolution (21 - 30)
+  // CATEGORY 3: Professional Role ve Headline Resolution (21 - 30)
   // =========================================================================
-  describe('Category 3: Professional Role & Headline Resolution (21-30)', () => {
+  describe('Category 3: Professional Role ve Headline Resolution (21-30)', () => {
     it('3.1: Multi-word headline "Telemarketing ve Çağrı Merkezi Operasyonları Direktörü"', () => {
       const payload = extractDeterministicCv(UGUR_ZAMAN_CV_TEXT);
       const canonical = mapCvToCanonicalTaxonomy(payload);
       expect(canonical.primaryRole).toBe('Çağrı Merkezi Operasyon Müdürü');
     });
 
-    it('3.2: Compound role "Full Stack Web & Mobil Yazılım Geliştirici"', () => {
-      const cv = `Ahmet Demir\nFull Stack Web & Mobil Yazılım Geliştirici\nTrendyol (2020 - 2024)`;
+    it('3.2: Compound role "Full Stack Web ve Mobil Yazılım Geliştirici"', () => {
+      const cv = `Ahmet Demir\nFull Stack Web ve Mobil Yazılım Geliştirici\nTrendyol (2020 - 2024)`;
       const payload = extractDeterministicCv(cv);
       const canonical = mapCvToCanonicalTaxonomy(payload);
       expect(canonical.primaryRole).toMatch(/Yazılım|Developer|Full Stack/i);
@@ -278,8 +278,8 @@ Kıdemli Yazılım Mühendisi
       expect(canonical.primaryRole).not.toBe('Uzman');
     });
 
-    it('3.5: Dual role "Kurucu Ortak & CTO"', () => {
-      const cv = `Kaan Er\nKurucu Ortak & CTO\nStartup A.Ş. (2018 - 2024)`;
+    it('3.5: Dual role "Kurucu Ortak ve CTO"', () => {
+      const cv = `Kaan Er\nKurucu Ortak ve CTO\nStartup A.Ş. (2018 - 2024)`;
       const payload = extractDeterministicCv(cv);
       expect(payload.roles.length).toBeGreaterThanOrEqual(1);
     });
@@ -320,9 +320,9 @@ Kıdemli Yazılım Mühendisi
   });
 
   // =========================================================================
-  // CATEGORY 4: Sector Inference & Boundary Protection (31 - 40)
+  // CATEGORY 4: Sector Inference ve Boundary Protection (31 - 40)
   // =========================================================================
-  describe('Category 4: Sector Inference & Boundary Protection (31-40)', () => {
+  describe('Category 4: Sector Inference ve Boundary Protection (31-40)', () => {
     it('4.1: Direct headline sector match', () => {
       const cv = `Ali Koç\nOtomotiv Sektörü Yöneticisi\nFord Otosan (2020 - 2024)`;
       const payload = extractDeterministicCv(cv);
@@ -405,9 +405,9 @@ Saha Mühendisi
   });
 
   // =========================================================================
-  // CATEGORY 5: Experience Extraction & Anti-Fragmentation (41 - 50)
+  // CATEGORY 5: Experience Extraction ve Anti-Fragmentation (41 - 50)
   // =========================================================================
-  describe('Category 5: Experience Extraction & Anti-Fragmentation (41-50)', () => {
+  describe('Category 5: Experience Extraction ve Anti-Fragmentation (41-50)', () => {
     it('5.1: Exactly 6 consolidated jobs for Uğur Zaman CV (never 11)', () => {
       const exp = extractDeterministicExperiences(UGUR_ZAMAN_CV_TEXT);
       expect(exp).toHaveLength(6);
@@ -525,9 +525,9 @@ Boğaziçi Üniversitesi - Bilgisayar Mühendisliği (2020 - 2024)
   });
 
   // =========================================================================
-  // CATEGORY 6: Education Degree & Faculty Consolidation (51 - 60)
+  // CATEGORY 6: Education Degree ve Faculty Consolidation (51 - 60)
   // =========================================================================
-  describe('Category 6: Education Degree & Faculty Consolidation (51-60)', () => {
+  describe('Category 6: Education Degree ve Faculty Consolidation (51-60)', () => {
     it('6.1: Multi-line university + faculty consolidated into single degree', () => {
       const cv = `
 EĞİTİM
@@ -640,9 +640,9 @@ Sanayi Oto - Usta (2010 - 2024)
   });
 
   // =========================================================================
-  // CATEGORY 7: Skill Resolution & Proficiency Normalization (61 - 70)
+  // CATEGORY 7: Skill Resolution ve Proficiency Normalization (61 - 70)
   // =========================================================================
-  describe('Category 7: Skill Resolution & Proficiency Normalization (61-70)', () => {
+  describe('Category 7: Skill Resolution ve Proficiency Normalization (61-70)', () => {
     it('7.1: Explicit skill list with "- Uzman" -> "Satış Yönetimi"', () => {
       const skills = extractDeterministicSkillsAndTools(UGUR_ZAMAN_CV_TEXT);
       expect(skills.professionalSkills).toContain('Satış Yönetimi');
@@ -725,9 +725,9 @@ Satış Yönetimi
   });
 
   // =========================================================================
-  // CATEGORY 8: Languages, Certifications & References Isolation (71 - 80)
+  // CATEGORY 8: Languages, Certifications ve References Isolation (71 - 80)
   // =========================================================================
-  describe('Category 8: Languages, Certifications & References Isolation (71-80)', () => {
+  describe('Category 8: Languages, Certifications ve References Isolation (71-80)', () => {
     it('8.1: Language with CEFR level ("İngilizce (C1), Almanca (B2)")', () => {
       const cv = `DİLLER\nİngilizce (C1), Almanca (B2)`;
       const lang = extractDeterministicLanguagesAndCerts(cv);
@@ -795,9 +795,9 @@ Ahmet Yılmaz - 0542 999 88 77
   });
 
   // =========================================================================
-  // CATEGORY 9: Layout & Noise Resilience (81 - 90)
+  // CATEGORY 9: Layout ve Noise Resilience (81 - 90)
   // =========================================================================
-  describe('Category 9: Layout & Noise Resilience (81-90)', () => {
+  describe('Category 9: Layout ve Noise Resilience (81-90)', () => {
     it('9.1: Two-column layout with left sidebar', () => {
       const cv = `
 SOL SÜTUN:
@@ -914,9 +914,9 @@ Kategori Yöneticisi
   });
 
   // =========================================================================
-  // CATEGORY 10: Zero-Hallucination & Golden Scorecard (91 - 100)
+  // CATEGORY 10: Zero-Hallucination ve Golden Scorecard (91 - 100)
   // =========================================================================
-  describe('Category 10: Zero-Hallucination & Golden Scorecard (91-100)', () => {
+  describe('Category 10: Zero-Hallucination ve Golden Scorecard (91-100)', () => {
     it('10.1: Golden Regression: Uğur Zaman CV complete check', async () => {
       const buf = Buffer.from(UGUR_ZAMAN_CV_TEXT, 'utf-8');
       const draft = await cvService.processCvBuffer({

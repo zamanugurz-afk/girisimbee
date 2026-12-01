@@ -44,6 +44,7 @@ import { useUnifiedCockpit } from '@/features/common/context/UnifiedCockpitConte
 import { getRegulatoryBadgeText } from '@/features/common/config/market-version.config';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { GC_PAGE_CONTAINER_CLASS } from '@/components/girisimco/home/layout-scale.config';
 
 interface LegalStepDef {
   id: number;
@@ -52,11 +53,11 @@ interface LegalStepDef {
 }
 
 const LEGAL_STEPS: LegalStepDef[] = [
-  { id: 1, title: 'Sektör & Mevzuat', subtitle: 'Hedef meslek ve yasal taban' },
-  { id: 2, title: 'Şirket & Ticaret Sicil', subtitle: 'MERSİS ana sözleşme ve tescil' },
+  { id: 1, title: 'Sektör ve Mevzuat', subtitle: 'Hedef meslek ve yasal taban' },
+  { id: 2, title: 'Şirket ve Ticaret Sicil', subtitle: 'MERSİS ana sözleşme ve tescil' },
   { id: 3, title: 'Vergi Dairesi', subtitle: 'Mükellefiyet ve fiili yoklama' },
-  { id: 4, title: 'Mesleki İzin & Sigorta', subtitle: 'Bakanlık / SEDDK teminatı' },
-  { id: 5, title: 'Oda & Birlik Kaydı', subtitle: 'TOBB, Baro, SMMM veya Esnaf' },
+  { id: 4, title: 'Mesleki İzin ve Sigorta', subtitle: 'Bakanlık / SEDDK teminatı' },
+  { id: 5, title: 'Oda ve Birlik Kaydı', subtitle: 'TOBB, Baro, SMMM veya Esnaf' },
   { id: 6, title: 'Belediye Ruhsatı', subtitle: 'İtfaiye ve işyeri açma izni' },
 ];
 
@@ -109,7 +110,7 @@ function buildDetailedTemplate(
     ],
     signers: [
       'İşletme Yetkilisi / Şirket Müdürü (İmza - Kaşe)',
-      `${district} Ruhsat & Sicil Onay Yetkilisi (Mühür)`,
+      `${district} Ruhsat ve Sicil Onay Yetkilisi (Mühür)`,
     ],
     legalDisclaimer: 'İşbu belge Girişimbee 2026 Mevzuat Kılavuzu tarafından üretilmiş resmi örnek taslaktır. İlgili kuruma sunulmadan önce fiili işletme ve kimlik bilgileri doldurulmalıdır.',
   };
@@ -295,7 +296,7 @@ export function HomeLegalAssistantSection() {
           `Basvuru Kanali: ${s.applicationChannel}\n` +
           `Tahmini Harc: ${formatCurrency(s.estimatedCost)} | Sure: ${s.durationDays}\n` +
           `Mevzuat Dayanak: ${s.legalBasis}\n` +
-          `Nereye & Nasil Basvurulur:\n${(s.processGuide || []).map((g) => `  * ${g}`).join('\n')}\n` +
+          `Nereye ve Nasil Basvurulur:\n${(s.processGuide || []).map((g) => `  * ${g}`).join('\n')}\n` +
           `Gerekli Evraklar:\n${s.requiredDocuments.map((d) => `  [ ] ${d.name} (${d.format}) - Not: ${d.proTip}`).join('\n')}\n` +
           `Kritik Puf Noktasi: ${s.proTips}\n`;
       }).join('\n\n') +
@@ -309,7 +310,7 @@ export function HomeLegalAssistantSection() {
   return (
     <section
       id="legal-section"
-      className="relative mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 py-4 sm:py-6"
+      className={cn("relative mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}
     >
       {/* 2. ANA HUKUK KOKPİTİ (3 ENTEGRE SÜTUN - İLK 2 KART MİMARİSİYLE BİREBİR AYNI) */}
       <div className="relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-slate-100 dark:ring-white/5">
@@ -452,7 +453,7 @@ export function HomeLegalAssistantSection() {
               <div className="space-y-3.5">
                 {/* Kategori Filtre Hapları */}
                 <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] text-xs pb-2 border-b border-slate-100 dark:border-zinc-800">
-                  {['Tümü', 'Finans & Hizmet', 'Yeme - İçme', 'Kişisel Bakım & Sağlık', 'Perakende & Zanaat'].map(
+                  {['Tümü', 'Finans ve Hizmet', 'Yeme - İçme', 'Kişisel Bakım ve Sağlık', 'Perakende ve Zanaat'].map(
                     (cat) => (
                       <button
                         key={cat}
@@ -627,7 +628,7 @@ export function HomeLegalAssistantSection() {
                   <div className="p-2.5 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40 text-xs space-y-1">
                     <div className="flex items-center gap-1.5 font-bold text-indigo-900 dark:text-indigo-300">
                       <span>🧭</span>
-                      <span>Nereye & Nasıl Başvurulur?</span>
+                      <span>Nereye ve Nasıl Başvurulur?</span>
                     </div>
                     <ul className="space-y-0.5 text-[11px] text-slate-700 dark:text-zinc-300 pl-4 list-disc">
                       {currentStep.processGuide.map((guide, idx) => (
@@ -696,7 +697,7 @@ export function HomeLegalAssistantSection() {
                                 handleOpenTemplateModal(doc);
                               }}
                               className="px-2 py-0.5 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white transition-colors text-[10px] font-bold flex items-center gap-1 shadow-xs cursor-pointer"
-                              title="Resmi Örnek Şablon / Taslak İncele & İndir"
+                              title="Resmi Örnek Şablon / Taslak İncele ve İndir"
                             >
                               <FileText className="w-3 h-3" />
                               <span>Şablon</span>
@@ -792,7 +793,7 @@ export function HomeLegalAssistantSection() {
               <div className="p-3.5 rounded-2xl bg-indigo-500/5 border border-indigo-500/20">
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1">
-                    <Scale className="w-3.5 h-3.5" /> AI Mevzuat & Uyum Skoru
+                    <Scale className="w-3.5 h-3.5" /> AI Mevzuat ve Uyum Skoru
                   </span>
                   <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-[10px] font-bold">
                     Resmi Uyumlu
@@ -960,7 +961,7 @@ export function HomeLegalAssistantSection() {
               {/* İmza Alanı */}
               <div className="pt-4 border-t border-slate-200 dark:border-zinc-800 font-sans">
                 <span className="text-[10.5px] font-bold text-muted-foreground block mb-2">
-                  İmza & Tasdik Yetkilileri:
+                  İmza ve Tasdik Yetkilileri:
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {activeTemplateDoc.templateContent.signers.map((sig, idx) => (

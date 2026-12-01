@@ -49,7 +49,7 @@ export const LISTING_CARD_GROUP_LABELS: Record<ListingCardGroup, string> = {
   ortaklik: 'Ortaklık',
   franchise: 'Franchise İlanları',
   genel: 'İlan',
-  dijital: 'Dijital & AI Çözümleri',
+  dijital: 'Dijital ve AI Çözümleri',
   'isletme-devri': 'İşletme Devri',
 };
 
@@ -128,7 +128,7 @@ const LISTING_TYPE_SLUG_DISPLAY: Record<string, ListingTypeDisplay> = {
   },
   'dijital-ai-cozum': {
     emoji: '🧠',
-    label: 'DİJİTAL & AI',
+    label: 'DİJİTAL ve AI',
     group: 'dijital',
     iconKey: 'digital',
   },

@@ -6,14 +6,14 @@ import type {
 
 export function filterAccountFavorites(
   items: AccountFavoriteCardData[],
-  tab: AccountFavoritesTab,
+  tab: AccountFavoritesTab | 'pasif' | 'all',
   filters: AccountFavoritesFilterState,
 ): AccountFavoriteCardData[] {
   const query = filters.query.trim().toLowerCase();
   const now = Date.now();
 
   let result = items.filter((item) => {
-    if (item.contentKind !== tab) return false;
+    if (tab !== 'all' && item.contentKind !== tab) return false;
 
     if (query) {
       const haystack =
@@ -49,11 +49,13 @@ export function filterAccountFavorites(
 
 export function countFavoritesByTab(
   items: AccountFavoriteCardData[],
-): Record<AccountFavoritesTab, number> {
+): Record<string, number> {
   return {
+    all: items.length,
     ilanlar: items.filter((item) => item.contentKind === 'ilanlar').length,
     girisimler: items.filter((item) => item.contentKind === 'girisimler').length,
     sirketler: items.filter((item) => item.contentKind === 'sirketler').length,
     yatirimcilar: items.filter((item) => item.contentKind === 'yatirimcilar').length,
+    pasif: items.filter((item) => item.contentKind === 'pasif' || item.isPassive).length,
   };
 }

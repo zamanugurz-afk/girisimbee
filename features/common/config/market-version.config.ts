@@ -7,8 +7,10 @@
 export interface RegulatoryMarketVersion {
   versionCode: string;
   monthName: string;
+  monthIndex?: number;
   year: number;
   lastVerifiedDate: string;
+  nextSyncDate?: string;
   regulatoryCycle: string;
   minimumWageGross2026: number;
   minimumWageNet2026: number;
@@ -26,9 +28,11 @@ export interface RegulatoryMarketVersion {
 export const CURRENT_REGULATORY_VERSION: RegulatoryMarketVersion = {
   versionCode: '2026.09',
   monthName: 'Eylül',
+  monthIndex: 9,
   year: 2026,
   lastVerifiedDate: '1 Eylül 2026',
-  regulatoryCycle: '2026 / 3. Çeyrek (Q3) Mevzuat & Harç Verisi',
+  nextSyncDate: '1 Ekim 2026 00:00 TSİ',
+  regulatoryCycle: '2026 / 3. Çeyrek (Q3) Mevzuat ve Harç Verisi',
   minimumWageGross2026: 33000,
   minimumWageNet2026: 28000,
   statutoryCapitalLtd2026: 50000, // TTK 50.000 TL
@@ -41,13 +45,17 @@ export const CURRENT_REGULATORY_VERSION: RegulatoryMarketVersion = {
   inflationAdjustmentMultiplier: 1.0,
   officialSources: [
     'T.C. Resmî Gazete 2026 Sayıları',
-    'T.C. Ticaret Bakanlığı MERSİS & Tescil Harçları',
+    'T.C. Ticaret Bakanlığı MERSİS ve Tescil Harçları',
     'T.C. Hazine ve Maliye Bakanlığı Gelir İdaresi (GİB) 193 Sayılı GVK Md. 20',
     'T.C. Küçük ve Orta Ölçekli İşletmeleri Geliştirme İdaresi Başkanlığı (KOSGEB)',
     'T.C. Sosyal Güvenlik Kurumu (SGK) 5510 Sayılı Kanun Prim Tebliği',
     'Türkiye Odalar ve Borsalar Birliği (TOBB) ve İlgili Meslek Birlikleri',
   ],
 };
+
+export function resolveCurrentRegulatoryVersion(): RegulatoryMarketVersion {
+  return CURRENT_REGULATORY_VERSION;
+}
 
 export function getRegulatoryBadgeText(): string {
   return `📅 ${CURRENT_REGULATORY_VERSION.lastVerifiedDate} Güncel • ${CURRENT_REGULATORY_VERSION.regulatoryCycle}`;

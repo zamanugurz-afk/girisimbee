@@ -117,7 +117,7 @@ export function TrendIdeaAdvertiseCta() {
         Fikrini, şahsi aracını, mekanını ve emeğini modelle; gereken bütçe için doğrulanmış melek yatırımcı ve ortak bul.
       </p>
       <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400 group-hover:text-amber-500">
-        <span>Fikrini Modelle & Yatırım Çağrısı Aç</span>
+        <span>Fikrini Modelle ve Yatırım Çağrısı Aç</span>
         <span>→</span>
       </span>
     </Link>

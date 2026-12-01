@@ -33,7 +33,7 @@ export const CORE_FIELD_UI: Record<string, FieldUiMeta> = {
 
 type CoreFieldUiMap = Partial<Record<keyof CoreListingFieldsInput, FieldUiMeta>>;
 
-/** Category-specific placeholders & limits for core listing fields (cards + form). */
+/** Category-specific placeholders ve limits for core listing fields (cards + form). */
 export const CORE_FIELD_UI_BY_CATEGORY: Partial<Record<CategoryId, CoreFieldUiMap>> = {
   [CATEGORY_IDS.iseAl]: {
     title: {
@@ -217,7 +217,7 @@ export const CORE_FIELD_LABELS_BY_CATEGORY: Partial<
 };
 
 export const CUSTOM_FIELD_UI: Record<string, FieldUiMeta> = {
-  // Esnaf & Usta
+  // Esnaf ve Usta
   craftsmanTitle: {
     placeholder: 'Örn: Mehmet Usta Tesisat ve Elektrik Hizmetleri',
     maxLength: 150,
@@ -238,7 +238,7 @@ export const CUSTOM_FIELD_UI: Record<string, FieldUiMeta> = {
     placeholder: 'Fiyatlandırma modeli seçin',
   },
 
-  // Kariyer & Aday
+  // Kariyer ve Aday
   fullName: {
     placeholder: 'Örn: Ahmet Yılmaz',
     maxLength: 100,
@@ -519,7 +519,7 @@ export const CUSTOM_FIELD_UI: Record<string, FieldUiMeta> = {
     maxLength: 500,
   },
 
-  // Dijital & AI
+  // Dijital ve AI
   solutionType: {
     placeholder: 'Çözüm türünü seçin',
   },

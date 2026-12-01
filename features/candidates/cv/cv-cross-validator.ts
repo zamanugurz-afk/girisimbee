@@ -3,7 +3,7 @@ import { normalizeTrUniversal } from './cv-universal-normalizer';
 import { UNIVERSAL_ROLE_ALIASES } from './cv-universal-dictionary';
 
 /**
- * Cross-Field Validator & Consistency Engine:
+ * Cross-Field Validator ve Consistency Engine:
  * Resolves cross-field contradictions, duplicate records, and invalid date sequences.
  */
 export function validateAndReconcileCvPayload(payload: AiCvExtractionPayload): AiCvExtractionPayload {

@@ -150,8 +150,6 @@ async function run() {
     { path: '/is', name: 'Kariyer & İş Fırsatları' },
     { path: '/kesfet', name: 'İlanları Keşfet' },
     { path: '/trend-fikirler', name: 'Trend İş Fikirleri' },
-    { path: '/zamansigorta', name: 'ZMN Sigorta Karşılama' },
-    { path: '/zamansigorta/admin', name: 'ZMN Sigorta Admin' },
     { path: '/admin', name: 'Girişimbee Admin (Korumalı)' },
     { path: '/giris', name: 'Giriş Ekranı' },
   ];

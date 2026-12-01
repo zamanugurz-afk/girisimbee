@@ -56,34 +56,34 @@ import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 
 const CATEGORIES: VentureCategory[] = [
-  'Evcil Hayvan & Yaşam',
-  'Deneyim & Etkinlik',
-  'Zanaat & Hatıra',
-  'Tasarım & Hediyelik',
-  'Kozmetik & Deneyim',
-  'Yayıncılık & Çocuk',
-  'Otomotiv & Mobil Enerji',
-  'Otomotiv & Yerinde Servis',
-  'Yiyecek & İçecek',
-  'Teknoloji & Dijital Servis',
-  'Hizmet & Temizlik',
+  'Evcil Hayvan ve Yaşam',
+  'Deneyim ve Etkinlik',
+  'Zanaat ve Hatıra',
+  'Tasarım ve Hediyelik',
+  'Kozmetik ve Deneyim',
+  'Yayıncılık ve Çocuk',
+  'Otomotiv ve Mobil Enerji',
+  'Otomotiv ve Yerinde Servis',
+  'Yiyecek ve İçecek',
+  'Teknoloji ve Dijital Servis',
+  'Hizmet ve Temizlik',
   'Diğer Niş Girişim',
 ];
 
 const BUSINESS_MODELS = [
   {
     id: 'product_craft',
-    title: 'Ürün & Zanaat',
+    title: 'Ürün ve Zanaat',
     desc: 'Evde/atölyede üretim ve online satış',
     icon: Package,
     colorClass: 'bg-amber-50 text-amber-600 border-amber-200 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-800',
-    badgeText: 'Üretim & Satış',
+    badgeText: 'Üretim ve Satış',
     defaultWorkspace: 'home' as WorkspaceType,
     defaultVehicle: 'none' as VehicleType,
   },
   {
     id: 'mobile_service',
-    title: 'Mobil & Yerinde Servis',
+    title: 'Mobil ve Yerinde Servis',
     desc: 'Şahsi araçla müşterinin adresinde yerinde hizmet',
     icon: Car,
     colorClass: 'bg-emerald-50 text-emerald-600 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800',
@@ -93,8 +93,8 @@ const BUSINESS_MODELS = [
   },
   {
     id: 'subscription_box',
-    title: 'Abonelik & Kutu',
-    desc: 'Periyodik düzenli teslimat & paket modeli',
+    title: 'Abonelik ve Kutu',
+    desc: 'Periyodik düzenli teslimat ve paket modeli',
     icon: RefreshCw,
     colorClass: 'bg-indigo-50 text-indigo-600 border-indigo-200 dark:bg-indigo-950/40 dark:text-indigo-400 dark:border-indigo-800',
     badgeText: 'Düzenli Gelir',
@@ -103,8 +103,8 @@ const BUSINESS_MODELS = [
   },
   {
     id: 'experience_event',
-    title: 'Deneyim & Pop-Up',
-    desc: 'Kişiye özel mekan kurulumu, kutlama & etkinlik',
+    title: 'Deneyim ve Pop-Up',
+    desc: 'Kişiye özel mekan kurulumu, kutlama ve etkinlik',
     icon: Sparkles,
     colorClass: 'bg-purple-50 text-purple-600 border-purple-200 dark:bg-purple-950/40 dark:text-purple-400 dark:border-purple-800',
     badgeText: 'Etkinlik Modeli',
@@ -113,7 +113,7 @@ const BUSINESS_MODELS = [
   },
   {
     id: 'digital_hybrid',
-    title: 'Dijital & Hibrit',
+    title: 'Dijital ve Hibrit',
     desc: 'Yazılım, tasarım, içerik veya uzaktan danışmanlık',
     icon: Calculator,
     colorClass: 'bg-sky-50 text-sky-600 border-sky-200 dark:bg-sky-950/40 dark:text-sky-400 dark:border-sky-800',
@@ -123,7 +123,7 @@ const BUSINESS_MODELS = [
   },
   {
     id: 'custom_niche',
-    title: 'Özel Çözüm & Niş',
+    title: 'Özel Çözüm ve Niş',
     desc: 'Sektöre veya ihtiyaca özel yenilikçi iş fikri',
     icon: Wrench,
     colorClass: 'bg-rose-50 text-rose-600 border-rose-200 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-800',
@@ -224,7 +224,7 @@ const STEPS = [
   {
     num: 1,
     formattedNum: '01',
-    title: 'Temel Bilgiler & Fikir',
+    title: 'Temel Bilgiler ve Fikir',
     desc: 'Model türü, sektör ve fırsat analizi',
     icon: User,
     formTitle: 'Temel Bilgiler',
@@ -236,7 +236,7 @@ const STEPS = [
     title: 'Masaya Koyduklarım',
     desc: 'Şahsi araç ve çalışma mekanı',
     icon: Car,
-    formTitle: 'Özkaynaklar & Mekan / Taşıt',
+    formTitle: 'Özkaynaklar ve Mekan / Taşıt',
     formSubtitle: 'Sermaye olmasa da işi yürütecek araç ve mekan imkânınızı tanımlayın.',
   },
   {
@@ -245,25 +245,25 @@ const STEPS = [
     title: 'Aranan Bütçe',
     desc: 'Ekipman, stok ve reklam fonu ihtiyacı',
     icon: DollarSign,
-    formTitle: 'Finansman & Bütçe Kalemleri',
+    formTitle: 'Finansman ve Bütçe Kalemleri',
     formSubtitle: 'İşi ayağa kaldırmak için yatırımcıdan talep edilecek sermaye kalemleri.',
   },
   {
     num: 4,
     formattedNum: '04',
-    title: 'Gelir & Kâr Payı',
+    title: 'Gelir ve Kâr Payı',
     desc: 'Ciro, net kâr ve yatırımcı kâr ortaklığı',
     icon: TrendingUp,
-    formTitle: 'Gelir Modeli & Teklif',
+    formTitle: 'Gelir Modeli ve Teklif',
     formSubtitle: 'Aylık net kâr tahmini ve yatırımcıya teklif ettiğiniz ortaklık oranı.',
   },
   {
     num: 5,
     formattedNum: '05',
-    title: 'Önizleme & Onay',
+    title: 'Önizleme ve Onay',
     desc: 'Vitrin kartı, AI skoru ve ilan başlatma',
     icon: Award,
-    formTitle: 'Önizleme & İletişim',
+    formTitle: 'Önizleme ve İletişim',
     formSubtitle: 'Oluşturulan vitrin kartınızı kontrol edip ilanı moderasyon onayına gönderin.',
   },
 ];
@@ -342,13 +342,13 @@ export function VentureBuilderWizard() {
         </h2>
         <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-zinc-300 max-w-lg mx-auto leading-relaxed">
           Özgün fizibilite verileriniz moderasyon ekibine iletildi. Onaylandıktan sonra{' '}
-          <strong className="text-slate-900 dark:text-white">Girişimbee Yatırımcı & Ortaklık Vitrininde</strong> yayına
+          <strong className="text-slate-900 dark:text-white">Girişimbee Yatırımcı ve Ortaklık Vitrininde</strong> yayına
           alınacaktır.
         </p>
 
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-2.5">
           <Button asChild className="w-full sm:w-auto bg-[#00A86B] hover:bg-[#00925D] text-white font-bold rounded-2xl h-11 px-7 text-xs sm:text-sm shadow-sm">
-            <Link href="/girisim-ortaklik">Yatırım & Ortaklık Havuzunu İncele</Link>
+            <Link href="/girisim-ortaklik">Yatırım ve Ortaklık Havuzunu İncele</Link>
           </Button>
           <Button asChild variant="outline" className="w-full sm:w-auto rounded-2xl h-11 px-7 text-xs sm:text-sm border-slate-200">
             <Link href="/trend-fikirler">Trend Fikirlere Dön</Link>
@@ -573,7 +573,7 @@ export function VentureBuilderWizard() {
                       <MapPin className="w-3.5 h-3.5" />
                     </span>
                     <Label className="text-xs font-bold text-slate-900 dark:text-white">
-                      Kurulum Lokasyonu & Hedef İlçe *
+                      Kurulum Lokasyonu ve Hedef İlçe *
                     </Label>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
@@ -627,7 +627,7 @@ export function VentureBuilderWizard() {
                       <Target className="w-3.5 h-3.5" />
                     </span>
                     <Label className="text-xs font-bold text-slate-900 dark:text-white">
-                      Pazardaki Açık & Fırsat Analizi *
+                      Pazardaki Açık ve Fırsat Analizi *
                     </Label>
                   </div>
                   <Textarea
@@ -650,7 +650,7 @@ export function VentureBuilderWizard() {
               {/* SOL SÜTUN: MEKAN SEÇİMİ */}
               <div className="space-y-2.5 pr-0 md:pr-5 border-b md:border-b-0 md:border-r border-slate-200 dark:border-zinc-800 pb-4 md:pb-0">
                 <Label className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white block mb-1">
-                  1. Çalışma & Üretim Alanı (Mekan Seçimi) *
+                  1. Çalışma ve Üretim Alanı (Mekan Seçimi) *
                 </Label>
                 <div className="space-y-2">
                   {WORKSPACES.map((ws) => {
@@ -694,7 +694,7 @@ export function VentureBuilderWizard() {
               <div className="space-y-2.5 pl-0 md:pl-2">
                 <div>
                   <Label className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white block mb-1">
-                    2. Lojistik & Taşıt İmkânı *
+                    2. Lojistik ve Taşıt İmkânı *
                   </Label>
                   <div className="space-y-2">
                     {VEHICLES.map((vh) => {
@@ -747,7 +747,7 @@ export function VentureBuilderWizard() {
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
                     <Label className="text-xs font-bold text-slate-800 dark:text-zinc-200">
-                      Ekipman & Cihaz (₺) *
+                      Ekipman ve Cihaz (₺) *
                     </Label>
                     <Input
                       type="number"
@@ -773,7 +773,7 @@ export function VentureBuilderWizard() {
 
                   <div>
                     <Label className="text-xs font-bold text-slate-800 dark:text-zinc-200">
-                      Reklam & Tanıtım (₺) *
+                      Reklam ve Tanıtım (₺) *
                     </Label>
                     <Input
                       type="number"
@@ -1054,7 +1054,7 @@ export function VentureBuilderWizard() {
                 className="h-11 rounded-2xl px-8 text-xs sm:text-sm font-bold bg-[#00A86B] hover:bg-[#00925D] text-white shadow-sm"
               >
                 <CheckCircle2 className="w-4 h-4 mr-1.5" />
-                Admin Onayına Gönder & İlanı Başlat
+                Admin Onayına Gönder ve İlanı Başlat
               </Button>
             )}
           </div>

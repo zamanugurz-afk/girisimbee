@@ -170,7 +170,7 @@ export function reconstructDocumentLayout(
 }
 
 /**
- * Gutter & Column Detection:
+ * Gutter ve Column Detection:
  * Analyzes X-axis distribution of text blocks to detect multi-column layouts (e.g. 2-column or sidebar CVs).
  */
 function detectPageColumns(

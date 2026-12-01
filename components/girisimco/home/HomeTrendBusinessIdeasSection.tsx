@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { MONTHLY_TREND_IDEAS, PracticalBusinessIdea } from '@/lib/data/monthly-trend-ideas';
 import { cn } from '@/lib/utils';
+import { GC_PAGE_CONTAINER_CLASS } from './layout-scale.config';
 
 export function HomeTrendBusinessIdeasSection({ fold = false }: { fold?: boolean }) {
   const items = MONTHLY_TREND_IDEAS;
@@ -44,7 +45,8 @@ export function HomeTrendBusinessIdeasSection({ fold = false }: { fold?: boolean
     >
       <div
         className={cn(
-          'mx-auto w-full max-w-[1280px] px-5 lg:px-8',
+          'mx-auto w-full px-5 lg:px-8',
+          GC_PAGE_CONTAINER_CLASS,
           fold ? 'py-4' : 'py-8 sm:py-12 lg:py-14',
         )}
       >
@@ -65,7 +67,7 @@ export function HomeTrendBusinessIdeasSection({ fold = false }: { fold?: boolean
               {/* Normal / Standart Başlık */}
               <div className="inline-flex items-baseline gap-2">
                 <h2 id="home-trend-ideas-heading" className="font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white select-none">
-                  Trend & Yeni <span className="text-amber-500">İş Fikirleri</span>
+                  Trend ve Yeni <span className="text-amber-500">İş Fikirleri</span>
                 </h2>
               </div>
 

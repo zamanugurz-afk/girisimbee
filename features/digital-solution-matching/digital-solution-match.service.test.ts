@@ -28,7 +28,7 @@ function digitalSolutionListing(overrides: Partial<Listing> = {}): Listing {
     industry: 'E-ticaret',
     publishedAt: '2026-08-01T00:00:00.000Z',
     customFields: {
-      solutionType: 'Otomasyon & RPA',
+      solutionType: 'Otomasyon ve RPA',
       deliveryModel: 'Abonelik (SaaS)',
       targetAudience: 'KOBİ',
       priceRange: '1.000 - 5.000 TL',
@@ -110,7 +110,7 @@ describe('DigitalSolutionMatchService', () => {
       title: 'E-ticaret AI Asistanı',
       industry: 'E-ticaret',
       customFields: {
-        solutionType: 'Otomasyon & RPA',
+        solutionType: 'Otomasyon ve RPA',
         deliveryModel: 'Abonelik (SaaS)',
         targetAudience: 'KOBİ',
         capabilities: ['İş Akışı Otomasyonu'],
@@ -126,7 +126,7 @@ describe('DigitalSolutionMatchService', () => {
         solutionType: 'SaaS ürünü',
         deliveryModel: 'Abonelik (SaaS)',
         targetAudience: 'Kurumsal',
-        capabilities: ['Chatbot & Müşteri Desteği'],
+        capabilities: ['Chatbot ve Müşteri Desteği'],
       },
     });
 

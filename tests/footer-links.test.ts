@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { CONTACT_EMAILS } from '@/features/shared/constants/contact';
 
-describe('Footer Navigation & Contact Links Integrity Suite', () => {
+describe('Footer Navigation ve Contact Links Integrity Suite', () => {
   const footerSections = [
     {
       title: 'KEŞFET',

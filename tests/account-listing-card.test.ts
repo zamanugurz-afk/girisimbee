@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { mapListingToAccountCard } from '@/features/account/lib/map-listing-to-account-card';
 import type { Listing } from '@/lib/types';
 
-describe('Account Listing Card Mapping & Showcase Integrity Suite', () => {
+describe('Account Listing Card Mapping ve Showcase Integrity Suite', () => {
   const sampleListing: Listing = {
     id: 'test-listing-1',
     ownerId: 'test-user-1',

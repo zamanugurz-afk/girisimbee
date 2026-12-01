@@ -2179,7 +2179,7 @@ export function certificatesForEducationField(field: string): string[] {
     certs.push(
       'Google Ads ve Analytics Sertifikası',
       'Meta Blueprint Dijital Pazarlama',
-      'HubSpot Inbound Marketing & CRM',
+      'HubSpot Inbound Marketing ve CRM',
       'SEO ve İçerik Pazarlaması Uzmanlığı',
       'Sosyal Medya Yönetimi ve Marka Stratejisi',
       'B2B Satış ve Müzakere Teknikleri',

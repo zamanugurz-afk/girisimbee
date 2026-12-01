@@ -214,7 +214,7 @@ export function CompanySettingsForm({ slug }: CompanySettingsFormProps) {
             <div className="rounded-2xl bg-slate-50/70 dark:bg-zinc-800/40 p-3.5 border border-slate-100 dark:border-zinc-800 space-y-2">
               <div className="flex items-center gap-2 text-xs font-bold text-foreground">
                 <ImageIcon className="h-3.5 w-3.5 text-emerald-600" />
-                <span>Görsel & Medya Ayarları</span>
+                <span>Görsel ve Medya Ayarları</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-end">
                 <CompanyMediaField
@@ -296,7 +296,7 @@ export function CompanySettingsForm({ slug }: CompanySettingsFormProps) {
             <div className="rounded-2xl bg-slate-50/70 dark:bg-zinc-800/40 p-3.5 border border-slate-100 dark:border-zinc-800 space-y-2.5">
               <div className="flex items-center gap-2 text-xs font-bold text-foreground">
                 <Globe className="h-3.5 w-3.5 text-emerald-600" />
-                <span>İletişim & Sosyal Kanallar</span>
+                <span>İletişim ve Sosyal Kanallar</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -344,7 +344,7 @@ export function CompanySettingsForm({ slug }: CompanySettingsFormProps) {
             {/* Alt Eylem ve Güvenlik / Tehlikeli Alan Bloğu */}
             <div className="rounded-2xl border border-slate-100 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-3.5 flex items-center justify-between gap-3">
               <div className="text-xs text-muted-foreground">
-                <span className="font-semibold text-foreground">Kayıt & Güvenlik:</span> Değişiklikleri kaydettiğinizde vitrin anında yenilenir.
+                <span className="font-semibold text-foreground">Kayıt ve Güvenlik:</span> Değişiklikleri kaydettiğinizde vitrin anında yenilenir.
               </div>
               <Button
                 type="button"

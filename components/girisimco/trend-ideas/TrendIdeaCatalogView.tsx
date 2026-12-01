@@ -44,7 +44,7 @@ export function TrendIdeaCatalogView() {
         {/* Başlık Alanı */}
         <div className="mb-8 max-w-2xl">
           <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-foreground sm:text-3xl">
-            Trend & Yeni Nesil İş Fikirleri
+            Trend ve Yeni Nesil İş Fikirleri
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-zinc-400 sm:text-[15px]">
             Uçuk teoriler yerine; sermayesi, amortismanı, aylık net kârı ve operasyonel fizibilitesi hesaplanmış uygulanabilir niş modeller.

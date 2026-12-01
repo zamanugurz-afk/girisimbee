@@ -7,7 +7,7 @@ import {
   formatCanonicalCustomValue,
 } from './set-matching.service';
 
-describe('SetMatchingService — Turkish Normalized Autocomplete & Catalog Matching', () => {
+describe('SetMatchingService — Turkish Normalized Autocomplete ve Catalog Matching', () => {
   const samplePositions = [
     'Bölge Müdürü',
     'Bölge Satış Müdürü',
@@ -28,7 +28,7 @@ describe('SetMatchingService — Turkish Normalized Autocomplete & Catalog Match
       expect(normalizeTurkishSearch('İSTANBUL')).toBe('istanbul');
       expect(normalizeTurkishSearch('istanbul')).toBe('istanbul');
       expect(normalizeTurkishSearch('IĞDIR')).toBe('igdir');
-      expect(normalizeTurkishSearch('Çiçekçilik & Şekerleme')).toBe('cicekcilik sekerleme');
+      expect(normalizeTurkishSearch('Çiçekçilik ve Şekerleme')).toBe('cicekcilik ve sekerleme');
       expect(normalizeTurkishSearch('Üretim / İmalat')).toBe('uretim imalat');
       expect(normalizeTurkishSearch('   ')).toBe('');
       expect(normalizeTurkishSearch(null)).toBe('');
@@ -40,7 +40,7 @@ describe('SetMatchingService — Turkish Normalized Autocomplete & Catalog Match
     });
   });
 
-  describe('2. Prefix & Exact Matching (e.g. "Bölge" Scenario)', () => {
+  describe('2. Prefix ve Exact Matching (e.g. "Bölge" Scenario)', () => {
     it('returns exact match at the top with score 1000', () => {
       const results = searchTaxonomyCatalog('Bölge Müdürü', samplePositions);
       expect(results.length).toBeGreaterThan(0);
@@ -94,7 +94,7 @@ describe('SetMatchingService — Turkish Normalized Autocomplete & Catalog Match
     });
   });
 
-  describe('4. Duplicate Prevention & Exclude List', () => {
+  describe('4. Duplicate Prevention ve Exclude List', () => {
     it('filters out already selected values from the results', () => {
       const results = searchTaxonomyCatalog('Bölge', samplePositions, {
         excludeValues: ['Bölge Müdürü'],
@@ -106,7 +106,7 @@ describe('SetMatchingService — Turkish Normalized Autocomplete & Catalog Match
     });
   });
 
-  describe('5. Empty Query & Limit Handling', () => {
+  describe('5. Empty Query ve Limit Handling', () => {
     it('returns top catalog items in Turkish alphabetical order when query is empty', () => {
       const results = searchTaxonomyCatalog('', samplePositions, { limit: 4 });
       expect(results.length).toBe(4);

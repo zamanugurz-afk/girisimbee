@@ -56,7 +56,7 @@ export function employeeCountToTargetAudiences(size: string | null | undefined):
 }
 
 /**
- * Normalizes a Digital & AI solution listing into a DigitalSolutionProfile.
+ * Normalizes a Digital ve AI solution listing into a DigitalSolutionProfile.
  */
 export function extractDigitalSolutionProfile(listing: Listing): DigitalSolutionProfile {
   const cf = (listing.customFields && typeof listing.customFields === 'object' ? listing.customFields : {}) as Record<string, unknown>;

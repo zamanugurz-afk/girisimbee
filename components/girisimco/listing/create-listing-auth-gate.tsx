@@ -102,12 +102,12 @@ export function CreateListingAuthGate({
             {isHireIntent ? (
               <>
                 <Briefcase className="h-3.5 w-3.5" />
-                <span>İşe Alım & İşveren Kapısı</span>
+                <span>İşe Alım ve İşveren Kapısı</span>
               </>
             ) : isFranchiseIntent ? (
               <>
                 <Store className="h-3.5 w-3.5" />
-                <span>Franchise & Bayilik Kapısı</span>
+                <span>Franchise ve Bayilik Kapısı</span>
               </>
             ) : (
               <>
@@ -133,7 +133,7 @@ export function CreateListingAuthGate({
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
               Seçilen İlan Türü:{' '}
               <strong className="text-emerald-700 dark:text-emerald-200">
-                {categoryTitle || (isHireIntent ? 'İşe Alım & İstihdam (İşveren)' : 'Franchise & Bayilik Verme')}
+                {categoryTitle || (isHireIntent ? 'İşe Alım ve İstihdam (İşveren)' : 'Franchise ve Bayilik Verme')}
               </strong>
             </span>
           </div>
@@ -178,7 +178,7 @@ export function CreateListingAuthGate({
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
                 <div className="min-w-0">
                   <p className="font-semibold leading-snug text-[#0B1220] dark:text-foreground text-[13px]">
-                    Resmi İşe Alım & İstihdam
+                    Resmi İşe Alım ve İstihdam
                   </p>
                   <p className="mt-0.5 leading-relaxed text-[#64748B] text-xs">
                     Şirketiniz adına resmi kariyer ilanları yayınlayın ve yetenek havuzuna ulaşın.
@@ -190,7 +190,7 @@ export function CreateListingAuthGate({
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
                 <div className="min-w-0">
                   <p className="font-semibold leading-snug text-[#0B1220] dark:text-foreground text-[13px]">
-                    Franchise & Bayilik Verme
+                    Franchise ve Bayilik Verme
                   </p>
                   <p className="mt-0.5 leading-relaxed text-[#64748B] text-xs">
                     Yeni şubeler açın, bayilik şartı ve konseptinizi Türkiye genelinde duyurun.
@@ -283,12 +283,12 @@ export function CreateListingAuthGate({
             {isSeekIntent ? (
               <>
                 <User className="h-3.5 w-3.5" />
-                <span>İş Arayan & Kariyer Kapısı</span>
+                <span>İş Arayan ve Kariyer Kapısı</span>
               </>
             ) : isServiceIntent ? (
               <>
                 <Store className="h-3.5 w-3.5" />
-                <span>Usta & Hizmet Veren Kapısı</span>
+                <span>Usta ve Hizmet Veren Kapısı</span>
               </>
             ) : (
               <>
@@ -314,7 +314,7 @@ export function CreateListingAuthGate({
             <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 px-3 py-1 text-xs font-semibold text-indigo-800 dark:text-indigo-300">
               Seçilen İlan Türü:{' '}
               <strong className="text-indigo-700 dark:text-indigo-200">
-                {categoryTitle || (isSeekIntent ? 'İş Arıyorum (Kariyer / CV Profili)' : 'Usta & Hizmet Profili')}
+                {categoryTitle || (isSeekIntent ? 'İş Arıyorum (Kariyer / CV Profili)' : 'Usta ve Hizmet Profili')}
               </strong>
             </span>
           </div>
@@ -359,7 +359,7 @@ export function CreateListingAuthGate({
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6366F1]" />
                 <div className="min-w-0">
                   <p className="font-semibold leading-snug text-[#0B1220] dark:text-foreground text-[13px]">
-                    İş Arayan & CV Profili
+                    İş Arayan ve CV Profili
                   </p>
                   <p className="mt-0.5 leading-relaxed text-[#64748B] text-xs">
                     Kariyer beklentilerinizi, yeteneklerinizi ve CV dosyanızı doğrudan ekleyin.
@@ -371,7 +371,7 @@ export function CreateListingAuthGate({
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6366F1]" />
                 <div className="min-w-0">
                   <p className="font-semibold leading-snug text-[#0B1220] dark:text-foreground text-[13px]">
-                    Dükkan & İşletme Devri
+                    Dükkan ve İşletme Devri
                   </p>
                   <p className="mt-0.5 leading-relaxed text-[#64748B] text-xs">
                     Kafe, restoran veya atölyenizi şahsi olarak devredin veya devralın.
@@ -383,7 +383,7 @@ export function CreateListingAuthGate({
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6366F1]" />
                 <div className="min-w-0">
                   <p className="font-semibold leading-snug text-[#0B1220] dark:text-foreground text-[13px]">
-                    Girişim Ortaklığı & Hizmet
+                    Girişim Ortaklığı ve Hizmet
                   </p>
                   <p className="mt-0.5 leading-relaxed text-[#64748B] text-xs">
                     Sermaye, eş-kurucu arayın veya uzmanlık/usta hizmetlerinizi sunun.
@@ -515,7 +515,7 @@ export function CreateListingAuthGate({
             )}
           >
             <Building2 className="w-3.5 h-3.5" />
-            <span>Kurumsal (İşveren & Franchise)</span>
+            <span>Kurumsal (İşveren ve Franchise)</span>
           </button>
         </div>
       </header>
@@ -571,7 +571,7 @@ export function CreateListingAuthGate({
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6366F1]" />
                   <div className="min-w-0">
                     <p className="font-semibold leading-snug text-[#0B1220] dark:text-foreground text-[13px]">
-                      Dükkan & İşletme Devri
+                      Dükkan ve İşletme Devri
                     </p>
                     <p className="mt-0.5 leading-relaxed text-[#64748B] text-xs">
                       Kafe, restoran veya atölyenizi şahsi olarak devredin.
@@ -595,7 +595,7 @@ export function CreateListingAuthGate({
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6366F1]" />
                   <div className="min-w-0">
                     <p className="font-semibold leading-snug text-[#0B1220] dark:text-foreground text-[13px]">
-                      Usta & Kariyer Profili
+                      Usta ve Kariyer Profili
                     </p>
                     <p className="mt-0.5 leading-relaxed text-[#64748B] text-xs">
                       Hizmet veren veya iş arayan profilinizi oluşturun.
@@ -673,7 +673,7 @@ export function CreateListingAuthGate({
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
                   <div className="min-w-0">
                     <p className="font-semibold leading-snug text-[#0B1220] dark:text-foreground text-[13px]">
-                      Franchise & Bayilik Verme
+                      Franchise ve Bayilik Verme
                     </p>
                     <p className="mt-0.5 leading-relaxed text-[#64748B] text-xs">
                       Yeni şubeler açın, bayilik şartı ve konseptinizi duyurun.
@@ -685,7 +685,7 @@ export function CreateListingAuthGate({
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
                   <div className="min-w-0">
                     <p className="font-semibold leading-snug text-[#0B1220] dark:text-foreground text-[13px]">
-                      Resmi İşe Alım & İstihdam
+                      Resmi İşe Alım ve İstihdam
                     </p>
                     <p className="mt-0.5 leading-relaxed text-[#64748B] text-xs">
                       Şirketiniz adına resmi kariyer ilanları yayınlayın.
@@ -697,7 +697,7 @@ export function CreateListingAuthGate({
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
                   <div className="min-w-0">
                     <p className="font-semibold leading-snug text-[#0B1220] dark:text-foreground text-[13px]">
-                      Şirket Hissesi & Şube Yönetimi
+                      Şirket Hissesi ve Şube Yönetimi
                     </p>
                     <p className="mt-0.5 leading-relaxed text-[#64748B] text-xs">
                       Kurumsal şirket devirleri ve vitrin yönetin.

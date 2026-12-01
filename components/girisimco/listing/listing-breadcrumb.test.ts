@@ -36,7 +36,7 @@ describe('listing breadcrumb category routes', () => {
     ).toBe('/franchise/buy');
     expect(
       resolveListingCategoryHref({
-        category: { id: 'digital-ai', label: 'Dijital & AI Çözümleri', accent: '#8B5CF6' },
+        category: { id: 'digital-ai', label: 'Dijital ve AI Çözümleri', accent: '#8B5CF6' },
       }),
     ).toBe('/dijital-ai');
   });

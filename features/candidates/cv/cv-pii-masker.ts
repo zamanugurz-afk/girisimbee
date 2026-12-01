@@ -33,21 +33,21 @@ export function maskCvPii(rawText: string): MaskedCvResult {
 
   let piiCount = 0;
 
-  // 1. Extract & Mask LinkedIn URLs first (before generic websites)
+  // 1. Extract ve Mask LinkedIn URLs first (before generic websites)
   let masked = rawText.replace(LINKEDIN_REGEX, (match) => {
     linkedInUrls.push(match.trim());
     piiCount++;
     return '[LINKEDIN]';
   });
 
-  // 2. Extract & Mask Emails
+  // 2. Extract ve Mask Emails
   masked = masked.replace(EMAIL_REGEX, (match) => {
     emails.push(match.trim());
     piiCount++;
     return '[EMAIL]';
   });
 
-  // 3. Extract & Mask Phone Numbers
+  // 3. Extract ve Mask Phone Numbers
   masked = masked.replace(PHONE_REGEX, (match) => {
     const cleaned = match.replace(/[\s().-]/g, '');
     if (cleaned.length >= 10 && cleaned.length <= 13) {
@@ -58,7 +58,7 @@ export function maskCvPii(rawText: string): MaskedCvResult {
     return match;
   });
 
-  // 4. Extract & Mask other websites/portfolios
+  // 4. Extract ve Mask other websites/portfolios
   masked = masked.replace(WEBSITE_REGEX, (match) => {
     if (match === '[LINKEDIN]' || match === '[EMAIL]' || match === '[PHONE]') {
       return match;

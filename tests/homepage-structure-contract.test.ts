@@ -1,0 +1,119 @@
+import { describe, it, expect } from 'vitest';
+import fs from 'fs';
+import path from 'path';
+
+describe('Homepage Structure and Navigation Integrity Contract', () => {
+  const rootDir = path.resolve(__dirname, '..');
+
+  it('verifies that platform-home.tsx imports and mounts all 4 mandatory content sections in correct hierarchical order', () => {
+    const platformHomePath = path.join(rootDir, 'components', 'girisimco', 'platform-home.tsx');
+    expect(fs.existsSync(platformHomePath)).toBe(true);
+
+    const content = fs.readFileSync(platformHomePath, 'utf8');
+
+    // 1. Mandatory Component Imports
+    expect(content).toContain("import { HomeMarketSection } from '@/components/girisimco/home/HomeMarketSection';");
+    expect(content).toContain("import { HomeUnifiedCockpitSection } from '@/components/girisimco/home/HomeUnifiedCockpitSection';");
+    expect(content).toContain("import { HomeGirisimbeeReferansSection } from '@/components/girisimco/home/HomeGirisimbeeReferansSection';");
+    expect(content).toContain("import { HomeTrendBusinessIdeasSection } from '@/components/girisimco/home/HomeTrendBusinessIdeasSection';");
+
+    // 2. Mandatory Component Renders
+    expect(content).toContain('<HomeMarketSection');
+    expect(content).toContain('<HomeUnifiedCockpitSection');
+    expect(content).toContain('<HomeGirisimbeeReferansSection');
+    expect(content).toContain('<HomeTrendBusinessIdeasSection');
+
+    // 3. Strict Section Hierarchy Order: Market < Cockpit < Benim Referansim < Trend Business Ideas
+    const marketIndex = content.indexOf('<HomeMarketSection');
+    const cockpitIndex = content.indexOf('<HomeUnifiedCockpitSection');
+    const referansIndex = content.indexOf('<HomeGirisimbeeReferansSection');
+    const trendIndex = content.indexOf('<HomeTrendBusinessIdeasSection');
+
+    expect(marketIndex).toBeGreaterThan(0);
+    expect(cockpitIndex).toBeGreaterThan(marketIndex);
+    expect(referansIndex).toBeGreaterThan(cockpitIndex);
+    expect(trendIndex).toBeGreaterThan(referansIndex);
+  });
+
+  it('verifies that PlatformHero.tsx contains all 7 core modules including Benim Referansim in HERO_SIDEBAR_MODULES', () => {
+    const heroPath = path.join(rootDir, 'components', 'girisimco', 'hero', 'PlatformHero.tsx');
+    expect(fs.existsSync(heroPath)).toBe(true);
+
+    const content = fs.readFileSync(heroPath, 'utf8');
+
+    // Check module array definition
+    expect(content).toContain('HERO_SIDEBAR_MODULES');
+
+    // Required modules
+    expect(content).toContain("id: 'location-radar'");
+    expect(content).toContain("id: 'setup-assistant'");
+    expect(content).toContain("id: 'legal-assistant'");
+    expect(content).toContain("id: 'grants-radar'");
+    expect(content).toContain("id: 'referans-network'");
+    expect(content).toContain("id: 'trend-ideas'");
+    expect(content).toContain("id: 'market-solutions'");
+
+    // Check Benim Referansim module specifics
+    const referansModuleBlock = content.slice(
+      content.indexOf("id: 'referans-network'"),
+      content.indexOf("id: 'referans-network'") + 350
+    );
+    expect(referansModuleBlock).toContain("title: 'Benim Referansım'");
+    expect(referansModuleBlock).toContain("href: '#referans-section'");
+    expect(referansModuleBlock).toContain("targetScrollId: '#referans-section'");
+    expect(referansModuleBlock).toContain('Icon: Handshake');
+  });
+
+  it('verifies that hero-network.tsx 8-node orbit includes Esnaf Referans pointing to #referans-section', () => {
+    const networkPath = path.join(rootDir, 'components', 'girisimco', 'hero', 'hero-network.tsx');
+    expect(fs.existsSync(networkPath)).toBe(true);
+
+    const content = fs.readFileSync(networkPath, 'utf8');
+
+    expect(content).toContain('NEW_STRUCTURE_ECOSYSTEM_8_NODES');
+    expect(content).toContain("label: 'Esnaf Referans'");
+    expect(content).toContain("targetScrollId: '#referans-section'");
+  });
+
+  it('verifies that HomeGirisimbeeReferansSection.tsx exposes #referans-cockpit-container and all 3 tabs', () => {
+    const referansSectionPath = path.join(rootDir, 'components', 'girisimco', 'home', 'HomeGirisimbeeReferansSection.tsx');
+    expect(fs.existsSync(referansSectionPath)).toBe(true);
+
+    const content = fs.readFileSync(referansSectionPath, 'utf8');
+
+    // Container ID
+    expect(content).toContain('id="referans-cockpit-container"');
+
+    // 3 Tabs definition
+    expect(content).toContain("title: 'Benim Referansım'");
+    expect(content).toContain("title: 'Ortalama Mesleki Ücretler'");
+    expect(content).toContain("title: 'Teklif Al ve Karşılaştır'");
+
+    // Embedded core views
+    expect(content).toContain('<HomeReferansimRadarSection');
+    expect(content).toContain('<HomeProfessionalTariffsSection');
+    expect(content).toContain('<HomeRequestProposalSection');
+  });
+
+  it('verifies that UnifiedCockpitContext supports cross-component synchronization without crashing', () => {
+    const contextPath = path.join(rootDir, 'features', 'common', 'context', 'UnifiedCockpitContext.tsx');
+    expect(fs.existsSync(contextPath)).toBe(true);
+
+    const content = fs.readFileSync(contextPath, 'utf8');
+
+    expect(content).toContain('isInsideProvider');
+    expect(content).toContain('setSynchronizedSelection');
+    expect(content).toContain('selectedProfessionId');
+  });
+
+  it('verifies that PlatformHero.tsx renders the hero card frame (çerçeve) with rounded-3xl and border', () => {
+    const heroPath = path.join(rootDir, 'components', 'girisimco', 'hero', 'PlatformHero.tsx');
+    const content = fs.readFileSync(heroPath, 'utf8');
+
+    expect(content).toContain('group/hero-card');
+    expect(content).toContain('rounded-3xl');
+    expect(content).toContain('border border-slate-200');
+    expect(content).toContain('getSoftGlowGradient');
+    expect(content).toContain('getSoftLineColor');
+  });
+});

@@ -53,7 +53,7 @@ export function resolveEnumOption(
   const caseMatch = options.find((opt) => opt.toLocaleLowerCase('tr-TR') === lowerVal);
   if (caseMatch) return caseMatch;
 
-  // 3. Fully normalized match (diacritics & spacing agnostic)
+  // 3. Fully normalized match (diacritics ve spacing agnostic)
   const normVal = normalizeEnumTr(rawStr);
   const normMatch = options.find((opt) => normalizeEnumTr(opt) === normVal);
   if (normMatch) return normMatch;

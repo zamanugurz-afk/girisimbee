@@ -23,7 +23,7 @@ export const INTENTS: import('@/features/categories/types/category.types').Categ
         title: 'Son Yatırımcılar',
         items: [
           { id: 'fi-1', type: 'person', title: 'Elif Kaya', subtitle: 'Melek Yatırımcı', detail: '500K–2M TL arası', location: 'İstanbul', tag: 'SaaS', timeAgo: '12 dk', initials: 'EK' },
-          { id: 'fi-2', type: 'person', title: 'Marcus Chen', subtitle: 'VC Partner', detail: 'Seed & Series A', location: 'İstanbul', tag: 'Fintech', timeAgo: '28 dk', initials: 'MC' },
+          { id: 'fi-2', type: 'person', title: 'Marcus Chen', subtitle: 'VC Partner', detail: 'Seed ve Series A', location: 'İstanbul', tag: 'Fintech', timeAgo: '28 dk', initials: 'MC' },
           { id: 'fi-3', type: 'person', title: 'Deniz Arslan', subtitle: 'Angel Investor', detail: 'Erken aşama odaklı', location: 'Ankara', tag: 'HealthTech', timeAgo: '1 sa', initials: 'DA' },
           { id: 'fi-4', type: 'person', title: 'Selin Yıldız', subtitle: 'Family Office', detail: '1M–10M TL', location: 'İzmir', tag: 'E-ticaret', timeAgo: '2 sa', initials: 'SY' },
         ],
@@ -34,7 +34,7 @@ export const INTENTS: import('@/features/categories/types/category.types').Categ
         items: [
           { id: 'fi-5', type: 'person', title: 'Kerem Öztürk', subtitle: 'Serial Entrepreneur', detail: '12 yatırım · 3 exit', location: 'İstanbul', tag: 'Verified', initials: 'KÖ' },
           { id: 'fi-6', type: 'person', title: 'Ayşe Demir', subtitle: 'Growth Fund LP', detail: 'B2B SaaS uzmanı', location: 'İstanbul', tag: 'Featured', initials: 'AD' },
-          { id: 'fi-7', type: 'person', title: 'Can Vural', subtitle: 'Tech Angel', detail: 'AI & Deep Tech', location: 'Ankara', tag: 'Featured', initials: 'CV' },
+          { id: 'fi-7', type: 'person', title: 'Can Vural', subtitle: 'Tech Angel', detail: 'AI ve Deep Tech', location: 'Ankara', tag: 'Featured', initials: 'CV' },
         ],
       },
       {
@@ -181,7 +181,7 @@ export const INTENTS: import('@/features/categories/types/category.types').Categ
         items: [
           { id: 'fp-1', type: 'person', title: 'Tolga Aktaş', subtitle: 'CTO Adayı', detail: 'Full-stack · %15–20 equity', location: 'İstanbul', tag: 'Teknik', timeAgo: '1 sa', initials: 'TA' },
           { id: 'fp-2', type: 'person', title: 'Yiğit Polat', subtitle: 'AI/ML Lead', detail: 'PhD · Deep Tech', location: 'Ankara', tag: 'AI', timeAgo: '3 sa', initials: 'YP' },
-          { id: 'fp-3', type: 'person', title: 'Arda Kılıç', subtitle: 'Mobile Architect', detail: 'iOS & Android · 8 yıl', location: 'Uzaktan', tag: 'Mobile', timeAgo: '5 sa', initials: 'AK' },
+          { id: 'fp-3', type: 'person', title: 'Arda Kılıç', subtitle: 'Mobile Architect', detail: 'iOS ve Android · 8 yıl', location: 'Uzaktan', tag: 'Mobile', timeAgo: '5 sa', initials: 'AK' },
         ],
       },
       {
@@ -221,7 +221,7 @@ export const INTENTS: import('@/features/categories/types/category.types').Categ
   },
   {
     id: 'digital-ai',
-    label: 'Dijital & AI Çözümleri',
+    label: 'Dijital ve AI Çözümleri',
     shortLabel: 'AI',
     description: 'Yetenek kartlarıyla yazılım, otomasyon ve yapay zeka çözümlerini inceleyin.',
     accent: '#8B5CF6',
@@ -235,7 +235,7 @@ export const INTENTS: import('@/features/categories/types/category.types').Categ
             id: 'ai-1',
             type: 'startup',
             title: 'Kobi Satışları İçin AI Chatbot',
-            subtitle: 'Chatbot & müşteri desteği',
+            subtitle: 'Chatbot ve müşteri desteği',
             detail: 'Abonelik (SaaS)',
             location: 'Uzaktan',
             tag: 'AI',
@@ -246,7 +246,7 @@ export const INTENTS: import('@/features/categories/types/category.types').Categ
             id: 'ai-2',
             type: 'startup',
             title: 'Operasyon Otomasyonu Paketi',
-            subtitle: 'Otomasyon & RPA',
+            subtitle: 'Otomasyon ve RPA',
             detail: 'Proje bazlı',
             location: 'İstanbul',
             tag: 'KOBİ',
@@ -257,7 +257,7 @@ export const INTENTS: import('@/features/categories/types/category.types').Categ
             id: 'ai-3',
             type: 'startup',
             title: 'Veri Analitiği Paneli',
-            subtitle: 'Veri analitiği & BI',
+            subtitle: 'Veri analitiği ve BI',
             detail: 'Kurulum + bakım',
             location: 'Ankara',
             tag: 'Kurumsal',

@@ -278,12 +278,12 @@ export function CareerProfileForm({
       : [],
   );
 
-  // Preferred Roles & Sectors (Multi-select)
+  // Preferred Roles ve Sectors (Multi-select)
   const [selectedRoles, setSelectedRoles] = useState<string[]>(initialRoles);
   const [roleInput, setRoleInput] = useState('');
   const [selectedSectors, setSelectedSectors] = useState<string[]>(initialSectors);
 
-  // Skills & Tools
+  // Skills ve Tools
   const [selectedProfSkills, setSelectedProfSkills] = useState<string[]>(initialProfSkills);
   const [profSkillInput, setProfSkillInput] = useState('');
   const [selectedTechSkills, setSelectedTechSkills] = useState<string[]>(initialTechSkills);
@@ -291,7 +291,7 @@ export function CareerProfileForm({
   const [selectedTools, setSelectedTools] = useState<string[]>(initialTools);
   const [toolInput, setToolInput] = useState('');
 
-  // Education & Languages & Certificates
+  // Education ve Languages ve Certificates
   const [educationLevel, setEducationLevel] = useState(record.values.educationLevel || '');
   const [educationField, setEducationField] = useState(record.values.educationField || '');
   const [educationHistory, setEducationHistory] = useState<Array<{ level?: string; field?: string; school?: string; graduationYear?: number | null }>>(
@@ -302,7 +302,7 @@ export function CareerProfileForm({
   const [certificates, setCertificates] = useState(record.values.certificates || '');
   const [languages, setLanguages] = useState(record.values.languages || '');
 
-  // Preferences & Salary
+  // Preferences ve Salary
   const [preferredDistrict, setPreferredDistrict] = useState(record.values.preferredDistrict || '');
   const [availability, setAvailability] = useState(record.values.availability || '');
   const [salaryMin, setSalaryMin] = useState<number | undefined>(record.values.salaryMin || undefined);
@@ -318,7 +318,7 @@ export function CareerProfileForm({
   const [capitalContribution, setCapitalContribution] = useState(record.values.capitalContribution || '');
   const [equityOffered, setEquityOffered] = useState(record.values.equityOffered || '');
 
-  // CV Attachment & Pre-Upload Step States
+  // CV Attachment ve Pre-Upload Step States
   const [cvFileName, setCvFileName] = useState(record.values.cvFileName || '');
   const [cvDocumentId, setCvDocumentId] = useState(record.values.cvDocumentId || '');
   const [cvUploadedAt, setCvUploadedAt] = useState(record.values.cvUploadedAt || '');
@@ -1126,7 +1126,7 @@ export function CareerProfileForm({
               {/* Step 2: Kariyer Deneyimi (İş Geçmişi - Şirket adı olmadan) */}
               <FormSection
                 stepNumber={2}
-                title="Kariyer Deneyimi & İş Geçmişi"
+                title="Kariyer Deneyimi ve İş Geçmişi"
                 icon={History}
                 description="Geçmiş deneyimlerinizi sektör, pozisyon, tarih ve başarılarınızla ekleyin. Şirket ismi girilmez, gizliliğiniz korunur."
                 badge={cvFilledKeys.has('experiences') ? "CV'den aktarıldı" : undefined}
@@ -1144,7 +1144,7 @@ export function CareerProfileForm({
               {/* Step 3: Uzmanlık, Yetkinlikler & Araçlar */}
               <FormSection
                 stepNumber={3}
-                title="Uzmanlık Alanları, Yetkinlikler & Araçlar"
+                title="Uzmanlık Alanları, Yetkinlikler ve Araçlar"
                 icon={Sparkles}
                 description="Sektör ve pozisyonunuza göre önerilen teknik ve mesleki yetkinlikleri tek tıkla seçin veya kendiniz ekleyin."
               >
@@ -1171,7 +1171,7 @@ export function CareerProfileForm({
                 {/* Professional Skills */}
                 <div className="mt-5 pt-5 border-t border-border/50">
                   <Field
-                    label="Mesleki & Sektörel Yetkinlikler"
+                    label="Mesleki ve Sektörel Yetkinlikler"
                     hint="Liderlik, bütçe yönetimi, müzakere, kriz yönetimi"
                     badge={cvFilledKeys.has('professionalSkills') ? "CV'den aktarıldı" : undefined}
                   >
@@ -1193,7 +1193,7 @@ export function CareerProfileForm({
                 {/* Tools & Softwares */}
                 <div className="mt-5 pt-5 border-t border-border/50">
                   <Field
-                    label="Kullanılan Araçlar & Yazılımlar"
+                    label="Kullanılan Araçlar ve Yazılımlar"
                     hint="Popüler araçlardan tek tıkla seçin veya kendiniz ekleyin"
                     badge={cvFilledKeys.has('tools') ? "CV'den aktarıldı" : undefined}
                   >
@@ -1215,7 +1215,7 @@ export function CareerProfileForm({
               {/* Step 4: Eğitim, Sertifikalar & Diller */}
               <FormSection
                 stepNumber={4}
-                title="Eğitim, Sertifikalar & Yabancı Diller"
+                title="Eğitim, Sertifikalar ve Yabancı Diller"
                 icon={GraduationCap}
                 description="Mezuniyet dereceniz, bitirdiğiniz bölüm, yabancı dilleriniz ve sertifikalarınız."
               >
@@ -1303,7 +1303,7 @@ export function CareerProfileForm({
               {/* Step 5: Kariyer Tercihleri & Hedefler */}
               <FormSection
                 stepNumber={5}
-                title="Kariyer Tercihleri & Hedef Pozisyonlar"
+                title="Kariyer Tercihleri ve Hedef Pozisyonlar"
                 icon={Target}
                 description="Açık olduğunuz diğer pozisyonlar, ilgilendiğiniz sektörler ve çalışma koşulları."
               >
@@ -1401,7 +1401,7 @@ export function CareerProfileForm({
               {/* Step 6: Kariyer Özeti (AI Destekli) */}
               <FormSection
                 stepNumber={6}
-                title="Kariyer Özeti & Hakkımda"
+                title="Kariyer Özeti ve Hakkımda"
                 icon={FileText}
                 description="Profilinizin ve eşleşmelerinizin en üstünde yer alacak profesyonel özetiniz."
                 badge={cvFilledKeys.has('candidateTraits') || cvFilledKeys.has('summary') ? "CV'den aktarıldı" : undefined}
@@ -1455,7 +1455,7 @@ export function CareerProfileForm({
               {/* Step 1: Firma Bilgisi */}
               <FormSection
                 stepNumber={1}
-                title="Firma & Şirket Bilgileri"
+                title="Firma ve Şirket Bilgileri"
                 icon={Building2}
                 description="İlan kartlarında açıkça gösterilecek ve adayların güvenini artıracak şirket bilgileri."
               >
@@ -1524,7 +1524,7 @@ export function CareerProfileForm({
               {/* Step 2: Pozisyon & Şartlar */}
               <FormSection
                 stepNumber={2}
-                title="Açık Pozisyon & Temel Koşullar"
+                title="Açık Pozisyon ve Temel Koşullar"
                 icon={Briefcase}
                 description="Aranan açık pozisyon, deneyim seviyesi ve çalışma şartları."
               >
@@ -1594,7 +1594,7 @@ export function CareerProfileForm({
               {/* Step 3: Sorumluluklar & Başarı */}
               <FormSection
                 stepNumber={3}
-                title="İş Tanımı & Başarı Beklentisi"
+                title="İş Tanımı ve Başarı Beklentisi"
                 icon={Award}
                 description="Pozisyondan beklenen sorumluluklar ve başarı ölçütleri."
               >
@@ -1626,7 +1626,7 @@ export function CareerProfileForm({
                 </div>
 
                 <div className="mt-4 pt-4 border-t border-border/50">
-                  <Field label="Başarı Beklentisi & Hedefler" hint="İlk 3-6 ayda beklenen çıktılar">
+                  <Field label="Başarı Beklentisi ve Hedefler" hint="İlk 3-6 ayda beklenen çıktılar">
                     <textarea
                       value={requiredAchievements}
                       onChange={(e) => setRequiredAchievements(e.target.value)}
@@ -1640,7 +1640,7 @@ export function CareerProfileForm({
               {/* Step 4: Aranan Yetkinlikler */}
               <FormSection
                 stepNumber={4}
-                title="Aranan Yetkinlikler & Araçlar"
+                title="Aranan Yetkinlikler ve Araçlar"
                 icon={Sparkles}
                 description="Adayda aranan teknik araçlar ve profesyonel yetkinlikler."
               >
@@ -1674,7 +1674,7 @@ export function CareerProfileForm({
               {/* Step 5: Eğitim, Dil & Bütçe */}
               <FormSection
                 stepNumber={5}
-                title="Eğitim, Dil & Maaş Bütçesi"
+                title="Eğitim, Dil ve Maaş Bütçesi"
                 icon={DollarSign}
                 description="Pozisyon bütçesi ve adaydan beklenen eğitim/dil kriterleri."
               >
@@ -1806,7 +1806,7 @@ export function CareerProfileForm({
               {/* Step 2: Girişim Aşaması & İş Modeli */}
               <FormSection
                 stepNumber={2}
-                title="Girişim Aşaması & İş Modeli"
+                title="Girişim Aşaması ve İş Modeli"
                 icon={Rocket}
                 description="Girişimin mevcut gelişim aşaması ve gelir modeli."
               >
@@ -1846,7 +1846,7 @@ export function CareerProfileForm({
               {/* Step 3: Aranan / Sunulan Katkı & Yetkinlikler */}
               <FormSection
                 stepNumber={3}
-                title="Katkı Alanları & Aranan Uzmanlık"
+                title="Katkı Alanları ve Aranan Uzmanlık"
                 icon={Sparkles}
                 description="Ortaktan beklenen veya girişime sunulan uzmanlık ve katkı alanları."
               >
@@ -1861,7 +1861,7 @@ export function CareerProfileForm({
                 </Field>
 
                 <div className="mt-4 pt-4 border-t border-border/50">
-                  <Field label="Aranan Teknik & Özel Yetkinlikler">
+                  <Field label="Aranan Teknik ve Özel Yetkinlikler">
                     <SetMatchingPicker
                       domain="technical-skills"
                       domainContext={{ sector: primarySector }}
@@ -1878,7 +1878,7 @@ export function CareerProfileForm({
               {/* Step 4: Sermaye & Hisse Yapısı */}
               <FormSection
                 stepNumber={4}
-                title="Sermaye & Ortaklık / Hisse Yapısı"
+                title="Sermaye ve Ortaklık / Hisse Yapısı"
                 icon={PieChart}
                 description="Sermaye katkısı ve önerilen hisse paylaşımı."
               >
@@ -1936,13 +1936,13 @@ export function CareerProfileForm({
               {/* Step 5: Girişim Özeti (AI Destekli) */}
               <FormSection
                 stepNumber={5}
-                title="Girişim Vizyonu & Proje Özeti"
+                title="Girişim Vizyonu ve Proje Özeti"
                 icon={FileText}
                 description="Girişiminizin çözdüğü problem, hedef pazar ve ortaktan beklentileriniz."
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-foreground/85">Proje Özeti & Vizyon</span>
+                    <span className="text-xs font-semibold text-foreground/85">Proje Özeti ve Vizyon</span>
                     <Button
                       type="button"
                       variant="outline"

@@ -3343,7 +3343,7 @@ ASELSAN - Kıdemli Sistem ve İş Analisti (2018 - 2024)
     expect(res.educationList).toHaveLength(1);
   });
 
-  it('Multilingual & Archetype #181: Avukat / Hukuk Danışmanı in Hukuk', () => {
+  it('Multilingual ve Archetype #181: Avukat / Hukuk Danışmanı in Hukuk', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3362,7 +3362,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('İngilizce');
   });
 
-  it('Multilingual & Archetype #182: Kardiyoloji Uzmanı / Doktor in Sağlık / Medikal', () => {
+  it('Multilingual ve Archetype #182: Kardiyoloji Uzmanı / Doktor in Sağlık / Medikal', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3381,7 +3381,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('Almanca');
   });
 
-  it('Multilingual & Archetype #183: Mimar / Şantiye Şefi in Mimarlık', () => {
+  it('Multilingual ve Archetype #183: Mimar / Şantiye Şefi in Mimarlık', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3400,7 +3400,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('İngilizce');
   });
 
-  it('Multilingual & Archetype #184: Pilot / Kaptan Pilot in Havacılık', () => {
+  it('Multilingual ve Archetype #184: Pilot / Kaptan Pilot in Havacılık', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3419,7 +3419,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('İngilizce');
   });
 
-  it('Multilingual & Archetype #185: Finansal Kontrolör / Denetçi in Finans / Bankacılık', () => {
+  it('Multilingual ve Archetype #185: Finansal Kontrolör / Denetçi in Finans / Bankacılık', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3438,7 +3438,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('Fransızca');
   });
 
-  it('Multilingual & Archetype #186: Avukat / Hukuk Danışmanı in Hukuk', () => {
+  it('Multilingual ve Archetype #186: Avukat / Hukuk Danışmanı in Hukuk', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3457,7 +3457,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('İngilizce');
   });
 
-  it('Multilingual & Archetype #187: Kardiyoloji Uzmanı / Doktor in Sağlık / Medikal', () => {
+  it('Multilingual ve Archetype #187: Kardiyoloji Uzmanı / Doktor in Sağlık / Medikal', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3476,7 +3476,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('Almanca');
   });
 
-  it('Multilingual & Archetype #188: Mimar / Şantiye Şefi in Mimarlık', () => {
+  it('Multilingual ve Archetype #188: Mimar / Şantiye Şefi in Mimarlık', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3495,7 +3495,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('İngilizce');
   });
 
-  it('Multilingual & Archetype #189: Pilot / Kaptan Pilot in Havacılık', () => {
+  it('Multilingual ve Archetype #189: Pilot / Kaptan Pilot in Havacılık', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3514,7 +3514,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('İngilizce');
   });
 
-  it('Multilingual & Archetype #190: Finansal Kontrolör / Denetçi in Finans / Bankacılık', () => {
+  it('Multilingual ve Archetype #190: Finansal Kontrolör / Denetçi in Finans / Bankacılık', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3533,7 +3533,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('Fransızca');
   });
 
-  it('Multilingual & Archetype #191: Avukat / Hukuk Danışmanı in Hukuk', () => {
+  it('Multilingual ve Archetype #191: Avukat / Hukuk Danışmanı in Hukuk', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3552,7 +3552,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('İngilizce');
   });
 
-  it('Multilingual & Archetype #192: Kardiyoloji Uzmanı / Doktor in Sağlık / Medikal', () => {
+  it('Multilingual ve Archetype #192: Kardiyoloji Uzmanı / Doktor in Sağlık / Medikal', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3571,7 +3571,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('Almanca');
   });
 
-  it('Multilingual & Archetype #193: Mimar / Şantiye Şefi in Mimarlık', () => {
+  it('Multilingual ve Archetype #193: Mimar / Şantiye Şefi in Mimarlık', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3590,7 +3590,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('İngilizce');
   });
 
-  it('Multilingual & Archetype #194: Pilot / Kaptan Pilot in Havacılık', () => {
+  it('Multilingual ve Archetype #194: Pilot / Kaptan Pilot in Havacılık', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3609,7 +3609,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('İngilizce');
   });
 
-  it('Multilingual & Archetype #195: Finansal Kontrolör / Denetçi in Finans / Bankacılık', () => {
+  it('Multilingual ve Archetype #195: Finansal Kontrolör / Denetçi in Finans / Bankacılık', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3628,7 +3628,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('Fransızca');
   });
 
-  it('Multilingual & Archetype #196: Avukat / Hukuk Danışmanı in Hukuk', () => {
+  it('Multilingual ve Archetype #196: Avukat / Hukuk Danışmanı in Hukuk', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3647,7 +3647,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('İngilizce');
   });
 
-  it('Multilingual & Archetype #197: Kardiyoloji Uzmanı / Doktor in Sağlık / Medikal', () => {
+  it('Multilingual ve Archetype #197: Kardiyoloji Uzmanı / Doktor in Sağlık / Medikal', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3666,7 +3666,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('Almanca');
   });
 
-  it('Multilingual & Archetype #198: Mimar / Şantiye Şefi in Mimarlık', () => {
+  it('Multilingual ve Archetype #198: Mimar / Şantiye Şefi in Mimarlık', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3685,7 +3685,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('İngilizce');
   });
 
-  it('Multilingual & Archetype #199: Pilot / Kaptan Pilot in Havacılık', () => {
+  it('Multilingual ve Archetype #199: Pilot / Kaptan Pilot in Havacılık', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3704,7 +3704,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('İngilizce');
   });
 
-  it('Multilingual & Archetype #200: Finansal Kontrolör / Denetçi in Finans / Bankacılık', () => {
+  it('Multilingual ve Archetype #200: Finansal Kontrolör / Denetçi in Finans / Bankacılık', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3723,7 +3723,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('Fransızca');
   });
 
-  it('Multilingual & Archetype #201: Avukat / Hukuk Danışmanı in Hukuk', () => {
+  it('Multilingual ve Archetype #201: Avukat / Hukuk Danışmanı in Hukuk', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3742,7 +3742,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('İngilizce');
   });
 
-  it('Multilingual & Archetype #202: Kardiyoloji Uzmanı / Doktor in Sağlık / Medikal', () => {
+  it('Multilingual ve Archetype #202: Kardiyoloji Uzmanı / Doktor in Sağlık / Medikal', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3761,7 +3761,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('Almanca');
   });
 
-  it('Multilingual & Archetype #203: Mimar / Şantiye Şefi in Mimarlık', () => {
+  it('Multilingual ve Archetype #203: Mimar / Şantiye Şefi in Mimarlık', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3780,7 +3780,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('İngilizce');
   });
 
-  it('Multilingual & Archetype #204: Pilot / Kaptan Pilot in Havacılık', () => {
+  it('Multilingual ve Archetype #204: Pilot / Kaptan Pilot in Havacılık', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3799,7 +3799,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('İngilizce');
   });
 
-  it('Multilingual & Archetype #205: Finansal Kontrolör / Denetçi in Finans / Bankacılık', () => {
+  it('Multilingual ve Archetype #205: Finansal Kontrolör / Denetçi in Finans / Bankacılık', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3818,7 +3818,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('Fransızca');
   });
 
-  it('Multilingual & Archetype #206: Avukat / Hukuk Danışmanı in Hukuk', () => {
+  it('Multilingual ve Archetype #206: Avukat / Hukuk Danışmanı in Hukuk', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3837,7 +3837,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('İngilizce');
   });
 
-  it('Multilingual & Archetype #207: Kardiyoloji Uzmanı / Doktor in Sağlık / Medikal', () => {
+  it('Multilingual ve Archetype #207: Kardiyoloji Uzmanı / Doktor in Sağlık / Medikal', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3856,7 +3856,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('Almanca');
   });
 
-  it('Multilingual & Archetype #208: Mimar / Şantiye Şefi in Mimarlık', () => {
+  it('Multilingual ve Archetype #208: Mimar / Şantiye Şefi in Mimarlık', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3875,7 +3875,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('İngilizce');
   });
 
-  it('Multilingual & Archetype #209: Pilot / Kaptan Pilot in Havacılık', () => {
+  it('Multilingual ve Archetype #209: Pilot / Kaptan Pilot in Havacılık', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy
@@ -3894,7 +3894,7 @@ Sektörel projelerin yürütülmesi ve yönetimi.
     expect(res.languages).toContain('İngilizce');
   });
 
-  it('Multilingual & Archetype #210: Finansal Kontrolör / Denetçi in Finans / Bankacılık', () => {
+  it('Multilingual ve Archetype #210: Finansal Kontrolör / Denetçi in Finans / Bankacılık', () => {
     const cv = `
 Mehmet Özkan
 İstanbul / Kadıköy

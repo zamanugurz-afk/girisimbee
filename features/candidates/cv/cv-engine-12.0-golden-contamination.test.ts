@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { extractDeterministicCv } from './cv-deterministic-extractor';
 import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 
-describe('CV Extraction Engine 12.0 — Golden Contamination & Global Reference Isolation', () => {
+describe('CV Extraction Engine 12.0 — Golden Contamination ve Global Reference Isolation', () => {
   // Test distinct non-Uğur candidate profiles across various sectors and locations
   const testCandidates = [
     {

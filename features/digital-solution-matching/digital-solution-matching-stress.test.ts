@@ -31,16 +31,16 @@ class MemoryDigitalListingStore {
   }
 }
 
-describe('Girişimbee Digital & AI Matching Stress & Acceptance Test Suite', () => {
+describe('Girişimbee Digital ve AI Matching Stress ve Acceptance Test Suite', () => {
   const consumerUser = ids.user('test-usr-syn-digital-consumer-1');
   const providerUser = ids.user('test-usr-syn-digital-provider-1');
   const otherProviderUser = ids.user('test-usr-syn-digital-provider-2');
 
-  // Consumer Company (Restoran & Cafe KOBİ needing CRM & Otomasyon)
+  // Consumer Company (Restoran ve Cafe KOBİ needing CRM ve Otomasyon)
   const consumerCompany = createCompany({
     id: ids.company('test-cmp-syn-digital-restaurant'),
     ownerId: consumerUser,
-    name: 'Gurme Restoran & Cafe Zinciri',
+    name: 'Gurme Restoran ve Cafe Zinciri',
     city: 'İstanbul',
     industry: 'Gıda / Yeme İçme',
     employeeCount: '11-50',

@@ -18,11 +18,11 @@ import { toSafeCareerPreviewInput } from '@/features/career-profile/preview';
 import * as openAiModule from '@/lib/openai/career-openai';
 import type { CareerProfileFormValues } from '@/features/career-profile/types';
 
-describe('GİRİŞİMBEE — CV EXTRACTION 2.0 COMPREHENSIVE AUDIT & BENCHMARK SUITE', () => {
+describe('GİRİŞİMBEE — CV EXTRACTION 2.0 COMPREHENSIVE AUDIT ve BENCHMARK SUITE', () => {
   const ugurPdfPath = 'c:/Users/ugurz/Downloads/CV - UĞUR ZAMAN (4).pdf';
 
   // --------------------------------------------------------------------------
-  // 1. AI CALL COUNT & GATING VERIFICATION
+  // 1. AI CALL COUNT ve GATING VERIFICATION
   // --------------------------------------------------------------------------
   it('1. Verifies AI Call Counts strictly: 0 for structured, max 1 for unstructured, 0 for cache hit', async () => {
     cvAnalysisCache.clear();
@@ -156,11 +156,11 @@ YETKİNLİKLER: Yazılım Geliştirme, Problem Çözme
     expect(draft.formValues.educationField).toContain('Anadolu');
     expect(draft.formValues.educationHistory?.length).toBe(2);
 
-    // Skills & Tools
+    // Skills ve Tools
     expect(draft.categoriesFound.skills).toBeGreaterThanOrEqual(8);
     expect(draft.categoriesFound.tools).toBeGreaterThanOrEqual(0);
 
-    // Location & Summary
+    // Location ve Summary
     expect(draft.formValues.city).toBe('İstanbul');
     expect(draft.formValues.residenceCity).toBe('İstanbul');
     expect(draft.formValues.candidateTraits).toContain('19 yıllık');

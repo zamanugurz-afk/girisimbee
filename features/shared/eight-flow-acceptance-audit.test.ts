@@ -23,9 +23,9 @@ import type { PartnershipMatchProfile } from '@/features/partnership-matching/ty
 import type { FranchiseOpportunityProfile, FranchiseSeekerProfile } from '@/features/franchise-matching/types';
 import { ids } from '@/lib/domain/ids';
 
-describe('GİRİŞİMBEE – 8 İLAN AKIŞI GERÇEK KULLANICI ACCEPTANCE & E2E DENETİM TESTİ', () => {
+describe('GİRİŞİMBEE – 8 İLAN AKIŞI GERÇEK KULLANICI ACCEPTANCE ve E2E DENETİM TESTİ', () => {
   // =========================================================================
-  // 1. FORM -> PREVIEW -> DATABASE -> DETAIL DATA PARITY & ZERO DATA LOSS
+  // 1. FORM -> PREVIEW -> DATABASE -> DETAIL DATA PARITY ve ZERO DATA LOSS
   // =========================================================================
   describe('1. Form -> Preview -> Database Data Parity (Zero Data Loss across 8 Flows)', () => {
     it('Flow 1 (İş Arıyorum): Form -> Module Payload preserves all candidate fields', () => {
@@ -98,7 +98,7 @@ describe('GİRİŞİMBEE – 8 İLAN AKIŞI GERÇEK KULLANICI ACCEPTANCE & E2E D
       expect(payload.workType).toBe('full_time');
     });
 
-    it('Flow 3 (Ortak Arıyorum - Seeking): Form -> Module Payload preserves venture & equity data', () => {
+    it('Flow 3 (Ortak Arıyorum - Seeking): Form -> Module Payload preserves venture ve equity data', () => {
       const formInput = {
         core: {
           title: 'B2B SaaS Girişimi için Teknik Ortak (CTO) Aranıyor',
@@ -128,7 +128,7 @@ describe('GİRİŞİMBEE – 8 İLAN AKIŞI GERÇEK KULLANICI ACCEPTANCE & E2E D
     it('Flow 4 (Ortak Olmak İstiyorum - Joining): Form -> Module Payload preserves founder candidate profile', () => {
       const formInput = {
         core: {
-          title: 'Kıdemli Yazılım Mühendisi / AI & Full Stack Ortak Adayı',
+          title: 'Kıdemli Yazılım Mühendisi / AI ve Full Stack Ortak Adayı',
           shortDescription: '7 yıl full-stack ve AI tecrübesiyle büyüme aşamasındaki girişimlere ortak olmak istiyorum.',
           longDescription: 'Ölçeklenebilir SaaS mimarileri ve AI ajanları geliştirme deneyimi.',
           city: 'İstanbul',
@@ -148,11 +148,11 @@ describe('GİRİŞİMBEE – 8 İLAN AKIŞI GERÇEK KULLANICI ACCEPTANCE & E2E D
 
       const payload = listingFormValuesToModulePayload(CATEGORY_IDS.ortakBul, formInput);
       expect(payload).toBeDefined();
-      expect(payload.title).toBe('Kıdemli Yazılım Mühendisi / AI & Full Stack Ortak Adayı');
+      expect(payload.title).toBe('Kıdemli Yazılım Mühendisi / AI ve Full Stack Ortak Adayı');
       expect(payload.partnershipType).toBe('Teknik Kurucu Ortak (CTO)');
     });
 
-    it('Flow 5 (Franchise Veriyorum - Give): Form -> Module Payload preserves brand & terms', () => {
+    it('Flow 5 (Franchise Veriyorum - Give): Form -> Module Payload preserves brand ve terms', () => {
       const formInput = {
         core: {
           title: 'Artisan Coffee Nitelikli Kahve Franchise Fırsatı',
@@ -206,10 +206,10 @@ describe('GİRİŞİMBEE – 8 İLAN AKIŞI GERÇEK KULLANICI ACCEPTANCE & E2E D
       expect(formInput.core.title).toBe('Kadıköy Bölgesinde Nitelikli Kafe Franchise Yatırımı');
     });
 
-    it('Flow 7 & 8 (İşletme Devri): Generic Listing payload preserves operational & financial metrics', () => {
+    it('Flow 7 ve 8 (İşletme Devri): Generic Listing payload preserves operational ve financial metrics', () => {
       const sellFormInput = {
         core: {
-          title: 'Kadıköy Moda Faal Butik Kafe & Kahve Evi Devri',
+          title: 'Kadıköy Moda Faal Butik Kafe ve Kahve Evi Devri',
           shortDescription: 'Yüksek cirolu, hazır müşterili ve tam teçhizatlı butik kafe devren kiralık.',
           longDescription: 'Ruhsatı hazır, espresso makinesi, fırın, değirmen ve oturma alanı dahil anahtar teslim devir.',
           city: 'İstanbul',
@@ -223,8 +223,8 @@ describe('GİRİŞİMBEE – 8 İLAN AKIŞI GERÇEK KULLANICI ACCEPTANCE & E2E D
           monthlyRent: 75000,
           businessAge: 3,
           employeeCount: 4,
-          operationalStatus: 'Aktif Faaliyette (Cirolu & Müşterili)',
-          transferScope: ['Demirbaşlar & Ekipmanlar', 'İşletme Ruhsatı & İzinler', 'Mevcut Ürün Stoku'],
+          operationalStatus: 'Aktif Faaliyette (Cirolu ve Müşterili)',
+          transferScope: ['Demirbaşlar ve Ekipmanlar', 'İşletme Ruhsatı ve İzinler', 'Mevcut Ürün Stoku'],
         },
         tags: ['DevrenKafe', 'Kadıköy'],
         images: [],
@@ -233,14 +233,14 @@ describe('GİRİŞİMBEE – 8 İLAN AKIŞI GERÇEK KULLANICI ACCEPTANCE & E2E D
       expect(sellFormInput.customFields.businessName).toBe('Kadıköy Coffee House');
       expect(sellFormInput.customFields.transferPrice).toBe(2500000);
       expect(sellFormInput.customFields.monthlyRent).toBe(75000);
-      expect(sellFormInput.customFields.operationalStatus).toBe('Aktif Faaliyette (Cirolu & Müşterili)');
+      expect(sellFormInput.customFields.operationalStatus).toBe('Aktif Faaliyette (Cirolu ve Müşterili)');
     });
   });
 
   // =========================================================================
-  // 2. CONDITIONAL TAXONOMY PRUNING & DYNAMIC FORM FILTERING
+  // 2. CONDITIONAL TAXONOMY PRUNING ve DYNAMIC FORM FILTERING
   // =========================================================================
-  describe('2. Conditional Taxonomy & Automatic Option Pruning', () => {
+  describe('2. Conditional Taxonomy ve Automatic Option Pruning', () => {
     it('Filters sectors dynamically when business type is selected (e.g. Kafe -> Gıda / Restoran)', () => {
       const sectorsForCafe = getSectorsForBusinessTypes(['Kafe / Restoran / Yeme-İçme']);
       expect(sectorsForCafe).toContain('Gıda / Restoran');
@@ -390,7 +390,7 @@ describe('GİRİŞİMBEE – 8 İLAN AKIŞI GERÇEK KULLANICI ACCEPTANCE & E2E D
           district: 'Kadıköy',
           transferPrice: 2500000,
           monthlyRent: 75000,
-          operationalStatus: 'Aktif Faaliyette (Cirolu & Müşterili)',
+          operationalStatus: 'Aktif Faaliyette (Cirolu ve Müşterili)',
         },
       };
 
@@ -401,7 +401,7 @@ describe('GİRİŞİMBEE – 8 İLAN AKIŞI GERÇEK KULLANICI ACCEPTANCE & E2E D
         city: 'İstanbul',
         district: 'Kadıköy',
         operationalPreference: 'Kendisi İşletecek',
-        preferredStatus: 'Aktif Faaliyette (Cirolu & Müşterili)',
+        preferredStatus: 'Aktif Faaliyette (Cirolu ve Müşterili)',
       });
 
       const opp = extractBusinessTransferOpportunity(oppListing as Listing);
@@ -413,9 +413,9 @@ describe('GİRİŞİMBEE – 8 İLAN AKIŞI GERÇEK KULLANICI ACCEPTANCE & E2E D
   });
 
   // =========================================================================
-  // 4. CROSS-ECOSYSTEM ISOLATION & NEGATIVE MATCHING
+  // 4. CROSS-ECOSYSTEM ISOLATION ve NEGATIVE MATCHING
   // =========================================================================
-  describe('4. Negative Matching & Cross-Ecosystem Strict Isolation', () => {
+  describe('4. Negative Matching ve Cross-Ecosystem Strict Isolation', () => {
     it('Strict isolation between Career, Partnership, Franchise, and Business Transfer', () => {
       const careerEco = classifyListingEcosystem({ categoryId: CATEGORY_IDS.isBul });
       const partnershipEco = classifyListingEcosystem({ categoryId: CATEGORY_IDS.ortakBul });

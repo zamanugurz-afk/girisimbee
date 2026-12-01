@@ -43,6 +43,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { GC_PAGE_CONTAINER_CLASS } from './layout-scale.config';
 import {
   BUSINESS_SETUP_TEMPLATES,
   getBusinessTemplateById,
@@ -70,13 +71,13 @@ import { useUnifiedCockpit } from '@/features/common/context/UnifiedCockpitConte
 import { getRegulatoryBadgeText } from '@/features/common/config/market-version.config';
 
 const STEPS = [
-  { id: 1, label: 'Sektör & Meslek', sub: 'İşletme türü ve konumu', icon: Building2 },
-  { id: 2, label: 'Mekan & Kira', sub: 'm², 2x kira peşinatı & tadilat', icon: Store },
-  { id: 3, label: 'Demirbaş & Donanım', sub: 'Zorunlu ve konfor donanımları', icon: Wrench },
-  { id: 4, label: 'İlk Stok & Emtia', sub: 'Açılış mal ve ürün bütçesi', icon: PackageCheck },
-  { id: 5, label: 'Ekip & Ruhsat', sub: 'Bordro, harçlar & lisans', icon: FileText },
-  { id: 6, label: 'Fizibilite & Giderler', sub: 'İlk yatırım & sabit giderler', icon: Calculator },
-  { id: 7, label: 'Gelir & Ciro Modeli', sub: 'Ciro, net kar & amortisman', icon: TrendingUp },
+  { id: 1, label: 'Sektör ve Meslek', sub: 'İşletme türü ve konumu', icon: Building2 },
+  { id: 2, label: 'Mekan ve Kira', sub: 'm², 2x kira peşinatı ve tadilat', icon: Store },
+  { id: 3, label: 'Demirbaş ve Donanım', sub: 'Zorunlu ve konfor donanımları', icon: Wrench },
+  { id: 4, label: 'İlk Stok ve Emtia', sub: 'Açılış mal ve ürün bütçesi', icon: PackageCheck },
+  { id: 5, label: 'Ekip ve Ruhsat', sub: 'Bordro, harçlar ve lisans', icon: FileText },
+  { id: 6, label: 'Fizibilite ve Giderler', sub: 'İlk yatırım ve sabit giderler', icon: Calculator },
+  { id: 7, label: 'Gelir ve Ciro Modeli', sub: 'Ciro, net kar ve amortisman', icon: TrendingUp },
 ];
 
 export function HomeBusinessSetupAssistantSection() {
@@ -116,7 +117,7 @@ export function HomeBusinessSetupAssistantSection() {
     (SetupEquipment & { selected: boolean; qty: number })[]
   >([]);
 
-  // Akıllı Demirbaş Arama & Ekleme State
+  // Akıllı Demirbaş Arama ve Ekleme State
   const [isAddingCustomEq, setIsAddingCustomEq] = useState<boolean>(false);
   const [customEqName, setCustomEqName] = useState<string>('');
   const [customEqCost, setCustomEqCost] = useState<number | ''>('');
@@ -124,12 +125,12 @@ export function HomeBusinessSetupAssistantSection() {
   const [customEqUnit, setCustomEqUnit] = useState<string>('Adet');
   const [isSmartSuggestionsOpen, setIsSmartSuggestionsOpen] = useState<boolean>(false);
 
-  // 4. İlk Stok & Emtia State
+  // 4. İlk Stok ve Emtia State
   const [includeInventory, setIncludeInventory] = useState<boolean>(true);
   const [isCustomInventory, setIsCustomInventory] = useState<boolean>(false);
   const [customInventoryCost, setCustomInventoryCost] = useState<number | ''>('');
 
-  // 5. Ekip & Ruhsat & ERP State
+  // 5. Ekip ve Ruhsat ve ERP State
   const [staffList, setStaffList] = useState<SetupStaffRole[]>(activeTemplate.recommendedStaff);
   const [legalFeesList, setLegalFeesList] = useState<
     (SetupLegalFeeItem & { selected: boolean })[]
@@ -398,7 +399,7 @@ export function HomeBusinessSetupAssistantSection() {
   };
 
   return (
-    <section id="assistant-section" className="relative mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+    <section id="assistant-section" className={cn("relative mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}>
       
       {/* ========================================================================= */}
       {/* 2. ANA ASİSTAN KOKPİTİ (3 ENTEGRE SÜTUN - LOKASYON RADARI BÜTÜNLÜĞÜNDE)     */}
@@ -539,7 +540,7 @@ export function HomeBusinessSetupAssistantSection() {
               <div className="space-y-3.5">
                   {/* Kategori Filtre Hapları */}
                   <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] text-xs pb-2 border-b border-slate-100 dark:border-zinc-800">
-                    {['Tümü', 'Finans & Hizmet', 'Yeme - İçme', 'Kişisel Bakım & Sağlık', 'Perakende & Zanaat'].map(
+                    {['Tümü', 'Finans ve Hizmet', 'Yeme - İçme', 'Kişisel Bakım ve Sağlık', 'Perakende ve Zanaat'].map(
                       (grp) => (
                         <button
                           key={grp}
@@ -761,7 +762,7 @@ export function HomeBusinessSetupAssistantSection() {
                         onChange={(e) => setIncludeFitout(e.target.checked)}
                         className="rounded border-slate-300 text-amber-500 focus:ring-amber-500 w-4 h-4"
                       />
-                      <span>Tadilat & İç Mimari Dekorasyon Dahil Edilsin ({m2} m²)</span>
+                      <span>Tadilat ve İç Mimari Dekorasyon Dahil Edilsin ({m2} m²)</span>
                     </label>
 
                     <span className="text-xs font-extrabold text-slate-900 dark:text-zinc-100 shrink-0">
@@ -779,7 +780,7 @@ export function HomeBusinessSetupAssistantSection() {
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 block">
-                        Demirbaş & Ekipman Parkuru
+                        Demirbaş ve Ekipman Parkuru
                       </span>
                       <span className="text-[10.5px] text-muted-foreground">
                         {m2} m² alana göre yangın tüpü ve klima adetleri mevzuata uygun hesaplanmıştır.
@@ -1167,7 +1168,7 @@ export function HomeBusinessSetupAssistantSection() {
                     {/* Harçlar */}
                     <div className="space-y-2">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
-                        Resmi Ruhsat & İzin Harçları
+                        Resmi Ruhsat ve İzin Harçları
                       </span>
 
                       {legalFeesList.map((fee, idx) => (
@@ -1239,12 +1240,12 @@ export function HomeBusinessSetupAssistantSection() {
                     </h4>
 
                     <div className="flex justify-between py-1 border-b border-slate-100 dark:border-zinc-700">
-                      <span className="text-muted-foreground flex items-center gap-1.5"><Wrench className="w-3.5 h-3.5 text-amber-500" /> Demirbaş & Ekipmanlar:</span>
+                      <span className="text-muted-foreground flex items-center gap-1.5"><Wrench className="w-3.5 h-3.5 text-amber-500" /> Demirbaş ve Ekipmanlar:</span>
                       <span className="font-bold">{formatCurrency(calculationResult.equipmentTotal)}</span>
                     </div>
 
                     <div className="flex justify-between py-1 border-b border-slate-100 dark:border-zinc-700">
-                      <span className="text-muted-foreground flex items-center gap-1.5"><PackageCheck className="w-3.5 h-3.5 text-emerald-600" /> İlk Stok & Emtia:</span>
+                      <span className="text-muted-foreground flex items-center gap-1.5"><PackageCheck className="w-3.5 h-3.5 text-emerald-600" /> İlk Stok ve Emtia:</span>
                       <span className="font-bold text-emerald-600">{formatCurrency(calculationResult.initialInventoryTotal)}</span>
                     </div>
 
@@ -1259,12 +1260,12 @@ export function HomeBusinessSetupAssistantSection() {
                     </div>
 
                     <div className="flex justify-between py-1 border-b border-slate-100 dark:border-zinc-700">
-                      <span className="text-muted-foreground flex items-center gap-1.5"><Building2 className="w-3.5 h-3.5 text-indigo-500" /> Tadilat & Dekorasyon ({m2} m²):</span>
+                      <span className="text-muted-foreground flex items-center gap-1.5"><Building2 className="w-3.5 h-3.5 text-indigo-500" /> Tadilat ve Dekorasyon ({m2} m²):</span>
                       <span className="font-bold">{formatCurrency(calculationResult.fitoutTotal)}</span>
                     </div>
 
                     <div className="flex justify-between py-1 border-b border-slate-100 dark:border-zinc-700">
-                      <span className="text-muted-foreground flex items-center gap-1.5"><FileText className="w-3.5 h-3.5 text-rose-500" /> Resmi Ruhsat & Harçlar:</span>
+                      <span className="text-muted-foreground flex items-center gap-1.5"><FileText className="w-3.5 h-3.5 text-rose-500" /> Resmi Ruhsat ve Harçlar:</span>
                       <span className="font-bold">{formatCurrency(calculationResult.legalFeesTotal)}</span>
                     </div>
 
@@ -1518,7 +1519,7 @@ export function HomeBusinessSetupAssistantSection() {
                 <div className="flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
                   <span className="text-xs font-bold text-amber-900 dark:text-amber-300">
-                    AI Fizibilite & Bütçe Skoru
+                    AI Fizibilite ve Bütçe Skoru
                   </span>
                 </div>
 
@@ -1632,7 +1633,7 @@ export function HomeBusinessSetupAssistantSection() {
               >
                 <Link href="/market" title="Pazarda Ekipman ve Usta Bul">
                   <ShoppingBag className="w-3.5 h-3.5 text-amber-500" />
-                  <span>Pazarda Ekipman & Usta Bul</span>
+                  <span>Pazarda Ekipman ve Usta Bul</span>
                 </Link>
               </Button>
             </div>
@@ -1704,7 +1705,7 @@ export function HomeBusinessSetupAssistantSection() {
 
                 <div className="text-right text-xs">
                   <span className="font-extrabold text-amber-500 block text-sm">GİRİŞİMBEE</span>
-                  <span className="text-muted-foreground block">Akıllı Kurulum & Gelir Fizibilitesi</span>
+                  <span className="text-muted-foreground block">Akıllı Kurulum ve Gelir Fizibilitesi</span>
                   <span className="text-muted-foreground block">{new Date().toLocaleDateString('tr-TR')}</span>
                 </div>
               </div>
@@ -1780,7 +1781,7 @@ export function HomeBusinessSetupAssistantSection() {
               {/* Demirbaş ve Donanım Listesi */}
               <div className="space-y-2">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300">
-                  Demirbaş, Ekipman & Donanım Parkuru
+                  Demirbaş, Ekipman ve Donanım Parkuru
                 </h4>
                 <table className="w-full text-xs text-left border-collapse border border-slate-200 dark:border-zinc-700">
                   <thead>

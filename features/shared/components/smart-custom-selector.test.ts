@@ -7,8 +7,8 @@ import {
 } from '@/features/shared/services/set-matching.service';
 import { getAllTaxonomyCertificates, getAllTaxonomyPositions } from '@/features/candidates/taxonomy/career-taxonomy';
 
-describe('Global Form Standards & SmartCustomSelector Behavioral Suite', () => {
-  describe('1. Turkish Normalization & Search Engine', () => {
+describe('Global Form Standards ve SmartCustomSelector Behavioral Suite', () => {
+  describe('1. Turkish Normalization ve Search Engine', () => {
     it('normalizes Turkish characters correctly across lower/upper cases', () => {
       expect(normalizeTurkishSearch('ÇALIŞMA')).toBe('calisma');
       expect(normalizeTurkishSearch('şeker')).toBe('seker');
@@ -45,7 +45,7 @@ describe('Global Form Standards & SmartCustomSelector Behavioral Suite', () => {
     });
   });
 
-  describe('2. Multi-Select & Duplicate Prevention Flow', () => {
+  describe('2. Multi-Select ve Duplicate Prevention Flow', () => {
     it('prevents adding duplicate values to selected chips', () => {
       let selected: string[] = ['SEGEM'];
       const addValue = 'SEGEM';
@@ -66,7 +66,7 @@ describe('Global Form Standards & SmartCustomSelector Behavioral Suite', () => {
     });
   });
 
-  describe('3. Custom Value Formatting & Fallback', () => {
+  describe('3. Custom Value Formatting ve Fallback', () => {
     it('formats custom user inputs cleanly with Title Case', () => {
       expect(formatCanonicalCustomValue('özel yazılım mimarı sertifikası')).toBe(
         'Özel Yazılım Mimarı Sertifikası'

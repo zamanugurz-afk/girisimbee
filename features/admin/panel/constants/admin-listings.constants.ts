@@ -22,7 +22,7 @@ export const ADMIN_LISTING_CATEGORIES = [
   'İş',
   'Ortaklık',
   'Franchise İlanları',
-  'Dijital & AI Çözümleri',
+  'Dijital ve AI Çözümleri',
   'İşletme Devri',
   'İlan',
 ] as const;

@@ -2,27 +2,27 @@ import { JOB_SECTOR_OPTIONS } from '@/features/listings/config/listing-field-opt
 
 /** Canonical franchise and concept types for franchise givers / franchisors */
 export const CANONICAL_FRANCHISE_MODELS = [
-  'Kafe & Kahve Zinciri',
-  'Fast Food / Burger & Döner',
-  'Restoran & Lokanta',
-  'Çiğ Köfte & Sokak Lezzetleri',
-  'Tatlı / Dondurma / Fırın & Pastane',
-  'Market & Şarküteri & Büfe',
-  'Giyim / Ayakkabı & Aksesuar',
-  'Güzellik / Kuaför & Estetik Merkezi',
-  'Oto Ekspertiz / Servis & Yıkama',
-  'Eğitim Kurumu / Kurs & Kreş',
-  'Kargo / Kurye & Lojistik',
-  'Fitness & Spor Salonu',
-  'Eczane / Medikal & Sağlık',
-  'Emlak & Gayrimenkul Danışmanlığı',
-  'Hizmet / Temizlik & Danışmanlık',
+  'Kafe ve Kahve Zinciri',
+  'Fast Food / Burger ve Döner',
+  'Restoran ve Lokanta',
+  'Çiğ Köfte ve Sokak Lezzetleri',
+  'Tatlı / Dondurma / Fırın ve Pastane',
+  'Market ve Şarküteri ve Büfe',
+  'Giyim / Ayakkabı ve Aksesuar',
+  'Güzellik / Kuaför ve Estetik Merkezi',
+  'Oto Ekspertiz / Servis ve Yıkama',
+  'Eğitim Kurumu / Kurs ve Kreş',
+  'Kargo / Kurye ve Lojistik',
+  'Fitness ve Spor Salonu',
+  'Eczane / Medikal ve Sağlık',
+  'Emlak ve Gayrimenkul Danışmanlığı',
+  'Hizmet / Temizlik ve Danışmanlık',
   'Diğer',
 ] as const;
 
 export type CanonicalFranchiseModel = (typeof CANONICAL_FRANCHISE_MODELS)[number];
 
-/** Trademark registration status options in accordance with Turkish Patent & Trademark Agency (TürkPatent) */
+/** Trademark registration status options in accordance with Turkish Patent ve Trademark Agency (TürkPatent) */
 export const TRADEMARK_STATUS_OPTIONS = [
   'Tescilli (TürkPatent)',
   'Başvuru / İnceleme Aşamasında',
@@ -32,7 +32,7 @@ export const TRADEMARK_STATUS_OPTIONS = [
 
 export type TrademarkStatusOption = (typeof TRADEMARK_STATUS_OPTIONS)[number];
 
-/** Standard Franchise Agreement & FDD Disclosure Form options */
+/** Standard Franchise Agreement ve FDD Disclosure Form options */
 export const FRANCHISE_CONTRACT_OPTIONS = [
   'Hazır ve İmzaya Uygun',
   'Ön Görüşme Sonrası Paylaşılır',
@@ -41,7 +41,7 @@ export const FRANCHISE_CONTRACT_OPTIONS = [
 
 export type FranchiseContractOption = (typeof FRANCHISE_CONTRACT_OPTIONS)[number];
 
-/** Standard Operations Manual & Know-How transfer options */
+/** Standard Operations Manual ve Know-How transfer options */
 export const FRANCHISE_MANUAL_OPTIONS = [
   'Mevcut (Standart Operasyon Kılavuzu Var)',
   'Hazırlanıyor',
@@ -94,75 +94,75 @@ export type FranchiseRoyaltyOption = (typeof FRANCHISE_ROYALTY_OPTIONS)[number];
  * Mapping from each franchise model to strictly canonical sectors in JOB_SECTOR_OPTIONS.
  */
 export const FRANCHISE_MODEL_TO_SECTOR_MAP: Record<CanonicalFranchiseModel, readonly string[]> = {
-  'Kafe & Kahve Zinciri': [
+  'Kafe ve Kahve Zinciri': [
     'Gıda / Restoran',
     'Turizm / Otelcilik',
     'Organizasyon / Etkinlik',
   ],
-  'Fast Food / Burger & Döner': [
+  'Fast Food / Burger ve Döner': [
     'Gıda / Restoran',
     'Perakende / Mağaza',
   ],
-  'Restoran & Lokanta': [
+  'Restoran ve Lokanta': [
     'Gıda / Restoran',
     'Turizm / Otelcilik',
     'Organizasyon / Etkinlik',
   ],
-  'Çiğ Köfte & Sokak Lezzetleri': [
+  'Çiğ Köfte ve Sokak Lezzetleri': [
     'Gıda / Restoran',
     'Perakende / Mağaza',
   ],
-  'Tatlı / Dondurma / Fırın & Pastane': [
+  'Tatlı / Dondurma / Fırın ve Pastane': [
     'Gıda / Restoran',
     'Perakende / Mağaza',
     'Üretim / Sanayi',
   ],
-  'Market & Şarküteri & Büfe': [
+  'Market ve Şarküteri ve Büfe': [
     'Perakende / Mağaza',
     'Gıda / Restoran',
     'İthalat / İhracat',
   ],
-  'Giyim / Ayakkabı & Aksesuar': [
+  'Giyim / Ayakkabı ve Aksesuar': [
     'Tekstil / Hazır giyim',
     'Perakende / Mağaza',
     'İthalat / İhracat',
   ],
-  'Güzellik / Kuaför & Estetik Merkezi': [
+  'Güzellik / Kuaför ve Estetik Merkezi': [
     'Güzellik / Kişisel bakım',
     'Sağlık',
     'Hizmet / Danışmanlık / Ofis',
   ],
-  'Oto Ekspertiz / Servis & Yıkama': [
+  'Oto Ekspertiz / Servis ve Yıkama': [
     'Oto servis / Yetkili servis',
     'Otomotiv',
     'Mühendislik / Teknik',
   ],
-  'Eğitim Kurumu / Kurs & Kreş': [
+  'Eğitim Kurumu / Kurs ve Kreş': [
     'Eğitim',
     'Kreş / Çocuk bakımı',
     'Danışmanlık',
   ],
-  'Kargo / Kurye & Lojistik': [
+  'Kargo / Kurye ve Lojistik': [
     'Kargo / Kurye',
     'Lojistik / Depolama',
     'Ulaşım / Şoförlük',
   ],
-  'Fitness & Spor Salonu': [
+  'Fitness ve Spor Salonu': [
     'Spor / Fitness',
     'Sağlık',
     'Güzellik / Kişisel bakım',
   ],
-  'Eczane / Medikal & Sağlık': [
+  'Eczane / Medikal ve Sağlık': [
     'Sağlık',
     'Eczane / İlaç',
     'Veteriner / Pet',
   ],
-  'Emlak & Gayrimenkul Danışmanlığı': [
+  'Emlak ve Gayrimenkul Danışmanlığı': [
     'İnşaat / Gayrimenkul',
     'Danışmanlık',
     'Halkla ilişkiler',
   ],
-  'Hizmet / Temizlik & Danışmanlık': [
+  'Hizmet / Temizlik ve Danışmanlık': [
     'Temizlik / Tesis yönetimi',
     'Danışmanlık',
     'İdari işler / Ofis',
@@ -173,49 +173,49 @@ export const FRANCHISE_MODEL_TO_SECTOR_MAP: Record<CanonicalFranchiseModel, read
 
 /** Alias / legacy mapping for model strings */
 const FRANCHISE_MODEL_ALIASES: Record<string, CanonicalFranchiseModel> = {
-  kafe: 'Kafe & Kahve Zinciri',
-  kahve: 'Kafe & Kahve Zinciri',
-  'cafe & coffee': 'Kafe & Kahve Zinciri',
-  fastfood: 'Fast Food / Burger & Döner',
-  'fast food': 'Fast Food / Burger & Döner',
-  burger: 'Fast Food / Burger & Döner',
-  döner: 'Fast Food / Burger & Döner',
-  doner: 'Fast Food / Burger & Döner',
-  restoran: 'Restoran & Lokanta',
-  lokanta: 'Restoran & Lokanta',
-  'çiğ köfte': 'Çiğ Köfte & Sokak Lezzetleri',
-  cigkofte: 'Çiğ Köfte & Sokak Lezzetleri',
-  tatlı: 'Tatlı / Dondurma / Fırın & Pastane',
-  pastane: 'Tatlı / Dondurma / Fırın & Pastane',
-  fırın: 'Tatlı / Dondurma / Fırın & Pastane',
-  market: 'Market & Şarküteri & Büfe',
-  büfe: 'Market & Şarküteri & Büfe',
-  giyim: 'Giyim / Ayakkabı & Aksesuar',
-  tekstil: 'Giyim / Ayakkabı & Aksesuar',
-  mağaza: 'Giyim / Ayakkabı & Aksesuar',
-  güzellik: 'Güzellik / Kuaför & Estetik Merkezi',
-  kuaför: 'Güzellik / Kuaför & Estetik Merkezi',
-  kuafor: 'Güzellik / Kuaför & Estetik Merkezi',
-  estetik: 'Güzellik / Kuaför & Estetik Merkezi',
-  oto: 'Oto Ekspertiz / Servis & Yıkama',
-  ekspertiz: 'Oto Ekspertiz / Servis & Yıkama',
-  yıkama: 'Oto Ekspertiz / Servis & Yıkama',
-  eğitim: 'Eğitim Kurumu / Kurs & Kreş',
-  kurs: 'Eğitim Kurumu / Kurs & Kreş',
-  kreş: 'Eğitim Kurumu / Kurs & Kreş',
-  kargo: 'Kargo / Kurye & Lojistik',
-  kurye: 'Kargo / Kurye & Lojistik',
-  lojistik: 'Kargo / Kurye & Lojistik',
-  fitness: 'Fitness & Spor Salonu',
-  spor: 'Fitness & Spor Salonu',
-  gym: 'Fitness & Spor Salonu',
-  eczane: 'Eczane / Medikal & Sağlık',
-  sağlık: 'Eczane / Medikal & Sağlık',
-  medikal: 'Eczane / Medikal & Sağlık',
-  emlak: 'Emlak & Gayrimenkul Danışmanlığı',
-  gayrimenkul: 'Emlak & Gayrimenkul Danışmanlığı',
-  temizlik: 'Hizmet / Temizlik & Danışmanlık',
-  hizmet: 'Hizmet / Temizlik & Danışmanlık',
+  kafe: 'Kafe ve Kahve Zinciri',
+  kahve: 'Kafe ve Kahve Zinciri',
+  'cafe ve coffee': 'Kafe ve Kahve Zinciri',
+  fastfood: 'Fast Food / Burger ve Döner',
+  'fast food': 'Fast Food / Burger ve Döner',
+  burger: 'Fast Food / Burger ve Döner',
+  döner: 'Fast Food / Burger ve Döner',
+  doner: 'Fast Food / Burger ve Döner',
+  restoran: 'Restoran ve Lokanta',
+  lokanta: 'Restoran ve Lokanta',
+  'çiğ köfte': 'Çiğ Köfte ve Sokak Lezzetleri',
+  cigkofte: 'Çiğ Köfte ve Sokak Lezzetleri',
+  tatlı: 'Tatlı / Dondurma / Fırın ve Pastane',
+  pastane: 'Tatlı / Dondurma / Fırın ve Pastane',
+  fırın: 'Tatlı / Dondurma / Fırın ve Pastane',
+  market: 'Market ve Şarküteri ve Büfe',
+  büfe: 'Market ve Şarküteri ve Büfe',
+  giyim: 'Giyim / Ayakkabı ve Aksesuar',
+  tekstil: 'Giyim / Ayakkabı ve Aksesuar',
+  mağaza: 'Giyim / Ayakkabı ve Aksesuar',
+  güzellik: 'Güzellik / Kuaför ve Estetik Merkezi',
+  kuaför: 'Güzellik / Kuaför ve Estetik Merkezi',
+  kuafor: 'Güzellik / Kuaför ve Estetik Merkezi',
+  estetik: 'Güzellik / Kuaför ve Estetik Merkezi',
+  oto: 'Oto Ekspertiz / Servis ve Yıkama',
+  ekspertiz: 'Oto Ekspertiz / Servis ve Yıkama',
+  yıkama: 'Oto Ekspertiz / Servis ve Yıkama',
+  eğitim: 'Eğitim Kurumu / Kurs ve Kreş',
+  kurs: 'Eğitim Kurumu / Kurs ve Kreş',
+  kreş: 'Eğitim Kurumu / Kurs ve Kreş',
+  kargo: 'Kargo / Kurye ve Lojistik',
+  kurye: 'Kargo / Kurye ve Lojistik',
+  lojistik: 'Kargo / Kurye ve Lojistik',
+  fitness: 'Fitness ve Spor Salonu',
+  spor: 'Fitness ve Spor Salonu',
+  gym: 'Fitness ve Spor Salonu',
+  eczane: 'Eczane / Medikal ve Sağlık',
+  sağlık: 'Eczane / Medikal ve Sağlık',
+  medikal: 'Eczane / Medikal ve Sağlık',
+  emlak: 'Emlak ve Gayrimenkul Danışmanlığı',
+  gayrimenkul: 'Emlak ve Gayrimenkul Danışmanlığı',
+  temizlik: 'Hizmet / Temizlik ve Danışmanlık',
+  hizmet: 'Hizmet / Temizlik ve Danışmanlık',
 };
 
 export function resolveCanonicalFranchiseModel(rawModel: string): CanonicalFranchiseModel | null {

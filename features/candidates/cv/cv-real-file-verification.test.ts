@@ -145,9 +145,9 @@ describe('Real CV Binary File Final Acceptance Test - CV - UĞUR ZAMAN (4).pdf',
   it('verifies Ravza Mudak CV extraction', () => {
     const ravzaText = `
 RAVZA MUDAK
-Uzman Sigorta Danışmanı & Operasyon Uzmanı
+Uzman Sigorta Danışmanı ve Operasyon Uzmanı
 Konum: Ümraniye / İstanbul Telefon: (531) 739 0862 E-Posta: ravzatuncc34@gmail.com
-PROFIL & ÖNYAZI
+PROFIL ve ÖNYAZI
 Operasyon süreçleri, asistans hizmetleri ve sigortacılık alanında 5-6 yıllık
 kurumsal tecrübeye sahibim. Sağlık, Kasko, Trafik, Konut ve Ferdi Kaza
 sigortaları branşlarında derin uzmanlığa sahip olup; CRM, Office programları ve
@@ -189,13 +189,13 @@ T.C. Uyruk: Evet
 Doğum Yeri: İstanbul
 Doğum T.: 21.12.2000
 Medeni Hal: Evli
-PROGRAM & YETKINLIKLER
+PROGRAM ve YETKINLIKLER
 CRM Sistemleri İleri Düzey
 MS Office Programları İleri Düzey
 SPSS Analiz İleri Düzey
 MS Windows İleri Düzey
 SAP - ERP Temel/Orta
-SERTIFIKA & BELGELER
+SERTIFIKA ve BELGELER
 SEGEM Lisans Belgesi
 TSB - 2023
 Mesleki Ruhsat
@@ -250,21 +250,21 @@ Lingo City Dil Okulu / Kadıköy 2016
   it('verifies Dorukhan Şengel CV extraction', () => {
     const dorukhanText = `
 DORUKHAN ŞENGEL
-Ekonomi & Finans
+Ekonomi ve Finans
 Uzmanı
 İLETİŞİM
 Peker Mah. 5127/1 Sokak No: 5/1A Kat: 2 Karabağlar / İZMİR
 Sengeldorukhan@gmail.com
 05527132986
 YETKİNLİKLER
-Finansal Analiz & Raporlama
+Finansal Analiz ve Raporlama
 Finansal Okuryazarlık (Düzey 1-2-3)
-Bilanço & Gelir Tablosu Analizi
-Proje & Risk Yönetimi
+Bilanço ve Gelir Tablosu Analizi
+Proje ve Risk Yönetimi
 Stratejik Planlama
 Ürün Yönetimi (Product Owner)
-CRM & Müşteri İlişkileri
-Marka Yönetimi & İletişim
+CRM ve Müşteri İlişkileri
+Marka Yönetimi ve İletişim
 İngilizce: Başlangıç (Mesleki Terminoloji)
 KİŞİSEL BECERİLER
 Analitik Düşünme
@@ -276,7 +276,7 @@ HAKKIMDA
 Manisa Celal Bayar Üniversitesi Ekonomi ve Finans mezunu olarak yatırım operasyonları, müşteri ilişkileri ve portföy geliştirme alanlarında deneyim kazandım. Gedik Yatırım'da görev aldığım süre boyunca şube operasyonlarının yürütülmesi, yeni müşteri kazanımı, portföy büyütme çalışmaları ve yatırımcı ilişkileri süreçlerinde aktif rol aldım. Güçlü iletişim becerim, analitik düşünce yapım ve sonuç odaklı çalışma anlayışımla kurumuma değer katmayı hedefliyorum.
 İŞ DENEYİMİ
 Gedik Yatırım 03.10.2024 - 03.04.2025
-Manisa Yatırım Operasyonları & Portföy kazanımı
+Manisa Yatırım Operasyonları ve Portföy kazanımı
 Müşteri hesap açılışları, portföy devir işlemleri ve yatırımcı taleplerinin takibi gerçekleştirildi.
 Yeni müşteri kazanımı ve portföy geliştirme çalışmalarında aktif rol alındı.
 Saha faaliyetleri ve müşteri görüşmeleriyle yatırım ürünlerinin tanıtımına ve müşteri ilişkilerinin geliştirilmesine katkı sağlandı.

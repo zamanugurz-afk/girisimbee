@@ -123,7 +123,7 @@ export function extractTextFromDocx(buffer: Buffer): string {
 
 /**
  * Extracts plain text from PDF buffer using Mozilla pdf.js engine via PDFParse,
- * with fallback to deep binary stream & hex-string decompression.
+ * with fallback to deep binary stream ve hex-string decompression.
  */
 export async function extractTextFromPdf(buffer: Buffer): Promise<string> {
   // Strategy 1: PDFParse (pdf.js)
@@ -203,7 +203,7 @@ export async function extractTextFromPdf(buffer: Buffer): Promise<string> {
 }
 
 /**
- * Deterministic PDF stream & layout parser. Handles font CMaps, text matrix positioning,
+ * Deterministic PDF stream ve layout parser. Handles font CMaps, text matrix positioning,
  * character spacing, and Turkish characters with 0 external dependencies.
  */
 function parsePdfObjectsAndStreams(buffer: Buffer): string {
@@ -751,7 +751,7 @@ export async function extractCvText(
     text = decodeCp1254OrUtf8(fileBuffer).trim();
   }
 
-  // Universal Turkish text repair & normalization
+  // Universal Turkish text repair ve normalization
   text = repairTurkishEncodingAndMojibake(text);
 
   if (!text || text.trim().length < 30) {

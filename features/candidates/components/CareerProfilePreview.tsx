@@ -527,7 +527,7 @@ function parseJobSections(data: CareerCardInput): Array<{ title: string; subtitl
     duties: duties1.slice(0, 3),
   });
 
-  // 2. Kriterler & Yetkinlikler
+  // 2. Kriterler ve Yetkinlikler
   const duties2: string[] = [];
   const levelText = getExperienceLevelLabel(data.experienceLevel) || data.experienceLevel;
   if (levelText) {
@@ -554,14 +554,14 @@ function parseJobSections(data: CareerCardInput): Array<{ title: string; subtitl
     }
   }
   sections.push({
-    title: 'Aranan Kriterler & Yetkinlikler',
-    subtitle: levelText || 'Deneyim & Donanım',
+    title: 'Aranan Kriterler ve Yetkinlikler',
+    subtitle: levelText || 'Deneyim ve Donanım',
     tag: 'Kriterler',
     badge: 'Yetkinlik',
     duties: duties2.slice(0, 3),
   });
 
-  // 3. Çalışma Modeli & Sağlanan İmkanlar
+  // 3. Çalışma Modeli ve Sağlanan İmkanlar
   const duties3: string[] = [];
   if (data.workplacePreference) {
     duties3.push(`Çalışma ortamı: ${data.workplacePreference}`);
@@ -583,8 +583,8 @@ function parseJobSections(data: CareerCardInput): Array<{ title: string; subtitl
     );
   }
   sections.push({
-    title: 'Çalışma Modeli & İmkanlar',
-    subtitle: data.preferredCity || 'Lokasyon & Esneklik',
+    title: 'Çalışma Modeli ve İmkanlar',
+    subtitle: data.preferredCity || 'Lokasyon ve Esneklik',
     tag: 'Şartlar',
     badge: 'İmkanlar',
     duties: duties3.slice(0, 3),
@@ -1061,7 +1061,7 @@ export function CareerProfilePreview({
             <div className={cn("rounded-2xl border bg-white dark:bg-card space-y-2.5", isCompact ? "p-3 sm:p-3.5" : "p-4 sm:p-5", theme.cardBorder, theme.cardGlow)}>
               <div className={cn("flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider", theme.headerText)}>
                 <Award className="h-4 w-4" />
-                <span>{isHire ? 'ARANAN DİL & SERTİFİKA' : 'SERTİFİKA / DİL'}</span>
+                <span>{isHire ? 'ARANAN DİL ve SERTİFİKA' : 'SERTİFİKA / DİL'}</span>
               </div>
               <div className="space-y-2">
                 {certificates.map((cert, idx) => (
@@ -1326,7 +1326,7 @@ export function CareerProfilePreview({
                 {isHire ? (
                   <>
                     <Briefcase className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                    <span>ARANAN NİTELİKLER & GÖREV DAĞILIMI</span>
+                    <span>ARANAN NİTELİKLER ve GÖREV DAĞILIMI</span>
                   </>
                 ) : (
                   <>
@@ -1587,11 +1587,11 @@ export function CareerProfilePreview({
             >
               <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                 <Clock className={cn('h-3.5 w-3.5', isHire ? 'text-emerald-600' : 'text-blue-600')} />
-                <span>{isHire ? 'Sektör & Alan' : 'Başlama Durumu'}</span>
+                <span>{isHire ? 'Sektör ve Alan' : 'Başlama Durumu'}</span>
               </div>
               <p className="text-xs font-bold text-slate-900 dark:text-foreground truncate">
                 {isHire
-                  ? (data.primarySector || 'Bilişim & Teknoloji')
+                  ? (data.primarySector || 'Bilişim ve Teknoloji')
                   : (data.availability || 'Hemen Başlayabilir')}
               </p>
             </div>

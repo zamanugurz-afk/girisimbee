@@ -1,5 +1,5 @@
 /**
- * GİRİŞİMBEE — CV EXTRACTION ENGINE: EVIDENCE GRAPH & FIREWALL SYSTEM
+ * GİRİŞİMBEE — CV EXTRACTION ENGINE: EVIDENCE GRAPH ve FIREWALL SYSTEM
  * 
  * Provides an explicit provenance graph (DAG) where every extracted entity
  * (Candidate Name, Role, Sector, Experience, Education, Skills, Tools, Languages, References)
@@ -415,7 +415,7 @@ export function buildCvEvidenceGraph(input: {
     });
   }
 
-  // 6. Professional & Technical Skills Nodes
+  // 6. Professional ve Technical Skills Nodes
   if (rawExtraction.skills) {
     if (Array.isArray(rawExtraction.skills)) {
       rawExtraction.skills.forEach((s: string) => {

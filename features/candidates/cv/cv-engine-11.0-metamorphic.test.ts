@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { extractDeterministicCv } from './cv-deterministic-extractor';
 import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 
-describe('CV Extraction Engine 11.0 — Metamorphic & Invariant Robustness Suite', () => {
+describe('CV Extraction Engine 11.0 — Metamorphic ve Invariant Robustness Suite', () => {
   // Base canonical software engineer profile
   const baseCv = `
 Selim Çetin
@@ -91,7 +91,7 @@ Node.js, TypeScript, Go, PostgreSQL
   });
 
   // --------------------------------------------------------------------------
-  // 2. NEGATIVE METAMORPHIC TRANSFORMATIONS (Firewall & Anti-Contamination)
+  // 2. NEGATIVE METAMORPHIC TRANSFORMATIONS (Firewall ve Anti-Contamination)
   // --------------------------------------------------------------------------
   it('Negative Metamorphic 1: Adding "Kamu Yönetimi" degree NEVER changes primarySector to "Kamu"', () => {
     const contaminatedCv = baseCv + `

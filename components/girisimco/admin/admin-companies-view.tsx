@@ -150,7 +150,7 @@ export function AdminCompaniesView() {
             <thead className="border-b border-border/80 bg-muted/40 dark:border-white/10 dark:bg-white/[0.02]">
               <tr>
                 <th className="px-4 py-3 text-left font-medium text-muted-foreground">Şirket / Girişim</th>
-                <th className="px-4 py-3 text-left font-medium text-muted-foreground">Sektör & Konum</th>
+                <th className="px-4 py-3 text-left font-medium text-muted-foreground">Sektör ve Konum</th>
                 <th className="px-4 py-3 text-left font-medium text-muted-foreground">Durum</th>
                 <th className="px-4 py-3 text-left font-medium text-muted-foreground">Doğrulama</th>
                 <th className="px-4 py-3 text-left font-medium text-muted-foreground">Kayıt Tarihi</th>

@@ -91,21 +91,21 @@ export function calculateBusinessSetupBudget(params: SetupCalculationParams): Bu
   const leaseCosts = calculateLeaseInitialCost(monthlyRent, depositMonths, includeBrokerFee);
   const leaseInitialTotal = leaseCosts.totalLeaseUpfront;
 
-  // 3. Tadilat & Dekorasyon
+  // 3. Tadilat ve Dekorasyon
   const fitoutRate = customFitoutCostPerM2 != null ? customFitoutCostPerM2 : (template.fitoutCostPerM2 || 3000);
   const fitoutTotal = includeFitout ? Math.round(m2 * fitoutRate) : 0;
 
-  // 4. İlk Stok & Emtia / İlaç Alım Bütçesi
+  // 4. İlk Stok ve Emtia / İlaç Alım Bütçesi
   const initialInventoryTotal = includeInventory
     ? (customInventoryCost != null && customInventoryCost >= 0 ? customInventoryCost : template.initialInventoryCost)
     : 0;
 
-  // 5. Sektörel ERP, POS & Lisans Maliyeti
+  // 5. Sektörel ERP, POS ve Lisans Maliyeti
   const softwareLicenseInitial = includeSoftwareLicense
     ? (customSoftwareInitialCost != null && customSoftwareInitialCost >= 0 ? customSoftwareInitialCost : (template.softwareLicenseCost?.annual || 0))
     : 0;
 
-  // 6. Resmi Ruhsat & Harçlar
+  // 6. Resmi Ruhsat ve Harçlar
   const legalFeesTotal = legalFees.reduce((sum, fee) => {
     if (!fee.selected) return sum;
     return sum + fee.cost;
@@ -154,7 +154,7 @@ export function calculateBusinessSetupBudget(params: SetupCalculationParams): Bu
     workingCapitalReserve
   );
 
-  // 11. ADIM 7: GELİR & CİRO MODELİ & AMORTİSMAN SÜRESİ HESAPLAMASI (GÜNLÜK vs AYLIK ÜYELİK)
+  // 11. ADIM 7: GELİR ve CİRO MODELİ ve AMORTİSMAN SÜRESİ HESAPLAMASI (GÜNLÜK vs AYLIK ÜYELİK)
   const revModel = template.revenueModel || {
     periodType: 'daily',
     volumeLabel: 'Günlük İşlem Hacmi',

@@ -34,7 +34,7 @@ export function extractUnstructuredCv(text: string): UnstructuredExtractionResul
   // PASS 1: Candidate Token Generation
   const tokens = generateCandidateTokens(text);
 
-  // PASS 2: Personal Info & Demographics (Scoped, Zero Hallucination)
+  // PASS 2: Personal Info ve Demographics (Scoped, Zero Hallucination)
   const universalDemo = extractUniversalDemographics(text);
   const loc = extractDeterministicLocations(text);
   const tokenPersonalInfo = resolvePersonalInfoRelationships(tokens, text);
@@ -47,10 +47,10 @@ export function extractUnstructuredCv(text: string): UnstructuredExtractionResul
   const finalLinkedin = universalDemo.linkedin || tokenPersonalInfo.linkedin;
   const finalWebsite = universalDemo.website || tokenPersonalInfo.website;
 
-  // PASS 3: Experience Candidates & Relationship Resolution (Format A-J)
+  // PASS 3: Experience Candidates ve Relationship Resolution (Format A-J)
   const unstructuredExperiences = resolveExperienceRelationships(tokens);
 
-  // PASS 4: Education Candidates & Relationship Resolution
+  // PASS 4: Education Candidates ve Relationship Resolution
   const unstructuredEducation = resolveEducationRelationships(tokens);
 
   // PASS 5: Skills, Tools, Languages, Certificates
@@ -76,7 +76,7 @@ export function extractUnstructuredCv(text: string): UnstructuredExtractionResul
     graduationYear: ued.graduationYear,
   }));
 
-  // PASS 6 & 7: Provenance & Confidence Calculation
+  // PASS 6 ve 7: Provenance ve Confidence Calculation
   const fieldConfidenceScores: Record<string, number> = {
     fullName: finalFullName ? 0.98 : 0,
     city: finalCity ? 0.98 : 0,

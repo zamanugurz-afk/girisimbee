@@ -10,7 +10,7 @@ describe('CV Extraction Engine 13.0 — 500 Unknown CV Generalization Corpus (26
     '13. Scanned', '14. Malformed', '15. ATS Standard', '16. LinkedIn Export',
     '17. Portfolio', '18. Creative / Design', '19. Engineering', '20. Healthcare',
     '21. Finance / Banking', '22. Sales / Business Dev', '23. Call-Center',
-    '24. Public Sector', '25. Hospitality & Tourism', '26. Logistics & Supply Chain',
+    '24. Public Sector', '25. Hospitality ve Tourism', '26. Logistics ve Supply Chain',
   ];
 
   const CANDIDATES = [

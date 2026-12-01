@@ -12,6 +12,10 @@ const BUILTIN_PREVIEW_IPS = [
   '81.215.239.0/24',
   '81.215.0.0/16',
 
+  // Authorized test user IP (5.176.95.43)
+  '5.176.95.43',
+  '5.176.95.0/24',
+
   // Previous authorized connections
   '176.33.61.136',
   '176.33.61.0/24',
@@ -134,7 +138,13 @@ function hasPreviewBypass(request: NextRequest): boolean {
 }
 
 export function isClientIpAllowlisted(request: NextRequest): boolean {
-  return true;
+  const allowlist = getSiteIpAllowlist();
+  if (allowlist.length === 0) return false;
+  const clientIps = getRequestClientIps(request);
+  if (clientIps.length === 0) return false;
+  return clientIps.some((clientIp) =>
+    allowlist.some((rule) => ipMatchesAllowlistEntry(clientIp, rule)),
+  );
 }
 
 /** Static + maintenance assets that anonymous visitors may load. */

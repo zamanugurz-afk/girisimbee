@@ -91,7 +91,7 @@ export function DashboardSidebar() {
         <div className="space-y-1 pb-1">
           <h2 className="px-3 text-[10px] font-bold tracking-wider text-emerald-700 dark:text-emerald-400 uppercase flex items-center gap-1.5">
             <Building2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-            <span>ŞİRKET & İŞ YÖNETİMİ</span>
+            <span>ŞİRKET ve İŞ YÖNETİMİ</span>
           </h2>
           <div className="space-y-0.5">
             {currentCompany ? (

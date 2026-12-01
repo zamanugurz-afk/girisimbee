@@ -176,7 +176,7 @@ export function ExploreSuperVitrin({
   return (
     <section
       className={cn(
-        'relative mb-10 min-w-0 rounded-[2rem] p-4 sm:p-6 transition-all duration-500 border-2 bg-gradient-to-b from-amber-500/[0.04] via-amber-500/[0.015] to-transparent dark:from-amber-500/[0.08] dark:to-zinc-950/50 gc-super-vitrin-border-pulse',
+        'relative mb-10 min-w-0 overflow-hidden rounded-[2rem] p-4 sm:p-6 transition-all duration-500 border-2 bg-gradient-to-b from-amber-500/[0.04] via-amber-500/[0.015] to-transparent dark:from-amber-500/[0.08] dark:to-zinc-950/50 gc-super-vitrin-border-pulse',
         className,
       )}
       onMouseEnter={() => setIsPaused(true)}
@@ -260,20 +260,21 @@ export function ExploreSuperVitrin({
             >
               {/* ÜST GÖRSEL ALANI */}
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-zinc-800">
-                <Image
-                  src={displayImage}
-                  alt={item.title}
-                  fill
-                  className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
-                  unoptimized
-                />
-
-                {/* Karartma degrade */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+                <Link href={itemHref} prefetch={true} className="block h-full w-full">
+                  <Image
+                    src={displayImage}
+                    alt={item.title}
+                    fill
+                    className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
+                    unoptimized
+                  />
+                  {/* Karartma degrade */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+                </Link>
 
                 {/* SÜPER İLAN ROZETİ */}
-                <div className="absolute top-2.5 right-2.5 z-10">
+                <div className="absolute top-2.5 right-2.5 z-10 pointer-events-none">
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow-md">
                     <Zap className="h-3 w-3 fill-slate-950" />
                     <span>SÜPER İLAN</span>
@@ -290,7 +291,9 @@ export function ExploreSuperVitrin({
               <div className="flex flex-1 flex-col p-4">
                 <div className="min-w-0 flex-1">
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white line-clamp-1 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
-                    {item.title}
+                    <Link href={itemHref} prefetch={true} className="hover:underline">
+                      {item.title}
+                    </Link>
                   </h3>
 
                   <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400 line-clamp-1">
@@ -309,6 +312,7 @@ export function ExploreSuperVitrin({
                 {/* İNCELE BUTONU */}
                 <Link
                   href={itemHref}
+                  prefetch={true}
                   className="mt-3 flex h-9 w-full items-center justify-center rounded-xl border border-amber-400/80 bg-amber-50/50 hover:bg-amber-500 text-amber-900 hover:text-slate-950 dark:bg-amber-500/10 dark:hover:bg-amber-500 dark:text-amber-300 dark:hover:text-slate-950 text-xs font-bold transition-all duration-200 shadow-2xs"
                 >
                   <span>İncele</span>

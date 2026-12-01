@@ -63,7 +63,7 @@ export function calculateCvQualityScore(input: {
   // Location score: 100 if city found, 0 if missing
   const locScore = canonical.residenceCity ? 100 : 0;
 
-  // Role & Sector score: 100 if canonical resolved
+  // Role ve Sector score: 100 if canonical resolved
   const roleScore = canonical.primaryRole ? 100 : 0;
   const sectorScore = canonical.primarySector ? 100 : 0;
 

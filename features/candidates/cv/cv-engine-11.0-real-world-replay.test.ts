@@ -8,12 +8,12 @@ import { buildHydratedCustomFieldsFromCvDraft } from './cv-form-hydrator';
 import { segmentCvIntoDocumentZones } from './cv-document-zoning';
 import { scoreCandidateName, scoreCandidateRole, scoreCandidateSector } from './cv-candidate-scorer';
 
-describe('CV Extraction Engine 11.0 — Real-World Document Replay & Golden Standard Suite', () => {
+describe('CV Extraction Engine 11.0 — Real-World Document Replay ve Golden Standard Suite', () => {
   const dir = 'c:/Users/ugurz/Downloads/test_cvs';
   const ugurPdfPath = 'c:/Users/ugurz/Downloads/CV - UĞUR ZAMAN (4).pdf';
 
   // --------------------------------------------------------------------------
-  // 1. UĞUR ZAMAN GOLDEN REPLAY (Zero Contamination & Exact Canonical Grounding)
+  // 1. UĞUR ZAMAN GOLDEN REPLAY (Zero Contamination ve Exact Canonical Grounding)
   // --------------------------------------------------------------------------
   it('Golden Replay [1/3]: Real Uğur Zaman PDF Replay with Strict Section Zoning', async () => {
     if (!fs.existsSync(ugurPdfPath)) return;
@@ -25,11 +25,11 @@ describe('CV Extraction Engine 11.0 — Real-World Document Replay & Golden Stan
       mimeType: 'application/pdf',
     });
 
-    // 1. Identity & Name
+    // 1. Identity ve Name
     expect(draft.formValues.fullName).toBe('Uğur Zaman');
     expect(draft.formValues.fullName).not.toMatch(/Eğitim|Beceriler|Müdür|Uzman/i);
 
-    // 2. Primary Role & Sector
+    // 2. Primary Role ve Sector
     expect(draft.formValues.role).toBe('Çağrı Merkezi Operasyon Müdürü');
     expect(draft.formValues.desiredRole).toBe('Çağrı Merkezi Operasyon Müdürü');
     expect(draft.formValues.sector).toBe('Çağrı merkezi');

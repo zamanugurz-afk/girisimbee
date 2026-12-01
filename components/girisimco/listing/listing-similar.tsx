@@ -20,6 +20,7 @@ function SimilarCard({
   return (
     <Link
       href={listingHref(item.id)}
+      prefetch={true}
       className={cn(
         'group flex flex-col rounded-2xl border border-border/80 bg-card p-4 transition-all duration-200',
         'hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-md',

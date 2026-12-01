@@ -65,7 +65,7 @@ function hasKeyword(stemList: string[], keywordSet: Set<string>): boolean {
 }
 
 /**
- * Intelligently rank catalog options against free text with Turkish stemming & role seniority alignment.
+ * Intelligently rank catalog options against free text with Turkish stemming ve role seniority alignment.
  */
 export function matchTaxonomyOptions(
   text: string,
@@ -101,7 +101,7 @@ export function matchTaxonomyOptions(
         (token) => optionTokens.includes(token) && token.length >= 3,
       );
 
-      // Compute token & stem overlaps
+      // Compute token ve stem overlaps
       const stemOverlap = queryStems.filter((qs) =>
         optionStems.some((os) => os === qs || os.includes(qs) || qs.includes(os)),
       ).length;

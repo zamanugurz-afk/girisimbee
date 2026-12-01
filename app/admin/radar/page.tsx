@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { AdminRadarView } from '@/features/admin/panel/views/AdminRadarView';
 
 export const metadata = {
-  title: 'Girişim İş Radarı & Lokasyon — GirisimBee Admin',
+  title: 'Girişim İş Radarı ve Lokasyon — GirisimBee Admin',
 };
 
 export default function AdminRadarPage() {

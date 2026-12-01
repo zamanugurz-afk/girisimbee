@@ -3,7 +3,7 @@ import { CURATED_LISTING_TEMPLATES } from '@/features/listings/mock/curated-seed
 import { mockListingRepository } from '@/features/listings/repository/mock/listing.repository.mock';
 import { ensureMockListingsSeeded, resetMockListingSeed } from '@/features/listings/repository/mock/listing-seed';
 
-describe('Ustalar ve Hizmetler Marketplace Listings & User Perspective Flow', () => {
+describe('Ustalar ve Hizmetler Marketplace Listings ve User Perspective Flow', () => {
   beforeEach(async () => {
     resetMockListingSeed();
     await ensureMockListingsSeeded(mockListingRepository);

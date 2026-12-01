@@ -6,7 +6,7 @@ import { buildProfileDraftFromCanonicalResult } from './cv-profile-builder';
 describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite', () => {
   // 100 distinct real-world CV test cases across 30+ sectors and 15 layout styles
   const benchmarkCorpus = [
-    // Sector 1: Banking & Treasury (1-3)
+    // Sector 1: Banking ve Treasury (1-3)
     {
       id: 'BM_001',
       title: 'Banka Şube Müdürü',
@@ -38,7 +38,7 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       text: `Onur Çelik\nAnkara / Çankaya\nKredi Risk Analisti\n\nİŞ DENEYİMİ\nİş Bankası 2019 - 2023\nRisk Modelleme Uzmanı\n* Skorlama modelleri ve Basel standartları uyum analizleri.\n\nEĞİTİM\nODTÜ - İstatistik (Lisans) - 2018\n\nYETKİNLİKLER: Python, SQL, Risk Modelleme, SAS\nDİLLER: İngilizce`,
     },
 
-    // Sector 2: Insurance & Actuarial (4-6)
+    // Sector 2: Insurance ve Actuarial (4-6)
     {
       id: 'BM_004',
       title: 'Aktüerya ve Karşılıklar Yöneticisi',
@@ -70,7 +70,7 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       text: `Ebru Güler\nİzmir / Konak\nSigorta ve BES Danışmanı\n\nDENEYİM\nAgesa Hayat ve Emeklilik 2021 - 2024\nFinansal Güvence Danışmanı\n* Bireysel emeklilik ve hayat sigortası portföy oluşturma.\n\nEĞİTİM\nDokuz Eylül Üniversitesi - İktisat (Lisans) - 2020\n\nYETKİNLİKLER: Bireysel Emeklilik, Müşteri İletişimi, Portföy Yönetimi\nSERTİFİKALAR: SEGEM Belgesi`,
     },
 
-    // Sector 3: Corporate Finance, Audit & SMMM (7-9)
+    // Sector 3: Corporate Finance, Audit ve SMMM (7-9)
     {
       id: 'BM_007',
       title: 'Mali İşler Direktörü (CFO)',
@@ -79,7 +79,7 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       district: 'Şişli',
       sector: 'Finans / Bankacılık',
       roleRegex: /CFO|Mali İşler|Finans Müdürü/i,
-      text: `Kerem Savaş\nİstanbul / Şişli\nMali İşler Direktörü\n\nİŞ DENEYİMİ\nZorlu Holding 2016 - 2024\nCFO & Mali İşler Direktörü\n* Konsolide finansal raporlama, bütçe yönetimi ve denetim süreçleri.\n\nEĞİTİM\nBoğaziçi Üniversitesi - İşletme (Lisans) - 2010\n\nYETKİNLİKLER: IFRS, Konsolidasyon, Bütçe Yönetimi, SAP FICO\nDİLLER: İngilizce (İleri / C2)\nSERTİFİKALAR: SMMM, CFA`,
+      text: `Kerem Savaş\nİstanbul / Şişli\nMali İşler Direktörü\n\nİŞ DENEYİMİ\nZorlu Holding 2016 - 2024\nCFO ve Mali İşler Direktörü\n* Konsolide finansal raporlama, bütçe yönetimi ve denetim süreçleri.\n\nEĞİTİM\nBoğaziçi Üniversitesi - İşletme (Lisans) - 2010\n\nYETKİNLİKLER: IFRS, Konsolidasyon, Bütçe Yönetimi, SAP FICO\nDİLLER: İngilizce (İleri / C2)\nSERTİFİKALAR: SMMM, CFA`,
     },
     {
       id: 'BM_008',
@@ -101,7 +101,7 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       text: `Emre Aydın\nBilecik\nMaliyet Muhasebesi Şefi\n\nDENEYİM\nEczacıbaşı Yapı Gereçleri 2018 - 2023\nMaliyet Muhasebesi Şefi\n* Ürün reçeteleri, standart maliyet ve sapma analizleri.\n\nEĞİTİM\nAnadolu Üniversitesi - İktisat (Lisans) - 2017\n\nYETKİNLİKLER: SAP CO, Maliyet Muhasebesi, Bütçe Planlama`,
     },
 
-    // Sector 4: Software, Cloud & DevOps (10-14)
+    // Sector 4: Software, Cloud ve DevOps (10-14)
     {
       id: 'BM_010',
       title: 'Kıdemli Full Stack Geliştirici',
@@ -114,7 +114,7 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
     },
     {
       id: 'BM_011',
-      title: 'DevOps & Bulut Mimarı',
+      title: 'DevOps ve Bulut Mimarı',
       comp: 'Hepsiburada',
       city: 'İstanbul',
       district: 'Beykoz',
@@ -150,7 +150,7 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       district: 'Maltepe',
       sector: 'Bilişim / Yazılım',
       roleRegex: /Veritabanı|Sistem|Bilişim/i,
-      text: `Ufuk Taşkın\nİstanbul / Maltepe\nKıdemli Veritabanı Yöneticisi\n\nDENEYİM\nTurkcell 2017 - 2024\nSenior Oracle & PostgreSQL DBA\n* Yüksek erişilebilirlik, disaster recovery ve replikasyon yönetimi.\n\nEĞİTİM\nKocaeli Üniversitesi - Bilgisayar Mühendisliği (Lisans) - 2016\n\nYETKİNLİKLER: Oracle, PostgreSQL, SQL, PL/SQL, Backup & Recovery`,
+      text: `Ufuk Taşkın\nİstanbul / Maltepe\nKıdemli Veritabanı Yöneticisi\n\nDENEYİM\nTurkcell 2017 - 2024\nSenior Oracle ve PostgreSQL DBA\n* Yüksek erişilebilirlik, disaster recovery ve replikasyon yönetimi.\n\nEĞİTİM\nKocaeli Üniversitesi - Bilgisayar Mühendisliği (Lisans) - 2016\n\nYETKİNLİKLER: Oracle, PostgreSQL, SQL, PL/SQL, Backup ve Recovery`,
     },
 
     // Sector 5: Cyber Security (15-17)
@@ -185,7 +185,7 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       text: `Gülşah Arı\nİstanbul / Beşiktaş\nBilgi Güvenliği Yöneticisi\n\nİŞ DENEYİMİ\nTürk Telekom 2016 - 2024\nBilgi Güvenliği Uyum Müdürü\n* ISO 27001, KVKK ve BDDK bilgi sistemleri uyum süreçleri yönetildi.\n\nEĞİTİM\nİTÜ - Endüstri Mühendisliği (Lisans) - 2015\n\nYETKİNLİKLER: ISO 27001, KVKK Uyum, Risk Değerlendirme, Bilgi Güvenliği\nSERTİFİKALAR: CISA, ISO 27001 Lead Auditor`,
     },
 
-    // Sector 6: Data Science, BI & AI (18-20)
+    // Sector 6: Data Science, BI ve AI (18-20)
     {
       id: 'BM_018',
       title: 'Yapay Zeka ve Makine Öğrenmesi Mühendisi',
@@ -217,10 +217,10 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       text: `Cemre Gün\nİstanbul / Sarıyer\nData Engineer\n\nİŞ DENEYİMİ\nVodafone 2021 - 2024\nSenior Data Engineer\n* Spark, Kafka ve Airflow ile büyük veri pipeline mimarileri.\n\nEĞİTİM\nODTÜ - Bilgisayar Mühendisliği (Lisans) - 2020\n\nYETKİNLİKLER: Apache Spark, Kafka, Airflow, Python, SQL, AWS\nDİLLER: İngilizce`,
     },
 
-    // Sector 7: Civil Engineering & Construction (21-23)
+    // Sector 7: Civil Engineering ve Construction (21-23)
     {
       id: 'BM_021',
-      title: 'Proje Müdürü & İnşaat Mühendisi',
+      title: 'Proje Müdürü ve İnşaat Mühendisi',
       comp: 'Enka İnşaat',
       city: 'İstanbul',
       district: 'Beşiktaş',
@@ -249,20 +249,20 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       text: `Buket Doğan\nAnkara / Çankaya\nStatik Tasarım Mühendisi\n\nİŞ TECRÜBESİ\nDolsar Mühendislik 2019 - 2024\nStatik Tasarım Mühendisi\n* Betonarme ve çelik yapıların deprem analizi ve statik hesaplamaları.\n\nEĞİTİM\nODTÜ - İnşaat Mühendisliği (Yüksek Lisans) - 2018\n\nYETKİNLİKLER: SAP2000, ETABS, AutoCAD, Deprem Yönetmeliği\nDİLLER: İngilizce`,
     },
 
-    // Sector 8: Architecture & Design (24-26)
+    // Sector 8: Architecture ve Design (24-26)
     {
       id: 'BM_024',
-      title: 'Kıdemli Mimar & BIM Uzmanı',
+      title: 'Kıdemli Mimar ve BIM Uzmanı',
       comp: 'Tabanlıoğlu Mimarlık',
       city: 'İstanbul',
       district: 'Beyoğlu',
       sector: 'İnşaat / Gayrimenkul',
       roleRegex: /Mimar/i,
-      text: `Ece Yıldırım\nİstanbul / Beyoğlu\nKıdemli Mimar\n\nİŞ DENEYİMİ\nTabanlıoğlu Mimarlık 2018 - 2024\nProje Mimarı & BIM Lead\n* Karma kullanım avan ve uygulama projelerinin koordinasyonu.\n\nEĞİTİM\nMimar Sinan Güzel Sanatlar Üniversitesi - Mimarlık (Lisans) - 2017\n\nYETKİNLİKLER: Revit, BIM, AutoCAD, Rhinoceros, Lumion\nDİLLER: İngilizce, İtalyanca`,
+      text: `Ece Yıldırım\nİstanbul / Beyoğlu\nKıdemli Mimar\n\nİŞ DENEYİMİ\nTabanlıoğlu Mimarlık 2018 - 2024\nProje Mimarı ve BIM Lead\n* Karma kullanım avan ve uygulama projelerinin koordinasyonu.\n\nEĞİTİM\nMimar Sinan Güzel Sanatlar Üniversitesi - Mimarlık (Lisans) - 2017\n\nYETKİNLİKLER: Revit, BIM, AutoCAD, Rhinoceros, Lumion\nDİLLER: İngilizce, İtalyanca`,
     },
     {
       id: 'BM_025',
-      title: 'İç Mimar & Konsept Tasarımcısı',
+      title: 'İç Mimar ve Konsept Tasarımcısı',
       comp: 'Autoban Mimarlık',
       city: 'İstanbul',
       district: 'Beyoğlu',
@@ -281,16 +281,16 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       text: `Sevgi Kurt\nİstanbul / Fatih\nPeyzaj Mimarı\n\nİŞ TECRÜBESİ\nİstanbul Büyükşehir Belediyesi 2020 - 2024\nPeyzaj Mimarı\n* Kentsel park, yeşil alan ve sahil düzenleme projeleri.\n\nEĞİTİM\nİstanbul Üniversitesi - Peyzaj Mimarlığı (Lisans) - 2019\n\nYETKİNLİKLER: AutoCAD, GIS, Kentsel Tasarım, Bitki Materyali Bilgisi`,
     },
 
-    // Sector 9: Healthcare & Medical (27-29)
+    // Sector 9: Healthcare ve Medical (27-29)
     {
       id: 'BM_027',
-      title: 'Başhekim & Genel Cerrahi Uzmanı',
+      title: 'Başhekim ve Genel Cerrahi Uzmanı',
       comp: 'Medicana Sağlık Grubu',
       city: 'Ankara',
       district: 'Çankaya',
       sector: 'Sağlık',
       roleRegex: /Başhekim|Doktor|Cerrahi/i,
-      text: `Prof. Dr. İlker Bayraktar\nAnkara / Çankaya\nBaşhekim & Genel Cerrah\n\nİŞ DENEYİMİ\nMedicana Sağlık Grubu 2014 - 2024\nBaşhekim\n* Ameliyathane süreçleri, hekim kadrosu ve JCI kalite yönetimi.\n\nEĞİTİM\nHacettepe Üniversitesi - Tıp Fakültesi (Doktora) - 2008\n\nYETKİNLİKLER: Genel Cerrahi, Hastane İdaresi, Klinik Kalite, JCI Akreditasyonu\nDİLLER: İngilizce`,
+      text: `Prof. Dr. İlker Bayraktar\nAnkara / Çankaya\nBaşhekim ve Genel Cerrah\n\nİŞ DENEYİMİ\nMedicana Sağlık Grubu 2014 - 2024\nBaşhekim\n* Ameliyathane süreçleri, hekim kadrosu ve JCI kalite yönetimi.\n\nEĞİTİM\nHacettepe Üniversitesi - Tıp Fakültesi (Doktora) - 2008\n\nYETKİNLİKLER: Genel Cerrahi, Hastane İdaresi, Klinik Kalite, JCI Akreditasyonu\nDİLLER: İngilizce`,
     },
     {
       id: 'BM_028',
@@ -313,7 +313,7 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       text: `Oğuz Kaan\nİstanbul / Ümraniye\nBiyomedikal Mühendisi\n\nİŞ DENEYİMİ\nPhilips Healthcare 2019 - 2024\nServis ve Kalibrasyon Mühendisi\n* MR, Tomografi ve ultrason cihazlarının periyodik bakım ve kalibrasyonu.\n\nEĞİTİM\nBaşkent Üniversitesi - Biyomedikal Mühendisliği (Lisans) - 2018\n\nYETKİNLİKLER: MR Bakımı, Tıbbi Cihaz Kalibrasyonu, PACS, DICOM`,
     },
 
-    // Sector 10: Pharmaceutical & Biotech (30-32)
+    // Sector 10: Pharmaceutical ve Biotech (30-32)
     {
       id: 'BM_030',
       title: 'Klinik Araştırmalar Uzmanı (CRA)',
@@ -344,10 +344,10 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       text: `Barış Özkan\nDüzce\nİlaç Ar-Ge Uzmanı\n\nİŞ TECRÜBESİ\nNobel İlaç 2018 - 2023\nFormülasyon Uzmanı\n* Katı dozaj formları geliştirme ve stabilite testleri.\n\nEĞİTİM\nGazi Üniversitesi - Kimya Mühendisliği (Yüksek Lisans) - 2017\n\nYETKİNLİKLER: HPLC, Çözünme Testi, Formülasyon Geliştirme, GMP`,
     },
 
-    // Sector 11: Corporate Law & Legal (33-35)
+    // Sector 11: Corporate Law ve Legal (33-35)
     {
       id: 'BM_033',
-      title: 'Kıdemli Avukat & Şirketler Hukuku Müşaviri',
+      title: 'Kıdemli Avukat ve Şirketler Hukuku Müşaviri',
       comp: 'Esin Avukatlık Ortaklığı',
       city: 'İstanbul',
       district: 'Beşiktaş',
@@ -373,10 +373,10 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       district: 'Sarıyer',
       sector: 'Hukuk',
       roleRegex: /Hukuk|Müşavir|Avukat/i,
-      text: `Av. Damla Kurt\nİstanbul / Sarıyer\nVeri Gizliliği Hukuk Müşaviri\n\nİŞ DENEYİMİ\nTrendyol 2020 - 2024\nLegal Counsel - Data Privacy & Tech\n* KVKK, GDPR uyum denetimleri ve sınır ötesi veri aktarım sözleşmeleri.\n\nEĞİTİM\nBilkent Üniversitesi - Hukuk (Lisans) - 2019\n\nYETKİNLİKLER: KVKK, GDPR, Veri Koruma, E-Ticaret Hukuku\nDİLLER: İngilizce (Akıcı)`,
+      text: `Av. Damla Kurt\nİstanbul / Sarıyer\nVeri Gizliliği Hukuk Müşaviri\n\nİŞ DENEYİMİ\nTrendyol 2020 - 2024\nLegal Counsel - Data Privacy ve Tech\n* KVKK, GDPR uyum denetimleri ve sınır ötesi veri aktarım sözleşmeleri.\n\nEĞİTİM\nBilkent Üniversitesi - Hukuk (Lisans) - 2019\n\nYETKİNLİKLER: KVKK, GDPR, Veri Koruma, E-Ticaret Hukuku\nDİLLER: İngilizce (Akıcı)`,
     },
 
-    // Sector 12: Human Resources & Recruitment (36-38)
+    // Sector 12: Human Resources ve Recruitment (36-38)
     {
       id: 'BM_036',
       title: 'İnsan Kaynakları İş Ortağı (HRBP)',
@@ -408,7 +408,7 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       text: `Murat Kesici\nİstanbul / Kartal\nBordro ve Özlük İşleri Şefi\n\nİŞ TECRÜBESİ\nKibar Holding 2016 - 2023\nBordro Şefi\n* 1500 kişilik personel bordrolama, SGK bildirgeleri ve kıdem/ihbar tazminatları.\n\nEĞİTİM\nAnadolu Üniversitesi - Çalışma Ekonomisi (Lisans) - 2015\n\nYETKİNLİKLER: SAP HR, Bordrolama, SGK Mevzuatı, İş Kanunu, Excel`,
     },
 
-    // Sector 13: Enterprise Sales & B2B (39-41)
+    // Sector 13: Enterprise Sales ve B2B (39-41)
     {
       id: 'BM_039',
       title: 'Kurumsal Satış Direktörü (B2B Sales Director)',
@@ -440,7 +440,7 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       text: `Zehra Altın\nİstanbul / Ataşehir\nKey Account Manager\n\nİŞ DENEYİMİ\nNestle Türkiye 2019 - 2024\nUlusal Zincir Müşteri Yöneticisi\n* Migros, CarrefourSA ve BİM zincir anlaşmaları, kampanya ve raf payı yönetimi.\n\nEĞİTİM\nKoç Üniversitesi - İşletme (Lisans) - 2018\n\nYETKİNLİKLER: Key Account Management, Ticari Pazarlama, Müzakere, Bütçe Yönetimi\nDİLLER: İngilizce`,
     },
 
-    // Sector 14: Marketing, Brand & Growth (42-44)
+    // Sector 14: Marketing, Brand ve Growth (42-44)
     {
       id: 'BM_042',
       title: 'Pazarlama Direktörü (CMO)',
@@ -472,7 +472,7 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       text: `Aslıhan Koç\nİstanbul / Kadıköy\nSEO Stratejisti\n\nİŞ TECRÜBESİ\nZeo Agency 2019 - 2024\nSenior SEO Consultant\n* Teknik SEO denetimleri, semantik anahtar kelime analizi ve içerik planlama.\n\nEĞİTİM\nİstanbul Üniversitesi - İletişim (Lisans) - 2018\n\nYETKİNLİKLER: Ahrefs, SEMrush, Screaming Frog, Google Search Console, İçerik Stratejisi`,
     },
 
-    // Sector 15: Retail & Store Management (45-47)
+    // Sector 15: Retail ve Store Management (45-47)
     {
       id: 'BM_045',
       title: 'Flagship Mağaza Müdürü',
@@ -504,7 +504,7 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       text: `Seda Akın\nİstanbul / Sarıyer\nGörsel Düzenleme Müdürü\n\nİŞ DENEYİMİ\nBoyner 2019 - 2024\nVisual Merchandising Manager\n* Mağaza vitrin konseptleri, reyon yerleşim planogramları ve kampanya dekorları.\n\nEĞİTİM\nMimar Sinan Güzel Sanatlar Üniversitesi - Sahne Tasarımı (Lisans) - 2018\n\nYETKİNLİKLER: Visual Merchandising, Planogram, Vitrin Tasarımı, Photoshop`,
     },
 
-    // Sector 16: Logistics & Supply Chain (48-50)
+    // Sector 16: Logistics ve Supply Chain (48-50)
     {
       id: 'BM_048',
       title: 'Tedarik Zinciri ve Operasyon Direktörü',
@@ -536,7 +536,7 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       text: `Hasan Topaloğlu\nİstanbul / Küçükçekmece\nGümrük Müşaviri\n\nİŞ TECRÜBESİ\nÜnsped Gümrük Müşavirliği 2016 - 2023\nGümrük Müşaviri\n* İthalat-ihracat beyanname tescili, GTİP tespiti ve TSE/Tareks işlemleri.\n\nEĞİTİM\nGazi Üniversitesi - İktisat (Lisans) - 2014\n\nYETKİNLİKLER: Gümrük Mevzuatı, GTİP Belirleme, Beyanname, Dış Ticaret\nSERTİFİKALAR: A Karneli Gümrük Müşaviri Belgesi`,
     },
 
-    // Sector 17: Tourism & Hospitality
+    // Sector 17: Tourism ve Hospitality
     {
       id: 'BM_051',
       title: 'Executive Chef (Mutfak Şefi)',
@@ -558,10 +558,10 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       text: `Pelin Çakır\nİstanbul / Şişli\nÖn Büro Müdürü\n\nDENEYİM\nHilton 2018 - 2024\nFront Office Manager\n* Resepsiyon, concierge ve misafir ilişkileri operasyonlarının sevk ve idaresi.\n\nEĞİTİM\nAkdeniz Üniversitesi - Turizm ve Otelcilik (Lisans) - 2017\n\nYETKİNLİKLER: Opera PMS, Misafir Memnuniyeti, Ön Büro Yönetimi\nDİLLER: İngilizce (Akıcı), Almanca (B2)`,
     },
 
-    // Sector 18: Education & Teaching
+    // Sector 18: Education ve Teaching
     {
       id: 'BM_053',
-      title: 'İngilizce Öğretmeni & Zümre Başkanı',
+      title: 'İngilizce Öğretmeni ve Zümre Başkanı',
       comp: 'TED Ankara Koleji',
       city: 'Ankara',
       district: 'Gölbaşı',
@@ -580,7 +580,7 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       text: `Barış Alkan\nİzmir / Bornova\nRobotik ve STEM Eğitmeni\n\nDENEYİM\nBahçeşehir Koleji 2019 - 2024\nSTEM Öğretmeni\n* Lego Mindstorms, Arduino, Python ve FIRST Robotics takımı koçluğu.\n\nEĞİTİM\nEge Üniversitesi - Bilgisayar ve Öğretim Teknolojileri (Lisans) - 2018\n\nYETKİNLİKLER: Arduino, Python, Scratch, Robotik Kodlama, STEM`,
     },
 
-    // Sector 19: Automotive & Manufacturing
+    // Sector 19: Automotive ve Manufacturing
     {
       id: 'BM_055',
       title: 'Otomotiv Gövde Tasarım Mühendisi',
@@ -602,7 +602,7 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       text: `Levent Ergün\nBursa / Osmangazi\nYalın Üretim Lideri\n\nDENEYİM\nBosch Türkiye 2017 - 2024\nContinuous Improvement Lead\n* Kaizen, 5S, SMED ve değer akış haritalama (VSM) projeleri yönetildi.\n\nEĞİTİM\nİTÜ - Endüstri Mühendisliği (Lisans) - 2016\n\nYETKİNLİKLER: Kaizen, 5S, VSM, SMED, Six Sigma Green Belt, TPM\nSERTİFİKALAR: Yalın Altı Sigma Yeşil Kuşak`,
     },
 
-    // Sector 20: Energy & Power Plants
+    // Sector 20: Energy ve Power Plants
     {
       id: 'BM_057',
       title: 'Rüzgar Türbini Saha Operasyon Mühendisi',
@@ -623,7 +623,7 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       text: `Berk Eren\nİzmir / Aliağa\nGES Proje Mühendisi\n\nİŞ DENEYİMİ\nSmart Güneş Teknolojileri 2020 - 2024\nProje Mühendisi\n* Endüstriyel çatı ve arazi tipi GES fizibilite, statik onay ve TEDAŞ kabul süreçleri.\n\nEĞİTİM\nEge Üniversitesi - Enerji Sistemleri Mühendisliği (Lisans) - 2019\n\nYETKİNLİKLER: PVSyst, AutoCAD, TEDAŞ Proje Onayı, GES Tasarımı`,
     },
 
-    // Sector 21: Aviation & Aerospace
+    // Sector 21: Aviation ve Aerospace
     {
       id: 'BM_059',
       title: 'Uçak Bakım Teknisyeni (B1 Lisanslı)',
@@ -635,7 +635,7 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       text: `Semih Yavuz\nİstanbul / Pendik\nUçak Bakım Teknisyeni\n\nİŞ DENEYİMİ\nTürk Hava Yolları Teknik 2017 - 2024\nB1 Lisanslı Teknisyen\n* Boeing 737 ve Airbus A320 hat ve üs bakım operasyonları.\n\nEĞİTİM\nAnadolu Üniversitesi - Uçak Gövde Motor Bakımı (Lisans) - 2016\n\nYETKİNLİKLER: B1.1 Uçak Bakımı, Troubleshooting, Boeing 737 NG/MAX, Airbus A320\nSERTİFİKALAR: SHY-66 / EASA Part-66 B1 Lisansı`,
     },
 
-    // Sector 22: Maritime & Port Management
+    // Sector 22: Maritime ve Port Management
     {
       id: 'BM_060',
       title: 'Uzak Yol Vardiya Zabiti / Gemi Kaptanı',
@@ -701,7 +701,7 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
         expect(draft.formValues.residenceDistrict).toBe(tc.district);
       }
 
-      // 2. Role & Sector verification
+      // 2. Role ve Sector verification
       const extractedRole = draft.formValues.desiredRole || draft.formValues.role;
       expect(extractedRole).toBeDefined();
       if (tc.roleRegex) {
@@ -709,7 +709,7 @@ describe('CV Extraction 4.0 — 100 Unseen Real-World Benchmark Acceptance Suite
       }
       expect(draft.formValues.sector).toBe(tc.sector);
 
-      // 3. Experience & Company ground truth
+      // 3. Experience ve Company ground truth
       expect(draft.formValues.experiences?.length).toBeGreaterThanOrEqual(1);
       const matchedExp = draft.formValues.experiences?.find((e) =>
         e.company?.toLowerCase().includes(tc.comp.toLowerCase().slice(0, 5)),

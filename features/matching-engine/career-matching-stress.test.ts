@@ -36,7 +36,7 @@ class MemoryListingStore {
   }
 }
 
-describe('Girişimbee Career Matching Stress & Acceptance Test Suite', () => {
+describe('Girişimbee Career Matching Stress ve Acceptance Test Suite', () => {
   const seekerUser = ids.user('test-usr-syn-career-seeker-1');
   const employerUser = ids.user('test-usr-syn-career-employer-1');
   const otherUser = ids.user('test-usr-syn-career-other-1');
@@ -119,7 +119,7 @@ describe('Girişimbee Career Matching Stress & Acceptance Test Suite', () => {
     expect((topCard as any).contactEmail).toBeUndefined();
   });
 
-  it('Scenario B & I: Same City with District Distance (İstanbul Anadolu vs İstanbul Avrupa)', async () => {
+  it('Scenario B ve I: Same City with District Distance (İstanbul Anadolu vs İstanbul Avrupa)', async () => {
     const employerListingB = createListing({
       id: ids.listing('test-lst-syn-career-hire-b'),
       ownerId: employerUser,

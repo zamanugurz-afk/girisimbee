@@ -15,6 +15,7 @@ import {
   MARKET_HOME_CTA_LABEL,
 } from '@/features/admin/market/presentation/market-copy';
 import { cn } from '@/lib/utils';
+import { GC_PAGE_CONTAINER_CLASS } from './layout-scale.config';
 
 /**
  * Editorial Showcase Layout for Girişimbee Market
@@ -81,7 +82,8 @@ export function HomeMarketSection({ fold = false }: { fold?: boolean }) {
     >
       <div
         className={cn(
-          'mx-auto w-full max-w-[1280px] px-5 lg:px-8',
+          'mx-auto w-full px-5 lg:px-8',
+          GC_PAGE_CONTAINER_CLASS,
           fold ? 'py-4' : 'py-8 sm:py-12 lg:py-14',
         )}
       >

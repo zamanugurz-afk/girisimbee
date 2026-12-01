@@ -41,6 +41,7 @@ import { resolveDemographicProfile } from '@/features/radar/lib/spatial-calculat
 import { Button } from '@/components/ui/button';
 import { useUnifiedCockpit } from '@/features/common/context/UnifiedCockpitContext';
 import { cn } from '@/lib/utils';
+import { GC_PAGE_CONTAINER_CLASS } from './layout-scale.config';
 
 // Dynamic SSR-safe Leaflet Map
 const InvestmentRadarMap = dynamic(
@@ -197,7 +198,7 @@ export function HomeInvestmentRadarSection() {
     return false;
   };
 
-  // 1. AUTO IP & BROWSER GEOLOCATION ON MOUNT
+  // 1. AUTO IP ve BROWSER GEOLOCATION ON MOUNT
   useEffect(() => {
     let isMounted = true;
 
@@ -528,7 +529,7 @@ export function HomeInvestmentRadarSection() {
   }, [radiusMeters, activeLocationTitle, centerLat, centerLng]);
 
   return (
-    <section id="radar-section" className="relative mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+    <section id="radar-section" className={cn("relative mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}>
       {/* 2. ANA RADAR KOKPİTİ (3 ENTEGRE SÜTUN) */}
       <div className="relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-slate-100 dark:ring-white/5">
         {/* Animated Loading Shimmer Bar */}
@@ -618,7 +619,7 @@ export function HomeInvestmentRadarSection() {
                       ) : (
                         <div className="p-2 space-y-1">
                           <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground px-2 py-1">
-                            Popüler Lokasyonlar & İlçeler
+                            Popüler Lokasyonlar ve İlçeler
                           </p>
                           {TURKEY_POPULAR_DISTRICTS.slice(0, 6).map((loc) => (
                             <button
@@ -756,7 +757,7 @@ export function HomeInvestmentRadarSection() {
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="text-base shrink-0">🌐</span>
-                      <span className="text-xs truncate">Tüm Sektörler & İşletmeler</span>
+                      <span className="text-xs truncate">Tüm Sektörler ve İşletmeler</span>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
                       {totalAreaBusinesses > 0 ? (
@@ -853,7 +854,7 @@ export function HomeInvestmentRadarSection() {
 
             {/* Sol Alt Bilgi Kartı */}
             <div className="p-3 rounded-xl bg-slate-100/70 dark:bg-zinc-800/50 border border-slate-200/70 dark:border-zinc-700/60 text-[11px] text-muted-foreground leading-relaxed space-y-1">
-              <div>💡 <strong>Çift Sektör Analizi:</strong> En fazla 2 sektör seçerek haritada aynı anda (🔴 Kırmızı & 🔵 Mavi) karşılaştırabilirsiniz.</div>
+              <div>💡 <strong>Çift Sektör Analizi:</strong> En fazla 2 sektör seçerek haritada aynı anda (🔴 Kırmızı ve 🔵 Mavi) karşılaştırabilirsiniz.</div>
             </div>
           </div>
 
@@ -948,7 +949,7 @@ export function HomeInvestmentRadarSection() {
                 <div className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500 shadow-xs animate-pulse" />
                   <span className="font-medium text-slate-700 dark:text-zinc-300">
-                    Devir & Ortaklık ({radarData?.listingsInRadius.length || 0})
+                    Devir ve Ortaklık ({radarData?.listingsInRadius.length || 0})
                   </span>
                 </div>
                 {selectedCategories.length === 2 ? (

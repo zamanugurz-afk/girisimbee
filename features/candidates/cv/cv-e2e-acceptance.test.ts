@@ -56,7 +56,7 @@ describe('Girişimbee Real CV End-to-End Acceptance Test', () => {
       documentId: 'doc-cv-101',
     });
 
-    // Verify Extraction & Metrics
+    // Verify Extraction ve Metrics
     expect(draft.extractedCount).toBeGreaterThan(10);
     expect(draft.formValues.cvFileName).toBe('ugur-canbolat-cv.pdf');
     expect(draft.metrics.aiCallCount).toBe(1);
@@ -74,7 +74,7 @@ describe('Girişimbee Real CV End-to-End Acceptance Test', () => {
     expect(draft.formValues.availability).toBe('');
     expect(draft.unconfirmedPreferenceKeys).toContain('workplacePreference');
 
-    // 4. Verify Experiences & Categories Breakdown
+    // 4. Verify Experiences ve Categories Breakdown
     expect(draft.categoriesFound.experiences).toBeGreaterThanOrEqual(1);
     expect(draft.categoriesFound.roles).toBeGreaterThanOrEqual(1);
     expect(draft.categoriesFound.skills).toBeGreaterThanOrEqual(1);

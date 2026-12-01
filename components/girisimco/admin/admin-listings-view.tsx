@@ -190,7 +190,7 @@ export function AdminListingsView() {
           <table className="w-full min-w-[880px] text-sm">
             <thead className="border-b border-border/80 bg-muted/40 dark:border-white/10 dark:bg-white/[0.02]">
               <tr>
-                <th className="px-4 py-3 text-left font-medium text-muted-foreground">İlan & Kategori</th>
+                <th className="px-4 py-3 text-left font-medium text-muted-foreground">İlan ve Kategori</th>
                 <th className="px-4 py-3 text-left font-medium text-muted-foreground">Durum</th>
                 <th className="px-4 py-3 text-left font-medium text-muted-foreground">Özellikler</th>
                 <th className="px-4 py-3 text-left font-medium text-muted-foreground">Görüntülenme</th>

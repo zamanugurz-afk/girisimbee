@@ -78,7 +78,7 @@ describe('Yatırım Arıyorum product is retired from user-facing surfaces', () 
     expect(existsSync(path.join(process.cwd(), 'app/invest/page.tsx'))).toBe(false);
   });
 
-  it('keeps MARKET and Dijital & AI isolated from yatırım-arama destinations', () => {
+  it('keeps MARKET and Dijital ve AI isolated from yatırım-arama destinations', () => {
     expect(isMarketSafePublicHref('/invest')).toBe(false);
     expect(isMarketSafePublicHref('/franchise/buy')).toBe(true);
     expect(isDigitalAiSafePublicHref('/invest')).toBe(false);

@@ -7,7 +7,7 @@ import { extractCandidateName, isForbiddenNameCandidate } from './cv-name-extrac
 import { normalizeCvText } from './cv-turkish-encoding';
 import { getAllTaxonomyPositions, getPositionsForSector } from '@/features/candidates/taxonomy/career-taxonomy';
 
-describe('User Reported Acceptance: Name Database Verification & Experience Role Mapping', () => {
+describe('User Reported Acceptance: Name Database Verification ve Experience Role Mapping', () => {
   // Requirement 1: Section header variations (Eğ İtim, E ğ i t i m, Eğitim) must NEVER become candidate name
   it('Requirement 1.1: strictly rejects "Eğ İtim", "E ğ i t i m", "Kiş İsel" from being candidate name', () => {
     expect(isForbiddenNameCandidate('Eğ İtim')).toBe(true);

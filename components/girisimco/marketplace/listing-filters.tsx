@@ -111,7 +111,7 @@ export function ListingFilters({
     return getOptionsByCount(items, (item) => item.sector);
   }, [items]);
 
-  // Kariyer: Pozisyonlar & Deneyim Seviyeleri
+  // Kariyer: Pozisyonlar ve Deneyim Seviyeleri
   const availablePositions = useMemo(() => {
     if (!isCareer) return [];
     const filteredItems = filters.sector

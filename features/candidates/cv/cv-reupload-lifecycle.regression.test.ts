@@ -8,7 +8,7 @@ import { extractDeterministicCv } from './cv-deterministic-extractor';
 import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 import { buildProfileDraftFromCanonicalResult } from './cv-profile-builder';
 
-describe('CV Reupload & Form State Lifecycle Regression Tests (Scenarios A through F)', () => {
+describe('CV Reupload ve Form State Lifecycle Regression Tests (Scenarios A through F)', () => {
   const ugurPii = maskCvPii(UGUR_ZAMAN_CV_TEXT);
   const ugurDeterministic = extractDeterministicCv(ugurPii.maskedText);
   const ugurCanonical = mapCvToCanonicalTaxonomy(ugurDeterministic);

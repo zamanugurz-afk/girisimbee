@@ -180,8 +180,8 @@ const BLIND_HOLDOUT_CORPUS: BlindScenario[] = [
   // G. Graphic / Design CV
   {
     id: 'G-1',
-    family: 'G. Graphic & Design CV',
-    rawText: `🎨 LEYLA DEMİR\nUI / UX Tasarımcı\nleyla@design.io | 0538 777 66 55 | İstanbul / Beşiktaş\n\nPORTFOLYO & DENEYİM\nTrendyol - Kıdemli UI/UX Tasarımcısı (2020 - 2024)\nFigma, Design Systems, User Research.\n\nEĞİTİM\nMimar Sinan Güzel Sanatlar Üniversitesi - Grafik Tasarım (2019)`,
+    family: 'G. Graphic ve Design CV',
+    rawText: `🎨 LEYLA DEMİR\nUI / UX Tasarımcı\nleyla@design.io | 0538 777 66 55 | İstanbul / Beşiktaş\n\nPORTFOLYO ve DENEYİM\nTrendyol - Kıdemli UI/UX Tasarımcısı (2020 - 2024)\nFigma, Design Systems, User Research.\n\nEĞİTİM\nMimar Sinan Güzel Sanatlar Üniversitesi - Grafik Tasarım (2019)`,
     expected: {
       fullName: 'Leyla Demir',
       primaryRole: /UI|UX|Tasarımcı|Grafik/i,

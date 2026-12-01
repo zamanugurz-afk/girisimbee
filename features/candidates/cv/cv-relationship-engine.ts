@@ -1,5 +1,5 @@
 /**
- * Universal Relationship Engine & Block Resolver (CV Extraction 4.0)
+ * Universal Relationship Engine ve Block Resolver (CV Extraction 4.0)
  * Resolves candidate tokens into structured Experience Blocks, Education Blocks,
  * and Personal Information with full layout permutation support (Formats A-J)
  * and strict negative relationship enforcement.

@@ -242,7 +242,7 @@ export function Header() {
                     <div className="space-y-1">
                       <div className="px-2 py-1 text-[10px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                         <Landmark className="w-3.5 h-3.5" />
-                        <span>Yatırım & Girişim</span>
+                        <span>Yatırım ve Girişim</span>
                       </div>
                       <Link
                         href="/kategori/yatirim-ara"
@@ -256,7 +256,7 @@ export function Header() {
                             Yatırım Arayan Girişimler
                           </span>
                           <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                            Girişim sunumları & fonlama
+                            Girişim sunumları ve fonlama
                           </span>
                         </div>
                       </Link>
@@ -288,7 +288,7 @@ export function Header() {
                             Kurucu Ortak Arayışı
                           </span>
                           <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                            Co-founder & sermaye ortağı
+                            Co-founder ve sermaye ortağı
                           </span>
                         </div>
                       </Link>
@@ -301,10 +301,10 @@ export function Header() {
                         </span>
                         <div className="min-w-0">
                           <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 leading-tight">
-                            Dijital & Yapay Zekâ
+                            Dijital ve Yapay Zekâ
                           </span>
                           <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                            SaaS & AI çözümleri
+                            SaaS ve AI çözümleri
                           </span>
                         </div>
                       </Link>
@@ -314,7 +314,7 @@ export function Header() {
                     <div className="space-y-1">
                       <div className="px-2 py-1 text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
                         <Store className="w-3.5 h-3.5" />
-                        <span>İşletme & Büyüme</span>
+                        <span>İşletme ve Büyüme</span>
                       </div>
                       <Link
                         href="/franchise/buy"
@@ -325,10 +325,10 @@ export function Header() {
                         </span>
                         <div className="min-w-0">
                           <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 leading-tight">
-                            Franchise & Bayilik
+                            Franchise ve Bayilik
                           </span>
                           <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                            Hazır şube ağları & bayilikler
+                            Hazır şube ağları ve bayilikler
                           </span>
                         </div>
                       </Link>
@@ -344,7 +344,7 @@ export function Header() {
                             Devren İşletmeler
                           </span>
                           <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                            Hazır kârlı dükkan & şirketler
+                            Hazır kârlı dükkan ve şirketler
                           </span>
                         </div>
                       </Link>
@@ -357,10 +357,10 @@ export function Header() {
                         </span>
                         <div className="min-w-0">
                           <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 leading-tight">
-                            Hizmetler & B2B
+                            Hizmetler ve B2B
                           </span>
                           <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                            Hukuk, yazılım & uzmanlar
+                            Hukuk, yazılım ve uzmanlar
                           </span>
                         </div>
                       </Link>
@@ -370,7 +370,7 @@ export function Header() {
                     <div className="space-y-1">
                       <div className="px-2 py-1 text-[10px] font-black uppercase tracking-wider text-purple-600 dark:text-purple-400 flex items-center gap-1.5">
                         <Users className="w-3.5 h-3.5" />
-                        <span>Kariyer & Yetenek</span>
+                        <span>Kariyer ve Yetenek</span>
                       </div>
                       <Link
                         href="/is"
@@ -384,7 +384,7 @@ export function Header() {
                             Kariyer Merkezi
                           </span>
                           <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                            İş arayan & işveren ana üssü
+                            İş arayan ve işveren ana üssü
                           </span>
                         </div>
                       </Link>
@@ -397,7 +397,7 @@ export function Header() {
                         </span>
                         <div className="min-w-0">
                           <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 leading-tight">
-                            Aday & Yetenek Havuzu
+                            Aday ve Yetenek Havuzu
                           </span>
                           <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
                             Kıdemli profesyonel CV&apos;leri
@@ -451,10 +451,10 @@ export function Header() {
                     </span>
                     <div className="min-w-0">
                       <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 leading-tight">
-                        Trend & Yeni Fikirler
+                        Trend ve Yeni Fikirler
                       </span>
                       <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                        2026 popüler iş modelleri & analizler
+                        2026 popüler iş modelleri ve analizler
                       </span>
                     </div>
                   </Link>
@@ -485,10 +485,10 @@ export function Header() {
                     </span>
                     <div className="min-w-0">
                       <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 leading-tight">
-                        Hibe & Teşvik Destekleri
+                        Hibe ve Teşvik Destekleri
                       </span>
                       <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                        375.000 TL KOSGEB hibesi & muafiyet
+                        375.000 TL KOSGEB hibesi ve muafiyet
                       </span>
                     </div>
                   </Link>
@@ -510,7 +510,7 @@ export function Header() {
                         Lokasyon Radarı
                       </span>
                       <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                        81 İl canlı demografi & rakip haritası
+                        81 İl canlı demografi ve rakip haritası
                       </span>
                     </div>
                   </Link>
@@ -527,7 +527,7 @@ export function Header() {
                         İş Kurma Asistanı
                       </span>
                       <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                        55 sektör dinamik maliyet & demirbaş robotu
+                        55 sektör dinamik maliyet ve demirbaş robotu
                       </span>
                     </div>
                   </Link>
@@ -544,7 +544,7 @@ export function Header() {
                         Resmi Başvuru Süreci
                       </span>
                       <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                        MERSİS, ruhsat & 5 adımlı yol haritası
+                        MERSİS, ruhsat ve 5 adımlı yol haritası
                       </span>
                     </div>
                   </Link>
@@ -558,10 +558,10 @@ export function Header() {
                     </span>
                     <div className="min-w-0">
                       <span className="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 leading-tight">
-                        Hibe & Teşvik Radarı
+                        Hibe ve Teşvik Radarı
                       </span>
                       <span className="block text-[10.5px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
-                        2026 KOSGEB & bölgesel teşvik analizi
+                        2026 KOSGEB ve bölgesel teşvik analizi
                       </span>
                     </div>
                   </Link>
@@ -638,7 +638,7 @@ export function Header() {
             <div className="px-2 py-1 text-[10.5px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center justify-between">
               <span className="flex items-center gap-1">
                 <Compass className="w-3.5 h-3.5" />
-                İlan & Fırsat Kategorileri
+                İlan ve Fırsat Kategorileri
               </span>
               <Link
                 href="/kesfet"
@@ -680,7 +680,7 @@ export function Header() {
                 className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-indigo-500/10 flex items-center gap-2"
               >
                 <Zap className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
-                <span className="truncate">Dijital & AI</span>
+                <span className="truncate">Dijital ve AI</span>
               </Link>
               <Link
                 href="/franchise/buy"
@@ -688,7 +688,7 @@ export function Header() {
                 className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-amber-500/10 flex items-center gap-2"
               >
                 <Coffee className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                <span className="truncate">Franchise & Bayilik</span>
+                <span className="truncate">Franchise ve Bayilik</span>
               </Link>
               <Link
                 href="/isletme-devri"
@@ -712,7 +712,7 @@ export function Header() {
                 className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-purple-500/10 flex items-center gap-2"
               >
                 <Users className="w-3.5 h-3.5 text-purple-500 shrink-0" />
-                <span className="truncate">Aday & Yetenek</span>
+                <span className="truncate">Aday ve Yetenek</span>
               </Link>
             </div>
 
@@ -722,7 +722,7 @@ export function Header() {
               className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-900 hover:bg-rose-500/10 flex items-center gap-2 mb-2 text-slate-700 dark:text-zinc-300"
             >
               <Wrench className="w-3.5 h-3.5 text-rose-500 shrink-0" />
-              <span>Hizmetler & B2B Danışmanlık</span>
+              <span>Hizmetler ve B2B Danışmanlık</span>
             </Link>
 
             {/* 2. İş Fikirleri */}
@@ -738,7 +738,7 @@ export function Header() {
               >
                 <div className="flex items-center gap-2">
                   <Flame className="w-3.5 h-3.5 text-amber-500 fill-current" />
-                  <span>Trend & Yeni İş Fikirleri</span>
+                  <span>Trend ve Yeni İş Fikirleri</span>
                 </div>
                 <span className="text-[10px] font-mono font-black">2026 Model</span>
               </Link>
@@ -780,7 +780,7 @@ export function Header() {
                 className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-900 flex items-center gap-2"
               >
                 <Landmark className="w-3.5 h-3.5 text-teal-500 shrink-0" />
-                <span className="text-[11px] font-semibold truncate">Hibe & Teşvik</span>
+                <span className="text-[11px] font-semibold truncate">Hibe ve Teşvik</span>
               </Link>
             </div>
           </div>

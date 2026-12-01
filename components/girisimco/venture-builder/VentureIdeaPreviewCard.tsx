@@ -148,7 +148,7 @@ export function VentureIdeaPreviewCard({
 
           <div className="text-center">
             <span className="block text-[9.5px] font-extrabold uppercase tracking-wider text-slate-400">
-              Teklif & Süre
+              Teklif ve Süre
             </span>
             <span className="mt-0.5 block font-display text-[11px] sm:text-xs font-black text-indigo-600 dark:text-indigo-400 truncate">
               %{draft.financials.offeredInvestorSharePercent} (~{draft.financials.calculatedPaybackMonths} Ay)

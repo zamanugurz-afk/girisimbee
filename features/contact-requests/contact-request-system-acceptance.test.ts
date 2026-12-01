@@ -14,7 +14,7 @@ import {
 import type { IMessagingService } from '@/features/messaging/services/messaging.service.interface';
 import type { INotificationService } from '@/features/notifications/services/notification.service.interface';
 
-describe('GİRİŞİMBEE — Contact Request System Audit & Acceptance Suite', () => {
+describe('GİRİŞİMBEE — Contact Request System Audit ve Acceptance Suite', () => {
   const SENDER_ID = ids.user('usr-audit-sender-001');
   const OWNER_ID = ids.user('usr-audit-owner-002');
 
@@ -118,7 +118,7 @@ describe('GİRİŞİMBEE — Contact Request System Audit & Acceptance Suite', (
         { name: 'İşletme Devri', categoryId: CATEGORY_IDS.isletmeDevri, slug: 'isletme-devri' },
         { name: 'Franchise', categoryId: CATEGORY_IDS.bayilikAl, slug: 'franchise' },
         { name: 'Market / Fırsatlar', categoryId: CATEGORY_IDS.genelIlan, slug: 'market' },
-        { name: 'Dijital & AI', categoryId: CATEGORY_IDS.dijitalAi, slug: 'dijital-ai' },
+        { name: 'Dijital ve AI', categoryId: CATEGORY_IDS.dijitalAi, slug: 'dijital-ai' },
       ];
 
       for (const item of blacklisted) {
@@ -148,7 +148,7 @@ describe('GİRİŞİMBEE — Contact Request System Audit & Acceptance Suite', (
     });
   });
 
-  describe('2. Contact Request Full Lifecycle & Contact Disclosure', () => {
+  describe('2. Contact Request Full Lifecycle ve Contact Disclosure', () => {
     it('executes request -> pending (hidden contact) -> accept -> contact reveal', async () => {
       // Create eligible candidate listing
       const listing = await listings.create({

@@ -3494,7 +3494,7 @@ Turkcell Global Bilgi A.Ş. - Müşteri Hizmetleri Müdürü (2018 - 2024)
     expect(res.experiences[0].company).toMatch(/Turkcell/i);
   });
 
-  it('[FIREWALL_HOBBY_CERT_171/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_171/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -3525,7 +3525,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_172/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_172/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -3556,7 +3556,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_173/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_173/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -3587,7 +3587,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_174/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_174/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -3618,7 +3618,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_175/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_175/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -3649,7 +3649,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_176/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_176/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -3680,7 +3680,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_177/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_177/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -3711,7 +3711,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_178/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_178/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -3742,7 +3742,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_179/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_179/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -3773,7 +3773,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_180/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_180/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -3804,7 +3804,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_181/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_181/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -3835,7 +3835,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_182/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_182/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -3866,7 +3866,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_183/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_183/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -3897,7 +3897,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_184/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_184/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -3928,7 +3928,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_185/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_185/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -3959,7 +3959,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_186/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_186/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -3990,7 +3990,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_187/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_187/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -4021,7 +4021,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_188/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_188/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -4052,7 +4052,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_189/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_189/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -4083,7 +4083,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_190/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_190/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -4114,7 +4114,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_191/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_191/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -4145,7 +4145,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_192/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_192/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -4176,7 +4176,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_193/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_193/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -4207,7 +4207,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_194/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_194/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -4238,7 +4238,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_195/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_195/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -4269,7 +4269,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_196/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_196/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -4300,7 +4300,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_197/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_197/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -4331,7 +4331,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_198/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_198/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -4362,7 +4362,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_199/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_199/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66
@@ -4393,7 +4393,7 @@ EĞİTİM
     expect(canonical.professionalSkills).not.toContain('Tenis');
   });
 
-  it('[FIREWALL_HOBBY_CERT_200/200] Vector 6: Hobbies & Certs isolated from Roles & Names', () => {
+  it('[FIREWALL_HOBBY_CERT_200/200] Vector 6: Hobbies ve Certs isolated from Roles ve Names', () => {
     const cv = `
 Şener Şen
 İstanbul / Sarıyer | 0532 888 77 66

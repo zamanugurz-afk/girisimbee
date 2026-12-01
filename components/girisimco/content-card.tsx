@@ -84,7 +84,7 @@ export function ContentCard({ item, accent, compact }: ContentCardProps) {
 
   if (listingLink) {
     return (
-      <Link href={listingLink} className="block h-full">
+      <Link href={listingLink} prefetch={true} className="block h-full">
         {card}
       </Link>
     );

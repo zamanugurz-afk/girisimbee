@@ -1,5 +1,5 @@
 /**
- * Universal Candidate Token Generator & In-line Deconstructor (CV Extraction 4.0)
+ * Universal Candidate Token Generator ve In-line Deconstructor (CV Extraction 4.0)
  * Breaks down unstructured lines into typed candidate tokens using context-aware splitting.
  */
 

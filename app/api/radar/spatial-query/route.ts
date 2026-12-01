@@ -58,7 +58,7 @@ export async function GET(request: NextRequest) {
     const isAll = catKeys.length === 0 || catKeys.includes('all');
     const primaryKey = isAll ? ('all' as RadarCategoryKey) : catKeys[0];
     const categoryMeta = isAll
-      ? { key: 'all' as RadarCategoryKey, label: 'Tüm Sektörler & İşletmeler', emoji: '🌐', accent: 'amber', idealDensityPerKm2: 45 }
+      ? { key: 'all' as RadarCategoryKey, label: 'Tüm Sektörler ve İşletmeler', emoji: '🌐', accent: 'amber', idealDensityPerKm2: 45 }
       : (RADAR_CATEGORIES[primaryKey] ?? RADAR_CATEGORIES.cafe);
 
     // 1. Fetch from 04:00 TSİ daily snapshot (or cache for the day) and 2. listings in parallel
@@ -92,7 +92,7 @@ export async function GET(request: NextRequest) {
         radiusMeters: radius,
         category: category as RadarCategoryKey,
         categoryLabel: isAll
-          ? 'Tüm Sektörler & İşletmeler'
+          ? 'Tüm Sektörler ve İşletmeler'
           : catKeys.map((k) => RADAR_CATEGORIES[k]?.label || k).join(' + '),
         locationName,
       },
@@ -152,7 +152,7 @@ export async function GET(request: NextRequest) {
             lng,
             radiusMeters: radius,
             category: category as any,
-            categoryLabel: isAll ? 'Tüm Sektörler & İşletmeler' : primaryKey,
+            categoryLabel: isAll ? 'Tüm Sektörler ve İşletmeler' : primaryKey,
             locationName,
           },
           metrics,
@@ -198,7 +198,7 @@ export async function POST(request: NextRequest) {
     const categoryKey = category as RadarCategoryKey;
     const isAll = categoryKey === 'all';
     const categoryMeta = isAll
-      ? { key: 'all' as RadarCategoryKey, label: 'Tüm Sektörler & İşletmeler', emoji: '🌐', accent: 'amber', idealDensityPerKm2: 45 }
+      ? { key: 'all' as RadarCategoryKey, label: 'Tüm Sektörler ve İşletmeler', emoji: '🌐', accent: 'amber', idealDensityPerKm2: 45 }
       : (RADAR_CATEGORIES[categoryKey] ?? RADAR_CATEGORIES.cafe);
 
     const [censusResult, listingsInRadius] = await Promise.all([

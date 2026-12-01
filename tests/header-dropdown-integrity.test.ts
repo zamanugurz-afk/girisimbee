@@ -4,23 +4,23 @@ describe('Header Dropdown Menu Navigation Integrity Suite', () => {
   const marketplaceLinks = [
     { title: 'Girişim Ortaklığı', href: '/girisim-ortaklik' },
     { title: 'Devren İşletmeler', href: '/isletme-devri' },
-    { title: 'Franchise & Bayilik', href: '/franchise/buy' },
-    { title: 'İş & Kariyer İlanları', href: '/is' },
+    { title: 'Franchise ve Bayilik', href: '/franchise/buy' },
+    { title: 'İş ve Kariyer İlanları', href: '/is' },
     { title: 'Ustalar ve Hizmetler', href: '/kategori/hizmetler' },
-    { title: 'Aday & Yetenek Havuzu', href: '/is-ariyorum' },
+    { title: 'Aday ve Yetenek Havuzu', href: '/is-ariyorum' },
   ];
 
   const ideasLinks = [
-    { title: 'Trend & Yeni Fikirler', href: '/trend-fikirler' },
+    { title: 'Trend ve Yeni Fikirler', href: '/trend-fikirler' },
     { title: 'İş Kurma Bütçe Robotu', href: '/is-kurma-asistani' },
-    { title: 'Hibe & Teşvik Destekleri', href: '/is-kurma-asistani#grants-section' },
+    { title: 'Hibe ve Teşvik Destekleri', href: '/is-kurma-asistani#grants-section' },
   ];
 
   const radarLinks = [
     { title: 'Lokasyon Radarı', href: '/radar' },
     { title: 'İş Kurma Asistanı', href: '/is-kurma-asistani' },
     { title: 'Resmi Başvuru Süreci', href: '/is-kurma-asistani#legal-section' },
-    { title: 'Hibe & Teşvik Radarı', href: '/is-kurma-asistani#grants-section' },
+    { title: 'Hibe ve Teşvik Radarı', href: '/is-kurma-asistani#grants-section' },
   ];
 
   it('validates marketplace dropdown links are distinct and valid', () => {

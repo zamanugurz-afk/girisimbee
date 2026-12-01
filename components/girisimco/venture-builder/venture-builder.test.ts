@@ -10,7 +10,7 @@ describe('Venture Builder ("Fikrim Var, Bütçem Yok") Module', () => {
   it('initializes with default venture draft and step 1', () => {
     const state = useVentureBuilderStore.getState();
     expect(state.currentStep).toBe(1);
-    expect(state.draft.category).toBe('Deneyim & Etkinlik');
+    expect(state.draft.category).toBe('Deneyim ve Etkinlik');
     expect(state.draft.collateral.workspaceType).toBe('home');
     expect(state.draft.collateral.vehicleType).toBe('personal_car');
   });
@@ -33,15 +33,15 @@ describe('Venture Builder ("Fikrim Var, Bütçem Yok") Module', () => {
   it('updates basic info and custom categories', () => {
     const store = useVentureBuilderStore.getState();
     store.updateBasicInfo({
-      title: 'Mobil Kafe & Çekirdek Aboneliği',
-      category: 'Yiyecek & İçecek',
+      title: 'Mobil Kafe ve Çekirdek Aboneliği',
+      category: 'Yiyecek ve İçecek',
       oneLiner: 'Plazalara yerinde kahve servisi',
       whyItWorks: 'Sabah kahve kuyruklarına çözüm',
     });
 
     const updated = useVentureBuilderStore.getState().draft;
-    expect(updated.title).toBe('Mobil Kafe & Çekirdek Aboneliği');
-    expect(updated.category).toBe('Yiyecek & İçecek');
+    expect(updated.title).toBe('Mobil Kafe ve Çekirdek Aboneliği');
+    expect(updated.category).toBe('Yiyecek ve İçecek');
     expect(updated.oneLiner).toBe('Plazalara yerinde kahve servisi');
   });
 

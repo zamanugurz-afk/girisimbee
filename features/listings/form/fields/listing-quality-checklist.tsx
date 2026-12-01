@@ -38,7 +38,7 @@ export function ListingQualityChecklist({
             <Sparkles className="h-4 w-4" />
           </div>
           <h4 className="font-display text-sm font-bold text-foreground">
-            İlan Kalite & Eşleşme
+            İlan Kalite ve Eşleşme
           </h4>
         </div>
         <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:bg-zinc-800 dark:text-slate-300">

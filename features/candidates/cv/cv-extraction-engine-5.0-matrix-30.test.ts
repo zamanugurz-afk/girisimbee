@@ -11,7 +11,7 @@ import {
 import { mapCvToCanonicalTaxonomy } from '@/features/candidates/cv/cv-taxonomy-mapper';
 import { cvService } from '@/features/candidates/cv/cv.service';
 
-describe('CV Extraction Engine 5.0 — 30 Adversarial & Edge-Case Matrix', () => {
+describe('CV Extraction Engine 5.0 — 30 Adversarial ve Edge-Case Matrix', () => {
 
   // 1. Normal Turkish CV
   it('Scenario 1: Normal Turkish CV', () => {
@@ -549,7 +549,7 @@ Mimar Sinan Güzel Sanatlar Üniversitesi (2012 - 2016)
   });
 
   // 26. CV with sidebar
-  it('Scenario 26: Left sidebar contact & skills with right column experience', () => {
+  it('Scenario 26: Left sidebar contact ve skills with right column experience', () => {
     const cv = `
 SIDEBAR:
 Bahar Candan

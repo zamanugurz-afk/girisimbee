@@ -279,6 +279,40 @@
     will-change: transform;
   }
 
+  /* Radar Okuna Senkronize Düğüm Parlama Animasyonu (5.8s kesintisiz sakin lineer akış) */
+  @keyframes gc-radar-node-sweep {
+    0% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+    12% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+    22% {
+      opacity: 0.40;
+      transform: scale(0.96);
+    }
+    90% {
+      opacity: 0.40;
+      transform: scale(0.96);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+  }
+
+  .gc-radar-node-inner {
+    will-change: opacity, transform;
+  }
+
+  .group:hover .gc-radar-node-inner {
+    opacity: 1 !important;
+    transform: scale(1.06) !important;
+    animation-play-state: paused !important;
+  }
+
   /* Soft wing-side flutter — PNG is not sliced; origin biased to wing area */
   @keyframes gc-bee-flutter {
     0%,

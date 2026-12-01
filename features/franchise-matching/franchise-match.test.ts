@@ -35,13 +35,13 @@ import type {
 } from '@/features/franchise-matching/types';
 
 const BASE_SEEKER: FranchiseSeekerProfile = {
-  sector: 'Gıda & İçecek',
+  sector: 'Gıda ve İçecek',
   city: 'İstanbul',
   district: 'Kadıköy',
   minimumInvestment: 500000,
   maximumInvestment: 1500000,
   preferredLocation: 'Cadde Mağazası',
-  businessCategory: 'Cafe & Restoran',
+  businessCategory: 'Cafe ve Restoran',
   experience: '3-5 yıl işletme deneyimi',
   mallPreference: false,
   streetStorePreference: true,
@@ -50,10 +50,10 @@ const BASE_SEEKER: FranchiseSeekerProfile = {
 const BASE_OPP: FranchiseOpportunityProfile = {
   listingId: 'opp-1',
   slug: 'kahve-dunyasi-franchise',
-  title: 'Kahve & Bistro Franchise Fırsatı',
+  title: 'Kahve ve Bistro Franchise Fırsatı',
   companyName: 'Kahve Dünyası A.Ş.',
-  sector: 'Gıda & İçecek',
-  businessCategory: 'Cafe & Restoran',
+  sector: 'Gıda ve İçecek',
+  businessCategory: 'Cafe ve Restoran',
   totalInvestment: 1000000,
   minCapitalRequirement: 800000,
   franchiseFee: 200000,
@@ -177,15 +177,15 @@ describe('Franchise Matching Engine', () => {
       ownerId: ids.user('owner-franchise'),
       categoryId: CATEGORY_IDS.bayilikAl,
       listingTypeId: LISTING_TYPE_IDS.franchiseGiveDefault,
-      title: 'Kahve & Bistro Fırsatı',
+      title: 'Kahve ve Bistro Fırsatı',
       shortDescription: 'Franchise fırsatı',
       contactPhone: '05321112233',
       contactEmail: 'bayilik@kahvedunyasi.com',
       contactWhatsapp: '+905321112233',
       customFields: {
         companyName: 'Kahve Dünyası',
-        sector: 'Gıda & İçecek',
-        businessCategory: 'Cafe & Restoran',
+        sector: 'Gıda ve İçecek',
+        businessCategory: 'Cafe ve Restoran',
         totalInvestment: 1000000,
         availableCities: ['İstanbul'],
         contactPhone: '05321112233',
@@ -196,7 +196,7 @@ describe('Franchise Matching Engine', () => {
     const card = toPublicFranchiseMatchCard(listing, matchResult);
 
     expect(card).not.toBeNull();
-    expect(card?.title).toBe('Kahve & Bistro Fırsatı');
+    expect(card?.title).toBe('Kahve ve Bistro Fırsatı');
     expect(card?.score).toBe(100);
 
     const json = JSON.stringify(card);
@@ -211,7 +211,7 @@ describe('Franchise Matching Engine', () => {
   });
 
   it('normalizes Turkish characters correctly', () => {
-    expect(normalizeString('Gıda & İçecek')).toBe('gida & icecek');
+    expect(normalizeString('Gıda ve İçecek')).toBe('gida ve icecek');
     expect(normalizeString('İstanbul')).toBe('istanbul');
     expect(normalizeString('Çankaya / Şişli / Ödemiş')).toBe('cankaya / sisli / odemis');
   });

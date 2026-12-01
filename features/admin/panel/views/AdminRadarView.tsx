@@ -30,14 +30,14 @@ interface CityRadarMetric {
 }
 
 const TOP_CITIES_RADAR: CityRadarMetric[] = [
-  { code: '34', name: 'İstanbul', region: 'Marmara', score: 96, businessCount: '185.000+', leadingSector: 'Dijital Hizmetler & Gastronomi', growthTrend: '+%14.2' },
-  { code: '06', name: 'Ankara', region: 'İç Anadolu', score: 91, businessCount: '92.000+', leadingSector: 'Savunma, Sağlık & B2B', growthTrend: '+%11.8' },
-  { code: '35', name: 'İzmir', region: 'Ege', score: 89, businessCount: '68.000+', leadingSector: 'Gıda, Lojistik & Turizm', growthTrend: '+%9.4' },
-  { code: '16', name: 'Bursa', region: 'Marmara', score: 85, businessCount: '54.000+', leadingSector: 'Otomotiv Yan Sanayi & Tekstil', growthTrend: '+%8.7' },
-  { code: '07', name: 'Antalya', region: 'Akdeniz', score: 88, businessCount: '49.000+', leadingSector: 'Franchise, Konaklama & Yeme-İçme', growthTrend: '+%12.1' },
-  { code: '41', name: 'Kocaeli', region: 'Marmara', score: 84, businessCount: '38.000+', leadingSector: 'Ağır Sanayi & Kimya', growthTrend: '+%7.5' },
-  { code: '27', name: 'Gaziantep', region: 'Güneydoğu', score: 82, businessCount: '33.000+', leadingSector: 'İmalat & Gastronomi', growthTrend: '+%10.2' },
-  { code: '01', name: 'Adana', region: 'Akdeniz', score: 80, businessCount: '29.000+', leadingSector: 'Tarım Sanayi & Ticaret', growthTrend: '+%6.8' },
+  { code: '34', name: 'İstanbul', region: 'Marmara', score: 96, businessCount: '185.000+', leadingSector: 'Dijital Hizmetler ve Gastronomi', growthTrend: '+%14.2' },
+  { code: '06', name: 'Ankara', region: 'İç Anadolu', score: 91, businessCount: '92.000+', leadingSector: 'Savunma, Sağlık ve B2B', growthTrend: '+%11.8' },
+  { code: '35', name: 'İzmir', region: 'Ege', score: 89, businessCount: '68.000+', leadingSector: 'Gıda, Lojistik ve Turizm', growthTrend: '+%9.4' },
+  { code: '16', name: 'Bursa', region: 'Marmara', score: 85, businessCount: '54.000+', leadingSector: 'Otomotiv Yan Sanayi ve Tekstil', growthTrend: '+%8.7' },
+  { code: '07', name: 'Antalya', region: 'Akdeniz', score: 88, businessCount: '49.000+', leadingSector: 'Franchise, Konaklama ve Yeme-İçme', growthTrend: '+%12.1' },
+  { code: '41', name: 'Kocaeli', region: 'Marmara', score: 84, businessCount: '38.000+', leadingSector: 'Ağır Sanayi ve Kimya', growthTrend: '+%7.5' },
+  { code: '27', name: 'Gaziantep', region: 'Güneydoğu', score: 82, businessCount: '33.000+', leadingSector: 'İmalat ve Gastronomi', growthTrend: '+%10.2' },
+  { code: '01', name: 'Adana', region: 'Akdeniz', score: 80, businessCount: '29.000+', leadingSector: 'Tarım Sanayi ve Ticaret', growthTrend: '+%6.8' },
 ];
 
 export function AdminRadarView() {
@@ -64,7 +64,7 @@ export function AdminRadarView() {
 
   return (
     <AdminPageShell
-      title="Girişim İş Radarı & Lokasyon Analitiği"
+      title="Girişim İş Radarı ve Lokasyon Analitiği"
       description="81 İl ve 973 ilçenin mekânsal veri sağlığı, harita yoğunluk katmanları ve sektör skorlama altyapısı."
       action={
         <div className="flex items-center gap-2.5">
@@ -124,7 +124,7 @@ export function AdminRadarView() {
           icon={MapPin}
         />
         <AdminReportCard
-          title="Kayıtlı İşletme & POI"
+          title="Kayıtlı İşletme ve POI"
           value="400.000+"
           description="Hukuk, Gıda, Kafe, Zanaat, Mobilya"
           icon={Building}
@@ -145,7 +145,7 @@ export function AdminRadarView() {
             <div>
               <h3 className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                 <Compass className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                Öncü İller & Lokasyon Yatırım Cazibe Skorları
+                Öncü İller ve Lokasyon Yatırım Cazibe Skorları
               </h3>
               <p className="text-[11.5px] text-slate-500 dark:text-zinc-400 mt-0.5">
                 Girişimcilerin canlı haritada en çok filtrelediği ve analiz yaptığı odak merkezler.

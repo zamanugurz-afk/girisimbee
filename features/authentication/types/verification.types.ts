@@ -1,5 +1,5 @@
 /**
- * Verification — identity & trust verification records.
+ * Verification — identity ve trust verification records.
  *
  * Purpose: Prove user/company legitimacy (email, phone, identity, company).
  * Relations: belongs to User (optional Company for company verification).

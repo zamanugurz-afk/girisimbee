@@ -8,7 +8,7 @@ export interface MasterSectorDefinition {
   id: string;
   name: string;
   emoji: string;
-  categoryGroup: 'Finans & Hizmet' | 'Yeme - İçme' | 'Kişisel Bakım & Sağlık' | 'Perakende & Zanaat' | 'Otomotiv & Sanayi';
+  categoryGroup: 'Finans ve Hizmet' | 'Yeme - İçme' | 'Kişisel Bakım ve Sağlık' | 'Perakende ve Zanaat' | 'Otomotiv ve Sanayi';
   naceCode: string;
   naceDescription: string;
   defaultM2: number;
@@ -23,9 +23,9 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 1. A
   {
     id: 'dis-klinigi',
-    name: 'Ağız & Diş Sağlığı Polikliniği',
+    name: 'Ağız ve Diş Sağlığı Polikliniği',
     emoji: '🦷',
-    categoryGroup: 'Kişisel Bakım & Sağlık',
+    categoryGroup: 'Kişisel Bakım ve Sağlık',
     naceCode: '86.23.01',
     naceDescription: 'Özel Diş Hekimliği Faaliyetleri ve Ağız Diş Sağlığı Poliklinikleri',
     defaultM2: 110,
@@ -33,14 +33,14 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'İleri Girişimci (Teknoloji/İmalat)',
     competitorPoiCategory: 'service',
-    primaryAuthority: 'T.C. Sağlık Bakanlığı & Türk Dişhekimleri Birliği (TDB)',
+    primaryAuthority: 'T.C. Sağlık Bakanlığı ve Türk Dişhekimleri Birliği (TDB)',
   },
   // 2. B
   {
     id: 'butik-giyim',
-    name: 'Butik & Giyim Mağazası',
+    name: 'Butik ve Giyim Mağazası',
     emoji: '👗',
-    categoryGroup: 'Perakende & Zanaat',
+    categoryGroup: 'Perakende ve Zanaat',
     naceCode: '47.71.01',
     naceDescription: 'Belirli Bir Mala Tahsis Edilmiş Mağazalarda Giyim Eşyalarının Perakende Ticareti',
     defaultM2: 60,
@@ -48,14 +48,14 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'retail',
-    primaryAuthority: 'İlçe Belediyesi & Ticaret/Esnaf Odası',
+    primaryAuthority: 'İlçe Belediyesi ve Ticaret/Esnaf Odası',
   },
   // 3. Ç
   {
     id: 'cicekci-botanik',
-    name: 'Çiçekçi & Botanik Tasarım Atölyesi',
+    name: 'Çiçekçi ve Botanik Tasarım Atölyesi',
     emoji: '💐',
-    categoryGroup: 'Perakende & Zanaat',
+    categoryGroup: 'Perakende ve Zanaat',
     naceCode: '47.76.01',
     naceDescription: 'Çiçek, Bitki, Tohum ve Gübre Perakende Ticareti',
     defaultM2: 45,
@@ -63,12 +63,12 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'retail',
-    primaryAuthority: 'İlçe Belediyesi & Çiçekçiler Esnaf Odası',
+    primaryAuthority: 'İlçe Belediyesi ve Çiçekçiler Esnaf Odası',
   },
   // 4. Ç
   {
     id: 'cigkofte-subesi',
-    name: 'Çiğköfteci & Fast Food Şubesi',
+    name: 'Çiğköfteci ve Fast Food Şubesi',
     emoji: '🌯',
     categoryGroup: 'Yeme - İçme',
     naceCode: '56.10.08',
@@ -78,12 +78,12 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'food',
-    primaryAuthority: 'İl/İlçe Tarım ve Orman Müdürlüğü & Belediye',
+    primaryAuthority: 'İl/İlçe Tarım ve Orman Müdürlüğü ve Belediye',
   },
   // 5. D
   {
     id: 'donerci-kebapci',
-    name: 'Dönerci & Kebapçı Lokantası',
+    name: 'Dönerci ve Kebapçı Lokantası',
     emoji: '🥙',
     categoryGroup: 'Yeme - İçme',
     naceCode: '56.10.07',
@@ -93,14 +93,14 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'food',
-    primaryAuthority: 'İl/İlçe Tarım ve Orman Müdürlüğü & Lokantacılar Odası',
+    primaryAuthority: 'İl/İlçe Tarım ve Orman Müdürlüğü ve Lokantacılar Odası',
   },
   // 6. E
   {
     id: 'eczane-medikal',
-    name: 'Eczane & Medikal Ürünler',
+    name: 'Eczane ve Medikal Ürünler',
     emoji: '💊',
-    categoryGroup: 'Kişisel Bakım & Sağlık',
+    categoryGroup: 'Kişisel Bakım ve Sağlık',
     naceCode: '47.73.01',
     naceDescription: 'Eczacılık Ürünlerinin Perakende Satışı (Eczaneler)',
     defaultM2: 65,
@@ -108,14 +108,14 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'retail',
-    primaryAuthority: 'T.C. Sağlık Bakanlığı TİTCK & Türk Eczacıları Birliği (TEB)',
+    primaryAuthority: 'T.C. Sağlık Bakanlığı TİTCK ve Türk Eczacıları Birliği (TEB)',
   },
   // 7. E
   {
     id: 'emlak-gayrimenkul',
-    name: 'Emlak & Gayrimenkul Danışmanlığı',
+    name: 'Emlak ve Gayrimenkul Danışmanlığı',
     emoji: '🏢',
-    categoryGroup: 'Finans & Hizmet',
+    categoryGroup: 'Finans ve Hizmet',
     naceCode: '68.31.01',
     naceDescription: 'Gayrimenkul Acentelerinin Faaliyetleri (Taşınmaz Ticareti)',
     defaultM2: 50,
@@ -123,12 +123,12 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'service',
-    primaryAuthority: 'T.C. Ticaret Bakanlığı (TTBS) & Emlakçılar Odası',
+    primaryAuthority: 'T.C. Ticaret Bakanlığı (TTBS) ve Emlakçılar Odası',
   },
   // 8. F
   {
     id: 'firin-unlu-mamuller',
-    name: 'Fırın & Unlu Mamüller İmalathanesi',
+    name: 'Fırın ve Unlu Mamüller İmalathanesi',
     emoji: '🥖',
     categoryGroup: 'Yeme - İçme',
     naceCode: '10.71.01',
@@ -138,14 +138,14 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'İleri Girişimci (Teknoloji/İmalat)',
     competitorPoiCategory: 'food',
-    primaryAuthority: 'Tarım ve Orman Bakanlığı & Fırıncılar Odası',
+    primaryAuthority: 'Tarım ve Orman Bakanlığı ve Fırıncılar Odası',
   },
   // 9. G
   {
     id: 'kuafor-guzellik',
-    name: 'Güzellik Salonu, Kuaför & Estetik',
+    name: 'Güzellik Salonu, Kuaför ve Estetik',
     emoji: '💇‍♀️',
-    categoryGroup: 'Kişisel Bakım & Sağlık',
+    categoryGroup: 'Kişisel Bakım ve Sağlık',
     naceCode: '96.02.01',
     naceDescription: 'Güzellik Salonlarının Faaliyetleri (Cilt bakımı, kuaförlük, epilasyon)',
     defaultM2: 75,
@@ -153,14 +153,14 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'service',
-    primaryAuthority: 'İlçe Belediyesi & Kuaförler ve Güzellik Uzmanları Odası',
+    primaryAuthority: 'İlçe Belediyesi ve Kuaförler ve Güzellik Uzmanları Odası',
   },
   // 10. H
   {
     id: 'hukuk-burosu',
-    name: 'Hukuk & Avukatlık Bürosu',
+    name: 'Hukuk ve Avukatlık Bürosu',
     emoji: '⚖️',
-    categoryGroup: 'Finans & Hizmet',
+    categoryGroup: 'Finans ve Hizmet',
     naceCode: '69.10.01',
     naceDescription: 'Hukuki Danışmanlık ve Avukatlık Faaliyetleri',
     defaultM2: 60,
@@ -168,12 +168,12 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'service',
-    primaryAuthority: 'Türkiye Barolar Birliği (TBB) & İlgili İl Barosu',
+    primaryAuthority: 'Türkiye Barolar Birliği (TBB) ve İlgili İl Barosu',
   },
   // 11. K
   {
     id: 'kafe-kahve',
-    name: 'Kafe & Nitelikli Kahve Dükkanı',
+    name: 'Kafe ve Nitelikli Kahve Dükkanı',
     emoji: '☕',
     categoryGroup: 'Yeme - İçme',
     naceCode: '56.30.02',
@@ -183,14 +183,14 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'food',
-    primaryAuthority: 'İlçe Belediyesi & Tarım ve Orman Müdürlüğü',
+    primaryAuthority: 'İlçe Belediyesi ve Tarım ve Orman Müdürlüğü',
   },
   // 12. K
   {
     id: 'kirtasiye-kitap',
-    name: 'Kırtasiye, Kitap & Ofis Malzemeleri',
+    name: 'Kırtasiye, Kitap ve Ofis Malzemeleri',
     emoji: '📚',
-    categoryGroup: 'Perakende & Zanaat',
+    categoryGroup: 'Perakende ve Zanaat',
     naceCode: '47.62.01',
     naceDescription: 'Kitap, Kırtasiye ve Büro Malzemeleri Perakende Ticareti',
     defaultM2: 55,
@@ -198,14 +198,14 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'retail',
-    primaryAuthority: 'İlçe Belediyesi & Kitapçılar Esnaf Odası',
+    primaryAuthority: 'İlçe Belediyesi ve Kitapçılar Esnaf Odası',
   },
   // 13. K (YENİ)
   {
     id: 'kres-gunduz-bakimevi',
-    name: 'Kreş & Gündüz Bakımevi / Anaokulu',
+    name: 'Kreş ve Gündüz Bakımevi / Anaokulu',
     emoji: '👶',
-    categoryGroup: 'Finans & Hizmet',
+    categoryGroup: 'Finans ve Hizmet',
     naceCode: '88.91.01',
     naceDescription: 'Çocuk Gündüz Bakım Faaliyetleri (Kreş, anaokulu, gündüz bakımevi)',
     defaultM2: 220,
@@ -218,9 +218,9 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 14. K
   {
     id: 'kuru-temizleme',
-    name: 'Kuru Temizleme & Terzi Hizmetleri',
+    name: 'Kuru Temizleme ve Terzi Hizmetleri',
     emoji: '👔',
-    categoryGroup: 'Perakende & Zanaat',
+    categoryGroup: 'Perakende ve Zanaat',
     naceCode: '96.01.01',
     naceDescription: 'Çamaşırhane, Kuru Temizleme ve Giysi Onarım Hizmetleri',
     defaultM2: 45,
@@ -228,14 +228,14 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'service',
-    primaryAuthority: 'İlçe Belediyesi & Kuru Temizlemeciler Odası',
+    primaryAuthority: 'İlçe Belediyesi ve Kuru Temizlemeciler Odası',
   },
   // 15. K (YENİ)
   {
     id: 'lojistik-kurye',
-    name: 'Kurye Dağıtım & Şehir İçi Lojistik',
+    name: 'Kurye Dağıtım ve Şehir İçi Lojistik',
     emoji: '🛵',
-    categoryGroup: 'Finans & Hizmet',
+    categoryGroup: 'Finans ve Hizmet',
     naceCode: '53.20.09',
     naceDescription: 'Kurye ve Paket Dağıtım Faaliyetleri (Şehir içi hızlı teslimat)',
     defaultM2: 40,
@@ -248,9 +248,9 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 16. L
   {
     id: 'lastik-servisi',
-    name: 'Lastik, Jant & Hızlı Araç Servisi',
+    name: 'Lastik, Jant ve Hızlı Araç Servisi',
     emoji: '🛞',
-    categoryGroup: 'Perakende & Zanaat',
+    categoryGroup: 'Perakende ve Zanaat',
     naceCode: '45.20.04',
     naceDescription: 'Motorlu Kara Taşıtlarının Lastik Onarımı, Değişimi ve Balans Ayarı',
     defaultM2: 90,
@@ -258,14 +258,14 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'service',
-    primaryAuthority: 'İlçe Belediyesi & Oto Sanatkarları Esnaf Odası',
+    primaryAuthority: 'İlçe Belediyesi ve Oto Sanatkarları Esnaf Odası',
   },
   // 17. M
   {
     id: 'muhasebe-smmm',
-    name: 'Mali Müşavirlik & SMMM Bürosu',
+    name: 'Mali Müşavirlik ve SMMM Bürosu',
     emoji: '📊',
-    categoryGroup: 'Finans & Hizmet',
+    categoryGroup: 'Finans ve Hizmet',
     naceCode: '69.20.01',
     naceDescription: 'Mali Müşavirlik, Muhasebe ve Vergi Danışmanlığı Faaliyetleri',
     defaultM2: 50,
@@ -273,14 +273,14 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'service',
-    primaryAuthority: 'TÜRMOB & İlgili İl SMMM Odası',
+    primaryAuthority: 'TÜRMOB ve İlgili İl SMMM Odası',
   },
   // 18. M (YENİ)
   {
     id: 'mimarlik-muhendislik',
-    name: 'Mimarlık & Mühendislik Proje Ofisi',
+    name: 'Mimarlık ve Mühendislik Proje Ofisi',
     emoji: '📐',
-    categoryGroup: 'Finans & Hizmet',
+    categoryGroup: 'Finans ve Hizmet',
     naceCode: '71.11.01',
     naceDescription: 'Mimarlık Faaliyetleri ve Bina Proje Danışmanlık Hizmetleri',
     defaultM2: 55,
@@ -293,9 +293,9 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 19. O
   {
     id: 'optik-magazasi',
-    name: 'Optik Mağazası & Gözlükçü',
+    name: 'Optik Mağazası ve Gözlükçü',
     emoji: '👓',
-    categoryGroup: 'Kişisel Bakım & Sağlık',
+    categoryGroup: 'Kişisel Bakım ve Sağlık',
     naceCode: '47.78.02',
     naceDescription: 'Gözlük, Lens ve Optik Ürünlerin Perakende Satışı',
     defaultM2: 45,
@@ -303,14 +303,14 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'retail',
-    primaryAuthority: 'T.C. Sağlık Bakanlığı & Türk Optisyen-Gözlükçüler Birliği (TOGB)',
+    primaryAuthority: 'T.C. Sağlık Bakanlığı ve Türk Optisyen-Gözlükçüler Birliği (TOGB)',
   },
   // 20. O
   {
     id: 'oto-ekspertiz',
-    name: 'Oto Ekspertiz & Muayene İstasyonu',
+    name: 'Oto Ekspertiz ve Muayene İstasyonu',
     emoji: '🔍',
-    categoryGroup: 'Perakende & Zanaat',
+    categoryGroup: 'Perakende ve Zanaat',
     naceCode: '71.20.08',
     naceDescription: 'Motorlu Taşıtların Teknik Muayene, Dyno Test ve Ekspertiz Faaliyetleri',
     defaultM2: 120,
@@ -318,14 +318,14 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'İleri Girişimci (Teknoloji/İmalat)',
     competitorPoiCategory: 'service',
-    primaryAuthority: 'Türk Standardları Enstitüsü (TSE 13805) & Ticaret Bakanlığı',
+    primaryAuthority: 'Türk Standardları Enstitüsü (TSE 13805) ve Ticaret Bakanlığı',
   },
   // 21. O
   {
     id: 'oto-yikama',
-    name: 'Oto Yıkama & Detailing Merkezi',
+    name: 'Oto Yıkama ve Detailing Merkezi',
     emoji: '🚿',
-    categoryGroup: 'Perakende & Zanaat',
+    categoryGroup: 'Perakende ve Zanaat',
     naceCode: '45.20.06',
     naceDescription: 'Otomobil Yıkama, Cilalama, Seramik Kaplama ve Benzeri Faaliyetler',
     defaultM2: 130,
@@ -333,12 +333,12 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'service',
-    primaryAuthority: 'İlçe Belediyesi & Su ve Kanalizasyon İdaresi (SKİ Deşarj İzni)',
+    primaryAuthority: 'İlçe Belediyesi ve Su ve Kanalizasyon İdaresi (SKİ Deşarj İzni)',
   },
   // 22. P (YENİ)
   {
     id: 'tatlici-pastane',
-    name: 'Pastane, Tatlıcı & Butik Fırın',
+    name: 'Pastane, Tatlıcı ve Butik Fırın',
     emoji: '🍰',
     categoryGroup: 'Yeme - İçme',
     naceCode: '10.71.02',
@@ -348,14 +348,14 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'food',
-    primaryAuthority: 'İl/İlçe Tarım ve Orman Müdürlüğü & Pastacılar Odası',
+    primaryAuthority: 'İl/İlçe Tarım ve Orman Müdürlüğü ve Pastacılar Odası',
   },
   // 23. P
   {
     id: 'petshop-urunleri',
-    name: 'Petshop & Veteriner Ürünleri',
+    name: 'Petshop ve Veteriner Ürünleri',
     emoji: '🐾',
-    categoryGroup: 'Perakende & Zanaat',
+    categoryGroup: 'Perakende ve Zanaat',
     naceCode: '47.76.02',
     naceDescription: 'Evcil Hayvanlar ile Bunların Mama ve Yemlerinin Perakende Satışı',
     defaultM2: 50,
@@ -363,14 +363,14 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'retail',
-    primaryAuthority: 'İlçe Belediyesi & İlçe Tarım Müdürlüğü',
+    primaryAuthority: 'İlçe Belediyesi ve İlçe Tarım Müdürlüğü',
   },
   // 24. P
   {
     id: 'pilates-yoga',
-    name: 'Pilates, Yoga & Reformer Stüdyosu',
+    name: 'Pilates, Yoga ve Reformer Stüdyosu',
     emoji: '🧘‍♀️',
-    categoryGroup: 'Kişisel Bakım & Sağlık',
+    categoryGroup: 'Kişisel Bakım ve Sağlık',
     naceCode: '93.13.01',
     naceDescription: 'Fitness, Pilates ve Vücut Geliştirme Merkezleri Faaliyetleri',
     defaultM2: 90,
@@ -378,14 +378,14 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'service',
-    primaryAuthority: 'Gençlik ve Spor İl Müdürlüğü & Türkiye Cimnastik Federasyonu',
+    primaryAuthority: 'Gençlik ve Spor İl Müdürlüğü ve Türkiye Cimnastik Federasyonu',
   },
   // 25. P (YENİ)
   {
     id: 'psikolojik-danismanlik',
-    name: 'Psikolojik Danışmanlık & Terapi',
+    name: 'Psikolojik Danışmanlık ve Terapi',
     emoji: '🧠',
-    categoryGroup: 'Kişisel Bakım & Sağlık',
+    categoryGroup: 'Kişisel Bakım ve Sağlık',
     naceCode: '86.90.14',
     naceDescription: 'Psikolog ve Aile Danışmanlığı Faaliyetleri (Tıp doktoru olmayanlarca)',
     defaultM2: 55,
@@ -398,7 +398,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 26. R
   {
     id: 'restoran-lokanta',
-    name: 'Restoran, Lokanta & Yemek Servisi',
+    name: 'Restoran, Lokanta ve Yemek Servisi',
     emoji: '🍽️',
     categoryGroup: 'Yeme - İçme',
     naceCode: '56.10.08',
@@ -408,14 +408,14 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'food',
-    primaryAuthority: 'Tarım ve Orman Bakanlığı & İlçe Belediyesi',
+    primaryAuthority: 'Tarım ve Orman Bakanlığı ve İlçe Belediyesi',
   },
   // 27. S
   {
     id: 'sigorta-acentesi',
     name: 'Sigorta Acentesi (SEDDK / Levha)',
     emoji: '🛡️',
-    categoryGroup: 'Finans & Hizmet',
+    categoryGroup: 'Finans ve Hizmet',
     naceCode: '66.22.01',
     naceDescription: 'Sigorta Acentelerinin ve Aracılarının Faaliyetleri',
     defaultM2: 45,
@@ -428,9 +428,9 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 28. S (YENİ)
   {
     id: 'surucu-kursu',
-    name: 'Sürücü Kursu & MTSK Merkezi',
+    name: 'Sürücü Kursu ve MTSK Merkezi',
     emoji: '🚗',
-    categoryGroup: 'Finans & Hizmet',
+    categoryGroup: 'Finans ve Hizmet',
     naceCode: '85.53.01',
     naceDescription: 'Sürücü Kursu Faaliyetleri (Motorlu Taşıt Sürücüleri Kursu)',
     defaultM2: 140,
@@ -443,9 +443,9 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 29. S
   {
     id: 'market-bakkal',
-    name: 'Süpermarket & Bakkal',
+    name: 'Süpermarket ve Bakkal',
     emoji: '🛒',
-    categoryGroup: 'Perakende & Zanaat',
+    categoryGroup: 'Perakende ve Zanaat',
     naceCode: '47.11.01',
     naceDescription: 'Bakkal ve Marketlerde Gıda, İçecek ve Tütün Perakende Ticareti',
     defaultM2: 85,
@@ -453,14 +453,14 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'retail',
-    primaryAuthority: 'İlçe Belediyesi & Bakkallar Esnaf Odası',
+    primaryAuthority: 'İlçe Belediyesi ve Bakkallar Esnaf Odası',
   },
   // 30. T
   {
     id: 'telefon-aksesuar',
-    name: 'Telefon, Tablet & Bilişim Aksesuarı',
+    name: 'Telefon, Tablet ve Bilişim Aksesuarı',
     emoji: '📱',
-    categoryGroup: 'Perakende & Zanaat',
+    categoryGroup: 'Perakende ve Zanaat',
     naceCode: '47.42.01',
     naceDescription: 'Telekomünikasyon Teçhizatı, Telefon ve Aksesuar Perakende Satışı',
     defaultM2: 35,
@@ -468,14 +468,14 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'retail',
-    primaryAuthority: 'İlçe Belediyesi & İletişimciler Esnaf Odası',
+    primaryAuthority: 'İlçe Belediyesi ve İletişimciler Esnaf Odası',
   },
   // 31. V (YENİ)
   {
     id: 'veteriner-klinigi',
-    name: 'Veteriner Kliniği & Hayvan Hastanesi',
+    name: 'Veteriner Kliniği ve Hayvan Hastanesi',
     emoji: '🩺',
-    categoryGroup: 'Kişisel Bakım & Sağlık',
+    categoryGroup: 'Kişisel Bakım ve Sağlık',
     naceCode: '75.00.02',
     naceDescription: 'Evcil Hayvanlara Yönelik Veterinerlik Hizmetleri ve Klinik Faaliyetleri',
     defaultM2: 85,
@@ -483,12 +483,12 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'İleri Girişimci (Teknoloji/İmalat)',
     competitorPoiCategory: 'service',
-    primaryAuthority: 'Tarım ve Orman Bakanlığı & Türk Veteriner Hekimleri Birliği (TVHB)',
+    primaryAuthority: 'Tarım ve Orman Bakanlığı ve Türk Veteriner Hekimleri Birliği (TVHB)',
   },
   // 32. W (YENİ)
   {
     id: 'waffle-cikolata',
-    name: 'Waffle & Butik Tatlıcı',
+    name: 'Waffle ve Butik Tatlıcı',
     emoji: '🧇',
     categoryGroup: 'Yeme - İçme',
     naceCode: '56.10.08',
@@ -498,14 +498,14 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'Geleneksel Girişimci',
     competitorPoiCategory: 'food',
-    primaryAuthority: 'İl/İlçe Tarım ve Orman Müdürlüğü & Belediye',
+    primaryAuthority: 'İl/İlçe Tarım ve Orman Müdürlüğü ve Belediye',
   },
   // 33. Y
   {
     id: 'yazilim-ajans',
-    name: 'Yazılım, SaaS & Dijital Ajans',
+    name: 'Yazılım, SaaS ve Dijital Ajans',
     emoji: '💻',
-    categoryGroup: 'Finans & Hizmet',
+    categoryGroup: 'Finans ve Hizmet',
     naceCode: '62.01.01',
     naceDescription: 'Bilgisayar Programlama Faaliyetleri (Sistem, web, yapay zeka, mobil uygulama)',
     defaultM2: 60,
@@ -513,13 +513,13 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
     isKosgebEligible: true,
     kosgebCategory: 'İleri Girişimci (Teknoloji/İmalat)',
     competitorPoiCategory: 'service',
-    primaryAuthority: 'Sanayi ve Teknoloji Bakanlığı & Bilişim İhracatçıları Birliği (HİB)',
+    primaryAuthority: 'Sanayi ve Teknoloji Bakanlığı ve Bilişim İhracatçıları Birliği (HİB)',
   },
 
   // --- YENİ EKLENEN 22 MASTER SEKTÖR ---
   {
   "id": "bubble-tea-bar",
-  "name": "Bubble Tea & Özel İçecek Barı",
+  "name": "Bubble Tea ve Özel İçecek Barı",
   "emoji": "🧋",
   "categoryGroup": "Yeme - İçme",
   "naceCode": "56.30.02",
@@ -529,11 +529,11 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": true,
   "kosgebCategory": "Geleneksel Girişimci",
   "competitorPoiCategory": "food",
-  "primaryAuthority": "İl/İlçe Tarım ve Orman Müdürlüğü & Belediye"
+  "primaryAuthority": "İl/İlçe Tarım ve Orman Müdürlüğü ve Belediye"
 },
   {
   "id": "butik-burger",
-  "name": "Butik Burger & Sokak Lezzetleri",
+  "name": "Butik Burger ve Sokak Lezzetleri",
   "emoji": "🍔",
   "categoryGroup": "Yeme - İçme",
   "naceCode": "56.10.08",
@@ -543,11 +543,11 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": true,
   "kosgebCategory": "Geleneksel Girişimci",
   "competitorPoiCategory": "food",
-  "primaryAuthority": "İl/İlçe Tarım ve Orman Müdürlüğü & Lokantacılar Odası"
+  "primaryAuthority": "İl/İlçe Tarım ve Orman Müdürlüğü ve Lokantacılar Odası"
 },
   {
   "id": "dondurma-gelato",
-  "name": "Artisan Dondurmacı & Gelato Barı",
+  "name": "Artisan Dondurmacı ve Gelato Barı",
   "emoji": "🍨",
   "categoryGroup": "Yeme - İçme",
   "naceCode": "56.10.05",
@@ -557,11 +557,11 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": true,
   "kosgebCategory": "Geleneksel Girişimci",
   "competitorPoiCategory": "food",
-  "primaryAuthority": "İl/İlçe Tarım ve Orman Müdürlüğü & Belediye"
+  "primaryAuthority": "İl/İlçe Tarım ve Orman Müdürlüğü ve Belediye"
 },
   {
   "id": "kahvalti-borek-salonu",
-  "name": "Kahvaltı & Serpme Börek Salonu",
+  "name": "Kahvaltı ve Serpme Börek Salonu",
   "emoji": "🍳",
   "categoryGroup": "Yeme - İçme",
   "naceCode": "56.10.01",
@@ -571,11 +571,11 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": true,
   "kosgebCategory": "Geleneksel Girişimci",
   "competitorPoiCategory": "food",
-  "primaryAuthority": "İl/İlçe Tarım ve Orman Müdürlüğü & Belediye"
+  "primaryAuthority": "İl/İlçe Tarım ve Orman Müdürlüğü ve Belediye"
 },
   {
   "id": "corbaci-paca",
-  "name": "Tarihi Gece Çorbacısı & Paça Salonu",
+  "name": "Tarihi Gece Çorbacısı ve Paça Salonu",
   "emoji": "🥣",
   "categoryGroup": "Yeme - İçme",
   "naceCode": "56.10.01",
@@ -585,13 +585,13 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": true,
   "kosgebCategory": "Geleneksel Girişimci",
   "competitorPoiCategory": "food",
-  "primaryAuthority": "İl/İlçe Tarım ve Orman Müdürlüğü & Belediye"
+  "primaryAuthority": "İl/İlçe Tarım ve Orman Müdürlüğü ve Belediye"
 },
   {
   "id": "guzellik-lazer-merkezi",
-  "name": "Güzellik & Lazer Epilasyon Merkezi",
+  "name": "Güzellik ve Lazer Epilasyon Merkezi",
   "emoji": "💄",
-  "categoryGroup": "Kişisel Bakım & Sağlık",
+  "categoryGroup": "Kişisel Bakım ve Sağlık",
   "naceCode": "96.02.03",
   "naceDescription": "Güzellik Salonlarının Faaliyetleri (Cilt bakımı, epilasyon, masaj vb.)",
   "defaultM2": 85,
@@ -599,13 +599,13 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": true,
   "kosgebCategory": "Geleneksel Girişimci",
   "competitorPoiCategory": "service",
-  "primaryAuthority": "İl Sağlık Müdürlüğü & Belediye Ruhsat Müdürlüğü"
+  "primaryAuthority": "İl Sağlık Müdürlüğü ve Belediye Ruhsat Müdürlüğü"
 },
   {
   "id": "nail-art-protez-tirnak",
-  "name": "Nail Art & Protez Tırnak Stüdyosu",
+  "name": "Nail Art ve Protez Tırnak Stüdyosu",
   "emoji": "💅",
-  "categoryGroup": "Kişisel Bakım & Sağlık",
+  "categoryGroup": "Kişisel Bakım ve Sağlık",
   "naceCode": "96.02.04",
   "naceDescription": "Manikür, Pedikür ve Tırnak Tasarım Hizmetleri",
   "defaultM2": 40,
@@ -613,13 +613,13 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": true,
   "kosgebCategory": "Geleneksel Girişimci",
   "competitorPoiCategory": "service",
-  "primaryAuthority": "Kuaförler ve Manikürcüler Esnaf Odası & Belediye"
+  "primaryAuthority": "Kuaförler ve Manikürcüler Esnaf Odası ve Belediye"
 },
   {
   "id": "diyetisyen-beslenme-klinigi",
-  "name": "Diyetisyen & Beslenme Danışmanlığı",
+  "name": "Diyetisyen ve Beslenme Danışmanlığı",
   "emoji": "🥗",
-  "categoryGroup": "Kişisel Bakım & Sağlık",
+  "categoryGroup": "Kişisel Bakım ve Sağlık",
   "naceCode": "86.90.17",
   "naceDescription": "Tıp Dışı Sağlık Danışmanlığı (Diyetisyen ve Beslenme Uzmanları)",
   "defaultM2": 45,
@@ -627,13 +627,13 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": true,
   "kosgebCategory": "Geleneksel Girişimci",
   "competitorPoiCategory": "service",
-  "primaryAuthority": "T.C. Sağlık Bakanlığı & Türkiye Diyetisyenler Derneği"
+  "primaryAuthority": "T.C. Sağlık Bakanlığı ve Türkiye Diyetisyenler Derneği"
 },
   {
   "id": "yeni-nesil-berber",
-  "name": "Yeni Nesil Berber & Erkek Bakım Salonu",
+  "name": "Yeni Nesil Berber ve Erkek Bakım Salonu",
   "emoji": "💈",
-  "categoryGroup": "Kişisel Bakım & Sağlık",
+  "categoryGroup": "Kişisel Bakım ve Sağlık",
   "naceCode": "96.02.01",
   "naceDescription": "Erkek Berberliği ve Saç Kesim Faaliyetleri",
   "defaultM2": 50,
@@ -641,13 +641,13 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": true,
   "kosgebCategory": "Geleneksel Girişimci",
   "competitorPoiCategory": "service",
-  "primaryAuthority": "Berberler ve Kuaförler Esnaf Odası & Belediye"
+  "primaryAuthority": "Berberler ve Kuaförler Esnaf Odası ve Belediye"
 },
   {
   "id": "nalbur-yapi-market",
-  "name": "Nalbur & Yapı Hırdavat Marketi",
+  "name": "Nalbur ve Yapı Hırdavat Marketi",
   "emoji": "🔨",
-  "categoryGroup": "Perakende & Zanaat",
+  "categoryGroup": "Perakende ve Zanaat",
   "naceCode": "47.52.01",
   "naceDescription": "Hırdavat, Boya, Tesisat ve Cam Mallarının Perakende Ticareti",
   "defaultM2": 120,
@@ -655,13 +655,13 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": true,
   "kosgebCategory": "Geleneksel Girişimci",
   "competitorPoiCategory": "retail",
-  "primaryAuthority": "Demirciler ve Hırdavatçılar Odası & Belediye"
+  "primaryAuthority": "Demirciler ve Hırdavatçılar Odası ve Belediye"
 },
   {
   "id": "kuyumcu-sarraf",
-  "name": "Kuyumcu & Sarrafiye Mağazası",
+  "name": "Kuyumcu ve Sarrafiye Mağazası",
   "emoji": "💍",
-  "categoryGroup": "Perakende & Zanaat",
+  "categoryGroup": "Perakende ve Zanaat",
   "naceCode": "47.77.01",
   "naceDescription": "Belirli Bir Mala Tahsis Edilmiş Mağazalarda Altın ve Mücevher Perakende Ticareti",
   "defaultM2": 35,
@@ -669,13 +669,13 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": false,
   "kosgebCategory": "Geleneksel Girişimci",
   "competitorPoiCategory": "retail",
-  "primaryAuthority": "T.C. Ticaret Bakanlığı & Kuyumcular Odası & MASAK"
+  "primaryAuthority": "T.C. Ticaret Bakanlığı ve Kuyumcular Odası ve MASAK"
 },
   {
   "id": "zuccaciye-ev-esyalari",
-  "name": "Züccaciye & Ev Eşyaları Mağazası",
+  "name": "Züccaciye ve Ev Eşyaları Mağazası",
   "emoji": "🍽️",
-  "categoryGroup": "Perakende & Zanaat",
+  "categoryGroup": "Perakende ve Zanaat",
   "naceCode": "47.59.02",
   "naceDescription": "Çatal Bıçak Takımı, Mutfak Eşyası ve Porselen Perakende Ticareti",
   "defaultM2": 90,
@@ -683,13 +683,13 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": true,
   "kosgebCategory": "Geleneksel Girişimci",
   "competitorPoiCategory": "retail",
-  "primaryAuthority": "Ticaret Odası & Belediye"
+  "primaryAuthority": "Ticaret Odası ve Belediye"
 },
   {
   "id": "dijital-baski-matbaa",
-  "name": "Dijital Baskı & Matbaa Merkezi",
+  "name": "Dijital Baskı ve Matbaa Merkezi",
   "emoji": "🖨️",
-  "categoryGroup": "Perakende & Zanaat",
+  "categoryGroup": "Perakende ve Zanaat",
   "naceCode": "18.12.01",
   "naceDescription": "Diğer Matbaacılık Faaliyetleri (Dijital, ofset, tabela, folyo)",
   "defaultM2": 70,
@@ -697,13 +697,13 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": true,
   "kosgebCategory": "İleri Girişimci (Teknoloji/İmalat)",
   "competitorPoiCategory": "service",
-  "primaryAuthority": "Matbaacılar Esnaf Odası & Belediye"
+  "primaryAuthority": "Matbaacılar Esnaf Odası ve Belediye"
 },
   {
   "id": "dil-okulu-kurs",
-  "name": "Yabancı Dil Kursu & Sınav Hazırlık",
+  "name": "Yabancı Dil Kursu ve Sınav Hazırlık",
   "emoji": "📚",
-  "categoryGroup": "Finans & Hizmet",
+  "categoryGroup": "Finans ve Hizmet",
   "naceCode": "85.59.03",
   "naceDescription": "Dil ve Konuşma Becerileri Eğitimi Veren Özel Kurslar",
   "defaultM2": 160,
@@ -715,9 +715,9 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "turizm-seyahat-acentesi",
-  "name": "Turizm & Seyahat Acentesi (TÜRSAB)",
+  "name": "Turizm ve Seyahat Acentesi (TÜRSAB)",
   "emoji": "✈️",
-  "categoryGroup": "Finans & Hizmet",
+  "categoryGroup": "Finans ve Hizmet",
   "naceCode": "79.11.01",
   "naceDescription": "Seyahat Acentesi Faaliyetleri (Ulaşım, konaklama, tur organizasyonu)",
   "defaultM2": 50,
@@ -725,13 +725,13 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": true,
   "kosgebCategory": "Geleneksel Girişimci",
   "competitorPoiCategory": "service",
-  "primaryAuthority": "Kültür ve Turizm Bakanlığı & TÜRSAB"
+  "primaryAuthority": "Kültür ve Turizm Bakanlığı ve TÜRSAB"
 },
   {
   "id": "parti-cocuk-oyun-evi",
-  "name": "Çocuk Oyun Evi & Doğum Günü Atölyesi",
+  "name": "Çocuk Oyun Evi ve Doğum Günü Atölyesi",
   "emoji": "🎈",
-  "categoryGroup": "Finans & Hizmet",
+  "categoryGroup": "Finans ve Hizmet",
   "naceCode": "93.29.02",
   "naceDescription": "Çocuk Oyun Alanları, Softplay ve Eğlence Parkı Faaliyetleri",
   "defaultM2": 120,
@@ -739,13 +739,13 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": true,
   "kosgebCategory": "Geleneksel Girişimci",
   "competitorPoiCategory": "service",
-  "primaryAuthority": "İlçe Belediyesi Ruhsat ve Denetim Müdürlüğü & TSE"
+  "primaryAuthority": "İlçe Belediyesi Ruhsat ve Denetim Müdürlüğü ve TSE"
 },
   {
   "id": "oto-kiralama-rentacar",
-  "name": "Oto Kiralama & Rent A Car Ofisi",
+  "name": "Oto Kiralama ve Rent A Car Ofisi",
   "emoji": "🚘",
-  "categoryGroup": "Finans & Hizmet",
+  "categoryGroup": "Finans ve Hizmet",
   "naceCode": "77.11.01",
   "naceDescription": "Motorlu Kara Taşıtlarının Sürücüsüz Olarak Kiralanması (Rent A Car)",
   "defaultM2": 45,
@@ -753,13 +753,13 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": true,
   "kosgebCategory": "Geleneksel Girişimci",
   "competitorPoiCategory": "service",
-  "primaryAuthority": "T.C. Ticaret Bakanlığı & Emniyet Genel Müdürlüğü (KABİS)"
+  "primaryAuthority": "T.C. Ticaret Bakanlığı ve Emniyet Genel Müdürlüğü (KABİS)"
 },
   {
   "id": "oto-yedek-parca",
-  "name": "Oto Yedek Parça & Akü Satış",
+  "name": "Oto Yedek Parça ve Akü Satış",
   "emoji": "⚙️",
-  "categoryGroup": "Perakende & Zanaat",
+  "categoryGroup": "Perakende ve Zanaat",
   "naceCode": "45.32.02",
   "naceDescription": "Motorlu Kara Taşıtlarının Parça ve Aksesuarlarının Perakende Ticareti",
   "defaultM2": 80,
@@ -767,13 +767,13 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": true,
   "kosgebCategory": "Geleneksel Girişimci",
   "competitorPoiCategory": "retail",
-  "primaryAuthority": "Ticaret Odası & Belediye"
+  "primaryAuthority": "Ticaret Odası ve Belediye"
 },
   {
   "id": "dijital-pazarlama-ajansi",
-  "name": "Dijital Pazarlama & Sosyal Medya Ajansı",
+  "name": "Dijital Pazarlama ve Sosyal Medya Ajansı",
   "emoji": "📢",
-  "categoryGroup": "Finans & Hizmet",
+  "categoryGroup": "Finans ve Hizmet",
   "naceCode": "73.11.01",
   "naceDescription": "Reklam Ajanslarının Faaliyetleri (Dijital medya, sosyal medya, SEO)",
   "defaultM2": 60,
@@ -781,13 +781,13 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": true,
   "kosgebCategory": "İleri Girişimci (Teknoloji/İmalat)",
   "competitorPoiCategory": "service",
-  "primaryAuthority": "Ticaret Odası & Bilişim İhracatçıları Birliği (HİB)"
+  "primaryAuthority": "Ticaret Odası ve Bilişim İhracatçıları Birliği (HİB)"
 },
   {
   "id": "mobilya-dekorasyon",
-  "name": "Butik Mobilya & Ev Dekorasyonu",
+  "name": "Butik Mobilya ve Ev Dekorasyonu",
   "emoji": "🛋️",
-  "categoryGroup": "Perakende & Zanaat",
+  "categoryGroup": "Perakende ve Zanaat",
   "naceCode": "47.59.01",
   "naceDescription": "Ev Mobilyalarının Perakende Ticareti",
   "defaultM2": 140,
@@ -795,13 +795,13 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": true,
   "kosgebCategory": "Geleneksel Girişimci",
   "competitorPoiCategory": "retail",
-  "primaryAuthority": "Mobilyacılar Odası & Ticaret Odası"
+  "primaryAuthority": "Mobilyacılar Odası ve Ticaret Odası"
 },
   {
   "id": "cilingir-anahtar",
-  "name": "Çilingir & Güvenlik Kilit Atölyesi",
+  "name": "Çilingir ve Güvenlik Kilit Atölyesi",
   "emoji": "🔑",
-  "categoryGroup": "Perakende & Zanaat",
+  "categoryGroup": "Perakende ve Zanaat",
   "naceCode": "95.29.03",
   "naceDescription": "Kilit ve Anahtar Tamiri, Çilingirlik Hizmetleri ve Anahtar Çoğaltma",
   "defaultM2": 30,
@@ -809,13 +809,13 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": true,
   "kosgebCategory": "Geleneksel Girişimci",
   "competitorPoiCategory": "service",
-  "primaryAuthority": "Çilingirler ve Anahtarcılar Odası & İl Emniyet Müdürlüğü"
+  "primaryAuthority": "Çilingirler ve Anahtarcılar Odası ve İl Emniyet Müdürlüğü"
 },
   {
   "id": "oto-tamir-mekanik",
-  "name": "Oto Tamir & Mekanik Bakım Servisi",
+  "name": "Oto Tamir ve Mekanik Bakım Servisi",
   "emoji": "🔧",
-  "categoryGroup": "Otomotiv & Sanayi",
+  "categoryGroup": "Otomotiv ve Sanayi",
   "naceCode": "45.20.01",
   "naceDescription": "Motorlu Kara Taşıtlarının Genel Bakım ve Onarım Hizmetleri (Mekanik, motor, fren)",
   "defaultM2": 110,
@@ -823,7 +823,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   "isKosgebEligible": true,
   "kosgebCategory": "İleri Girişimci (Teknoloji/İmalat)",
   "competitorPoiCategory": "service",
-  "primaryAuthority": "Madeni Eşya ve Sanatkarlar Odası & Sanayi İl Müdürlüğü"
+  "primaryAuthority": "Madeni Eşya ve Sanatkarlar Odası ve Sanayi İl Müdürlüğü"
 },
 ];
 

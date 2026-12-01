@@ -6,6 +6,7 @@ import { Mail, ArrowUpRight } from 'lucide-react';
 import { SiteLogo, BRAND_TAGLINE } from '@/features/shared';
 import { CONTACT_EMAILS } from '@/features/shared/constants/contact';
 import { BrandWordmark } from '@/components/girisimco/brand-wordmark';
+import { GC_PAGE_CONTAINER_CLASS } from '@/components/girisimco/home/layout-scale.config';
 import { cn } from '@/lib/utils';
 
 export function Footer() {
@@ -47,7 +48,7 @@ export function Footer() {
 
   return (
     <footer className="relative z-10 border-t border-slate-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-xl pt-12 pb-8 sm:pt-16 sm:pb-10">
-      <div className="mx-auto w-full max-w-[1280px] px-5 lg:px-8">
+      <div className={cn("mx-auto w-full px-5 lg:px-8", GC_PAGE_CONTAINER_CLASS)}>
         
         {/* Üst Ana Izgara */}
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">

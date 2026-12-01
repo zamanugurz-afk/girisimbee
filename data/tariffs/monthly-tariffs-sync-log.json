@@ -1,0 +1,75 @@
+{
+  "timestamp": "2026-11-29T00:04:56.439Z",
+  "cycleId": "2026-09",
+  "versionCode": "2026.09",
+  "monthName": "Eylül",
+  "year": 2026,
+  "lastVerifiedDate": "1 Eylül 2026",
+  "nextSyncAt": "1 Ekim 2026 00:00 TSİ",
+  "totalProfessionsSynced": 31,
+  "totalJobItemsSynced": 144,
+  "totalRegionalDistrictsSynced": 53,
+  "legalBasesCount": 16,
+  "activeChamberAuthorities": [
+    "Türkiye Barolar Birliği (TBB) ve Adalet Bakanlığı",
+    "Türkiye Noterler Birliği (TNB) ve T.C. Adalet Bakanlığı",
+    "T.C. Adalet Bakanlığı Arabuluculuk Daire Başkanlığı",
+    "TÜRMOB (Türkiye Serbest Muhasebeci Mali Müşavirler ve Yeminli Mali Müşavirler Odaları Birliği)",
+    "TMMOB Mimarlar Odası Genel Merkezi",
+    "TMMOB İnşaat Mühendisleri Odası",
+    "TMMOB Makina Mühendisleri Odası",
+    "TMMOB Harita ve Kadastro Mühendisleri Odası",
+    "TMMOB Elektrik Mühendisleri Odası ve Elektrik Teknisyenleri Federasyonu",
+    "TESK (Türkiye Esnaf ve Sanatkarlar Konfederasyonu) ve İl Esnaf Odaları Birlikleri",
+    "Türk Dişhekimleri Birliği (TDB) Merkez Yönetim Kurulu",
+    "Türk Veteriner Hekimleri Birliği ve İl Veteriner Hekimler Odaları",
+    "Sermaye Piyasası Kurulu (SPK) ve Türkiye Değerleme Uzmanları Birliği (TDUB)",
+    "T.C. Ulaştırma ve Altyapı Bakanlığı ve Evden Eve Nakliyeciler Derneği (END)",
+    "T.C. Sağlık Bakanlığı ve İlgili Meslek Dernekleri",
+    "Girişimbee Piyasa Analitikleri ve Sektör Birlikleri Konsensüsü"
+  ],
+  "sampleAuditedTariffs": [
+    {
+      "professionId": "avukat",
+      "professionTitle": "Avukatlık ve Hukuki Danışmanlık",
+      "authority": "Türkiye Barolar Birliği (TBB) ve Adalet Bakanlığı",
+      "sampleJob": "Ağır Ceza Mahkemesi Sanık Müdafiliği",
+      "officialFloorFee": 48000,
+      "avgMarketFee": 120000
+    },
+    {
+      "professionId": "smmm",
+      "professionTitle": "Mali Müşavirlik (SMMM) ve Muhasebe",
+      "authority": "TÜRMOB (Türkiye Serbest Muhasebeci Mali Müşavirler ve Yeminli Mali Müşavirler Odaları Birliği)",
+      "sampleJob": "Şahıs İşletmesi Aylık Muhasebe (İşletme Defteri)",
+      "officialFloorFee": 2600,
+      "avgMarketFee": 3800
+    },
+    {
+      "professionId": "mimar",
+      "professionTitle": "Mimarlık ve İç Mimarlık",
+      "authority": "TMMOB Mimarlar Odası Genel Merkezi",
+      "sampleJob": "Müstakil Konut / Villa Mimari Ruhsat Projesi (200-350 m²)",
+      "officialFloorFee": 65000,
+      "avgMarketFee": 130000
+    },
+    {
+      "professionId": "tesisatci",
+      "professionTitle": "Sıhhi Tesisatçı ve Doğalgaz",
+      "authority": "TESK (Türkiye Esnaf ve Sanatkarlar Konfederasyonu) ve İl Esnaf Odaları Birlikleri",
+      "sampleJob": "Termal Kamera ve Akustik Cihazla Kırmadan Su Kaçağı Tespiti",
+      "officialFloorFee": 2200,
+      "avgMarketFee": 3800
+    },
+    {
+      "professionId": "dis-hekimi",
+      "professionTitle": "Diş Hekimliği ve Ağız Sağlığı",
+      "authority": "Türk Dişhekimleri Birliği (TDB) Merkez Yönetim Kurulu",
+      "sampleJob": "Diş Hekimi Muayenesi ve Panoramik Röntgen",
+      "officialFloorFee": 1400,
+      "avgMarketFee": 2600
+    }
+  ],
+  "regulatoryStatus": "OFFICIAL_COMPLIANT",
+  "status": "SUCCESS"
+}

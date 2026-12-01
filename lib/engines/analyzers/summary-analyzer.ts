@@ -1,18 +1,18 @@
 import type { Recommendation, ConfidenceLabel } from '@/types';
 
 const REC_LABEL: Record<Recommendation, string> = {
-  buy: 'BUY NOW',
-  'good-deal': 'GOOD DEAL',
-  negotiate: 'NEGOTIATE',
-  wait: 'WAIT',
-  avoid: 'AVOID',
+  buy: 'HEMEN DEĞERLENDİR',
+  'good-deal': 'GÜÇLÜ FIRSAT',
+  negotiate: 'PAZARLIK YAPILABİLİR',
+  wait: 'BEKLE / TAKİP ET',
+  avoid: 'DİKKAT / UZAK DUR',
 };
 
 const CONFIDENCE_LABELS: Record<ConfidenceLabel, string> = {
-  'very-high': 'Very High',
-  high: 'High',
-  medium: 'Medium',
-  low: 'Low',
+  'very-high': 'Çok Yüksek',
+  high: 'Yüksek',
+  medium: 'Orta',
+  low: 'Düşük',
 };
 
 export interface SummaryInput {
@@ -41,23 +41,23 @@ export function generateAISummary(input: SummaryInput): string {
   const sentences: string[] = [];
 
   if (input.priceVsMarketPct !== 0) {
-    const direction = input.priceVsMarketPct < 0 ? 'below' : 'above';
+    const direction = input.priceVsMarketPct < 0 ? 'altında' : 'üzerinde';
     sentences.push(
-      `Price is ${Math.abs(input.priceVsMarketPct).toFixed(0)}% ${direction} market average.`,
+      `Fiyat piyasa ortalamasının %${Math.abs(input.priceVsMarketPct).toFixed(0)} ${direction}.`,
     );
   } else {
-    sentences.push('Price is at market average.');
+    sentences.push('Fiyat piyasa ortalaması seviyesinde.');
   }
 
   if (input.sellerScore >= 65) {
-    sentences.push('Seller looks trustworthy.');
+    sentences.push('Satıcı profili yüksek güvenilirlik sunuyor.');
   } else if (input.sellerScore >= 40) {
-    sentences.push('Seller has moderate trustworthiness.');
+    sentences.push('Satıcı profili standart güvenilirlik seviyesinde.');
   } else {
-    sentences.push('Seller trust is low — proceed with caution.');
+    sentences.push('Satıcı güvenilirlik skoru düşük — dikkatli olunması önerilir.');
   }
 
-  sentences.push(`Recommended action: ${REC_LABEL[input.recommendation]}.`);
+  sentences.push(`Önerilen aksiyon: ${REC_LABEL[input.recommendation]}.`);
 
   return sentences.slice(0, 3).join(' ');
 }

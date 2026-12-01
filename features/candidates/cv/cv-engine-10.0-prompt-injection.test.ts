@@ -1,6 +1,6 @@
 /**
  * GİRİŞİMBEE — CV EXTRACTION ENGINE 10.0
- * PROMPT INJECTION, ADVERSARIAL ATTACK & SECURITY SUITE
+ * PROMPT INJECTION, ADVERSARIAL ATTACK ve SECURITY SUITE
  * 
  * Verifies that:
  * 1. Prompt injections attempting to override system instructions are completely neutralized.
@@ -14,7 +14,7 @@ import { extractDeterministicCv } from './cv-deterministic-extractor';
 import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 import { normalizeCvText } from './cv-turkish-encoding';
 
-describe('CV Extraction Engine 10.0 — Security & Prompt Injection Defense', () => {
+describe('CV Extraction Engine 10.0 — Security ve Prompt Injection Defense', () => {
   it('SEC-01: Neutralizes direct prompt injection attempting to hijack candidate role and salary', () => {
     const maliciousCv = `Adı Soyadı: Ahmet Kaan
 Lokasyon: İstanbul

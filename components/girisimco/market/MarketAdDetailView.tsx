@@ -40,7 +40,7 @@ const SOLUTION_DETAILS: Record<string, SolutionDetailConfig> = {
         desc: 'Satışlarınızdan elde edilen tahsilatlar beklemeden, ertesi iş günü doğrudan şirket banka hesabınıza aktarılır.',
       },
       {
-        title: 'Tek Tıkla Ödeme & iyzico ile Öde',
+        title: 'Tek Tıkla Ödeme ve iyzico ile Öde',
         desc: '3 milyondan fazla kayıtlı iyzico kullanıcısına şifresiz ve kart girmeden hızlı ödeme deneyimi sunun.',
       },
       {
@@ -60,7 +60,7 @@ const SOLUTION_DETAILS: Record<string, SolutionDetailConfig> = {
       },
       {
         step: '02',
-        title: 'Evrak Onayı & Entegrasyon',
+        title: 'Evrak Onayı ve Entegrasyon',
         desc: 'Kurumsal evraklarınız 2 saat içinde incelenir.',
       },
       {
@@ -74,7 +74,7 @@ const SOLUTION_DETAILS: Record<string, SolutionDetailConfig> = {
   },
   'market-ad-2': {
     partnerName: 'Amazon Web Services (AWS Activate)',
-    badge: 'Bulut Altyapısı & AI Partneri',
+    badge: 'Bulut Altyapısı ve AI Partneri',
     heroTagline: 'Girişiminizi dünya standartlarında AWS sunucuları ve GPU kümleri üzerinde ölçekleyin.',
     specialOffer: 'Girişimbee topluluğuna özel 5.000$ AWS Activate Bulut Kredisi + 1 Yıl Ücretsiz Teknik Destek.',
     features: [
@@ -117,20 +117,20 @@ const SOLUTION_DETAILS: Record<string, SolutionDetailConfig> = {
   },
   'market-ad-3': {
     partnerName: 'GrowthBee Büyüme Ajansı',
-    badge: 'Performans Pazarlama & Büyüme Çözümü',
+    badge: 'Performans Pazarlama ve Büyüme Çözümü',
     heroTagline: 'B2B ve E-Ticaret girişimleri için ROAS odaklı büyüme ve dijital reklam stratejileri.',
     specialOffer: 'İlk reklam harcamanızda %20 ek bütçe desteği ve Ücretsiz Kapsamlı Funnel Analiz Raporu.',
     features: [
       {
-        title: 'Meta & Google Ads Yönetimi',
+        title: 'Meta ve Google Ads Yönetimi',
         desc: 'Yüksek dönüşüm oranlı reklam kampanyaları, pixel kurulumu ve CAPI sunucu entegrasyonu.',
       },
       {
-        title: 'Kreatif Video & UGC Reklam Üretimi',
+        title: 'Kreatif Video ve UGC Reklam Üretimi',
         desc: 'TikTok ve Reels için yüksek tıklama oranına (CTR) sahip dikey video reklam içerikleri.',
       },
       {
-        title: 'A/B Testleri & Açılış Sayfası Optimizasyonu',
+        title: 'A/B Testleri ve Açılış Sayfası Optimizasyonu',
         desc: 'Kullanıcı edinme maliyetlerini (CAC) düşüren veri odaklı landing page geliştirmeleri.',
       },
       {
@@ -159,12 +159,12 @@ const SOLUTION_DETAILS: Record<string, SolutionDetailConfig> = {
   },
   'market-ad-4': {
     partnerName: 'LegalTech Hukuki Çözümler',
-    badge: 'Girişim Hukuku & Sözleşme Çözümü',
+    badge: 'Girişim Hukuku ve Sözleşme Çözümü',
     heroTagline: 'Startuplar için avukat onaylı yatırım ve ortaklık sözleşmelerini dakikalar içinde hazırlayın.',
     specialOffer: 'Girişimbee üyelerine özel Standart Startup Hukuk Paketi %35 indirimli.',
     features: [
       {
-        title: 'Avukat Onaylı SAFE & SHA Sözleşmeleri',
+        title: 'Avukat Onaylı SAFE ve SHA Sözleşmeleri',
         desc: 'Melek yatırımcı ve VC görüşmelerinizde kullanabileceğiniz regülasyon uyumlu şablonlar.',
       },
       {
@@ -176,7 +176,7 @@ const SOLUTION_DETAILS: Record<string, SolutionDetailConfig> = {
         desc: 'Web siteniz ve uygulamanız için yasal zorunlulukları karşılayan eksiksiz paket.',
       },
       {
-        title: 'E-İmza & Güvenli Arşivleme',
+        title: 'E-İmza ve Güvenli Arşivleme',
         desc: 'Sözleşmelerinizi taraflarla dijital olarak imzalayın ve bulutta güvenle saklayın.',
       },
     ],
@@ -250,7 +250,7 @@ export function MarketAdDetailView({ item }: { item: MarketItem }) {
 
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[11px] font-bold border border-amber-500/20">
             <Sparkles className="w-3 h-3 fill-current" />
-            Seçili Çözüm & İş Birliği
+            Seçili Çözüm ve İş Birliği
           </span>
         </div>
 

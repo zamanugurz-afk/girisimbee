@@ -76,7 +76,7 @@ export function buildHydratedCustomFieldsFromCvDraft(
     applyField('experienceLevel', resolvedLevel || fv.experienceLevel);
   }
 
-  // 4. Residence Location (City & District)
+  // 4. Residence Location (City ve District)
   const rawCity = normalizeCvText(fv.residenceCity || fv.city || '');
   const rawDistrict = normalizeCvText(fv.residenceDistrict || '');
 
@@ -106,7 +106,7 @@ export function buildHydratedCustomFieldsFromCvDraft(
     applyField('experiences', fv.experiences);
   }
 
-  // 6. Skills & Tools
+  // 6. Skills ve Tools
   if (fv.professionalSkillsList && fv.professionalSkillsList.length > 0) {
     applyField('professionalSkills', fv.professionalSkillsList.join(', '));
     applyField('professionalSkillsList', fv.professionalSkillsList);
@@ -128,7 +128,7 @@ export function buildHydratedCustomFieldsFromCvDraft(
     applyField('tools', fv.tools);
   }
 
-  // 7. Education, Languages & Certificates
+  // 7. Education, Languages ve Certificates
   if (fv.educationLevel) {
     const resolvedEdu = resolveEnumOption(fv.educationLevel, CAREER_EDUCATION_LEVELS);
     applyField('educationLevel', resolvedEdu || fv.educationLevel);
@@ -148,7 +148,7 @@ export function buildHydratedCustomFieldsFromCvDraft(
     applyField('certificates', fv.certificates);
   }
 
-  // 8. Demographics & Identity
+  // 8. Demographics ve Identity
   if (fv.profileGender) {
     const resolvedGender = resolveEnumOption(fv.profileGender, CAREER_PROFILE_GENDER_OPTIONS);
     applyField('profileGender', resolvedGender || fv.profileGender);
@@ -169,7 +169,7 @@ export function buildHydratedCustomFieldsFromCvDraft(
     nextCoreFields.shortDescription = compressed ? compressed.slice(0, 160) : undefined;
   }
 
-  // 10. File Metadata & Analysis Identity Version
+  // 10. File Metadata ve Analysis Identity Version
   if (fv.cvFileName) applyField('cvFileName', fv.cvFileName);
   if (fv.cvDocumentId) applyField('cvDocumentId', fv.cvDocumentId);
   applyField('cvUploadedAt', fv.cvUploadedAt || new Date().toISOString());

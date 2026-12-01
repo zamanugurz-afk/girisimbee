@@ -38,6 +38,7 @@ import { useUnifiedCockpit } from '@/features/common/context/UnifiedCockpitConte
 import { getRegulatoryBadgeText } from '@/features/common/config/market-version.config';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { GC_PAGE_CONTAINER_CLASS } from '@/components/girisimco/home/layout-scale.config';
 
 interface GrantStepDef {
   id: number;
@@ -46,11 +47,11 @@ interface GrantStepDef {
 }
 
 const GRANT_STEPS: GrantStepDef[] = [
-  { id: 1, title: 'Sektör & NACE Belirleme', subtitle: '25 sektör hibe ve NACE eşleşmesi' },
+  { id: 1, title: 'Sektör ve NACE Belirleme', subtitle: '25 sektör hibe ve NACE eşleşmesi' },
   { id: 2, title: 'KOSGEB Girişimcilik Hibesi', subtitle: 'Makine, yazılım ve kuruluş desteği' },
-  { id: 3, title: 'Genç & Kadın Girişimci', subtitle: '3 Yıl Vergi + 1 Yıl Bağ-Kur desteği' },
+  { id: 3, title: 'Genç ve Kadın Girişimci', subtitle: '3 Yıl Vergi + 1 Yıl Bağ-Kur desteği' },
   { id: 4, title: 'İŞKUR İstihdam Teşviki', subtitle: 'Personel başı SGK prim indirimi' },
-  { id: 5, title: 'Bölgesel Yatırım & İhracat', subtitle: 'İl teşvik derecesi ve HİB destekleri' },
+  { id: 5, title: 'Bölgesel Yatırım ve İhracat', subtitle: 'İl teşvik derecesi ve HİB destekleri' },
 ];
 
 function downloadFile(filename: string, text: string) {
@@ -187,9 +188,9 @@ export function HomeGrantsIncentivesSection() {
       `GİRİŞİMCİLİK DESTEK PROGRAMI - RESMİ İŞ PLANI VE BAŞVURU TASLAĞI\n` +
       `========================================================================\n\n` +
       `1. GİRİŞİMCİ VE İŞLETME KİMLİK BİLGİLERİ:\n` +
-      `- Girişimci Adı & Unvanı: [Girişimci Ad Soyad] / [İşletme Unvanı]\n` +
+      `- Girişimci Adı ve Unvanı: [Girişimci Ad Soyad] / [İşletme Unvanı]\n` +
       `- Hedef Sektör: ${currentProfile.sectorName} (${currentProfile.categoryGroup})\n` +
-      `- NACE Kodu & Tanımı: ${currentProfile.naceCode} - ${currentProfile.naceDescription}\n` +
+      `- NACE Kodu ve Tanımı: ${currentProfile.naceCode} - ${currentProfile.naceDescription}\n` +
       `- Kurulum Lokasyonu: ${selectedDistrict} / ${selectedCity} (${incentiveZone.zoneName})\n` +
       `- KOSGEB Kategorisi: ${currentProfile.kosgebCategory}\n` +
       `- Başvurulan Destek Programı: ${grant.programName}\n` +
@@ -221,7 +222,7 @@ export function HomeGrantsIncentivesSection() {
       `Lokasyon: ${selectedCity} / ${selectedDistrict} (${incentiveZone.zoneName})\n` +
       `Rapor Tarihi: ${new Date().toLocaleDateString('tr-TR')}\n` +
       `========================================================================\n\n` +
-      `TOPLAM POTANSİYEL DEVLET DESTEĞİ & TASARRUF: ${formatCurrency(totalCalculatedBenefits)}\n\n` +
+      `TOPLAM POTANSİYEL DEVLET DESTEĞİ ve TASARRUF: ${formatCurrency(totalCalculatedBenefits)}\n\n` +
       `GİRİŞİMCİ PROFİLİ VE UYGULANAN TEŞVİKLER:\n` +
       `- Genç Girişimci (18-29 Yaş): ${filters.isYoungEntrepreneur ? 'EVET (3 Yıl Gelir Vergisi Muafiyeti + 1 Yıl Bağ-Kur Hazine Desteği)' : 'HAYIR'}\n` +
       `- Kadın Girişimci: ${filters.isFemaleEntrepreneur ? 'EVET (+20.000 TL KOSGEB İlave Kuruluş Hibesi)' : 'HAYIR'}\n` +
@@ -257,7 +258,7 @@ export function HomeGrantsIncentivesSection() {
   return (
     <section
       id="grants-section"
-      className="relative mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 py-4 sm:py-6"
+      className={cn("relative mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}
     >
       {/* 3 SÜTUNLU UYUMLANDIRILMIŞ FERAH KOKPİT */}
       <div className="relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-slate-100 dark:ring-white/5">
@@ -270,7 +271,7 @@ export function HomeGrantsIncentivesSection() {
               {/* 1. Kurulum Lokasyonu */}
               <div className="space-y-1.5">
                 <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
-                  Kurulum Lokasyonu & Teşvik Bölgesi
+                  Kurulum Lokasyonu ve Teşvik Bölgesi
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
                   <select
@@ -312,7 +313,7 @@ export function HomeGrantsIncentivesSection() {
               {/* 2. Dikey 5 Adımlı Teşvik Stepper */}
               <div className="space-y-1.5 pt-1">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
-                  Teşvik & Hibe Adımları
+                  Teşvik ve Hibe Adımları
                 </span>
 
                 <div className="space-y-1">
@@ -392,7 +393,7 @@ export function HomeGrantsIncentivesSection() {
               <div className="space-y-3.5">
                 {/* Kategori Filtre Hapları */}
                 <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] text-xs pb-2 border-b border-slate-100 dark:border-zinc-800">
-                  {['Tümü', 'Finans & Hizmet', 'Yeme - İçme', 'Kişisel Bakım & Sağlık', 'Perakende & Zanaat'].map(
+                  {['Tümü', 'Finans ve Hizmet', 'Yeme - İçme', 'Kişisel Bakım ve Sağlık', 'Perakende ve Zanaat'].map(
                     (cat) => (
                       <button
                         key={cat}
@@ -645,7 +646,7 @@ export function HomeGrantsIncentivesSection() {
                 <div className="flex items-start justify-between gap-3 pb-2 border-b border-slate-100 dark:border-zinc-800">
                   <div className="space-y-0.5">
                     <span className="px-2 py-0.5 rounded-md bg-sky-600 text-white text-[10.5px] font-bold">
-                      Gelir İdaresi (GİB) & SGK
+                      Gelir İdaresi (GİB) ve SGK
                     </span>
                     <h3 className="text-base font-black text-slate-900 dark:text-zinc-100">
                       Genç Girişimci Vergi İstisnası ve Bağ-Kur Prim Teşviki
@@ -709,7 +710,7 @@ export function HomeGrantsIncentivesSection() {
                 <div className="flex items-start justify-between gap-3 pb-2 border-b border-slate-100 dark:border-zinc-800">
                   <div className="space-y-0.5">
                     <span className="px-2 py-0.5 rounded-md bg-purple-600 text-white text-[10.5px] font-bold">
-                      İŞKUR & SGK
+                      İŞKUR ve SGK
                     </span>
                     <h3 className="text-base font-black text-slate-900 dark:text-zinc-100">
                       Yeni İstihdam Başına SGK İşveren Payı Prim Teşviki
@@ -726,7 +727,7 @@ export function HomeGrantsIncentivesSection() {
 
                 <div className="p-3 rounded-2xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-900/40 text-xs space-y-1.5">
                   <span className="font-bold text-purple-900 dark:text-purple-300">
-                    5510 Sayılı Kanun & 6111 Sayılı Genç İstihdam Teşviki
+                    5510 Sayılı Kanun ve 6111 Sayılı Genç İstihdam Teşviki
                   </span>
                   <p className="text-[11.5px] text-slate-700 dark:text-zinc-300 leading-relaxed">
                     İşletmenizde yeni işe alacağınız ve son 3 aydır İŞKUR&apos;a kayıtlı işsiz statüsündeki personeller için 6 ila 24 ay boyunca asgari ücret üzerinden SGK işveren hissesi devlet tarafından karşılanır.
@@ -756,7 +757,7 @@ export function HomeGrantsIncentivesSection() {
                 <div className="flex items-start justify-between gap-3 pb-2 border-b border-slate-100 dark:border-zinc-800">
                   <div className="space-y-0.5">
                     <span className="px-2 py-0.5 rounded-md bg-teal-600 text-white text-[10.5px] font-bold">
-                      Sanayi Bakanlığı & Ticaret Bakanlığı
+                      Sanayi Bakanlığı ve Ticaret Bakanlığı
                     </span>
                     <h3 className="text-base font-black text-slate-900 dark:text-zinc-100">
                       {selectedCity} {incentiveZone.zoneName} Teşvikleri
@@ -987,7 +988,7 @@ export function HomeGrantsIncentivesSection() {
                 className="w-full h-10 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs gap-2 shadow-md cursor-pointer"
               >
                 <Download className="w-4 h-4" />
-                <span>Teşvik & Hibe Raporunu İndir</span>
+                <span>Teşvik ve Hibe Raporunu İndir</span>
               </Button>
 
               <Button
@@ -1039,7 +1040,7 @@ export function HomeGrantsIncentivesSection() {
             <div className="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs">
               <div className="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-500/30 space-y-1">
                 <span className="text-[10.5px] font-bold text-emerald-900 dark:text-emerald-300 block">
-                  Azami Destek Limiti & Oranı
+                  Azami Destek Limiti ve Oranı
                 </span>
                 <div className="text-lg font-black text-emerald-700 dark:text-emerald-300">
                   {formatCurrency(activeGrantDetail.maxAmount)} ({activeGrantDetail.coverageRatio})
@@ -1133,7 +1134,7 @@ export function HomeGrantsIncentivesSection() {
               <div className="space-y-3 font-sans">
                 <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-1">
                   <h4 className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                    1. Girişimci & İşletme Künyesi
+                    1. Girişimci ve İşletme Künyesi
                   </h4>
                   <p className="text-xs text-slate-700 dark:text-zinc-300 leading-relaxed">
                     Sektör: {currentProfile.sectorName} | NACE: {currentProfile.naceCode} -{' '}
@@ -1240,7 +1241,7 @@ export function HomeGrantsIncentivesSection() {
                 <span className="text-2xl">{currentProfile.emoji}</span>
                 <div>
                   <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-                    {currentProfile.sectorName} - 2026 Hibe & Teşvik Raporu
+                    {currentProfile.sectorName} - 2026 Hibe ve Teşvik Raporu
                   </h3>
                   <span className="text-[11px] text-muted-foreground">
                     NACE: {currentProfile.naceCode} • {selectedCity} / {selectedDistrict}
@@ -1355,7 +1356,7 @@ export function HomeGrantsIncentivesSection() {
                 </span>
                 <div>
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                    KOSGEB & Teşvik Danışmanı
+                    KOSGEB ve Teşvik Danışmanı
                   </h3>
                   <span className="text-[11px] text-muted-foreground">
                     {currentProfile.sectorName} Başvuru Desteği

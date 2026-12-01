@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { extractDeterministicCv } from './cv-deterministic-extractor';
 import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 
-describe('CV Extraction Engine 12.0 — Deep Metamorphic & Mutation Invariance Suite', () => {
+describe('CV Extraction Engine 12.0 — Deep Metamorphic ve Mutation Invariance Suite', () => {
   const baseCv = `Zeynep Karataş\nzeynep@tech.com | 0532 111 22 33 | Ankara / Çankaya\nKıdemli Mobil Geliştirici\n\nÖZET\nFlutter ve iOS ile 6 yıllık mobil uygulama geliştirme tecrübesi.\n\nİŞ DENEYİMİ\nTrendyol - Mobil Yazılım Mühendisi (2020 - 2024)\n• Swift ve Kotlin ile native modül geliştirme\n• CI/CD pipeline kurulumu\n\nEĞİTİM\nODTÜ - Bilgisayar Mühendisliği (Lisans) - 2018\n\nBECERİLER\nFlutter, Swift, Kotlin, iOS, Android, Git`;
 
   const getCanonical = (cvText: string) => {

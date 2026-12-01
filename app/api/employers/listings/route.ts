@@ -65,7 +65,7 @@ export const POST = withAuth(async (ctx, request) => {
             ownerId: ctx.userId,
             name: compName,
             slug: compSlug,
-            industry: String((parsed as any).primarySector || (parsed as any).sector || 'Hizmet & Ticaret'),
+            industry: String((parsed as any).primarySector || (parsed as any).sector || 'Hizmet ve Ticaret'),
             city: (parsed as any).city || 'İstanbul',
             contactEmail: ctx.user?.email,
             description: `${compName} kurumsal iş yeri profili.`,

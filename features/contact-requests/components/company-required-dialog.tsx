@@ -28,14 +28,14 @@ interface CompanyRequiredDialogProps {
 
 const POPULAR_SECTORS = [
   'Bilişim / Yazılım',
-  'E-Ticaret & Perakende',
-  'Finans & Bankacılık',
-  'Pazarlama & Reklam',
-  'Sağlık & Medikal',
-  'Üretim & Sanayi',
-  'Hizmet & Danışmanlık',
-  'Turizm & Otelcilik',
-  'Lojistik & Taşımacılık',
+  'E-Ticaret ve Perakende',
+  'Finans ve Bankacılık',
+  'Pazarlama ve Reklam',
+  'Sağlık ve Medikal',
+  'Üretim ve Sanayi',
+  'Hizmet ve Danışmanlık',
+  'Turizm ve Otelcilik',
+  'Lojistik ve Taşımacılık',
 ];
 
 export function CompanyRequiredDialog({
@@ -88,7 +88,7 @@ export function CompanyRequiredDialog({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: trimmed,
-          industry: industry || 'Hizmet & Danışmanlık',
+          industry: industry || 'Hizmet ve Danışmanlık',
           city: city || 'İstanbul',
           description: description.trim() || `${trimmed} kurumsal iş yeri profili.`,
         }),
@@ -134,7 +134,7 @@ export function CompanyRequiredDialog({
               <div className="flex items-center gap-1.5 mt-0.5">
                 <ShieldCheck className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
                 <span className="text-[11px] font-semibold text-blue-700 dark:text-blue-300">
-                  Aday Gizliliği & Güvenlik Kuralı
+                  Aday Gizliliği ve Güvenlik Kuralı
                 </span>
               </div>
             </div>
@@ -220,7 +220,7 @@ export function CompanyRequiredDialog({
                   id="company-name"
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
-                  placeholder="Örn: Arıcı Lojistik & Teknoloji A.Ş."
+                  placeholder="Örn: Arıcı Lojistik ve Teknoloji A.Ş."
                   className="h-9 rounded-xl text-xs"
                   required
                 />

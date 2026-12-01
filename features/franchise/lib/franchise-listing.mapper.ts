@@ -267,8 +267,8 @@ export function formatSupportFlags(details: FranchiseListingDetails): string {
   if (details.trainingSupport ?? details.egitimDestegi) flags.push('Eğitim');
   if (details.operationalSupport ?? details.operasyonDestegi) flags.push('Operasyon');
   if (details.marketingSupport ?? details.pazarlamaDestegi) flags.push('Pazarlama');
-  if (details.locationSupport) flags.push('Yer Seçimi & Mimari');
-  if (details.logisticsSupport) flags.push('Tedarik & Lojistik');
+  if (details.locationSupport) flags.push('Yer Seçimi ve Mimari');
+  if (details.logisticsSupport) flags.push('Tedarik ve Lojistik');
   return flags.length > 0 ? flags.join(', ') : '—';
 }
 

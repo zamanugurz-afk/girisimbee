@@ -248,7 +248,7 @@ export function classifyPoi(
       'antrepo', 'mühendislik', 'şirketler grubu', 'ticaret ltd', 'a.ş', 'ltd. şti'
     ])
   ) {
-    return { key: 'corporate_office', label: 'Kurumsal Şirket & Genel Müdürlük' };
+    return { key: 'corporate_office', label: 'Kurumsal Şirket ve Genel Müdürlük' };
   }
 
   if (
@@ -259,14 +259,14 @@ export function classifyPoi(
       'laboratuvar', 'fizik tedavi', 'sağlık ocağı', 'diyaliz', 'tedavi', 'sağlık merkezi'
     ])
   ) {
-    return { key: 'medical_clinic', label: 'Doktor & Özel Muayenehane' };
+    return { key: 'medical_clinic', label: 'Doktor ve Özel Muayenehane' };
   }
 
   if (
     office === 'lawyer' ||
     hasWord(n, ['avukat', 'avukatlık', 'hukuk', 'legal', 'law', 'arabulucu', 'arabuluculuk', 'attorney', 'hukuk bürosu'])
   ) {
-    return { key: 'law_firm', label: 'Hukuk & Avukatlık Bürosu' };
+    return { key: 'law_firm', label: 'Hukuk ve Avukatlık Bürosu' };
   }
 
   if (
@@ -276,10 +276,10 @@ export function classifyPoi(
       'oturma izni', 'çalışma izni', 'vize danışmanlığı', 'denetim', 'audit', 'müşavirlik', 'koçluk', 'araştırma merkezi'
     ])
   ) {
-    return { key: 'consulting_agency', label: 'Danışmanlık & Kurumsal Hizmetler' };
+    return { key: 'consulting_agency', label: 'Danışmanlık ve Kurumsal Hizmetler' };
   }
 
-  // 0.1 Oto Tamir & Bakım Servisi
+  // 0.1 Oto Tamir ve Bakım Servisi
   if (
     shop === 'car_repair' ||
     craft === 'car_repair' ||
@@ -293,10 +293,10 @@ export function classifyPoi(
       'mtc oto', 'oto yavuzlar', 'tosunlar oto', 'volda garage', 'garage'
     ])
   ) {
-    return { key: 'oto_tamir', label: 'Oto Tamir & Bakım Servisi' };
+    return { key: 'oto_tamir', label: 'Oto Tamir ve Bakım Servisi' };
   }
 
-  // 0.2 Parfümeri & Kozmetik
+  // 0.2 Parfümeri ve Kozmetik
   if (
     shop === 'perfumery' ||
     shop === 'cosmetics' ||
@@ -305,7 +305,7 @@ export function classifyPoi(
       'lelas', 'loris', 'bargello', 'eyfel', 'd&p', 'flormar', 'golden rose', 'mad parfüm', 'kişisel bakım', 'cosmetics'
     ])
   ) {
-    return { key: 'parfumeri', label: 'Parfümeri & Kozmetik' };
+    return { key: 'parfumeri', label: 'Parfümeri ve Kozmetik' };
   }
 
   // 0.3 Ayakkabı & Çanta Mağazası
@@ -317,10 +317,10 @@ export function classifyPoi(
       'deichmann', 'skechers', 'superstep', 'sport in street', 'derimod', 'kemal tanca', 'elle', 'tergan', 'hotiç', 'greyder', 'iskarpin', 'gezer'
     ])
   ) {
-    return { key: 'shoe_store', label: 'Ayakkabı & Çanta Mağazası' };
+    return { key: 'shoe_store', label: 'Ayakkabı ve Çanta Mağazası' };
   }
 
-  // 0.4 Nalbur & Hırdavat / Yapı Market & Elektrik / Tesisat
+  // 0.4 Nalbur ve Hırdavat / Yapı Market ve Elektrik / Tesisat
   if (
     shop === 'hardware' ||
     shop === 'doityourself' ||
@@ -335,7 +335,7 @@ export function classifyPoi(
       'cam balkon', 'uydu sistemleri'
     ])
   ) {
-    return { key: 'hardware', label: 'Nalbur, Hırdavat & Elektrik' };
+    return { key: 'hardware', label: 'Nalbur, Hırdavat ve Elektrik' };
   }
 
   // 0.5 Züccaciye, Mutfak Eşyaları & Ev Gereçleri
@@ -349,7 +349,7 @@ export function classifyPoi(
       'korkmaz', 'spot', 'ev shop'
     ])
   ) {
-    return { key: 'zuccaciye', label: 'Züccaciye & Mutfak Eşyası' };
+    return { key: 'zuccaciye', label: 'Züccaciye ve Mutfak Eşyası' };
   }
 
   // 0.6 Oyuncakçı & Hobi Mağazası
@@ -361,7 +361,7 @@ export function classifyPoi(
       'toys', 'hediye', 'hediyelik'
     ])
   ) {
-    return { key: 'toy_store', label: 'Oyuncakçı & Hobi Mağazası' };
+    return { key: 'toy_store', label: 'Oyuncakçı ve Hobi Mağazası' };
   }
 
   // 0.7 Aktar & Şifalı Bitkiler
@@ -372,10 +372,10 @@ export function classifyPoi(
       'organik aktar', 'derman', 'tarçın', 'tarcin', 'safran', 'nane', 'doğal', 'dogal', 'organik', 'deva', 'saraçoğlu', 'saracoglu'
     ])
   ) {
-    return { key: 'aktar', label: 'Aktar & Şifalı Bitkiler' };
+    return { key: 'aktar', label: 'Aktar ve Şifalı Bitkiler' };
   }
 
-  // 0.8 Matbaa, Ozalit & Dijital Baskı
+  // 0.8 Matbaa, Ozalit ve Dijital Baskı
   if (
     shop === 'copyshop' ||
     craft === 'printer' ||
@@ -384,10 +384,10 @@ export function classifyPoi(
       'baskı merkezi', 'copy center', 'fotokopi merkezi', 'copy', 'print'
     ])
   ) {
-    return { key: 'printing', label: 'Matbaa & Dijital Baskı' };
+    return { key: 'printing', label: 'Matbaa ve Dijital Baskı' };
   }
 
-  // 0.9 Temizlik & Ambalaj Malzemeleri
+  // 0.9 Temizlik ve Ambalaj Malzemeleri
   if (
     shop === 'chemist' ||
     hasWord(n, [
@@ -395,10 +395,10 @@ export function classifyPoi(
       'kutu ambalaj', 'plastik ambalaj', 'hijyen'
     ])
   ) {
-    return { key: 'cleaning_products', label: 'Temizlik & Ambalaj Malzemeleri' };
+    return { key: 'cleaning_products', label: 'Temizlik ve Ambalaj Malzemeleri' };
   }
 
-  // 0.10 Beyaz Eşya Servisi & Kombi / Klima
+  // 0.10 Beyaz Eşya Servisi ve Kombi / Klima
   if (
     hasWord(n, [
       'beyaz eşya servisi', 'beyaz eşya tamiri', 'kombi servisi', 'kombi tamiri', 'klima servisi',
@@ -407,10 +407,10 @@ export function classifyPoi(
       'vaillant', 'demirdöküm', 'baymak', 'daikin', 'su arıtma', 'singer', 'bosch', 'siemens'
     ])
   ) {
-    return { key: 'appliance_repair', label: 'Beyaz Eşya & Kombi Servisi' };
+    return { key: 'appliance_repair', label: 'Beyaz Eşya ve Kombi Servisi' };
   }
 
-  // 0.11 Tüp Bayisi & Su Dağıtım
+  // 0.11 Tüp Bayisi ve Su Dağıtım
   if (
     shop === 'gas' ||
     hasWord(n, [
@@ -429,14 +429,14 @@ export function classifyPoi(
       'malatya pazarı', 'şekerci', 'lokumcu', 'helvacı', 'çerezci', 'ecleristan'
     ])
   ) {
-    return { key: 'kuruyemis', label: 'Kuruyemiş & Şekerleme' };
+    return { key: 'kuruyemis', label: 'Kuruyemiş ve Şekerleme' };
   }
 
-  // 0.13 Halı Yıkama & Koltuk Temizleme
+  // 0.13 Halı Yıkama ve Koltuk Temizleme
   if (
     hasWord(n, ['halı yıkama', 'hali yikama', 'koltuk yıkama', 'koltuk temizleme', 'halı temizleme', 'halıflex'])
   ) {
-    return { key: 'hali_yikama', label: 'Halı Yıkama & Koltuk Temizleme' };
+    return { key: 'hali_yikama', label: 'Halı Yıkama ve Koltuk Temizleme' };
   }
 
   // 0.14 Fotoğrafçı & Stüdyo
@@ -447,7 +447,7 @@ export function classifyPoi(
       'düğün fotoğrafçısı', 'stüdyo fotoğraf', 'fotograf', 'kodak', 'kodak express', 'fujifilm'
     ])
   ) {
-    return { key: 'photographer', label: 'Fotoğrafçı & Stüdyo' };
+    return { key: 'photographer', label: 'Fotoğrafçı ve Stüdyo' };
   }
 
   // 0.15 Bisiklet Satış & Servis
@@ -458,10 +458,10 @@ export function classifyPoi(
       'elektrikli scooter servisi'
     ])
   ) {
-    return { key: 'bicycle_repair', label: 'Bisiklet Satış & Servis' };
+    return { key: 'bicycle_repair', label: 'Bisiklet Satış ve Servis' };
   }
 
-  // 0.16 Perde & Ev Tekstili
+  // 0.16 Perde ve Ev Tekstili
   if (
     shop === 'curtain' ||
     shop === 'fabric' ||
@@ -470,10 +470,10 @@ export function classifyPoi(
       'taç', 'brillant', 'linens', 'yatak örtüsü', 'halı', 'hali', 'halıcı'
     ])
   ) {
-    return { key: 'perde', label: 'Perde & Ev Tekstili' };
+    return { key: 'perde', label: 'Perde ve Ev Tekstili' };
   }
 
-  // 1. Kuru Temizleme, Terzi & Lostra
+  // 1. Kuru Temizleme, Terzi ve Lostra
   if (
     shop === 'dry_cleaning' ||
     shop === 'laundry' ||
@@ -486,31 +486,31 @@ export function classifyPoi(
     amenity === 'laundry' ||
     hasWord(n, ['kuru temizleme', 'terzi', 'terzisi', 'lostra', 'lostracı', 'halı yıkama', 'ütüleme', 'dry clean', 'dikim', 'giysi tadilat', 'elbise tadilat', 'kıyafet tadilat', 'pantolon tadilat', 'paça'])
   ) {
-    return { key: 'dry_cleaning', label: 'Kuru Temizleme & Terzi' };
+    return { key: 'dry_cleaning', label: 'Kuru Temizleme ve Terzi' };
   }
 
-  // 2. Petshop & Veteriner
+  // 2. Petshop ve Veteriner
   if (
     amenity === 'veterinary' ||
     shop === 'pet' ||
     shop === 'pet_grooming' ||
     hasWord(n, ['veteriner', 'veterineri', 'petshop', 'pet', 'pati', 'mamacı', 'veterinerlik', 'vet'])
   ) {
-    return { key: 'pet_shop', label: 'Petshop & Veteriner' };
+    return { key: 'pet_shop', label: 'Petshop ve Veteriner' };
   }
 
   // 3. Eczane
   if (amenity === 'pharmacy' || hasWord(n, ['eczane', 'eczanesi', 'pharmacy', 'eczacılık'])) {
-    return { key: 'pharmacy', label: 'Eczane & Medikal' };
+    return { key: 'pharmacy', label: 'Eczane ve Medikal' };
   }
 
-  // 4. Fırın & Unlu Mamüller
+  // 4. Fırın ve Unlu Mamüller
   if (
     shop === 'bakery' ||
     shop === 'pastry' ||
     hasWord(n, ['fırın', 'fırını', 'firin', 'pastane', 'pastanesi', 'patisserie', 'unlu mamüller', 'unlu mamulleri', 'ekmek', 'simit', 'simitçi'])
   ) {
-    return { key: 'bakery', label: 'Fırın & Unlu Mamüller' };
+    return { key: 'bakery', label: 'Fırın ve Unlu Mamüller' };
   }
 
   // 5. Kasap & Şarküteri
@@ -523,10 +523,10 @@ export function classifyPoi(
       'sütçü', 'yoğurthane', 'süt ürünleri', 'sut urunleri'
     ])
   ) {
-    return { key: 'butcher', label: 'Kasap & Şarküteri' };
+    return { key: 'butcher', label: 'Kasap ve Şarküteri' };
   }
 
-  // 6. Süpermarket & Bakkal
+  // 6. Süpermarket ve Bakkal
   if (
     shop === 'supermarket' ||
     shop === 'convenience' ||
@@ -536,10 +536,10 @@ export function classifyPoi(
       'şok', 'a101', 'bim', 'migros', 'carrefour', 'carrefoursa', 'tarım kredi', 'file', 'macrocenter', 'gross', 'hakmar', 'çağrı', 'onur market', 'happy center', 'özkuruşlar', 'mopaş', 'kim market', 'metro market'
     ])
   ) {
-    return { key: 'market', label: 'Süpermarket & Bakkal' };
+    return { key: 'market', label: 'Süpermarket ve Bakkal' };
   }
 
-  // 7. Kuaför & Berber & Güzellik / Kozmetik
+  // 7. Kuaför ve Berber ve Güzellik / Kozmetik
   if (
     shop === 'hairdresser' ||
     shop === 'beauty' ||
@@ -550,7 +550,7 @@ export function classifyPoi(
       'hair', 'esthetic', 'kalıcı makyaj', 'dövme silme'
     ])
   ) {
-    return { key: 'hairdresser', label: 'Kuaför & Güzellik' };
+    return { key: 'hairdresser', label: 'Kuaför ve Güzellik' };
   }
 
   // 8. Oto Lastikçi
@@ -558,34 +558,34 @@ export function classifyPoi(
     shop === 'tyres' ||
     hasWord(n, ['lastik', 'lastikçi', 'lastikcisi', 'rot balans', 'oto lastik', 'lassa', 'bridgestone', 'michelin', 'goodyear', 'continental', 'pirelli', 'petlas'])
   ) {
-    return { key: 'lastikci', label: 'Oto Lastikçi & Rot Balans' };
+    return { key: 'lastikci', label: 'Oto Lastikçi ve Rot Balans' };
   }
 
-  // 9. Oto Yıkama & Detailing
+  // 9. Oto Yıkama ve Detailing
   if (
     amenity === 'car_wash' ||
     hasWord(n, ['oto yıkama', 'oto yikama', 'car wash', 'detailing', 'buharlı yıkama', 'oto kuaför', 'pasta cila'])
   ) {
-    return { key: 'car_wash', label: 'Oto Yıkama & Detailing' };
+    return { key: 'car_wash', label: 'Oto Yıkama ve Detailing' };
   }
 
-  // 10. Spor Salonu & Fitness
+  // 10. Spor Salonu ve Fitness
   if (
     leisure === 'fitness_centre' ||
     leisure === 'sports_centre' ||
     hasWord(n, ['gym', 'fitness', 'pilates', 'crossfit', 'spor salonu', 'macfit', 'fizyoterapi', 'yoga', 'boks', 'kick boks'])
   ) {
-    return { key: 'gym', label: 'Spor Salonu & Fitness' };
+    return { key: 'gym', label: 'Spor Salonu ve Fitness' };
   }
 
   // 11. Diş Kliniği
   if (amenity === 'dentist' || hasWord(n, ['diş', 'diş kliniği', 'diş hekimi', 'dental', 'dentistanbul', 'dentgroup', 'dent', 'ağız ve diş', 'implant'])) {
-    return { key: 'dental_clinic', label: 'Diş Kliniği & Hekimliği' };
+    return { key: 'dental_clinic', label: 'Diş Kliniği ve Hekimliği' };
   }
 
   // 12. Börekçi
   if (hasWord(n, ['börek', 'böreği', 'börekçi', 'borek', 'borekci', 'kır pidesi', 'poğaça', 'boyoz', 'su böreği'])) {
-    return { key: 'borekci', label: 'Börekçi & Poğaçacı' };
+    return { key: 'borekci', label: 'Börekçi ve Poğaçacı' };
   }
 
   // 13. Çiğ Köfteci
@@ -595,35 +595,35 @@ export function classifyPoi(
 
   // 14. Dondurmacı
   if (amenity === 'ice_cream' || hasWord(n, ['dondurma', 'dondurmacı', 'dondurmacisi', 'gelato', 'waffle', 'mado'])) {
-    return { key: 'dondurmaci', label: 'Dondurmacı & Waffle' };
+    return { key: 'dondurmaci', label: 'Dondurmacı ve Waffle' };
   }
 
-  // 15. Dönerci & Kebapçı
+  // 15. Dönerci ve Kebapçı
   if (hasWord(n, ['döner', 'dönerci', 'doner', 'donerci', 'kebap', 'kebapçı', 'iskender', 'dürüm', 'adana kebap', 'urfa kebap', 'lahmacun', 'pideci'])) {
-    return { key: 'donerci', label: 'Dönerci & Kebapçı' };
+    return { key: 'donerci', label: 'Dönerci ve Kebapçı' };
   }
 
   // 16. Tatlıcı & Baklavacı
   if (hasWord(n, ['tatlı', 'tatlıcı', 'tatlicisi', 'baklava', 'baklavacı', 'künefe', 'kadayıf', 'güllüoğlu', 'lokum', 'hafız mustafa', 'helvacı', 'trileçe', 'tatbak', 'seyidoğlu', 'hacı sayid', 'profiterol'])) {
-    return { key: 'tatlici', label: 'Tatlıcı & Baklavacı' };
+    return { key: 'tatlici', label: 'Tatlıcı ve Baklavacı' };
   }
 
-  // 17. Kafe & Kahve
+  // 17. Kafe ve Kahve
   if (
     amenity === 'cafe' ||
     amenity === 'coffee_shop' ||
     hasWord(n, ['kahve', 'kahvesi', 'cafe', 'coffee', 'kafe', 'espresso', 'roaster', 'roastery', 'starbucks', 'kahve dünyası', 'espresso lab', 'çay bahçesi', 'çay ocağı', 'hookah', 'nargile', 'bistro', 'kıraathane', 'kiraathane', 'kıraathanesi', 'kıraathene', 'kiraathene', 'kahvehane', 'gazozcu', 'gazozcusu'])
   ) {
-    return { key: 'cafe', label: 'Kafe & Kahve Dükkanı' };
+    return { key: 'cafe', label: 'Kafe ve Kahve Dükkanı' };
   }
 
-  // 18. Restoran & Lokanta
+  // 18. Restoran ve Lokanta
   if (
     amenity === 'restaurant' ||
     amenity === 'fast_food' ||
     hasWord(n, ['restoran', 'restaurant', 'lokanta', 'lokantası', 'meyhane', 'bistro', 'burger', 'pizza', 'köfte', 'çorba', 'çorbacı', 'pide', 'steakhouse', 'ev yemekleri'])
   ) {
-    return { key: 'restaurant', label: 'Restoran & Lokanta' };
+    return { key: 'restaurant', label: 'Restoran ve Lokanta' };
   }
 
   // 19. Sigorta Acentesi
@@ -634,22 +634,22 @@ export function classifyPoi(
     return { key: 'insurance_agency', label: 'Sigorta Acentesi' };
   }
 
-  // 20. Gayrimenkul & Emlak
+  // 20. Gayrimenkul ve Emlak
   if (
     office === 'estate_agent' ||
     hasWord(n, ['emlak', 'emlakçılık', 'gayrimenkul', 're/max', 'remax', 'coldwell', 'turyap', 'keller williams', 'cb', 'arsa'])
   ) {
-    return { key: 'real_estate', label: 'Gayrimenkul & Emlak Ofisi' };
+    return { key: 'real_estate', label: 'Gayrimenkul ve Emlak Ofisi' };
   }
 
-  // 21. Butik & Giyim
+  // 21. Butik ve Giyim
   if (
     shop === 'clothes' ||
     shop === 'boutique' ||
     shop === 'fashion' ||
     hasWord(n, ['butik', 'giyim', 'moda', 'tekstil', 'boutique', 'lingerie', 'ayakkabı', 'çanta', 'abiye', 'tasarım', 'tuhafiye', 'bijuteri', 'taki', 'takı', 'outlet'])
   ) {
-    return { key: 'boutique', label: 'Butik & Giyim Mağazası' };
+    return { key: 'boutique', label: 'Butik ve Giyim Mağazası' };
   }
 
   // 22. Kırtasiye
@@ -658,101 +658,101 @@ export function classifyPoi(
     shop === 'books' ||
     hasWord(n, ['kırtasiye', 'kirtasiye', 'kitabevi', 'kitapçı', 'fotokopi', 'd&r', 'nezih', 'ozalit', 'ofis kırtasiye'])
   ) {
-    return { key: 'stationery', label: 'Kırtasiye & Kitabevi' };
+    return { key: 'stationery', label: 'Kırtasiye ve Kitabevi' };
   }
 
   // 23. Çiçekçi
   if (shop === 'florist' || hasWord(n, ['çiçek', 'çiçekçi', 'cicek', 'cicekci', 'florist', 'botanika', 'peyzaj', 'kaktüs', 'çiçekçilik'])) {
-    return { key: 'florist', label: 'Çiçekçi & Botanik' };
+    return { key: 'florist', label: 'Çiçekçi ve Botanik' };
   }
 
   // 24. Optik
   if (shop === 'optician' || hasWord(n, ['optik', 'gözlük', 'gozluk', 'optisyen', 'atasun', 'optikçi'])) {
-    return { key: 'optician', label: 'Optik & Gözlükçü' };
+    return { key: 'optician', label: 'Optik ve Gözlükçü' };
   }
 
   // 25. Manav
   if (shop === 'greengrocer' || hasWord(n, ['manav', 'manavı', 'sebze', 'meyve', 'organik pazar', 'halk manavı', 'bostan', 'yeşillik'])) {
-    return { key: 'manav', label: 'Manav & Organik Pazar' };
+    return { key: 'manav', label: 'Manav ve Organik Pazar' };
   }
 
   // 26. Çilingir
   if (shop === 'locksmith' || craft === 'locksmith' || hasWord(n, ['çilingir', 'cilingir', 'anahtarcı', 'anahtar', 'kilit', 'kale kilit', 'oto anahtar'])) {
-    return { key: 'cilingir', label: 'Çilingir & Anahtarcı' };
+    return { key: 'cilingir', label: 'Çilingir ve Anahtarcı' };
   }
 
-  // 27. Mobilya & Ev Dekorasyon
+  // 27. Mobilya ve Ev Dekorasyon
   if (shop === 'furniture' || hasWord(n, ['mobilya', 'koltuk', 'yatak', 'dekorasyon', 'dekorasyoncu', 'ev tadilatı', 'tadilat dekorasyon', 'iç dekorasyon', 'ahşap dekorasyon', 'mutfak banyo dekorasyon', 'bellona', 'istikbal', 'doğtaş', 'kelebek', 'perde', 'perdeci', 'enza home', 'enza', 'mondi', 'modalife', 'yataş', 'çilek mobilya', 'puffy'])) {
-    return { key: 'furniture', label: 'Mobilya & Ev Dekorasyon' };
+    return { key: 'furniture', label: 'Mobilya ve Ev Dekorasyon' };
   }
 
-  // 28. Elektronik & GSM
+  // 28. Elektronik ve GSM
   if (shop === 'electronics' || hasWord(n, ['elektronik', 'telefon', 'bilgisayar', 'teknoloji', 'gsm', 'tamir', 'turkcell', 'vodafone', 'türk telekom', 'teknik servis', 'iletişim', 'iletisim', 'marmara iletişim', 'cep telefonu', 'mobil', 'cep aksesuar', 'tekno cep'])) {
-    return { key: 'electronics', label: 'Elektronik & GSM' };
+    return { key: 'electronics', label: 'Elektronik ve GSM' };
   }
 
-  // 29. Avukat & Hukuk Bürosu
+  // 29. Avukat ve Hukuk Bürosu
   if (office === 'lawyer' || hasWord(n, ['avukat', 'avukatlık', 'hukuk', 'arabulucu', 'arabuluculuk', 'law', 'legal', 'attorney', 'danışmanlık ve hukuk', 'hukuk bürosu'])) {
-    return { key: 'law_firm', label: 'Hukuk & Avukatlık Bürosu' };
+    return { key: 'law_firm', label: 'Hukuk ve Avukatlık Bürosu' };
   }
 
-  // 30. Anaokulu & Kreş
+  // 30. Anaokulu ve Kreş
   if (amenity === 'kindergarten' || hasWord(n, ['kreş', 'kres', 'anaokulu', 'gündüz bakımevi', 'çocuk kulübü', 'çocuk yuvası', 'oyun evi'])) {
-    return { key: 'kindergarten', label: 'Anaokulu & Kreş' };
+    return { key: 'kindergarten', label: 'Anaokulu ve Kreş' };
   }
 
   // 31. Oto Galeri
   if (shop === 'car' || shop === 'car_dealer' || hasWord(n, ['oto galeri', 'galeri', 'otomotiv', 'motors', 'araç alım', 'ikinci el araç', 'auto'])) {
-    return { key: 'auto_gallery', label: 'Oto Galeri & Araç Satış' };
+    return { key: 'auto_gallery', label: 'Oto Galeri ve Araç Satış' };
   }
 
-  // 32. Turizm & Seyahat Acentesi
+  // 32. Turizm ve Seyahat Acentesi
   if (shop === 'travel_agency' || office === 'travel_agent' || hasWord(n, ['turizm', 'seyahat', 'turizm acentesi', 'bilet', 'uçak bileti', 'tur', 'turizm seyahat', 'otel', 'oteli', 'hotel', 'pansiyon', 'konaklama'])) {
-    return { key: 'travel_agency', label: 'Turizm & Seyahat Acentesi' };
+    return { key: 'travel_agency', label: 'Turizm ve Seyahat Acentesi' };
   }
 
-  // 33. Yazılım & Dijital Ajans
+  // 33. Yazılım ve Dijital Ajans
   if (office === 'it' || hasWord(n, ['yazılım', 'dijital ajans', 'reklam ajansı', 'bilişim', 'web tasarım', 'ajans', 'yazilim', 'ajansı', 'software', 'bilgisayar'])) {
-    return { key: 'software_agency', label: 'Yazılım & Dijital Ajans' };
+    return { key: 'software_agency', label: 'Yazılım ve Dijital Ajans' };
   }
 
   // 34. Kokoreç & Sokak Lezzeti
   if (hasWord(n, ['kokoreç', 'kokorec', 'midye', 'midyeci', 'sokak lezzeti', 'tantuni', 'kumru'])) {
-    return { key: 'kokorecci', label: 'Kokoreç & Sokak Lezzeti' };
+    return { key: 'kokorecci', label: 'Kokoreç ve Sokak Lezzeti' };
   }
 
   // 35. Balıkçı & Deniz Ürünleri
   if (shop === 'seafood' || hasWord(n, ['balık', 'balıkçı', 'balikci', 'balik', 'deniz ürünleri', 'balık pazarı', 'balık ekmek'])) {
-    return { key: 'balikci', label: 'Balıkçı & Deniz Ürünleri' };
+    return { key: 'balikci', label: 'Balıkçı ve Deniz Ürünleri' };
   }
 
-  // 36. Oto Elektrik & Akü
+  // 36. Oto Elektrik ve Akü
   if (hasWord(n, ['oto elektrik', 'akü', 'akücü', 'oto klima', 'akü bayii', 'marş motoru', 'oto elektronik'])) {
-    return { key: 'oto_elektrik', label: 'Oto Elektrik & Akü' };
+    return { key: 'oto_elektrik', label: 'Oto Elektrik ve Akü' };
   }
 
-  // 37. Noter & Resmi Onay Dairesi
+  // 37. Noter ve Resmi Onay Dairesi
   if (
     amenity === 'notary' ||
     hasWord(n, ['noter', 'noteri', 'noterlik', 'noterliği', 'noterliğ', 'notary'])
   ) {
-    return { key: 'noter', label: 'Noter & Resmi Onay Dairesi' };
+    return { key: 'noter', label: 'Noter ve Resmi Onay Dairesi' };
   }
 
-  // 38. Kargo Şubesi & Dağıtım
+  // 38. Kargo Şubesi ve Dağıtım
   if (
     amenity === 'post_office' ||
     hasWord(n, ['kargo', 'kargosu', 'kargo şubesi', 'yurtiçi kargo', 'yurtici kargo', 'aras kargo', 'mng kargo', 'sürat kargo', 'surat kargo', 'ptt kargo', 'ptt şubesi', 'ptt', 'posta', 'trendyol express', 'hepsijet', 'kolay gelsin', 'ups kargo', 'ups', 'dhl', 'fedex', 'scotty'])
   ) {
-    return { key: 'kargo_subesi', label: 'Kargo Şubesi & Dağıtım' };
+    return { key: 'kargo_subesi', label: 'Kargo Şubesi ve Dağıtım' };
   }
 
-  // 39. Kuyumcu & Sarraf
+  // 39. Kuyumcu ve Sarraf
   if (
     shop === 'jewelry' ||
     hasWord(n, ['kuyumcu', 'kuyumculuk', 'sarraf', 'sarrafiye', 'altın', 'pırlanta', 'gümüşçü', 'mücevher', 'mücevherat', 'atasay', 'altınbaş', 'zen pırlanta', 'koçak'])
   ) {
-    return { key: 'jewelry', label: 'Kuyumcu & Sarraf' };
+    return { key: 'jewelry', label: 'Kuyumcu ve Sarraf' };
   }
 
   // 40. Oto Ekspertiz
@@ -762,41 +762,41 @@ export function classifyPoi(
     return { key: 'oto_ekspertiz', label: 'Oto Ekspertiz' };
   }
 
-  // 41. Su & Tüp Bayisi
+  // 41. Su ve Tüp Bayisi
   if (
     hasWord(n, ['su bayisi', 'su bayii', 'damacana', 'erikli', 'hayat su', 'sırma', 'hamidiye su', 'pınar su', 'buzdağı', 'abant su', 'tüp ve su', 'aygaz'])
   ) {
-    return { key: 'su_bayisi', label: 'Su & Tüp Bayisi' };
+    return { key: 'su_bayisi', label: 'Su ve Tüp Bayisi' };
   }
 
-  // 42. Mali Müşavir & Muhasebe
+  // 42. Mali Müşavir ve Muhasebe
   if (
     office === 'accountant' ||
     office === 'financial' ||
     hasWord(n, ['mali müşavir', 'mali musavir', 'muhasebe', 'muhasebeci', 'smmm', 'serbest muhasebeci', 'yeminli mali müşavir', 'ymm', 'vergi danışmanı'])
   ) {
-    return { key: 'mali_musavir', label: 'Mali Müşavir & Muhasebe' };
+    return { key: 'mali_musavir', label: 'Mali Müşavir ve Muhasebe' };
   }
 
-  // 43. Güzellik Merkezi & Bakım
+  // 43. Güzellik Merkezi ve Bakım
   if (
     hasWord(n, ['güzellik merkezi', 'güzellik salonu', 'lazer epilasyon', 'cilt bakımı', 'estetisyen', 'medikal estetik', 'epilasyon'])
   ) {
-    return { key: 'guzellik_merkezi', label: 'Güzellik Merkezi & Bakım' };
+    return { key: 'guzellik_merkezi', label: 'Güzellik Merkezi ve Bakım' };
   }
 
-  // 44. Nail Art & Tırnak Stüdyosu
+  // 44. Nail Art ve Tırnak Stüdyosu
   if (
     hasWord(n, ['nail art', 'nail studio', 'protez tırnak', 'kalıcı oje', 'manikür', 'pedikür', 'ipek kirpik'])
   ) {
-    return { key: 'nail_art', label: 'Nail Art & Tırnak Stüdyosu' };
+    return { key: 'nail_art', label: 'Nail Art ve Tırnak Stüdyosu' };
   }
 
-  // 45. Pilates & Yoga Stüdyosu
+  // 45. Pilates ve Yoga Stüdyosu
   if (
     hasWord(n, ['reformer pilates', 'pilates stüdyosu', 'pilates studio', 'yoga stüdyosu', 'yoga studio', 'reformer', 'aletli pilates'])
   ) {
-    return { key: 'pilates_studio', label: 'Pilates & Yoga Stüdyosu' };
+    return { key: 'pilates_studio', label: 'Pilates ve Yoga Stüdyosu' };
   }
 
   // 46. Sürücü Kursu
@@ -815,21 +815,21 @@ export function classifyPoi(
     return { key: 'dil_kursu', label: 'Yabancı Dil Kursu' };
   }
 
-  // 48. Etüt & Sınav Hazırlık
+  // 48. Etüt ve Sınav Hazırlık
   if (
     hasWord(n, ['etüt merkezi', 'etut merkezi', 'özel öğretim kursu', 'yks kursu', 'lgs kursu', 'dershane', 'vip kurs', 'özel ders'])
   ) {
-    return { key: 'etut_merkezi', label: 'Etüt & Sınav Hazırlık' };
+    return { key: 'etut_merkezi', label: 'Etüt ve Sınav Hazırlık' };
   }
 
   // 49. Çorbacı & Gece Lezzeti
   if (
     hasWord(n, ['çorbacı', 'corbaci', 'çorba salonu', 'paçacı', 'işkembe', 'kelle paça'])
   ) {
-    return { key: 'corbaci', label: 'Çorbacı & Gece Lezzeti' };
+    return { key: 'corbaci', label: 'Çorbacı ve Gece Lezzeti' };
   }
 
-  // 50. Büfe & Tost Sandviç
+  // 50. Büfe ve Tost Sandviç
   if (
     amenity === 'kiosk' ||
     hasWord(n, [
@@ -837,7 +837,7 @@ export function classifyPoi(
       'iddaa', 'iddia', 'sayısal loto', 'ganyan', 'şans oyunları'
     ])
   ) {
-    return { key: 'bufe_tost', label: 'Büfe & Tost Sandviç' };
+    return { key: 'bufe_tost', label: 'Büfe ve Tost Sandviç' };
   }
 
   // 51. Kahvaltı Salonu
@@ -854,14 +854,14 @@ export function classifyPoi(
     return { key: 'bubble_tea', label: 'Bubble Tea Dükkanı' };
   }
 
-  // 53. Psikolog & Terapi Merkezi
+  // 53. Psikolog ve Terapi Merkezi
   if (
     hasWord(n, ['psikolog', 'psikolojik danışmanlık', 'klinik psikolog', 'terapi merkezi', 'aile danışmanı', 'psikoterapi'])
   ) {
-    return { key: 'psikolog', label: 'Psikolog & Terapi Merkezi' };
+    return { key: 'psikolog', label: 'Psikolog ve Terapi Merkezi' };
   }
 
-  // 54. Motosiklet Servis & Ekipman
+  // 54. Motosiklet Servis ve Ekipman
   if (
     shop === 'motorcycle' ||
     hasWord(n, [
@@ -869,28 +869,28 @@ export function classifyPoi(
       'scooter servisi', 'motorcycle', 'motor garage', 'garage motorcycle', 'redline', 'karla motor'
     ])
   ) {
-    return { key: 'motosiklet_servis', label: 'Motosiklet Servis & Ekipman' };
+    return { key: 'motosiklet_servis', label: 'Motosiklet Servis ve Ekipman' };
   }
 
-  // 55. Oto Aksesuar & Tuning
+  // 55. Oto Aksesuar ve Tuning
   if (
     hasWord(n, ['oto tuning', 'tuning', 'tunning', 'cam filmi', 'ppf kaplama', 'ses sistemi', 'oto ses ve görüntü', 'body kit', 'chip tuning'])
   ) {
-    return { key: 'oto_tuning', label: 'Oto Aksesuar & Tuning' };
+    return { key: 'oto_tuning', label: 'Oto Aksesuar ve Tuning' };
   }
 
-  // 56. Diyetisyen & Beslenme
+  // 56. Diyetisyen ve Beslenme
   if (
     hasWord(n, ['diyetisyen', 'beslenme ve diyet', 'uzman diyetisyen', 'sağlıklı beslenme', 'nutritionist'])
   ) {
-    return { key: 'dietitian', label: 'Diyetisyen & Beslenme' };
+    return { key: 'dietitian', label: 'Diyetisyen ve Beslenme' };
   }
 
-  // 57. PlayStation & Oyun Salonu
+  // 57. PlayStation ve Oyun Salonu
   if (
     hasWord(n, ['playstation', 'ps cafe', 'ps5 cafe', 'oyun salonu', 'game center', 'gaming cafe', 'espor'])
   ) {
-    return { key: 'playstation_cafe', label: 'PlayStation & Oyun Salonu' };
+    return { key: 'playstation_cafe', label: 'PlayStation ve Oyun Salonu' };
   }
 
   // 58. İnternet Cafe
@@ -901,50 +901,50 @@ export function classifyPoi(
     return { key: 'internet_cafe', label: 'İnternet Cafe' };
   }
 
-  // 59. Dövme & Piercing Stüdyosu
+  // 59. Dövme ve Piercing Stüdyosu
   if (
     shop === 'tattoo' ||
     hasWord(n, ['tattoo', 'dövme stüdyosu', 'dövmeci', 'piercing', 'tattoos'])
   ) {
-    return { key: 'tattoo_studio', label: 'Dövme & Piercing Stüdyosu' };
+    return { key: 'tattoo_studio', label: 'Dövme ve Piercing Stüdyosu' };
   }
 
   // 60. Kitap Kafe & Çalışma Alanı
   if (
     hasWord(n, ['kitap kafe', 'kitap kahve', 'book cafe', 'çalışma alanı', 'ders çalışma kafe'])
   ) {
-    return { key: 'kitap_kafe', label: 'Kitap Kafe & Çalışma Alanı' };
+    return { key: 'kitap_kafe', label: 'Kitap Kafe ve Çalışma Alanı' };
   }
 
-  // 61. Çocuk Parti & Oyun Evi
+  // 61. Çocuk Parti ve Oyun Evi
   if (
     hasWord(n, ['parti evi', 'oyun evi', 'çocuk parti', 'soft play', 'doğum günü parti evi', 'düğün salonu', 'dugun salonu'])
   ) {
-    return { key: 'parti_evi', label: 'Çocuk Parti & Oyun Evi' };
+    return { key: 'parti_evi', label: 'Çocuk Parti ve Oyun Evi' };
   }
 
-  // 62. Pub, Bar & Meyhane
+  // 62. Pub, Bar ve Meyhane
   if (
     amenity === 'pub' ||
     amenity === 'bar' ||
     hasWord(n, ['pub', 'meyhane', 'bira', 'beer', 'gastropub', 'bar', 'şarap evi', 'meyhanesi'])
   ) {
-    return { key: 'pub_meyhane', label: 'Pub, Bar & Meyhane' };
+    return { key: 'pub_meyhane', label: 'Pub, Bar ve Meyhane' };
   }
 
   // 63. Waffle & Çikolata Dükkanı
   if (
     hasWord(n, ['waffle', 'wafflecı', 'çikolata', 'chocolatier', 'kahve çikolata', 'waffle evi'])
   ) {
-    return { key: 'waffle_cikolata', label: 'Waffle & Çikolata Dükkanı' };
+    return { key: 'waffle_cikolata', label: 'Waffle ve Çikolata Dükkanı' };
   }
 
-  // 64. Mimarlık & Tasarım Ofisi
+  // 64. Mimarlık ve Tasarım Ofisi
   if (
     office === 'architect' ||
     hasWord(n, ['mimarlık', 'iç mimarlık', 'mimarlık ofisi', 'proje tasarım', 'peyzaj mimarlığı', 'architecture'])
   ) {
-    return { key: 'mimarlik_ofisi', label: 'Mimarlık & Tasarım Ofisi' };
+    return { key: 'mimarlik_ofisi', label: 'Mimarlık ve Tasarım Ofisi' };
   }
 
   // 65. Medikal, Ortopedi & İlaç / Biyoteknoloji
@@ -955,7 +955,7 @@ export function classifyPoi(
       'pharma', 'ilaç', 'ilaç şirketi', 'biotech', 'safe medical', 'ecza deposu', 'hacettepe ecza deposu'
     ])
   ) {
-    return { key: 'medikal_ortopedi', label: 'Medikal & Ortopedi Ürünleri' };
+    return { key: 'medikal_ortopedi', label: 'Medikal ve Ortopedi Ürünleri' };
   }
 
   // 66. İşitme Cihazları Merkezi
@@ -966,34 +966,34 @@ export function classifyPoi(
     return { key: 'isitme_cihazi', label: 'İşitme Cihazları Merkezi' };
   }
 
-  // 67. Tobacco Shop & Nargile
+  // 67. Tobacco Shop ve Nargile
   if (
     shop === 'tobacco' ||
     hasWord(n, ['tobacco', 'tütüncü', 'tütün', 'nargile malzemeleri', 'puro', 'tobacco shop'])
   ) {
-    return { key: 'tobacco_shop', label: 'Tobacco Shop & Nargile' };
+    return { key: 'tobacco_shop', label: 'Tobacco Shop ve Nargile' };
   }
 
-  // 68. Müzik Kursu & Enstrüman
+  // 68. Müzik Kursu ve Enstrüman
   if (
     hasWord(n, ['müzik kursu', 'gitar kursu', 'piyano kursu', 'müzik aletleri', 'enstrüman', 'müzik merkezi', 'muzik merkezi'])
   ) {
-    return { key: 'muzik_kursu', label: 'Müzik Kursu & Enstrüman' };
+    return { key: 'muzik_kursu', label: 'Müzik Kursu ve Enstrüman' };
   }
 
-  // 69. Antika & Vintage Mağazası
+  // 69. Antika ve Vintage Mağazası
   if (
     shop === 'antiques' ||
     hasWord(n, ['antika', 'vintage', 'mezat', 'antikacı', 'ikinci el saat'])
   ) {
-    return { key: 'antika_vintage', label: 'Antika & Vintage Mağazası' };
+    return { key: 'antika_vintage', label: 'Antika ve Vintage Mağazası' };
   }
 
-  // 70. Outdoor & Kamp Malzemeleri
+  // 70. Outdoor ve Kamp Malzemeleri
   if (
     hasWord(n, ['kamp malzemeleri', 'outdoor', 'avcılık', 'balık av malzemeleri', 'olta', 'spor malzemeleri'])
   ) {
-    return { key: 'outdoor_kamp', label: 'Outdoor & Kamp Malzemeleri' };
+    return { key: 'outdoor_kamp', label: 'Outdoor ve Kamp Malzemeleri' };
   }
 
   // 71. Doktor, Poliklinik & Özel Muayenehane
@@ -1009,10 +1009,10 @@ export function classifyPoi(
       'fizik tedavi', 'sağlık merkezi', 'ortopedi kliniği', 'kardiyoloji', 'dahiliye', 'estetik plastik'
     ])
   ) {
-    return { key: 'medical_clinic', label: 'Doktor & Özel Muayenehane' };
+    return { key: 'medical_clinic', label: 'Doktor ve Özel Muayenehane' };
   }
 
-  // 72. Danışmanlık & Kurumsal Hizmetler
+  // 72. Danışmanlık ve Kurumsal Hizmetler
   if (
     office === 'consulting' ||
     office === 'advisor' ||
@@ -1022,10 +1022,10 @@ export function classifyPoi(
       'gümrük müşavirliği', 'denetim', 'audit', 'advisory', 'belgelendirme', 'hizmetleri'
     ])
   ) {
-    return { key: 'consulting_agency', label: 'Danışmanlık & Kurumsal Hizmetler' };
+    return { key: 'consulting_agency', label: 'Danışmanlık ve Kurumsal Hizmetler' };
   }
 
-  // 73. Kurumsal Şirket, Ofis & Genel Müdürlük
+  // 73. Kurumsal Şirket, Ofis ve Genel Müdürlük
   if (
     office === 'company' ||
     office === 'corporate' ||
@@ -1038,125 +1038,125 @@ export function classifyPoi(
       'pazarlama', 'ithalat', 'ihracat', 'endüstriyel'
     ])
   ) {
-    return { key: 'corporate_office', label: 'Kurumsal Şirket & Genel Müdürlük' };
+    return { key: 'corporate_office', label: 'Kurumsal Şirket ve Genel Müdürlük' };
   }
 
   // Fallbacks based on verified commercial OSM tag
-  if (shop) return { key: 'other_commercial', label: 'Perakende & Mağaza' };
-  if (amenity) return { key: 'restaurant', label: 'Yeme & İçme' };
-  if (office) return { key: 'corporate_office', label: 'Kurumsal Ofis & Şirket' };
-  if (craft) return { key: 'terzi', label: 'Zanaat & Atölye' };
-  if (tags?.healthcare) return { key: 'medical_clinic', label: 'Sağlık & Medikal Klinik' };
-  if (tags?.tourism) return { key: 'travel_agency', label: 'Turizm & Seyahat' };
-  if (tags?.leisure) return { key: 'gym', label: 'Spor & Aktivite' };
+  if (shop) return { key: 'other_commercial', label: 'Perakende ve Mağaza' };
+  if (amenity) return { key: 'restaurant', label: 'Yeme ve İçme' };
+  if (office) return { key: 'corporate_office', label: 'Kurumsal Ofis ve Şirket' };
+  if (craft) return { key: 'terzi', label: 'Zanaat ve Atölye' };
+  if (tags?.healthcare) return { key: 'medical_clinic', label: 'Sağlık ve Medikal Klinik' };
+  if (tags?.tourism) return { key: 'travel_agency', label: 'Turizm ve Seyahat' };
+  if (tags?.leisure) return { key: 'gym', label: 'Spor ve Aktivite' };
 
-  return { key: 'other_commercial', label: 'Genel Ticari İşletme & Ofis' };
+  return { key: 'other_commercial', label: 'Genel Ticari İşletme ve Ofis' };
 }
 
 /* ========================================================================= */
-/* TIER 1: GOOGLE PLACES API (NEW & LEGACY)                                  */
+/* TIER 1: GOOGLE PLACES API (NEW ve LEGACY)                                  */
 /* ========================================================================= */
 
 export const GOOGLE_CATEGORY_MAPPING: Record<
   string,
   { type?: string; keyword: string; fallbackLabel: string }
 > = {
-  cafe: { keyword: 'kafe OR kahve OR cafe OR coffee OR tatlıcı OR espresso', fallbackLabel: 'Kafe & Kahve Dükkanı' },
-  pet_shop: { keyword: 'petshop OR veteriner OR evcil hayvan OR pati OR veteriner kliniği', fallbackLabel: 'Petshop & Veteriner' },
-  butcher: { keyword: 'kasap OR şarküteri OR et tavuk OR et pazarı', fallbackLabel: 'Kasap & Şarküteri' },
-  bakery: { keyword: 'fırın OR pastane OR unlu mamül OR börekçi OR simitçi OR ekmek', fallbackLabel: 'Fırın & Unlu Mamüller' },
-  market: { keyword: 'süpermarket OR market OR Migros OR Carrefour OR BİM OR A101 OR ŞOK OR File Market OR Macrocenter', fallbackLabel: 'Süpermarket & Bakkal' },
-  hairdresser: { keyword: 'kuaför OR berber OR güzellik salonu OR estetik OR barber OR saç tasarım', fallbackLabel: 'Kuaför & Güzellik' },
-  gym: { keyword: 'spor salonu OR fitness OR pilates OR yoga OR gym OR crossfit OR boks', fallbackLabel: 'Spor Salonu & Fitness' },
-  pharmacy: { keyword: 'eczane OR medikal OR eczanesi', fallbackLabel: 'Eczane & Medikal' },
-  car_wash: { keyword: 'oto yıkama OR detailing OR oto kuaför OR oto yikama OR seramik kaplama', fallbackLabel: 'Oto Yıkama & Detailing' },
-  restaurant: { keyword: 'restoran OR lokanta OR kebapçı OR köfteci OR yemek OR bistro', fallbackLabel: 'Restoran & Lokanta' },
-  boutique: { keyword: 'butik OR giyim mağazası OR elbise OR moda butik OR ayakkabı', fallbackLabel: 'Butik & Giyim Mağazası' },
-  dry_cleaning: { keyword: 'kuru temizleme OR terzi OR lostra OR halı yıkama OR terzihane', fallbackLabel: 'Kuru Temizleme & Terzi' },
+  cafe: { keyword: 'kafe OR kahve OR cafe OR coffee OR tatlıcı OR espresso', fallbackLabel: 'Kafe ve Kahve Dükkanı' },
+  pet_shop: { keyword: 'petshop OR veteriner OR evcil hayvan OR pati OR veteriner kliniği', fallbackLabel: 'Petshop ve Veteriner' },
+  butcher: { keyword: 'kasap OR şarküteri OR et tavuk OR et pazarı', fallbackLabel: 'Kasap ve Şarküteri' },
+  bakery: { keyword: 'fırın OR pastane OR unlu mamül OR börekçi OR simitçi OR ekmek', fallbackLabel: 'Fırın ve Unlu Mamüller' },
+  market: { keyword: 'süpermarket OR market OR Migros OR Carrefour OR BİM OR A101 OR ŞOK OR File Market OR Macrocenter', fallbackLabel: 'Süpermarket ve Bakkal' },
+  hairdresser: { keyword: 'kuaför OR berber OR güzellik salonu OR estetik OR barber OR saç tasarım', fallbackLabel: 'Kuaför ve Güzellik' },
+  gym: { keyword: 'spor salonu OR fitness OR pilates OR yoga OR gym OR crossfit OR boks', fallbackLabel: 'Spor Salonu ve Fitness' },
+  pharmacy: { keyword: 'eczane OR medikal OR eczanesi', fallbackLabel: 'Eczane ve Medikal' },
+  car_wash: { keyword: 'oto yıkama OR detailing OR oto kuaför OR oto yikama OR seramik kaplama', fallbackLabel: 'Oto Yıkama ve Detailing' },
+  restaurant: { keyword: 'restoran OR lokanta OR kebapçı OR köfteci OR yemek OR bistro', fallbackLabel: 'Restoran ve Lokanta' },
+  boutique: { keyword: 'butik OR giyim mağazası OR elbise OR moda butik OR ayakkabı', fallbackLabel: 'Butik ve Giyim Mağazası' },
+  dry_cleaning: { keyword: 'kuru temizleme OR terzi OR lostra OR halı yıkama OR terzihane', fallbackLabel: 'Kuru Temizleme ve Terzi' },
   insurance_agency: { keyword: 'sigorta acentesi OR sigortacılık OR kasko trafik OR sigorta', fallbackLabel: 'Sigorta Acentesi' },
-  travel_agency: { keyword: 'turizm seyahat acentesi OR tur acentesi OR bilet satış OR turizm', fallbackLabel: 'Turizm & Seyahat Acentesi' },
-  real_estate: { keyword: 'emlak OR gayrimenkul ofisi OR danışmanlık OR emlakçı', fallbackLabel: 'Gayrimenkul & Emlak Ofisi' },
-  auto_gallery: { keyword: 'oto galeri OR galeri OR otomotiv OR araç alım satım OR motors', fallbackLabel: 'Oto Galeri & Araç Satış' },
-  stationery: { keyword: 'kırtasiye OR kitabevi OR ofis malzemeleri OR kırtasiyeci', fallbackLabel: 'Kırtasiye & Kitabevi' },
-  florist: { keyword: 'çiçekçi OR çiçek OR botanik OR peyzaj OR çiçekçilik', fallbackLabel: 'Çiçekçi & Botanik' },
-  optician: { keyword: 'optik OR gözlükçü OR optisyen OR gözlük', fallbackLabel: 'Optik & Gözlükçü' },
-  dental_clinic: { keyword: 'diş hekimi OR diş kliniği OR dental poliklinik OR ağız diş sağlığı OR dentist', fallbackLabel: 'Diş Kliniği & Hekimliği' },
-  kindergarten: { keyword: 'anaokulu OR kreş OR gündüz bakımevi OR çocuk yuvası OR oyun evi', fallbackLabel: 'Anaokulu & Kreş' },
-  law_firm: { keyword: 'avukat OR avukatlık bürosu OR hukuk bürosu OR arabuluculuk OR hukuk danışmanlığı', fallbackLabel: 'Hukuk & Avukatlık Bürosu' },
-  software_agency: { keyword: 'yazılım ajansı OR dijital ajans OR bilişim OR web tasarım OR yazılım', fallbackLabel: 'Yazılım & Dijital Ajans' },
-  furniture: { keyword: 'mobilya OR koltuk OR mobilyacı OR ev dekorasyon OR masa sandalye', fallbackLabel: 'Mobilya & Ev Dekorasyon' },
-  electronics: { keyword: 'telefon tamir OR gsm OR elektronik OR bilgisayar servisi OR teknik servis', fallbackLabel: 'Elektronik & GSM' },
-  borekci: { keyword: 'börekçi OR börek salonu OR su böreği OR poğaça OR kır pidesi', fallbackLabel: 'Börekçi & Poğaçacı' },
-  dondurmaci: { keyword: 'dondurmacı OR dondurma OR waffle OR gelato OR dondurmacisi', fallbackLabel: 'Dondurmacı & Waffle' },
-  lastikci: { keyword: 'lastikçi OR oto lastik OR rot balans OR lastik bayi OR oto lastikçi', fallbackLabel: 'Oto Lastikçi & Rot Balans' },
+  travel_agency: { keyword: 'turizm seyahat acentesi OR tur acentesi OR bilet satış OR turizm', fallbackLabel: 'Turizm ve Seyahat Acentesi' },
+  real_estate: { keyword: 'emlak OR gayrimenkul ofisi OR danışmanlık OR emlakçı', fallbackLabel: 'Gayrimenkul ve Emlak Ofisi' },
+  auto_gallery: { keyword: 'oto galeri OR galeri OR otomotiv OR araç alım satım OR motors', fallbackLabel: 'Oto Galeri ve Araç Satış' },
+  stationery: { keyword: 'kırtasiye OR kitabevi OR ofis malzemeleri OR kırtasiyeci', fallbackLabel: 'Kırtasiye ve Kitabevi' },
+  florist: { keyword: 'çiçekçi OR çiçek OR botanik OR peyzaj OR çiçekçilik', fallbackLabel: 'Çiçekçi ve Botanik' },
+  optician: { keyword: 'optik OR gözlükçü OR optisyen OR gözlük', fallbackLabel: 'Optik ve Gözlükçü' },
+  dental_clinic: { keyword: 'diş hekimi OR diş kliniği OR dental poliklinik OR ağız diş sağlığı OR dentist', fallbackLabel: 'Diş Kliniği ve Hekimliği' },
+  kindergarten: { keyword: 'anaokulu OR kreş OR gündüz bakımevi OR çocuk yuvası OR oyun evi', fallbackLabel: 'Anaokulu ve Kreş' },
+  law_firm: { keyword: 'avukat OR avukatlık bürosu OR hukuk bürosu OR arabuluculuk OR hukuk danışmanlığı', fallbackLabel: 'Hukuk ve Avukatlık Bürosu' },
+  software_agency: { keyword: 'yazılım ajansı OR dijital ajans OR bilişim OR web tasarım OR yazılım', fallbackLabel: 'Yazılım ve Dijital Ajans' },
+  furniture: { keyword: 'mobilya OR koltuk OR mobilyacı OR ev dekorasyon OR masa sandalye', fallbackLabel: 'Mobilya ve Ev Dekorasyon' },
+  electronics: { keyword: 'telefon tamir OR gsm OR elektronik OR bilgisayar servisi OR teknik servis', fallbackLabel: 'Elektronik ve GSM' },
+  borekci: { keyword: 'börekçi OR börek salonu OR su böreği OR poğaça OR kır pidesi', fallbackLabel: 'Börekçi ve Poğaçacı' },
+  dondurmaci: { keyword: 'dondurmacı OR dondurma OR waffle OR gelato OR dondurmacisi', fallbackLabel: 'Dondurmacı ve Waffle' },
+  lastikci: { keyword: 'lastikçi OR oto lastik OR rot balans OR lastik bayi OR oto lastikçi', fallbackLabel: 'Oto Lastikçi ve Rot Balans' },
   cigkofteci: { keyword: 'çiğ köfteci OR çiğköfte OR adıyamancı OR çiğ köfte', fallbackLabel: 'Çiğ Köfteci' },
-  tatlici: { keyword: 'tatlıcı OR baklavacı OR künefeci OR tatlı salonu OR helvacı', fallbackLabel: 'Tatlıcı & Baklavacı' },
-  donerci: { keyword: 'dönerci OR kebapçı OR dürümcü OR iskender OR pideci', fallbackLabel: 'Dönerci & Kebapçı' },
-  kokorecci: { keyword: 'kokoreç OR midyeci OR sokak lezzeti OR kokoreççi OR tantuni', fallbackLabel: 'Kokoreç & Sokak Lezzeti' },
-  cilingir: { keyword: 'çilingir OR anahtarcı OR oto anahtar OR kilit açma OR kale kilit', fallbackLabel: 'Çilingir & Anahtarcı' },
-  balikci: { keyword: 'balıkçı OR balık restoranı OR balık pazarı OR taze balık OR balık ekmek', fallbackLabel: 'Balıkçı & Deniz Ürünleri' },
-  manav: { keyword: 'manav OR yeşillik OR meyve sebze OR şarküteri manav OR halk manavı', fallbackLabel: 'Manav & Organik Pazar' },
-  terzi: { keyword: 'terzi OR dikim evi OR terzilik OR elbise tadilat OR paça dikimi', fallbackLabel: 'Terzi & Dikim Evi' },
-  oto_elektrik: { keyword: 'oto elektrik OR akücü OR oto klima OR akü bayii OR oto elektronik', fallbackLabel: 'Oto Elektrik & Akü' },
-  oto_tamir: { keyword: 'oto tamir OR oto servis OR oto mekanik OR araç bakım OR motor ustası', fallbackLabel: 'Oto Tamir & Mekanik Servis' },
-  noter: { keyword: 'noter OR noterliği OR noterlik', fallbackLabel: 'Noter & Resmi Onay Dairesi' },
-  kargo_subesi: { keyword: 'kargo OR Yurtiçi Kargo OR Aras Kargo OR MNG Kargo OR Sürat Kargo OR PTT Kargo OR Trendyol Express', fallbackLabel: 'Kargo & Lojistik Dağıtım Şubesi' },
-  zuccaciye: { keyword: 'züccaciye OR mutfak eşyaları OR ev gereçleri OR tabak bardak OR Karaca OR Paşabahçe', fallbackLabel: 'Züccaciye & Ev Eşyaları' },
-  hardware: { keyword: 'nalbur OR hırdavat OR nalburiye OR yapı market OR boya', fallbackLabel: 'Nalbur & Yapı Hırdavat' },
-  perde: { keyword: 'perdeci OR tül perde OR stor perde OR mefruşat OR perde tasarım', fallbackLabel: 'Perde & Mefruşat' },
-  jewelry: { keyword: 'kuyumcu OR sarraf OR altın gümüş OR takı kuyumculuk', fallbackLabel: 'Kuyumcu & Sarraf' },
-  parfumeri: { keyword: 'parfümeri OR kozmetik OR parfümeri mağazası OR Gratis OR Watsons OR Rossmann', fallbackLabel: 'Kozmetik & Parfümeri' },
-  shoe_store: { keyword: 'ayakkabıcı OR ayakkabı mağazası OR kundura OR spor ayakkabı OR FLO', fallbackLabel: 'Ayakkabı & Çanta Mağazası' },
-  su_bayisi: { keyword: 'su bayisi OR damacana su OR Erikli OR Saka OR Sırma OR Hayat Su', fallbackLabel: 'Su Dağıtım & Damacana Bayisi' },
-  tup_bayisi: { keyword: 'tüpçü OR tüp bayisi OR Aygaz OR İpragaz OR Milangaz OR mutfak tüpü', fallbackLabel: 'Tüp Dağıtım & Mutfak Gazı' },
-  kuruyemis: { keyword: 'kuruyemiş OR kuruyemişçi OR çerez OR leblebici OR kahve kuruyemiş', fallbackLabel: 'Kuruyemiş & Çerez Evi' },
-  hali_yikama: { keyword: 'halı yıkama OR koltuk yıkama OR stor perde yıkama OR halı temizleme', fallbackLabel: 'Halı & Koltuk Yıkama' },
-  appliance_repair: { keyword: 'beyaz eşya tamiri OR beyaz eşya servisi OR buzdolabı tamiri OR çamaşır makinesi tamiri OR kombi servisi', fallbackLabel: 'Beyaz Eşya & Küçük Ev Aletleri Servisi' },
+  tatlici: { keyword: 'tatlıcı OR baklavacı OR künefeci OR tatlı salonu OR helvacı', fallbackLabel: 'Tatlıcı ve Baklavacı' },
+  donerci: { keyword: 'dönerci OR kebapçı OR dürümcü OR iskender OR pideci', fallbackLabel: 'Dönerci ve Kebapçı' },
+  kokorecci: { keyword: 'kokoreç OR midyeci OR sokak lezzeti OR kokoreççi OR tantuni', fallbackLabel: 'Kokoreç ve Sokak Lezzeti' },
+  cilingir: { keyword: 'çilingir OR anahtarcı OR oto anahtar OR kilit açma OR kale kilit', fallbackLabel: 'Çilingir ve Anahtarcı' },
+  balikci: { keyword: 'balıkçı OR balık restoranı OR balık pazarı OR taze balık OR balık ekmek', fallbackLabel: 'Balıkçı ve Deniz Ürünleri' },
+  manav: { keyword: 'manav OR yeşillik OR meyve sebze OR şarküteri manav OR halk manavı', fallbackLabel: 'Manav ve Organik Pazar' },
+  terzi: { keyword: 'terzi OR dikim evi OR terzilik OR elbise tadilat OR paça dikimi', fallbackLabel: 'Terzi ve Dikim Evi' },
+  oto_elektrik: { keyword: 'oto elektrik OR akücü OR oto klima OR akü bayii OR oto elektronik', fallbackLabel: 'Oto Elektrik ve Akü' },
+  oto_tamir: { keyword: 'oto tamir OR oto servis OR oto mekanik OR araç bakım OR motor ustası', fallbackLabel: 'Oto Tamir ve Mekanik Servis' },
+  noter: { keyword: 'noter OR noterliği OR noterlik', fallbackLabel: 'Noter ve Resmi Onay Dairesi' },
+  kargo_subesi: { keyword: 'kargo OR Yurtiçi Kargo OR Aras Kargo OR MNG Kargo OR Sürat Kargo OR PTT Kargo OR Trendyol Express', fallbackLabel: 'Kargo ve Lojistik Dağıtım Şubesi' },
+  zuccaciye: { keyword: 'züccaciye OR mutfak eşyaları OR ev gereçleri OR tabak bardak OR Karaca OR Paşabahçe', fallbackLabel: 'Züccaciye ve Ev Eşyaları' },
+  hardware: { keyword: 'nalbur OR hırdavat OR nalburiye OR yapı market OR boya', fallbackLabel: 'Nalbur ve Yapı Hırdavat' },
+  perde: { keyword: 'perdeci OR tül perde OR stor perde OR mefruşat OR perde tasarım', fallbackLabel: 'Perde ve Mefruşat' },
+  jewelry: { keyword: 'kuyumcu OR sarraf OR altın gümüş OR takı kuyumculuk', fallbackLabel: 'Kuyumcu ve Sarraf' },
+  parfumeri: { keyword: 'parfümeri OR kozmetik OR parfümeri mağazası OR Gratis OR Watsons OR Rossmann', fallbackLabel: 'Kozmetik ve Parfümeri' },
+  shoe_store: { keyword: 'ayakkabıcı OR ayakkabı mağazası OR kundura OR spor ayakkabı OR FLO', fallbackLabel: 'Ayakkabı ve Çanta Mağazası' },
+  su_bayisi: { keyword: 'su bayisi OR damacana su OR Erikli OR Saka OR Sırma OR Hayat Su', fallbackLabel: 'Su Dağıtım ve Damacana Bayisi' },
+  tup_bayisi: { keyword: 'tüpçü OR tüp bayisi OR Aygaz OR İpragaz OR Milangaz OR mutfak tüpü', fallbackLabel: 'Tüp Dağıtım ve Mutfak Gazı' },
+  kuruyemis: { keyword: 'kuruyemiş OR kuruyemişçi OR çerez OR leblebici OR kahve kuruyemiş', fallbackLabel: 'Kuruyemiş ve Çerez Evi' },
+  hali_yikama: { keyword: 'halı yıkama OR koltuk yıkama OR stor perde yıkama OR halı temizleme', fallbackLabel: 'Halı ve Koltuk Yıkama' },
+  appliance_repair: { keyword: 'beyaz eşya tamiri OR beyaz eşya servisi OR buzdolabı tamiri OR çamaşır makinesi tamiri OR kombi servisi', fallbackLabel: 'Beyaz Eşya ve Küçük Ev Aletleri Servisi' },
   photographer: { keyword: 'fotoğrafçı OR vesikalık OR düğün fotoğrafçısı OR fotoğraf stüdyosu', fallbackLabel: 'Fotoğraf Stüdyosu' },
-  printing: { keyword: 'matbaa OR ozalit OR fotokopi merkezi OR dijital baskı OR baskı', fallbackLabel: 'Matbaa & Dijital Baskı Merkezi' },
-  cleaning_products: { keyword: 'temizlik ürünleri OR deterjan OR endüstriyel temizlik OR toptan temizlik', fallbackLabel: 'Endüstriyel & Ev Temizlik Ürünleri' },
-  toy_store: { keyword: 'oyuncakçı OR oyuncak mağazası OR çocuk oyuncakları OR Toyzz Shop OR Armağan Oyuncak', fallbackLabel: 'Oyuncak & Çocuk Mağazası' },
-  bicycle_repair: { keyword: 'bisikletçi OR bisiklet tamiri OR bisiklet mağazası OR e-scooter tamiri', fallbackLabel: 'Bisiklet Satış & Tamir Servisi' },
-  aktar: { keyword: 'aktar OR baharatçı OR şifalı bitkiler OR doğal ürünler OR aktariye', fallbackLabel: 'Aktar & Baharat & Doğal Ürünler' },
-  playstation_cafe: { keyword: 'playstation cafe OR ps cafe OR ps salonu OR oyun salonu', fallbackLabel: 'PlayStation & Konsol Oyun Salonu' },
-  internet_cafe: { keyword: 'internet cafe OR e-spor merkezi OR internet salonu OR gaming arena', fallbackLabel: 'E-Spor Merkezi & İnternet Kafe' },
-  parti_evi: { keyword: 'parti evi OR doğum günü organizasyon OR parti malzemeleri OR palyaço organizasyon', fallbackLabel: 'Parti Evi & Çocuk Etkinlik Alanı' },
-  oto_ekspertiz: { keyword: 'oto ekspertiz OR oto expertiz OR computest OR dyno test OR Pilot Garage OR Otorapor', fallbackLabel: 'Oto Ekspertiz & Muayene Öncesi Kontrol' },
-  pilates_studio: { keyword: 'pilates stüdyosu OR reformer pilates OR yoga stüdyosu OR aletli pilates', fallbackLabel: 'Reformer Pilates & Yoga Stüdyosu' },
-  kitap_kafe: { keyword: 'kitap kafe OR book cafe OR kütüphane kafe OR okuma salonu kafe', fallbackLabel: 'Kitap & Çalışma Kafesi (Book Cafe)' },
+  printing: { keyword: 'matbaa OR ozalit OR fotokopi merkezi OR dijital baskı OR baskı', fallbackLabel: 'Matbaa ve Dijital Baskı Merkezi' },
+  cleaning_products: { keyword: 'temizlik ürünleri OR deterjan OR endüstriyel temizlik OR toptan temizlik', fallbackLabel: 'Endüstriyel ve Ev Temizlik Ürünleri' },
+  toy_store: { keyword: 'oyuncakçı OR oyuncak mağazası OR çocuk oyuncakları OR Toyzz Shop OR Armağan Oyuncak', fallbackLabel: 'Oyuncak ve Çocuk Mağazası' },
+  bicycle_repair: { keyword: 'bisikletçi OR bisiklet tamiri OR bisiklet mağazası OR e-scooter tamiri', fallbackLabel: 'Bisiklet Satış ve Tamir Servisi' },
+  aktar: { keyword: 'aktar OR baharatçı OR şifalı bitkiler OR doğal ürünler OR aktariye', fallbackLabel: 'Aktar ve Baharat ve Doğal Ürünler' },
+  playstation_cafe: { keyword: 'playstation cafe OR ps cafe OR ps salonu OR oyun salonu', fallbackLabel: 'PlayStation ve Konsol Oyun Salonu' },
+  internet_cafe: { keyword: 'internet cafe OR e-spor merkezi OR internet salonu OR gaming arena', fallbackLabel: 'E-Spor Merkezi ve İnternet Kafe' },
+  parti_evi: { keyword: 'parti evi OR doğum günü organizasyon OR parti malzemeleri OR palyaço organizasyon', fallbackLabel: 'Parti Evi ve Çocuk Etkinlik Alanı' },
+  oto_ekspertiz: { keyword: 'oto ekspertiz OR oto expertiz OR computest OR dyno test OR Pilot Garage OR Otorapor', fallbackLabel: 'Oto Ekspertiz ve Muayene Öncesi Kontrol' },
+  pilates_studio: { keyword: 'pilates stüdyosu OR reformer pilates OR yoga stüdyosu OR aletli pilates', fallbackLabel: 'Reformer Pilates ve Yoga Stüdyosu' },
+  kitap_kafe: { keyword: 'kitap kafe OR book cafe OR kütüphane kafe OR okuma salonu kafe', fallbackLabel: 'Kitap ve Çalışma Kafesi (Book Cafe)' },
   tattoo_studio: { keyword: 'dövme stüdyosu OR dövmeci OR tattoo studio OR piercing', fallbackLabel: 'Dövme (Tattoo) & Piercing Stüdyosu' },
-  dietitian: { keyword: 'diyetisyen OR beslenme danışmanlığı OR kilo kontrolü OR beslenme uzmanı', fallbackLabel: 'Beslenme & Diyet Danışmanlığı Kliniği' },
-  nail_art: { keyword: 'nail art OR protez tırnak OR tırnak stüdyosu OR manikür pedikür stüdyosu', fallbackLabel: 'Nail Art & Protez Tırnak Butiği' },
-  guzellik_merkezi: { keyword: 'güzellik merkezi OR lazer epilasyon OR cilt bakımı OR estetik merkezi OR medikal estetik', fallbackLabel: 'Güzellik & Cilt Bakım Merkezi' },
+  dietitian: { keyword: 'diyetisyen OR beslenme danışmanlığı OR kilo kontrolü OR beslenme uzmanı', fallbackLabel: 'Beslenme ve Diyet Danışmanlığı Kliniği' },
+  nail_art: { keyword: 'nail art OR protez tırnak OR tırnak stüdyosu OR manikür pedikür stüdyosu', fallbackLabel: 'Nail Art ve Protez Tırnak Butiği' },
+  guzellik_merkezi: { keyword: 'güzellik merkezi OR lazer epilasyon OR cilt bakımı OR estetik merkezi OR medikal estetik', fallbackLabel: 'Güzellik ve Cilt Bakım Merkezi' },
   surucu_kursu: { keyword: 'sürücü kursu OR ehliyet kursu OR direksiyon eğitimi OR motor ehliyeti', fallbackLabel: 'Sürücü Kursu (Ehliyet Eğitimi)' },
-  dil_kursu: { keyword: 'dil kursu OR yabancı dil kursu OR ingilizce kursu OR toefl ielts', fallbackLabel: 'Yabancı Dil Kursu & Dil Eğitimi' },
-  etut_merkezi: { keyword: 'etüt merkezi OR yks lgs hazırlık OR özel öğretim kursu OR dershane OR etüt eğitim', fallbackLabel: 'Özel Öğretim & Sınav Hazırlık Kursu (LGS/YKS)' },
-  corbaci: { keyword: 'çorbacı OR çorba salonu OR paça çorbası OR işkembe çorbacısı OR 7/24 çorba', fallbackLabel: 'Çorbacı & Gece Lezzetleri' },
-  bufe_tost: { keyword: 'büfe OR tostçu OR kumrucu OR sosisli tost büfe OR dilli kaşarlı büfe', fallbackLabel: 'Büfe & Tost / Sandviç Durağı' },
-  kahvalti_salonu: { keyword: 'kahvaltı salonu OR serpme kahvaltı OR kahvaltıcı OR börek kahvaltı', fallbackLabel: 'Kahvaltı Salonu & Brunch Evi' },
-  bubble_tea: { keyword: 'bubble tea OR smoothie OR taze meyve suyu OR meyve barı OR boba tea', fallbackLabel: 'Bubble Tea, Smoothie & Meyve Suyu' },
-  psikolog: { keyword: 'psikolog OR psikolojik danışmanlık OR terapi merkezi OR klinik psikolog', fallbackLabel: 'Psikolojik Danışmanlık & Terapi Merkezi' },
-  mali_musavir: { keyword: 'mali müşavir OR muhasebeci OR smmm OR serbest muhasebeci mali müşavir', fallbackLabel: 'Mali Müşavir & Muhasebe Ofisi' },
-  motosiklet_servis: { keyword: 'motosiklet servisi OR motor tamiri OR motor yedek parça OR scooter servisi', fallbackLabel: 'Motosiklet Tamir, Bakım & Yedek Parça' },
-  oto_tuning: { keyword: 'oto tuning OR cam filmi OR ses sistemleri OR oto aksesuar OR body kit', fallbackLabel: 'Oto Tuning, Cam Filmi & Aksesuar' },
-  outdoor_kamp: { keyword: 'kamp malzemeleri OR outdoor giyim OR trekking dağcılık OR kamp çadır', fallbackLabel: 'Outdoor & Kamp Malzemeleri Mağazası' },
-  muzik_kursu: { keyword: 'müzik kursu OR piyano gitar dersi OR şan dersi OR keman kursu', fallbackLabel: 'Müzik Kursu & Enstrüman Eğitimi' },
-  antika_vintage: { keyword: 'antikacı OR vintage giyim OR retro mağaza OR antika eşya OR sahafiye', fallbackLabel: 'Antika, Vintage & Retro Konsept Mağaza' },
-  tobacco_shop: { keyword: 'tobacco shop OR tütüncü OR puro nargile tütünü OR tekel tobacco', fallbackLabel: 'Tobacco Shop & Nargile / Puro' },
-  mimarlik_ofisi: { keyword: 'mimarlık ofisi OR iç mimar OR mimari tasarım OR dekorasyon mimarlık', fallbackLabel: 'Mimarlık & İç Mimarlık Tasarım Ofisi' },
-  medikal_ortopedi: { keyword: 'medikal medikalci OR ortopedi ürünleri OR hasta yatağı tekerlekli sandalye', fallbackLabel: 'Medikal Ürünler & Ortopedi Mağazası' },
-  isitme_cihazi: { keyword: 'işitme cihazı OR işitme merkezi OR odyometri işitme cihazları', fallbackLabel: 'İşitme Cihazları Satış & Uygulama Merkezi' },
-  pub_meyhane: { keyword: 'meyhane OR pub OR bar OR birahane OR canlı müzik pub', fallbackLabel: 'Pub, Meyhane & Butik Bar' },
-  waffle_cikolata: { keyword: 'wafflecı OR waffle salonu OR çikolata butiği OR el yapımı çikolata', fallbackLabel: 'Waffle & Butik Çikolatacı' },
-  corporate_office: { keyword: 'şirket OR genel müdürlük OR holding OR plaza ofis OR limited şirketi', fallbackLabel: 'Kurumsal Şirket & Genel Müdürlük' },
-  medical_clinic: { keyword: 'doktor OR muayenehane OR poliklinik OR özel klinik OR cerrahi', fallbackLabel: 'Doktor & Özel Muayenehane' },
-  consulting_agency: { keyword: 'danışmanlık OR consulting OR kurumsal hizmetler OR solutions', fallbackLabel: 'Danışmanlık & Kurumsal Hizmetler' },
+  dil_kursu: { keyword: 'dil kursu OR yabancı dil kursu OR ingilizce kursu OR toefl ielts', fallbackLabel: 'Yabancı Dil Kursu ve Dil Eğitimi' },
+  etut_merkezi: { keyword: 'etüt merkezi OR yks lgs hazırlık OR özel öğretim kursu OR dershane OR etüt eğitim', fallbackLabel: 'Özel Öğretim ve Sınav Hazırlık Kursu (LGS/YKS)' },
+  corbaci: { keyword: 'çorbacı OR çorba salonu OR paça çorbası OR işkembe çorbacısı OR 7/24 çorba', fallbackLabel: 'Çorbacı ve Gece Lezzetleri' },
+  bufe_tost: { keyword: 'büfe OR tostçu OR kumrucu OR sosisli tost büfe OR dilli kaşarlı büfe', fallbackLabel: 'Büfe ve Tost / Sandviç Durağı' },
+  kahvalti_salonu: { keyword: 'kahvaltı salonu OR serpme kahvaltı OR kahvaltıcı OR börek kahvaltı', fallbackLabel: 'Kahvaltı Salonu ve Brunch Evi' },
+  bubble_tea: { keyword: 'bubble tea OR smoothie OR taze meyve suyu OR meyve barı OR boba tea', fallbackLabel: 'Bubble Tea, Smoothie ve Meyve Suyu' },
+  psikolog: { keyword: 'psikolog OR psikolojik danışmanlık OR terapi merkezi OR klinik psikolog', fallbackLabel: 'Psikolojik Danışmanlık ve Terapi Merkezi' },
+  mali_musavir: { keyword: 'mali müşavir OR muhasebeci OR smmm OR serbest muhasebeci mali müşavir', fallbackLabel: 'Mali Müşavir ve Muhasebe Ofisi' },
+  motosiklet_servis: { keyword: 'motosiklet servisi OR motor tamiri OR motor yedek parça OR scooter servisi', fallbackLabel: 'Motosiklet Tamir, Bakım ve Yedek Parça' },
+  oto_tuning: { keyword: 'oto tuning OR cam filmi OR ses sistemleri OR oto aksesuar OR body kit', fallbackLabel: 'Oto Tuning, Cam Filmi ve Aksesuar' },
+  outdoor_kamp: { keyword: 'kamp malzemeleri OR outdoor giyim OR trekking dağcılık OR kamp çadır', fallbackLabel: 'Outdoor ve Kamp Malzemeleri Mağazası' },
+  muzik_kursu: { keyword: 'müzik kursu OR piyano gitar dersi OR şan dersi OR keman kursu', fallbackLabel: 'Müzik Kursu ve Enstrüman Eğitimi' },
+  antika_vintage: { keyword: 'antikacı OR vintage giyim OR retro mağaza OR antika eşya OR sahafiye', fallbackLabel: 'Antika, Vintage ve Retro Konsept Mağaza' },
+  tobacco_shop: { keyword: 'tobacco shop OR tütüncü OR puro nargile tütünü OR tekel tobacco', fallbackLabel: 'Tobacco Shop ve Nargile / Puro' },
+  mimarlik_ofisi: { keyword: 'mimarlık ofisi OR iç mimar OR mimari tasarım OR dekorasyon mimarlık', fallbackLabel: 'Mimarlık ve İç Mimarlık Tasarım Ofisi' },
+  medikal_ortopedi: { keyword: 'medikal medikalci OR ortopedi ürünleri OR hasta yatağı tekerlekli sandalye', fallbackLabel: 'Medikal Ürünler ve Ortopedi Mağazası' },
+  isitme_cihazi: { keyword: 'işitme cihazı OR işitme merkezi OR odyometri işitme cihazları', fallbackLabel: 'İşitme Cihazları Satış ve Uygulama Merkezi' },
+  pub_meyhane: { keyword: 'meyhane OR pub OR bar OR birahane OR canlı müzik pub', fallbackLabel: 'Pub, Meyhane ve Butik Bar' },
+  waffle_cikolata: { keyword: 'wafflecı OR waffle salonu OR çikolata butiği OR el yapımı çikolata', fallbackLabel: 'Waffle ve Butik Çikolatacı' },
+  corporate_office: { keyword: 'şirket OR genel müdürlük OR holding OR plaza ofis OR limited şirketi', fallbackLabel: 'Kurumsal Şirket ve Genel Müdürlük' },
+  medical_clinic: { keyword: 'doktor OR muayenehane OR poliklinik OR özel klinik OR cerrahi', fallbackLabel: 'Doktor ve Özel Muayenehane' },
+  consulting_agency: { keyword: 'danışmanlık OR consulting OR kurumsal hizmetler OR solutions', fallbackLabel: 'Danışmanlık ve Kurumsal Hizmetler' },
   other_commercial: { keyword: 'ticari işletme OR ofis OR firma', fallbackLabel: 'Diğer Ticari İşletmeler' },
 };
 
 export function getGooglePlacesApiKey(): string | null {
   // Google Places API is completely disabled to avoid paid Google Cloud API usage.
-  // Lokasyon Radarı uses OpenStreetMap (Overpass & Nominatim) for 100% free real-time data.
+  // Lokasyon Radarı uses OpenStreetMap (Overpass ve Nominatim) for 100% free real-time data.
   return null;
 }
 
@@ -1201,7 +1201,7 @@ export async function fetchGooglePublicPois(
 
   const searchQueries: string[] = isAll
     ? [
-        // 1. Yeme, İçme, Kafe & Tatlı
+        // 1. Yeme, İçme, Kafe ve Tatlı
         'restoran lokanta burger köfteci',
         'burger fast food pizza pide',
         'kafe kahve üçüncü nesil espresso',
@@ -1213,7 +1213,7 @@ export async function fetchGooglePublicPois(
         'kahvaltı salonu serpme kahvaltı tostçu büfe',
         'bubble tea boba çay smoothie waffle',
         'pub meyhane birahane bar bistro tekel barı',
-        // 2. Market, Bakkal & Yerel Gıda
+        // 2. Market, Bakkal ve Yerel Gıda
         'market bakkal süpermarket tekel şarküteri',
         'manav meyve sebze organik pazar',
         'kasap et tavuk şarküteri balıkçı',
@@ -1222,7 +1222,7 @@ export async function fetchGooglePublicPois(
         'tüp bayisi tüpçü mutfak tüpü gaz dağıtım',
         'aktar baharatçı şifalı bitkiler lokman hekim',
         'tobacco shop tütün nargile puro tütüncü',
-        // 3. Sağlık, Medikal, Klinik & Bakım
+        // 3. Sağlık, Medikal, Klinik ve Bakım
         'eczane medikal ortopedi',
         'doktor muayenehane poliklinik özel klinik',
         'diş hekimi diş kliniği ortodonti ağız diş',
@@ -1232,7 +1232,7 @@ export async function fetchGooglePublicPois(
         'kuaför berber güzellik salonu barber',
         'güzellik merkezi lazer epilasyon cilt bakımı',
         'nail art protez tırnak manikür pedikür',
-        // 4. Otomotiv, Araç Servisi & Ulaşım
+        // 4. Otomotiv, Araç Servisi ve Ulaşım
         'oto tamir oto servis oto mekanik tamirhane',
         'oto elektrik akücü oto klima oto elektronik',
         'oto ekspertiz lastikçi rot balans oto lastik',
@@ -1240,7 +1240,7 @@ export async function fetchGooglePublicPois(
         'oto galeri rent a car araç kiralama',
         'motosiklet servisi motor tamiri motorcu',
         'oto cam filmi tuning oto ses sistemleri aksesuar',
-        // 5. Hizmet, Zanaat & Teknik Servis
+        // 5. Hizmet, Zanaat ve Teknik Servis
         'terzi dikimevi kuru temizleme paça tadilat',
         'çilingir anahtarcı kale kilit oto anahtar',
         'halı yıkama koltuk yıkama fabrikası halı temizleme',
@@ -1248,14 +1248,14 @@ export async function fetchGooglePublicPois(
         'fotoğrafçı fotoğraf stüdyosu vesikalık düğün',
         'matbaa dijital baskı ozalit fotokopi',
         'bisiklet bisiklet tamiri scooter bisikletçi',
-        // 5.1 Elektrik, Tesisat, Alüminyum, Cam Balkon & Doğrama (Mahalle Esnafı)
+        // 5.1 Elektrik, Tesisat, Alüminyum, Cam Balkon ve Doğrama (Mahalle Esnafı)
         'elektrikçi elektrik elektrik tesisatı aydınlatma avize',
         'alüminyum alüminyumcu cam balkon sineklik doğrama pimapen panjur',
         'dekorasyon ev tadilatı iç dekorasyon boya badana boyacı',
         'demir doğrama ferforje kepenk çelik kapı tente',
         'camcı ayna çerçeve cam atölyesi',
         'su tesisatı sıhhi tesisat tesisatçı',
-        // 6. Perakende, Ev, Moda & Alışveriş
+        // 6. Perakende, Ev, Moda ve Alışveriş
         'butik giyim mağazası kıyafet moda',
         'ayakkabıcı ayakkabı çanta kundura tamiri',
         'kuyumcu sarraf altın mücevher pırlanta',
@@ -1271,7 +1271,7 @@ export async function fetchGooglePublicPois(
         'antika antikacı eski eşya vintage mezat',
         'petshop veteriner veteriner kliniği evcil hayvan',
         'elektronik telefon tamir bilgisayar tamiri gsm',
-        // 7. Ofis, Kurumsal, Hukuk & Finans
+        // 7. Ofis, Kurumsal, Hukuk ve Finans
         'sigorta acentesi kasko trafik dask sigortacılık',
         'turizm seyahat acentesi uçak bileti tur acentesi',
         'emlak gayrimenkul ofisi emlakçı',
@@ -1283,7 +1283,7 @@ export async function fetchGooglePublicPois(
         'bilişim yazılım ajansı dijital ajans teknoloji',
         'danışmanlık kurumsal hizmetler',
         'kargo şubesi Yurtiçi Aras MNG PTT',
-        // 8. Eğitim, Spor, Eğlence & Yaşam
+        // 8. Eğitim, Spor, Eğlence ve Yaşam
         'anaokulu kreş gündüz bakımevi çocuk yuvası',
         'sürücü kursu ehliyet direksiyon eğitimi',
         'dil kursu ingilizce kursu yabancı dil eğitimi',
@@ -1690,12 +1690,12 @@ const SECTOR_SYNTHESIS_TEMPLATES: Record<string, string[]> = {
     'Hakmar Express',
     'File Süpermarket',
     'Happy Center',
-    'Ekomini Market & Tekel',
+    'Ekomini Market ve Tekel',
     'Mopaş Süpermarket',
     'Çağrı Market',
     'Kim Market',
-    'Özen Gurme Şarküteri & Bakkal',
-    'Merkez Bakkaliyesi & Büfe',
+    'Özen Gurme Şarküteri ve Bakkal',
+    'Merkez Bakkaliyesi ve Büfe',
   ],
   cafe: [
     'Starbucks Coffee',
@@ -1706,7 +1706,7 @@ const SECTOR_SYNTHESIS_TEMPLATES: Record<string, string[]> = {
     'Coffeetopia',
     'Soulmate Coffee',
     'Kronotrop 3. Nesil Kahve',
-    '{loc} Kahvecisi & Kitap Kafe',
+    '{loc} Kahvecisi ve Kitap Kafe',
     '{loc} Park Çay Bahçesi',
   ],
   bakery: [
@@ -1714,11 +1714,11 @@ const SECTOR_SYNTHESIS_TEMPLATES: Record<string, string[]> = {
     'Komşu Fırın',
     'Dilek Pastanesi',
     'Özsüt Pastanesi',
-    'Mado Fırın & Cafe',
-    'Tarihi Taş Fırın & Ekmek Evi',
-    'Hakiki Trabzon Ekmeği & Simit Fırını',
-    'Artisan Kruvasan & Fırın',
-    'Lale Pastanesi & Unlu Mamüller',
+    'Mado Fırın ve Cafe',
+    'Tarihi Taş Fırın ve Ekmek Evi',
+    'Hakiki Trabzon Ekmeği ve Simit Fırını',
+    'Artisan Kruvasan ve Fırın',
+    'Lale Pastanesi ve Unlu Mamüller',
   ],
   cigkofteci: [
     'Komagene Çiğ Köfte',
@@ -1732,10 +1732,10 @@ const SECTOR_SYNTHESIS_TEMPLATES: Record<string, string[]> = {
   ],
   borekci: [
     'Meşhur Sarıyer Börekçisi',
-    'Boşnak Börek & Pide Salonu',
+    'Boşnak Börek ve Pide Salonu',
     'Tarihi Çarşı Börekçisi',
-    'Su Böreği & Sıcak Poğaça Evi',
-    'Kır Pidesi & Kahvaltı Salonu',
+    'Su Böreği ve Sıcak Poğaça Evi',
+    'Kır Pidesi ve Kahvaltı Salonu',
     'Balkan Börekçisi',
   ],
   restaurant: [
@@ -1747,9 +1747,9 @@ const SECTOR_SYNTHESIS_TEMPLATES: Record<string, string[]> = {
     'Burger King',
     'McDonald\'s',
     'Dominos Pizza',
-    'Bereket Döner & Kebap',
-    'Pide & Lahmacun Salonu',
-    'Gaziantep Kebap & Lahmacun',
+    'Bereket Döner ve Kebap',
+    'Pide ve Lahmacun Salonu',
+    'Gaziantep Kebap ve Lahmacun',
     '{loc} Ev Yemekleri Lokantası',
   ],
   donerci: [
@@ -1759,19 +1759,19 @@ const SECTOR_SYNTHESIS_TEMPLATES: Record<string, string[]> = {
     'Kasap Döner',
     'Bereket Döner',
     'Usta Dönerci',
-    'Yaprak Döner & İskender Salonu',
+    'Yaprak Döner ve İskender Salonu',
     'Tarihi Hatay Dürüm Döner',
     'Çarşı Dönercisi',
   ],
   hairdresser: [
-    '{loc} Kuaför & Saç Tasarım',
-    '{loc} Erkek Berberi & Kuaför',
-    'Güzellik Salonu & Nail Studio',
-    'Stil Bayan Kuaförü & Bakım',
+    '{loc} Kuaför ve Saç Tasarım',
+    '{loc} Erkek Berberi ve Kuaför',
+    'Güzellik Salonu ve Nail Studio',
+    'Stil Bayan Kuaförü ve Bakım',
     'Makas Saç Tasarım Atölyesi',
     'VIP Men\'s Hair Club',
-    'Elit Kuaför & Güzellik Merkezi',
-    '{loc} Saç & Estetik Stüdyosu',
+    'Elit Kuaför ve Güzellik Merkezi',
+    '{loc} Saç ve Estetik Stüdyosu',
   ],
   pharmacy: [
     'Şifa Eczanesi',
@@ -1792,12 +1792,12 @@ const SECTOR_SYNTHESIS_TEMPLATES: Record<string, string[]> = {
     'Juen Pet Market',
   ],
   stationery: [
-    'D&R Kitap & Kırtasiye',
+    'D&R Kitap ve Kırtasiye',
     'Nezih Kitabevi',
     'Penguen Kitabevi',
     'Kırmızı Kedi Kitabevi',
     'Remzi Kitabevi',
-    'Örnek Kırtasiye & Fotokopi',
+    'Örnek Kırtasiye ve Fotokopi',
     'Bilgi Kırtasiye',
   ],
   electronics: [
@@ -1810,19 +1810,19 @@ const SECTOR_SYNTHESIS_TEMPLATES: Record<string, string[]> = {
     'EasyCep Telefon Servisi',
   ],
   lastikci: [
-    'Lassa & Bridgestone Bayisi',
+    'Lassa ve Bridgestone Bayisi',
     'Michelin Lastik Servisi',
     'Continental Lastik Merkezi',
     'Goodyear Lastik Park',
-    'Pirelli Oto Lastik & Rot Balans',
+    'Pirelli Oto Lastik ve Rot Balans',
     'Petlas Lastik Dünyası',
   ],
   car_wash: [
-    'Sonax Detailing & Oto Yıkama',
+    'Sonax Detailing ve Oto Yıkama',
     'Auto King Oto Bakım',
     'Meguiar\'s Araç Kuaförü',
-    'Buharlı Oto Yıkama & Detailing',
-    'Köpüklü Oto Yıkama & Süpürge',
+    'Buharlı Oto Yıkama ve Detailing',
+    'Köpüklü Oto Yıkama ve Süpürge',
   ],
   boutique: [
     'LC Waikiki',
@@ -1833,15 +1833,15 @@ const SECTOR_SYNTHESIS_TEMPLATES: Record<string, string[]> = {
     'Madame Coco',
     'English Home',
     'D\'S Damat',
-    '{loc} Butik & Moda Evi',
+    '{loc} Butik ve Moda Evi',
   ],
   hardware: [
     'Koçtaş Fix',
     'Filli Boya Yetkili Bayisi',
-    'Dyo Boya & Nalburiye',
-    'Marshall Boya & Yapı Market',
+    'Dyo Boya ve Nalburiye',
+    'Marshall Boya ve Yapı Market',
     'Bauhaus Yapı Market',
-    'Çarşı Hırdavat & Tesisat',
+    'Çarşı Hırdavat ve Tesisat',
   ],
   optician: [
     'Atasun Optik',
@@ -1849,31 +1849,31 @@ const SECTOR_SYNTHESIS_TEMPLATES: Record<string, string[]> = {
     'Emo Optik',
     'Mert Optik',
     'Göz Grup Optik',
-    '{loc} Optik & Gözlük Dünyası',
+    '{loc} Optik ve Gözlük Dünyası',
   ],
   law_firm: [
-    'Hukuk & Danışmanlık Bürosu',
-    'Avukatlık & Arabuluculuk Ortaklığı',
+    'Hukuk ve Danışmanlık Bürosu',
+    'Avukatlık ve Arabuluculuk Ortaklığı',
     'Çözüm Hukuk Ofisi',
-    'Adalet Hukuk & Avukatlık',
+    'Adalet Hukuk ve Avukatlık',
   ],
   photographer: [
     'Stüdyo Renk Fotoğrafçılık',
-    'Ekspres Biyometrik & Vesikalık Stüdyosu',
+    'Ekspres Biyometrik ve Vesikalık Stüdyosu',
     'Moda Fotoğraf Stüdyosu',
     'Net Fotoğrafçılık',
   ],
   aktar: [
     'Tarihi Mısır Çarşısı Aktarı',
-    'Şifalı Bitkiler & Doğal Baharatçı',
+    'Şifalı Bitkiler ve Doğal Baharatçı',
     'Lokman Hekim Aktarı',
-    'Doğa Baharat & Bitkisel Ürünler',
+    'Doğa Baharat ve Bitkisel Ürünler',
   ],
   cilingir: [
     'Kale Kilit Yetkili Çilingir',
-    '7/24 Acil Oto & Ev Çilingir Servisi',
+    '7/24 Acil Oto ve Ev Çilingir Servisi',
     'Çarşı Anahtar Evi',
-    'Güven Çilingir & Kilit',
+    'Güven Çilingir ve Kilit',
   ],
   tatlici: [
     'Hafız Mustafa 1864',
@@ -1884,40 +1884,40 @@ const SECTOR_SYNTHESIS_TEMPLATES: Record<string, string[]> = {
     'Mado Tatlı Dünyası',
   ],
   dondurmaci: [
-    'Mado Dondurma & Cafe',
+    'Mado Dondurma ve Cafe',
     'İtalyan Gelato Dondurmacısı',
     'Hakiki Maraş Dondurmacısı',
-    'Bando Waffle & Gelato',
+    'Bando Waffle ve Gelato',
   ],
   balikci: [
-    'Ege Balıkçısı & Taze Pişirici',
+    'Ege Balıkçısı ve Taze Pişirici',
     'Karadeniz Taze Balık Pazarı',
     'Marmara Balık Evi',
-    'Balık Ekmek & Izgara Salonu',
+    'Balık Ekmek ve Izgara Salonu',
   ],
   kokorecci: [
     'Şampiyon Kokoreç',
-    'Kral Kokoreç & Midye',
+    'Kral Kokoreç ve Midye',
     'Paşa Kokoreç',
-    'Atom Kokoreç & Sokak Lezzeti',
+    'Atom Kokoreç ve Sokak Lezzeti',
   ],
   jewelry: [
     'Altınbaş Kuyumculuk',
     'Atasay Kuyumculuk',
     'Zen Pırlanta',
-    'Çarşı Kuyumcusu & Sarrafiye',
+    'Çarşı Kuyumcusu ve Sarrafiye',
   ],
   zuccaciye: [
     'Karaca Home',
     'Bernardo',
     'Porland',
     'Paşabahçe Mağazaları',
-    'Züccaciye & Mutfak Dünyası',
+    'Züccaciye ve Mutfak Dünyası',
   ],
   perde: [
-    'Taç Perde & Mefruşat',
+    'Taç Perde ve Mefruşat',
     'Linens Ev Tekstili',
-    'Brillant Stor & Fon Perde Dünyası',
+    'Brillant Stor ve Fon Perde Dünyası',
   ],
   parfumeri: [
     'Gratis',
@@ -1937,8 +1937,8 @@ const SECTOR_SYNTHESIS_TEMPLATES: Record<string, string[]> = {
   gym: [
     'MacFit Spor Kulübü',
     'Jatomi Fitness',
-    'Plus Gym & Fitness',
-    'Butik Reformer Pilates & Yoga',
+    'Plus Gym ve Fitness',
+    'Butik Reformer Pilates ve Yoga',
     'B-Fit Kadın Spor Merkezi',
   ],
   dental_clinic: [
@@ -1948,13 +1948,13 @@ const SECTOR_SYNTHESIS_TEMPLATES: Record<string, string[]> = {
   ],
   kindergarten: [
     'Butik Montessori Anaokulu',
-    'Minik Adımlar Kreş & Gündüz Bakımevi',
+    'Minik Adımlar Kreş ve Gündüz Bakımevi',
     'Neşeli Çocuklar Oyun Evi',
   ],
   appliance_repair: [
-    'Arçelik & Beko Yetkili Servisi',
-    'Bosch & Siemens Özel Servisi',
-    'Beyaz Eşya & Kombi Tamiri',
+    'Arçelik ve Beko Yetkili Servisi',
+    'Bosch ve Siemens Özel Servisi',
+    'Beyaz Eşya ve Kombi Tamiri',
   ],
   su_bayisi: [
     'Erikli Su Bayisi',
@@ -1969,13 +1969,13 @@ const SECTOR_SYNTHESIS_TEMPLATES: Record<string, string[]> = {
     'Milangaz Tüp Servisi',
   ],
   kuruyemis: [
-    'Tuğba Kuruyemiş & Kahve',
+    'Tuğba Kuruyemiş ve Kahve',
     'Malatya Pazarı',
-    'Tarihi Çerezci & Türk Kahvesi',
+    'Tarihi Çerezci ve Türk Kahvesi',
   ],
   hali_yikama: [
     'Ekspres Halı Yıkama Servisi',
-    'Antibakteriyel Halı & Koltuk Temizleme',
+    'Antibakteriyel Halı ve Koltuk Temizleme',
   ],
   toy_store: [
     'Toyzz Shop Oyuncak',
@@ -1983,36 +1983,36 @@ const SECTOR_SYNTHESIS_TEMPLATES: Record<string, string[]> = {
     'Joker Oyuncak',
   ],
   bicycle_repair: [
-    'Bisiklet & Scooter Tamir Servisi',
+    'Bisiklet ve Scooter Tamir Servisi',
     'Shimano Yetkili Servisi',
   ],
   printing: [
-    'Dijital Baskı & Matbaa Merkezi',
-    'Copy Center & Ozalit',
+    'Dijital Baskı ve Matbaa Merkezi',
+    'Copy Center ve Ozalit',
   ],
   cleaning_products: [
-    'Toptan Temizlik Kimyasalları & Dispenser',
+    'Toptan Temizlik Kimyasalları ve Dispenser',
     'Hijyen Dünyası Temizlik Ürünleri',
   ],
   dry_cleaning: [
     'Dry Clean Express Kuru Temizleme',
-    'Ekspres Kuru Temizleme & Ütü',
-    'Lostra & Ayakkabı Bakım Salonu',
-    '{loc} Terzi & Tadilat Evi',
+    'Ekspres Kuru Temizleme ve Ütü',
+    'Lostra ve Ayakkabı Bakım Salonu',
+    '{loc} Terzi ve Tadilat Evi',
   ],
   terzi: [
     'Moda Terzihanesi',
-    'Tadilat Terzisi & Paça Evi',
+    'Tadilat Terzisi ve Paça Evi',
     'Özel Dikim Terzihanesi',
   ],
   butcher: [
-    'Gurme Kasap & Et Şarküteri',
-    'Çarşı Kasabı & Tavuk Pazarı',
-    'Et & Şarküteri Dünyası',
+    'Gurme Kasap ve Et Şarküteri',
+    'Çarşı Kasabı ve Tavuk Pazarı',
+    'Et ve Şarküteri Dünyası',
   ],
   manav: [
-    'Halk Manavı & Taze Sebze',
-    'Organik Meyve & Yeşillik Pazarı',
+    'Halk Manavı ve Taze Sebze',
+    'Organik Meyve ve Yeşillik Pazarı',
     'Bostan Manavı',
   ],
   real_estate: [
@@ -2022,96 +2022,96 @@ const SECTOR_SYNTHESIS_TEMPLATES: Record<string, string[]> = {
     'Keller Williams Emlak Ofisi',
   ],
   auto_gallery: [
-    'Oto Galeri & Araç Satış',
-    'Motors & Rent A Car',
+    'Oto Galeri ve Araç Satış',
+    'Motors ve Rent A Car',
   ],
   software_agency: [
-    'Yazılım & Dijital Medya Ajansı',
-    'Bilişim & Web Tasarım Ofisi',
+    'Yazılım ve Dijital Medya Ajansı',
+    'Bilişim ve Web Tasarım Ofisi',
   ],
   furniture: [
     'İstikbal Mobilya',
     'Bellona Mobilya',
-    'Doğtaş & Kelebek',
-    'Mobilya & Ev Dekorasyon',
+    'Doğtaş ve Kelebek',
+    'Mobilya ve Ev Dekorasyon',
   ],
   oto_elektrik: [
-    'Oto Elektrik & Akü Dünyası',
-    'Mutlu Akü & İnci Akü Yetkili Bayisi',
-    'Oto Klima & Elektronik Servis',
+    'Oto Elektrik ve Akü Dünyası',
+    'Mutlu Akü ve İnci Akü Yetkili Bayisi',
+    'Oto Klima ve Elektronik Servis',
   ],
   insurance_agency: [
     'Allianz Sigorta Acentesi',
     'Anadolu Sigorta Acentesi',
     'Axa Sigorta Yetkili Acentesi',
-    'Aksigorta & Kasko/DASK Ofisi',
+    'Aksigorta ve Kasko/DASK Ofisi',
   ],
   florist: [
-    'Lale Çiçekçilik & Botanik',
-    'Gül Tasarım & Canlı Çiçek Evi',
-    'Gardenia Çiçek & Teraryum Atölyesi',
-    'Çarşı Çiçekçisi & Gelin Buketi',
+    'Lale Çiçekçilik ve Botanik',
+    'Gül Tasarım ve Canlı Çiçek Evi',
+    'Gardenia Çiçek ve Teraryum Atölyesi',
+    'Çarşı Çiçekçisi ve Gelin Buketi',
   ],
   travel_agency: [
     'Jolly Tur Yetkili Acentesi',
     'ETS Tur Satış Ofisi',
     'Setur Seyahat Acentesi',
-    'TatilBudur & Vize Danışmanlık',
-    'Anı Tur & Uçak Bileti Acentesi',
+    'TatilBudur ve Vize Danışmanlık',
+    'Anı Tur ve Uçak Bileti Acentesi',
   ],
   playstation_cafe: [
-    'Matrix Playstation & VIP Lounge',
-    'Arena PS5 & Konsol Oyun Salonu',
+    'Matrix Playstation ve VIP Lounge',
+    'Arena PS5 ve Konsol Oyun Salonu',
     'GameZone Playstation Cafe',
-    'VIP Playstation & VR Club',
-    'Şampiyon Konsol & Playstation Cafe',
+    'VIP Playstation ve VR Club',
+    'Şampiyon Konsol ve Playstation Cafe',
   ],
   internet_cafe: [
-    'Adeks Gaming Arena & E-Spor',
-    'Chatlak İnternet & Gaming Cafe',
+    'Adeks Gaming Arena ve E-Spor',
+    'Chatlak İnternet ve Gaming Cafe',
     'CyberSpace E-Spor Merkezi',
-    'Matrix İnternet & Oyun Salonu',
-    'Siber Gaming & Bilgisayar Cafe',
+    'Matrix İnternet ve Oyun Salonu',
+    'Siber Gaming ve Bilgisayar Cafe',
   ],
   parti_evi: [
-    'Joy Kids Parti & Oyun Evi',
-    'Masal Diyarı Doğum Günü & Etkinlik',
-    'Party Land Kids Club & Atölye',
+    'Joy Kids Parti ve Oyun Evi',
+    'Masal Diyarı Doğum Günü ve Etkinlik',
+    'Party Land Kids Club ve Atölye',
     'Renkli Düşler Çocuk Parti Evi',
-    'Happy Kids Doğum Günü & Oyun Evi',
+    'Happy Kids Doğum Günü ve Oyun Evi',
   ],
   oto_ekspertiz: [
     'Otorapor Oto Ekspertiz',
     'Pilot Garage Oto Ekspertiz',
     'TÜV SÜD D-Expert Ekspertiz',
-    'Dynomark Computest & Ekspertiz',
+    'Dynomark Computest ve Ekspertiz',
     'Garantili Arabam Oto Ekspertiz',
   ],
   pilates_studio: [
-    'FitForm Reformer Pilates & Yoga',
-    'Zenith Pilates & Fonksiyonel Stüdyo',
+    'FitForm Reformer Pilates ve Yoga',
+    'Zenith Pilates ve Fonksiyonel Stüdyo',
     'Balance Butik Reformer Pilates',
-    'Studio Pure Pilates & Wellness',
+    'Studio Pure Pilates ve Wellness',
     'Flex Reformer Pilates Stüdyosu',
   ],
   kitap_kafe: [
-    'Penguen Kitap Kafe & Kahve',
-    'Minoa Books & Coffee',
-    'Fahriye Kitap Kahve & Çalışma',
-    'Sayfa Kitap Kafe & Co-Working',
-    'Kütüphane Kafe & Sessiz Çalışma',
+    'Penguen Kitap Kafe ve Kahve',
+    'Minoa Books ve Coffee',
+    'Fahriye Kitap Kahve ve Çalışma',
+    'Sayfa Kitap Kafe ve Co-Working',
+    'Kütüphane Kafe ve Sessiz Çalışma',
   ],
   tattoo_studio: [
-    'Ink Art Dövme & Piercing Stüdyosu',
+    'Ink Art Dövme ve Piercing Stüdyosu',
     'Golden Needle Tattoo Studio',
-    'Black Rose Tattoo & Piercing',
-    'Artisan Dövme & Kalıcı Makyaj',
+    'Black Rose Tattoo ve Piercing',
+    'Artisan Dövme ve Kalıcı Makyaj',
   ],
   dietitian: [
-    'Dyt. {loc} Beslenme & Diyet Danışmanlığı',
-    'Formlife Diyet & Zayıflama Kliniği',
-    'FitFit Beslenme & Andulasyon Merkezi',
-    'Diyetisyen & Sağlıklı Yaşam Merkezi',
+    'Dyt. {loc} Beslenme ve Diyet Danışmanlığı',
+    'Formlife Diyet ve Zayıflama Kliniği',
+    'FitFit Beslenme ve Andulasyon Merkezi',
+    'Diyetisyen ve Sağlıklı Yaşam Merkezi',
   ],
   kargo_subesi: [
     'Yurtiçi Kargo {loc} Şubesi',
@@ -2121,21 +2121,21 @@ const SECTOR_SYNTHESIS_TEMPLATES: Record<string, string[]> = {
     'Trendyol Express Teslimat Noktası',
   ],
   nail_art: [
-    'Nail Art Studio & Protez Tırnak',
-    'The Nail Bar & İpek Kirpik',
+    'Nail Art Studio ve Protez Tırnak',
+    'The Nail Bar ve İpek Kirpik',
     'Glossy Nails Butik Tırnak',
-    'Glamour Nail & Beauty Lounge',
+    'Glamour Nail ve Beauty Lounge',
   ],
   guzellik_merkezi: [
-    'Diva Estetik & Lazer Epilasyon',
+    'Diva Estetik ve Lazer Epilasyon',
     'Sevim Alan Güzellik Merkezi',
-    'Dr. Clinic Cilt Bakımı & Lazer',
-    'Glow Up Güzellik & Masaj Salonu',
+    'Dr. Clinic Cilt Bakımı ve Lazer',
+    'Glow Up Güzellik ve Masaj Salonu',
   ],
   surucu_kursu: [
     'Lider Sürücü Kursu',
     '{loc} Hedef Sürücü Kursu',
-    'Özel Direksiyon & Ehliyet Kursu',
+    'Özel Direksiyon ve Ehliyet Kursu',
     'Güven Sürücü Kursu',
   ],
   dil_kursu: [
@@ -2145,40 +2145,40 @@ const SECTOR_SYNTHESIS_TEMPLATES: Record<string, string[]> = {
     'Oxford Akademi Yabancı Dil',
   ],
   etut_merkezi: [
-    'Uğur Kurs & Özel Öğretim Kursu',
-    'Sınav Etüt & YKS Hazırlık Kursu',
+    'Uğur Kurs ve Özel Öğretim Kursu',
+    'Sınav Etüt ve YKS Hazırlık Kursu',
     'Fen Bilimleri Eğitim Kurumları',
     'Kavram Kişisel Gelişim Kursu',
   ],
   corbaci: [
     'Tarihi {loc} Gece Çorbacısı',
-    'Sarıhan İşkembe & Kelle Paça',
-    'Şefin Çorba Evi & Paçacı',
-    'Gaziantep Beyran & Çorba Salonu',
+    'Sarıhan İşkembe ve Kelle Paça',
+    'Şefin Çorba Evi ve Paçacı',
+    'Gaziantep Beyran ve Çorba Salonu',
   ],
   bufe_tost: [
-    'Marmaris Büfe & Islak Hamburger',
-    'Barış Büfe & Ayvalık Tostçusu',
-    'Çeşme Kumrucusu & Tost Evi',
-    'Çarşı Büfe & Sandviç',
+    'Marmaris Büfe ve Islak Hamburger',
+    'Barış Büfe ve Ayvalık Tostçusu',
+    'Çeşme Kumrucusu ve Tost Evi',
+    'Çarşı Büfe ve Sandviç',
   ],
   kahvalti_salonu: [
     'Van Kahvaltı Salonu',
-    'Bazlama Köy Kahvaltısı & Gözleme',
+    'Bazlama Köy Kahvaltısı ve Gözleme',
     '{loc} Serpme Kahvaltı Evi',
     'Doğal Köy Sofrası Kahvaltı',
   ],
   bubble_tea: [
-    'Monster Boba & Bubble Tea Bar',
-    'TeaCo Bubble Tea & Smoothie',
+    'Monster Boba ve Bubble Tea Bar',
+    'TeaCo Bubble Tea ve Smoothie',
     'Atomcu Baba Taze Meyve Suları',
     'Fruity Bubble Tea Lounge',
   ],
   psikolog: [
     'Uzm. Psk. {loc} Psikolojik Danışmanlık',
-    'Mavi Terapi & Aile Danışmanlık Merkezi',
-    'Denge Psikoloji & Çocuk Terapisi',
-    'Klinik Psikolog & EMDR Danışmanlığı',
+    'Mavi Terapi ve Aile Danışmanlık Merkezi',
+    'Denge Psikoloji ve Çocuk Terapisi',
+    'Klinik Psikolog ve EMDR Danışmanlığı',
   ],
   noter: [
     '{loc} 1. Noterliği',
@@ -2187,92 +2187,92 @@ const SECTOR_SYNTHESIS_TEMPLATES: Record<string, string[]> = {
   ],
   mali_musavir: [
     'SMMM {loc} Mali Müşavirlik Bürosu',
-    'Denetim & Vergi Muhasebe Ofisi',
-    'Mali Müşavir & Bağımsız Denetçi',
+    'Denetim ve Vergi Muhasebe Ofisi',
+    'Mali Müşavir ve Bağımsız Denetçi',
   ],
   motosiklet_servis: [
-    'Motosiklet Yetkili Servis & Bakım',
-    'Kurye Ekipmanları & Kask Dünyası',
-    'MotoGarage Scooter & Motor Tamiri',
+    'Motosiklet Yetkili Servis ve Bakım',
+    'Kurye Ekipmanları ve Kask Dünyası',
+    'MotoGarage Scooter ve Motor Tamiri',
   ],
   oto_tuning: [
-    'Master Auto Cam Filmi & PPF Kaplama',
-    'Pioneer Oto Ses & Multimedya Sistemleri',
-    'Garage Tuning & Araç Kaplama Atölyesi',
+    'Master Auto Cam Filmi ve PPF Kaplama',
+    'Pioneer Oto Ses ve Multimedya Sistemleri',
+    'Garage Tuning ve Araç Kaplama Atölyesi',
   ],
   outdoor_kamp: [
-    'Outdoor Kamp & Çadır Dünyası',
-    'Av & Balıkçılık Malzemeleri',
-    'Doğa Kamp Ekipmanları & Karavan',
+    'Outdoor Kamp ve Çadır Dünyası',
+    'Av ve Balıkçılık Malzemeleri',
+    'Doğa Kamp Ekipmanları ve Karavan',
   ],
   muzik_kursu: [
-    'Zuhal Müzik & Enstrüman Mağazası',
-    'Do-Re Müzik & Piyano Kursu',
-    'Sanat Müzik Kursu & Gitar Atölyesi',
+    'Zuhal Müzik ve Enstrüman Mağazası',
+    'Do-Re Müzik ve Piyano Kursu',
+    'Sanat Müzik Kursu ve Gitar Atölyesi',
   ],
   antika_vintage: [
-    'Retro Vintage & Plak Evi',
-    'Tarihi Antikacı & Mezat',
-    'Nostalji Plak & Eski Eşya Dükkanı',
+    'Retro Vintage ve Plak Evi',
+    'Tarihi Antikacı ve Mezat',
+    'Nostalji Plak ve Eski Eşya Dükkanı',
   ],
   tobacco_shop: [
-    'Premium Tobacco Shop & Puro',
-    'Keyif Nargile & Tütün Dünyası',
-    'Old Town Tobacco & Pipo',
+    'Premium Tobacco Shop ve Puro',
+    'Keyif Nargile ve Tütün Dünyası',
+    'Old Town Tobacco ve Pipo',
   ],
   mimarlik_ofisi: [
-    '{loc} Mimarlık & İç Mimarlık Tasarım',
-    'Studio Proje & Villa Dekorasyon',
-    'Art Mimarlık & 3D Tasarım Ofisi',
+    '{loc} Mimarlık ve İç Mimarlık Tasarım',
+    'Studio Proje ve Villa Dekorasyon',
+    'Art Mimarlık ve 3D Tasarım Ofisi',
   ],
   medikal_ortopedi: [
-    'Çarşı Medikal & Ortopedi Market',
-    'Sağlık Medikal & Hasta Bakım Ürünleri',
-    'Ortopedik Medikal & Solunum Cihazları',
+    'Çarşı Medikal ve Ortopedi Market',
+    'Sağlık Medikal ve Hasta Bakım Ürünleri',
+    'Ortopedik Medikal ve Solunum Cihazları',
   ],
   isitme_cihazi: [
     'Duymer İşitme Cihazları Merkezi',
-    'Si-Ser İşitme & Odyoloji Merkezi',
+    'Si-Ser İşitme ve Odyoloji Merkezi',
     'Oticon Yetkili İşitme Cihazı Satış',
   ],
   pub_meyhane: [
-    'The Craft Pub & Beer Lounge',
-    'Yeni Nesil Meyhane & Meze Evi',
-    'Draft Gastropub & Bira Evi',
-    'Tarihi Meyhane & Canlı Müzik',
+    'The Craft Pub ve Beer Lounge',
+    'Yeni Nesil Meyhane ve Meze Evi',
+    'Draft Gastropub ve Bira Evi',
+    'Tarihi Meyhane ve Canlı Müzik',
   ],
   waffle_cikolata: [
     'Ab’bas Waffle Cafe',
-    'Butik Çikolata Atölyesi & Fondü',
-    'Waffle Corner & Belçika Çikolatası',
-    'Krep & Çikolata Evi',
+    'Butik Çikolata Atölyesi ve Fondü',
+    'Waffle Corner ve Belçika Çikolatası',
+    'Krep ve Çikolata Evi',
   ],
   oto_tamir: [
-    '{loc} Oto Mekanik & Tamir Servisi',
+    '{loc} Oto Mekanik ve Tamir Servisi',
     'Bosch Car Service {loc}',
-    'Özen Motor & Mekanik Tamirhane',
+    'Özen Motor ve Mekanik Tamirhane',
     '{loc} Otomotiv Özel Servis',
-    'Güneş Oto Bakım & Onarım',
+    'Güneş Oto Bakım ve Onarım',
   ],
   corporate_office: [
-    '{loc} İş Merkezi & Plaza Ofis',
-    'Kaya Holding & Yatırım A.Ş.',
-    '{loc} Ticaret & Danışmanlık A.Ş.',
-    'Mega Lojistik & Dış Ticaret',
+    '{loc} İş Merkezi ve Plaza Ofis',
+    'Kaya Holding ve Yatırım A.Ş.',
+    '{loc} Ticaret ve Danışmanlık A.Ş.',
+    'Mega Lojistik ve Dış Ticaret',
   ],
   medical_clinic: [
-    '{loc} Özel Tıp Merkezi & Poliklinik',
+    '{loc} Özel Tıp Merkezi ve Poliklinik',
     'Uzm. Dr. {loc} Muayenehanesi',
     'Özel Yaşam Polikliniği',
-    '{loc} Cerrahi & Estetik Klinik',
+    '{loc} Cerrahi ve Estetik Klinik',
   ],
   consulting_agency: [
-    '{loc} Yönetim & Finans Danışmanlığı',
+    '{loc} Yönetim ve Finans Danışmanlığı',
     'Global Kurumsal Çözümler',
-    '{loc} Denetim & Danışmanlık Hizmetleri',
+    '{loc} Denetim ve Danışmanlık Hizmetleri',
   ],
   other_commercial: [
-    '{loc} Ticaret & İşletmesi',
+    '{loc} Ticaret ve İşletmesi',
     'Şehir Noktası Hizmetleri',
   ],
 };
@@ -2417,7 +2417,7 @@ export function generateDeterministicLocalPois(
   categoryIndex: number = 0,
 ): CompetitorPoi[] {
   const templates = SECTOR_SYNTHESIS_TEMPLATES[category] || [
-    'Özen Ticaret & İşletmesi',
+    'Özen Ticaret ve İşletmesi',
     'Merkez İşletmesi',
     'Şehir Noktası',
   ];
@@ -2479,7 +2479,7 @@ export function generateDeterministicLocalPois(
     if (pLat < 36.780 && pLng >= 34.50 && pLng <= 34.68) {
       pLat = 36.788 + s3 * 0.008; // Snap to Pozcu / Mezitli sahil yolu
     }
-    // 3. Antalya Falezler & Sahil Sınırı
+    // 3. Antalya Falezler ve Sahil Sınırı
     if (pLat < 36.840 && pLng >= 30.68 && pLng <= 30.80) {
       pLat = 36.852 + s3 * 0.008; // Snap to Lara / Şirinyalı
     }
@@ -2532,7 +2532,7 @@ export const SECTOR_DENSITY_PER_10K: Record<string, number> = {
   gym: 0.9,
   pharmacy: 1.5,
 
-  // Genişletilmiş Temel Ticari & Hizmet Sektörleri
+  // Genişletilmiş Temel Ticari ve Hizmet Sektörleri
   insurance_agency: 1.2,
   travel_agency: 0.8,
   real_estate: 3.4,
@@ -2619,7 +2619,7 @@ export const SECTOR_DENSITY_PER_10K: Record<string, number> = {
 };
 
 /* ========================================================================= */
-/* UNIFIED MASTER AREA POI & SECTOR CENSUS ENGINE                            */
+/* UNIFIED MASTER AREA POI ve SECTOR CENSUS ENGINE                            */
 /* ========================================================================= */
 
 export interface AreaPoiCensusResult {
@@ -2689,7 +2689,7 @@ export async function fetchMasterAreaPoiCensus(
       }
     }
 
-    // C. Merge & Deduplicate real collected POIs
+    // C. Merge ve Deduplicate real collected POIs
     // Deduplicate by ID and spatial proximity (< 25m) + normalized name matching
     const rawCollectedPois = [...knownPois, ...livePois];
     const seenPoiIds = new Set<string>();
@@ -2706,7 +2706,7 @@ export async function fetchMasterAreaPoiCensus(
       const normName = normalizePoiName(poi.name);
       let isDuplicate = false;
 
-      // Proximity & name overlap check
+      // Proximity ve name overlap check
       for (const existing of spatialIndex) {
         if (
           Math.abs(poi.lat - existing.lat) < 0.0003 && // ~30m

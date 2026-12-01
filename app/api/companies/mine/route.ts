@@ -60,7 +60,7 @@ export const GET = withAuth(async (ctx) => {
       const industry = String(
         jobListingWithCompany.custom_fields?.primarySector ||
         jobListingWithCompany.custom_fields?.sector ||
-        'Hizmet & Ticaret',
+        'Hizmet ve Ticaret',
       );
       const city = jobListingWithCompany.city || 'İstanbul';
       const email = ctx.user?.email || null;

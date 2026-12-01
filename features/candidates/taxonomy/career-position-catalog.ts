@@ -230,7 +230,7 @@ const FAMILIES: Record<RoleFamily, PositionBundle> = {
       'Temsilci başına verimlilik ve ilk temasta çözüm (FCR) artışı',
       'Çağrı kaçırma oranının (Abandonment Rate) düşürülmesi',
     ],
-    professionalSkills: ['Çağrı merkezi yönetimi', 'Takım liderliği', 'SLA & KPI yönetimi', 'Kapasite planlama (WFM)', 'Kriz yönetimi', 'Kalite denetimi'],
+    professionalSkills: ['Çağrı merkezi yönetimi', 'Takım liderliği', 'SLA ve KPI yönetimi', 'Kapasite planlama (WFM)', 'Kriz yönetimi', 'Kalite denetimi'],
     technicalSkills: ['Çağrı merkezi santral yazılımı (Genesys/Avaya/AloTech)', 'CRM', 'Excel / Raporlama', 'WFM Yazılımları', 'Power BI / Dashboard'],
   },
   customerSuccess: {

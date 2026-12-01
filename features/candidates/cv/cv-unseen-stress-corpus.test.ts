@@ -53,7 +53,7 @@ function createMockDocxBuffer(xmlContent: string): Buffer {
   return Buffer.concat([header, fileNameBuffer, compressedXml]);
 }
 
-describe('Universal CV Extraction — Unseen Stress & Format Acceptance Suite', () => {
+describe('Universal CV Extraction — Unseen Stress ve Format Acceptance Suite', () => {
 
   // ==========================================================================
   // 1. PDF FORMAT: Two-Column Sidebar Layout with Medical Executive
@@ -157,7 +157,7 @@ ET
   // ==========================================================================
   // 3. PDF FORMAT: Multi-Page 3-Page Executive Document with Footers
   // ==========================================================================
-  it('Unseen Archetype 03 [PDF - Multi-page 3-Page]: Supply Chain & Fleet Director', async () => {
+  it('Unseen Archetype 03 [PDF - Multi-page 3-Page]: Supply Chain ve Fleet Director', async () => {
     const page1 = `
 BT
 (Sayfa 1 / 3 - Ozgecmis) Tj
@@ -216,9 +216,9 @@ ET
   });
 
   // ==========================================================================
-  // 4. DOCX FORMAT: OpenXML XML Tables & Cyber Security Specialist
+  // 4. DOCX FORMAT: OpenXML XML Tables ve Cyber Security Specialist
   // ==========================================================================
-  it('Unseen Archetype 04 [DOCX - OpenXML Tables]: Cyber Security & SOC Lead', async () => {
+  it('Unseen Archetype 04 [DOCX - OpenXML Tables]: Cyber Security ve SOC Lead', async () => {
     const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
   <w:body>
@@ -355,7 +355,7 @@ WORK EXPERIENCE
 Getir (2020 - 2024)
 DevOps / Cloud Mühendisi
 - Managed 50+ microservices on AWS EKS using Terraform and Helm.
-- Implemented Prometheus & Grafana alerting, reducing MTTR by 45%.
+- Implemented Prometheus ve Grafana alerting, reducing MTTR by 45%.
 - Maintained 99.99% system availability across multi-region deployments.
 
 Trendyol (2017 - 2020)
@@ -384,9 +384,9 @@ CERTIFICATES: AWS Certified Solutions Architect, CKA
   });
 
   // ==========================================================================
-  // 7. COMPACT PORTFOLIO: 1-Page UI/UX Designer & Frontend Developer
+  // 7. COMPACT PORTFOLIO: 1-Page UI/UX Designer ve Frontend Developer
   // ==========================================================================
-  it('Unseen Archetype 07 [Compact Portfolio]: UI/UX Designer & Product Designer', () => {
+  it('Unseen Archetype 07 [Compact Portfolio]: UI/UX Designer ve Product Designer', () => {
     const cv = `
 Seda Kurtuluş
 Eskişehir / Tepebaşı
@@ -402,7 +402,7 @@ Kullanıcı akışları, wireframe, prototip üretimi ve tasarım sistemleri mim
 EĞİTİM
 Anadolu Üniversitesi - Görsel İletişim Tasarımı (Lisans) - 2021
 
-ARAÇLAR & BECERİLER: Figma, Adobe XD, Photoshop, Illustrator, HTML, CSS, Tasarım Sistemleri
+ARAÇLAR ve BECERİLER: Figma, Adobe XD, Photoshop, Illustrator, HTML, CSS, Tasarım Sistemleri
     `.trim();
 
     const res = extractDeterministicCv(cv);
@@ -419,9 +419,9 @@ ARAÇLAR & BECERİLER: Figma, Adobe XD, Photoshop, Illustrator, HTML, CSS, Tasar
   });
 
   // ==========================================================================
-  // 8. GLYPH-HEAVY: Modern Glyph Delimited Food Safety & QA Manager
+  // 8. GLYPH-HEAVY: Modern Glyph Delimited Food Safety ve QA Manager
   // ==========================================================================
-  it('Unseen Archetype 08 [Glyph-Heavy]: Food Engineer & Quality Assurance Lead', () => {
+  it('Unseen Archetype 08 [Glyph-Heavy]: Food Engineer ve Quality Assurance Lead', () => {
     const cv = `
 Volkan Güler
 Balıkesir / Bandırma
@@ -454,7 +454,7 @@ Ege Üniversitesi ✦ Gıda Mühendisliği (Lisans) ✦ 2017
   });
 
   // ==========================================================================
-  // 9. HIGH VOLTAGE ELECTRICAL & ENERGY ENGINEER
+  // 9. HIGH VOLTAGE ELECTRICAL ve ENERGY ENGINEER
   // ==========================================================================
   it('Unseen Archetype 09 [Heavy Industry]: High Voltage Substation Engineer', () => {
     const cv = `
@@ -484,7 +484,7 @@ SERTİFİKALAR: YG İşletme Sorumluluğu Belgesi, İSG
   });
 
   // ==========================================================================
-  // 10. LEGAL & COMPLIANCE COUNSEL
+  // 10. LEGAL ve COMPLIANCE COUNSEL
   // ==========================================================================
   it('Unseen Archetype 10 [Corporate Legal]: In-House Legal Counsel', () => {
     const cv = `
@@ -517,7 +517,7 @@ DİLLER: Türkçe, Fransızca, İngilizce
   });
 
   // ==========================================================================
-  // 11. TOURISM & GASTRONOMY EXECUTIVE CHEF
+  // 11. TOURISM ve GASTRONOMY EXECUTIVE CHEF
   // ==========================================================================
   it('Unseen Archetype 11 [Gastronomy / Tourism]: Executive Chef', () => {
     const cv = `
@@ -548,9 +548,9 @@ DİLLER: Türkçe, Rusça, İngilizce
   });
 
   // ==========================================================================
-  // 12. E-COMMERCE & MARKETPLACE GROWTH MANAGER
+  // 12. E-COMMERCE ve MARKETPLACE GROWTH MANAGER
   // ==========================================================================
-  it('Unseen Archetype 12 [E-Commerce]: Marketplace Growth & Category Manager', () => {
+  it('Unseen Archetype 12 [E-Commerce]: Marketplace Growth ve Category Manager', () => {
     const cv = `
 Tuğçe Yılmaz
 İstanbul / Ataşehir
@@ -579,7 +579,7 @@ YETKİNLİKLER: E-Ticaret, Kategori Yönetimi, Google Analytics, Excel, Pazaryer
   });
 
   // ==========================================================================
-  // 13. AUTOMOTIVE PLANT & MANUFACTURING DIRECTOR
+  // 13. AUTOMOTIVE PLANT ve MANUFACTURING DIRECTOR
   // ==========================================================================
   it('Unseen Archetype 13 [Automotive]: Automotive Plant Manager', () => {
     const cv = `
@@ -611,9 +611,9 @@ BELGELER: IATF 16949, Six Sigma Black Belt
   });
 
   // ==========================================================================
-  // 14. AGRICULTURAL & IRRIGATION ENGINEER
+  // 14. AGRICULTURAL ve IRRIGATION ENGINEER
   // ==========================================================================
-  it('Unseen Archetype 14 [Agriculture]: Smart Greenhouse & Irrigation Engineer', () => {
+  it('Unseen Archetype 14 [Agriculture]: Smart Greenhouse ve Irrigation Engineer', () => {
     const cv = `
 Fatma Çakır
 Mersin / Tarsus
@@ -641,7 +641,7 @@ UZMANLIK: Topraksız Tarım, Damla Sulama, Gübreleme, Sera Otomasyonu
   });
 
   // ==========================================================================
-  // 15. FRESH GRADUATE WITH INTERNSHIPS & ERASMUS (ZERO HALLUCINATION)
+  // 15. FRESH GRADUATE WITH INTERNSHIPS ve ERASMUS (ZERO HALLUCINATION)
   // ==========================================================================
   it('Unseen Archetype 15 [Junior Student / Intern]: Zero Hallucination Student CV', () => {
     const cv = `
@@ -677,7 +677,7 @@ DİLLER: Türkçe, İngilizce
   });
 
   // ==========================================================================
-  // 16. END-TO-END BROWSER / LIFECYCLE PIPELINE TEST: Binary PDF & DOCX
+  // 16. END-TO-END BROWSER / LIFECYCLE PIPELINE TEST: Binary PDF ve DOCX
   // ==========================================================================
   it('verifies end-to-end Binary Upload -> Parse -> Canonical Map -> UI Preview Hydration for both PDF and DOCX', async () => {
     // 1. PDF Pipeline

@@ -92,7 +92,7 @@ export function InvestmentSeekingProfilePreview({
     investment?.sector ||
     toDisplay(cf.sector) ||
     toDisplay(listing.industry) ||
-    'Teknoloji & SaaS';
+    'Teknoloji ve SaaS';
   const stage =
     investment?.stage ||
     toDisplay(cf.stage) ||
@@ -294,7 +294,7 @@ export function InvestmentSeekingProfilePreview({
             <div className="flex items-center gap-2 pb-1.5 border-b border-slate-100 dark:border-border">
               <Rocket className="h-4 w-4 text-emerald-600" />
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-foreground">
-                Aşama & Ekip
+                Aşama ve Ekip
               </h3>
             </div>
 
@@ -400,7 +400,7 @@ export function InvestmentSeekingProfilePreview({
               </div>
               <div>
                 <h3 className="text-sm font-bold text-slate-900 dark:text-foreground">
-                  Yönetici Özeti & Girişim Tezi
+                  Yönetici Özeti ve Girişim Tezi
                 </h3>
                 <p className="text-[11px] text-slate-500 dark:text-muted-foreground">
                   Girişimin büyüme potansiyeli, faaliyet alanı ve pazar hedefi.
@@ -572,7 +572,7 @@ export function InvestmentSeekingProfilePreview({
             <div className="rounded-3xl border border-slate-200/90 dark:border-border bg-white dark:bg-card p-6 sm:p-7 shadow-xs space-y-3">
               <div className="flex items-center gap-2 text-slate-900 dark:text-foreground">
                 <Target className="h-4 w-4 text-emerald-600" />
-                <h3 className="text-sm font-bold">Rakiplerden Farklılaşma & Rekabet Avantajı</h3>
+                <h3 className="text-sm font-bold">Rakiplerden Farklılaşma ve Rekabet Avantajı</h3>
               </div>
               <p className="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-zinc-300">
                 {differentiation}
@@ -597,7 +597,7 @@ export function InvestmentSeekingProfilePreview({
                 className="text-xs font-bold rounded-xl border-emerald-300 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-300"
               >
                 <Rocket className="h-3.5 w-3.5 mr-1.5" />
-                Sunum & Görüşme Talebi İlet
+                Sunum ve Görüşme Talebi İlet
               </Button>
             </div>
           </div>

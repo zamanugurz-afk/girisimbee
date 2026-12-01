@@ -3,7 +3,7 @@ import { extractDeterministicCv } from './cv-deterministic-extractor';
 import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 import { extractCandidateName } from './cv-name-extractor';
 
-describe('CV Extraction Engine 12.0 — Zero False Positive Budget & Adversarial Infiltration Gate', () => {
+describe('CV Extraction Engine 12.0 — Zero False Positive Budget ve Adversarial Infiltration Gate', () => {
   // 1. Adversarial Sector Injection (Education degree must NEVER define professional sector)
   it('Adversarial 1: Degree "Kamu Yönetimi" with tech job NEVER yields "Kamu / Belediye" sector', () => {
     const cv = `Barış Tunç\nbaris@tech.com | İstanbul / Kadıköy\nFrontend Geliştirici\n\nİŞ DENEYİMİ\nTrendyol - Frontend Developer (2020 - 2024)\n\nEĞİTİM\nAnadolu Üniversitesi - Kamu Yönetimi (Lisans) - 2018`;

@@ -1,6 +1,6 @@
 /**
  * Girişimbee Universal CV Normalizer Engine
- * High-performance, robust, and zero-loss text normalization & semantic entity extraction.
+ * High-performance, robust, and zero-loss text normalization ve semantic entity extraction.
  */
 
 import {
@@ -166,7 +166,7 @@ export function isUniversalPureDateLine(line: string): boolean {
   return words.length > 0 && words.every((w) => monthsAndTerms.includes(w) || /^\d+$/.test(w));
 }
 
-// 5. Universal Demographics & Gender Resolver
+// 5. Universal Demographics ve Gender Resolver
 export function extractUniversalDemographics(
   text: string,
   fileName?: string | null,

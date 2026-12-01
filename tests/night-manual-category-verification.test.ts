@@ -9,7 +9,7 @@ import {
 } from '@/features/ads/constants/ad-inquiry.constants';
 import { aggregateToListingDetail } from '@/features/listings/mappers/listing-detail.mapper';
 
-describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan & Market/Reklam Doğrulaması', () => {
+describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan ve Market/Reklam Doğrulaması', () => {
   let harness: ReturnType<typeof createEcosystemTestHarness>;
 
   beforeEach(() => {
@@ -22,7 +22,7 @@ describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan & Market/Reklam
 
     const listings = [
       {
-        title: 'Tarım Teknolojileri & IoT Tabanlı Akıllı Sulama Girişimi (AgriSense)',
+        title: 'Tarım Teknolojileri ve IoT Tabanlı Akıllı Sulama Girişimi (AgriSense)',
         shortDescription: 'Yapay zeka destekli toprak sensörleri ve mobil kontrol sistemi.',
         city: 'İzmir',
         industry: 'Tarım Teknolojileri',
@@ -31,28 +31,28 @@ describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan & Market/Reklam
         equityOffered: 15,
       },
       {
-        title: 'Yeni Nesil B2B Lojistik & Yük Optimizasyon SaaS Platformu (YolPay)',
+        title: 'Yeni Nesil B2B Lojistik ve Yük Optimizasyon SaaS Platformu (YolPay)',
         shortDescription: 'Kamyon ve tırların boş dönüşlerini engelleyen lojistik SaaS.',
         city: 'İstanbul',
-        industry: 'Lojistik & Taşımacılık',
+        industry: 'Lojistik ve Taşımacılık',
         fundingGoal: 4000000,
         valuation: 25000000,
         equityOffered: 12,
       },
       {
-        title: 'Sağlık Turizmi & Çok Dilli Tele-Tıp Asistanı (HealPass)',
+        title: 'Sağlık Turizmi ve Çok Dilli Tele-Tıp Asistanı (HealPass)',
         shortDescription: 'Yurtdışından gelen hastalar ile Türkiye kliniklerini eşleştiren platform.',
         city: 'Antalya',
-        industry: 'Sağlık & MedTech',
+        industry: 'Sağlık ve MedTech',
         fundingGoal: 1800000,
         valuation: 12000000,
         equityOffered: 10,
       },
       {
-        title: 'Biyoplastik & Geri Dönüştürülebilir Kahve Posası Ambalaj Üretimi',
+        title: 'Biyoplastik ve Geri Dönüştürülebilir Kahve Posası Ambalaj Üretimi',
         shortDescription: 'Kahve posasını endüstriyel ambalaj ve kurye poşetine dönüştüren girişim.',
         city: 'Bursa',
-        industry: 'Sürdürülebilirlik & Kimya',
+        industry: 'Sürdürülebilirlik ve Kimya',
         fundingGoal: 5000000,
         valuation: 30000000,
         equityOffered: 18,
@@ -61,7 +61,7 @@ describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan & Market/Reklam
         title: 'Restoran ve Kafeler için AI Sesli Sipariş ve Kasa Terminali',
         shortDescription: 'Drive-thru ve masa siparişlerinde sesi anında POS sistemine giren yapay zeka.',
         city: 'Ankara',
-        industry: 'Yapay Zeka & Perakende',
+        industry: 'Yapay Zeka ve Perakende',
         fundingGoal: 3000000,
         valuation: 20000000,
         equityOffered: 12,
@@ -123,7 +123,7 @@ describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan & Market/Reklam
         sectors: ['E-Ticaret', 'D2C'],
       },
       {
-        title: 'Oyun ve Eğlence Teknolojileri Stüdyolarına Yayıncılık & Finansman',
+        title: 'Oyun ve Eğlence Teknolojileri Stüdyolarına Yayıncılık ve Finansman',
         shortDescription: 'Mobil ve PC oyun stüdyolarına doğrudan proje bazlı yatırım.',
         city: 'Ankara',
         ticketMin: 1500000,
@@ -171,7 +171,7 @@ describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan & Market/Reklam
 
     const listings = [
       {
-        title: 'Senior Full Stack & AI Entegrasyon Mühendisi (React, Node.js, Python)',
+        title: 'Senior Full Stack ve AI Entegrasyon Mühendisi (React, Node.js, Python)',
         shortDescription: '8+ yıl deneyimli yazılım mühendisi. LLM entegrasyonları uzmanı.',
         longDescription: 'Kapsamlı mikroservis, bulut ve LLM prompt mimarisi deneyimi.',
         city: 'İstanbul',
@@ -191,7 +191,7 @@ describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan & Market/Reklam
         ],
       },
       {
-        title: 'Büyüme & Performans Pazarlama Yöneticisi (Head of Growth / Performance)',
+        title: 'Büyüme ve Performans Pazarlama Yöneticisi (Head of Growth / Performance)',
         shortDescription: 'B2B SaaS ve e-ticaret markalarında ROAS ve CAC optimizasyon lideri.',
         longDescription: 'Dijital reklam bütçe yönetimi, funnel ve kullanıcı edinimi uzmanı.',
         city: 'İzmir',
@@ -211,7 +211,7 @@ describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan & Market/Reklam
         ],
       },
       {
-        title: 'Kıdemli Ürün Yöneticisi (Senior Product Manager) — FinTech & Ödeme',
+        title: 'Kıdemli Ürün Yöneticisi (Senior Product Manager) — FinTech ve Ödeme',
         shortDescription: 'Ödeme geçitleri ve sanal POS regülasyonlarında 6+ yıl ürün stratejisti.',
         longDescription: 'Ödeme sistemleri, regülasyon ve çevik ürün yol haritası yönetimi.',
         city: 'İstanbul',
@@ -231,7 +231,7 @@ describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan & Market/Reklam
         ],
       },
       {
-        title: 'UI/UX & Tasarım Sistemleri Uzmanı (Lead Product Designer)',
+        title: 'UI/UX ve Tasarım Sistemleri Uzmanı (Lead Product Designer)',
         shortDescription: 'Kullanıcı odaklı mobil ve web arayüzleri oluşturan ürün tasarımcısı.',
         longDescription: 'Figma tasarım sistemleri, kullanıcı deneyimi araştırmaları ve prototipleme.',
         city: 'Ankara',
@@ -251,7 +251,7 @@ describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan & Market/Reklam
         ],
       },
       {
-        title: 'Kurumsal İnsan Kaynakları & Yetenek Kazanımı Yöneticisi (Talent Partner)',
+        title: 'Kurumsal İnsan Kaynakları ve Yetenek Kazanımı Yöneticisi (Talent Partner)',
         shortDescription: 'Teknoloji şirketlerinde 200+ mühendis istihdamı yönetmiş İK uzmanı.',
         longDescription: 'Teknik yetenek kazanımı, mülakat süreçleri ve kurum kültürü.',
         city: 'İstanbul',
@@ -303,7 +303,7 @@ describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan & Market/Reklam
 
     const listings = [
       {
-        title: 'Kıdemli Flutter & Mobil Uygulama Geliştiricisi (Senior Mobile Dev)',
+        title: 'Kıdemli Flutter ve Mobil Uygulama Geliştiricisi (Senior Mobile Dev)',
         shortDescription: '1M+ indirmeye sahip küresel mobil uygulamamız için uzman geliştirici.',
         city: 'İstanbul',
         positionTitle: 'Senior Flutter Developer',
@@ -319,7 +319,7 @@ describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan & Market/Reklam
         companyName: 'CloudCorp Ltd.',
       },
       {
-        title: 'DevOps & Bulut Güvenlik Mühendisi (AWS / Kubernetes)',
+        title: 'DevOps ve Bulut Güvenlik Mühendisi (AWS / Kubernetes)',
         shortDescription: '7/24 kesintisiz çalışan mikroservis mimarimizin güvenliğini yönetecek mühendis.',
         city: 'Ankara',
         positionTitle: 'DevOps Engineer',
@@ -327,7 +327,7 @@ describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan & Market/Reklam
         companyName: 'InfraSecure',
       },
       {
-        title: 'Grafik Tasarımcı & Sosyal Medya Görsel İçerik Uzmanı',
+        title: 'Grafik Tasarımcı ve Sosyal Medya Görsel İçerik Uzmanı',
         shortDescription: 'Markalarımızın sosyal medya kampanyalarını hazırlayacak yaratıcı tasarımcı.',
         city: 'İzmir',
         positionTitle: 'Visual Designer',
@@ -335,7 +335,7 @@ describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan & Market/Reklam
         companyName: 'CreativeStudio',
       },
       {
-        title: 'Restoran Şube Müdürü & Servis Operasyon Şefi (Gıda & Hizmet)',
+        title: 'Restoran Şube Müdürü ve Servis Operasyon Şefi (Gıda ve Hizmet)',
         shortDescription: 'Zincir restoranımızın yeni şubesinde salon ve mutfak koordinasyonu.',
         city: 'Antalya',
         positionTitle: 'Şube Müdürü',
@@ -389,14 +389,14 @@ describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan & Market/Reklam
         startupStage: 'idea',
       },
       {
-        title: 'E-İhracat ve Amazon/Etsy Mağazalarımıza Sermaye & Büyüme Ortağı',
+        title: 'E-İhracat ve Amazon/Etsy Mağazalarımıza Sermaye ve Büyüme Ortağı',
         shortDescription: 'Avrupa ve ABD pazarına ihracat yapan mağazalarımıza sermaye ortağı.',
         city: 'Bursa',
         founderType: 'financial',
         startupStage: 'growth',
       },
       {
-        title: 'Mikro-Mobilite & Elektrikli Scooter için Saha Operasyon Ortağı (COO)',
+        title: 'Mikro-Mobilite ve Elektrikli Scooter için Saha Operasyon Ortağı (COO)',
         shortDescription: 'Filomuz için saha operasyonunu yürütecek dinamik operasyonel ortak.',
         city: 'Eskişehir',
         founderType: 'operational',
@@ -436,13 +436,13 @@ describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan & Market/Reklam
     }
   });
 
-  it('6. Franchise & Bayilik (Franchise) — 5 Manuel İlan Başarıyla Yayınlanır', async () => {
+  it('6. Franchise ve Bayilik (Franchise) — 5 Manuel İlan Başarıyla Yayınlanır', async () => {
     const { franchiseService } = harness.services;
     await franchiseService.activateProfile(TEST_PROFILE, 'give');
 
     const listings = [
       {
-        title: '3. Nesil Nitelikli Kahve & Kruvasan Zinciri Şube Bayiliği',
+        title: '3. Nesil Nitelikli Kahve ve Kruvasan Zinciri Şube Bayiliği',
         shortDescription: 'Türkiye genelinde 28 şubesi olan kahve markamızın anahtar teslim şube konsepti.',
         city: 'İstanbul',
         franchiseFee: 450000,
@@ -450,7 +450,7 @@ describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan & Market/Reklam
         totalInvestmentMax: 3000000,
       },
       {
-        title: 'Oto Ekspertiz & TSE Onaylı Mobil Araç Muayene Bayilik Ağı',
+        title: 'Oto Ekspertiz ve TSE Onaylı Mobil Araç Muayene Bayilik Ağı',
         shortDescription: 'Son teknoloji diagnostik cihazlar ve garantili raporlama altyapısı.',
         city: 'Kocaeli',
         franchiseFee: 300000,
@@ -458,7 +458,7 @@ describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan & Market/Reklam
         totalInvestmentMax: 2000000,
       },
       {
-        title: 'Sıfır Atık Ekolojik Deterjan & Temizlik Dolum İstasyonları Bayiliği',
+        title: 'Sıfır Atık Ekolojik Deterjan ve Temizlik Dolum İstasyonları Bayiliği',
         shortDescription: 'Tüketicilerin kendi şişeleriyle doldurabildiği çevreci temizlik konsepti.',
         city: 'İzmir',
         franchiseFee: 150000,
@@ -466,7 +466,7 @@ describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan & Market/Reklam
         totalInvestmentMax: 900000,
       },
       {
-        title: 'Fast-Casual Gurme Burger & Tavuk Restoranı Bayiliği',
+        title: 'Fast-Casual Gurme Burger ve Tavuk Restoranı Bayiliği',
         shortDescription: 'Özel marinasyon sosları ve taze ekmek üretimiyle paket servis ve restoranda yüksek ciro.',
         city: 'Adana',
         franchiseFee: 350000,
@@ -531,7 +531,7 @@ describe('Gece Çalışması — Tüm Kategorilerde Manuel İlan & Market/Reklam
       },
       // Hizmetler
       {
-        title: 'Uçtan Uca Mobil ve Web Yazılım Geliştirme & AI Entegrasyon Hizmeti',
+        title: 'Uçtan Uca Mobil ve Web Yazılım Geliştirme ve AI Entegrasyon Hizmeti',
         shortDescription: 'Girişimler ve KOBİ’ler için hızlı MVP üretimi ve mobil uygulama ajans hizmeti.',
         city: 'İstanbul',
         categoryId: CATEGORY_IDS.hizmetler,

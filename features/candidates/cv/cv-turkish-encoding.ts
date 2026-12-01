@@ -1,5 +1,5 @@
 /**
- * Universal Turkish Character Encoding & Mojibake Repair Engine
+ * Universal Turkish Character Encoding ve Mojibake Repair Engine
  *
  * Handles:
  * 1. UTF-8 Mojibake (e.g. "MÃ¼ÅŸteri" -> "Müşteri", "YÃ¶netim" -> "Yönetim")
@@ -170,7 +170,7 @@ const MOJIBAKE_MAP: Array<[RegExp, string]> = [
   [/ÃŽ/g, 'Î'],
   [/Ã›/g, 'Û'],
 
-  // Punctuation & Quotes
+  // Punctuation ve Quotes
   [/â€™/g, "'"],
   [/â€˜/g, "'"],
   [/â€œ/g, '"'],
@@ -335,7 +335,7 @@ export function normalizeCvText(input: string | null | undefined, preserveWhites
   // 0. OCR space repair
   text = repairOcrSpacedTokens(text);
 
-  // 1. Fast-path & robust Mojibake repair for UTF-8 misread as Latin-1
+  // 1. Fast-path ve robust Mojibake repair for UTF-8 misread as Latin-1
   if (
     /[\u00C0-\u00C5\u00C8-\u00CF\u00D0-\u00D6\u00D8-\u00DE\u00E0-\u00E5][\u0080-\u00BF]/.test(text) ||
     /Ã|Ä|Å|â€|Â/.test(text)

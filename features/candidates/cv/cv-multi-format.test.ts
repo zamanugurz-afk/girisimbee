@@ -4,7 +4,7 @@ import { mapCvToCanonicalTaxonomy } from '@/features/candidates/cv/cv-taxonomy-m
 import { buildProfileDraftFromCanonicalResult } from '@/features/candidates/cv/cv-profile-builder';
 import { extractCvText, CvExtractionError } from '@/features/candidates/cv/cv-text-extractor';
 
-describe('CV Extraction Universal Test Corpus (35+ Multi-Format & Multi-Industry Fixtures)', () => {
+describe('CV Extraction Universal Test Corpus (35+ Multi-Format ve Multi-Industry Fixtures)', () => {
   // 1. Türkçe Klasik Bankacılık CV'si
   it('Fixture 1: Türkçe Klasik Bankacılık CV', () => {
     const cv = `
@@ -243,7 +243,7 @@ EĞİTİM
   });
 
   // 11. Insurance Specialist CV
-  it('Fixture 11: Insurance & Brokerage Specialist CV', () => {
+  it('Fixture 11: Insurance ve Brokerage Specialist CV', () => {
     const cv = `
 Zeynep Kaya
 İstanbul / Ümraniye | zeynep@sigorta.com
@@ -292,12 +292,12 @@ EĞİTİM
     expect(draft.formValues.sector).toBe('Sağlık');
   });
 
-  // 13. Construction & Architecture CV
+  // 13. Construction ve Architecture CV
   it('Fixture 13: Construction Site Manager CV', () => {
     const cv = `
 Murat Yıldız
 Ankara / Çankaya
-Mimar & Şantiye Şefi
+Mimar ve Şantiye Şefi
 
 İŞ DENEYİMİ
 Rönesans Holding (2018 - 2023)
@@ -317,8 +317,8 @@ YETKİNLİKLER: AutoCAD, Revit, MS Project
     expect(draft.formValues.tools).toContain('Autocad');
   });
 
-  // 14. Data Science & AI Engineer CV
-  it('Fixture 14: Data Science & AI Engineer CV', () => {
+  // 14. Data Science ve AI Engineer CV
+  it('Fixture 14: Data Science ve AI Engineer CV', () => {
     const cv = `
 Mert Çelik
 İstanbul
@@ -342,7 +342,7 @@ Boğaziçi Üniversitesi - Bilgisayar Mühendisliği (Yüksek Lisans) - 2021
     expect(draft.formValues.tools).toContain('Python');
   });
 
-  // 15. Academic & PhD Researcher CV
+  // 15. Academic ve PhD Researcher CV
   it('Fixture 15: Academic PhD Researcher CV', () => {
     const cv = `
 Dr. Seda Koç
@@ -400,7 +400,7 @@ Hukuk Müşaviri
 
 DENEYİM
 Koç Holding (2019 - 2024)
-Avukat & Hukuk Müşaviri
+Avukat ve Hukuk Müşaviri
 Ticaret hukuku, sözleşmeler ve KVKK uyum süreçleri yönetildi.
 
 EĞİTİM
@@ -414,7 +414,7 @@ EĞİTİM
     expect(draft.formValues.sector).toBe('Hukuk');
   });
 
-  // 18. Logistics & Supply Chain Manager CV
+  // 18. Logistics ve Supply Chain Manager CV
   it('Fixture 18: Supply Chain Manager CV', () => {
     const cv = `
 Kemal Demir
@@ -442,11 +442,11 @@ Yıldız Teknik Üniversitesi - Endüstri Mühendisliği (Lisans) - 2017
     const cv = `
 Dorukhan Şengel
 İzmir / Karabağlar
-Ekonomi & Finans Uzmanı
+Ekonomi ve Finans Uzmanı
 
 İŞ DENEYİMİ
 Gedik Yatırım 03.10.2024 - 03.04.2025
-Manisa Yatırım Operasyonları & Portföy kazanımı
+Manisa Yatırım Operasyonları ve Portföy kazanımı
 Müşteri hesap açılışları ve portföy geliştirme yapıldı.
 
 EĞİTİM
@@ -468,7 +468,7 @@ Manisa Celal Bayar Üniversitesi | Ekonomi ve Finans (Lisans)(2021 - 2025)
     const cv = `
 Ravza Mudak
 İstanbul / Ümraniye
-Uzman Sigorta Danışmanı & Operasyon Uzmanı
+Uzman Sigorta Danışmanı ve Operasyon Uzmanı
 
 İŞ DENEYİMİ
 IGS ASİSTANS HİZMETLERİ Güncel
@@ -551,8 +551,8 @@ SKILLS: Agile, Scrum, JIRA, SQL, Product Strategy
     expect(draft.formValues.tools).toMatch(/SQL|Agile|Jira/i);
   });
 
-  // 24. Digital Marketing & SEO Lead CV
-  it('Fixture 24: Digital Marketing & SEO Specialist CV', () => {
+  // 24. Digital Marketing ve SEO Lead CV
+  it('Fixture 24: Digital Marketing ve SEO Specialist CV', () => {
     const cv = `
 Gizem Kurt
 İstanbul / Şişli
@@ -600,7 +600,7 @@ SERTİFİKALAR: SPL Düzey 3, CFA Level 1
     expect(draft.formValues.certificates).toContain('SPL');
   });
 
-  // 26. Human Resources & Talent Partner CV
+  // 26. Human Resources ve Talent Partner CV
   it('Fixture 26: HR Business Partner CV', () => {
     const cv = `
 Merve Aktaş
@@ -623,7 +623,7 @@ Marmara Üniversitesi - Çalışma Ekonomisi (Lisans) - 2018
     expect(draft.formValues.sector).toBe('İnsan kaynakları');
   });
 
-  // 27. QA & Test Automation Lead CV
+  // 27. QA ve Test Automation Lead CV
   it('Fixture 27: QA Automation Engineer CV', () => {
     const cv = `
 Tolga Saygın
@@ -669,7 +669,7 @@ Galatasaray Üniversitesi - Sosyoloji (Lisans) - 2020
     expect(draft.formValues.sector).toMatch(/Müşteri|Çağrı|Bilişim/);
   });
 
-  // 29. Cyber Security & SOC Analyst CV
+  // 29. Cyber Security ve SOC Analyst CV
   it('Fixture 29: Cyber Security Analyst CV', () => {
     const cv = `
 Emre Keskin
@@ -693,7 +693,7 @@ SERTİFİKALAR: CEH, CompTIA Security+
     expect(draft.formValues.sector).toBe('Bilişim / Yazılım');
   });
 
-  // 30. Tourism & Front Office Manager CV
+  // 30. Tourism ve Front Office Manager CV
   it('Fixture 30: Tourism Front Office Manager CV', () => {
     const cv = `
 Barış Çetin
@@ -744,7 +744,7 @@ Uludağ Üniversitesi - İktisat (Lisans) - 2016
   });
 
   // 32. Mobile Developer CV
-  it('Fixture 32: Mobile iOS & Android Developer CV', () => {
+  it('Fixture 32: Mobile iOS ve Android Developer CV', () => {
     const cv = `
 Kaan Şen
 İstanbul

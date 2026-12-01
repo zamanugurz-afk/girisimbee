@@ -369,7 +369,7 @@ export function resolveSmartListingCover(opts: {
   const uploaded = opts.uploadedUrl?.trim();
   if (uploaded) return uploaded;
 
-  // Career seeker & hiring listings use precise gender/role/sector mapping
+  // Career seeker ve hiring listings use precise gender/role/sector mapping
   if (
     opts.listingTypeSlug === 'is-ariyorum' ||
     opts.listingTypeSlug === 'is-bul' ||
@@ -430,7 +430,7 @@ export function resolveSmartListingCover(opts: {
     return '/covers/career-finans.jpg';
   }
 
-  // Franchise & Bayilik specific fallback
+  // Franchise ve Bayilik specific fallback
   if (opts.group === 'franchise' || opts.listingTypeSlug?.includes('franchise') || opts.listingTypeSlug?.includes('bayilik')) {
     return '/covers/franchise.jpg';
   }

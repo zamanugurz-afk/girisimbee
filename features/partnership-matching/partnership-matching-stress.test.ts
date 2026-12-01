@@ -32,7 +32,7 @@ class MemoryPartnershipListingStore {
   }
 }
 
-describe('Girişimbee Partnership (Ortaklık) Matching Stress & Acceptance Test Suite', () => {
+describe('Girişimbee Partnership (Ortaklık) Matching Stress ve Acceptance Test Suite', () => {
   const seekingUser = ids.user('test-usr-syn-partner-seeking-1');
   const joiningUser = ids.user('test-usr-syn-partner-joining-1');
   const otherSeekingUser = ids.user('test-usr-syn-partner-seeking-2');
@@ -104,7 +104,7 @@ describe('Girişimbee Partnership (Ortaklık) Matching Stress & Acceptance Test 
     expect((topCard as any).contactEmail).toBeUndefined();
   });
 
-  it('Scenario 3 & 4: Intent Isolation (Seeking -> Seeking and Joining -> Joining MUST NEVER match)', async () => {
+  it('Scenario 3 ve 4: Intent Isolation (Seeking -> Seeking and Joining -> Joining MUST NEVER match)', async () => {
     // Another seeking listing
     const otherSeekingListing = createListing({
       id: ids.listing('test-lst-syn-partner-seek-other'),

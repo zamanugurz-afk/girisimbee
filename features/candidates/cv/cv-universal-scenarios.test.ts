@@ -13,7 +13,7 @@ import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 import { buildProfileDraftFromCanonicalResult } from './cv-profile-builder';
 
 describe('Girişimbee Universal CV Scenario Suite', () => {
-  describe('1. Universal Date Parsing across all Turkish & English Formats', () => {
+  describe('1. Universal Date Parsing across all Turkish ve English Formats', () => {
     it('parses Turkish 3-letter month abbreviations (Mar 2023 - Ağu 2025)', () => {
       const parsed = parseUniversalDateRange('Mar 2023 - Ağu 2025');
       expect(parsed).not.toBeNull();
@@ -67,7 +67,7 @@ describe('Girişimbee Universal CV Scenario Suite', () => {
     });
   });
 
-  describe('2. Corporate & Directorate Blacklist (Preventing Department as Role)', () => {
+  describe('2. Corporate ve Directorate Blacklist (Preventing Department as Role)', () => {
     it('flags corporate entities, directorates and platforms', () => {
       expect(isCorporateEntity('Viennalife Genel Müdürlük, İstanbul')).toBe(true);
       expect(isCorporateEntity('Türkiye Cumhuriyeti Sağlık Bakanlığı')).toBe(true);
@@ -127,7 +127,7 @@ Sertifikalar ve Yetkinlikler:
     });
   });
 
-  describe('4. Demographics & Gender Resolution (Zero Hallucination)', () => {
+  describe('4. Demographics ve Gender Resolution (Zero Hallucination)', () => {
     it('extracts explicit gender and prevents guessing gender when not in CV', () => {
       const cvExplicitMale = extractUniversalDemographics('Burak Batıl Özdemir\nCinsiyet: Erkek\nİstanbul, Türkiye\n0532 111 22 33');
       expect(cvExplicitMale.gender).toBe('Erkek');
@@ -152,7 +152,7 @@ Sertifikalar ve Yetkinlikler:
   });
 
   describe('5. Real Multi-Sector CV End-to-End Archetypes', () => {
-    it('Archetype A: Insurance & Finance Professional (Viennalife / Caffe Nero)', () => {
+    it('Archetype A: Insurance ve Finance Professional (Viennalife / Caffe Nero)', () => {
       const cv = `
 BURAK BATIL ÖZDEMİR
 Doğum Tarihi: 13-06-1996
@@ -231,7 +231,7 @@ BECERİLER VE ARAÇLAR
       expect(draft.formValues.birthDate).toBe('1997-04-24');
     });
 
-    it('Archetype C: Heavy Industry Site Manager & Civil Engineer with ISG Certificate', () => {
+    it('Archetype C: Heavy Industry Site Manager ve Civil Engineer with ISG Certificate', () => {
       const cv = `
 Mustafa Kaya
 Ankara - Çankaya
@@ -267,14 +267,14 @@ SERTİFİKALAR
       expect(draft.formValues.certificates).toContain('İSG A Sınıfı');
     });
 
-    it('Archetype D: Senior Cloud & Cyber Security Architect', () => {
+    it('Archetype D: Senior Cloud ve Cyber Security Architect', () => {
       const cv = `
 Canberk Yıldız
 İzmir / Konak
 0542 333 44 55
 
 İŞ DENEYİMİ
-Cloud Infrastructure & Security Architect
+Cloud Infrastructure ve Security Architect
 Trendyol, İzmir
 Oca 2021 - Günümüz
 * AWS ve Azure multi-cloud Kubernetes altyapılarının güvenliğini ve CI/CD pipeline süreçlerini yönettim.
@@ -304,7 +304,7 @@ AWS Certified Solutions Architect, CKA (Certified Kubernetes Administrator), CIS
       expect(draft.formValues.certificates).toContain('CKA (Certified Kubernetes Administrator)');
     });
 
-    it('Archetype E: Logistics & Heavy Vehicle Fleet Driver with SRC 5 (ADR) and Forklift License', () => {
+    it('Archetype E: Logistics ve Heavy Vehicle Fleet Driver with SRC 5 (ADR) and Forklift License', () => {
       const cv = `
 Hasan Hüseyin Çelik
 Kocaeli / Gebze
@@ -338,7 +338,7 @@ SRC 4 (Yurtiçi Eşya Taşımacılığı), SRC 5 (ADR Tehlikeli Madde), Psikotek
       expect(draft.formValues.certificates).toContain('Forklift Operatörlük Belgesi (G Sınıfı)');
     });
 
-    it('Archetype F: Executive Chef & Barista Specialist with MEB Ustalık and SCA Barista', () => {
+    it('Archetype F: Executive Chef ve Barista Specialist with MEB Ustalık and SCA Barista', () => {
       const cv = `
 Zeynep Bahar Demir
 Antalya / Muratpaşa
@@ -411,7 +411,7 @@ SMMM Ruhsatı, SPK Düzey 3 Lisansı, CFA Level 1, IFRS Sertifikası
       expect(draft.formValues.certificates).toContain('SPK Düzey 3 Lisansı');
     });
 
-    it('Archetype H: Legal Counsel & Mediator with Arabuluculuk Belgesi', () => {
+    it('Archetype H: Legal Counsel ve Mediator with Arabuluculuk Belgesi', () => {
       const cv = `
 Av. Selin Gökçe
 Ankara / Çankaya

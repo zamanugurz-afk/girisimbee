@@ -206,7 +206,7 @@ function CreateListingContent() {
         ownerId: user.id as any,
         name: newCompanyName.trim(),
         slug: compSlug,
-        industry: newCompanyIndustry || 'Hizmet & Ticaret',
+        industry: newCompanyIndustry || 'Hizmet ve Ticaret',
         city: newCompanyCity || 'İstanbul',
         contactEmail: user.email,
         description: `${newCompanyName.trim()} kurumsal iş yeri profili.`,
@@ -447,7 +447,7 @@ function CreateListingContent() {
             ownerId: user.id as any,
             name: candidateCompanyName,
             slug: compSlug,
-            industry: String(values.customFields?.primarySector || values.customFields?.sector || 'Hizmet & Ticaret'),
+            industry: String(values.customFields?.primarySector || values.customFields?.sector || 'Hizmet ve Ticaret'),
             city: values.core.city || 'İstanbul',
             contactEmail: user.email,
             description: `${candidateCompanyName} kurumsal iş yeri profili.`,
@@ -572,7 +572,7 @@ function CreateListingContent() {
                 Kurumsal Şirket Profili Gereklidir
               </h2>
               <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
-                {categoryId === CATEGORY_IDS.bayilikAl ? 'Franchise & Bayilik' : 'İşe Alım & İşveren'} ilanları yalnızca kayıtlı bir şirket/firma adına verilebilir.
+                {categoryId === CATEGORY_IDS.bayilikAl ? 'Franchise ve Bayilik' : 'İşe Alım ve İşveren'} ilanları yalnızca kayıtlı bir şirket/firma adına verilebilir.
               </p>
             </div>
           </div>

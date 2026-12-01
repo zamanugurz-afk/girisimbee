@@ -3,7 +3,7 @@ import { getListingFormSteps } from '@/features/listings/config/listing-form-ste
 import { CATEGORY_IDS, LISTING_TYPE_IDS } from '@/features/listings/config/listing-type-config';
 
 describe('All Listing Form Wizard Flows Regression Suite', () => {
-  describe('Flow 1: Ortak Arıyorum & Ortak Olmak İstiyorum (Founders)', () => {
+  describe('Flow 1: Ortak Arıyorum ve Ortak Olmak İstiyorum (Founders)', () => {
     it('returns clean step configuration for seeking partner', () => {
       const steps = getListingFormSteps(CATEGORY_IDS.ortakBul, {
         partnershipIntent: 'seeking',
@@ -56,7 +56,7 @@ describe('All Listing Form Wizard Flows Regression Suite', () => {
     });
   });
 
-  describe('Flow 3: Franchise & Bayilik', () => {
+  describe('Flow 3: Franchise ve Bayilik', () => {
     it('returns clean step configuration for franchise giving', () => {
       const steps = getListingFormSteps(CATEGORY_IDS.bayilikAl);
       expect(steps.length).toBe(4);
@@ -99,7 +99,7 @@ describe('All Listing Form Wizard Flows Regression Suite', () => {
     });
   });
 
-  describe('Flow 6: Dijital & AI Girişimleri', () => {
+  describe('Flow 6: Dijital ve AI Girişimleri', () => {
     it('returns digital ai product wizard steps', () => {
       const steps = getListingFormSteps(CATEGORY_IDS.dijitalAi);
       expect(steps.length).toBe(6);

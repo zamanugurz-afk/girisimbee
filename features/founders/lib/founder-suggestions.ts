@@ -200,7 +200,7 @@ const SECTOR_KNOWLEDGE: Record<string, DomainKnowledge> = {
     tools: [
       'Shopify',
       'Meta Ads Manager',
-      'Google Ads & GA4',
+      'Google Ads ve GA4',
       'Trendyol / Amazon Satıcı Paneli',
       'Klaviyo',
       'Logo / Nebim ERP',
@@ -326,7 +326,7 @@ const SECTOR_KNOWLEDGE: Record<string, DomainKnowledge> = {
       'Zoom / Teams API',
       'Moodle / Teachable / Canvas',
       'YouTube / Vimeo Pro',
-      'Meta Ads & Google Ads',
+      'Meta Ads ve Google Ads',
     ],
   },
 

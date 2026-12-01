@@ -34,18 +34,18 @@ describe('CV Import -> Form Hydration Architectural Regression Suite (10 Standar
     expect(nextCustomFields.fullName).toBe('Uğur Zaman');
     expect(nextCustomFields.fullName).not.toBe('Eğitim');
 
-    // Primary Sector & Desired Role
+    // Primary Sector ve Desired Role
     expect(JOB_SECTOR_OPTIONS).toContain(nextCustomFields.primarySector);
     expect(nextCustomFields.desiredRole).toBe('');
     expect(nextCustomFields.desiredRoleOther).toBe('');
     expect(EXPERIENCE_LEVELS).toContain(nextCustomFields.experienceLevel);
 
-    // City & District
+    // City ve District
     expect(nextCustomFields.residenceCity).toBe('İstanbul');
     expect(nextCustomFields.residenceDistrict).toBe('Maltepe');
     expect(getDistrictsForCity('İstanbul')).toContain(nextCustomFields.residenceDistrict);
 
-    // Experiences & Skills
+    // Experiences ve Skills
     expect((nextCustomFields.experiences as any[]).length).toBe(6);
     expect(nextCustomFields.professionalSkills).toContain('Satış');
     expect(nextCoreFields.city).toBe('İstanbul');
@@ -103,7 +103,7 @@ describe('CV Import -> Form Hydration Architectural Regression Suite (10 Standar
     expect(rolesInSector.some((r) => r.toLowerCase().includes('çağrı merkezi'))).toBe(true);
   });
 
-  // TEST 6: Turkish characters & Mojibake repair
+  // TEST 6: Turkish characters ve Mojibake repair
   it('TEST 6: preserves Turkish characters and fixes mojibake accurately', () => {
     const words = ['Çağrı', 'Yönetim', 'Müşteri', 'İletişim', 'Özgeçmiş', 'Satış', 'Gülşah', 'Şahin', 'Üretim', 'Çalışma'];
     for (const w of words) {

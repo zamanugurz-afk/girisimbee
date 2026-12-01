@@ -1,6 +1,6 @@
 /**
  * GİRİŞİMBEE — CV EXTRACTION ENGINE 10.0
- * CLIENT / DOM HYDRATION & FORM INTEGRITY TEST SUITE
+ * CLIENT / DOM HYDRATION ve FORM INTEGRITY TEST SUITE
  * 
  * Verifies that:
  * 1. Extraction output -> Canonical Draft -> buildHydratedCustomFieldsFromCvDraft

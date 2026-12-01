@@ -1,7 +1,7 @@
 import { cache } from 'react';
 import { cookies } from 'next/headers';
 import { createClient } from '@/lib/supabase/server';
-import { getServerContainer } from '@/lib/persistence/container';
+import { getServerContainer, getSharedMemoryContainer } from '@/lib/persistence/container';
 import { aggregateToListingDetail } from '@/features/listings/mappers/listing-detail.mapper';
 import type { ListingDetail } from '@/features/listings/types/listing.types';
 import type { Listing } from '@/features/listings/types/listing.entity.types';
@@ -16,6 +16,22 @@ import {
 import { isAdmin } from '@/features/authorization/rbac.service';
 import { createServiceRoleClient } from '@/lib/supabase/service';
 import { isUserDiscoverableListing } from '@/features/listings/config/marketplace-category-map';
+import { getListingById } from '@/features/listings/mock/listing-detail.mock';
+
+/** High-res in-memory cache for listing payloads with 60s TTL (mirrors revalidate = 60). */
+const PAYLOAD_CACHE_TTL_MS = 60 * 1000;
+interface CachedPayload {
+  payload: ListingPagePayload;
+  cachedAt: number;
+}
+const guestPayloadCache = new Map<string, CachedPayload>();
+
+function withTimeout<T>(promise: Promise<T>, timeoutMs = 2500, fallback: T): Promise<T> {
+  return Promise.race([
+    promise,
+    new Promise<T>((resolve) => setTimeout(() => resolve(fallback), timeoutMs)),
+  ]);
+}
 
 /** display_name only — never email/phone. Bypasses unpublished-profile RLS for career-card masking. */
 async function loadCareerOwnerDisplayName(ownerId: string | null | undefined): Promise<string | null> {
@@ -23,12 +39,13 @@ async function loadCareerOwnerDisplayName(ownerId: string | null | undefined): P
   if (!id) return null;
   try {
     const admin = createServiceRoleClient();
-    const { data, error } = await admin
+    const query = admin
       .from('marketplace_profiles')
       .select('display_name')
       .eq('user_id', id)
       .is('deleted_at', null)
       .maybeSingle();
+    const { data, error } = await withTimeout(query, 2000, { data: null, error: null });
     if (error) return null;
     const name = typeof data?.display_name === 'string' ? data.display_name.trim() : '';
     return name || null;
@@ -39,38 +56,65 @@ async function loadCareerOwnerDisplayName(ownerId: string | null | undefined): P
 
 export type ListingPagePayload = { kind: 'detail'; listing: ListingDetail };
 
+interface ResolvedListingResult {
+  listing: Listing | null;
+  activeContainer: ReturnType<typeof getServerContainer>;
+}
+
 async function resolveListingRow(
   idOrSlug: string,
   container: ReturnType<typeof getServerContainer>,
-): Promise<Listing | null> {
+): Promise<ResolvedListingResult> {
   const raw = idOrSlug.trim();
   const isUuid = uuidSchema.safeParse(raw).success;
 
-  let listing = isUuid
-    ? await container.listingRepository.findById(raw as ListingId)
-    : await container.listingRepository.findBySlug(raw);
-
-  if (!listing && parseListingNumberQuery(raw)) {
-    const byNumber = await container.listingRepository.findMany(
-      { query: raw, status: 'published', includeDeleted: false },
-      { page: 1, limit: 1 },
-    );
-    listing = byNumber.data[0] ?? null;
+  // 1. Try primary container with timeout guard
+  let listing: Listing | null = null;
+  try {
+    const findPromise = isUuid
+      ? container.listingRepository.findById(raw as ListingId)
+      : container.listingRepository.findBySlug(raw);
+    listing = await withTimeout(findPromise, 2500, null);
+  } catch {
+    listing = null;
   }
 
-  if (!listing) {
+  if (listing) {
+    return { listing, activeContainer: container };
+  }
+
+  // 2. Try numeric query if applicable
+  if (parseListingNumberQuery(raw)) {
     try {
-      const { getSharedMemoryContainer } = require('@/lib/persistence/container') as typeof import('@/lib/persistence/container');
-      const memRepo = getSharedMemoryContainer().listingRepository;
-      listing = isUuid
-        ? await memRepo.findById(raw as ListingId)
-        : await memRepo.findBySlug(raw);
+      const byNumberPromise = container.listingRepository.findMany(
+        { query: raw, status: 'published', includeDeleted: false },
+        { page: 1, limit: 1 },
+      );
+      const byNumber = await withTimeout(byNumberPromise, 2000, { data: [], total: 0 });
+      listing = byNumber.data[0] ?? null;
+      if (listing) {
+        return { listing, activeContainer: container };
+      }
     } catch {
       // fallback
     }
   }
 
-  return listing;
+  // 3. Fallback to memory container
+  try {
+    const memContainer = getSharedMemoryContainer();
+    const memRepo = memContainer.listingRepository;
+    listing = isUuid
+      ? await memRepo.findById(raw as ListingId)
+      : await memRepo.findBySlug(raw);
+    if (listing) {
+      return { listing, activeContainer: memContainer };
+    }
+  } catch {
+    // fallback
+  }
+
+  return { listing: null, activeContainer: container };
 }
 
 /**
@@ -80,29 +124,50 @@ async function resolveListingRow(
  */
 export const loadListingPagePayload = cache(
   async (idOrSlug: string): Promise<ListingPagePayload | null> => {
+    const raw = idOrSlug.trim();
+    if (!raw) return null;
+
+    // Fast-path: Check built-in mock listing registry
+    const mockDetail = getListingById(raw);
+    if (mockDetail) {
+      return { kind: 'detail', listing: mockDetail };
+    }
+
     recordCacheMiss();
     return profileSpan('loadListingPagePayload', async () => {
       try {
         const supabase = createClient();
         const container = getServerContainer(supabase);
-        const listing = await resolveListingRow(idOrSlug, container);
-        if (!listing || listing.deletedAt) return null;
 
+        // Check auth cookies
         let viewerUserId: string | null = null;
+        let hasAuthCookie = false;
         try {
           const cookieStore = cookies();
-          const hasAuthCookie = cookieStore
+          hasAuthCookie = cookieStore
             .getAll()
             .some((c) => c.name.includes('auth-token') || c.name.startsWith('sb-'));
           if (hasAuthCookie) {
             const {
               data: { user: authUser },
-            } = await supabase.auth.getUser();
+            } = await withTimeout(supabase.auth.getUser(), 2000, { data: { user: null }, error: null });
             viewerUserId = authUser?.id ?? null;
           }
         } catch {
           viewerUserId = null;
         }
+
+        // Check guest cache if user is not authenticated
+        const cacheKey = raw.toLowerCase();
+        if (!viewerUserId) {
+          const cached = guestPayloadCache.get(cacheKey);
+          if (cached && Date.now() - cached.cachedAt < PAYLOAD_CACHE_TTL_MS) {
+            return cached.payload;
+          }
+        }
+
+        const { listing, activeContainer } = await resolveListingRow(raw, container);
+        if (!listing || listing.deletedAt) return null;
 
         let viewerIsAdmin = false;
         let hasAcceptedContactRequest = false;
@@ -112,12 +177,20 @@ export const loadListingPagePayload = cache(
           const isOwner = Boolean(listing.ownerId && viewerUserId === String(listing.ownerId));
           if (!isOwner) {
             const [accountProfile, mine] = await Promise.all([
-              container.accountService
-                .getProfile(viewerUserId as UserId)
-                .catch(() => null),
-              container.contactRequestService
-                .getMineForListing(listing.id, viewerUserId as UserId)
-                .catch(() => null),
+              withTimeout(
+                activeContainer.accountService
+                  .getProfile(viewerUserId as UserId)
+                  .catch(() => null),
+                2000,
+                null,
+              ),
+              withTimeout(
+                activeContainer.contactRequestService
+                  .getMineForListing(listing.id, viewerUserId as UserId)
+                  .catch(() => null),
+                2000,
+                null,
+              ),
             ]);
             viewerIsAdmin = isAdmin(accountProfile?.role);
             hasAcceptedContactRequest = mine?.effectiveStatus === 'accepted';
@@ -152,20 +225,20 @@ export const loadListingPagePayload = cache(
         const loadCareerDisplayName = listing.moduleKey === 'candidates';
 
         const [tags, images, profile, company, privilegedDisplayName] = await Promise.all([
-          container.tagRepository.findByListingId(listing.id).catch(() => []),
-          container.listingImageRepository.findByListingId(listing.id).catch(() => []),
+          withTimeout(activeContainer.tagRepository.findByListingId(listing.id).catch(() => []), 2000, []),
+          withTimeout(activeContainer.listingImageRepository.findByListingId(listing.id).catch(() => []), 2000, []),
           loadIdentity
-            ? container.profileService.getByUserId(listing.ownerId).catch(() => null)
+            ? withTimeout(activeContainer.profileService.getByUserId(listing.ownerId).catch(() => null), 2000, null)
             : Promise.resolve(null),
           loadIdentity && listing.companyId
-            ? container.companyService.getById(listing.companyId).catch(() => null)
+            ? withTimeout(activeContainer.companyService.getById(listing.companyId).catch(() => null), 2000, null)
             : Promise.resolve(null),
           loadCareerDisplayName
             ? loadCareerOwnerDisplayName(listing.ownerId).catch(() => null)
             : Promise.resolve(null),
         ]);
 
-        return {
+        const resultPayload: ListingPagePayload = {
           kind: 'detail',
           listing: aggregateToListingDetail(
             {
@@ -187,6 +260,12 @@ export const loadListingPagePayload = cache(
             },
           ),
         };
+
+        if (!viewerUserId) {
+          guestPayloadCache.set(cacheKey, { payload: resultPayload, cachedAt: Date.now() });
+        }
+
+        return resultPayload;
       } catch (error: unknown) {
         const err = error as { message?: string; details?: string; hint?: string; code?: string };
         console.error('MESSAGE:', err?.message);

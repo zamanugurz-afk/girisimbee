@@ -35,7 +35,7 @@ export interface CareerProfileCompletion {
 }
 
 export interface CareerProfileFormValues {
-  // Primary role & sector
+  // Primary role ve sector
   role: string;
   desiredRole?: string;
   roles?: string[];

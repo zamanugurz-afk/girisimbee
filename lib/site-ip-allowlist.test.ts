@@ -1,44 +1,36 @@
-import { describe, expect, it } from 'vitest';
-import { ipMatchesAllowlistEntry, isIpGatePublicPath, normalizeIp } from '@/lib/site-ip-allowlist';
-import { isMaintenanceBypassPath } from '@/lib/site-mode';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import type { NextRequest } from 'next/server';
+import { isClientIpAllowlisted, ipMatchesAllowlistEntry } from './site-ip-allowlist';
 
-describe('site IP preview gate', () => {
-  it('matches this machine IPv4 and rotating IPv6 /64', () => {
-    expect(ipMatchesAllowlistEntry('159.146.69.219', '159.146.69.219')).toBe(true);
-    expect(ipMatchesAllowlistEntry('95.2.45.51', '95.2.45.51')).toBe(true);
-    expect(ipMatchesAllowlistEntry('95.2.45.51', '95.2.0.0/16')).toBe(true);
-    expect(ipMatchesAllowlistEntry('95.2.99.100', '95.2.0.0/16')).toBe(true);
-    expect(ipMatchesAllowlistEntry('95.3.1.1', '95.2.0.0/16')).toBe(false);
-    expect(ipMatchesAllowlistEntry('10.22.51.74', '10.0.0.0/8')).toBe(true);
-    expect(
-      ipMatchesAllowlistEntry(
-        '2a02:ff0:3d10:ddae:adcd:8276:398:8e2e',
-        '2a02:ff0:3d10:ddae::/64',
-      ),
-    ).toBe(true);
-    expect(
-      ipMatchesAllowlistEntry(
-        '2a02:ff0:3d10:ddae:1986:abe4:532:6be8',
-        '2a02:ff0:3d10:ddae::/64',
-      ),
-    ).toBe(true);
-    expect(
-      ipMatchesAllowlistEntry('2a02:ff0:3d10:ffff::1', '2a02:ff0:3d10:ddae::/64'),
-    ).toBe(false);
+function mockRequestWithIp(ip: string): NextRequest {
+  return {
+    headers: new Headers({ 'x-forwarded-for': ip }),
+  } as unknown as NextRequest;
+}
+
+describe('site-ip-allowlist', () => {
+  const prevVercel = process.env.VERCEL;
+
+  beforeEach(() => {
+    process.env.VERCEL = '1';
   });
 
-  it('normalizes IPv4-mapped IPv6', () => {
-    expect(normalizeIp('::ffff:159.146.69.219')).toBe('159.146.69.219');
+  afterEach(() => {
+    process.env.VERCEL = prevVercel;
   });
 
-  it('does not expose product routes while the public gate is on', () => {
-    expect(isIpGatePublicPath('/')).toBe(false);
-    expect(isIpGatePublicPath('/ilan/olustur')).toBe(false);
-    expect(isIpGatePublicPath('/giris')).toBe(false);
-    expect(isIpGatePublicPath('/api/listings')).toBe(false);
-    expect(isIpGatePublicPath('/dashboard')).toBe(false);
-    expect(isIpGatePublicPath('/bakim')).toBe(true);
-    expect(isMaintenanceBypassPath('/ilan/foo')).toBe(false);
-    expect(isMaintenanceBypassPath('/api/health')).toBe(false);
+  it('allows authorized test user IP 5.176.95.43 and its /24 mobile range', () => {
+    expect(isClientIpAllowlisted(mockRequestWithIp('5.176.95.43'))).toBe(true);
+    expect(isClientIpAllowlisted(mockRequestWithIp('5.176.95.120'))).toBe(true);
+    expect(ipMatchesAllowlistEntry('5.176.95.43', '5.176.95.43')).toBe(true);
+  });
+
+  it('allows owner IP 81.215.239.228', () => {
+    expect(isClientIpAllowlisted(mockRequestWithIp('81.215.239.228'))).toBe(true);
+  });
+
+  it('blocks unauthorized public internet IPs', () => {
+    expect(isClientIpAllowlisted(mockRequestWithIp('203.0.113.55'))).toBe(false);
+    expect(isClientIpAllowlisted(mockRequestWithIp('198.51.100.12'))).toBe(false);
   });
 });

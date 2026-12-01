@@ -11,14 +11,14 @@
 
 // Comprehensive, high-resolution, uncompressed curated photography catalog
 const IMAGE_CATALOG = {
-  // --- TECH, SAAS & AI ---
+  // --- TECH, SAAS ve AI ---
   b2b_saas: [
     'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80', // Analytics Dashboard UI
     'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80', // Financial Software Matrix
     'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=800&q=80', // Data Metrics Graph
   ],
   ai_ml_llm: [
-    'https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=800&q=80', // AI Neural Interface
+    'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80', // AI Neural Interface
     'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80', // Abstract AI Visualization
     'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80', // Code Algorithm Screen
   ],
@@ -42,7 +42,7 @@ const IMAGE_CATALOG = {
     'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80', // Web Layout Moodboard
   ],
 
-  // --- FINTECH, BANKING & SECURITY ---
+  // --- FINTECH, BANKING ve SECURITY ---
   fintech_payments: [
     'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=800&q=80', // POS Card Payment
     'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80', // Digital Banking App
@@ -53,9 +53,9 @@ const IMAGE_CATALOG = {
     'https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=800&q=80', // Code Security Stream
   ],
 
-  // --- GREEN ENERGY, IOT & INDUSTRY ---
+  // --- GREEN ENERGY, IOT ve INDUSTRY ---
   solar_cleantech: [
-    'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=800&q=80', // Solar Panels Landscape
+    'https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=800&q=80', // Solar Panels Landscape
     'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=800&q=80', // Green Wind Turbines
     'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=800&q=80', // Sustainable Energy Field
   ],
@@ -64,21 +64,21 @@ const IMAGE_CATALOG = {
     'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80', // Precision Robotics Workshop
   ],
 
-  // --- LOGISTICS, CARGO & SUPPLY CHAIN ---
+  // --- LOGISTICS, CARGO ve SUPPLY CHAIN ---
   logistics_cargo: [
     'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80', // Modern Logistics Warehouse
     'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=80', // Transportation Hub
     'https://images.unsplash.com/photo-1616401784845-180882ba9ba8?auto=format&fit=crop&w=800&q=80', // Cargo Delivery Fleet
   ],
 
-  // --- HEALTHCARE & MEDTECH ---
+  // --- HEALTHCARE ve MEDTECH ---
   medical_healthtech: [
     'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80', // Medical Technology Lab
     'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80', // Clinical Research
     'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80', // Modern Healthcare Diagnostic
   ],
 
-  // --- LEGAL & CONSULTING ---
+  // --- LEGAL ve CONSULTING ---
   legal_corporate: [
     'https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=800&q=80', // Modern Legal Office & Contract
     'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80', // Corporate Glass Tower
@@ -89,7 +89,7 @@ const IMAGE_CATALOG = {
     'https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=800&q=80', // Tax Advisory Spreadsheets
   ],
 
-  // --- MARKETING, SALES & MEDIA ---
+  // --- MARKETING, SALES ve MEDIA ---
   growth_marketing: [
     'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80', // Growth Analytics Funnel
     'https://images.unsplash.com/photo-1533750516457-a7f992034fec?auto=format&fit=crop&w=800&q=80', // Marketing Strategy Board
@@ -103,7 +103,7 @@ const IMAGE_CATALOG = {
     'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80', // Strategic Handshake
   ],
 
-  // --- E-COMMERCE & BEAUTY ---
+  // --- E-COMMERCE ve BEAUTY ---
   ecommerce_cosmetics: [
     'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80', // Luxury Cosmetics Display
     'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80', // Organic Skincare Bottles
@@ -113,7 +113,7 @@ const IMAGE_CATALOG = {
     'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80', // Wellness Treatment Lounge
   ],
 
-  // --- FOOD & CAFE FRANCHISE ---
+  // --- FOOD ve CAFE FRANCHISE ---
   artisan_cafe: [
     'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80', // Specialty Espresso Cafe
     'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80', // Artisan Coffee Roaster
@@ -124,25 +124,25 @@ const IMAGE_CATALOG = {
     'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80', // Restaurant Ambience
   ],
 
-  // --- FITNESS & SPORTS ---
+  // --- FITNESS ve SPORTS ---
   fitness_ems: [
     'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80', // Modern Fitness Gym
     'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80', // Athletic Training
   ],
 
-  // --- AUTOMOTIVE & EXPERTISE ---
+  // --- AUTOMOTIVE ve EXPERTISE ---
   automotive_expert: [
-    'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=800&q=80', // Auto Diagnostics Workshop
+    'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=80', // Auto Diagnostics Workshop
     'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=800&q=80', // Car Inspection Bay
   ],
 
-  // --- EDUCATION & KINDERGARTEN ---
+  // --- EDUCATION ve KINDERGARTEN ---
   education_kindergarten: [
     'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80', // Modern School / Kindergarten
     'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80', // Creative Classroom Workshop
   ],
 
-  // --- VENTURE CAPITAL & ANGEL INVESTING ---
+  // --- VENTURE CAPITAL ve ANGEL INVESTING ---
   venture_capital: [
     'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80', // Startup Pitch Room
     'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=800&q=80', // Venture Investment Growth

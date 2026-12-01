@@ -18,7 +18,7 @@ import { extractFranchiseOpportunityProfile } from '@/features/franchise-matchin
 import type { Listing } from '@/features/listings/types/listing.entity.types';
 import { ids } from '@/lib/domain/ids';
 
-describe('GİRİŞİMBEE — Franchise Architecture, Conditional Taxonomy & Legal Compliance Tests', () => {
+describe('GİRİŞİMBEE — Franchise Architecture, Conditional Taxonomy ve Legal Compliance Tests', () => {
   // TEST 1: Konsept seçilmediğinde boş döner
   it('TEST 1: Returns null or empty when no franchise model is selected', () => {
     expect(getPrimarySectorForFranchiseModel('')).toBeNull();
@@ -28,7 +28,7 @@ describe('GİRİŞİMBEE — Franchise Architecture, Conditional Taxonomy & Lega
 
   // TEST 2: Kafe / Kahve seçildiğinde Gıda / Restoran önerilir
   it('TEST 2: Selecting Coffee / Cafe concept automatically yields Gıda / Restoran primary sector', () => {
-    const primary = getPrimarySectorForFranchiseModel('Kafe & Kahve Zinciri');
+    const primary = getPrimarySectorForFranchiseModel('Kafe ve Kahve Zinciri');
     expect(primary).toBe('Gıda / Restoran');
 
     const aliasPrimary = getPrimarySectorForFranchiseModel('kafe');
@@ -37,7 +37,7 @@ describe('GİRİŞİMBEE — Franchise Architecture, Conditional Taxonomy & Lega
 
   // TEST 3: Oto Ekspertiz seçildiğinde Oto servis / Yetkili servis önerilir
   it('TEST 3: Selecting Auto Inspection / Service yields Oto servis / Yetkili servis primary sector', () => {
-    const primary = getPrimarySectorForFranchiseModel('Oto Ekspertiz / Servis & Yıkama');
+    const primary = getPrimarySectorForFranchiseModel('Oto Ekspertiz / Servis ve Yıkama');
     expect(primary).toBe('Oto servis / Yetkili servis');
 
     const aliasPrimary = getPrimarySectorForFranchiseModel('ekspertiz');
@@ -46,15 +46,15 @@ describe('GİRİŞİMBEE — Franchise Architecture, Conditional Taxonomy & Lega
 
   // TEST 4: Güzellik / Kuaför seçildiğinde Güzellik / Kişisel bakım önerilir
   it('TEST 4: Selecting Beauty / Hair Salon yields Güzellik / Kişisel bakım', () => {
-    const primary = getPrimarySectorForFranchiseModel('Güzellik / Kuaför & Estetik Merkezi');
+    const primary = getPrimarySectorForFranchiseModel('Güzellik / Kuaför ve Estetik Merkezi');
     expect(primary).toBe('Güzellik / Kişisel bakım');
   });
 
   // TEST 5: Çoklu konsept seçiminde deduplicated sektör listesi üretilir
   it('TEST 5: Selecting multiple franchise models yields deduplicated sector union', () => {
     const sectors = getSectorsForFranchiseModels([
-      'Kafe & Kahve Zinciri',
-      'Fast Food / Burger & Döner',
+      'Kafe ve Kahve Zinciri',
+      'Fast Food / Burger ve Döner',
     ]);
     expect(sectors).toContain('Gıda / Restoran');
     expect(sectors).toContain('Perakende / Mağaza');
@@ -66,7 +66,7 @@ describe('GİRİŞİMBEE — Franchise Architecture, Conditional Taxonomy & Lega
   // TEST 6: Konsept kaldırıldığında desteklenmeyen sektörler temizlenir
   it('TEST 6: Deselecting franchise model prunes unsupported sectors correctly', () => {
     const beforeSectors = ['Gıda / Restoran', 'Oto servis / Yetkili servis'];
-    const afterModels = ['Kafe & Kahve Zinciri'];
+    const afterModels = ['Kafe ve Kahve Zinciri'];
     const { prunedSectors, removedSectors } = pruneUnsupportedFranchiseSectors(
       beforeSectors,
       afterModels,
@@ -127,7 +127,7 @@ describe('GİRİŞİMBEE — Franchise Architecture, Conditional Taxonomy & Lega
       customFields: {
         companyName: 'Artisan Coffee Co.',
         establishmentYear: 2018,
-        franchiseModel: 'Kafe & Kahve Zinciri',
+        franchiseModel: 'Kafe ve Kahve Zinciri',
         sector: 'Gıda / Restoran',
         totalInvestment: 2500000,
         franchiseFee: 250000,
@@ -155,7 +155,7 @@ describe('GİRİŞİMBEE — Franchise Architecture, Conditional Taxonomy & Lega
 
     const details = extractFranchiseListingDetails(mockListing);
     expect(details.companyName).toBe('Artisan Coffee Co.');
-    expect(details.franchiseModel).toBe('Kafe & Kahve Zinciri');
+    expect(details.franchiseModel).toBe('Kafe ve Kahve Zinciri');
     expect(details.trademarkStatus).toBe('Tescilli (TürkPatent)');
     expect(details.contractProvided).toBe('Hazır ve İmzaya Uygun');
     expect(details.exclusiveTerritory).toBe(true);
@@ -164,7 +164,7 @@ describe('GİRİŞİMBEE — Franchise Architecture, Conditional Taxonomy & Lega
 
     const profile = extractFranchiseOpportunityProfile(mockListing);
     expect(profile.companyName).toBe('Artisan Coffee Co.');
-    expect(profile.franchiseModel).toBe('Kafe & Kahve Zinciri');
+    expect(profile.franchiseModel).toBe('Kafe ve Kahve Zinciri');
     expect(profile.sector).toBe('Gıda / Restoran');
     expect(profile.trademarkStatus).toBe('Tescilli (TürkPatent)');
     expect(profile.contractProvided).toBe('Hazır ve İmzaya Uygun');

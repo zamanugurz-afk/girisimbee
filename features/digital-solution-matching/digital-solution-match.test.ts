@@ -39,7 +39,7 @@ const BASE_CONSUMER: DigitalSolutionConsumerProfile = {
   industry: 'Fintech',
   companySize: '11-50',
   targetAudienceHints: ['KOBİ', 'Startup'],
-  neededCapabilities: ['Yapay Zeka Asistanı', 'İş Akışı Otomasyonu', 'Entegrasyon & API'],
+  neededCapabilities: ['Yapay Zeka Asistanı', 'İş Akışı Otomasyonu', 'Entegrasyon ve API'],
   preferredSolutionTypes: ['SaaS ürünü', 'Yapay zeka asistanı / ajan'],
   preferredDeliveryModels: ['Abonelik (SaaS)'],
   priceBudget: '5.000 - 25.000 TL',
@@ -57,7 +57,7 @@ const BASE_SOLUTION: DigitalSolutionProfile = {
   targetAudience: 'KOBİ',
   priceRange: '5.000 - 25.000 TL',
   demoUrl: 'https://demo.finbot.ai',
-  capabilities: ['Yapay Zeka Asistanı', 'İş Akışı Otomasyonu', 'Entegrasyon & API'],
+  capabilities: ['Yapay Zeka Asistanı', 'İş Akışı Otomasyonu', 'Entegrasyon ve API'],
   supportedLanguages: ['Türkçe', 'İngilizce'],
   industry: 'Fintech',
   city: 'İstanbul',
@@ -65,7 +65,7 @@ const BASE_SOLUTION: DigitalSolutionProfile = {
   publishedAt: '2026-08-01T10:00:00Z',
 };
 
-describe('Digital & AI Solution Matching Engine', () => {
+describe('Digital ve AI Solution Matching Engine', () => {
   it('weights sum exactly to 100%', () => {
     const sum = Object.values(DIGITAL_SOLUTION_MATCH_WEIGHTS).reduce((a, b) => a + b, 0);
     expect(sum).toBe(100);

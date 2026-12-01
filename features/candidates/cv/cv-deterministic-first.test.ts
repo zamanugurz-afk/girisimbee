@@ -141,7 +141,7 @@ EĞİTİM
 Marmara Üniversitesi - Sermaye Piyasası ve Borsa (Yüksek Lisans) - 2022
 Anadolu Üniversitesi - Kamu Yönetimi (Lisans) - 2015
 
-YETKİNLİKLER & ARAÇLAR
+YETKİNLİKLER ve ARAÇLAR
 Satış Yönetimi, Operasyon Yönetimi, Ekip Yönetimi, CRM, MS Excel
 
 DİLLER

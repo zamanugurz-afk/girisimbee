@@ -12,7 +12,7 @@ import {
 } from '@/features/listings/config/listing-field-options';
 import { UGUR_ZAMAN_CV_TEXT } from './cv-real-world-ugur-zaman.test';
 
-describe('CV Import 10-Format Acceptance & Atomic Form Hydration Matrix', () => {
+describe('CV Import 10-Format Acceptance ve Atomic Form Hydration Matrix', () => {
   // Format 1: Name on top line, followed by contact info
   it('Format 1: extracts name on top line followed by phone/email', () => {
     const text = `UĞUR ZAMAN\n0530 000 00 00\nzamanugurz@gmail.com\nİstanbul, Türkiye`;
@@ -25,7 +25,7 @@ describe('CV Import 10-Format Acceptance & Atomic Form Hydration Matrix', () => 
     expect(extractCandidateName(text)).toBe('Uğur Zaman');
   });
 
-  // Format 3: Name followed by job title & location
+  // Format 3: Name followed by job title ve location
   it('Format 3: extracts name when followed by job title and location', () => {
     const text = `BURAK BATI ÖZDEMİR\nSatış Yöneticisi\nİstanbul / Kadıköy`;
     expect(extractCandidateName(text)).toBe('Burak Batı Özdemir');
@@ -86,18 +86,18 @@ describe('CV Import 10-Format Acceptance & Atomic Form Hydration Matrix', () => 
     // 4. Experience Level
     expect(EXPERIENCE_LEVELS).toContain(nextCustomFields.experienceLevel);
 
-    // 5. City & District
+    // 5. City ve District
     expect(nextCustomFields.residenceCity).toBe('İstanbul');
     expect(nextCustomFields.residenceDistrict).toBe('Maltepe');
     expect(nextCoreFields.city).toBe('İstanbul');
 
-    // 6. Experiences & Education History
+    // 6. Experiences ve Education History
     expect(Array.isArray(nextCustomFields.experiences)).toBe(true);
     expect((nextCustomFields.experiences as any[]).length).toBe(6);
     expect(Array.isArray(nextCustomFields.educationHistory)).toBe(true);
     expect((nextCustomFields.educationHistory as any[]).length).toBe(2);
 
-    // 7. Skills & Summary
+    // 7. Skills ve Summary
     expect(nextCustomFields.professionalSkills).toContain('Satış');
     expect(nextCoreFields.longDescription).toContain('19 yıl');
 

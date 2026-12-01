@@ -12,7 +12,7 @@ import { valuesFromCareerSource } from '@/features/career-profile/completion';
 import { toSafeCareerPreviewInput } from '@/features/career-profile/preview';
 import type { CareerProfileFormValues } from '@/features/career-profile/types';
 
-describe('CV to Profile Data Mapping Trace & Regression Test', () => {
+describe('CV to Profile Data Mapping Trace ve Regression Test', () => {
   const cvPath = 'c:/Users/ugurz/Downloads/CV - UĞUR ZAMAN (4).pdf';
 
   it('verifies 100% data preservation across the entire pipeline without data loss', async () => {
@@ -125,7 +125,7 @@ describe('CV to Profile Data Mapping Trace & Regression Test', () => {
     });
 
     // ==========================================
-    // STAGE 1: Text Extraction & Signals
+    // STAGE 1: Text Extraction ve Signals
     // ==========================================
     const extracted = await extractCvText(buf, 'CV - UĞUR ZAMAN (4).pdf', 'application/pdf');
     expect(extracted.text.length).toBeGreaterThan(200);

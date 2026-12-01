@@ -31,6 +31,7 @@ export const ACCOUNT_FAVORITE_CONTENT_KIND_LABELS: Record<AccountFavoriteContent
   girisimler: 'Girişim ilanları',
   sirketler: 'İş / franchise',
   yatirimcilar: 'Yatırımcı ilanları',
+  pasif: 'Pasif İlanlar',
 };
 
 /** Map listing category buckets → Favorilerim content tabs. */

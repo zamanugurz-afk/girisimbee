@@ -4,7 +4,7 @@ import { ids } from '@/lib/domain/ids';
 import { sendAdInquiryConfirmation } from '@/lib/email/send';
 import { CATEGORY_IDS, LISTING_TYPE_IDS } from '@/features/listings/config/listing-type-config';
 
-describe('Admin Paneli & Yeni Yapı Entegrasyon Testleri', () => {
+describe('Admin Paneli ve Yeni Yapı Entegrasyon Testleri', () => {
   let container: ReturnType<typeof getSharedMemoryContainer>;
   const TEST_USER = ids.user('u0000001-0001-4000-8000-000000000001');
 
@@ -12,7 +12,7 @@ describe('Admin Paneli & Yeni Yapı Entegrasyon Testleri', () => {
     container = getSharedMemoryContainer();
   });
 
-  describe('1. İlan Yönetimi & Süper İlan / Vitrin Kontrolleri', () => {
+  describe('1. İlan Yönetimi ve Süper İlan / Vitrin Kontrolleri', () => {
     it('İlanların listelenmesi, onaylanması, Süper İlan ve Vitrin yapılması başarıyla çalışır', async () => {
       const { listingRepository, adminService } = container;
 
@@ -55,7 +55,7 @@ describe('Admin Paneli & Yeni Yapı Entegrasyon Testleri', () => {
     });
   });
 
-  describe('2. Şirketler & Doğrulama Yönetimi', () => {
+  describe('2. Şirketler ve Doğrulama Yönetimi', () => {
     it('Şirket kaydı, admin listelemesi ve doğrulama rozeti toggle işlemi sorunsuz çalışır', async () => {
       const { companyRepository } = container;
 
@@ -64,7 +64,7 @@ describe('Admin Paneli & Yeni Yapı Entegrasyon Testleri', () => {
         name: 'Nexus Teknoloji A.Ş.',
         slug: 'nexus-teknoloji',
         city: 'İstanbul',
-        industry: 'Yazılım & AI',
+        industry: 'Yazılım ve AI',
         isVerified: false,
         status: 'active',
       });
@@ -134,7 +134,7 @@ describe('Admin Paneli & Yeni Yapı Entegrasyon Testleri', () => {
     });
   });
 
-  describe('4. İletişim Talepleri & Güvenlik Denetimi', () => {
+  describe('4. İletişim Talepleri ve Güvenlik Denetimi', () => {
     it('İletişim talepleri ve izin kayıtları admin tarafından denetlenebilir', async () => {
       const { contactRequestRepository, listingRepository } = container;
 

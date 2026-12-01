@@ -27,7 +27,7 @@ import {
   isDigitalAiSafePublicHref,
 } from '@/features/listings/presentation/digital-ai-copy';
 
-describe('Dijital & AI Çözümleri presentation', () => {
+describe('Dijital ve AI Çözümleri presentation', () => {
   it('keeps Çözümler on /dijital-ai and separate from MARKET', () => {
     expect(NAV_LINKS.find((link) => link.label === 'Fırsat ve Çözümler')?.href).toBe('/market');
     expect(getFooterLinks()['Fırsat ve Çözümler']?.map((link) => [link.label, link.href])).toContainEqual(
@@ -36,15 +36,15 @@ describe('Dijital & AI Çözümleri presentation', () => {
     expect(DIGITAL_AI_HOME_CTA_HREF).toBe('/dijital-ai');
     expect(DIGITAL_AI_HOME_CTA_LABEL).toBe('Tüm çözümleri gör');
     expect(DIGITAL_AI_HOME_SECTION_TITLE).toBe('Çözümler');
-    expect(DIGITAL_AI_BRAND_NAME).toBe('Dijital & AI Çözümleri');
-    expect(DIGITAL_AI_BRAND_NAME).toContain('&');
-    expect(DIGITAL_AI_BRAND_NAME).not.toBe('Dijital ve AI Çözümleri');
+    expect(DIGITAL_AI_BRAND_NAME).toBe('Dijital ve AI Çözümleri');
+    expect(DIGITAL_AI_BRAND_NAME).toContain('ve');
+    expect(DIGITAL_AI_BRAND_NAME).not.toContain('&');
     expect(isDigitalAiSafePublicHref('/dijital-ai')).toBe(true);
     expect(isDigitalAiSafePublicHref('/market')).toBe(false);
   });
 
   it('uses solution-focused browse copy and empty state', () => {
-    expect(DIGITAL_AI_BROWSE_TITLE).toBe('Dijital & AI Çözümleri');
+    expect(DIGITAL_AI_BROWSE_TITLE).toBe('Dijital ve AI Çözümleri');
     expect(DIGITAL_AI_BROWSE_DESCRIPTION).toContain('dijital ürünleri');
     expect(CATEGORY_PAGE_CONFIG['dijital-ai']?.seoTitle).toBe('Dijital ve AI Çözümleri | Girisimbee');
     expect(CATEGORY_PAGE_CONFIG['dijital-ai']?.seoDescription).not.toMatch(/doğrudan ara|WhatsApp|telefon/i);
@@ -57,7 +57,7 @@ describe('Dijital & AI Çözümleri presentation', () => {
     expect(CREATE_LISTING_PICKER_ORDER).toEqual([]);
     expect(CREATE_LISTING_ROOT_HIDDEN_CATEGORY_IDS).toContain(CATEGORY_IDS.dijitalAi);
     expect(CREATE_LISTING_VENTURE_CATEGORIES_COPY.categories.map((item) => item.label)).not.toContain(
-      'Dijital & AI Çözümleri',
+      'Dijital ve AI Çözümleri',
     );
     expect(HOME_CATEGORIES.some((item) => item.slug === 'dijital-ai')).toBe(false);
     expect(HOME_CATEGORIES.map((item) => item.label).join(' ')).not.toContain('Yatırım Arıyorum');
@@ -75,7 +75,7 @@ describe('Dijital & AI Çözümleri presentation', () => {
       contactPhone: '05551234567',
       contactEmail: 'gizli@example.com',
       customFields: {
-        solutionType: 'Otomasyon & RPA',
+        solutionType: 'Otomasyon ve RPA',
         targetAudience: 'KOBİ',
         priceRange: 'Proje bazlı',
       },
@@ -84,7 +84,7 @@ describe('Dijital & AI Çözümleri presentation', () => {
     const item = listingToContentItem(listing);
     expect(item.title).toBe(listing.title);
     expect(item.description).toContain('KOBİ operasyonlarını');
-    expect(display.detail).toContain('Otomasyon & RPA');
+    expect(display.detail).toContain('Otomasyon ve RPA');
     expect(JSON.stringify(item)).not.toMatch(/05551234567|gizli@example.com|customFields|ownerId/);
     expect(isDigitalAiSafePublicHref('/ilan/olustur')).toBe(false);
     expect(isDigitalAiSafePublicHref('/is')).toBe(false);

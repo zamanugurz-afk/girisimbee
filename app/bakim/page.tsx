@@ -31,7 +31,7 @@ export default function MaintenancePage() {
         </div>
 
         <p className="mb-4 inline-flex items-center rounded-full bg-emerald-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-emerald-700 border border-emerald-500/20">
-          Geliştirme & Yapım Aşamasında
+          Geliştirme ve Yapım Aşamasında
         </p>
 
         <h1 className="font-display text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">

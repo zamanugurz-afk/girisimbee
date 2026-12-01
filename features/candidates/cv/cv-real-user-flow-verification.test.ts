@@ -12,7 +12,7 @@ import { valuesFromCareerSource } from '@/features/career-profile/completion';
 import { toSafeCareerPreviewInput } from '@/features/career-profile/preview';
 import type { CareerProfileFormValues } from '@/features/career-profile/types';
 
-describe('Real User Flow End-to-End CV Extraction & Verification', () => {
+describe('Real User Flow End-to-End CV Extraction ve Verification', () => {
   const MOJIBAKE_DETECTION_REGEX = /Ã§|Ã‡|Ä±|Ä°|Ã¶|Ã–|ÅŸ|Åž|ÄŸ|Äž|Ã¼|Ãœ|SatÄ±ÅŸ|YÃ¶netim|Ã‡aÄŸrÄ±|MÃ¼ÅŸteri|Ä°letiÅŸim|Ã–zgeÃ§miÅŸ|\uFFFD/;
 
   const testCvsDir = 'c:/Users/ugurz/Downloads/test_cvs';

@@ -4,7 +4,7 @@ import { Sparkles, ArrowLeft, ShieldCheck, Compass, CheckCircle2 } from 'lucide-
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'İş Kurma Asistanı | Akıllı Kurulum, Demirbaş & Bütçe Robotu | Girişimbee',
+  title: 'İş Kurma Asistanı | Akıllı Kurulum, Demirbaş ve Bütçe Robotu | Girişimbee',
   description: 'Türkiye\'nin 81 ilinde ve tüm sektörlerde; dükkan kirası, zorunlu demirbaşlar, yasal asgari sermaye şartları, personel SGK bordrosu ve başabaş fizibilite bütçenizi saniyeler içinde simüle edin.',
   keywords: [
     'iş kurma asistanı',
@@ -58,7 +58,7 @@ export default function BusinessSetupAssistantPage() {
           <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 space-y-1.5 shadow-sm">
             <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-zinc-100">
               <CheckCircle2 className="w-4 h-4 text-blue-500" />
-              <span>2026 Mevzuat & Sermaye Şartı</span>
+              <span>2026 Mevzuat ve Sermaye Şartı</span>
             </div>
             <p className="text-[11px] text-muted-foreground leading-relaxed">
               SEDDK, TEB, TSE, Sağlık Bakanlığı ve Meslek Odalarının en güncel yasal kuruluş gereksinimleri yer alır.

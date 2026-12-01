@@ -38,7 +38,7 @@ export const INVESTOR_SECTOR_OPTIONS = [
   'İklim teknolojisi',
   'Tarım teknolojisi',
   'İnsan kaynakları teknolojisi',
-  'Medya & içerik',
+  'Medya ve içerik',
   'Diğer / Kendim gireceğim',
 ] as const;
 
@@ -679,11 +679,11 @@ export const LANGUAGE_OPTIONS = [
 
 /** Franchise sector / brand category options. */
 export const FRANCHISE_SECTOR_OPTIONS = [
-  'Gıda & İçecek',
+  'Gıda ve İçecek',
   'Perakende',
   'Hizmet',
   'Eğitim',
-  'Sağlık & Güzellik',
+  'Sağlık ve Güzellik',
   'Otomotiv',
   'Teknoloji',
   'Diğer',
@@ -738,7 +738,7 @@ export const FRANCHISE_STORE_SIZE_OPTIONS = [
 /** Business category options for franchise model. */
 export const FRANCHISE_BUSINESS_CATEGORY_OPTIONS = [
   'Fast food / Quick service',
-  'Cafe & Restoran',
+  'Cafe ve Restoran',
   'Perakende mağaza',
   'Hizmet noktası',
   'E-ticaret + fiziksel mağaza',
@@ -783,15 +783,15 @@ export const GENERAL_LISTING_PRICE_OPTIONS = [
 /** Dijital / AI çözüm türleri */
 export const DIGITAL_AI_SOLUTION_TYPE_OPTIONS = [
   'Yapay zeka asistanı / ajan',
-  'Chatbot & müşteri desteği',
+  'Chatbot ve müşteri desteği',
   'SaaS ürünü',
-  'Otomasyon & RPA',
-  'Veri analitiği & BI',
+  'Otomasyon ve RPA',
+  'Veri analitiği ve BI',
   'Bilgisayarlı görü',
   'NLP / metin işleme',
   'Özel yazılım geliştirme',
   'AI danışmanlık',
-  'Entegrasyon & API',
+  'Entegrasyon ve API',
   'Diğer',
 ] as const;
 
@@ -874,7 +874,7 @@ export function getSuggestedSectorForBusinessType(businessType: string): string 
 
 /** İşletme Devri — Faaliyet Durumu */
 export const BUSINESS_TRANSFER_STATUS_OPTIONS = [
-  'Aktif Faaliyette (Cirolu & Müşterili)',
+  'Aktif Faaliyette (Cirolu ve Müşterili)',
   'Faaliyeti Geçici Durduruldu',
   'Sezonluk Faaliyet Gösteren',
   'Yeni Açılmış / Hazır Kurulu Tesis',
@@ -882,14 +882,14 @@ export const BUSINESS_TRANSFER_STATUS_OPTIONS = [
 
 /** İşletme Devri — Devir Kapsamı */
 export const BUSINESS_TRANSFER_SCOPE_OPTIONS = [
-  'Demirbaşlar & Ekipmanlar',
-  'İşletme Ruhsatı & İzinler',
-  'Marka & Tabela Hakkı',
+  'Demirbaşlar ve Ekipmanlar',
+  'İşletme Ruhsatı ve İzinler',
+  'Marka ve Tabela Hakkı',
   'Mevcut Ürün Stoku',
-  'Web Sitesi & Sosyal Medya Hesapları',
-  'Tedarikçi & Distribütör Anlaşmaları',
-  'Ticari Sözleşmeler & Lisanslar',
-  'POS & Ödeme Altyapısı',
+  'Web Sitesi ve Sosyal Medya Hesapları',
+  'Tedarikçi ve Distribütör Anlaşmaları',
+  'Ticari Sözleşmeler ve Lisanslar',
+  'POS ve Ödeme Altyapısı',
 ] as const;
 
 /** İşletme Devri — Aylık Ortalama Ciro Seçenekleri */

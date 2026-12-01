@@ -233,7 +233,7 @@ export function AdminConsentProceduresView() {
 
   return (
     <AdminPageShell
-      title="İzin saklama & temin"
+      title="İzin saklama ve temin"
       description="Her iznin nerede saklandığını ve talep edildiğinde nasıl temin edileceğini buradan yönetin. Operasyon playbook’u — yasal metinler /yasal/* altında kalır."
     >
       <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-950 dark:text-amber-100">

@@ -288,7 +288,7 @@ export function getSampleListingValues(
         customFields: {
           companyName: 'Örnek Kahve Markası A.Ş.',
           establishmentYear: 2016,
-          sector: 'Gıda & İçecek',
+          sector: 'Gıda ve İçecek',
           branchCount: 12,
           totalInvestment: 2500000,
           entryFee: 150000,
@@ -301,7 +301,7 @@ export function getSampleListingValues(
           minSquareMeters: 80,
           availableCities: ['İstanbul', 'Ankara', 'İzmir'],
           storeSize: '50-100 m²',
-          businessCategory: 'Cafe & Restoran',
+          businessCategory: 'Cafe ve Restoran',
           minCapitalRequirement: 800000,
           mallAvailable: true,
           streetStoreAvailable: true,

@@ -533,7 +533,7 @@ export function isForbiddenNameCandidate(rawCandidate: string): boolean {
     return true;
   }
 
-  // 7. Corporate entities / institutional words & suffixes
+  // 7. Corporate entities / institutional words ve suffixes
   if (
     /\b(?:holding|sirketi|sirket|limited|anonim|a\.s|ltd|bankasi|banka|hastanesi|hastane|universitesi|universite|univ|üniv|fakultesi|fakulte|enstitusu|enstitu|mudurlugu|mudurluk|bakanligi|bakanlik|belediyesi|belediye|sanayi|ticaret|vakfi|vakif|dernegi|dernek|federasyonu|ortakligi|ortaklik|burosu|buro|ajansi|ajans|ofisi|ofis|merkezi|merkez|klinigi|klinik|laboratuvari|hizmetleri|hizmet|atolyesi|grubu|grup|group|solutions|consulting|associates|law\s*firm|danismanlik|musavirlik|avukatlik|lise|lisesi|kolej|koleji|akademi|akademisi|okul|okulu|myo|bolum|bolumu|program|programi|lisans|onlisans|doktora|teknik|teknoloji|teknolojileri|sistemleri)\b/i.test(
       norm,
@@ -864,7 +864,7 @@ export function extractCandidateNameBySlidingWindow(rawText: string | null | und
 }
 
 /**
- * Robust candidate full name extraction engine with Document Zoning & Multi-factor Scoring.
+ * Robust candidate full name extraction engine with Document Zoning ve Multi-factor Scoring.
  *
  * Guaranteed to NEVER return section headings (e.g. "Kişisel Bilgiler", "İletişim", "Eğitim"),
  * contact info, company names, or invalid non-name lines.

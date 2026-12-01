@@ -50,6 +50,24 @@ function resolveLocation(listing: Listing): string {
   return [...new Set(parts)].join(', ');
 }
 
+export function isListingPassive(listing: Listing): boolean {
+  return Boolean(
+    listing.deletedAt ||
+    listing.status === 'expired' ||
+    listing.status === 'paused' ||
+    listing.status === 'archived' ||
+    listing.status === 'rejected'
+  );
+}
+
+export function getListingPassiveStatusLabel(listing: Listing): string {
+  if (listing.deletedAt) return 'Yayından Kaldırıldı';
+  if (listing.status === 'expired') return 'Süresi Doldu';
+  if (listing.status === 'paused') return 'Duraklatıldı';
+  if (listing.status === 'published') return 'Yayında';
+  return 'Pasif';
+}
+
 export function mapFavoriteListingToAccountCard(
   favorite: FavoriteListing,
   listing: Listing,
@@ -57,14 +75,16 @@ export function mapFavoriteListingToAccountCard(
 ): AccountFavoriteCardData {
   const category = resolveCategory(listing);
   const display = resolveListingCardDisplay(listing);
+  const isPassive = isListingPassive(listing);
+  const statusLabel = getListingPassiveStatusLabel(listing);
 
   return {
     id: listing.id,
     listingTitle: listing.title,
     listingHref: resolveHref(listing),
     category,
-    categoryLabel: ACCOUNT_FAVORITE_CATEGORY_LABELS[category] || display.typeLabel,
-    contentKind: ACCOUNT_FAVORITE_CATEGORY_TO_CONTENT_KIND[category],
+    categoryLabel: isPassive ? 'Pasif İlan' : (ACCOUNT_FAVORITE_CATEGORY_LABELS[category] || display.typeLabel),
+    contentKind: isPassive ? 'pasif' : ACCOUNT_FAVORITE_CATEGORY_TO_CONTENT_KIND[category],
     coverImageUrl,
     location: resolveLocation(listing),
     publishedAt: listing.publishedAt ?? listing.createdAt,
@@ -72,5 +92,8 @@ export function mapFavoriteListingToAccountCard(
     viewCount: listing.viewCount,
     isShowcase: listing.isFeatured,
     isUrgentShowcase: listing.isUrgent,
+    isPassive,
+    statusLabel,
+    originalCategory: category,
   };
 }

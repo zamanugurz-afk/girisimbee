@@ -108,7 +108,7 @@ export const UNIVERSAL_PROF_SKILLS_MAP: Record<string, string> = {
 };
 
 /**
- * Unified Canonical Taxonomy & Ontology Graph
+ * Unified Canonical Taxonomy ve Ontology Graph
  * Single source of truth for Role, Sector, Skill, Language, and Certificate resolution.
  */
 export class CvUnifiedTaxonomy {
@@ -126,9 +126,8 @@ export class CvUnifiedTaxonomy {
       'senior software engineering manager': 'Yazılım Geliştirme Yöneticisi',
       'software engineering manager': 'Yazılım Geliştirme Yöneticisi',
       'engineering manager': 'Mühendislik Yöneticisi',
-      'mimar & santiye sefi': 'Şantiye Şefi',
       'mimar ve santiye sefi': 'Şantiye Şefi',
-      'santiye sefi & mimar': 'Şantiye Şefi',
+      'santiye sefi ve mimar': 'Şantiye Şefi',
       'cagri merkezi operasyon muduru': 'Operasyon Müdürü',
       'cagri merkezi takim lideri': 'Takım Lideri',
       'finansal guvence danismani': 'Sigorta Danışmanı',
@@ -136,7 +135,7 @@ export class CvUnifiedTaxonomy {
       'satis pazarlama uzman yardimcisi': 'Satış Uzmanı',
       'yatirim uzman yardimcisi': 'Yatırım Danışmanı',
       'bulut ve guvenlik mimari': 'DevOps Mühendisi',
-      'cloud infrastructure & security architect': 'DevOps Mühendisi',
+      'cloud infrastructure ve security architect': 'DevOps Mühendisi',
       'siber guvenlik uzmani': 'Siber Güvenlik Uzmanı',
       'kidemli siber guvenlik uzmani': 'Siber Güvenlik Uzmanı',
     };

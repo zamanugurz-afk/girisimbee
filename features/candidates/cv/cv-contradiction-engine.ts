@@ -1,6 +1,6 @@
 /**
  * GİRİŞİMBEE — CV EXTRACTION ENGINE 9.0
- * CONTRADICTION DETECTION & EVIDENCE RECONCILIATION ENGINE
+ * CONTRADICTION DETECTION ve EVIDENCE RECONCILIATION ENGINE
  * 
  * Inspects multi-source extraction signals to detect and classify cross-field
  * conflicts, chronological impossibilities, domain divergences, and duplicate
@@ -169,7 +169,7 @@ export class CvContradictionEngine {
       });
     }
 
-    // 5. IMPOSSIBLE OR INVERTED DATES & OVERLAPPING PERIODS
+    // 5. IMPOSSIBLE OR INVERTED DATES ve OVERLAPPING PERIODS
     const exps = rawPayload.experiences || [];
     for (let i = 0; i < exps.length; i++) {
       const exp = exps[i];

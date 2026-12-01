@@ -333,7 +333,7 @@ export function CareerMultiSelect({
         <div className={cn('space-y-2 rounded-xl border p-3.5 shadow-2xs', theme.manualBox)}>
           <div className={cn('flex items-center gap-1.5 text-xs font-semibold', theme.manualHeader)}>
             <span className={cn('flex h-2 w-2 rounded-full animate-pulse', theme.manualDot)} />
-            <span>Özel / Manuel Belirtme & Anlık Sistem Eşleştirme:</span>
+            <span>Özel / Manuel Belirtme ve Anlık Sistem Eşleştirme:</span>
           </div>
           <Textarea
             value={manualValue ?? ''}

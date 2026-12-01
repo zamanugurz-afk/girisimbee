@@ -13,8 +13,8 @@ import {
   isManualCareerOption,
 } from '@/features/candidates/taxonomy/career-taxonomy';
 
-describe('Career Manual Option Matching & Live Set Matcher (SEGEM & Global Sets)', () => {
-  describe('1. SEGEM Certificate Scenario (Root-Cause & Acceptance Tests)', () => {
+describe('Career Manual Option Matching ve Live Set Matcher (SEGEM ve Global Sets)', () => {
+  describe('1. SEGEM Certificate Scenario (Root-Cause ve Acceptance Tests)', () => {
     it('always includes SEGEM in the global certificates taxonomy', () => {
       const allCerts = getAllTaxonomyCertificates();
       expect(allCerts).toContain('SEGEM');
@@ -54,7 +54,7 @@ describe('Career Manual Option Matching & Live Set Matcher (SEGEM & Global Sets)
     });
   });
 
-  describe('2. Multi-Select & Duplicate Prevention Flow', () => {
+  describe('2. Multi-Select ve Duplicate Prevention Flow', () => {
     it('simulates user selecting SEGEM, then searching and adding PMP', () => {
       const allCerts = getAllTaxonomyCertificates();
       let selected: string[] = [MANUAL_OPTION]; // User checked "Diğer / Kendim gireceğim"
@@ -100,7 +100,7 @@ describe('Career Manual Option Matching & Live Set Matcher (SEGEM & Global Sets)
     });
   });
 
-  describe('4. "Bölge" Positions Autocomplete & Ranking', () => {
+  describe('4. "Bölge" Positions Autocomplete ve Ranking', () => {
     it('matches "bölge" to all regional manager positions in ranked order', () => {
       const allPositions = getAllTaxonomyPositions();
       const matches = searchTaxonomyCatalog('bölge', allPositions);

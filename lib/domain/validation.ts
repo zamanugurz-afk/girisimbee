@@ -21,6 +21,7 @@ export const slugSchema = z
 
 export const emailSchema = z
   .string()
+  .trim()
   .email('Geçerli bir e-posta adresi girin.')
   .max(255)
   .regex(EMAIL_REGEX);

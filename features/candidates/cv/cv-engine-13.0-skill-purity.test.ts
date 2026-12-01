@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { scoreCandidateSkill } from './cv-candidate-scorer';
 import type { CvZoneType } from './cv-document-zoning';
 
-describe('CV Extraction Engine 13.0 — Skill Evidence Purity & Forensic Classification Suite (300 Tests)', () => {
+describe('CV Extraction Engine 13.0 — Skill Evidence Purity ve Forensic Classification Suite (300 Tests)', () => {
   // Test Category 1: Explicit Valid Skills in SKILLS zone (Tests 1-50)
   const validExplicitSkills = [
     'React', 'Node.js', 'PostgreSQL', 'Docker', 'Kubernetes', 'AWS', 'Python',
@@ -86,7 +86,7 @@ describe('CV Extraction Engine 13.0 — Skill Evidence Purity & Forensic Classif
     });
   });
 
-  // Test Category 4: Disqualification of Cities & Location Words as Skills (Tests 151-200)
+  // Test Category 4: Disqualification of Cities ve Location Words as Skills (Tests 151-200)
   const forbiddenLocations = [
     'İstanbul', 'Ankara', 'İzmir', 'Bursa', 'Antalya', 'Adana', 'Konya',
     'Gaziantep', 'Şanlıurfa', 'Kocaeli', 'Mersin', 'Diyarbakır', 'Hatay',
@@ -135,7 +135,7 @@ describe('CV Extraction Engine 13.0 — Skill Evidence Purity & Forensic Classif
     });
   });
 
-  // Test Category 6: Disqualification of Verbal Nouns & Responsibility Sentences (Tests 231-270)
+  // Test Category 6: Disqualification of Verbal Nouns ve Responsibility Sentences (Tests 231-270)
   const forbiddenResponsibilities = [
     'Müşteri memnuniyet süreçlerinin takibinin yapılması',
     'Satış bütçesi ve fiili maliyet analizlerinin yürütülmesi',
@@ -193,7 +193,7 @@ describe('CV Extraction Engine 13.0 — Skill Evidence Purity & Forensic Classif
     });
   });
 
-  // Test Category 7: Disqualification of Generic Stop Words & Non-Skills (Tests 271-300)
+  // Test Category 7: Disqualification of Generic Stop Words ve Non-Skills (Tests 271-300)
   const forbiddenGenericWords = [
     'iş', 'çalışma', 'deneyim', 'bilgi', 'süreç', 'alan', 'konu', 'tarih',
     'yıl', 'ay', 'gün', 'seviye', 'orta', 'ileri', 'başlangıç', 'temel',

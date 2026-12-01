@@ -71,12 +71,12 @@ export interface SetupBreakEvenMetric {
 }
 
 export type BusinessCategoryGroup = 
-  | 'Finans & Hizmet' 
+  | 'Finans ve Hizmet' 
   | 'Yeme - İçme' 
-  | 'Kişisel Bakım & Sağlık' 
-  | 'Perakende & Zanaat'
-  | 'Perakende & Mağazacılık' 
-  | 'Otomotiv & Sanayi';
+  | 'Kişisel Bakım ve Sağlık' 
+  | 'Perakende ve Zanaat'
+  | 'Perakende ve Mağazacılık' 
+  | 'Otomotiv ve Sanayi';
 
 export interface BusinessTemplate {
   id: string;

@@ -12,6 +12,7 @@ import {
 } from '@/features/common/context/UnifiedCockpitContext';
 import { getRegulatoryBadgeText } from '@/features/common/config/market-version.config';
 import { cn } from '@/lib/utils';
+import { GC_PAGE_CONTAINER_CLASS } from './layout-scale.config';
 
 export type CockpitTab = 'radar' | 'assistant' | 'legal' | 'grants';
 
@@ -70,7 +71,7 @@ function UnifiedCockpitInner({ defaultTab = 'radar' }: HomeUnifiedCockpitSection
       {/* ========================================================================= */}
       {/* 1. ÜST SEGMENTED SEKME ÇUBUĞU (4'LÜ TAM GENİŞLİK YAN YANA DÜZEN)           */}
       {/* ========================================================================= */}
-      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-4 pb-2 space-y-2.5">
+      <div className={cn("mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4 pb-2 space-y-2.5", GC_PAGE_CONTAINER_CLASS)}>
         <div className="w-full p-1.5 rounded-2xl bg-slate-100/90 dark:bg-zinc-800/90 border border-slate-200/90 dark:border-zinc-700/80 shadow-xs backdrop-blur-md">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-1.5">
             {/* 1. Sekme: Lokasyon Radarı */}
@@ -176,7 +177,7 @@ function UnifiedCockpitInner({ defaultTab = 'radar' }: HomeUnifiedCockpitSection
               />
               <span className="flex items-center gap-1.5">
                 <span>🏛️</span>
-                <span>Hibe & Teşvik Radarı</span>
+                <span>Hibe ve Teşvik Radarı</span>
               </span>
               {activeTab === 'grants' && (
                 <span className="hidden xl:inline-block text-[10.5px] font-semibold text-teal-800 dark:text-teal-300 bg-teal-500/10 px-2 py-0.5 rounded-md">
@@ -212,7 +213,7 @@ function UnifiedCockpitInner({ defaultTab = 'radar' }: HomeUnifiedCockpitSection
       {/* ========================================================================= */}
       {/* 3. ALT BİLGİLENDİRME & AYLIK GÜNCELLEME ONAY SATIRI                      */}
       {/* ========================================================================= */}
-      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-3 pb-2">
+      <div className={cn("mx-auto w-full px-4 sm:px-6 lg:px-8 pt-3 pb-2", GC_PAGE_CONTAINER_CLASS)}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 px-2 text-[11.5px] text-muted-foreground font-medium">
           <div className="flex items-center gap-1.5 truncate">
             <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />

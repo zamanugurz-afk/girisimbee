@@ -30,7 +30,7 @@ class MemoryFranchiseListingStore {
   }
 }
 
-describe('Girişimbee Franchise Matching Stress & Acceptance Test Suite', () => {
+describe('Girişimbee Franchise Matching Stress ve Acceptance Test Suite', () => {
   const buyerUser = ids.user('test-usr-syn-franchise-buyer-1');
   const brandUser = ids.user('test-usr-syn-franchise-brand-1');
   const otherBrandUser = ids.user('test-usr-syn-franchise-brand-2');
@@ -82,7 +82,7 @@ describe('Girişimbee Franchise Matching Stress & Acceptance Test Suite', () => 
     },
   });
 
-  it('Scenario A & D: Budget Exact Match + Same City (Yüksek Eşleşme)', async () => {
+  it('Scenario A ve D: Budget Exact Match + Same City (Yüksek Eşleşme)', async () => {
     const store = new MemoryFranchiseListingStore([franchiseBrandA]);
     const service = new FranchiseMatchService(
       store,

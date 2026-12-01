@@ -26,11 +26,11 @@ export const CREATE_LISTING_INVESTMENT_HUB = {
   audience: 'Girişimciler / kurucular',
   benefits: [
     {
-      title: 'Hedef Yatırım & Hisse',
+      title: 'Hedef Yatırım ve Hisse',
       text: 'Aradığınız fon tutarını ve teklif ettiğiniz şirket payını belirleyin.',
     },
     {
-      title: 'Problem, Çözüm & Çekiş',
+      title: 'Problem, Çözüm ve Çekiş',
       text: 'Girişiminizin aşamasını, pazar kanıtlarını ve metriklerini sunun.',
     },
     {

@@ -9,7 +9,7 @@ import {
   resolveContactStatusLabel,
 } from '@/features/contact-requests/config/contact-cta-copy';
 
-describe('contact CTA copy & eligibility', () => {
+describe('contact CTA copy ve eligibility', () => {
   it('keeps career and partnership labels on the contact-request phrase', () => {
     expect(resolveContactCtaLabel('find-job')).toBe(CONTACT_CTA_DEFAULT_LABEL);
     expect(resolveContactCtaLabel('is-ariyorum')).toBe(CONTACT_CTA_DEFAULT_LABEL);

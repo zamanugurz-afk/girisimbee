@@ -103,7 +103,7 @@ export function FranchiseProfilePreview({
 
   const f = franchise || ({} as Partial<FranchiseCardData>);
 
-  const displayTitle = toDisplay(f.companyName, 'Franchise & Bayilik');
+  const displayTitle = toDisplay(f.companyName, 'Franchise ve Bayilik');
   const displaySector = toDisplay(f.sector, 'Genel Sektör');
   const displayLocation =
     [toDisplay(f.city), toDisplay(f.district)].filter(Boolean).join(' - ') || 'Türkiye Geneli';
@@ -199,7 +199,7 @@ export function FranchiseProfilePreview({
                 {toDisplay(f.franchiseModel, 'Anahtar Teslim Şube / Franchise')}
               </p>
               <p className="text-[11px] text-slate-500 dark:text-muted-foreground">
-                {f.branchCount ? `${toDisplay(f.branchCount)} Aktif Şube & Satış Noktası` : 'Büyüyen Şube Ağı'}
+                {f.branchCount ? `${toDisplay(f.branchCount)} Aktif Şube ve Satış Noktası` : 'Büyüyen Şube Ağı'}
               </p>
             </div>
           </div>
@@ -348,11 +348,11 @@ export function FranchiseProfilePreview({
                   <div className="p-4 sm:p-4.5 flex-1 min-w-0 flex flex-col justify-center space-y-2">
                     <div>
                       <h4 className="text-sm sm:text-[15px] font-bold text-slate-900 dark:text-foreground leading-snug">
-                        Lokasyon Analizi & Mimari Konsept
+                        Lokasyon Analizi ve Mimari Konsept
                       </h4>
                       <p className="text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
                         {f.minSquareMeters ? `Min. ${toDisplay(f.minSquareMeters)} m²` : 'Esnek Metrekare'} •{' '}
-                        {toDisplay(f.storeLocationType, 'Cadde & AVM Uygun')}
+                        {toDisplay(f.storeLocationType, 'Cadde ve AVM Uygun')}
                       </p>
                     </div>
                     <div className="space-y-1.5 pt-0.5 text-xs sm:text-[12.5px] text-slate-600 dark:text-slate-300">
@@ -379,7 +379,7 @@ export function FranchiseProfilePreview({
                   <div className="p-4 sm:p-4.5 flex-1 min-w-0 flex flex-col justify-center space-y-2">
                     <div>
                       <h4 className="text-sm sm:text-[15px] font-bold text-slate-900 dark:text-foreground leading-snug">
-                        Personel & Yönetici Akademi Eğitimi
+                        Personel ve Yönetici Akademi Eğitimi
                       </h4>
                       <p className="text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
                         Operasyonel Standartlar • Sürekli Denetim
@@ -409,10 +409,10 @@ export function FranchiseProfilePreview({
                   <div className="p-4 sm:p-4.5 flex-1 min-w-0 flex flex-col justify-center space-y-2">
                     <div>
                       <h4 className="text-sm sm:text-[15px] font-bold text-slate-900 dark:text-foreground leading-snug">
-                        Hammadde Tedariği & Ulusal Pazarlama
+                        Hammadde Tedariği ve Ulusal Pazarlama
                       </h4>
                       <p className="text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">
-                        {toDisplay(f.royaltyFee, 'Merkezi Lojistik & Reklam')}
+                        {toDisplay(f.royaltyFee, 'Merkezi Lojistik ve Reklam')}
                       </p>
                     </div>
                     <div className="space-y-1.5 pt-0.5 text-xs sm:text-[12.5px] text-slate-600 dark:text-slate-300">
@@ -485,7 +485,7 @@ export function FranchiseProfilePreview({
                 </div>
                 <div className="min-w-0">
                   <h5 className="text-xs sm:text-[13px] font-bold text-slate-900 dark:text-foreground truncate">
-                    Akademi & Eğitim
+                    Akademi ve Eğitim
                   </h5>
                   <p className="text-[11px] text-slate-500 dark:text-muted-foreground leading-tight mt-0.5">
                     Barista ve yöneticiler için sertifikalı eğitim

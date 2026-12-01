@@ -1,6 +1,6 @@
 /**
  * GİRİŞİMBEE — CV EXTRACTION ENGINE 10.0
- * 20-SCENARIO PRODUCTION BUFFER REPLAY & SERVICE INTEGRATION SUITE
+ * 20-SCENARIO PRODUCTION BUFFER REPLAY ve SERVICE INTEGRATION SUITE
  * 
  * Replays 20+ diverse production CV payloads through cvService.processCvBuffer
  * verifying full end-to-end ingestion, metrics, extraction, taxonomy mapping,

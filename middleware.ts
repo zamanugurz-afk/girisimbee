@@ -147,9 +147,12 @@ export async function middleware(request: NextRequest) {
     hostname.startsWith('172.');
 
   const hasPreviewCookie = request.cookies.get('gb_preview')?.value === '1';
+  const isAllowlistedIp = isClientIpAllowlisted(request);
+  // Public access temporarily open on owner request (close on command)
+  const isPublicAccessOpen = true;
 
-  // Localhost ve yetkili yerel ağ harici (canlı/halka açık internet) tüm istekleri /bakim sayfasına yönlendir/kapat
-  if (!isLocalhost && !hasPreviewCookie) {
+  // Localhost, yetkili IP'ler ve önizleme çerezi harici tüm istekleri /bakim sayfasına yönlendir/kapat
+  if (!isLocalhost && !hasPreviewCookie && !isAllowlistedIp && !isPublicAccessOpen) {
     if (!isMaintenanceBypassPath(pathname)) {
       const url = request.nextUrl.clone();
       url.pathname = '/bakim';

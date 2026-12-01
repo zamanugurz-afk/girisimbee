@@ -50,7 +50,7 @@ export function buildServiceSummaryDraft(ctx: ServiceSummaryContext): ServiceSum
   // 2. Detaylı Açıklama (Akıllı Taslak / Profesyonel Müşteri Metni)
   const paragraphs: string[] = [];
 
-  // Paragraf 1: Kimlik & Deneyim
+  // Paragraf 1: Kimlik ve Deneyim
   let p1 = `${title} olarak ${city ? `${city} ve çevresinde ` : ''}${category.toLowerCase()} alanında `;
   if (exp) {
     p1 += `${exp} mesleki tecrübemiz ve uzman kadromuzla güvenilir, kaliteli ve dürüst hizmet sunuyoruz. `;
@@ -75,7 +75,7 @@ export function buildServiceSummaryDraft(ctx: ServiceSummaryContext): ServiceSum
     );
   }
 
-  // Paragraf 4: Çalışma Saatleri & Fiyatlandırma
+  // Paragraf 4: Çalışma Saatleri ve Fiyatlandırma
   const conditions: string[] = [];
   if (hours) {
     conditions.push(`Çalışma saatlerimiz: ${hours}.`);

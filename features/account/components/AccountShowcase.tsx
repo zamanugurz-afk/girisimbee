@@ -42,11 +42,11 @@ const BENEFIT_PACKAGES = [
         text: 'İlanınız 30 gün boyunca platformda aktif kalır.',
       },
       {
-        title: 'Arama & Kategori Dizini',
+        title: 'Arama ve Kategori Dizini',
         text: 'İlgili tüm sektör filtrelerinde listelenir.',
       },
       {
-        title: 'Doğrudan İletişim & Başvuru',
+        title: 'Doğrudan İletişim ve Başvuru',
         text: 'İlgilenen kullanıcılar doğrudan talep gönderebilir.',
       },
     ],
@@ -69,7 +69,7 @@ const BENEFIT_PACKAGES = [
         text: 'Kırmızı flaş rozetiyle tüm dikkatleri anında üzerinize çekin.',
       },
       {
-        title: 'Maksimum Dönüşüm & Hızlı Sonuç',
+        title: 'Maksimum Dönüşüm ve Hızlı Sonuç',
         text: 'İlanınıza anında daha fazla başvuru ve iletişim talebi alın.',
       },
     ],
@@ -203,7 +203,7 @@ export function AccountShowcase({
       <div>
         <div className="mb-6">
           <h2 className="font-display text-xl font-bold tracking-tight text-slate-950 dark:text-white">
-            Paket & Doping Seçenekleri
+            Paket ve Doping Seçenekleri
           </h2>
           <p className="mt-1 text-sm text-slate-500 dark:text-zinc-400">
             İlanlarınızın görünürlüğünü ve etkileşimini artırmak için sunulan paketler.

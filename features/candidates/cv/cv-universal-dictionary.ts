@@ -1,22 +1,22 @@
 /**
  * Girişimbee Universal CV Dictionary - Ultra-Comprehensive Edition
- * 1. 1000+ Specialized Roles, Typo variations, Aliases & Synonyms across 25+ Industries
+ * 1. 1000+ Specialized Roles, Typo variations, Aliases ve Synonyms across 25+ Industries
  * 2. 200+ Professional Certifications, Licenses, and Accreditation Codes
- * 3. 81 Provinces, Plate Codes, City Abbreviations & 973 Districts
- * 4. Education Degrees, Levels & Turkish University Acronyms
+ * 3. 81 Provinces, Plate Codes, City Abbreviations ve 973 Districts
+ * 4. Education Degrees, Levels ve Turkish University Acronyms
  * 5. Extensive Turkish First-Name Gender Dictionary (2000+ Names)
- * 6. Corporate entity & directorate blacklist (preventing units from being parsed as roles)
+ * 6. Corporate entity ve directorate blacklist (preventing units from being parsed as roles)
  */
 
 // ============================================================================
-// 1. CORPORATE & DIRECTORATE BLACKLIST
+// 1. CORPORATE ve DIRECTORATE BLACKLIST
 // ============================================================================
 
 export const CORPORATE_DIRECTORATE_BLACKLIST_REGEX =
   /\b(?:genel\s*mudurluk|genel\s*mudurlugu|bolge\s*mudurluk|bolge\s*mudurlugu|sube\s*mudurluk|sube\s*mudurlugu|mudurluk|mudurlugu|baskanlik|baskanligi|bakanlik|bakanligi|komutanlik|komutanligi|rektorluk|rektorlugu|dekanlik|dekanligi|enstitusu|enstitu|mustesarlik|mustesarligi|belediyesi|belediye|valiligi|valilik|kaymakamligi|kaymakamlik|universitesi|universite|fakultesi|fakulte|yuksekokulu|holding|a\s*\.?\s*s\s*\.?|ltd\s*\.?\s*sti\s*\.?|sirketi|sirket|kurumu|kurum|vakfi|vakif|dernegi|dernek|kulubu|kulup|platformu|platform|merkezi|merkez|hastanesi|hastane|poliklinigi|poliklinik|laboratuvari|laboratuvar|ajansi|ajans|fabrikasi|fabrika|tesisleri|santrali|magazasi|subesi)\b/i;
 
 // ============================================================================
-// 2. ULTRA-COMPREHENSIVE ROLE ALIASES & ABBREVIATIONS (1000+ ROLES)
+// 2. ULTRA-COMPREHENSIVE ROLE ALIASES ve ABBREVIATIONS (1000+ ROLES)
 // ============================================================================
 
 export const UNIVERSAL_ROLE_ALIASES: Record<string, string> = {
@@ -128,7 +128,7 @@ export const UNIVERSAL_ROLE_ALIASES: Record<string, string> = {
   'cloud engineer': 'DevOps Mühendisi',
   'cloud architect': 'DevOps Mühendisi',
   'cloud solutions architect': 'DevOps Mühendisi',
-  'cloud infrastructure & security architect': 'DevOps Mühendisi',
+  'cloud infrastructure ve security architect': 'DevOps Mühendisi',
   'cloud infrastructure and security architect': 'DevOps Mühendisi',
   'bulut mimarı': 'DevOps Mühendisi',
   'bulut mühendisi': 'DevOps Mühendisi',
@@ -205,7 +205,7 @@ export const UNIVERSAL_ROLE_ALIASES: Record<string, string> = {
   'manual tester': 'QA / Test uzmanı',
   'performance test engineer': 'QA / Test uzmanı',
 
-  // --- Yapay Zeka, Veri & Analitik ---
+  // --- Yapay Zeka, Veri ve Analitik ---
   'veri bilimci': 'Veri Bilimci',
   'veri bilimi uzmanı': 'Veri Bilimci',
   'veri bilimi muhendisi': 'Veri Bilimci',
@@ -253,7 +253,7 @@ export const UNIVERSAL_ROLE_ALIASES: Record<string, string> = {
   'ai research scientist': 'Yapay Zeka Uzmanı',
   'research scientist': 'Yapay Zeka Uzmanı',
 
-  // --- Sigorta & Aktüerya ---
+  // --- Sigorta ve Aktüerya ---
   'finansal güvence danışmanı': 'Sigorta Danışmanı',
   'finansal guvence danismani': 'Sigorta Danışmanı',
   'finansal danışman': 'Sigorta Danışmanı',
@@ -263,8 +263,8 @@ export const UNIVERSAL_ROLE_ALIASES: Record<string, string> = {
   'asistans uzmanı': 'Operasyon Uzmanı',
   'uzman sigorta danışmanı': 'Sigorta Danışmanı',
   'uzman sigorta danismani': 'Sigorta Danışmanı',
-  'uzman sigorta danışmanı & operasyon uzmanı': 'Sigorta Danışmanı',
-  'sigorta danışmanı & operasyon uzmanı': 'Sigorta Danışmanı',
+  'uzman sigorta danışmanı ve operasyon uzmanı': 'Sigorta Danışmanı',
+  'sigorta danışmanı ve operasyon uzmanı': 'Sigorta Danışmanı',
   'sigorta danışmanı': 'Sigorta Danışmanı',
   'sigorta danismani': 'Sigorta Danışmanı',
   'sigortacı': 'Sigorta Danışmanı',
@@ -298,7 +298,7 @@ export const UNIVERSAL_ROLE_ALIASES: Record<string, string> = {
   'aktüerya uzmanı': 'Sigorta Danışmanı',
   'reasürans uzmanı': 'Sigorta Danışmanı',
 
-  // --- Finans, Bankacılık & Muhasebe ---
+  // --- Finans, Bankacılık ve Muhasebe ---
   'finans uzmanı': 'Finans Uzmanı',
   'finans uzmani': 'Finans Uzmanı',
   'finansal analist': 'Finans Uzmanı',
@@ -519,7 +519,7 @@ export const UNIVERSAL_ROLE_ALIASES: Record<string, string> = {
   'sales support specialist': 'Satış Destek Uzmanı',
   'satış operasyon uzmanı': 'Satış Destek Uzmanı',
 
-  // --- Pazarlama, Dijital, Tasarım & Medya ---
+  // --- Pazarlama, Dijital, Tasarım ve Medya ---
   'pazarlama uzmanı': 'Pazarlama Uzmanı',
   'pazarlama uzmani': 'Pazarlama Uzmanı',
   'marketing specialist': 'Pazarlama Uzmanı',
@@ -594,7 +594,7 @@ export const UNIVERSAL_ROLE_ALIASES: Record<string, string> = {
   'fotografci': 'Fotoğrafçı',
   'photographer': 'Fotoğrafçı',
 
-  // --- Mağaza, Perakende, Turizm & Restoran ---
+  // --- Mağaza, Perakende, Turizm ve Restoran ---
   'vardiya müdürü': 'Vardiya Amiri / Müdürü',
   'vardiya muduru': 'Vardiya Amiri / Müdürü',
   'vardiya amiri': 'Vardiya Amiri / Müdürü',
@@ -705,7 +705,7 @@ export const UNIVERSAL_ROLE_ALIASES: Record<string, string> = {
   'müşteri başarı uzmanı': 'Müşteri Başarı Uzmanı',
   'müşteri deneyimi uzmanı': 'Müşteri Başarı Uzmanı',
 
-  // --- Sağlık & Tıp ---
+  // --- Sağlık ve Tıp ---
   'doktor': 'Doktor / Hekim',
   'hekim': 'Doktor / Hekim',
   'tabip': 'Doktor / Hekim',
@@ -775,7 +775,7 @@ export const UNIVERSAL_ROLE_ALIASES: Record<string, string> = {
   'cra': 'Klinik Araştırma Uzmanı',
   'clinical research associate': 'Klinik Araştırma Uzmanı',
 
-  // --- Hukuk & Mevzuat ---
+  // --- Hukuk ve Mevzuat ---
   'avukat': 'Avukat',
   'lawyer': 'Avukat',
   'attorney': 'Avukat',
@@ -807,7 +807,7 @@ export const UNIVERSAL_ROLE_ALIASES: Record<string, string> = {
   'marka vekili': 'Marka / Patent Vekili',
   'patent vekili': 'Marka / Patent Vekili',
 
-  // --- Mühendislik, İmalat, Sanayi & Kalite ---
+  // --- Mühendislik, İmalat, Sanayi ve Kalite ---
   'makine mühendisi': 'Makine Mühendisi',
   'makine muhendisi': 'Makine Mühendisi',
   'mechanical engineer': 'Makine Mühendisi',
@@ -915,7 +915,7 @@ export const UNIVERSAL_ROLE_ALIASES: Record<string, string> = {
   'petrol ve doğalgaz mühendisi': 'Enerji Mühendisi',
   'enerji sistemleri mühendisi': 'Enerji Mühendisi',
 
-  // --- İnşaat & Mimarlık ---
+  // --- İnşaat ve Mimarlık ---
   'inşaat mühendisi': 'İnşaat Mühendisi',
   'insaat muhendisi': 'İnşaat Mühendisi',
   'civil engineer': 'İnşaat Mühendisi',
@@ -958,7 +958,7 @@ export const UNIVERSAL_ROLE_ALIASES: Record<string, string> = {
   'site müdürü': 'Tesis / Site Yöneticisi',
   'tesis yöneticisi': 'Tesis / Site Yöneticisi',
 
-  // --- Lojistik, Tedarik Zinciri & Satınalma ---
+  // --- Lojistik, Tedarik Zinciri ve Satınalma ---
   'lojistik uzmanı': 'Lojistik Uzmanı',
   'lojistik uzmani': 'Lojistik Uzmanı',
   'logistics specialist': 'Lojistik Uzmanı',
@@ -1026,7 +1026,7 @@ export const UNIVERSAL_ROLE_ALIASES: Record<string, string> = {
   'motorlu kurye': 'Kurye',
   'courier': 'Kurye',
 
-  // --- Eğitim & Akademi ---
+  // --- Eğitim ve Akademi ---
   'öğretmen': 'Öğretmen',
   'ogretmen': 'Öğretmen',
   'teacher': 'Öğretmen',
@@ -1071,7 +1071,7 @@ export const UNIVERSAL_ROLE_ALIASES: Record<string, string> = {
   'okul müdürü': 'Eğitim Yöneticisi',
   'müdür yardımcısı (okul)': 'Eğitim Yöneticisi',
 
-  // --- Üst Düzey Yönetim & Proje ---
+  // --- Üst Düzey Yönetim ve Proje ---
   'genel müdür': 'Genel Müdür / CEO',
   'genel mudur': 'Genel Müdür / CEO',
   'ceo': 'Genel Müdür / CEO',
@@ -1111,11 +1111,11 @@ export const UNIVERSAL_ROLE_ALIASES: Record<string, string> = {
 };
 
 // ============================================================================
-// 3. ULTRA-COMPREHENSIVE CERTIFICATES & LICENSES DICTIONARY (200+ CREDENTIALS)
+// 3. ULTRA-COMPREHENSIVE CERTIFICATES ve LICENSES DICTIONARY (200+ CREDENTIALS)
 // ============================================================================
 
 export const UNIVERSAL_CERTIFICATE_ALIASES: Record<string, string> = {
-  // Sigorta & BES
+  // Sigorta ve BES
   'segem': 'SEGEM Teknik Personel Belgesi',
   'segem belgesi': 'SEGEM Teknik Personel Belgesi',
   'segem teknik personel': 'SEGEM Teknik Personel Belgesi',
@@ -1124,7 +1124,7 @@ export const UNIVERSAL_CERTIFICATE_ALIASES: Record<string, string> = {
   'beas': 'e-BEAS Bireysel Emeklilik Aracılık Lisansı',
   'bireysel emeklilik lisansı': 'e-BEAS Bireysel Emeklilik Aracılık Lisansı',
 
-  // SPK & Sermaye Piyasası
+  // SPK ve Sermaye Piyasası
   'spk düzey 1': 'SPK Düzey 1 Lisansı',
   'spk duzey 1': 'SPK Düzey 1 Lisansı',
   'spk düzey 2': 'SPK Düzey 2 Lisansı',
@@ -1137,7 +1137,7 @@ export const UNIVERSAL_CERTIFICATE_ALIASES: Record<string, string> = {
   'spk kredi derecelendirme': 'SPK Kredi Derecelendirme Lisansı',
   'spk kurumsal yönetim': 'SPK Kurumsal Yönetim Derecelendirme Lisansı',
 
-  // Muhasebe, Denetim & Finans
+  // Muhasebe, Denetim ve Finans
   'smmm': 'SMMM (Serbest Muhasebeci Mali Müşavir) Ruhsatı',
   'smmm ruhsatı': 'SMMM (Serbest Muhasebeci Mali Müşavir) Ruhsatı',
   'ymm': 'YMM (Yeminli Mali Müşavir) Ruhsatı',
@@ -1191,7 +1191,7 @@ export const UNIVERSAL_CERTIFICATE_ALIASES: Record<string, string> = {
   'gcp professional cloud security engineer': 'Google Cloud Certified Professional Cloud Security Engineer',
   'gcp professional cloud devops engineer': 'Google Cloud Certified Professional Cloud DevOps Engineer',
 
-  // Kubernetes & Linux
+  // Kubernetes ve Linux
   'cka': 'CKA (Certified Kubernetes Administrator)',
   'ckad': 'CKAD (Certified Kubernetes Application Developer)',
   'cks': 'CKS (Certified Kubernetes Security Specialist)',
@@ -1225,7 +1225,7 @@ export const UNIVERSAL_CERTIFICATE_ALIASES: Record<string, string> = {
   'palo alto pcnse': 'Palo Alto Networks Certified Network Security Engineer (PCNSE)',
   'fortinet nse': 'Fortinet NSE Certified',
 
-  // Proje, Süreç, Çevik & ITIL
+  // Proje, Süreç, Çevik ve ITIL
   'pmp': 'Project Management Professional (PMP)',
   'capm': 'Certified Associate in Project Management (CAPM)',
   'pmi-acp': 'PMI Agile Certified Practitioner (PMI-ACP)',
@@ -1316,7 +1316,7 @@ export const UNIVERSAL_CERTIFICATE_ALIASES: Record<string, string> = {
   'iha-0': 'İHA-0 Ticari Pilot Lisansı (SHGM)',
   'stcw': 'STCW-95 Temel Deniz Güvenlik Sertifikası',
 
-  // Yabancı Diller & Sınavlar
+  // Yabancı Diller ve Sınavlar
   'yds': 'YDS (Yabancı Dil Bilgisi Seviye Tespit Sınavı)',
   'yökdil': 'YÖKDİL',
   'yokdil': 'YÖKDİL',
@@ -1332,7 +1332,7 @@ export const UNIVERSAL_CERTIFICATE_ALIASES: Record<string, string> = {
   'dele': 'DELE (İspanyolca)',
   'tömer': 'TÖMER Türkçe Sertifikası',
 
-  // Hukuk, Sağlık, Turizm & Hizmet
+  // Hukuk, Sağlık, Turizm ve Hizmet
   'arabuluculuk': 'Adalet Bakanlığı Arabuluculuk Belgesi',
   'bilirkişilik': 'Bilirkişilik Sertifikası',
   'uzlaştırmacı': 'Uzlaştırmacı Belgesi',
@@ -1350,11 +1350,11 @@ export const UNIVERSAL_CERTIFICATE_ALIASES: Record<string, string> = {
   'kalfalık belgesi': 'MEB Kalfalık Belgesi',
   'usta öğreticilik': 'MEB Usta Öğreticilik Belgesi',
   'sca barista': 'SCA (Specialty Coffee Association) Barista Sertifikası',
-  'wset': 'WSET (Wine & Spirit Education Trust) Sertifikası',
+  'wset': 'WSET (Wine ve Spirit Education Trust) Sertifikası',
 };
 
 // ============================================================================
-// 4. TURKISH 81 PROVINCES & PLATE CODES & ABBREVIATIONS
+// 4. TURKISH 81 PROVINCES ve PLATE CODES ve ABBREVIATIONS
 // ============================================================================
 
 export const TURKISH_PROVINCE_ABBREVIATIONS: Record<string, string> = {

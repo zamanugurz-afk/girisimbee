@@ -74,6 +74,32 @@ function clamp(n: number, min = 0, max = 100): number {
   return Math.min(Math.max(n, min), max);
 }
 
+function localizeAIReason(r: string): string {
+  return r
+    .replace(/Price is (\d+)% below market median — exceptional deal\./i, 'Fiyat piyasa medyanının %$1 altında — olağanüstü fırsat.')
+    .replace(/Price is (\d+)% below market median — strong opportunity\./i, 'Fiyat piyasa medyanının %$1 altında — güçlü fırsat.')
+    .replace(/Price is (\d+)% below market median\./i, 'Fiyat piyasa medyanının %$1 altında.')
+    .replace(/Price is (\d+)% above market median\./i, 'Fiyat piyasa medyanının %$1 üzerinde.')
+    .replace(/Listed within 24 hours — fresh opportunity\./i, 'Son 24 saatte listelendi — taze fırsat.')
+    .replace(/Market prices are trending down — good timing\./i, 'Piyasa fiyatları düşüş eğiliminde — zamanlama uygun.')
+    .replace(/Seller rating is ([\d.]+)★ — highly trusted\./i, 'Satıcı puanı $1★ — yüksek güvenilirlik.')
+    .replace(/Good seller rating/i, 'İyi satıcı puanı')
+    .replace(/High market price/i, 'Piyasa fiyatının üzerinde')
+    .replace(/Phone number verified\./i, 'Telefon numarası doğrulanmış.')
+    .replace(/Seller account is less than (\d+) years old\./i, 'Satıcı hesabı $1 yıldan daha yeni.')
+    .replace(/This is the lowest price found for this product\./i, 'Bu ilan kategorideki en avantajlı fiyatlardan biri.')
+    .replace(/High price variance \((\d+)%\) across listings — research needed\./i, 'İlanlar arası yüksek fiyat dalgalanması (%$1) — inceleme önerilir.')
+    .replace(/Price is/gi, 'Fiyat')
+    .replace(/Recommended action:/gi, 'Önerilen aksiyon:')
+    .replace(/Seller looks/gi, 'Satıcı profili')
+    .replace(/Listing is close to market value\. Wait for a better opportunity or negotiate\./i, 'İlan piyasa değerine yakın. Daha avantajlı bir teklif için pazarlık yapabilir veya bekleyebilirsiniz.')
+    .replace(/Strong opportunity \(score (\d+)\/100\) with a trusted seller\. Recommended to buy now\./i, 'Güvenilir satıcı ve güçlü fırsat (skor $1/100). Hemen değerlendirilmesi önerilir.')
+    .replace(/Good deal \(score (\d+)\/100\) with solid seller trust\. Recommended to buy\./i, 'Sağlam satıcı güveni ile avantajlı fırsat (skor $1/100). Değerlendirilmesi önerilir.')
+    .replace(/Good opportunity with negotiation potential\. Try an offer below asking price\./i, 'Pazarlık potansiyeli yüksek fırsat. Liste fiyatının altında teklif verilebilir.')
+    .replace(/Elevated risk indicators\. Verify seller identity and listing authenticity before proceeding\./i, 'Yüksek risk göstergeleri mevcut. İlerletmeden önce satıcı kimliği ve ilan doğrulanmalıdır.')
+    .replace(/High probability of fake or fraudulent listing\. Do not proceed\./i, 'Yüksek şüpheli veya yanıltıcı ilan riski. İşlem yapılması önerilmez.');
+}
+
 function simpleHash(str: string): string {
   let hash = 0;
   for (let i = 0; i < str.length; i++) {
@@ -184,7 +210,7 @@ export class AIEngine {
       confidenceLabel,
       recommendation: recResult.recommendation,
       recommendationLabel: recommendationLabel(recResult.recommendation),
-      reasons: duplicateDetected ? [...allReasons, 'Duplicate listing detected — same title and price found elsewhere.'] : allReasons,
+      reasons: (duplicateDetected ? [...allReasons, 'Yinelenen ilan tespit edildi — benzer başlık ve fiyat başka bir ilanda mevcut.'] : allReasons).map(localizeAIReason),
       riskLevel: riskResult.level,
       riskProbability: riskResult.probability,
       opportunityTier: this.opportunity.tier(opp.score),
@@ -193,7 +219,7 @@ export class AIEngine {
       negotiationProbability,
       contentHash,
       shouldBuy: recResult.shouldBuy,
-      explanation: recResult.explanation,
+      explanation: localizeAIReason(recResult.explanation),
 
       opportunityScore: opp.score,
       sellerScore: sellerResult.score,

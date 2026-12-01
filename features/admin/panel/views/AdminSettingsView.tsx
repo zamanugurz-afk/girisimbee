@@ -124,7 +124,7 @@ export function AdminSettingsView() {
               />
               <p className="text-xs text-muted-foreground">
                 Yatırım / Ortak kategorilerinde kullanıcı başına 1 ücretsiz ilan (30 gün); ek ilan ve
-                yenileme 99 TL. Franchise, Dijital & AI ve iş ilanları kendi paket ücretine tabidir.
+                yenileme 99 TL. Franchise, Dijital ve AI ve iş ilanları kendi paket ücretine tabidir.
                 {!canManageSettings
                   ? ' Değiştirmek için süper yönetici yetkisi gerekir.'
                   : ''}

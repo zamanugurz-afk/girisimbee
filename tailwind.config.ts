@@ -9,7 +9,6 @@ const config: Config = {
     './features/**/*.{js,ts,jsx,tsx,mdx}',
     './lib/**/*.{js,ts,jsx,tsx,mdx}',
     './hooks/**/*.{js,ts,jsx,tsx,mdx}',
-    './zamansigorta/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     extend: {

@@ -7,7 +7,7 @@ import { resolveExperienceBlocks } from './cv-experience-resolver';
 import { resolveEducationBlocks } from './cv-education-resolver';
 import { resolveSkillBlocks } from './cv-skill-resolver';
 
-describe('CV Extraction 3.0 — Spatial Layout & Reading Order Suite', () => {
+describe('CV Extraction 3.0 — Spatial Layout ve Reading Order Suite', () => {
   it('detects two-column sidebar layout and reconstructs correct reading order', () => {
     // Simulated Canva-style two-column CV:
     // Left column (x: 50..180): Skills, Languages, Contact
@@ -100,7 +100,7 @@ describe('CV Extraction 3.0 — Spatial Layout & Reading Order Suite', () => {
     const roleRes = CvUnifiedTaxonomy.resolveRole('Senior Software Engineering Manager');
     expect(roleRes.canonicalRole).toBe('Yazılım Geliştirme Yöneticisi');
 
-    const compoundRole = CvUnifiedTaxonomy.resolveRole('Mimar & Şantiye Şefi');
+    const compoundRole = CvUnifiedTaxonomy.resolveRole('Mimar ve Şantiye Şefi');
     expect(compoundRole.canonicalRole).toBe('Şantiye Şefi');
 
     const sectorRes = CvUnifiedTaxonomy.resolveSector('Finans', 'Banka Müdürü');

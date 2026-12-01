@@ -26,7 +26,7 @@ const COCKPIT_SHORTCUTS = [
   {
     id: 'assistant',
     title: 'İş Kurma Asistanı',
-    badge: '55 Sektör & Bütçe',
+    badge: '55 Sektör ve Bütçe',
     badgeColor: 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/20',
     description: 'm² bazlı dükkan kirası, zorunlu demirbaşlar, SGK personel bordrosu ve amortisman fizibilitesi hesaplayın.',
     href: '/is-kurma-asistani',
@@ -47,8 +47,8 @@ const COCKPIT_SHORTCUTS = [
   },
   {
     id: 'grants',
-    title: 'Hibe & Teşvik Radarı',
-    badge: 'KOSGEB & İŞKUR',
+    title: 'Hibe ve Teşvik Radarı',
+    badge: 'KOSGEB ve İŞKUR',
     badgeColor: 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/20',
     description: '375.000 TL KOSGEB hibe desteği, Genç Girişimci vergi muafiyeti ve 81 il bölgesel teşvik analizi.',
     href: '/is-kurma-asistani#grants-section',
@@ -65,7 +65,7 @@ export function AccountCockpitShortcuts() {
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-amber-500" />
           <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-            Girişimcilik & Yatırım Robotları
+            Girişimcilik ve Yatırım Robotları
           </h3>
         </div>
         <span className="text-[11px] font-semibold text-muted-foreground">

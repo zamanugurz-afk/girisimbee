@@ -112,7 +112,7 @@ export class DigitalSolutionMatchService {
 
     const section: DigitalSolutionMatchSection | null = matches.length > 0
       ? {
-          title: 'Size Uygun Dijital & AI Çözümleri',
+          title: 'Size Uygun Dijital ve AI Çözümleri',
           description: 'İşletmenizin ölçeğine, sektörünüze ve ihtiyaçlarınıza uygun dijital ve yapay zeka çözümleri.',
           matches: matches.slice(0, DIGITAL_SOLUTION_RESULT_LIMIT),
           totalMatchesCount: matches.length,

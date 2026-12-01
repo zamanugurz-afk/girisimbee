@@ -4,7 +4,7 @@ import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 import { buildProfileDraftFromCanonicalResult } from './cv-profile-builder';
 import { buildHydratedCustomFieldsFromCvDraft } from './cv-form-hydrator';
 
-describe('CV Extraction Engine 13.0 — DOM & React Hydration Integrity Forensic Suite', () => {
+describe('CV Extraction Engine 13.0 — DOM ve React Hydration Integrity Forensic Suite', () => {
   it('hydrates standard canonical draft to React form customFields without losing user state', () => {
     const rawCv = `Emre Şahin\nemre.sahin@example.com | 0532 999 11 22\nKocaeli / Gebze\nKalite Güvence Müdürü\n\nDENEYİM\nBosch Sanayi A.Ş. - Kalite Güvence Müdürü (2018 - 2024)\n\nEĞİTİM\nKocaeli Üniversitesi - Makine Mühendisliği (Lisans) - 2017\n\nBECERİLER\nISO 9001, IATF 16949, FMEA, Kaizen, 5S`;
 

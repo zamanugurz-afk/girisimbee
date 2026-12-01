@@ -58,6 +58,23 @@ Gemini bu projede çalışırken aşağıdaki kuralları **asla ihlal etmemelidi
 - Çevresel değişken `NEXT_PUBLIC_SITE_MODE=maintenance` olarak ayarlandığında, localhost haricindeki trafik `/bakim` sayfasına yönlendirilir.
 - Önizleme için `gb_preview=1` çerezi (cookie) gereklidir.
 
+### 6. Ana Sayfa Mimari Bölüm ve Modül Bütünlüğü Kuralı (Homepage Section & Navigation Lockdown)
+- Ana sayfa (`components/girisimco/platform-home.tsx`) platformun merkezidir. Aşağıdaki 4 ana içerik bölümü ve hiyerarşi sırası **kesinlikle korunmalı; hiçbir geliştirme, refactor veya revert sırasında kaldırılamaz, sırası değiştirilemez veya gizlenemez**:
+  1. `HomeMarketSection` (`#market-section`)
+  2. `HomeUnifiedCockpitSection` (`#cockpit-container` — Lokasyon Radarı, İş Kurma Asistanı, Resmi Başvuru Süreci, Hibe ve Teşvik)
+  3. `HomeGirisimbeeReferansSection` (`#referans-cockpit-container` & `#referans-section` — Benim Referansım, Ortalama Mesleki Ücretler, Teklif Al ve Karşılaştır)
+  4. `HomeTrendBusinessIdeasSection` (`#trend-ideas-section` — Trend İş Fikirleri)
+- Hero bileşeninin sağ modül sütununda (`PlatformHero.tsx` -> `HERO_SIDEBAR_MODULES`) 7 temel modül eksiksiz listelenmelidir:
+  1. `location-radar` (`#radar-section`)
+  2. `setup-assistant` (`#assistant-section`)
+  3. `legal-assistant` (`#legal-section`)
+  4. `grants-radar` (`#grants-section`)
+  5. `referans-network` / **Benim Referansım** (`#referans-section`)
+  6. `trend-ideas` (`#trend-ideas-section`)
+  7. `market-solutions` (`/market` veya `#market-section`)
+- Merkez 8'li yörünge çemberinde (`hero-network.tsx`) `referans-network` / `Esnaf Referans` düğümü bulunmalı ve `#referans-section` bağlantısını taşımalıdır.
+- Bu değişmez mimari kontrat `tests/homepage-structure-contract.test.ts` testi ile güvence altındadır; bu test geçmeden hiçbir değişiklik onaylanamaz.
+
 ---
 
 ## 4. İlan Kategorileri ve Rota Haritası
@@ -94,8 +111,7 @@ c:\Users\ugurz\Downloads\project\
 │   ├── kesfet/                           # Genel arama & keşfet ekranı
 │   ├── mesajlarim/                       # Canlı mesajlaşma arayüzü
 │   ├── trend-fikirler/                   # Trend iş fikirleri kataloğu
-│   ├── yatirim-radari/                   # GIS tabanlı interaktif harita analitiği
-│   └── zamansigorta/                     # Entegre sigorta alt hunisi
+│   └── yatirim-radari/                   # GIS tabanlı interaktif harita analitiği
 ├── features/                             # Domain bazlı iş mantığı modülleri
 │   ├── authentication/                   # RBAC, Auth context, useAuth hook
 │   ├── candidates/                       # CV çıkarma motoru, aday profili, deneyim kartları

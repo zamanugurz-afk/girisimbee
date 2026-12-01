@@ -7,7 +7,7 @@ import { ids } from '@/lib/domain/ids';
 import { ForbiddenError, NotFoundError } from '@/lib/domain/errors';
 import { toSafeCareerPreviewInput } from '@/features/career-profile/preview';
 
-describe('CV Privacy & Authorization QA', () => {
+describe('CV Privacy ve Authorization QA', () => {
   it('enforces private visibility and blocks unauthorized users from viewing or downloading CVs', async () => {
     const candidateProfileId = ids.profile('candidate-prof-1');
     const unauthorizedProfileId = ids.profile('stranger-prof-2');

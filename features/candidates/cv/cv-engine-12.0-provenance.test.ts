@@ -4,7 +4,7 @@ import { mapCvToCanonicalTaxonomy } from './cv-taxonomy-mapper';
 import { CvProvenanceTracker } from './cv-provenance';
 import { scoreCandidateName, scoreCandidateRole, scoreCandidateSector } from './cv-candidate-scorer';
 
-describe('CV Extraction Engine 12.0 — Field Provenance Contract & Resolution Status Suite', () => {
+describe('CV Extraction Engine 12.0 — Field Provenance Contract ve Resolution Status Suite', () => {
   const sampleCv = `
 Kaan Demir
 kaan.demir@techcorp.com | 0532 555 44 33

@@ -25,7 +25,7 @@ function createMockListing(overrides: Partial<Listing>): Listing {
   } as Listing;
 }
 
-describe('GİRİŞİMBEE — Cross-Ecosystem Invariant & Negative Matching Test Suite', () => {
+describe('GİRİŞİMBEE — Cross-Ecosystem Invariant ve Negative Matching Test Suite', () => {
   // 1. Listings classification
   const jobSeekListing = createMockListing({
     categoryId: CATEGORY_IDS.isBul,

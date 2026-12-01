@@ -23,16 +23,16 @@ export class CvService {
   /**
    * CV EXTRACTION 3.0 UNIVERSAL PIPELINE:
    * 1. Multi-Format Ingestion with binary signature check (PDF / DOCX / TXT)
-   * 2. Spatial Layout & Multi-Column Reading Order Reconstruction
+   * 2. Spatial Layout ve Multi-Column Reading Order Reconstruction
    * 3. Deterministic PII Masking (KVKK Safe)
    * 4. SHA-256 Hash Cache Lookup
-   * 5. Section Intelligence & Deterministic Entity Resolution
-   * 6. Cross-Field Validation & Deduplication
+   * 5. Section Intelligence ve Deterministic Entity Resolution
+   * 6. Cross-Field Validation ve Deduplication
    * 7. Gated Minimal-Context Grounded AI Fallback (0 or max 1 targeted call)
-   * 8. Unified Canonical Taxonomy & Ontology Mapping
+   * 8. Unified Canonical Taxonomy ve Ontology Mapping
    * 9. Zero Data Loss Guard Verification
-   * 10. Profile Draft Builder, Multi-Factor Confidence & Quality Scoring
-   * 11. Cache Write & Return
+   * 10. Profile Draft Builder, Multi-Factor Confidence ve Quality Scoring
+   * 11. Cache Write ve Return
    */
   async processCvBuffer(input: {
     buffer: Buffer;
@@ -42,7 +42,7 @@ export class CvService {
   }): Promise<CvProfileDraftResult> {
     const startTime = Date.now();
 
-    // Step 1 & 2: Spatial Text Extraction & Layout Reconstruction
+    // Step 1 ve 2: Spatial Text Extraction ve Layout Reconstruction
     const extractedText = await extractCvText(input.buffer, input.fileName, input.mimeType);
 
     // Step 3: Deterministic PII masking
@@ -61,10 +61,10 @@ export class CvService {
     // Step 6: Extraction with AI Call Gate (0 or max 1 minimal call)
     let aiPayload = await extractCvWithSingleAiCall(extractedText.text, signals, input.fileName);
 
-    // Step 7: Cross-field consistency validation & deduplication
+    // Step 7: Cross-field consistency validation ve deduplication
     aiPayload = validateAndReconcileCvPayload(aiPayload);
 
-    // Step 7.5: Evidence Graph & Cross-Contamination Firewall Construction & Enforcement
+    // Step 7.5: Evidence Graph ve Cross-Contamination Firewall Construction ve Enforcement
     const evidenceGraph = buildCvEvidenceGraph({
       rawText: extractedText.text,
       rawExtraction: aiPayload,
@@ -75,7 +75,7 @@ export class CvService {
     // Step 8: Deterministic Canonical Taxonomy Mapping
     const canonical = mapCvToCanonicalTaxonomy(aiPayload);
 
-    // Step 8.5: Cross-Field Contradiction Detection & Multi-Candidate Ranking
+    // Step 8.5: Cross-Field Contradiction Detection ve Multi-Candidate Ranking
     const contradictionReport = cvContradictionEngine.detectContradictions({
       rawPayload: aiPayload,
       canonical,
@@ -125,7 +125,7 @@ export class CvService {
       educationHistory: draft.formValues.educationHistory?.length,
     });
 
-    // Step 11: Multi-Factor Quality Scoring & Exact Metrics
+    // Step 11: Multi-Factor Quality Scoring ve Exact Metrics
     const qualityReport = calculateCvQualityScore({
       canonical,
       experiences: aiPayload.experiences,

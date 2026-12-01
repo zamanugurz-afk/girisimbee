@@ -195,7 +195,7 @@ export function AdminAdInquiriesView() {
 
   return (
     <AdminPageShell
-      title="Reklam & İşbirliği"
+      title="Reklam ve İşbirliği"
       description="Özel işbirliği taleplerini ve MARKET reklam başvurularını buradan takip edin. Durum güncelleyin, not ekleyin, iletişim bilgisine ulaşın."
       toolbar={
         <div className="space-y-4">

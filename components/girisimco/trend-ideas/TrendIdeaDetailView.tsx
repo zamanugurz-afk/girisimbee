@@ -118,7 +118,7 @@ export function TrendIdeaDetailView({ item }: { item: PracticalBusinessIdea }) {
                   <div className="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-1">
                     ₺{item.financials.minCapital.toLocaleString('tr-TR')}
                   </div>
-                  <span className="text-[10px] text-muted-foreground">Demirbaş & ilk operasyon</span>
+                  <span className="text-[10px] text-muted-foreground">Demirbaş ve ilk operasyon</span>
                 </div>
 
                 {/* 2. Aylık Net Kâr */}
@@ -139,7 +139,7 @@ export function TrendIdeaDetailView({ item }: { item: PracticalBusinessIdea }) {
                 <div className="flex items-center gap-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">
-                    Model Hakkında & Neden Tutar?
+                    Model Hakkında ve Neden Tutar?
                   </h3>
                 </div>
                 <p className="text-xs sm:text-[13px] leading-relaxed text-slate-700 dark:text-zinc-300 pl-3 border-l-2 border-amber-400">
@@ -239,28 +239,28 @@ export function TrendIdeaDetailView({ item }: { item: PracticalBusinessIdea }) {
               <div className="space-y-2 pt-1">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-1.5">
                   <Rocket className="w-3.5 h-3.5 text-amber-500" />
-                  <span>1. Ay Büyüme & Uygulama Planı</span>
+                  <span>1. Ay Büyüme ve Uygulama Planı</span>
                 </h3>
 
                 <div className="space-y-2">
                   <div className="p-2.5 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-800/40 flex items-start gap-2.5">
                     <span className="text-xs font-black text-amber-500 px-1.5 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20">01</span>
                     <div className="text-[11.5px] leading-snug">
-                      <strong className="text-slate-900 dark:text-white">Ekipman & Tedarik:</strong> Temel demirbaşların temini, montaj ve ilk saha testleri.
+                      <strong className="text-slate-900 dark:text-white">Ekipman ve Tedarik:</strong> Temel demirbaşların temini, montaj ve ilk saha testleri.
                     </div>
                   </div>
 
                   <div className="p-2.5 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-800/40 flex items-start gap-2.5">
                     <span className="text-xs font-black text-amber-500 px-1.5 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20">02</span>
                     <div className="text-[11.5px] leading-snug">
-                      <strong className="text-slate-900 dark:text-white">Lokasyon & Anlaşmalar:</strong> {item.marketReality.firstMonthTractionPlan}
+                      <strong className="text-slate-900 dark:text-white">Lokasyon ve Anlaşmalar:</strong> {item.marketReality.firstMonthTractionPlan}
                     </div>
                   </div>
 
                   <div className="p-2.5 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-800/40 flex items-start gap-2.5">
                     <span className="text-xs font-black text-amber-500 px-1.5 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20">03</span>
                     <div className="text-[11.5px] leading-snug">
-                      <strong className="text-slate-900 dark:text-white">Hizmet & Nakit Akışı:</strong> İlk müşteri döngüsü ve aylık hedeflenen ciroya ulaşılması.
+                      <strong className="text-slate-900 dark:text-white">Hizmet ve Nakit Akışı:</strong> İlk müşteri döngüsü ve aylık hedeflenen ciroya ulaşılması.
                     </div>
                   </div>
                 </div>

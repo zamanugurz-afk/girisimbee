@@ -15,7 +15,7 @@ import { cvService } from './cv.service';
 describe('Real PDF Forensic Investigation: "CV - UĞUR ZAMAN (4).pdf"', () => {
   const pdfPath = 'C:/Users/ugurz/Desktop/CV - UĞUR ZAMAN (4).pdf';
 
-  it('Phase 1: Real PDF Raw Text & Coordinate Forensics', async () => {
+  it('Phase 1: Real PDF Raw Text ve Coordinate Forensics', async () => {
     if (!fs.existsSync(pdfPath)) return;
     const buffer = fs.readFileSync(pdfPath);
     expect(buffer.length).toBeGreaterThan(1000);
@@ -72,7 +72,7 @@ describe('Real PDF Forensic Investigation: "CV - UĞUR ZAMAN (4).pdf"', () => {
       console.log(`[EDU ${i + 1}] School: "${edu.school}" | Level: "${edu.level}" | Field: "${edu.field}" | Year: ${edu.graduationYear}`);
     });
 
-    console.log('--- SKILLS & TOOLS ---');
+    console.log('--- SKILLS ve TOOLS ---');
     const skills = extractDeterministicSkillsAndTools(textResult.text);
     console.log('Professional Skills:', skills.professionalSkills);
     console.log('Technical Skills:', skills.technicalSkills);

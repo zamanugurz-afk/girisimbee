@@ -102,7 +102,7 @@ export class CandidateApplicationService {
       applicantProfileId,
     });
 
-    // Start conversation if messaging service & participant IDs are available
+    // Start conversation if messaging service ve participant IDs are available
     if (messagingDeps?.messagingService && (messagingDeps.applicantUserId || messagingDeps.profileRepo)) {
       try {
         let applicantUserId = messagingDeps.applicantUserId;
