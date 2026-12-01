@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Sparkles, CheckCircle2 } from 'lucide-react';
+import { Sparkles, CheckCircle2, MapPin, Calculator, Scale, Landmark } from 'lucide-react';
 import { HomeInvestmentRadarSection } from '@/components/girisimco/home/HomeInvestmentRadarSection';
 import { HomeBusinessSetupAssistantSection } from '@/components/girisimco/home/HomeBusinessSetupAssistantSection';
 import { HomeLegalAssistantSection } from '@/components/girisimco/legal-assistant/HomeLegalAssistantSection';
@@ -15,6 +15,70 @@ import { cn } from '@/lib/utils';
 import { GC_PAGE_CONTAINER_CLASS } from './layout-scale.config';
 
 export type CockpitTab = 'radar' | 'assistant' | 'legal' | 'grants';
+
+interface CockpitTabConfig {
+  id: CockpitTab;
+  title: string;
+  badge: string;
+  Icon: React.ComponentType<{ className?: string }>;
+  activeBorder: string;
+  activeGlow: string;
+  dotColor: string;
+  iconBg: string;
+  iconColor: string;
+  badgeActiveStyle: string;
+}
+
+const COCKPIT_TABS: CockpitTabConfig[] = [
+  {
+    id: 'radar',
+    title: 'Lokasyon Radarı',
+    badge: 'CANLI',
+    Icon: MapPin,
+    activeBorder: 'border-amber-500/80 dark:border-amber-500/80',
+    activeGlow: 'shadow-[0_0_16px_rgba(245,158,11,0.22)] ring-1 ring-amber-500/30',
+    dotColor: 'bg-amber-500',
+    iconBg: 'bg-amber-50 dark:bg-amber-950/60',
+    iconColor: 'text-amber-600 dark:text-amber-400',
+    badgeActiveStyle: 'bg-amber-500/15 text-amber-800 dark:text-amber-300',
+  },
+  {
+    id: 'assistant',
+    title: 'İş Kurma Asistanı',
+    badge: 'BÜTÇE',
+    Icon: Calculator,
+    activeBorder: 'border-sky-500/80 dark:border-sky-500/80',
+    activeGlow: 'shadow-[0_0_16px_rgba(2,132,199,0.22)] ring-1 ring-sky-500/30',
+    dotColor: 'bg-sky-500',
+    iconBg: 'bg-sky-50 dark:bg-sky-950/60',
+    iconColor: 'text-sky-600 dark:text-sky-400',
+    badgeActiveStyle: 'bg-sky-500/15 text-sky-800 dark:text-sky-300',
+  },
+  {
+    id: 'legal',
+    title: 'Resmi Başvuru Süreci',
+    badge: 'MEVZUAT',
+    Icon: Scale,
+    activeBorder: 'border-indigo-500/80 dark:border-indigo-500/80',
+    activeGlow: 'shadow-[0_0_16px_rgba(99,102,241,0.22)] ring-1 ring-indigo-500/30',
+    dotColor: 'bg-indigo-500',
+    iconBg: 'bg-indigo-50 dark:bg-indigo-950/60',
+    iconColor: 'text-indigo-600 dark:text-indigo-400',
+    badgeActiveStyle: 'bg-indigo-500/15 text-indigo-800 dark:text-indigo-300',
+  },
+  {
+    id: 'grants',
+    title: 'Hibe ve Teşvik Radarı',
+    badge: 'TEŞVİK',
+    Icon: Landmark,
+    activeBorder: 'border-emerald-500/80 dark:border-emerald-500/80',
+    activeGlow: 'shadow-[0_0_16px_rgba(16,185,129,0.22)] ring-1 ring-emerald-500/30',
+    dotColor: 'bg-emerald-500',
+    iconBg: 'bg-emerald-50 dark:bg-emerald-950/60',
+    iconColor: 'text-emerald-600 dark:text-emerald-400',
+    badgeActiveStyle: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300',
+  },
+];
 
 interface HomeUnifiedCockpitSectionProps {
   defaultTab?: CockpitTab;
@@ -69,122 +133,63 @@ function UnifiedCockpitInner({ defaultTab = 'radar' }: HomeUnifiedCockpitSection
   return (
     <div id="cockpit-container" className="relative w-full">
       {/* ========================================================================= */}
-      {/* 1. ÜST SEGMENTED SEKME ÇUBUĞU (4'LÜ TAM GENİŞLİK YAN YANA DÜZEN)           */}
+      {/* 1. ÜST SEGMENTED SEKME ÇUBUĞU (4'LÜ TAM GENİŞLİK — BİRLEŞİK TASARIM)      */}
       {/* ========================================================================= */}
-      <div className={cn("mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4 pb-1 space-y-2.5", GC_PAGE_CONTAINER_CLASS)}>
-        <div className="w-full p-1.5 rounded-2xl bg-slate-100/90 dark:bg-zinc-800/90 border border-slate-200/90 dark:border-zinc-700/80 shadow-xs backdrop-blur-md">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-1.5">
-            {/* 1. Sekme: Lokasyon Radarı */}
-            <button
-              type="button"
-              onClick={() => setActiveTab('radar')}
-              className={cn(
-                'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer select-none whitespace-nowrap',
-                activeTab === 'radar'
-                  ? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-sm border border-slate-200/80 dark:border-zinc-700'
-                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-zinc-800/50',
-              )}
-            >
-              <span
-                className={cn(
-                  'w-2 h-2 rounded-full shrink-0 transition-colors',
-                  activeTab === 'radar' ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400',
-                )}
-              />
-              <span className="flex items-center gap-1.5">
-                <span>📍</span>
-                <span>Lokasyon Radarı</span>
-              </span>
-              {activeTab === 'radar' && (
-                <span className="hidden xl:inline-block text-[10.5px] font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded-md">
-                  Canlı Pazar
-                </span>
-              )}
-            </button>
+      <div className={cn("mx-auto w-full px-5 lg:px-8 pt-4 pb-1 space-y-2", GC_PAGE_CONTAINER_CLASS)}>
+        <div className="w-full p-2 rounded-2xl bg-slate-100/90 dark:bg-zinc-800/90 border border-slate-200/90 dark:border-zinc-700/80 shadow-xs backdrop-blur-md">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-2">
+            {COCKPIT_TABS.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={cn(
+                    'group relative flex items-center justify-between gap-1.5 py-2.5 sm:py-3 px-2.5 sm:px-3 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-300 cursor-pointer select-none text-left min-w-0',
+                    isActive
+                      ? cn('bg-white dark:bg-zinc-900 text-slate-950 dark:text-white border-2', tab.activeBorder, tab.activeGlow)
+                      : 'bg-transparent border border-transparent text-slate-700 dark:text-zinc-300 hover:bg-white/60 dark:hover:bg-zinc-900/60 hover:text-slate-950 dark:hover:text-white',
+                  )}
+                >
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span
+                      className={cn(
+                        'w-2 h-2 rounded-full shrink-0 transition-opacity',
+                        isActive ? cn(tab.dotColor, 'opacity-100 animate-pulse') : 'bg-slate-400 opacity-50 group-hover:opacity-80',
+                      )}
+                    />
+                    <div
+                      className={cn(
+                        'w-6 h-6 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center shrink-0 transition-transform group-hover:scale-105',
+                        isActive ? tab.iconBg : 'bg-slate-200/60 dark:bg-zinc-800/60',
+                      )}
+                    >
+                      <tab.Icon
+                        className={cn(
+                          'w-3.5 h-3.5 sm:w-4 sm:h-4 transition-colors',
+                          isActive ? tab.iconColor : 'text-slate-500 dark:text-zinc-400 group-hover:text-slate-800 dark:group-hover:text-zinc-200',
+                        )}
+                      />
+                    </div>
+                    <span className="truncate tracking-tight font-extrabold text-[12px] sm:text-[13px]">
+                      {tab.title}
+                    </span>
+                  </div>
 
-            {/* 2. Sekme: İş Kurma Asistanı */}
-            <button
-              type="button"
-              onClick={() => setActiveTab('assistant')}
-              className={cn(
-                'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer select-none whitespace-nowrap',
-                activeTab === 'assistant'
-                  ? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-sm border border-slate-200/80 dark:border-zinc-700'
-                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-zinc-800/50',
-              )}
-            >
-              <span
-                className={cn(
-                  'w-2 h-2 rounded-full shrink-0 transition-colors',
-                  activeTab === 'assistant' ? 'bg-sky-500 animate-pulse' : 'bg-slate-400',
-                )}
-              />
-              <span className="flex items-center gap-1.5">
-                <span>🤖</span>
-                <span>İş Kurma Asistanı</span>
-              </span>
-              {activeTab === 'assistant' && (
-                <span className="hidden xl:inline-block text-[10.5px] font-semibold text-sky-800 dark:text-sky-300 bg-sky-500/10 px-2 py-0.5 rounded-md">
-                  Bütçe Robotu
-                </span>
-              )}
-            </button>
-
-            {/* 3. Sekme: Resmi Başvuru Süreci */}
-            <button
-              type="button"
-              onClick={() => setActiveTab('legal')}
-              className={cn(
-                'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer select-none whitespace-nowrap',
-                activeTab === 'legal'
-                  ? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-sm border border-slate-200/80 dark:border-zinc-700'
-                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-zinc-800/50',
-              )}
-            >
-              <span
-                className={cn(
-                  'w-2 h-2 rounded-full shrink-0 transition-colors',
-                  activeTab === 'legal' ? 'bg-indigo-500 animate-pulse' : 'bg-slate-400',
-                )}
-              />
-              <span className="flex items-center gap-1.5">
-                <span>⚖️</span>
-                <span>Resmi Başvuru Süreci</span>
-              </span>
-              {activeTab === 'legal' && (
-                <span className="hidden xl:inline-block text-[10.5px] font-semibold text-indigo-800 dark:text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded-md">
-                  Mevzuat 2026
-                </span>
-              )}
-            </button>
-
-            {/* 4. Sekme: Hibe & Teşvik Radarı */}
-            <button
-              type="button"
-              onClick={() => setActiveTab('grants')}
-              className={cn(
-                'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer select-none whitespace-nowrap',
-                activeTab === 'grants'
-                  ? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-sm border border-slate-200/80 dark:border-zinc-700'
-                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-zinc-800/50',
-              )}
-            >
-              <span
-                className={cn(
-                  'w-2 h-2 rounded-full shrink-0 transition-colors',
-                  activeTab === 'grants' ? 'bg-teal-500 animate-pulse' : 'bg-slate-400',
-                )}
-              />
-              <span className="flex items-center gap-1.5">
-                <span>🏛️</span>
-                <span>Hibe ve Teşvik Radarı</span>
-              </span>
-              {activeTab === 'grants' && (
-                <span className="hidden xl:inline-block text-[10.5px] font-semibold text-teal-800 dark:text-teal-300 bg-teal-500/10 px-2 py-0.5 rounded-md">
-                  2026 Teşvikleri
-                </span>
-              )}
-            </button>
+                  <span
+                    className={cn(
+                      'hidden xl:inline-block text-[9px] uppercase font-black tracking-wider px-1.5 py-0.5 rounded-full shrink-0 transition-all border',
+                      isActive
+                        ? cn(tab.badgeActiveStyle, 'border-transparent')
+                        : 'bg-slate-200/60 dark:bg-zinc-800/60 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-zinc-700',
+                    )}
+                  >
+                    {tab.badge}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -213,7 +218,7 @@ function UnifiedCockpitInner({ defaultTab = 'radar' }: HomeUnifiedCockpitSection
       {/* ========================================================================= */}
       {/* 3. ALT BİLGİLENDİRME & AYLIK GÜNCELLEME ONAY SATIRI                      */}
       {/* ========================================================================= */}
-      <div className={cn("mx-auto w-full px-4 sm:px-6 lg:px-8 pt-3 pb-0", GC_PAGE_CONTAINER_CLASS)}>
+      <div className={cn("mx-auto w-full px-5 lg:px-8 pt-3 pb-0", GC_PAGE_CONTAINER_CLASS)}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 px-2 text-[11.5px] text-muted-foreground font-medium">
           <div className="flex items-center gap-1.5 truncate">
             <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />

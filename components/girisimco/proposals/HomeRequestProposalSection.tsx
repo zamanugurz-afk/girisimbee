@@ -259,17 +259,17 @@ export function HomeRequestProposalSection({
         className,
       )}
     >
-      <div className="rounded-3xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/90 dark:border-zinc-800 shadow-md backdrop-blur-md p-4 sm:p-5 lg:p-6 space-y-4">
+      <div className="relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/90 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-slate-100 dark:ring-white/5 p-4 sm:p-5 lg:p-6 space-y-4">
         {/* ========================================================================= */}
         {/* ÜST BİLGİ VE BAŞLIK ŞERİDİ                                                */}
         {/* ========================================================================= */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/70 dark:border-zinc-800 pb-3">
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
-              <span className="p-1.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+              <span className="p-1.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                 <Zap className="w-4 h-4" />
               </span>
-              <h2 className="font-display text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight">
+              <h2 className="font-sans text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                 Teklif Al ve <span className="text-amber-500">Karşılaştır</span>
               </h2>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
@@ -648,7 +648,7 @@ export function HomeRequestProposalSection({
                 <button
                   type="submit"
                   disabled={selectedJobIds.length === 0}
-                  className="w-full h-9 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs font-black transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-bold transition-all shadow-xs shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>
@@ -776,80 +776,124 @@ export function HomeRequestProposalSection({
           </div>
 
           {/* ===================================================================== */}
-          {/* C. SAĞ SÜTUN: GÜVEN, RAYİÇ VE HESAP KOKPİTİ (lg:col-span-3)              */}
+          {/* C. SAĞ SÜTUN: GÜVEN, RAYİÇ VE HESAP KOKPİTİ (lg:col-span-3)           */}
           {/* ===================================================================== */}
-          <div className="lg:col-span-3 flex flex-col justify-between space-y-3 lg:border-l lg:border-slate-200/70 dark:lg:border-zinc-800 lg:pl-5">
-            <div className="space-y-2.5">
+          <div className="lg:col-span-3 flex flex-col justify-between space-y-3.5 border-t lg:border-t-0 lg:border-l border-slate-200/70 dark:border-zinc-800/80 pt-4 lg:pt-0 lg:pl-5">
+            <div className="space-y-3 flex-1 flex flex-col justify-center">
               
-              {/* 1. Üst Kart: Eşleşen Esnaf & Bölge Özeti */}
-              <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 dark:bg-amber-950/20 space-y-1 text-xs">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-black uppercase text-amber-900 dark:text-amber-300">
+              {/* 1. Üst Kart: Bölgesel Eşleşme (Birleşik Kokpit Standardı) */}
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-emerald-500/15 via-emerald-500/5 to-slate-50 dark:to-zinc-900 border border-emerald-500/30 space-y-2.5 overflow-hidden">
+                <div className="flex items-center gap-1.5">
+                  <Zap className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span className="text-xs font-bold text-emerald-900 dark:text-emerald-300">
                     Bölgesel Eşleşme
                   </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200">
-                    {matchingResult.all.length} {activeProfession.shortTitle}
+                </div>
+
+                <div className="flex items-center justify-between gap-1.5 min-w-0">
+                  <div className="flex items-baseline gap-1.5 shrink-0">
+                    <span className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight tabular-nums">
+                      {matchingResult.all.length}
+                    </span>
+                    <span className="text-xs text-muted-foreground font-semibold">
+                      {activeProfession.shortTitle}
+                    </span>
+                  </div>
+                  <span className="text-[10.5px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-900 dark:text-emerald-200 text-center leading-tight whitespace-nowrap truncate">
+                    {selectedDistrict}
                   </span>
                 </div>
-                <h4 className="text-sm font-extrabold text-amber-950 dark:text-amber-200">
-                  {selectedDistrict} / {selectedCity}
-                </h4>
-                <p className="text-[10.5px] text-amber-800 dark:text-amber-300/80 leading-tight">
-                  Talebiniz {selectedDistrict.startsWith('Tüm') ? `${selectedCity} genelindeki` : `${selectedDistrict} bölgesindeki`} doğrulanmış {activeProfession.shortTitle.toLowerCase()} kartvizitlerine eş zamanlı iletilir.
+
+                <div className="pt-1.5 border-t border-emerald-500/20">
+                  <p className="text-[10.5px] font-medium text-muted-foreground leading-snug">
+                    Talebiniz {selectedDistrict.startsWith('Tüm') ? `${selectedCity} genelindeki` : `${selectedDistrict} bölgesindeki`} doğrulanmış {activeProfession.shortTitle.toLowerCase()} kartvizitlerine eş zamanlı iletilir.
+                  </p>
+                </div>
+              </div>
+
+              {/* 2. Kart: 2026 Mevzuat ve Yasal Taban Garantisi */}
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
+                <div className="flex items-center justify-between gap-1.5">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 whitespace-nowrap">
+                      Taban Fiyat Kalkanı
+                    </span>
+                  </div>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 whitespace-nowrap shrink-0">
+                    2026 Garanti
+                  </span>
+                </div>
+
+                <p className="text-[10.5px] text-muted-foreground leading-snug">
+                  Girişimbee üzerinde hiçbir usta veya meslek sahibi resmi taban ücretin altında korsan fiyat veremez.
                 </p>
+
+                <div className="pt-1.5 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs">
+                  <span className="text-muted-foreground font-medium">Yasal Taban Sınırı:</span>
+                  <span className="font-black text-slate-900 dark:text-white tabular-nums whitespace-nowrap">
+                    {formatCurrencyTRY(budgetSummary.totalFloorFee)}
+                  </span>
+                </div>
               </div>
 
-              {/* 2. Kart: 2026 Mevzuat & Yasal Taban Garantisi */}
-              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200/80 dark:border-zinc-700/80 space-y-2 text-xs">
-                <div className="flex items-center gap-1.5 font-bold text-slate-900 dark:text-white">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  <span>Resmi Taban Fiyat Kalkanı</span>
+              {/* 3. Kart: Tahmini Referans Bütçe Özeti (Birleşik Kokpit Standardı) */}
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 uppercase tracking-wider">
+                    Tahmini Bütçe
+                  </span>
+                  <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400">
+                    Canlı
+                  </span>
                 </div>
 
-                <div className="space-y-1 text-[11px]">
-                  <div className="flex items-center justify-between text-muted-foreground">
-                    <span>Yasal Taban Alt Sınır:</span>
-                    <strong className="text-slate-900 dark:text-white tabular-nums">
-                      {formatCurrencyTRY(budgetSummary.totalFloorFee)}
-                    </strong>
+                <div className="space-y-1.5 text-xs">
+                  <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800">
+                    <span className="text-muted-foreground">Seçili Kalem:</span>
+                    <span className="font-bold text-slate-900 dark:text-zinc-100 whitespace-nowrap">
+                      {selectedJobObjects.length} Hizmet
+                    </span>
                   </div>
-                  <div className="flex items-center justify-between text-muted-foreground">
-                    <span>Bölge Rayiç Ortalaması:</span>
-                    <strong className="text-amber-700 dark:text-amber-400 tabular-nums">
+
+                  <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800">
+                    <span className="text-muted-foreground">Bölge Segmenti:</span>
+                    <span className="font-bold text-slate-900 dark:text-zinc-100 truncate text-right max-w-[135px]">
+                      {regionalInfo.tierName}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between py-1">
+                    <span className="text-muted-foreground">Bölge Rayici:</span>
+                    <span className="font-black text-emerald-600 dark:text-emerald-400 tabular-nums whitespace-nowrap">
                       {formatCurrencyTRY(budgetSummary.totalMarketFee)}
-                    </strong>
+                    </span>
                   </div>
-                </div>
-
-                <div className="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/60 dark:border-zinc-700/60 text-[9.5px] text-muted-foreground leading-tight">
-                  Girişimbee üzerinde hiçbir usta veya meslek sahibi resmi tabanın altında kalitesiz veya korsan fiyat veremez.
-                </div>
-              </div>
-
-              {/* 3. Kart: Referans Bütçe ve Seçili Alıcılar */}
-              <div className="p-3.5 rounded-2xl bg-slate-900 text-white dark:bg-zinc-950 border border-slate-800 dark:border-zinc-800 space-y-2 text-xs">
-                <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block">
-                  Tahmini Referans Bütçe
-                </span>
-                <div className="text-2xl font-black text-emerald-400 tabular-nums">
-                  {formatCurrencyTRY(budgetSummary.totalMarketFee)}
-                </div>
-                <div className="text-[10px] text-slate-300">
-                  {selectedJobObjects.length} Hizmet Kalemi • {selectedDistrict} ({regionalInfo.tierName})
                 </div>
               </div>
             </div>
 
             {/* Alt Aksiyon Butonları */}
-            <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-zinc-800/80">
+            <div className="space-y-2 pt-1">
+              {onNavigateToTariffs && (
+                <button
+                  type="button"
+                  onClick={() => onNavigateToTariffs(activeProfession.id)}
+                  className="w-full h-9 rounded-xl border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Award className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                  <span className="truncate">2026 Tarife Detaylarını Gör</span>
+                </button>
+              )}
+
               {onNavigateToRadar && (
                 <button
                   type="button"
                   onClick={() => onNavigateToRadar(activeProfession.id)}
-                  className="w-full h-8 rounded-xl border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800/60 text-slate-700 dark:text-zinc-300 text-[10.5px] font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full h-9 rounded-xl border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <MapPin className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                  <span className="truncate">Haritada Kartvizitleri Gör →</span>
+                  <span className="truncate">Haritada Kartvizitleri Gör</span>
                 </button>
               )}
             </div>

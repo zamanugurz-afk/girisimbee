@@ -1,11 +1,12 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Compass, Scale, Zap } from 'lucide-react';
+import { Compass, Scale, Zap, Sparkles, CheckCircle2 } from 'lucide-react';
 import { HomeReferansimRadarSection } from './HomeReferansimRadarSection';
 import { HomeProfessionalTariffsSection } from '@/components/girisimco/tariffs/HomeProfessionalTariffsSection';
 import { HomeRequestProposalSection } from '@/components/girisimco/proposals/HomeRequestProposalSection';
 import { useUnifiedCockpit } from '@/features/common/context/UnifiedCockpitContext';
+import { getRegulatoryBadgeText } from '@/features/common/config/market-version.config';
 import { GC_PAGE_CONTAINER_CLASS } from './layout-scale.config';
 import { cn } from '@/lib/utils';
 
@@ -32,7 +33,7 @@ const REFERANS_TABS: ReferansTabConfig[] = [
     Icon: Compass,
     activeBorder: 'border-amber-500/80 dark:border-amber-500/80',
     activeGlow: 'shadow-[0_0_16px_rgba(245,158,11,0.22)] ring-1 ring-amber-500/30',
-    dotColor: 'text-amber-500',
+    dotColor: 'bg-amber-500',
     iconBg: 'bg-amber-50 dark:bg-amber-950/60',
     iconColor: 'text-amber-600 dark:text-amber-400',
     badgeActiveStyle: 'bg-amber-500/15 text-amber-800 dark:text-amber-300',
@@ -44,7 +45,7 @@ const REFERANS_TABS: ReferansTabConfig[] = [
     Icon: Scale,
     activeBorder: 'border-sky-500/80 dark:border-sky-500/80',
     activeGlow: 'shadow-[0_0_16px_rgba(2,132,199,0.22)] ring-1 ring-sky-500/30',
-    dotColor: 'text-sky-500',
+    dotColor: 'bg-sky-500',
     iconBg: 'bg-sky-50 dark:bg-sky-950/60',
     iconColor: 'text-sky-600 dark:text-sky-400',
     badgeActiveStyle: 'bg-sky-500/15 text-sky-800 dark:text-sky-300',
@@ -56,7 +57,7 @@ const REFERANS_TABS: ReferansTabConfig[] = [
     Icon: Zap,
     activeBorder: 'border-emerald-500/80 dark:border-emerald-500/80',
     activeGlow: 'shadow-[0_0_16px_rgba(16,185,129,0.22)] ring-1 ring-emerald-500/30',
-    dotColor: 'text-emerald-500',
+    dotColor: 'bg-emerald-500',
     iconBg: 'bg-emerald-50 dark:bg-emerald-950/60',
     iconColor: 'text-emerald-600 dark:text-emerald-400',
     badgeActiveStyle: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300',
@@ -287,8 +288,7 @@ export function HomeGirisimbeeReferansSection({
                     <span
                       className={cn(
                         'w-2 h-2 rounded-full shrink-0 transition-opacity',
-                        tab.dotColor,
-                        isActive || isBlinking ? 'opacity-100 animate-pulse' : 'opacity-40 group-hover:opacity-75',
+                        isActive || isBlinking ? cn(tab.dotColor, 'opacity-100 animate-pulse') : 'bg-slate-400 opacity-50 group-hover:opacity-80',
                       )}
                     />
                     <div
@@ -367,6 +367,27 @@ export function HomeGirisimbeeReferansSection({
             onNavigateToTariffs={handleNavigateToTariffs}
           />
         )}
+      </div>
+
+      {/* ========================================================================= */}
+      {/* 3. ALT BİLGİLENDİRME VE AYLIK GÜNCELLEME ONAY SATIRI (KOKPİT STANDARDI)  */}
+      {/* ========================================================================= */}
+      <div className={cn("mx-auto w-full px-5 lg:px-8 pt-3 pb-0", GC_PAGE_CONTAINER_CLASS)}>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 px-2 text-[11.5px] text-muted-foreground font-medium">
+          <div className="flex items-center gap-1.5 truncate">
+            <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+            <span className="truncate">
+              {activeTab === 'radar' && 'Bireysel kullanıcılar için doğrudan hizmet ve teklif alma • Esnaf ve işletmeler için yerel iş paslaşma ağı'}
+              {activeTab === 'tariffs' && '81 il ve ilçede meslek odaları, TBB, TÜRMOB ve TESK 2026 güncel hizmet ücret tarifelerini hesaplayın'}
+              {activeTab === 'proposals' && 'Bölgenizdeki doğrulanmış esnaf ve uzmanlardan yasal asgari taban garantili şeffaf teklifler toplayın'}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold shrink-0">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+            <span>{getRegulatoryBadgeText()}</span>
+          </div>
+        </div>
       </div>
     </div>
   );

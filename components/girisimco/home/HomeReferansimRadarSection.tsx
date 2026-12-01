@@ -769,13 +769,13 @@ export function HomeReferansimRadarSection({
                 <div className="inline-flex items-baseline gap-2">
                   <h2
                     id="home-referans-heading"
-                    className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[2.2rem] xl:text-[2.5rem] font-black tracking-tight text-slate-900 dark:text-white select-none whitespace-nowrap leading-[1.25]"
+                    className="font-sans text-3xl sm:text-4xl lg:text-[40px] font-extrabold tracking-tight text-slate-900 dark:text-white select-none whitespace-nowrap leading-tight"
                   >
                     Benim <span className="text-amber-500">Referansım</span>
                   </h2>
                 </div>
                 <div className="h-1.5 w-16 rounded-full bg-gradient-to-r from-teal-400 to-amber-500" />
-                <p className="text-[11.5px] sm:text-xs text-muted-foreground leading-snug pt-0.5">
+                <p className="text-[12px] sm:text-[13px] text-muted-foreground leading-relaxed pt-0.5">
                   <strong className="text-slate-900 dark:text-zinc-100 font-semibold">Bireysel kullanıcılar</strong> için çevresindeki esnaftan doğrudan teklif ve hizmet alma; <strong className="text-slate-900 dark:text-zinc-100 font-semibold">esnaf ve işletmeler</strong> için komşu işletmelerle dijital kartvizit ağı ve yerel iş paslaşma platformu.
                 </p>
               </div>
@@ -1050,19 +1050,21 @@ export function HomeReferansimRadarSection({
           </div>
         </div>
 
-        {/* Alt Bilgilendirme ve Güncelleme Onay Satırı (Lokasyon Radarı ile Birebir Eşit) */}
-        <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 px-2 text-[11.5px] text-muted-foreground font-medium">
-          <div className="flex items-center gap-1.5 truncate">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-            <span className="truncate">
-              Bireysel kullanıcılar için doğrudan hizmet ve teklif alma • Esnaf ve işletmeler için yerel iş paslaşma ve dijital kartvizit ağı
-            </span>
+        {/* Alt Bilgilendirme Satırı (Yalnızca bağımsız sayfada gösterilir; ana sayfada kokpit satırı ortaktır) */}
+        {!fold && (
+          <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 px-2 text-[11.5px] text-muted-foreground font-medium">
+            <div className="flex items-center gap-1.5 truncate">
+              <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+              <span className="truncate">
+                Bireysel kullanıcılar için doğrudan hizmet ve teklif alma • Esnaf ve işletmeler için yerel iş paslaşma ve dijital kartvizit ağı
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold shrink-0">
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+              <span>1 Ekim 2026 Güncel</span>
+            </div>
           </div>
-          <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold shrink-0">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span>1 Ekim 2026 Güncel</span>
-          </div>
-        </div>
+        )}
       </div>
 
       {/* ========================================================================= */}

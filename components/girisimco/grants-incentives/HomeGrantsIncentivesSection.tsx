@@ -258,7 +258,7 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
   return (
     <section
       id="grants-section"
-      className={cn("relative mx-auto w-full px-4 sm:px-6 lg:px-8", embedded ? "pt-3 pb-0" : "py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}
+      className={cn("relative mx-auto w-full px-5 lg:px-8", embedded ? "pt-3 pb-0" : "py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}
     >
       {/* 3 SÜTUNLU UYUMLANDIRILMIŞ FERAH KOKPİT */}
       <div className="relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-slate-100 dark:ring-white/5">
@@ -867,36 +867,52 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
           </div>
 
           {/* ========================================================================= */}
-          {/* C. SAĞ SÜTUN: TOPLAM DEVLET DESTEĞİ & GİRİŞİMCİ FİLTRELERİ (col-span-3)   */}
           {/* ========================================================================= */}
-          <div className="lg:col-span-3 flex flex-col justify-between space-y-4 border-t lg:border-t-0 lg:border-l border-slate-200/70 dark:border-zinc-800/80 pt-5 lg:pt-0 lg:pl-5">
-            <div className="space-y-3.5">
-              {/* 1. Toplam Potansiyel Devlet Desteği Kartı */}
-              <div className="p-4 rounded-3xl bg-gradient-to-br from-emerald-500/15 via-teal-500/10 to-transparent border border-emerald-500/40 space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-900 dark:text-emerald-300">
+          {/* C. SAĞ SÜTUN: TOPLAM DEVLET DESTEĞİ VE GİRİŞİMCİ FİLTRELERİ (col-span-3)  */}
+          {/* ========================================================================= */}
+          <div className="lg:col-span-3 flex flex-col justify-between space-y-3.5 border-t lg:border-t-0 lg:border-l border-slate-200/70 dark:border-zinc-800/80 pt-4 lg:pt-0 lg:pl-5">
+            <div className="space-y-3 flex-1 flex flex-col justify-center">
+              {/* 1. Toplam Potansiyel Devlet Desteği Kartı (Birleşik Kokpit Standardı) */}
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-emerald-500/15 via-emerald-500/5 to-slate-50 dark:to-zinc-900 border border-emerald-500/30 space-y-2.5 overflow-hidden">
+                <div className="flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <span className="text-xs font-bold text-emerald-900 dark:text-emerald-300">
                     Toplam Devlet Desteği
                   </span>
-                  <Landmark className="w-4 h-4 text-emerald-600" />
                 </div>
 
-                <div className="text-2xl font-black text-emerald-700 dark:text-emerald-300">
-                  {formatCurrency(totalCalculatedBenefits)}
+                <div className="flex items-center justify-between gap-1.5 min-w-0">
+                  <span className="text-2xl sm:text-[26px] font-extrabold text-emerald-700 dark:text-emerald-300 tracking-tight tabular-nums whitespace-nowrap">
+                    {formatCurrency(totalCalculatedBenefits)}
+                  </span>
+                  <span className="text-[10.5px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-800 dark:text-emerald-200 text-center leading-tight whitespace-nowrap shrink-0">
+                    2026 Aktif
+                  </span>
                 </div>
 
-                <p className="text-[10px] text-muted-foreground leading-tight">
-                  Seçili profilinizle kazanılabilecek hibe, 3 yıllık vergi muafiyeti ve Bağ-Kur tasarruflarının canlı toplamıdır.
-                </p>
+                <div className="space-y-1 pt-1.5 border-t border-emerald-500/20 text-xs">
+                  <p className="text-[10.5px] font-medium text-muted-foreground leading-snug">
+                    Seçili profilinizle kazanılabilecek hibe, vergi muafiyeti ve Bağ-Kur tasarruflarının canlı toplamı.
+                  </p>
+                </div>
               </div>
 
               {/* 2. Girişimci Profil Filtreleri */}
-              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700 space-y-2 text-xs">
-                <span className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block">
-                  Girişimci Profil Filtreleri
-                </span>
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2 text-xs">
+                <div className="flex items-center justify-between gap-1.5">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <UserCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 truncate">
+                      Girişimci Profili
+                    </span>
+                  </div>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 whitespace-nowrap shrink-0">
+                    Canlı Filtre
+                  </span>
+                </div>
 
                 <div className="space-y-1.5">
-                  <label className="flex items-center gap-2 p-1.5 rounded-xl bg-white dark:bg-zinc-800 border border-slate-200/80 dark:border-zinc-700 text-xs font-bold cursor-pointer select-none">
+                  <label className="flex items-center gap-2 p-1.5 rounded-xl bg-slate-50/80 dark:bg-zinc-800/60 border border-slate-200/70 dark:border-zinc-700 text-xs font-bold cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={filters.isYoungEntrepreneur}
@@ -915,7 +931,7 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
                     </div>
                   </label>
 
-                  <label className="flex items-center gap-2 p-1.5 rounded-xl bg-white dark:bg-zinc-800 border border-slate-200/80 dark:border-zinc-700 text-xs font-bold cursor-pointer select-none">
+                  <label className="flex items-center gap-2 p-1.5 rounded-xl bg-slate-50/80 dark:bg-zinc-800/60 border border-slate-200/70 dark:border-zinc-700 text-xs font-bold cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={filters.isFemaleEntrepreneur}
@@ -937,7 +953,7 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
                     </div>
                   </label>
 
-                  <label className="flex items-center gap-2 p-1.5 rounded-xl bg-white dark:bg-zinc-800 border border-slate-200/80 dark:border-zinc-700 text-xs font-bold cursor-pointer select-none">
+                  <label className="flex items-center gap-2 p-1.5 rounded-xl bg-slate-50/80 dark:bg-zinc-800/60 border border-slate-200/70 dark:border-zinc-700 text-xs font-bold cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={filters.isPreEstablishment}
@@ -961,33 +977,48 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
                 </div>
               </div>
 
-              {/* 3. Teşvik Uygunluk Karnesi */}
-              <div className="p-3 rounded-2xl bg-slate-100/80 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 space-y-1.5 text-[11px]">
+              {/* 3. Teşvik Uygunluk Özeti */}
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">KOSGEB NACE:</span>
-                  <span className="font-bold text-emerald-600">✓ Destek Kapsamında</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">Bölgesel Derece:</span>
-                  <span className="font-bold text-slate-800 dark:text-zinc-200">{incentiveZone.zone}. Bölge</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">Genç Girişimci:</span>
-                  <span className="font-bold text-sky-600">
-                    {filters.isYoungEntrepreneur ? '%100 Aktif' : 'Pasif'}
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-zinc-100">
+                    Teşvik Özeti
                   </span>
+                  <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                    Canlı
+                  </span>
+                </div>
+
+                <div className="space-y-1.5 text-xs">
+                  <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800">
+                    <span className="text-muted-foreground">KOSGEB NACE:</span>
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                      ✓ Destek Kapsamında
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800">
+                    <span className="text-muted-foreground">Bölgesel Derece:</span>
+                    <span className="font-bold text-slate-900 dark:text-zinc-100 whitespace-nowrap">
+                      {incentiveZone.zone}. Bölge
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between py-1">
+                    <span className="text-muted-foreground">Genç Girişimci:</span>
+                    <span className="font-bold text-sky-600 dark:text-sky-400 whitespace-nowrap">
+                      {filters.isYoungEntrepreneur ? '%100 Aktif' : 'Pasif'}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Sağ Alt Aksiyon Butonları */}
-            <div className="space-y-2 pt-2">
+            <div className="space-y-2 pt-1">
               <Button
                 type="button"
                 onClick={() => setShowReportModal(true)}
-                className="w-full h-10 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs gap-2 shadow-md cursor-pointer"
+                className="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs gap-2 shadow-xs cursor-pointer"
               >
-                <Download className="w-4 h-4" />
+                <Download className="w-4 h-4 shrink-0" />
                 <span>Teşvik ve Hibe Raporunu İndir</span>
               </Button>
 
@@ -998,9 +1029,9 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
                   setShowConsultantModal(true);
                   setConsultantFormSubmitted(false);
                 }}
-                className="w-full h-10 rounded-2xl border-slate-300 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-200 font-bold text-xs gap-2 cursor-pointer"
+                className="w-full h-9 rounded-xl border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-bold text-xs gap-1.5 cursor-pointer"
               >
-                <Briefcase className="w-4 h-4 text-emerald-600" />
+                <Briefcase className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                 <span>KOSGEB Danışmanı ile Görüş</span>
               </Button>
             </div>

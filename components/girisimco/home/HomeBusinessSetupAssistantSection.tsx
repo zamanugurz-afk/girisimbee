@@ -399,7 +399,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
   };
 
   return (
-    <section id="assistant-section" className={cn("relative mx-auto w-full px-4 sm:px-6 lg:px-8", embedded ? "pt-3 pb-0" : "py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}>
+    <section id="assistant-section" className={cn("relative mx-auto w-full px-5 lg:px-8", embedded ? "pt-3 pb-0" : "py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}>
       
       {/* ========================================================================= */}
       {/* 2. ANA ASİSTAN KOKPİTİ (3 ENTEGRE SÜTUN - LOKASYON RADARI BÜTÜNLÜĞÜNDE)     */}

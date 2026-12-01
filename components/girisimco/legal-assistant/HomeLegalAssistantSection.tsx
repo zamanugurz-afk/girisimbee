@@ -310,7 +310,7 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
   return (
     <section
       id="legal-section"
-      className={cn("relative mx-auto w-full px-4 sm:px-6 lg:px-8", embedded ? "pt-3 pb-0" : "py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}
+      className={cn("relative mx-auto w-full px-5 lg:px-8", embedded ? "pt-3 pb-0" : "py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}
     >
       {/* 2. ANA HUKUK KOKPİTİ (3 ENTEGRE SÜTUN - İLK 2 KART MİMARİSİYLE BİREBİR AYNI) */}
       <div className="relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-slate-100 dark:ring-white/5">
@@ -785,85 +785,117 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
           </div>
 
           {/* ========================================================================= */}
-          {/* C. SAĞ SÜTUN: MEVZUAT SKORU, ASGARİ SERMAYE & HARÇLAR (lg:col-span-3)     */}
+          {/* C. SAĞ SÜTUN: MEVZUAT SKORU, ASGARİ SERMAYE VE HARÇLAR (lg:col-span-3)    */}
           {/* ========================================================================= */}
-          <div className="lg:col-span-3 flex flex-col justify-between space-y-4 border-t lg:border-t-0 lg:border-l border-slate-200/70 dark:border-zinc-800/80 pt-5 lg:pt-0 lg:pl-5">
-            <div className="space-y-3">
-              {/* 1. AI Mevzuat & Uyum Skoru Kartı */}
-              <div className="p-3.5 rounded-2xl bg-indigo-500/5 border border-indigo-500/20">
-                <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1">
-                    <Scale className="w-3.5 h-3.5" /> AI Mevzuat ve Uyum Skoru
+          <div className="lg:col-span-3 flex flex-col justify-between space-y-3.5 border-t lg:border-t-0 lg:border-l border-slate-200/70 dark:border-zinc-800/80 pt-4 lg:pt-0 lg:pl-5">
+            <div className="space-y-3 flex-1 flex flex-col justify-center">
+              {/* 1. AI Mevzuat ve Uyum Skoru Kartı (Birleşik Kokpit Standardı) */}
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-indigo-500/15 via-indigo-500/5 to-slate-50 dark:to-zinc-900 border border-indigo-500/30 space-y-2.5 overflow-hidden">
+                <div className="flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-indigo-500 shrink-0" />
+                  <span className="text-xs font-bold text-indigo-900 dark:text-indigo-300">
+                    AI Mevzuat ve Uyum Skoru
                   </span>
-                  <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-[10px] font-bold">
+                </div>
+
+                <div className="flex items-center justify-between gap-1.5 min-w-0">
+                  <div className="flex items-baseline gap-1 shrink-0">
+                    <span className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                      9.4
+                    </span>
+                    <span className="text-xs text-muted-foreground font-semibold">/ 10</span>
+                  </div>
+                  <span className="text-[10.5px] font-bold px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-900 dark:text-indigo-200 text-center leading-tight whitespace-nowrap">
                     Resmi Uyumlu
                   </span>
                 </div>
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-2xl font-black text-slate-900 dark:text-white">9.4</span>
-                  <span className="text-xs text-muted-foreground">/ 10</span>
+
+                <div className="space-y-1 pt-1.5 border-t border-indigo-500/20 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-slate-700 dark:text-zinc-300">Bürokrasi Karmaşıklığı</span>
+                    <span className="font-bold text-slate-900 dark:text-white">%35</span>
+                  </div>
+                  <div className="h-1.5 w-full bg-slate-200/80 dark:bg-zinc-800 rounded-full overflow-hidden">
+                    <div className="h-full rounded-full bg-indigo-500 w-[35%]" />
+                  </div>
+                  <p className="text-[10.5px] font-medium text-muted-foreground leading-snug pt-0.5">
+                    Orta seviye başvuru adımı ve standart resmi onay süreci.
+                  </p>
                 </div>
-                <span className="text-[10.5px] text-muted-foreground mt-1 block">
-                  Bürokrasi Karmaşıklığı: %35 (Orta Seviye)
-                </span>
               </div>
 
-              {/* 2. 2026 Mevzuat & Asgari Sermaye Şartı Kartı */}
-              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200/80 dark:border-zinc-700/80 space-y-1">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10.5px] font-bold text-muted-foreground">
-                    2026 Mevzuat Şartı
-                  </span>
-                  <span className="px-2 py-0.2 rounded bg-slate-200 dark:bg-zinc-700 text-slate-700 dark:text-zinc-300 text-[9.5px] font-bold">
+              {/* 2. 2026 Mevzuat ve Asgari Sermaye Şartı Kartı */}
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
+                <div className="flex items-center justify-between gap-1.5">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <Scale className="w-4 h-4 text-indigo-600 shrink-0" />
+                    <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 truncate">
+                      2026 Mevzuat Şartı
+                    </span>
+                  </div>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-800 dark:text-indigo-300 whitespace-nowrap shrink-0">
                     Resmi Tebliğ
                   </span>
                 </div>
-                <span className="text-[10px] text-muted-foreground block">
-                  Asgari Yasal Sermaye / Mal Varlığı
-                </span>
-                <span className="text-base font-black text-slate-900 dark:text-zinc-100 block">
-                  {currentRoadmap.statutoryCapitalRequirement.amount > 0
-                    ? formatCurrency(currentRoadmap.statutoryCapitalRequirement.amount)
-                    : 'Sermaye Şartı Yok'}
-                </span>
-                <p className="text-[10px] text-muted-foreground leading-tight pt-0.5">
+
+                <p className="text-[10.5px] text-muted-foreground leading-tight">
                   {currentRoadmap.statutoryCapitalRequirement.legalRef}
                 </p>
+
+                <div className="pt-1.5 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs">
+                  <span className="text-muted-foreground font-medium">Asgari Sermaye:</span>
+                  <span className="font-black text-indigo-900 dark:text-indigo-300 whitespace-nowrap">
+                    {currentRoadmap.statutoryCapitalRequirement.amount > 0
+                      ? formatCurrency(currentRoadmap.statutoryCapitalRequirement.amount)
+                      : 'Sermaye Şartı Yok'}
+                  </span>
+                </div>
               </div>
 
-              {/* 3. Finansal Harç & Süre Özeti */}
-              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200/80 dark:border-zinc-700/80 space-y-2">
+              {/* 3. Resmi Harç ve Süre Özeti */}
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-zinc-100">
                     Resmi Harç Özeti
                   </span>
-                  <span className="text-[10px] font-bold text-indigo-600">2026 Tarife</span>
-                </div>
-
-                <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-200/60 dark:border-zinc-700/60">
-                  <span className="text-muted-foreground">Toplam Harç:</span>
-                  <span className="font-black text-slate-900 dark:text-zinc-100">
-                    {formatCurrency(currentRoadmap.totalEstimatedLegalCost)}
+                  <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400">
+                    2026 Tarife
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-muted-foreground">Tahmini Süre:</span>
-                  <span className="font-bold text-slate-900 dark:text-zinc-100">
-                    {currentRoadmap.estimatedTotalDays}
-                  </span>
+                <div className="space-y-1.5 text-xs">
+                  <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800">
+                    <span className="text-muted-foreground">Toplam Tahmini Harç:</span>
+                    <span className="font-black text-slate-900 dark:text-zinc-100 whitespace-nowrap">
+                      {formatCurrency(currentRoadmap.totalEstimatedLegalCost)}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800">
+                    <span className="text-muted-foreground">Tahmini Süre:</span>
+                    <span className="font-bold text-slate-900 dark:text-zinc-100 whitespace-nowrap">
+                      {currentRoadmap.estimatedTotalDays}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between py-1">
+                    <span className="text-muted-foreground">Aktif Aşama:</span>
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                      {activeStep} / 6 Adım
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Sağ Alt Aksiyon Butonları */}
-            <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-zinc-800">
+            <div className="space-y-2 pt-1">
               <Button
                 type="button"
                 onClick={() => setShowRoadmapPrintModal(true)}
-                className="w-full h-10 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Download className="w-4 h-4" />
+                <Download className="w-4 h-4 shrink-0" />
                 <span>Yol Haritasını PDF İndir</span>
               </Button>
 
@@ -880,9 +912,9 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
                     setShowRoadmapPrintModal(true);
                   }
                 }}
-                className="w-full h-9 rounded-xl border-slate-200 dark:border-zinc-700 text-xs font-bold text-foreground hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full h-9 rounded-xl border-slate-200 dark:border-zinc-700 text-xs font-bold text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <FileCheck2 className="w-4 h-4 text-indigo-600" />
+                <FileCheck2 className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
                 <span>Hazır Sözleşme Paketini Al</span>
               </Button>
             </div>

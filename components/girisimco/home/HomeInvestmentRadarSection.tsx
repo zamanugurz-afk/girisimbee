@@ -529,7 +529,7 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
   }, [radiusMeters, activeLocationTitle, centerLat, centerLng]);
 
   return (
-    <section id="radar-section" className={cn("relative mx-auto w-full px-4 sm:px-6 lg:px-8", embedded ? "pt-3 pb-0" : "py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}>
+    <section id="radar-section" className={cn("relative mx-auto w-full px-5 lg:px-8", embedded ? "pt-3 pb-0" : "py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}>
       {/* 2. ANA RADAR KOKPİTİ (3 ENTEGRE SÜTUN) */}
       <div className="relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-slate-100 dark:ring-white/5">
         {/* Animated Loading Shimmer Bar */}
@@ -865,7 +865,7 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
             {/* Harita Üst Barı: Girişimbee Market Tarzı Vurgulu Başlık & Özet */}
             <div className="flex flex-col pb-0.5 space-y-1">
               <div className="inline-flex items-baseline gap-2">
-                <h2 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white select-none">
+                <h2 className="font-sans text-3xl sm:text-4xl lg:text-[40px] font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white select-none">
                   Lokasyon <span className="text-amber-500">Radarı</span>
                 </h2>
               </div>
