@@ -422,9 +422,10 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
 
                 <div className="grid grid-cols-2 gap-1.5">
                   <select
+                    aria-label="İl Seçimi"
                     value={selectedCity}
                     onChange={(e) => setSelectedCity(e.target.value)}
-                    className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+                    className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
                   >
                     {cityOptions.map((c) => (
                       <option key={c} value={c}>
@@ -434,9 +435,10 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                   </select>
 
                   <select
+                    aria-label="İlçe Seçimi"
                     value={selectedDistrict}
                     onChange={(e) => setSelectedDistrict(e.target.value)}
-                    className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+                    className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
                   >
                     {districtOptions.map((d) => (
                       <option key={d} value={d}>

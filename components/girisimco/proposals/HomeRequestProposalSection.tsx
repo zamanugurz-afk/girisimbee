@@ -52,6 +52,7 @@ import {
 import { proposalCrmService } from '@/features/merchant-proposals';
 import { useBodyScrollLock } from '@/features/common/hooks/use-body-scroll-lock';
 import { GC_PAGE_CONTAINER_CLASS, GC_COCKPIT_CARD_HEIGHT_CLASS } from '@/components/girisimco/home/layout-scale.config';
+import { TURKEY_CITY_RENTAL_RATES } from '@/features/business-setup/data/district-rental-rates';
 import { cn } from '@/lib/utils';
 
 export interface HomeRequestProposalSectionProps {
@@ -307,29 +308,32 @@ export function HomeRequestProposalSection({
           {/* ===================================================================== */}
           <div className="lg:col-span-3 flex flex-col justify-between space-y-3 lg:border-r lg:border-slate-200/70 dark:lg:border-zinc-800 lg:pr-5">
             <div className="space-y-3 min-w-0">
-              {/* 1. Lokasyon Seçimi (Tüm İller & İlçeler) */}
+              {/* 1. Lokasyon Seçimi (81 İl ve İlçe — Lokasyon Radarı Standardı) */}
               <div className="space-y-1.5">
-                <label className="text-[11px] font-black uppercase tracking-wider text-slate-600 dark:text-zinc-400 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-amber-500" />
-                  <span>Hizmet Lokasyonu</span>
+                <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
+                  Hizmet Lokasyonu (81 İl)
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
                   <select
+                    aria-label="İl Seçimi"
                     value={selectedCity}
                     onChange={(e) => handleCityChange(e.target.value)}
-                    className="h-8.5 px-2 rounded-xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 text-xs font-bold text-slate-900 dark:text-white focus:ring-1 focus:ring-amber-500 outline-none cursor-pointer"
+                    className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
                   >
                     {cityOptions.map((city) => (
                       <option key={city} value={city}>
-                        {city}
+                        {TURKEY_CITY_RENTAL_RATES[city]?.plate
+                          ? `${city} (${TURKEY_CITY_RENTAL_RATES[city].plate})`
+                          : city}
                       </option>
                     ))}
                   </select>
 
                   <select
+                    aria-label="İlçe Seçimi"
                     value={selectedDistrict}
                     onChange={(e) => handleDistrictChange(e.target.value)}
-                    className="h-8.5 px-2 rounded-xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 text-xs font-bold text-slate-900 dark:text-white focus:ring-1 focus:ring-amber-500 outline-none cursor-pointer"
+                    className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
                   >
                     {districtOptions.map((district) => (
                       <option key={district} value={district}>

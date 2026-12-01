@@ -49,6 +49,7 @@ import {
 } from '@/features/merchant-referral/components/MerchantAuthRequiredModal';
 import { useAuth } from '@/features/authentication/hooks/use-auth';
 import { GC_PAGE_CONTAINER_CLASS, GC_COCKPIT_CARD_HEIGHT_CLASS } from './layout-scale.config';
+import { TURKEY_CITY_RENTAL_RATES } from '@/features/business-setup/data/district-rental-rates';
 import { cn } from '@/lib/utils';
 
 // Dynamic SSR-Safe Leaflet Harita
@@ -594,51 +595,42 @@ export function HomeReferansimRadarSection({
             {/* ========================================================================= */}
             <div className="lg:col-span-3 flex flex-col justify-between space-y-3 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-5 lg:pb-0 lg:pr-5 lg:h-full">
               <div>
-                {/* 1. Lokasyon Seçimi: İL & İLÇE DROPDOWN */}
-                <div className="mb-3.5 space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-amber-500" />
-                      <span>Lokasyon Seçimi</span>
-                    </label>
-                  </div>
+                {/* 1. Lokasyon Seçimi: 81 İl ve İlçe (Lokasyon Radarı Standardı) */}
+                <div className="mb-3 space-y-1.5">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
+                    Lokasyon Seçimi (81 İl)
+                  </label>
 
                   {/* İl ve İlçe İkili Seçici Izgarası */}
-                  <div className="grid grid-cols-2 gap-2">
-                    {/* İl Seçici (Yalnızca kartviziti olan dolu iller) */}
-                    <div className="relative">
-                      <select
-                        aria-label="İl Seçimi"
-                        value={selectedCity}
-                        onChange={(e) => handleCityChange(e.target.value)}
-                        className="w-full h-10 appearance-none rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 pl-2.5 pr-7 text-xs font-semibold text-slate-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
-                      >
-                        {availableCities.map((city) => (
-                          <option key={city} value={city}>
-                            {city}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none" />
-                    </div>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <select
+                      aria-label="İl Seçimi"
+                      value={selectedCity}
+                      onChange={(e) => handleCityChange(e.target.value)}
+                      className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
+                    >
+                      {availableCities.map((city) => (
+                        <option key={city} value={city}>
+                          {TURKEY_CITY_RENTAL_RATES[city]?.plate
+                            ? `${city} (${TURKEY_CITY_RENTAL_RATES[city].plate})`
+                            : city}
+                        </option>
+                      ))}
+                    </select>
 
-                    {/* İlçe Seçici */}
-                    <div className="relative">
-                      <select
-                        aria-label="İlçe Seçimi"
-                        value={selectedDistrict}
-                        onChange={(e) => handleDistrictChange(e.target.value)}
-                        className="w-full h-10 appearance-none rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 pl-2.5 pr-7 text-xs font-semibold text-slate-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
-                      >
-                        <option value="all">Tümü</option>
-                        {availableDistricts.map((dist) => (
-                          <option key={dist} value={dist}>
-                            {dist}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none" />
-                    </div>
+                    <select
+                      aria-label="İlçe Seçimi"
+                      value={selectedDistrict}
+                      onChange={(e) => handleDistrictChange(e.target.value)}
+                      className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
+                    >
+                      <option value="all">Tümü</option>
+                      {availableDistricts.map((dist) => (
+                        <option key={dist} value={dist}>
+                          {dist}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                 </div>
 
