@@ -148,11 +148,9 @@ export async function middleware(request: NextRequest) {
 
   const hasPreviewCookie = request.cookies.get('gb_preview')?.value === '1';
   const isAllowlistedIp = isClientIpAllowlisted(request);
-  // Public access temporarily open on owner request (close on command)
-  const isPublicAccessOpen = true;
 
   // Localhost, yetkili IP'ler ve önizleme çerezi harici tüm istekleri /bakim sayfasına yönlendir/kapat
-  if (!isLocalhost && !hasPreviewCookie && !isAllowlistedIp && !isPublicAccessOpen) {
+  if (!isLocalhost && !hasPreviewCookie && !isAllowlistedIp) {
     if (!isMaintenanceBypassPath(pathname)) {
       const url = request.nextUrl.clone();
       url.pathname = '/bakim';
