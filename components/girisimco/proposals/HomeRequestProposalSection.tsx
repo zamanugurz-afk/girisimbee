@@ -474,34 +474,35 @@ export function HomeRequestProposalSection({
                       )}
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[156px] overflow-y-auto pr-1 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-zinc-700">
                       {activeProfession.jobItems.map((job) => {
                         const isSelected = selectedJobIds.includes(job.id);
                         return (
                           <button
                             key={job.id}
                             type="button"
+                            title={job.title}
                             onClick={() => {
                               setSelectedJobIds((prev) =>
                                 isSelected ? prev.filter((id) => id !== job.id) : [...prev, job.id],
                               );
                             }}
                             className={cn(
-                              'px-2 py-1 rounded-lg text-[10.5px] font-bold transition-all border flex items-center gap-1.5 cursor-pointer',
+                              'w-full h-8 px-2.5 rounded-lg text-[11px] font-bold transition-all border flex items-center gap-2 text-left min-w-0 cursor-pointer',
                               isSelected
-                                ? 'bg-amber-500/15 border-amber-500 text-amber-950 dark:text-amber-200'
-                                : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:border-slate-300',
+                                ? 'bg-amber-500/15 border-amber-500 text-amber-950 dark:text-amber-200 shadow-2xs'
+                                : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:border-slate-300 dark:hover:border-zinc-600',
                             )}
                           >
                             <span
                               className={cn(
-                                'w-3 h-3 rounded-full flex items-center justify-center text-[8px]',
-                                isSelected ? 'bg-amber-500 text-white' : 'bg-slate-200 dark:bg-zinc-700',
+                                'w-3.5 h-3.5 rounded-full flex items-center justify-center text-[9px] shrink-0',
+                                isSelected ? 'bg-amber-500 text-white' : 'bg-slate-200 dark:bg-zinc-700 text-slate-600 dark:text-zinc-300',
                               )}
                             >
                               {isSelected ? '✓' : '+'}
                             </span>
-                            <span className="truncate max-w-[200px]">{job.title}</span>
+                            <span className="truncate">{job.title}</span>
                           </button>
                         );
                       })}
