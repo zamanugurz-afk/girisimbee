@@ -143,9 +143,11 @@ export async function middleware(request: NextRequest) {
     hostname.endsWith('.localhost');
 
   const hasPreviewCookie = request.cookies.get('gb_preview')?.value === '1';
+  // Temporary 10-minute public test window — auto-closes at 2026-12-01 14:44:00 TRT (11:44:00 UTC)
+  const isPublicWindowOpen = Date.now() < Date.parse('2026-12-01T11:44:00Z');
 
   // Localhost harici (canlı/halka açık internet) tüm istekleri /bakim sayfasına yönlendir/kapat
-  if (!isLocalhost && !hasPreviewCookie) {
+  if (!isLocalhost && !hasPreviewCookie && !isPublicWindowOpen) {
     if (!isMaintenanceBypassPath(pathname)) {
       const url = request.nextUrl.clone();
       url.pathname = '/bakim';
