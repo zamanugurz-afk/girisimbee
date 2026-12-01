@@ -984,12 +984,12 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
           </div>
 
           {/* ========================================================================= */}
-          {/* C. SAĞ SÜTUN: DEMOGRAFİ & AI SKORU (~340px - lg:col-span-3)              */}
+          {/* C. SAĞ SÜTUN: DEMOGRAFİ, AI SKORU VE STRATEJİ (~340px - lg:col-span-3)    */}
           {/* ========================================================================= */}
           <div className="lg:col-span-3 flex flex-col justify-between space-y-3.5 border-t lg:border-t-0 lg:border-l border-slate-200/70 dark:border-zinc-800/80 pt-4 lg:pt-0 lg:pl-5">
             <div className="space-y-3 flex-1 flex flex-col justify-center">
               
-              {/* 1. YAPAY ZEKA YATIRIM PUANI */}
+              {/* 1. YAPAY ZEKA YATIRIM PUANI (İş Kurma Asistanı ile Birebir Uyumlu) */}
               <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-amber-500/15 via-amber-500/5 to-slate-50 dark:to-zinc-900 border border-amber-500/30 space-y-2.5 overflow-hidden">
                 <div className="flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
@@ -1000,19 +1000,19 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
 
                 <div className="flex items-center justify-between gap-1.5 min-w-0">
                   <div className="flex items-baseline gap-1 shrink-0">
-                    <span className="text-3xl font-extrabold text-slate-900 dark:text-white font-display tracking-tight">
+                    <span className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                       {radarData ? radarData.metrics.opportunityScore.toFixed(1) : '8.8'}
                     </span>
                     <span className="text-xs text-muted-foreground font-semibold">/ 10</span>
                   </div>
-                  <span className="text-[10px] sm:text-[11px] font-bold px-2 py-1 rounded-full bg-amber-500/20 border border-amber-500/35 text-amber-900 dark:text-amber-200 text-center leading-tight max-w-[62%]">
+                  <span className="text-[10.5px] font-bold px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/35 text-amber-900 dark:text-amber-200 text-center leading-tight whitespace-nowrap truncate">
                     {radarData?.metrics.opportunityLabel || 'Yüksek Ticari Potansiyel'}
                   </span>
                 </div>
                 
                 {/* Pazar Doygunluk Çubuğu */}
-                <div className="space-y-1 pt-1.5 border-t border-amber-500/20">
-                  <div className="flex items-center justify-between text-xs">
+                <div className="space-y-1 pt-1.5 border-t border-amber-500/20 text-xs">
+                  <div className="flex items-center justify-between">
                     <span className="font-semibold text-slate-700 dark:text-zinc-300">Pazar Doygunluğu</span>
                     <span className="font-bold text-slate-900 dark:text-white">
                       %{radarData?.metrics.saturationScore ?? 28}
@@ -1031,103 +1031,127 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
                       style={{ width: `${Math.min(100, radarData?.metrics.saturationScore ?? 28)}%` }}
                     />
                   </div>
-                  <p className="text-[11px] font-medium text-muted-foreground leading-snug pt-0.5">
+                  <p className="text-[10.5px] font-medium text-muted-foreground leading-snug pt-0.5">
                     {radarData?.metrics.saturationLabel ?? 'Düşük Rekabet — Yüksek Büyüme Fırsatı'}
                   </p>
                 </div>
               </div>
 
-              {/* 3. BÖLGESEL DEMOGRAFİ VE TİCARİ ÇEVRE */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2.5">
-                <div className="flex items-center gap-1.5">
-                  <Users className="w-4 h-4 text-primary shrink-0" />
-                  <span className="text-xs font-bold text-slate-900 dark:text-zinc-100">
-                    Bölgesel Demografi
+              {/* 2. BÖLGESEL DEMOGRAFİ KARTI */}
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
+                <div className="flex items-center justify-between gap-1.5">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <Users className="w-4 h-4 text-blue-600 shrink-0" />
+                    <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 truncate">
+                      Bölgesel Demografi
+                    </span>
+                  </div>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-800 dark:text-blue-300 whitespace-nowrap shrink-0">
+                    {demographicStats.sesGroup}
                   </span>
                 </div>
-                
-                {/* 2 Temel Metrik: Hedef Kitle & Mevcut Rakipler */}
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <div className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-800/50 border border-slate-100 dark:border-zinc-800">
-                    <span className="text-[10px] text-muted-foreground block font-medium">Hedef Kitle (Çember)</span>
-                    <strong className="text-slate-900 dark:text-white text-xs sm:text-sm font-bold block mt-0.5">
-                      {demographicStats.population} Kişi
-                    </strong>
-                  </div>
-                  <div className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-800/50 border border-slate-100 dark:border-zinc-800">
-                    <span className="text-[10px] text-muted-foreground block font-medium">Mevcut Rakipler</span>
-                    <strong className="text-slate-900 dark:text-white text-xs sm:text-sm font-bold block mt-0.5">
-                      {radarData?.competitors.length || 0} İşletme
-                    </strong>
-                  </div>
-                </div>
 
-                {/* Demografik Göstergeler Listesi */}
-                <div className="space-y-1 pt-1 border-t border-slate-100 dark:border-zinc-800 text-xs">
-                  <div className="flex items-center justify-between py-0.5 border-b border-slate-100 dark:border-zinc-800/60">
-                    <span className="text-[11px] text-muted-foreground font-medium">Gelir Seviyesi (SES):</span>
-                    <span className="font-bold px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-900 dark:text-amber-300 text-[11px]">
-                      {demographicStats.sesGroup}
+                <p className="text-[10.5px] text-muted-foreground leading-tight truncate" title={demographicStats.ageProfile}>
+                  {demographicStats.ageProfile}
+                </p>
+
+                <div className="space-y-1 pt-1.5 border-t border-slate-100 dark:border-zinc-800 text-xs">
+                  <div className="flex items-center justify-between gap-2 py-0.5 border-b border-slate-100 dark:border-zinc-800/80">
+                    <span className="text-muted-foreground">Hedef Kitle (Çember):</span>
+                    <span className="font-black text-blue-900 dark:text-blue-300 whitespace-nowrap">
+                      {demographicStats.population} Kişi
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between py-0.5 border-b border-slate-100 dark:border-zinc-800/60">
-                    <span className="text-[11px] text-muted-foreground font-medium">Gündüz Sirkülasyonu:</span>
-                    <strong className="text-slate-900 dark:text-white font-semibold text-xs">
+                  <div className="flex items-center justify-between gap-2 py-0.5 border-b border-slate-100 dark:border-zinc-800/80">
+                    <span className="text-muted-foreground">Mevcut Rakipler:</span>
+                    <span className="font-bold text-slate-900 dark:text-zinc-100 whitespace-nowrap">
+                      {radarData?.competitors.length || 0} İşletme
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 py-0.5 border-b border-slate-100 dark:border-zinc-800/80">
+                    <span className="text-muted-foreground">Gündüz Trafiği:</span>
+                    <span className="font-bold text-slate-900 dark:text-zinc-100 whitespace-nowrap">
                       {demographicStats.daytimeTraffic}
-                    </strong>
+                    </span>
                   </div>
 
-                  <div className="flex items-center justify-between py-0.5 border-b border-slate-100 dark:border-zinc-800/60">
-                    <span className="text-[11px] text-muted-foreground font-medium">Resmi Mahalle (TÜİK):</span>
-                    <strong className="text-slate-900 dark:text-white font-semibold text-xs">
+                  <div className="flex items-center justify-between gap-2 py-0.5">
+                    <span className="text-muted-foreground">Resmi Mahalle (TÜİK):</span>
+                    <span className="font-bold text-slate-900 dark:text-zinc-100 whitespace-nowrap">
                       {demographicStats.officialNeighborhoodPop}
-                    </strong>
-                  </div>
-
-                  <div className="flex items-start justify-between py-0.5 gap-2">
-                    <span className="text-[11px] text-muted-foreground font-medium shrink-0 pt-0.5">Kitle Profili:</span>
-                    <strong className="text-slate-900 dark:text-white font-semibold text-xs text-right leading-snug">
-                      {demographicStats.ageProfile}
-                    </strong>
+                    </span>
                   </div>
                 </div>
               </div>
 
-              {/* 3. GİRİŞİM STRATEJİSİ & SEPET BEKLENTİSİ (Resim 2) */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
-                <div className="flex items-center justify-between gap-1">
-                  <span className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-500" /> Girişim Stratejisi
+              {/* 3. GİRİŞİM STRATEJİSİ ÖZETİ KARTI */}
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 uppercase tracking-wider">
+                    Girişim Stratejisi
                   </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-900 dark:text-amber-200 border border-amber-500/30 truncate max-w-[55%]">
-                    {radarData?.intelligence?.recommendedEntryStrategy?.split('(')[0]?.trim() || 'Sıfırdan Yeni Konsept Açılışı'}
+                  <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400">
+                    Canlı
                   </span>
                 </div>
-                <p className="text-muted-foreground text-[11.5px] leading-relaxed">
-                  {radarData?.intelligence?.strategyRationale || 'Bölgede ciddi arz açığı bulunduğundan ilk giren güçlü marka olma avantajıyla pazar payının %40+\'ını hızla konsolide edebilirsiniz.'}
-                </p>
-                <div className="flex items-center justify-between pt-1.5 border-t border-slate-100 dark:border-zinc-800 text-xs">
-                  <span className="text-muted-foreground font-medium">Tahmini Sepet:</span>
-                  <strong className="text-slate-900 dark:text-white font-bold text-xs">
-                    {radarData?.intelligence?.estimatedTicketSize || '180₺ – 300₺ / Kişi (Dengeli Fiyat-Performans)'}
-                  </strong>
+
+                <div className="space-y-1.5 text-xs">
+                  <div className="flex items-center justify-between gap-2 py-1 border-b border-slate-100 dark:border-zinc-800">
+                    <span className="text-muted-foreground shrink-0">Model:</span>
+                    <span
+                      className="font-bold text-slate-900 dark:text-zinc-100 text-right whitespace-nowrap"
+                      title={radarData?.intelligence?.recommendedEntryStrategy || 'Sıfırdan Yeni Konsept Açılışı'}
+                    >
+                      {(() => {
+                        const raw = radarData?.intelligence?.recommendedEntryStrategy || '';
+                        if (raw.includes('Niş Butik')) return 'Niş Konsept veya Franchise';
+                        if (raw.includes('Hazır Devir')) return 'Hazır Devir veya Ortaklık';
+                        if (raw.includes('Sıfırdan Yeni')) return 'Yeni Konsept Açılışı';
+                        return raw.split('(')[0]?.trim() || 'Yeni Konsept Açılışı';
+                      })()}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 py-1 border-b border-slate-100 dark:border-zinc-800">
+                    <span className="text-muted-foreground shrink-0">Tahmini Sepet:</span>
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                      {(radarData?.intelligence?.estimatedTicketSize || '180₺ — 300₺ / Kişi').split('(')[0].trim()}
+                    </span>
+                  </div>
+
+                  <p className="text-[10.5px] text-muted-foreground leading-snug pt-0.5">
+                    {radarData?.intelligence?.strategyRationale || 'Bölgede arz açığı bulunduğundan ilk giren güçlü marka olma avantajıyla hızla pazar payı kazanabilirsiniz.'}
+                  </p>
                 </div>
               </div>
+
             </div>
 
-            {/* Rapor İncele Butonu */}
-            <div className="pt-1">
+            {/* Aksiyon Butonları */}
+            <div className="space-y-2 pt-1">
               <Link
                 href={`/radar?lat=${centerLat}&lng=${centerLng}&radius=${radiusMeters}&category=${selectedCategories.join(',') || 'all'}${activeLocationTitle ? `&title=${encodeURIComponent(activeLocationTitle)}` : ''}${categorySearchQuery ? `&q=${encodeURIComponent(categorySearchQuery)}` : ''}`}
                 className={cn(
-                  "w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-xs sm:text-sm font-bold text-slate-950 text-center flex items-center justify-center gap-2 transition-all shadow-sm shadow-amber-500/20 hover:shadow-md",
+                  "w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-xs font-bold text-slate-950 text-center flex items-center justify-center gap-2 transition-all shadow-xs shadow-amber-500/20 hover:shadow-md whitespace-nowrap",
                   isReportBtnPulsing && "animate-pulse ring-4 ring-amber-400/80 shadow-lg shadow-amber-500/50 scale-[1.02]"
                 )}
               >
+                <TrendingUp className="w-4 h-4 shrink-0" />
                 <span>Detaylı İstihbarat Raporunu Aç</span>
-                <ArrowRight className="w-4 h-4" />
               </Link>
+
+              <Button
+                asChild
+                variant="outline"
+                className="w-full h-9 rounded-xl text-xs font-bold border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 gap-1.5"
+              >
+                <a href="#assistant-section" title="İş Kurma Maliyetini Hesapla">
+                  <Compass className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                  <span>İş Kurma Maliyetini Hesapla</span>
+                </a>
+              </Button>
             </div>
           </div>
 
