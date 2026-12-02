@@ -251,17 +251,24 @@ export function ListingFilters({
   };
 
   return (
-    <div className={cn('w-full space-y-2.5 sm:space-y-3', className)}>
-      {/* 1. ÜST SATIR: TÜM FİLTRE DROPDOWN'LARI (Kategori, Sektör, Pozisyon, Şehir, En Yeni) */}
-      <div className="w-full flex flex-wrap items-center gap-2.5 sm:gap-3">
+    <div className={cn('w-full space-y-2.5', className)}>
+      {/* TEK SATIR NİZAMİ ARAMA VE FİLTRE KOMUT ÇUBUĞU */}
+      <div className="w-full flex flex-wrap lg:flex-nowrap items-center gap-2">
+        {/* Sol: Arama Çubuğu */}
+        {searchSlot && (
+          <div className="w-full lg:flex-[1.5] lg:min-w-[220px]">
+            {searchSlot}
+          </div>
+        )}
+
         {/* Kategori Seçici */}
         {!hideCategory && (
-          <div className="flex-1 min-w-[160px] lg:min-w-[180px]">
+          <div className="flex-1 min-w-[140px] lg:min-w-[155px]">
             <Select
               value={filters.categorySlug ?? ALL_VALUE}
               onValueChange={handleCategoryChange}
             >
-              <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-card px-3.5 text-sm font-medium shadow-xs">
+              <SelectTrigger className="h-10 min-h-[40px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-[13px] font-medium shadow-2xs">
                 <SelectValue placeholder="Tüm Kategoriler" />
               </SelectTrigger>
               <SelectContent themeColor={themeColor}>
@@ -307,7 +314,7 @@ export function ListingFilters({
                   });
                 }}
               >
-                <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-input bg-card px-3.5 text-sm font-normal">
+                <SelectTrigger className="h-10 min-h-[40px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-[13px] font-normal shadow-2xs">
                   <SelectValue placeholder="Sektör seçin" />
                 </SelectTrigger>
                 <SelectContent themeColor={themeColor}>
@@ -333,7 +340,7 @@ export function ListingFilters({
                   })
                 }
               >
-                <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-input bg-card px-3.5 text-sm font-normal">
+                <SelectTrigger className="h-10 min-h-[40px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-[13px] font-normal shadow-2xs">
                   <SelectValue placeholder="Pozisyon seçin" />
                 </SelectTrigger>
                 <SelectContent themeColor={themeColor}>
@@ -358,7 +365,7 @@ export function ListingFilters({
                   })
                 }
               >
-                <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-input bg-card px-3.5 text-sm font-normal">
+                <SelectTrigger className="h-10 min-h-[40px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-[13px] font-normal shadow-2xs">
                   <SelectValue placeholder={isSeek ? 'Deneyim seviyesi' : 'Çalışma şekli'} />
                 </SelectTrigger>
                 <SelectContent themeColor={themeColor}>
@@ -393,7 +400,7 @@ export function ListingFilters({
                   });
                 }}
               >
-                <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-input bg-card px-3.5 text-sm font-normal">
+                <SelectTrigger className="h-10 min-h-[40px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-[13px] font-normal shadow-2xs">
                   <SelectValue placeholder="Sektör seçin" />
                 </SelectTrigger>
                 <SelectContent themeColor={themeColor}>
@@ -419,7 +426,7 @@ export function ListingFilters({
                     });
                   }}
                 >
-                  <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-input bg-card px-3.5 text-sm font-normal">
+                  <SelectTrigger className="h-10 min-h-[40px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-[13px] font-normal shadow-2xs">
                     <SelectValue placeholder="Aşama seçin" />
                   </SelectTrigger>
                   <SelectContent themeColor={themeColor}>
@@ -446,7 +453,7 @@ export function ListingFilters({
                     });
                   }}
                 >
-                  <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-input bg-card px-3.5 text-sm font-normal">
+                  <SelectTrigger className="h-10 min-h-[40px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-[13px] font-normal shadow-2xs">
                     <SelectValue placeholder="Ortak tipi seçin" />
                   </SelectTrigger>
                   <SelectContent themeColor={themeColor}>
@@ -479,7 +486,7 @@ export function ListingFilters({
                   });
                 }}
               >
-                <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-input bg-card px-3.5 text-sm font-normal">
+                <SelectTrigger className="h-10 min-h-[40px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-[13px] font-normal shadow-2xs">
                   <SelectValue placeholder="Sektör seçin" />
                 </SelectTrigger>
                 <SelectContent themeColor={themeColor}>
@@ -505,7 +512,7 @@ export function ListingFilters({
                     });
                   }}
                 >
-                  <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-input bg-card px-3.5 text-sm font-normal">
+                  <SelectTrigger className="h-10 min-h-[40px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-[13px] font-normal shadow-2xs">
                     <SelectValue placeholder="İşletme türü seçin" />
                   </SelectTrigger>
                   <SelectContent themeColor={themeColor}>
@@ -538,7 +545,7 @@ export function ListingFilters({
                   });
                 }}
               >
-                <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-input bg-card px-3.5 text-sm font-normal">
+                <SelectTrigger className="h-10 min-h-[40px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-[13px] font-normal shadow-2xs">
                   <SelectValue placeholder="Sektör seçin" />
                 </SelectTrigger>
                 <SelectContent themeColor={themeColor}>
@@ -564,7 +571,7 @@ export function ListingFilters({
                     });
                   }}
                 >
-                  <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-input bg-card px-3.5 text-sm font-normal">
+                  <SelectTrigger className="h-10 min-h-[40px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-[13px] font-normal shadow-2xs">
                     <SelectValue placeholder="Konsept türü seçin" />
                   </SelectTrigger>
                   <SelectContent themeColor={themeColor}>
@@ -594,7 +601,7 @@ export function ListingFilters({
                 });
               }}
             >
-              <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-input bg-card px-3.5 text-sm font-normal">
+              <SelectTrigger className="h-10 min-h-[40px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-[13px] font-normal shadow-2xs">
                 <SelectValue placeholder="Tüm Hizmet Alanları" />
               </SelectTrigger>
               <SelectContent themeColor={themeColor}>
@@ -628,7 +635,7 @@ export function ListingFilters({
                 });
               }}
             >
-              <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-input bg-card px-3.5 text-sm font-normal">
+              <SelectTrigger className="h-10 min-h-[40px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-[13px] font-normal shadow-2xs">
                 <SelectValue placeholder="Sektör seçin" />
               </SelectTrigger>
               <SelectContent themeColor={themeColor}>
@@ -650,7 +657,7 @@ export function ListingFilters({
               value={filters.city ?? ALL_VALUE}
               onValueChange={(val) => onChange({ city: val === ALL_VALUE ? undefined : val })}
             >
-              <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-input bg-card px-3.5 text-sm font-normal">
+              <SelectTrigger className="h-10 min-h-[40px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-[13px] font-normal shadow-2xs">
                 <SelectValue placeholder="Şehir seçin" />
               </SelectTrigger>
               <SelectContent themeColor={themeColor}>
@@ -666,12 +673,12 @@ export function ListingFilters({
         )}
 
         {/* SIRALAMA FİLTRESİ (En Yeni) */}
-        <div className="flex-1 min-w-[120px] lg:min-w-[140px]">
+        <div className="flex-1 min-w-[120px] lg:min-w-[135px]">
           <Select
             value={filters.sortBy ?? 'newest'}
             onValueChange={(val) => onChange({ sortBy: val as MarketplaceFilterState['sortBy'] })}
           >
-            <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-input bg-card px-3.5 text-sm font-normal">
+            <SelectTrigger className="h-10 min-h-[40px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-[13px] font-normal shadow-2xs">
               <SelectValue placeholder="Sıralama seçin" />
             </SelectTrigger>
             <SelectContent themeColor={themeColor}>
@@ -683,6 +690,20 @@ export function ListingFilters({
             </SelectContent>
           </Select>
         </div>
+
+        {hasActiveFilters && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={handleResetAll}
+            className="h-10 w-10 p-0 text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:text-zinc-400 dark:hover:text-rose-400 dark:hover:bg-rose-950/40 bg-white dark:bg-zinc-900 rounded-xl transition-all flex items-center justify-center shrink-0 border border-slate-200/90 dark:border-zinc-800 shadow-2xs"
+            title="Filtreleri Temizle"
+            aria-label="Filtreleri Temizle"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+          </Button>
+        )}
       </div>
 
       {showJobFlowFilters ? (
@@ -691,29 +712,6 @@ export function ListingFilters({
           onChange={(jobFlow) => onChange({ jobFlow })}
         />
       ) : null}
-
-      {/* 2. ALT SATIR: KULLANICININ İSTEDİĞİ TAM GENİŞLİKTEKİ ARAMA ÇUBUĞU (En Yeni yerine) */}
-      <div className="w-full flex items-center gap-2.5 sm:gap-3">
-        {searchSlot && (
-          <div className="flex-1 min-w-0">
-            {searchSlot}
-          </div>
-        )}
-
-        {hasActiveFilters && (
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={handleResetAll}
-            className="h-11 px-3.5 text-xs font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40 rounded-xl transition-all flex items-center gap-1.5 shrink-0 border border-rose-200/60 dark:border-rose-900/40 shadow-2xs"
-            title="Tüm filtreleri sıfırla"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>Filtreleri Temizle</span>
-          </Button>
-        )}
-      </div>
     </div>
   );
 }

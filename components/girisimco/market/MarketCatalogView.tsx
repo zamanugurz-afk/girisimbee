@@ -61,16 +61,9 @@ export function MarketCatalogView() {
       <PageHeroToolbar
         title={MARKET_CATALOG_TITLE}
         description={MARKET_CATALOG_DESCRIPTION}
-        eyebrow={MARKET_BRAND_NAME}
+        countLabel={loading ? undefined : `${items.length} fırsat`}
         accentColor="#8B5CF6"
         icon={Store}
-        stats={[
-          {
-            label: 'Aktif Çözüm',
-            value: loading ? '—' : `${items.length} Fırsat`,
-            accentDot: true,
-          },
-        ]}
         primaryAction={{
           label: 'Çözümünü Yayınla',
           href: '/reklam',

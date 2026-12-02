@@ -311,22 +311,15 @@ export function MarketplaceBrowseView({
 
   return (
     <div className="gc-header-offset min-w-0 overflow-x-hidden bg-slate-50/40 dark:bg-background">
-      {/* 1. KOKPİT TARZI ÇERÇEVELİ ÜST BAŞLIK + ENTEGRE FİLTRE KOMUT ÇUBUĞU */}
+      {/* 1. SADE TEK SATIR KOKPİT BAŞLIK + NİZAMİ KOMUT ÇUBUĞU */}
       <PageHeroToolbar
         title={resolvedTitle}
         description={resolvedDescription}
-        eyebrow={resolvedEyebrow}
+        countLabel={isLoading ? undefined : `${countToDisplay.toLocaleString('tr-TR')} ${resultNoun}`}
         accentColor={resolvedAuraColor}
         icon={resolvedHeroIcon}
         backHref={backHref}
         backLabel={backLabel ?? 'Kariyer Menüsüne Dön'}
-        stats={[
-          {
-            label: 'Aktif Kayıt',
-            value: isLoading ? '—' : `${countToDisplay.toLocaleString('tr-TR')} ${resultNoun}`,
-            accentDot: true,
-          },
-        ]}
         primaryAction={{
           label: 'İlan Ver',
           href: resolvedEmptyCta.href,
@@ -353,9 +346,8 @@ export function MarketplaceBrowseView({
         }
       />
 
-      <div className="mx-auto max-w-[1280px] px-5 pt-4 pb-8 lg:px-8 lg:pt-5 lg:pb-10">
-
-        {/* 2. SÜPER İLANLAR VİTRİN ŞERİDİ (Altın Sarısı Yanıp Sönen Çerçeve) */}
+      <div className="mx-auto max-w-[1280px] px-5 pt-4 pb-10 lg:px-8 lg:pt-5 lg:pb-12">
+        {/* 2. SÜPER İLANLAR VİTRİN ŞERİDİ (Yalnızca Süper İlan Varsa Görünür) */}
         <ExploreSuperVitrin
           items={items}
           totalCount={total}
@@ -377,49 +369,19 @@ export function MarketplaceBrowseView({
           }}
         />
 
-        {/* 3. AYRIM ÇİZGİSİ */}
-        <div className="relative my-7 sm:my-9 flex items-center justify-center">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-slate-200/90 dark:border-zinc-800/90" />
-          </div>
-          <div className="relative flex items-center gap-2 bg-background px-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">
-            <span className="h-1.5 w-1.5 rounded-full bg-amber-500/90" />
-            <span>Tüm Güncel İlanlar ve Fırsatlar</span>
-            <span className="h-1.5 w-1.5 rounded-full bg-sky-500/90" />
-          </div>
-        </div>
-
-        {/* 4. ALTTTAKİ İLAN KATEGORİSİ ÇERÇEVESİ (Farklı Renkte Çerçeve & 40'lık Sayfalama) */}
+        {/* 3. İLAN AKIŞI (Başlık Tekrarı ve Noktalı Şerit Yok — Doğrudan Temiz İçerik) */}
         <div
           id="tum-ilanlar-akisi"
-          className="relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/40 p-4 sm:p-6 lg:p-7 shadow-xs backdrop-blur-xs ring-1 ring-slate-100 dark:ring-white/5 transition-all"
+          className="relative rounded-3xl border border-slate-200/90 dark:border-zinc-800 bg-white/85 dark:bg-zinc-900/50 p-4 sm:p-6 shadow-2xs transition-all"
         >
-          {/* Çerçeve Başlığı & İlan Sayacı */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200/70 dark:border-zinc-800/80">
-            <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-xl bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center font-bold text-sm shadow-xs">
-                <Layers className="w-4 h-4" />
-              </div>
-              <div>
-                <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-                  <span>{categorySlug ? (categoryMeta?.label ?? 'Kategori İlanları') : 'Tüm İlanlar'}</span>
-                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200/60 dark:border-zinc-700">
-                    {countToDisplay.toLocaleString('tr-TR')} {resultNoun}
-                  </span>
-                </h2>
-              </div>
+          {totalPages > 1 && (
+            <div className="mb-4 flex items-center justify-end text-xs font-medium text-muted-foreground gap-1.5">
+              <span>Sayfa</span>
+              <span className="font-bold text-foreground bg-slate-100 dark:bg-zinc-800 px-2 py-0.5 rounded-md border border-slate-200/60 dark:border-zinc-700">
+                {currentPage} / {totalPages}
+              </span>
             </div>
-
-            {/* Sayfa Özeti */}
-            {totalPages > 1 && (
-              <div className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
-                <span>Sayfa</span>
-                <span className="font-bold text-foreground bg-slate-100 dark:bg-zinc-800 px-2 py-0.5 rounded-md border border-slate-200/60 dark:border-zinc-700">
-                  {currentPage} / {totalPages}
-                </span>
-              </div>
-            )}
-          </div>
+          )}
 
           {error && (
             <div className="mb-6 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-center">
