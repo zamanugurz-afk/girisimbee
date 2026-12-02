@@ -51,6 +51,7 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/super-vitrin', destination: '/kesfet?urgent=1', permanent: false },
+      { source: '/fikrim-var', destination: '/trend-fikirler', permanent: false },
       { source: '/ustalar', destination: '/kategori/hizmetler', permanent: false },
       { source: '/hizmetler', destination: '/kategori/hizmetler', permanent: false },
       { source: '/dijital-ai', destination: '/market', permanent: false },
