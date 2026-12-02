@@ -30,24 +30,32 @@ export function TrendIdeaCard({ item }: { item: PracticalBusinessIdea; index?: n
           'cursor-pointer',
         )}
       >
-        {/* 1. SOL SAF GÖRSEL ALANI */}
-        <div className="relative aspect-[16/10] sm:aspect-auto sm:w-[43%] sm:h-full shrink-0 overflow-hidden bg-slate-100 dark:bg-zinc-800 border-b sm:border-b-0 sm:border-r border-slate-100 dark:border-zinc-800/80">
-          {item.imageUrl ? (
-            <Image
-              src={item.imageUrl}
-              alt={cleanTitle}
-              fill
-              loading="lazy"
-              className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.045]"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 44vw, 280px"
-              unoptimized
-            />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center text-slate-400">
-              <Store className="h-9 w-9 opacity-30" />
-            </div>
-          )}
+        {/* 1. SOL SAF GÖRSEL ALANI (Temiz Çerçeveli) */}
+        <div className="sm:w-[44%] sm:h-full shrink-0 p-3.5 sm:p-4 bg-white dark:bg-zinc-900">
+          <div className="relative aspect-[16/10] sm:aspect-auto h-full w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-zinc-800 ring-1 ring-slate-900/[0.04] dark:ring-white/[0.06]">
+            {item.imageUrl ? (
+              <Image
+                src={item.imageUrl}
+                alt={cleanTitle}
+                fill
+                loading="lazy"
+                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 44vw, 280px"
+                unoptimized
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center text-slate-400">
+                <Store className="h-9 w-9 opacity-30" />
+              </div>
+            )}
+          </div>
         </div>
+
+        {/* GİRİŞİMBEE AYRIM ÇİZGİSİ (Görsel ile Metin Arasında) */}
+        <div
+          className="h-px mx-4 sm:mx-0 sm:h-auto sm:w-px sm:my-4 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0"
+          aria-hidden="true"
+        />
 
         {/* 2. SAĞ EDİTORYAL İÇERİK VE AKSİYON BLOĞU */}
         <div className="flex flex-1 min-w-0 flex-col justify-between p-5 bg-gradient-to-br from-amber-50/30 via-white to-white dark:from-amber-500/[0.04] dark:via-zinc-900 dark:to-zinc-900">
