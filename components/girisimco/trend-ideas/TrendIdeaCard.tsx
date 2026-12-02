@@ -19,7 +19,7 @@ export function TrendIdeaCard({ item }: { item: PracticalBusinessIdea; index?: n
     <Link href={detailHref} prefetch={true} className="block h-full">
       <article
         className={cn(
-          'group flex h-full flex-col sm:flex-row sm:h-[252px] overflow-hidden rounded-2xl',
+          'group flex h-full flex-col sm:flex-row sm:h-[268px] overflow-hidden rounded-2xl',
           'border border-slate-200/95 dark:border-zinc-800 bg-white dark:bg-zinc-900',
           'ring-1 ring-slate-900/[0.03] dark:ring-white/[0.04]',
           'shadow-[0_1px_2px_rgba(15,23,42,0.05),0_8px_20px_-6px_rgba(15,23,42,0.09),0_18px_34px_-16px_rgba(15,23,42,0.08)]',
@@ -50,7 +50,7 @@ export function TrendIdeaCard({ item }: { item: PracticalBusinessIdea; index?: n
         </div>
 
         {/* 2. SAĞ EDİTORYAL İÇERİK VE AKSİYON BLOĞU */}
-        <div className="flex flex-1 min-w-0 flex-col justify-between p-5 sm:p-6 bg-gradient-to-br from-amber-50/30 via-white to-white dark:from-amber-500/[0.04] dark:via-zinc-900 dark:to-zinc-900">
+        <div className="flex flex-1 min-w-0 flex-col justify-between p-5 bg-gradient-to-br from-amber-50/30 via-white to-white dark:from-amber-500/[0.04] dark:via-zinc-900 dark:to-zinc-900">
           <div className="min-w-0">
             <span className="block text-[11px] font-semibold tracking-[0.04em] text-amber-700/90 dark:text-amber-400/90 truncate">
               {item.category}
@@ -58,13 +58,13 @@ export function TrendIdeaCard({ item }: { item: PracticalBusinessIdea; index?: n
             <h3 className="mt-1.5 font-display text-[17px] font-semibold tracking-[-0.02em] leading-[1.3] text-[#0F172A] dark:text-zinc-100 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors [text-wrap:balance]">
               {cleanTitle}
             </h3>
-            <p className="mt-2.5 text-[13px] leading-[1.58] text-slate-600 dark:text-zinc-400 line-clamp-3">
+            <p className="mt-2 text-[13px] leading-[1.55] text-slate-600 dark:text-zinc-400 line-clamp-3">
               {item.tagline}
             </p>
           </div>
 
           {/* 3. ALT KEHRİBAR İNCELE ÇUBUĞU (Hover'da Yanıp Söner) */}
-          <div className="gc-incele-hover-pulse mt-4 w-full rounded-xl bg-amber-50/95 group-hover:bg-amber-500 dark:bg-amber-500/15 dark:group-hover:bg-amber-500 border border-amber-200/80 group-hover:border-amber-500 dark:border-amber-500/25 py-2.5 px-4 flex items-center justify-center transition-colors duration-200">
+          <div className="gc-incele-hover-pulse mt-3 w-full rounded-xl bg-amber-50/95 group-hover:bg-amber-500 dark:bg-amber-500/15 dark:group-hover:bg-amber-500 border border-amber-200/80 group-hover:border-amber-500 dark:border-amber-500/25 py-2.5 px-4 flex items-center justify-center transition-colors duration-200">
             <span className="font-display text-[13px] font-semibold tracking-[0.02em] text-amber-950 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-colors duration-200">
               İncele
             </span>

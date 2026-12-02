@@ -591,4 +591,19 @@
   animation: gc-incele-pulse 1.15s ease-in-out infinite;
 }
 
+@keyframes gc-trend-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gc-trend-page-enter {
+  animation: gc-trend-page-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 
