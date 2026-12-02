@@ -35,6 +35,7 @@ interface ContentCardProps {
   item: ContentItem;
   accent?: string;
   compact?: boolean;
+  superHighlight?: boolean;
 }
 
 function Avatar({ initials, accent }: { initials: string; accent?: string }) {
@@ -65,14 +66,19 @@ function TypeIcon({ type }: { type: ContentItem['type'] }) {
   }
 }
 
-export function ContentCard({ item, accent, compact }: ContentCardProps) {
+export function ContentCard({ item, accent, compact, superHighlight = false }: ContentCardProps) {
   const isArticle = item.type === 'article' || item.type === 'story';
   const isListingCard = Boolean(item.listingId && item.listingTypeLabel);
   const listingLink = item.href ?? (item.listingId ? listingHref(item.id) : null);
   const resolvedAccent = accent ?? item.listingGroupColor ?? GC_ACCENT;
 
   const card = isListingCard ? (
-    <TextListingCardLayout item={item} listingLink={listingLink} compact={compact} />
+    <TextListingCardLayout
+      item={item}
+      listingLink={listingLink}
+      compact={compact}
+      superHighlight={superHighlight}
+    />
   ) : (
     <LegacyContentCardLayout
       item={item}
@@ -93,20 +99,19 @@ export function ContentCard({ item, accent, compact }: ContentCardProps) {
   return card;
 }
 
-/** Exclusive 2. Resim tasarımı: Görsel, Rozetler, Şirket Satırı, Metadata Yığını & Siyah İncele Butonu. */
+/** Girişimbee yatay 2'li editoryal ilan kartı (Trend İş Fikirleri ile birebir bütünleşik tasarım). */
 function TextListingCardLayout({
   item,
   listingLink,
   compact = false,
+  superHighlight = false,
 }: {
   item: ContentItem;
   listingLink: string | null;
   compact?: boolean;
+  superHighlight?: boolean;
 }) {
-  const accent = item.listingGroupColor ?? GC_ACCENT;
   const typeLabel = item.listingTypeLabel ?? item.listingGroupLabel ?? 'İlan';
-  const Icon = (item.listingIconKey && LISTING_TYPE_ICON_MAP[item.listingIconKey as keyof typeof LISTING_TYPE_ICON_MAP]) || LISTING_TYPE_ICON_MAP.general;
-  const compactPrice = item.price && !item.price.includes('·') ? item.price : undefined;
   const description = item.description || item.detail;
   const displayImage = resolveContextualListingImage({
     title: item.title,
@@ -118,146 +123,120 @@ function TextListingCardLayout({
     coverUrl: item.coverUrl,
   });
 
+  const kickerParts = [typeLabel];
+  if (item.location) kickerParts.push(item.location);
+  const kickerText = kickerParts.join(' · ');
+
   return (
     <article
       className={cn(
-        'group relative flex h-full flex-col justify-between overflow-hidden',
-        compact ? 'rounded-2xl' : 'rounded-[1.75rem]',
-        'bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800',
-        'shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-300 ease-out',
-        'hover:border-amber-500/50 hover:shadow-[0_12px_32px_-6px_rgba(0,0,0,0.12)] hover:-translate-y-1.5',
+        'group flex h-full flex-col sm:flex-row overflow-hidden rounded-2xl',
+        compact ? 'sm:h-[252px]' : 'sm:h-[304px]',
+        'bg-white dark:bg-zinc-900 transition-all duration-300 ease-out',
+        superHighlight
+          ? 'border-2 border-amber-400/85 dark:border-amber-500/75 ring-1 ring-amber-500/15 shadow-[0_4px_20px_rgba(245,158,11,0.14),0_14px_30px_-10px_rgba(15,23,42,0.08)] hover:border-amber-500 hover:-translate-y-1 hover:shadow-[0_8px_28px_rgba(245,158,11,0.26),0_18px_36px_-10px_rgba(15,23,42,0.14)]'
+          : 'border border-slate-200/95 dark:border-zinc-800 ring-1 ring-slate-900/[0.03] dark:ring-white/[0.04] shadow-[0_1px_2px_rgba(15,23,42,0.05),0_8px_20px_-6px_rgba(15,23,42,0.09),0_18px_34px_-16px_rgba(15,23,42,0.08)] dark:shadow-[0_2px_6px_rgba(0,0,0,0.35),0_14px_28px_-10px_rgba(0,0,0,0.5)] hover:border-amber-400/80 dark:hover:border-amber-500/60 hover:-translate-y-1 hover:shadow-[0_4px_10px_rgba(15,23,42,0.06),0_18px_36px_-8px_rgba(15,23,42,0.14),0_24px_46px_-14px_rgba(245,158,11,0.22)]',
         listingLink && 'cursor-pointer',
       )}
     >
-      {/* 1. Üst Görsel Alanı (16:10 Oran, Köşeli Rozet & Favori Butonu) */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-zinc-800">
-        <Image
-          src={displayImage}
-          alt={item.title}
-          fill
-          className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 220px"
-          unoptimized
-        />
+      {/* 1. SOL SAF GÖRSEL ALANI (Temiz Çerçeveli) */}
+      <div className="sm:w-[45%] sm:h-full shrink-0 p-3.5 sm:p-4 bg-white dark:bg-zinc-900">
+        <div className="relative aspect-[16/10] sm:aspect-auto h-full w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-zinc-800 ring-1 ring-slate-900/[0.04] dark:ring-white/[0.06]">
+          <Image
+            src={displayImage}
+            alt={item.title}
+            fill
+            loading="lazy"
+            className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 45vw, 320px"
+            unoptimized
+          />
 
-        {/* Görsel Üzeri Hafif Karartma */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20 pointer-events-none" />
-
-        {/* Sol Üstte Işıltılı Kategori Hapı (Görsel İçi) */}
-        <div className={cn('absolute z-10', compact ? 'top-2 left-2' : 'top-3 left-3')}>
-          <span className={cn(
-            'inline-flex items-center gap-1 bg-black/65 backdrop-blur-md text-white font-bold shadow-md border border-white/15',
-            compact ? 'px-2 py-0.5 rounded-lg text-[10px]' : 'px-3 py-1 rounded-xl text-[11px]'
-          )}>
-            {Icon ? <Icon className={compact ? 'h-3 w-3 text-amber-400' : 'h-3.5 w-3.5 text-amber-400'} /> : <Sparkles className={compact ? 'h-3 w-3 text-amber-400' : 'h-3.5 w-3.5 text-amber-400'} />}
-            <span>{typeLabel}</span>
-          </span>
-        </div>
-
-        {/* Sağ Üst Favori Butonu */}
-        {item.listingId && (
-          <div className={cn('absolute z-10', compact ? 'top-2 right-2' : 'top-3 right-3')}>
-            <div className="rounded-xl bg-black/40 backdrop-blur-md p-0.5 border border-white/10 hover:bg-black/60 transition-colors">
-              <FavoriteButton listingId={item.listingId as ListingId} title={item.title} />
+          {/* Sağ Üst Sade Favori Butonu */}
+          {item.listingId && (
+            <div className="absolute top-2.5 right-2.5 z-10">
+              <div className="rounded-xl bg-black/35 backdrop-blur-md p-0.5 border border-white/15 hover:bg-black/55 transition-colors">
+                <FavoriteButton listingId={item.listingId as ListingId} title={item.title} />
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
-      {/* 2. Kart Gövdesi */}
-      <div className={cn('flex flex-1 flex-col', compact ? 'p-3' : 'p-4')}>
-        
-        {/* Görsel Altı Kategori Rozeti */}
-        <div className="flex items-center gap-1.5 flex-wrap">
-          <span
-            className={cn(
-              'inline-flex items-center gap-1 font-bold tracking-wide',
-              compact ? 'px-2 py-0.5 rounded-md text-[10.5px]' : 'px-2.5 py-0.5 rounded-lg text-xs'
+      {/* GİRİŞİMBEE AYRIM ÇİZGİSİ (Görsel ile Metin Arasında) */}
+      <div
+        className="h-px mx-4 sm:mx-0 sm:h-auto sm:w-px sm:my-5 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0"
+        aria-hidden="true"
+      />
+
+      {/* 2. SAĞ EDİTORYAL İÇERİK VE AKSİYON BLOĞU */}
+      <div
+        className={cn(
+          'flex flex-1 min-w-0 flex-col justify-between bg-gradient-to-br from-amber-50/30 via-white to-white dark:from-amber-500/[0.04] dark:via-zinc-900 dark:to-zinc-900',
+          compact ? 'p-4 sm:p-5' : 'p-5 sm:p-6',
+        )}
+      >
+        <div className="min-w-0">
+          {/* Kategori ve Konum Üst Satırı */}
+          <div className="flex items-center gap-1.5 min-w-0">
+            {superHighlight && (
+              <span className="inline-flex shrink-0 items-center gap-0.5 rounded-md bg-amber-500 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-slate-950">
+                <Zap className="h-2.5 w-2.5 fill-slate-950" />
+                <span>Süper</span>
+              </span>
             )}
-            style={{ backgroundColor: `${accent}18`, color: accent }}
-          >
-            {Icon ? <Icon className={compact ? 'h-2.5 w-2.5' : 'h-3 w-3'} /> : null}
-            <span>{typeLabel}</span>
-          </span>
-        </div>
-
-        {/* İlan Başlığı */}
-        <h3 className={cn(
-          'line-clamp-1 font-display font-bold leading-snug text-slate-900 dark:text-white transition-colors group-hover:text-amber-600 dark:group-hover:text-amber-400',
-          compact ? 'mt-2 text-[13px] sm:text-[13.5px]' : 'mt-2.5 text-[15px]'
-        )}>
-          {item.title}
-        </h3>
-
-        {/* 2 Satır Kısa Açıklama */}
-        {description ? (
-          <p className={cn(
-            'line-clamp-2 leading-relaxed text-slate-600 dark:text-zinc-400 font-normal',
-            compact ? 'mt-1 text-[11px]' : 'mt-1 text-xs'
-          )}>
-            {description}
-          </p>
-        ) : null}
-
-        {/* Şirket Satırı (Yalnızca gerçek şirket adı varsa göster — "Doğrulanmış Üye" yer tutucusu yok) */}
-        {item.companyName ? (
-          <div className={cn('flex items-center gap-1.5 min-w-0', compact ? 'mt-2' : 'mt-2.5')}>
-            <div className={cn(
-              'flex shrink-0 items-center justify-center rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300',
-              compact ? 'h-4 w-4' : 'h-5 w-5'
-            )}>
-              <Building2 className={compact ? 'h-2.5 w-2.5 text-slate-500' : 'h-3 w-3 text-slate-500'} />
-            </div>
-            <span className={cn(
-              'truncate font-bold text-slate-800 dark:text-zinc-200',
-              compact ? 'text-[11px]' : 'text-xs'
-            )}>
-              {item.companyName}
+            <span className="block text-[11.5px] font-semibold tracking-[0.04em] text-amber-700/90 dark:text-amber-400/90 truncate">
+              {kickerText}
             </span>
           </div>
-        ) : null}
 
-        {/* 3. Alt Metadata Yığını & Siyah İncele Butonu */}
-        <div className={cn(
-          'mt-auto border-t border-slate-100 dark:border-zinc-800/80 flex items-end justify-between gap-1.5',
-          compact ? 'pt-2.5' : 'pt-3'
-        )}>
-          
-          {/* Sol: Değerleme/Fiyat, Lokasyon ve Zaman */}
-          <div className={cn(
-            'min-w-0 flex-1 flex flex-col gap-0.5 text-slate-500 dark:text-zinc-400 font-medium',
-            compact ? 'text-[10px]' : 'text-[11px]'
-          )}>
-            {compactPrice && (
-              <span className="inline-flex items-center gap-1 font-bold text-slate-900 dark:text-zinc-100 truncate">
-                <Coins className={compact ? 'h-2.5 w-2.5 text-amber-500 shrink-0' : 'h-3 w-3 text-amber-500 shrink-0'} />
-                <span className="truncate">{compactPrice}</span>
-              </span>
+          {/* İlan Başlığı */}
+          <h3
+            className={cn(
+              'mt-1.5 font-display font-semibold tracking-[-0.02em] leading-[1.28] text-[#0F172A] dark:text-zinc-100 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors line-clamp-2 [text-wrap:balance]',
+              compact ? 'text-[16px]' : 'text-[19px]',
             )}
-            {item.location && (
-              <span className="inline-flex items-center gap-1 truncate">
-                <MapPin className={compact ? 'h-2.5 w-2.5 text-slate-400 shrink-0' : 'h-3 w-3 text-slate-400 shrink-0'} />
-                <span className="truncate">{item.location}</span>
-              </span>
-            )}
-            {item.timeAgo && (
-              <span className="inline-flex items-center gap-1 truncate">
-                <Clock className={compact ? 'h-2.5 w-2.5 text-slate-400 shrink-0' : 'h-3 w-3 text-slate-400 shrink-0'} />
-                <span className="truncate">{item.timeAgo}</span>
-              </span>
-            )}
-          </div>
+          >
+            {item.title}
+          </h3>
 
-          {/* Sağ: Şık Siyah İncele Butonu */}
-          <span className={cn(
-            'shrink-0 inline-flex items-center gap-1 bg-[#0F172A] hover:bg-amber-500 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 font-bold shadow-xs transition-all group-hover:scale-105',
-            compact ? 'px-2.5 py-1 rounded-lg text-[11px]' : 'px-3 py-1.5 rounded-xl text-xs'
-          )}>
-            <span>İncele</span>
-            <ArrowUpRight className={compact ? 'h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5' : 'h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5'} />
-          </span>
+          {/* Kısa Açıklama */}
+          {description ? (
+            <p
+              className={cn(
+                'mt-2.5 leading-[1.6] text-slate-600 dark:text-zinc-400',
+                compact ? 'text-[13px] line-clamp-2' : item.companyName ? 'text-[14px] line-clamp-2' : 'text-[14px] line-clamp-3',
+              )}
+            >
+              {description}
+            </p>
+          ) : null}
+
+          {/* Gerçek Şirket Adı (Varsa — "Doğrulanmış Üye" yer tutucusu asla gösterilmez) */}
+          {item.companyName ? (
+            <div className="mt-2 flex items-center gap-1.5 min-w-0 text-[12px] font-medium text-slate-500 dark:text-zinc-400">
+              <Building2 className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+              <span className="truncate">{item.companyName}</span>
+            </div>
+          ) : null}
         </div>
 
+        {/* 3. ALT KEHRİBAR İNCELE ÇUBUĞU (Hover'da Yanıp Söner) */}
+        <div
+          className={cn(
+            'gc-incele-hover-pulse mt-4 w-full rounded-xl bg-amber-50/95 group-hover:bg-amber-500 dark:bg-amber-500/15 dark:group-hover:bg-amber-500 border border-amber-200/80 group-hover:border-amber-500 dark:border-amber-500/25 px-4 flex items-center justify-center transition-colors duration-200',
+            compact ? 'py-2.5' : 'py-3',
+          )}
+        >
+          <span
+            className={cn(
+              'font-display font-semibold tracking-[0.02em] text-amber-950 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-colors duration-200',
+              compact ? 'text-[13px]' : 'text-[13.5px]',
+            )}
+          >
+            İncele
+          </span>
+        </div>
       </div>
     </article>
   );

@@ -6,33 +6,37 @@ interface ListingCardSkeletonProps {
   compact?: boolean;
 }
 
-export function ListingCardSkeleton({ className }: ListingCardSkeletonProps) {
+export function ListingCardSkeleton({ className, compact }: ListingCardSkeletonProps) {
   return (
     <div
       className={cn(
-        'relative flex min-h-[14rem] flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white/90 p-4 sm:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90',
+        'flex h-full flex-col sm:flex-row overflow-hidden rounded-2xl border border-slate-200/90 bg-white dark:border-zinc-800 dark:bg-zinc-900 shadow-sm',
+        compact ? 'sm:h-[252px]' : 'sm:h-[304px]',
         className,
       )}
     >
-      <span className="absolute inset-y-0 left-0 w-[3px] bg-slate-200 dark:bg-zinc-800" aria-hidden />
-      <GcSkeleton variant="text" className="mb-3 h-4 w-24" />
-      <GcSkeleton variant="text" className="h-4 w-4/5" />
-      <div className="mt-2 space-y-1.5">
-        <GcSkeleton variant="text" className="h-3 w-full" />
-        <GcSkeleton variant="text" className="h-3 w-11/12" />
+      <div className="sm:w-[45%] sm:h-full shrink-0 p-3.5 sm:p-4">
+        <GcSkeleton variant="rect" className="aspect-[16/10] sm:aspect-auto h-full w-full rounded-xl" />
       </div>
-      <div className="mt-auto flex items-center gap-3 border-t border-slate-100 dark:border-zinc-800 pt-2.5">
-        <GcSkeleton variant="text" className="h-3 w-16" />
-        <GcSkeleton variant="text" className="h-3 w-12" />
+      <div className="h-px mx-4 sm:mx-0 sm:h-auto sm:w-px sm:my-5 bg-slate-200/80 dark:bg-zinc-800 shrink-0" />
+      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+        <div>
+          <GcSkeleton variant="text" className="h-3.5 w-28" />
+          <GcSkeleton variant="text" className="mt-2.5 h-5 w-11/12" />
+          <GcSkeleton variant="text" className="mt-1.5 h-5 w-3/4" />
+          <GcSkeleton variant="text" className="mt-3.5 h-3.5 w-full" />
+          <GcSkeleton variant="text" className="mt-1.5 h-3.5 w-5/6" />
+        </div>
+        <GcSkeleton variant="rect" className="mt-4 h-11 w-full rounded-xl" />
       </div>
     </div>
   );
 }
 
-export function ListingFeedSkeleton({ count = 8 }: { count?: number }) {
+export function ListingFeedSkeleton({ count = 4 }: { count?: number }) {
   return (
     <div
-      className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"
+      className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-7"
       aria-busy="true"
       aria-label="İlanlar yükleniyor"
     >
