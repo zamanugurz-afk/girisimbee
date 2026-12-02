@@ -2,6 +2,12 @@ import { createClient } from '@/lib/supabase/server';
 import { ok } from '@/lib/api/response';
 import type { HeroStatsCounts } from '@/features/home/types/hero-stats.types';
 import { countPublishedMarketItems } from '@/features/admin/market/lib/market-repository';
+import {
+  isLocalMarketPreviewEnabled,
+  PREVIEW_MARKET_ITEMS,
+} from '@/features/admin/market/lib/market-preview-seed';
+import { MockListingRepository } from '@/features/listings/repository/mock/listing.repository.mock';
+import { ensurePreviewListingsPerGroup } from '@/features/listings/repository/mock/listing-seed';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,7 +42,34 @@ export async function GET() {
       getOpportunitiesCount(),
     ]);
 
-    const listings = listingsRes.data || [];
+    const rawListings = listingsRes.data || [];
+    const listings =
+      rawListings.length > 0
+        ? rawListings
+        : isLocalMarketPreviewEnabled()
+          ? await (async () => {
+              const previewRepo = new MockListingRepository();
+              ensurePreviewListingsPerGroup(previewRepo, 10);
+              const { data } = await previewRepo.findMany(
+                { status: 'published' },
+                { page: 1, limit: 200 },
+              );
+              return data.map((l) => ({
+                id: l.id,
+                category_id: l.categoryId,
+                listing_type_id: l.listingTypeId,
+                slug: l.slug,
+                status: l.status,
+              }));
+            })()
+          : [];
+
+    const resolvedOppCount =
+      oppCount > 0
+        ? oppCount
+        : isLocalMarketPreviewEnabled()
+          ? PREVIEW_MARKET_ITEMS.length
+          : 0;
 
     let jobs = 0;
     let partners = 0;
@@ -49,9 +82,8 @@ export async function GET() {
       const typeId = item.listing_type_id || '';
       const slug = (item.slug || '').toLowerCase();
 
-      // 1. Kariyer ve İş Fırsatları
+      // 1. Kariyer ve İş Fırsatları (is-bul + ise-al)
       if (
-        catId === 'c1000001-0001-4000-8000-000000000002' ||
         catId === 'c1000001-0001-4000-8000-000000000003' ||
         catId === 'c1000001-0001-4000-8000-000000000004' ||
         catId === 'e1000001-0001-4000-8000-000000000002' ||
@@ -126,7 +158,7 @@ export async function GET() {
       partners,
       franchise,
       services,
-      opportunities: oppCount,
+      opportunities: resolvedOppCount,
       solutions,
     };
 
