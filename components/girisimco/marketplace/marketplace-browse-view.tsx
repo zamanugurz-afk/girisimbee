@@ -53,10 +53,13 @@ export function MarketplaceBrowseView({
   const {
     items,
     total,
+    hasMore,
     isLoading,
+    isLoadingMore,
     error,
     filters,
     updateFilters,
+    loadMore,
     refresh,
   } = useMarketplaceBrowse({
     initialCategorySlug: categorySlug,
@@ -234,6 +237,14 @@ export function MarketplaceBrowseView({
 
   const safePage = Math.min(currentPage, totalPages - 1);
   const showSuperVitrinOnCurrentPage = hasSuperVitrin && safePage === 0;
+
+  // Daha fazla ilan varsa ve kullanıcı son yüklü sayfaya yaklaştığında otomatik sonraki partiyi yükle
+  useEffect(() => {
+    if (isLoading || isLoadingMore || !hasMore) return;
+    if (safePage >= totalPages - 1) {
+      void loadMore();
+    }
+  }, [isLoading, isLoadingMore, hasMore, safePage, totalPages, loadMore]);
 
   const paginatedItems = useMemo(() => {
     if (hasSuperVitrin) {
