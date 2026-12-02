@@ -606,6 +606,140 @@
   animation: gc-trend-page-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* 3D Kitap Sayfası Çevirme Geçişi (Trend İş Fikirleri 4'lü Vitrin) */
+.gc-book-stage {
+  perspective: 3600px;
+  perspective-origin: center center;
+}
+
+@keyframes gc-book-turn-next-leaf {
+  0% {
+    transform: rotateY(0deg);
+    opacity: 1;
+    filter: brightness(1);
+  }
+  42% {
+    transform: rotateY(-38deg);
+    opacity: 1;
+    filter: brightness(0.96);
+  }
+  78% {
+    transform: rotateY(-76deg);
+    opacity: 0.75;
+    filter: brightness(0.88);
+  }
+  100% {
+    transform: rotateY(-92deg);
+    opacity: 0;
+    filter: brightness(0.8);
+  }
+}
+
+@keyframes gc-book-turn-prev-leaf {
+  0% {
+    transform: rotateY(-92deg);
+    opacity: 0;
+    filter: brightness(0.82);
+  }
+  22% {
+    transform: rotateY(-72deg);
+    opacity: 0.8;
+    filter: brightness(0.89);
+  }
+  60% {
+    transform: rotateY(-32deg);
+    opacity: 1;
+    filter: brightness(0.96);
+  }
+  100% {
+    transform: rotateY(0deg);
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+@keyframes gc-book-under-reveal {
+  0% {
+    transform: scale(0.99);
+    filter: brightness(0.93);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes gc-book-under-cover {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  100% {
+    transform: scale(0.99);
+    filter: brightness(0.92);
+  }
+}
+
+@keyframes gc-book-crease-sweep {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.36;
+  }
+  75% {
+    opacity: 0.24;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.gc-book-leaf-next {
+  transform-origin: left center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  animation: gc-book-turn-next-leaf 680ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.gc-book-leaf-prev {
+  transform-origin: left center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  animation: gc-book-turn-prev-leaf 680ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.gc-book-under-reveal {
+  will-change: transform, filter;
+  animation: gc-book-under-reveal 680ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.gc-book-under-cover {
+  will-change: transform, filter;
+  animation: gc-book-under-cover 680ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.gc-book-crease-shadow {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 23, 42, 0.14) 0%,
+    rgba(15, 23, 42, 0.03) 18%,
+    rgba(255, 255, 255, 0.16) 52%,
+    rgba(15, 23, 42, 0.1) 100%
+  );
+  animation: gc-book-crease-sweep 680ms ease-in-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gc-book-leaf-next,
+  .gc-book-leaf-prev,
+  .gc-book-under-reveal,
+  .gc-book-under-cover,
+  .gc-book-crease-shadow {
+    animation: none !important;
+  }
+}
+
 @keyframes gc-trend-nav-triple-blink {
   0%,
   5%,
