@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Store } from 'lucide-react';
+import { Megaphone, Store } from 'lucide-react';
 import { MarketAdCard } from '@/components/girisimco/home/HomeMarketSection';
+import { PageHeroToolbar } from '@/components/girisimco/ui/page-hero-toolbar';
 import {
   MarketAdvertiseBanner,
   MarketAdvertiseCta,
@@ -56,21 +57,29 @@ export function MarketCatalogView() {
   const totalGridCount = items.length + 1; // +1 for CTA
 
   return (
-    <div className="gc-header-offset min-w-0 overflow-x-hidden border-b border-[#EEF0F4] bg-[#FAFBFC] dark:border-border dark:bg-background">
-      <div className="mx-auto min-w-0 max-w-[1280px] px-5 py-8 lg:px-8 lg:py-10">
-        <div className="mb-8 max-w-2xl">
-          <p className="inline-flex items-center gap-1.5 font-display text-[13px] font-bold tracking-tight text-[#0B1220] dark:text-foreground">
-            <Store className="h-3.5 w-3.5 shrink-0" aria-hidden />
-            {MARKET_BRAND_NAME}
-          </p>
-          <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0B1220] dark:text-foreground sm:text-3xl">
-            {MARKET_CATALOG_TITLE}
-          </h1>
-          <p className="mt-2 text-sm leading-relaxed text-[#64748B] sm:text-[15px]">
-            {MARKET_CATALOG_DESCRIPTION}
-          </p>
-        </div>
+    <div className="gc-header-offset min-w-0 overflow-x-hidden bg-slate-50/40 dark:bg-background">
+      <PageHeroToolbar
+        title={MARKET_CATALOG_TITLE}
+        description={MARKET_CATALOG_DESCRIPTION}
+        eyebrow={MARKET_BRAND_NAME}
+        accentColor="#8B5CF6"
+        icon={Store}
+        stats={[
+          {
+            label: 'Aktif Çözüm',
+            value: loading ? '—' : `${items.length} Fırsat`,
+            accentDot: true,
+          },
+        ]}
+        primaryAction={{
+          label: 'Çözümünü Yayınla',
+          href: '/reklam',
+          icon: Megaphone,
+          variant: 'dark',
+        }}
+      />
 
+      <div className="mx-auto min-w-0 max-w-[1280px] px-5 pt-4 pb-10 lg:px-8 lg:pt-5 lg:pb-12">
         <MarketAdvertiseBanner />
 
         {loading ? (

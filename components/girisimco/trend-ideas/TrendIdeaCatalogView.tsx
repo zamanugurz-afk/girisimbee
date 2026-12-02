@@ -1,9 +1,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Flame, Layers, RotateCcw, Search } from 'lucide-react';
+import { Calculator, Flame, Layers, RotateCcw, Search } from 'lucide-react';
 import { MONTHLY_TREND_IDEAS, CURRENT_EDITION_TITLE } from '@/lib/data/monthly-trend-ideas';
 import { TrendIdeaCard } from './TrendIdeaCard';
+import { PageHeroToolbar } from '@/components/girisimco/ui/page-hero-toolbar';
 import {
   Select,
   SelectContent,
@@ -72,113 +73,113 @@ export function TrendIdeaCatalogView() {
   const total = filteredItems.length;
 
   return (
-    <div className="gc-header-offset min-w-0 overflow-x-hidden bg-background">
-      {/* 1. ÜST BAŞLIK ALANI (MarketplaceBrowseView İlan Kategorisi Standardı) */}
-      <div className="relative overflow-hidden border-b border-border/70 bg-gradient-to-b from-card/60 to-background backdrop-blur-md">
-        <div
-          className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 70%)' }}
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto max-w-[1280px] px-5 py-8 lg:px-8 lg:py-10">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h1 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
-                Trend ve Yeni Nesil İş Fikirleri
-              </h1>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Sermayesi, amortismanı, aylık net kârı ve operasyonel fizibilitesi hesaplanmış uygulanabilir niş modeller.
-              </p>
+    <div className="gc-header-offset min-w-0 overflow-x-hidden bg-slate-50/40 dark:bg-background">
+      {/* 1. KOKPİT TARZI ÇERÇEVELİ ÜST BAŞLIK + ENTEGRE FİLTRE KOMUT ÇUBUĞU */}
+      <PageHeroToolbar
+        title="Trend ve Yeni Nesil İş Fikirleri"
+        description="Sermayesi, amortismanı, aylık net kârı ve operasyonel fizibilitesi hesaplanmış uygulanabilir niş modeller."
+        eyebrow="NİŞ İŞ MODELLERİ"
+        accentColor="#F59E0B"
+        icon={Flame}
+        secondaryBadge={
+          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[10.5px] font-bold text-amber-700 dark:text-amber-300 border border-amber-500/20">
+            <Flame className="h-3 w-3 fill-current" />
+            <span>{CURRENT_EDITION_TITLE}</span>
+          </span>
+        }
+        stats={[
+          { label: 'Doğrulanmış Model', value: `${MONTHLY_TREND_IDEAS.length} İş Fikri`, accentDot: true },
+          { label: 'Ortalama Amortisman', value: '1–2 Ay' },
+        ]}
+        primaryAction={{
+          label: 'Maliyet Hesapla',
+          href: '/#assistant-section',
+          icon: Calculator,
+          variant: 'dark',
+        }}
+        toolbar={
+          <div className="w-full space-y-2.5">
+            {/* Üst Satır: 3 Eşit Seçim Kutusu */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex-1 min-w-[160px]">
+                <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+                  <SelectTrigger className="h-10 min-h-[40px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3.5 text-sm font-normal shadow-2xs">
+                    <SelectValue placeholder="Tüm Sektörler" />
+                  </SelectTrigger>
+                  <SelectContent themeColor="amber">
+                    <SelectItem value={ALL_VALUE}>Tüm Sektörler</SelectItem>
+                    {categories.map((cat) => (
+                      <SelectItem key={cat} value={cat}>
+                        {cat}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="flex-1 min-w-[160px]">
+                <Select value={selectedModel} onValueChange={setSelectedModel}>
+                  <SelectTrigger className="h-10 min-h-[40px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3.5 text-sm font-normal shadow-2xs">
+                    <SelectValue placeholder="Tüm İş Modelleri" />
+                  </SelectTrigger>
+                  <SelectContent themeColor="amber">
+                    <SelectItem value={ALL_VALUE}>Tüm İş Modelleri</SelectItem>
+                    {models.map((m) => (
+                      <SelectItem key={m} value={m}>
+                        {m}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="flex-1 min-w-[150px]">
+                <Select value={sortBy} onValueChange={(v) => setSortBy(v as SortOption)}>
+                  <SelectTrigger className="h-10 min-h-[40px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3.5 text-sm font-normal shadow-2xs">
+                    <SelectValue placeholder="Önerilen Sıralama" />
+                  </SelectTrigger>
+                  <SelectContent themeColor="amber">
+                    <SelectItem value="featured">En Yeni / Önerilen</SelectItem>
+                    <SelectItem value="lowest_capital">En Düşük Sermaye</SelectItem>
+                    <SelectItem value="highest_profit">En Yüksek Net Kâr</SelectItem>
+                    <SelectItem value="fastest_payback">En Hızlı Amortisman</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
 
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-600 dark:text-amber-400 border border-amber-500/20 shrink-0">
-              <Flame className="h-3.5 w-3.5 fill-current" />
-              <span>{CURRENT_EDITION_TITLE}</span>
-            </span>
+            {/* Alt Satır: Tam Genişlik Arama Çubuğu + Filtreleri Temizle */}
+            <div className="w-full flex items-center gap-2.5">
+              <div className="relative flex-1 min-w-0">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="İş fikri, başlık, sektör veya model ara..."
+                  className="h-10 w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground shadow-2xs focus:border-amber-500/60 focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition-all"
+                />
+              </div>
+
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={handleResetAll}
+                disabled={!hasActiveFilters}
+                className="h-10 px-3.5 text-xs font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40 bg-white dark:bg-zinc-900 rounded-xl transition-all flex items-center gap-1.5 shrink-0 border border-rose-200/70 dark:border-rose-900/40 shadow-2xs disabled:opacity-50"
+                title="Tüm filtreleri sıfırla"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Filtreleri Temizle</span>
+              </Button>
+            </div>
           </div>
-        </div>
-      </div>
+        }
+      />
 
-      {/* 2. FİLTRELEME VE İLAN KATEGORİSİ AKIŞI */}
-      <div className="mx-auto max-w-[1280px] px-5 py-6 lg:px-8 lg:py-8">
-        {/* 2.1. İLAN KATEGORİSİ İLE BİREBİR 2 SATIRLI FİLTRE ÇUBUĞU */}
-        <div className="w-full mb-6 space-y-3">
-          {/* Üst Satır: 3 Eşit Seçim Kutusu (Sektör | İş Modeli | Sıralama) */}
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-            <div className="flex-1 min-w-[160px]">
-              <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-input bg-card px-3.5 text-sm font-normal">
-                  <SelectValue placeholder="Tüm Sektörler" />
-                </SelectTrigger>
-                <SelectContent themeColor="amber">
-                  <SelectItem value={ALL_VALUE}>Tüm Sektörler</SelectItem>
-                  {categories.map((cat) => (
-                    <SelectItem key={cat} value={cat}>
-                      {cat}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="flex-1 min-w-[160px]">
-              <Select value={selectedModel} onValueChange={setSelectedModel}>
-                <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-input bg-card px-3.5 text-sm font-normal">
-                  <SelectValue placeholder="Tüm İş Modelleri" />
-                </SelectTrigger>
-                <SelectContent themeColor="amber">
-                  <SelectItem value={ALL_VALUE}>Tüm İş Modelleri</SelectItem>
-                  {models.map((m) => (
-                    <SelectItem key={m} value={m}>
-                      {m}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="flex-1 min-w-[150px]">
-              <Select value={sortBy} onValueChange={(v) => setSortBy(v as SortOption)}>
-                <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-input bg-card px-3.5 text-sm font-normal">
-                  <SelectValue placeholder="Önerilen Sıralama" />
-                </SelectTrigger>
-                <SelectContent themeColor="amber">
-                  <SelectItem value="featured">En Yeni / Önerilen</SelectItem>
-                  <SelectItem value="lowest_capital">En Düşük Sermaye</SelectItem>
-                  <SelectItem value="highest_profit">En Yüksek Net Kâr</SelectItem>
-                  <SelectItem value="fastest_payback">En Hızlı Amortisman</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
-          {/* Alt Satır: Tam Genişlik Arama Çubuğu + Filtreleri Temizle */}
-          <div className="w-full flex items-center gap-2.5 sm:gap-3">
-            <div className="relative flex-1 min-w-0">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="İş fikri, başlık, sektör veya model ara..."
-                className="h-11 w-full rounded-xl border border-input bg-card pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground shadow-2xs focus:border-amber-500/60 focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition-all"
-              />
-            </div>
-
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={handleResetAll}
-              disabled={!hasActiveFilters}
-              className="h-11 px-3.5 text-xs font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40 rounded-xl transition-all flex items-center gap-1.5 shrink-0 border border-rose-200/60 dark:border-rose-900/40 shadow-2xs disabled:opacity-50"
-              title="Tüm filtreleri sıfırla"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Filtreleri Temizle</span>
-            </Button>
-          </div>
-        </div>
+      {/* 2. İLAN KATEGORİSİ AKIŞI */}
+      <div className="mx-auto max-w-[1280px] px-5 pt-4 pb-8 lg:px-8 lg:pt-5 lg:pb-10">
 
         {/* 2.2. AYRIM ÇİZGİSİ (MarketplaceBrowseView Birebir) */}
         <div className="relative my-7 sm:my-9 flex items-center justify-center">

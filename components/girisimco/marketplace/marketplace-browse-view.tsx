@@ -2,7 +2,22 @@
 
 import { useMemo, useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Wrench, ChevronLeft, ChevronRight, Layers, Sparkles } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Briefcase,
+  ChevronLeft,
+  ChevronRight,
+  Compass,
+  Layers,
+  Plus,
+  Rocket,
+  Sparkles,
+  Store,
+  Users2,
+  Wrench,
+} from 'lucide-react';
+import { PageHeroToolbar } from '@/components/girisimco/ui/page-hero-toolbar';
 import { resolveCategorySlug, getCategoryRoutePath } from '@/features/listings/config/marketplace.config';
 import { useMarketplaceBrowse } from '@/features/listings/hooks/use-marketplace-browse';
 import type { MarketplaceFilterState } from '@/features/listings/types/marketplace.types';
@@ -279,66 +294,66 @@ export function MarketplaceBrowseView({
     }
   };
 
-  return (
-    <div className="gc-header-offset min-w-0 overflow-x-hidden bg-background">
-      <div className="relative overflow-hidden border-b border-border/70 bg-gradient-to-b from-card/60 to-background backdrop-blur-md">
-        <div
-          className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full blur-[120px] opacity-[0.035] dark:opacity-[0.05]"
-          style={{ backgroundColor: resolvedAuraColor }}
-        />
-        <div className="relative mx-auto max-w-[1280px] px-5 py-8 lg:px-8 lg:py-10">
-          {backHref && (
-            <div className="mb-3">
-              <Link
-                href={backHref}
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors group"
-              >
-                <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-                <span>{backLabel ?? 'Kariyer Menüsüne Dön'}</span>
-              </Link>
-            </div>
-          )}
-          {eyebrow && (
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider"
-              style={{
-                color: resolvedAuraColor,
-                backgroundColor: `${resolvedAuraColor}10`,
-                border: `1px solid ${resolvedAuraColor}25`,
-              }}
-            >
-              {eyebrow}
-            </span>
-          )}
-          <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
-            {title ?? categoryMeta?.label ?? (initialQuery ? `"${initialQuery}" araması` : 'İlanları Keşfet')}
-          </h1>
-          {(description ?? categoryMeta?.description) && (
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {description ?? categoryMeta?.description}
-            </p>
-          )}
-        </div>
-      </div>
+  const resolvedHeroIcon = useMemo(() => {
+    if (isCareerCategory) return Briefcase;
+    if (categorySlug === 'ortak-bul' || categorySlug === 'isletme-devri') return Users2;
+    if (categorySlug === 'bayilik-al' || categorySlug === 'franchise') return Store;
+    if (categorySlug === 'hizmetler') return Wrench;
+    if (categorySlug === 'yatirim-ara' || categorySlug === 'yatirim-yap') return Rocket;
+    return Compass;
+  }, [isCareerCategory, categorySlug]);
 
-      <div className="mx-auto max-w-[1280px] px-5 py-6 lg:px-8 lg:py-8">
-        {/* 1. FİLTRELER & ARAMA ÇUBUĞU */}
-        <div id="tum-filtreler-alani" className="w-full mb-6">
-          <ListingFilters
-            items={items}
-            filters={filters}
-            onChange={updateFilters}
-            hideCategory={hideCategoryFilter ?? Boolean(categorySlug)}
-            showJobFlowFilters={showJobFlowFilters}
-            showVentureFlowFilters={
-              showVentureFlowFilters
-              ?? (categorySlug === 'ortak-bul' || categorySlug === 'isletme-devri')
-            }
-            searchSlot={
-              <MarketplaceSearchBar defaultQuery={initialQuery ?? filters.query} className="w-full" />
-            }
-          />
-        </div>
+  const resolvedTitle =
+    title ?? categoryMeta?.label ?? (initialQuery ? `"${initialQuery}" araması` : 'İlanları Keşfet');
+  const resolvedDescription = description ?? categoryMeta?.description;
+  const resolvedEyebrow =
+    eyebrow ?? (categorySlug ? 'GİRİŞİMBEE PAZARYERİ' : 'TÜM KATEGORİLER');
+
+  return (
+    <div className="gc-header-offset min-w-0 overflow-x-hidden bg-slate-50/40 dark:bg-background">
+      {/* 1. KOKPİT TARZI ÇERÇEVELİ ÜST BAŞLIK + ENTEGRE FİLTRE KOMUT ÇUBUĞU */}
+      <PageHeroToolbar
+        title={resolvedTitle}
+        description={resolvedDescription}
+        eyebrow={resolvedEyebrow}
+        accentColor={resolvedAuraColor}
+        icon={resolvedHeroIcon}
+        backHref={backHref}
+        backLabel={backLabel ?? 'Kariyer Menüsüne Dön'}
+        stats={[
+          {
+            label: 'Aktif Kayıt',
+            value: isLoading ? '—' : `${countToDisplay.toLocaleString('tr-TR')} ${resultNoun}`,
+            accentDot: true,
+          },
+        ]}
+        primaryAction={{
+          label: 'İlan Ver',
+          href: resolvedEmptyCta.href,
+          icon: Plus,
+          variant: 'emerald',
+        }}
+        toolbar={
+          <div id="tum-filtreler-alani" className="w-full">
+            <ListingFilters
+              items={items}
+              filters={filters}
+              onChange={updateFilters}
+              hideCategory={hideCategoryFilter ?? Boolean(categorySlug)}
+              showJobFlowFilters={showJobFlowFilters}
+              showVentureFlowFilters={
+                showVentureFlowFilters
+                ?? (categorySlug === 'ortak-bul' || categorySlug === 'isletme-devri')
+              }
+              searchSlot={
+                <MarketplaceSearchBar defaultQuery={initialQuery ?? filters.query} className="w-full" />
+              }
+            />
+          </div>
+        }
+      />
+
+      <div className="mx-auto max-w-[1280px] px-5 pt-4 pb-8 lg:px-8 lg:pt-5 lg:pb-10">
 
         {/* 2. SÜPER İLANLAR VİTRİN ŞERİDİ (Altın Sarısı Yanıp Sönen Çerçeve) */}
         <ExploreSuperVitrin
