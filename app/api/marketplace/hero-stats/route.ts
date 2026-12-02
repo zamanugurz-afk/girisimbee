@@ -130,7 +130,9 @@ export async function GET() {
       solutions,
     };
 
-    return ok(stats);
+    const response = ok(stats);
+    response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+    return response;
   } catch (error) {
     if (isDynamicServerUsageError(error)) throw error;
     console.error('[hero-stats]', error);

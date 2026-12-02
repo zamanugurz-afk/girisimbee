@@ -10,7 +10,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { getClientContainer } from '@/lib/persistence/container';
+import type { PersistenceContainer } from '@/lib/persistence/container';
 import { useAuth } from '@/features/authentication/hooks/use-auth';
 import type { ListingId, UserId } from '@/lib/domain/ids';
 
@@ -28,10 +28,11 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
   const userId = user?.id as UserId | undefined;
   const [favoriteIds, setFavoriteIds] = useState<Set<string>>(new Set());
 
-  // Lazy: avoid createBrowserClient via getClientContainer during SSR/prerender.
-  const containerRef = useRef<ReturnType<typeof getClientContainer> | null>(null);
-  const getContainer = useCallback(() => {
+  // Lazy dynamic import: keeps persistence container completely out of root layout JS bundle.
+  const containerRef = useRef<PersistenceContainer | null>(null);
+  const getContainer = useCallback(async () => {
     if (!containerRef.current) {
+      const { getClientContainer } = await import('@/lib/persistence/container');
       containerRef.current = getClientContainer();
     }
     return containerRef.current;
@@ -43,7 +44,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
       return;
     }
     try {
-      const { listingBrowseService } = getContainer();
+      const { listingBrowseService } = await getContainer();
       const ids = await listingBrowseService.getListingIdsForFavorites(userId);
       setFavoriteIds(new Set([...ids]));
     } catch {
@@ -86,7 +87,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
     async (listingId: ListingId) => {
       if (!userId) return false;
 
-      const { favoriteService } = getContainer();
+      const { favoriteService } = await getContainer();
       const isFav = favoriteIds.has(listingId);
       if (isFav) {
         await favoriteService.remove(userId, listingId);

@@ -2,7 +2,6 @@
 
 import React, { createContext, useContext, useEffect, useState, useCallback, useMemo } from 'react';
 import type { Company } from '@/features/companies/types/company.types';
-import { getCompanyService } from '@/lib/persistence/container';
 import { useAuth } from '@/features/authentication/hooks/use-auth';
 import type { UserId } from '@/lib/domain/ids';
 import { toast } from 'sonner';
@@ -55,9 +54,10 @@ export function ActiveCompanyProvider({ children }: { children: React.ReactNode 
         console.warn('Failed to fetch from /api/companies/mine, falling back to local service:', err);
       }
 
-      // 2. Fallback to client service if needed
+      // 2. Fallback to client service if needed (dynamic import keeps container out of root layout bundle)
       if (list.length === 0) {
         try {
+          const { getCompanyService } = await import('@/lib/persistence/container');
           const service = getCompanyService();
           list = await service.listForUser(user.id as UserId);
         } catch {

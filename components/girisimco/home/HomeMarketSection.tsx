@@ -1,13 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, ChevronRight, Sparkles, Store, CheckCircle2 } from 'lucide-react';
-import {
-  MARKET_HOME_PREVIEW_COUNT,
-  type MarketItem,
-} from '@/features/admin/market';
+import type { MarketItem } from '@/features/admin/market/types/market.types';
 import { toPublicMarketItem } from '@/features/admin/market/lib/public-market-item';
 import {
   MARKET_HOME_CTA_HREF,
@@ -15,6 +12,8 @@ import {
 } from '@/features/admin/market/presentation/market-copy';
 import { cn } from '@/lib/utils';
 import { GC_PAGE_CONTAINER_CLASS } from './layout-scale.config';
+
+const MARKET_HOME_PREVIEW_COUNT = 4;
 
 /**
  * Editorial Showcase Layout for Girişimbee Market
@@ -24,8 +23,33 @@ export function HomeMarketSection({ fold = false }: { fold?: boolean }) {
   const [items, setItems] = useState<MarketItem[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [shouldFetch, setShouldFetch] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Defer /api/market until user scrolls near the Market section (saves 500ms+ on initial page load)
+  useEffect(() => {
+    if (shouldFetch) return;
+    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
+      setShouldFetch(true);
+      return;
+    }
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldFetch(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '500px 0px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldFetch]);
 
   useEffect(() => {
+    if (!shouldFetch) return;
     let cancelled = false;
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 4000);
@@ -54,7 +78,7 @@ export function HomeMarketSection({ fold = false }: { fold?: boolean }) {
       controller.abort();
       window.clearTimeout(timeout);
     };
-  }, []);
+  }, [shouldFetch]);
 
   // 5 Saniyelik Otomatik Döngü (Hover esnasında duraklar)
   useEffect(() => {
@@ -73,6 +97,7 @@ export function HomeMarketSection({ fold = false }: { fold?: boolean }) {
   return (
     <section
       id="market-section"
+      ref={sectionRef}
       className={cn(
         'relative z-[1] min-w-0 overflow-x-hidden bg-transparent dark:bg-transparent',
         fold && 'shrink-0',

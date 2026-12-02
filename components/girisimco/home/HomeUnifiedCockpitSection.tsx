@@ -1,18 +1,48 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { Sparkles, CheckCircle2, MapPin, Calculator, Scale, Landmark } from 'lucide-react';
-import { HomeInvestmentRadarSection } from '@/components/girisimco/home/HomeInvestmentRadarSection';
-import { HomeBusinessSetupAssistantSection } from '@/components/girisimco/home/HomeBusinessSetupAssistantSection';
-import { HomeLegalAssistantSection } from '@/components/girisimco/legal-assistant/HomeLegalAssistantSection';
-import { HomeGrantsIncentivesSection } from '@/components/girisimco/grants-incentives/HomeGrantsIncentivesSection';
+import React, { useState, useEffect, useRef } from 'react';
+import dynamic from 'next/dynamic';
+import { Sparkles, CheckCircle2, MapPin, Calculator, Scale, Landmark, Loader2 } from 'lucide-react';
 import {
   UnifiedCockpitProvider,
   useUnifiedCockpit,
 } from '@/features/common/context/UnifiedCockpitContext';
 import { getRegulatoryBadgeText } from '@/features/common/config/market-version.config';
 import { cn } from '@/lib/utils';
-import { GC_PAGE_CONTAINER_CLASS } from './layout-scale.config';
+import { GC_PAGE_CONTAINER_CLASS, GC_COCKPIT_CARD_HEIGHT_CLASS } from './layout-scale.config';
+
+function CockpitTabSkeleton({ label }: { label: string }) {
+  return (
+    <div className={cn('mx-auto w-full px-5 lg:px-8 pt-2 pb-1', GC_PAGE_CONTAINER_CLASS)}>
+      <div
+        className={cn(
+          'relative flex flex-col items-center justify-center rounded-[2rem] border border-slate-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 shadow-sm',
+          GC_COCKPIT_CARD_HEIGHT_CLASS,
+        )}
+      >
+        <Loader2 className="h-7 w-7 animate-spin text-amber-500" />
+        <p className="mt-3 text-xs font-semibold text-muted-foreground">{label}</p>
+      </div>
+    </div>
+  );
+}
+
+const HomeInvestmentRadarSection = dynamic(
+  () => import('@/components/girisimco/home/HomeInvestmentRadarSection').then((m) => m.HomeInvestmentRadarSection),
+  { ssr: false, loading: () => <CockpitTabSkeleton label="Lokasyon Radarı yükleniyor..." /> },
+);
+const HomeBusinessSetupAssistantSection = dynamic(
+  () => import('@/components/girisimco/home/HomeBusinessSetupAssistantSection').then((m) => m.HomeBusinessSetupAssistantSection),
+  { ssr: false, loading: () => <CockpitTabSkeleton label="İş Kurma Asistanı yükleniyor..." /> },
+);
+const HomeLegalAssistantSection = dynamic(
+  () => import('@/components/girisimco/legal-assistant/HomeLegalAssistantSection').then((m) => m.HomeLegalAssistantSection),
+  { ssr: false, loading: () => <CockpitTabSkeleton label="Resmi Başvuru Süreci yükleniyor..." /> },
+);
+const HomeGrantsIncentivesSection = dynamic(
+  () => import('@/components/girisimco/grants-incentives/HomeGrantsIncentivesSection').then((m) => m.HomeGrantsIncentivesSection),
+  { ssr: false, loading: () => <CockpitTabSkeleton label="Hibe ve Teşvik Radarı yükleniyor..." /> },
+);
 
 export type CockpitTab = 'radar' | 'assistant' | 'legal' | 'grants';
 
@@ -86,20 +116,56 @@ interface HomeUnifiedCockpitSectionProps {
 
 function UnifiedCockpitInner({ defaultTab = 'radar' }: HomeUnifiedCockpitSectionProps) {
   const [activeTab, setActiveTab] = useState<CockpitTab>(defaultTab);
+  const [mountedTabs, setMountedTabs] = useState<Set<CockpitTab>>(() => new Set([defaultTab]));
+  const [isVisible, setIsVisible] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
   const { selectedCity, selectedDistrict, selectedSectorId } = useUnifiedCockpit();
+
+  const activateTab = (tab: CockpitTab) => {
+    setIsVisible(true);
+    setActiveTab(tab);
+    setMountedTabs((prev) => {
+      if (prev.has(tab)) return prev;
+      const next = new Set(prev);
+      next.add(tab);
+      return next;
+    });
+  };
+
+  // Defer heavy cockpit bundle & radar map until near viewport (or direct anchor click)
+  useEffect(() => {
+    if (isVisible) return;
+    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
+      setIsVisible(true);
+      return;
+    }
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '40px 0px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isVisible]);
 
   // Hash / Link dinleyici: #radar-section, #assistant-section, #legal-section veya #grants-section
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash;
       if (hash === '#radar-section') {
-        setActiveTab('radar');
+        activateTab('radar');
       } else if (hash === '#assistant-section') {
-        setActiveTab('assistant');
+        activateTab('assistant');
       } else if (hash === '#legal-section') {
-        setActiveTab('legal');
+        activateTab('legal');
       } else if (hash === '#grants-section') {
-        setActiveTab('grants');
+        activateTab('grants');
       }
     };
 
@@ -116,13 +182,13 @@ function UnifiedCockpitInner({ defaultTab = 'radar' }: HomeUnifiedCockpitSection
       if (!target) return;
       const href = target.getAttribute('href');
       if (href === '#radar-section') {
-        setActiveTab('radar');
+        activateTab('radar');
       } else if (href === '#assistant-section') {
-        setActiveTab('assistant');
+        activateTab('assistant');
       } else if (href === '#legal-section') {
-        setActiveTab('legal');
+        activateTab('legal');
       } else if (href === '#grants-section') {
-        setActiveTab('grants');
+        activateTab('grants');
       }
     };
 
@@ -131,7 +197,7 @@ function UnifiedCockpitInner({ defaultTab = 'radar' }: HomeUnifiedCockpitSection
   }, []);
 
   return (
-    <div id="cockpit-container" className="relative w-full">
+    <div id="cockpit-container" ref={containerRef} className="relative w-full">
       {/* ========================================================================= */}
       {/* 1. ÜST SEGMENTED SEKME ÇUBUĞU (4'LÜ TAM GENİŞLİK — BİRLEŞİK TASARIM)      */}
       {/* ========================================================================= */}
@@ -144,7 +210,7 @@ function UnifiedCockpitInner({ defaultTab = 'radar' }: HomeUnifiedCockpitSection
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => activateTab(tab.id)}
                   className={cn(
                     'group relative flex items-center justify-between gap-1.5 py-2.5 sm:py-3 px-2.5 sm:px-3 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-300 cursor-pointer select-none text-left min-w-0',
                     isActive
@@ -195,24 +261,38 @@ function UnifiedCockpitInner({ defaultTab = 'radar' }: HomeUnifiedCockpitSection
       </div>
 
       {/* ========================================================================= */}
-      {/* 2. SEÇİLİ KOKPİT BİLEŞENİ (STATE KORUNUMLU GEÇİŞ)                          */}
+      {/* 2. SEÇİLİ KOKPİT BİLEŞENİ (TEMBEL YÜKLEME + STATE KORUNUMLU GEÇİŞ)         */}
       {/* ========================================================================= */}
       <div className="relative w-full">
-        <div className={cn(activeTab === 'radar' ? 'block' : 'hidden')}>
-          <HomeInvestmentRadarSection embedded />
-        </div>
+        {!isVisible ? (
+          <CockpitTabSkeleton label="Girişim Kokpiti hazırlanıyor..." />
+        ) : (
+          <>
+            {mountedTabs.has('radar') && (
+              <div className={cn(activeTab === 'radar' ? 'block' : 'hidden')}>
+                <HomeInvestmentRadarSection embedded />
+              </div>
+            )}
 
-        <div className={cn(activeTab === 'assistant' ? 'block' : 'hidden')}>
-          <HomeBusinessSetupAssistantSection embedded />
-        </div>
+            {mountedTabs.has('assistant') && (
+              <div className={cn(activeTab === 'assistant' ? 'block' : 'hidden')}>
+                <HomeBusinessSetupAssistantSection embedded />
+              </div>
+            )}
 
-        <div className={cn(activeTab === 'legal' ? 'block' : 'hidden')}>
-          <HomeLegalAssistantSection embedded />
-        </div>
+            {mountedTabs.has('legal') && (
+              <div className={cn(activeTab === 'legal' ? 'block' : 'hidden')}>
+                <HomeLegalAssistantSection embedded />
+              </div>
+            )}
 
-        <div className={cn(activeTab === 'grants' ? 'block' : 'hidden')}>
-          <HomeGrantsIncentivesSection embedded />
-        </div>
+            {mountedTabs.has('grants') && (
+              <div className={cn(activeTab === 'grants' ? 'block' : 'hidden')}>
+                <HomeGrantsIncentivesSection embedded />
+              </div>
+            )}
+          </>
+        )}
       </div>
 
       {/* ========================================================================= */}

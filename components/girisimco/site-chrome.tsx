@@ -3,7 +3,8 @@
 import { memo } from 'react';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { SiteHeader, SiteFooter } from '@/features/shared';
+import { Header as SiteHeader } from '@/components/girisimco/header';
+import { Footer as SiteFooter } from '@/components/girisimco/footer';
 import { LEGACY_TOKEN_ROUTE_PATTERN } from '@/features/authentication/constants/routes';
 import { cn } from '@/lib/utils';
 

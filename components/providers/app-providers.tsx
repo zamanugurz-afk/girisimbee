@@ -9,7 +9,7 @@ import { GcPageTransition } from '@/components/girisimco/ui/gc-page-transition';
 import { SiteChrome } from '@/components/girisimco/site-chrome';
 import { AuthProvider } from '@/features/authentication/providers/auth-provider';
 import type { SessionUser } from '@/features/authentication/types/auth.types';
-import { ActiveCompanyProvider } from '@/features/companies';
+import { ActiveCompanyProvider } from '@/features/companies/context/active-company-context';
 import { FavoritesProvider } from '@/features/favorites/providers/favorites-provider';
 import { CookieConsentBanner } from '@/features/legal/components/CookieConsentBanner';
 

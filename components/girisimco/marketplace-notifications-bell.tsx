@@ -12,7 +12,6 @@ import {
 } from '@/components/ui/popover';
 import { useAuth } from '@/features/authentication/hooks/use-auth';
 import { AUTH_ROUTES } from '@/features/authentication/constants/routes';
-import { getClientContainer } from '@/lib/persistence/container';
 import { ids, type NotificationId, type UserId } from '@/lib/domain/ids';
 import type { Notification } from '@/features/notifications/types/notification.types';
 import {
@@ -73,6 +72,7 @@ export function MarketplaceNotificationsBell({ className }: { className?: string
 
     setLoading(true);
     try {
+      const { getClientContainer } = await import('@/lib/persistence/container');
       const { notificationService } = getClientContainer();
       const result = await notificationService.list(ids.user(user.id) as UserId, undefined, {
         page: 1,
@@ -117,6 +117,7 @@ export function MarketplaceNotificationsBell({ className }: { className?: string
   async function markAllRead() {
     if (!user?.id) return;
     try {
+      const { getClientContainer } = await import('@/lib/persistence/container');
       const { notificationService } = getClientContainer();
       await notificationService.markAllAsRead(ids.user(user.id) as UserId);
       await refresh();
@@ -128,6 +129,7 @@ export function MarketplaceNotificationsBell({ className }: { className?: string
   async function markOneRead(id: string) {
     if (!user?.id) return;
     try {
+      const { getClientContainer } = await import('@/lib/persistence/container');
       const { notificationService } = getClientContainer();
       await notificationService.markAsRead(id as NotificationId, ids.user(user.id) as UserId);
       await refresh();

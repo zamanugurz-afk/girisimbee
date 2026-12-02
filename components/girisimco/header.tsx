@@ -24,7 +24,8 @@ import {
   Zap,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { SiteLogo, MVP_COPY } from '@/features/shared';
+import { GirisimbeeLogo as SiteLogo } from '@/components/girisimco/logo';
+import { MVP_COPY } from '@/features/shared/config/features';
 import { AuthMenu } from '@/features/authentication/components/auth-menu';
 import { MobileAuthLinks } from '@/features/authentication/components/mobile-auth-links';
 import { MarketplaceNotificationsBell } from '@/components/girisimco/marketplace-notifications-bell';

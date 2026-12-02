@@ -11,7 +11,7 @@ import {
   ArrowUpRight 
 } from 'lucide-react';
 import { PlatformHero } from '@/components/girisimco/hero/PlatformHero';
-import { useHeroStats } from '@/features/home';
+import { useHeroStats } from '@/features/home/hooks/use-hero-stats';
 import { HomeMarketSection } from '@/components/girisimco/home/HomeMarketSection';
 import { HomeUnifiedCockpitSection } from '@/components/girisimco/home/HomeUnifiedCockpitSection';
 import { HomeGirisimbeeReferansSection } from '@/components/girisimco/home/HomeGirisimbeeReferansSection';
@@ -35,22 +35,22 @@ export function PlatformHome() {
         {/* ========================================================================= */}
         <div className="relative min-h-[calc(100vh-var(--gc-header-height,3.75rem))] flex flex-col justify-between overflow-hidden py-6 sm:py-8 lg:py-10">
           
-          {/* ARKA PLAN RENK IŞIMALARI (GLOW MESH 1. KATMAN - ULTRA SOFT & DIFUZ) */}
+          {/* ARKA PLAN RENK IŞIMALARI (GPU DOSTU RADIAL GRADIENT MESH — 60FPS KAYDIRMA) */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden z-0" aria-hidden>
             {/* Sol Üst Kehribar Glow */}
             <div 
-              className="absolute -top-32 left-1/4 w-[600px] h-[600px] rounded-full" 
-              style={{ background: 'radial-gradient(circle, rgba(251,191,36,0.11) 0%, transparent 70%)', filter: 'blur(100px)' }} 
+              className="absolute -top-44 left-1/4 w-[760px] h-[760px] rounded-full" 
+              style={{ background: 'radial-gradient(circle, rgba(251,191,36,0.11) 0%, rgba(251,191,36,0.04) 40%, transparent 72%)' }} 
             />
             {/* Sağ Orta Mor/Mavi Glow */}
             <div 
-              className="absolute top-1/4 right-0 w-[550px] h-[550px] rounded-full" 
-              style={{ background: 'radial-gradient(circle, rgba(167,139,250,0.09) 0%, rgba(96,165,250,0.06) 50%, transparent 70%)', filter: 'blur(100px)' }} 
+              className="absolute top-1/4 -right-16 w-[700px] h-[700px] rounded-full" 
+              style={{ background: 'radial-gradient(circle, rgba(167,139,250,0.09) 0%, rgba(96,165,250,0.05) 42%, transparent 72%)' }} 
             />
             {/* Alt Orta Yumuşak Yeşil/Turkuaz Glow */}
             <div 
-              className="absolute -bottom-10 left-1/3 w-[550px] h-[320px] rounded-full" 
-              style={{ background: 'radial-gradient(circle, rgba(52,211,153,0.10) 0%, transparent 70%)', filter: 'blur(100px)' }} 
+              className="absolute -bottom-24 left-1/3 w-[700px] h-[440px] rounded-full" 
+              style={{ background: 'radial-gradient(circle, rgba(52,211,153,0.10) 0%, rgba(52,211,153,0.03) 45%, transparent 72%)' }} 
             />
           </div>
 
@@ -145,7 +145,7 @@ export function PlatformHome() {
                 </div>
                 <div className="relative z-1 pointer-events-none mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-[12.5px] text-zinc-400">
                   <span className="font-semibold text-zinc-600 dark:text-zinc-300 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                    ● {isLoading ? '—' : (counts.services ?? 5)} Aktif Hizmet
+                    ● {isLoading ? '—' : (counts.services ?? 0)} Aktif Hizmet
                   </span>
                 </div>
               </div>
@@ -158,24 +158,24 @@ export function PlatformHome() {
         {/* ========================================================================= */}
         <div className="relative z-10 pt-4 pb-10 sm:pb-16 overflow-hidden">
           
-          {/* 2. SAYFA DOĞAL GEÇİŞLİ AMBİYANS IŞIMA KATMANI (DIFUZ & GÖZ YORMAYAN SOFT MESH) */}
+          {/* 2. SAYFA DOĞAL GEÇİŞLİ AMBİYANS IŞIMA KATMANI (GPU DOSTU RADIAL MESH) */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden z-0" aria-hidden>
             {/* Market Alanı / Sağ Üst: Çok Hafif Ilık Şeftali & Kehribar */}
             <div 
-              className="absolute top-10 right-0 w-[550px] h-[450px] rounded-full" 
-              style={{ background: 'radial-gradient(circle, rgba(251,146,60,0.06) 0%, rgba(245,158,11,0.04) 60%, transparent 70%)', filter: 'blur(100px)' }} 
+              className="absolute top-0 -right-16 w-[700px] h-[600px] rounded-full" 
+              style={{ background: 'radial-gradient(circle, rgba(251,146,60,0.06) 0%, rgba(245,158,11,0.03) 48%, transparent 72%)' }} 
             />
 
             {/* Öne Çıkanlar / Sol Orta: Çok Hafif Mint & Zümrüt Yeşili */}
             <div 
-              className="absolute top-[480px] left-0 w-[520px] h-[480px] rounded-full" 
-              style={{ background: 'radial-gradient(circle, rgba(16,185,129,0.06) 0%, transparent 70%)', filter: 'blur(100px)' }} 
+              className="absolute top-[440px] -left-16 w-[680px] h-[640px] rounded-full" 
+              style={{ background: 'radial-gradient(circle, rgba(16,185,129,0.06) 0%, rgba(16,185,129,0.02) 45%, transparent 72%)' }} 
             />
 
             {/* Alt Bölümler: Çok Hafif Pastel Lavanta & Gök Mavisi */}
             <div 
-              className="absolute bottom-20 right-5 w-[500px] h-[450px] rounded-full" 
-              style={{ background: 'radial-gradient(circle, rgba(168,85,247,0.05) 0%, rgba(14,165,233,0.04) 50%, transparent 70%)', filter: 'blur(100px)' }} 
+              className="absolute bottom-10 -right-10 w-[660px] h-[600px] rounded-full" 
+              style={{ background: 'radial-gradient(circle, rgba(168,85,247,0.05) 0%, rgba(14,165,233,0.03) 45%, transparent 72%)' }} 
             />
           </div>
 

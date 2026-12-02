@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
-import { IntentGateway } from '@/features/categories';
+import { PlatformHome } from '@/components/girisimco/platform-home';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Girişimbee — Türkiye'nin Girişim, Yatırım ve İş Platformu",
@@ -12,7 +11,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <main>
-      <IntentGateway />
+      <PlatformHome />
     </main>
   );
 }

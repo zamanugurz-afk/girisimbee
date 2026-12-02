@@ -343,6 +343,9 @@ export function MarketplaceBrowseView({
         {/* 2. SÜPER İLANLAR VİTRİN ŞERİDİ (Altın Sarısı Yanıp Sönen Çerçeve) */}
         <ExploreSuperVitrin
           items={items}
+          totalCount={total}
+          parentLoading={isLoading}
+          hasExtraFilters={hasExtraFilters}
           categorySlug={filters.categorySlug ?? categorySlug}
           jobFlow={filters.jobFlow}
           partnershipIntent={filters.partnershipIntent}

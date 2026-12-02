@@ -9,13 +9,15 @@ import type { ListingId } from '@/lib/domain/ids';
 import { resolveContextualListingImage } from '@/features/listings/services/contextual-listing-image-resolver';
 import { listingHref } from '@/features/listings/services/listing.service';
 import { FavoriteButton } from '@/components/girisimco/marketplace/favorite-button';
-import { getClientContainer } from '@/lib/persistence/container';
 import { cn } from '@/lib/utils';
 import type { JobFlowFilter } from '@/features/listings/types/marketplace.types';
 import type { PartnershipIntent } from '@/features/founders/partnership-intent';
 
 interface ExploreSuperVitrinProps {
   items: ContentItem[];
+  totalCount?: number;
+  parentLoading?: boolean;
+  hasExtraFilters?: boolean;
   categorySlug?: string;
   jobFlow?: JobFlowFilter;
   partnershipIntent?: PartnershipIntent;
@@ -28,6 +30,9 @@ const AUTO_ROTATE_INTERVAL_MS = 10000; // 10 saniye
 
 export function ExploreSuperVitrin({
   items,
+  totalCount,
+  parentLoading = false,
+  hasExtraFilters = false,
   categorySlug,
   jobFlow,
   partnershipIntent,
@@ -39,9 +44,17 @@ export function ExploreSuperVitrin({
   const [categorySuperListings, setCategorySuperListings] = useState<ContentItem[]>([]);
   const [globalSuperListings, setGlobalSuperListings] = useState<ContentItem[]>([]);
 
-  // 1. Kategori / Flow bazlı süper ilanları bağımsız ve eksiksiz çek
+  // If parent already fetched the full unfiltered result set (e.g. 0 listings or <= page size),
+  // skip the redundant second Supabase round-trip completely.
+  const parentHasFullScope =
+    !parentLoading
+    && !hasExtraFilters
+    && totalCount !== undefined
+    && totalCount <= items.length;
+
+  // 1. Kategori / Flow bazlı süper ilanları yalnızca eksik sayfa varsa çek
   useEffect(() => {
-    if (!isCategoryScoped) {
+    if (!isCategoryScoped || parentLoading || parentHasFullScope) {
       setCategorySuperListings([]);
       return;
     }
@@ -49,6 +62,7 @@ export function ExploreSuperVitrin({
     let cancelled = false;
     async function loadCategorySupers() {
       try {
+        const { getClientContainer } = await import('@/lib/persistence/container');
         const { listingBrowseService } = getClientContainer();
         const res = await listingBrowseService.browse({
           categorySlug,
@@ -69,11 +83,11 @@ export function ExploreSuperVitrin({
     return () => {
       cancelled = true;
     };
-  }, [categorySlug, jobFlow, partnershipIntent, isCategoryScoped]);
+  }, [categorySlug, jobFlow, partnershipIntent, isCategoryScoped, parentLoading, parentHasFullScope]);
 
-  // 2. Yalnızca genel pazaryerinde (kategori seçilmemişken) global süper ilanları çek
+  // 2. Yalnızca genel pazaryerinde ve eksik sayfa varsa global süper ilanları çek
   useEffect(() => {
-    if (isCategoryScoped) {
+    if (isCategoryScoped || parentLoading || parentHasFullScope) {
       setGlobalSuperListings([]);
       return;
     }
@@ -81,6 +95,7 @@ export function ExploreSuperVitrin({
     let cancelled = false;
     async function loadGlobalSupers() {
       try {
+        const { getClientContainer } = await import('@/lib/persistence/container');
         const { listingBrowseService } = getClientContainer();
         const res = await listingBrowseService.browse({ isUrgent: true, limit: 30 });
         if (!cancelled && res.data && res.data.length > 0) {
@@ -95,7 +110,7 @@ export function ExploreSuperVitrin({
     return () => {
       cancelled = true;
     };
-  }, [isCategoryScoped]);
+  }, [isCategoryScoped, parentLoading, parentHasFullScope]);
 
   // 3. Süper ilanlar havuzu (Kategori bazında KESİNLİKLE sadece o kategorinin süper ilanları)
   const superItems = useMemo(() => {

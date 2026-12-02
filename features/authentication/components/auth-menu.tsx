@@ -37,7 +37,7 @@ import { useRbac } from '@/features/authorization/hooks/use-rbac';
 import { roleTrace } from '@/features/authorization/lib/role-trace';
 import { usePendingContactRequestCount } from '@/features/contact-requests/hooks/use-pending-contact-request-count';
 import { useUnreadMessageCount } from '@/features/messaging/hooks/use-unread-message-count';
-import { useActiveCompany } from '@/features/companies';
+import { useActiveCompany } from '@/features/companies/context/active-company-context';
 import { cn } from '@/lib/utils';
 
 const ILETISIM_TALEPLERI_HREF = '/iletisim-talepleri';

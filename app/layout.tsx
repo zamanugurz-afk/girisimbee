@@ -5,7 +5,7 @@ import { AppProviders } from '@/components/providers/app-providers';
 import { NavProfileRoot } from '@/lib/perf/nav-profile-root';
 import { resolveSiteUrl } from '@/lib/site-url';
 import { isMaintenanceMode } from '@/lib/site-mode';
-import { BRAND_PAGE_TITLE } from '@/features/shared';
+import { BRAND_PAGE_TITLE } from '@/features/shared/constants/brand';
 import type { ReactNode } from 'react';
 
 const sans = Inter({
@@ -18,13 +18,15 @@ const display = Plus_Jakarta_Sans({
   subsets: ['latin', 'latin-ext'],
   variable: '--font-display',
   display: 'swap',
-  weight: ['500', '600', '700', '800'],
+  weight: ['600', '700', '800'],
+  preload: false,
 });
 const mono = JetBrains_Mono({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   variable: '--font-mono',
   display: 'swap',
-  weight: ['400', '500', '600'],
+  weight: ['400', '600'],
+  preload: false,
 });
 
 const maintenance = isMaintenanceMode();

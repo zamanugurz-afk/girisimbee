@@ -3,7 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { Mail, ArrowUpRight } from 'lucide-react';
-import { SiteLogo, BRAND_TAGLINE } from '@/features/shared';
+import { GirisimbeeLogo as SiteLogo } from '@/components/girisimco/logo';
+import { BRAND_TAGLINE } from '@/features/shared/constants/brand';
 import { CONTACT_EMAILS } from '@/features/shared/constants/contact';
 import { BrandWordmark } from '@/components/girisimco/brand-wordmark';
 import { GC_PAGE_CONTAINER_CLASS } from '@/components/girisimco/home/layout-scale.config';

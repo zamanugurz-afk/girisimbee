@@ -20,7 +20,9 @@ export async function GET() {
   try {
     const supabase = createClient();
     const items = await listPublishedMarketItems(supabase);
-    return ok({ items: items.map(toPublicMarketItem) });
+    const response = ok({ items: items.map(toPublicMarketItem) });
+    response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+    return response;
   } catch (err) {
     if (isDynamicServerUsageError(err)) throw err;
     if (err instanceof Error && /relation|does not exist|schema cache/i.test(err.message)) {

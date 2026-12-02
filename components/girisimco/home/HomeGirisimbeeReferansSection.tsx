@@ -1,14 +1,41 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Compass, Scale, Zap, Sparkles, CheckCircle2 } from 'lucide-react';
-import { HomeReferansimRadarSection } from './HomeReferansimRadarSection';
-import { HomeProfessionalTariffsSection } from '@/components/girisimco/tariffs/HomeProfessionalTariffsSection';
-import { HomeRequestProposalSection } from '@/components/girisimco/proposals/HomeRequestProposalSection';
+import dynamic from 'next/dynamic';
+import { Compass, Scale, Zap, Sparkles, CheckCircle2, Loader2 } from 'lucide-react';
 import { useUnifiedCockpit } from '@/features/common/context/UnifiedCockpitContext';
 import { getRegulatoryBadgeText } from '@/features/common/config/market-version.config';
-import { GC_PAGE_CONTAINER_CLASS } from './layout-scale.config';
+import { GC_PAGE_CONTAINER_CLASS, GC_COCKPIT_CARD_HEIGHT_CLASS } from './layout-scale.config';
 import { cn } from '@/lib/utils';
+
+function ReferansTabSkeleton({ label }: { label: string }) {
+  return (
+    <div className={cn('mx-auto w-full px-5 lg:px-8 pt-2 pb-1', GC_PAGE_CONTAINER_CLASS)}>
+      <div
+        className={cn(
+          'relative flex flex-col items-center justify-center rounded-[2rem] border border-slate-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 shadow-sm',
+          GC_COCKPIT_CARD_HEIGHT_CLASS,
+        )}
+      >
+        <Loader2 className="h-7 w-7 animate-spin text-amber-500" />
+        <p className="mt-3 text-xs font-semibold text-muted-foreground">{label}</p>
+      </div>
+    </div>
+  );
+}
+
+const HomeReferansimRadarSection = dynamic(
+  () => import('./HomeReferansimRadarSection').then((m) => m.HomeReferansimRadarSection),
+  { ssr: false, loading: () => <ReferansTabSkeleton label="Benim Referansım yükleniyor..." /> },
+);
+const HomeProfessionalTariffsSection = dynamic(
+  () => import('@/components/girisimco/tariffs/HomeProfessionalTariffsSection').then((m) => m.HomeProfessionalTariffsSection),
+  { ssr: false, loading: () => <ReferansTabSkeleton label="Ortalama Mesleki Ücretler yükleniyor..." /> },
+);
+const HomeRequestProposalSection = dynamic(
+  () => import('@/components/girisimco/proposals/HomeRequestProposalSection').then((m) => m.HomeRequestProposalSection),
+  { ssr: false, loading: () => <ReferansTabSkeleton label="Teklif Al ve Karşılaştır yükleniyor..." /> },
+);
 
 export type ReferansCockpitTab = 'radar' | 'tariffs' | 'proposals';
 
@@ -82,6 +109,7 @@ export function HomeGirisimbeeReferansSection({
   } = useUnifiedCockpit();
 
   const [activeTab, setActiveTab] = useState<ReferansCockpitTab>(initialTab);
+  const [isVisible, setIsVisible] = useState(false);
   const [blinkingTab, setBlinkingTab] = useState<ReferansCockpitTab | null>(null);
   const [sharedCity, setSharedCity] = useState<string>('İstanbul');
   const [sharedDistrict, setSharedDistrict] = useState<string>('Kadıköy');
@@ -126,9 +154,32 @@ export function HomeGirisimbeeReferansSection({
 
   // Kullanıcı sekmeyi seçtiğinde aktif yap
   const handleSelectTab = (tabId: ReferansCockpitTab) => {
+    setIsVisible(true);
     setBlinkingTab(null);
     setActiveTab(tabId);
   };
+
+  // Defer 2nd cockpit chunk & catalog until near viewport
+  useEffect(() => {
+    if (isVisible) return;
+    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
+      setIsVisible(true);
+      return;
+    }
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '500px 0px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isVisible]);
 
   // Haritadaki Kartvizitleri Gör butonuna tıklandığında
   const handleNavigateToRadar = (professionId?: string) => {
@@ -330,42 +381,48 @@ export function HomeGirisimbeeReferansSection({
       {/* 2. AKTİF SEKME İÇERİĞİ                                                    */}
       {/* ========================================================================= */}
       <div className="relative w-full">
-        {activeTab === 'radar' && (
-          <HomeReferansimRadarSection
-            fold={true}
-            externalProfessionFilter={currentProfessionId}
-            initialCity={currentCity}
-            initialDistrict={currentDistrict}
-            initialProfessionId={currentProfessionId}
-            onCityChange={handleSharedCityChange}
-            onDistrictChange={handleSharedDistrictChange}
-            onProfessionChange={handleSharedProfessionChange}
-          />
-        )}
-        {activeTab === 'tariffs' && (
-          <HomeProfessionalTariffsSection
-            initialCity={currentCity}
-            initialDistrict={currentDistrict}
-            initialProfessionId={currentProfessionId}
-            onCityChange={handleSharedCityChange}
-            onDistrictChange={handleSharedDistrictChange}
-            onProfessionChange={handleSharedProfessionChange}
-            onNavigateToRadar={handleNavigateToRadar}
-            onNavigateToProposals={handleNavigateToProposals}
-          />
-        )}
-        {activeTab === 'proposals' && (
-          <HomeRequestProposalSection
-            initialCity={currentCity}
-            initialDistrict={currentDistrict}
-            initialProfessionId={currentProfessionId}
-            initialJobIds={proposalJobIds}
-            onCityChange={handleSharedCityChange}
-            onDistrictChange={handleSharedDistrictChange}
-            onProfessionChange={handleSharedProfessionChange}
-            onNavigateToRadar={handleNavigateToRadar}
-            onNavigateToTariffs={handleNavigateToTariffs}
-          />
+        {!isVisible ? (
+          <ReferansTabSkeleton label="Benim Referansım hazırlanıyor..." />
+        ) : (
+          <>
+            {activeTab === 'radar' && (
+              <HomeReferansimRadarSection
+                fold={true}
+                externalProfessionFilter={currentProfessionId}
+                initialCity={currentCity}
+                initialDistrict={currentDistrict}
+                initialProfessionId={currentProfessionId}
+                onCityChange={handleSharedCityChange}
+                onDistrictChange={handleSharedDistrictChange}
+                onProfessionChange={handleSharedProfessionChange}
+              />
+            )}
+            {activeTab === 'tariffs' && (
+              <HomeProfessionalTariffsSection
+                initialCity={currentCity}
+                initialDistrict={currentDistrict}
+                initialProfessionId={currentProfessionId}
+                onCityChange={handleSharedCityChange}
+                onDistrictChange={handleSharedDistrictChange}
+                onProfessionChange={handleSharedProfessionChange}
+                onNavigateToRadar={handleNavigateToRadar}
+                onNavigateToProposals={handleNavigateToProposals}
+              />
+            )}
+            {activeTab === 'proposals' && (
+              <HomeRequestProposalSection
+                initialCity={currentCity}
+                initialDistrict={currentDistrict}
+                initialProfessionId={currentProfessionId}
+                initialJobIds={proposalJobIds}
+                onCityChange={handleSharedCityChange}
+                onDistrictChange={handleSharedDistrictChange}
+                onProfessionChange={handleSharedProfessionChange}
+                onNavigateToRadar={handleNavigateToRadar}
+                onNavigateToTariffs={handleNavigateToTariffs}
+              />
+            )}
+          </>
         )}
       </div>
 
