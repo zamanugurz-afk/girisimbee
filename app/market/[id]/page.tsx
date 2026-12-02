@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { MarketAdDetailView } from '@/components/girisimco/market/MarketAdDetailView';
 import { getMarketItem } from '@/features/admin/market/lib/market-repository';
 import { toPublicMarketItem } from '@/features/admin/market/lib/public-market-item';
+import { findPreviewMarketItem } from '@/features/admin/market/lib/market-preview-seed';
 import type { MarketItem } from '@/features/admin/market/types/market.types';
 
 export const dynamic = 'force-dynamic';
@@ -20,9 +21,10 @@ async function findMarketItem(id: string): Promise<MarketItem | null> {
       return toPublicMarketItem(live);
     }
   } catch {
-    return null;
+    // Fall through to local preview check below
   }
-  return null;
+  const preview = findPreviewMarketItem(id);
+  return preview ? toPublicMarketItem(preview) : null;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

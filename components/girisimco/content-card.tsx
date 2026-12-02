@@ -134,7 +134,7 @@ function TextListingCardLayout({
         compact ? 'sm:h-[252px]' : 'sm:h-[304px]',
         'bg-white dark:bg-zinc-900 transition-all duration-300 ease-out',
         superHighlight
-          ? 'border-2 border-amber-400/85 dark:border-amber-500/75 ring-1 ring-amber-500/15 shadow-[0_4px_20px_rgba(245,158,11,0.14),0_14px_30px_-10px_rgba(15,23,42,0.08)] hover:border-amber-500 hover:-translate-y-1 hover:shadow-[0_8px_28px_rgba(245,158,11,0.26),0_18px_36px_-10px_rgba(15,23,42,0.14)]'
+          ? 'border-2 border-amber-400/80 dark:border-amber-500/70 ring-1 ring-amber-500/15 shadow-[0_4px_20px_rgba(245,158,11,0.14),0_14px_30px_-10px_rgba(15,23,42,0.08)] hover:border-amber-500 hover:-translate-y-1 hover:shadow-[0_8px_28px_rgba(245,158,11,0.26),0_18px_36px_-10px_rgba(15,23,42,0.14)]'
           : 'border border-slate-200/95 dark:border-zinc-800 ring-1 ring-slate-900/[0.03] dark:ring-white/[0.04] shadow-[0_1px_2px_rgba(15,23,42,0.05),0_8px_20px_-6px_rgba(15,23,42,0.09),0_18px_34px_-16px_rgba(15,23,42,0.08)] dark:shadow-[0_2px_6px_rgba(0,0,0,0.35),0_14px_28px_-10px_rgba(0,0,0,0.5)] hover:border-amber-400/80 dark:hover:border-amber-500/60 hover:-translate-y-1 hover:shadow-[0_4px_10px_rgba(15,23,42,0.06),0_18px_36px_-8px_rgba(15,23,42,0.14),0_24px_46px_-14px_rgba(245,158,11,0.22)]',
         listingLink && 'cursor-pointer',
       )}

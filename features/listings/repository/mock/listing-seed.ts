@@ -89,30 +89,42 @@ export function resetMockListingSeed(): void {
 
 const previewSeededRepos = new WeakSet<MockListingRepository>();
 
+const PREVIEW_VARIANT_REGIONS = [
+  { city: 'Ankara', district: 'Çankaya', suffix: ' — Ankara Bölgesi' },
+  { city: 'İzmir', district: 'Alsancak', suffix: ' — Ege Operasyonu' },
+  { city: 'Bursa', district: 'Nilüfer', suffix: ' — Marmara Büyüme' },
+  { city: 'Antalya', district: 'Konyaaltı', suffix: ' — Akdeniz Fırsatı' },
+  { city: 'Eskişehir', district: 'Tepebaşı', suffix: ' — Yeni Dönem' },
+] as const;
+
 /**
- * Temporary design-preview seed: populates exactly 1 listing per distinct listing group
- * in memory mode (non-test only) so every category page has 1 preview card to style/inspect.
+ * Temporary design-preview seed: populates 10 listings per distinct listing group
+ * (with 2 Super Listings per group) in local memory mode (non-test only) so every
+ * category page and Super Vitrin can be visually reviewed with multi-page 4-card layouts.
  * Easily removable with a single line in lib/persistence/container.ts.
  */
-export function ensureOnePreviewListingPerGroup(
+export function ensurePreviewListingsPerGroup(
   repo: MockListingRepository = mockListingRepository,
+  perGroup = 10,
 ): void {
   if (previewSeededRepos.has(repo)) return;
 
-  const seenSlugs = new Set<string>();
-  let index = 0;
-
+  const bySlug = new Map<string, typeof CURATED_LISTING_TEMPLATES>();
   for (const item of CURATED_LISTING_TEMPLATES) {
-    if (seenSlugs.has(item.categorySlug)) continue;
-    seenSlugs.add(item.categorySlug);
-    index += 1;
+    const bucket = bySlug.get(item.categorySlug) ?? [];
+    bucket.push(item);
+    bySlug.set(item.categorySlug, bucket);
+  }
 
-    const categoryId = CATEGORY_SLUG_TO_ID[item.categorySlug] ?? CATEGORY_IDS.genelIlan;
+  let globalIndex = 0;
+
+  for (const [slug, templates] of bySlug.entries()) {
+    const categoryId = CATEGORY_SLUG_TO_ID[slug] ?? CATEGORY_IDS.genelIlan;
     const browseEntry =
-      BROWSE_CATEGORY_MAP[item.categorySlug] ??
-      (item.categorySlug === 'is-bul'
+      BROWSE_CATEGORY_MAP[slug] ??
+      (slug === 'is-bul'
         ? BROWSE_CATEGORY_MAP['is-ariyorum']
-        : item.categorySlug === 'franchise'
+        : slug === 'franchise'
           ? BROWSE_CATEGORY_MAP['bayilik-al']
           : null);
     const listingTypeId =
@@ -120,34 +132,51 @@ export function ensureOnePreviewListingPerGroup(
       LISTING_TYPE_CONFIGS.find((c) => c.categoryId === categoryId)?.listingTypeId ??
       ids.listingType('e0000001-0001-4000-8000-000000000001');
 
-    const listing = createListing({
-      id: ids.listing(`d0000001-0001-4000-8000-${String(index).padStart(12, '0')}`),
-      slug: slugifyTr(item.title, index),
-      ownerId: ids.user('a0000001-0001-4000-8000-000000000001'),
-      companyId: null,
-      categoryId,
-      listingTypeId,
-      title: item.title,
-      shortDescription: item.shortDescription,
-      longDescription: item.longDescription,
-      status: 'published',
-      city: item.city,
-      district: item.district,
-      industry: item.industry,
-      country: 'TR',
-      remotePolicy: item.remotePolicy as any,
-      viewCount: 140 + index * 19,
-      applicationCount: 3 + (index % 4),
-      isVerified: true,
-      isFeatured: false,
-      isUrgent: false,
-      publishedAt: new Date(Date.now() - index * 86400000).toISOString(),
-    });
+    for (let slot = 0; slot < perGroup; slot += 1) {
+      globalIndex += 1;
+      const base = templates[slot % templates.length];
+      const isSecondWave = slot >= templates.length;
+      const region = isSecondWave
+        ? PREVIEW_VARIANT_REGIONS[(slot - templates.length) % PREVIEW_VARIANT_REGIONS.length]
+        : null;
 
-    (listing as any).customFields = item.customFields;
-    (listing as any).coverUrl = (item as any).imageUrl || null;
-    repo.save(listing);
+      const title = region ? `${base.title}${region.suffix}` : base.title;
+      const city = region ? region.city : base.city;
+      const district = region ? region.district : base.district;
+      // Her ilan grubunda en az 2 Süper İlan (slot 0 ve slot 1)
+      const isSuper = slot < 2;
+
+      const listing = createListing({
+        id: ids.listing(`d0000001-0001-4000-8000-${String(globalIndex).padStart(12, '0')}`),
+        slug: slugifyTr(title, globalIndex),
+        ownerId: ids.user('a0000001-0001-4000-8000-000000000001'),
+        companyId: null,
+        categoryId,
+        listingTypeId,
+        title,
+        shortDescription: base.shortDescription,
+        longDescription: base.longDescription,
+        status: 'published',
+        city,
+        district,
+        industry: base.industry,
+        country: 'TR',
+        remotePolicy: base.remotePolicy as any,
+        viewCount: 160 + globalIndex * 11,
+        applicationCount: 4 + (globalIndex % 7),
+        isVerified: true,
+        isFeatured: isSuper,
+        isUrgent: isSuper,
+        publishedAt: new Date(Date.now() - globalIndex * 43200000).toISOString(),
+      });
+
+      (listing as any).customFields = base.customFields;
+      (listing as any).coverUrl = (base as any).imageUrl || null;
+      repo.save(listing);
+    }
   }
 
   previewSeededRepos.add(repo);
 }
+
+export const ensureOnePreviewListingPerGroup = ensurePreviewListingsPerGroup;
