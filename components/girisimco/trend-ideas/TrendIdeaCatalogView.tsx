@@ -50,8 +50,8 @@ export function TrendIdeaCatalogView() {
 
   return (
     <div className="gc-header-offset min-h-[100svh] flex flex-col justify-center min-w-0 overflow-x-hidden bg-slate-100/45 dark:bg-background">
-      <div className="mx-auto w-full max-w-[1380px] px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-center gap-5 xl:gap-7">
+      <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-center gap-4 xl:gap-6">
           {/* Sol Sayfa Geçiş Oku (Masaüstü) */}
           <button
             type="button"
@@ -65,7 +65,7 @@ export function TrendIdeaCatalogView() {
           </button>
 
           {/* Ortalanmış 4'lü (2×2) Editoryal Kart Izgarası */}
-          <div className="w-full max-w-[1200px] min-w-0">
+          <div className="w-full max-w-[1280px] min-w-0">
             <div
               key={page}
               className="gc-trend-page-enter grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-7"
