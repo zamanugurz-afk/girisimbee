@@ -5,7 +5,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, ChevronRight, Sparkles, Store, CheckCircle2 } from 'lucide-react';
 import {
-  getMockHomeMarketAds,
   MARKET_HOME_PREVIEW_COUNT,
   type MarketItem,
 } from '@/features/admin/market';
@@ -22,7 +21,7 @@ import { GC_PAGE_CONTAINER_CLASS } from './layout-scale.config';
  * Inspired by the clean editorial split layout (Cursive Title + Underline + Josefin Sans copy + Large Rounded Visual Showcase).
  */
 export function HomeMarketSection({ fold = false }: { fold?: boolean }) {
-  const [items, setItems] = useState<MarketItem[]>(() => getMockHomeMarketAds());
+  const [items, setItems] = useState<MarketItem[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -40,11 +39,11 @@ export function HomeMarketSection({ fold = false }: { fold?: boolean }) {
           .filter((item) => item.status === 'published' && !item.deletedAt)
           .map(toPublicMarketItem)
           .slice(0, MARKET_HOME_PREVIEW_COUNT);
-        if (!cancelled && live.length > 0) {
+        if (!cancelled) {
           setItems(live);
         }
       } catch {
-        /* keep seed mocks */
+        if (!cancelled) setItems([]);
       } finally {
         window.clearTimeout(timeout);
       }
@@ -126,43 +125,45 @@ export function HomeMarketSection({ fold = false }: { fold?: boolean }) {
                 </p>
               </div>
 
-              {/* 4 Seçili Fırsat Butonları (Interaktif Seçici) */}
-              <div className="mt-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {items.map((item, idx) => {
-                    const isSelected = idx === activeIndex;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => {
-                          setActiveIndex(idx);
-                          setIsPaused(true);
-                          setTimeout(() => setIsPaused(false), 8000);
-                        }}
-                        className={cn(
-                          'group text-left px-3.5 py-3 rounded-2xl text-[12.5px] font-bold transition-all duration-300 flex items-center justify-between border relative overflow-hidden',
-                          isSelected
-                            ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950 border-slate-900 dark:border-white shadow-sm scale-[1.01]'
-                            : 'bg-slate-50/80 text-slate-700 hover:bg-slate-100 dark:bg-zinc-800/60 dark:text-zinc-300 dark:hover:bg-zinc-800 border-slate-200/80 dark:border-zinc-700/80',
-                        )}
-                      >
-                        <span className="truncate pr-2 relative z-10">{item.title}</span>
-                        <span
+              {/* 4 Seçili Fırsat Butonları (Yalnızca Canlı Yayınlanmış İlanlar Varsa) */}
+              {items.length > 0 && (
+                <div className="mt-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {items.map((item, idx) => {
+                      const isSelected = idx === activeIndex;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => {
+                            setActiveIndex(idx);
+                            setIsPaused(true);
+                            setTimeout(() => setIsPaused(false), 8000);
+                          }}
                           className={cn(
-                            'text-[11px] shrink-0 font-black px-2 py-0.5 rounded-md relative z-10',
+                            'group text-left px-3.5 py-3 rounded-2xl text-[12.5px] font-bold transition-all duration-300 flex items-center justify-between border relative overflow-hidden',
                             isSelected
-                              ? 'bg-amber-400 text-slate-950'
-                              : 'bg-slate-200/80 text-slate-600 dark:bg-zinc-700 dark:text-zinc-300 group-hover:bg-amber-100 group-hover:text-amber-800',
+                              ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950 border-slate-900 dark:border-white shadow-sm scale-[1.01]'
+                              : 'bg-slate-50/80 text-slate-700 hover:bg-slate-100 dark:bg-zinc-800/60 dark:text-zinc-300 dark:hover:bg-zinc-800 border-slate-200/80 dark:border-zinc-700/80',
                           )}
                         >
-                          #{idx + 1}
-                        </span>
-                      </button>
-                    );
-                  })}
+                          <span className="truncate pr-2 relative z-10">{item.title}</span>
+                          <span
+                            className={cn(
+                              'text-[11px] shrink-0 font-black px-2 py-0.5 rounded-md relative z-10',
+                              isSelected
+                                ? 'bg-amber-400 text-slate-950'
+                                : 'bg-slate-200/80 text-slate-600 dark:bg-zinc-700 dark:text-zinc-300 group-hover:bg-amber-100 group-hover:text-amber-800',
+                            )}
+                          >
+                            #{idx + 1}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Alt Aksiyon Butonları */}
               <div className="mt-7 flex flex-wrap items-center gap-3 pt-4 border-t border-slate-100 dark:border-zinc-800/80">
@@ -192,86 +193,110 @@ export function HomeMarketSection({ fold = false }: { fold?: boolean }) {
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >
-              <div className="group relative overflow-hidden rounded-[2.25rem] bg-slate-100 dark:bg-zinc-800 border border-slate-200/90 dark:border-zinc-700 shadow-2xl aspect-[16/10] sm:aspect-[16/10] lg:aspect-[16/10] min-h-[380px] sm:min-h-[440px] lg:min-h-[480px] w-full">
-                
-                {/* Büyük Görsel (Fade geçişli) */}
-                <div key={activeItem?.id} className="absolute inset-0 transition-opacity duration-700 animate-fade-in">
-                  {activeItem?.imageUrl ? (
-                    <Image
-                      src={activeItem.imageUrl}
-                      alt={activeItem.title}
-                      fill
-                      priority
-                      className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                      sizes="(max-width: 1024px) 100vw, 800px"
-                      unoptimized
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-slate-100 dark:bg-zinc-800 text-slate-400">
-                      <Store className="h-12 w-12" aria-hidden />
-                    </div>
-                  )}
-                </div>
-
-                {/* Görsel Üzeri Hafif Karartma Gradyanı */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/20 pointer-events-none" />
-
-                {/* 5 Saniyelik Segmentli İlerleme Çizgileri */}
-                <div className="absolute top-4 left-5 right-5 sm:left-6 sm:right-6 z-20 flex gap-2 pointer-events-none">
-                  {items.map((_, i) => (
-                    <div
-                      key={i}
-                      className="h-1.5 flex-1 rounded-full bg-white/30 overflow-hidden backdrop-blur-xs shadow-xs"
-                    >
-                      <div
-                        className={cn(
-                          'h-full rounded-full transition-all',
-                          i === activeIndex
-                            ? 'w-full bg-amber-400 duration-500 shadow-sm shadow-amber-400/50'
-                            : i < activeIndex
-                            ? 'w-full bg-white/85'
-                            : 'w-0',
-                        )}
+              {activeItem ? (
+                <div className="group relative overflow-hidden rounded-[2.25rem] bg-slate-100 dark:bg-zinc-800 border border-slate-200/90 dark:border-zinc-700 shadow-2xl aspect-[16/10] sm:aspect-[16/10] lg:aspect-[16/10] min-h-[380px] sm:min-h-[440px] lg:min-h-[480px] w-full">
+                  {/* Büyük Görsel (Fade geçişli) */}
+                  <div key={activeItem.id} className="absolute inset-0 transition-opacity duration-700 animate-fade-in">
+                    {activeItem.imageUrl ? (
+                      <Image
+                        src={activeItem.imageUrl}
+                        alt={activeItem.title}
+                        fill
+                        priority
+                        className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        sizes="(max-width: 1024px) 100vw, 800px"
+                        unoptimized
                       />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-slate-100 dark:bg-zinc-800 text-slate-400">
+                        <Store className="h-12 w-12" aria-hidden />
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Görsel Üzeri Hafif Karartma Gradyanı */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/20 pointer-events-none" />
+
+                  {/* 5 Saniyelik Segmentli İlerleme Çizgileri */}
+                  <div className="absolute top-4 left-5 right-5 sm:left-6 sm:right-6 z-20 flex gap-2 pointer-events-none">
+                    {items.map((_, i) => (
+                      <div
+                        key={i}
+                        className="h-1.5 flex-1 rounded-full bg-white/30 overflow-hidden backdrop-blur-xs shadow-xs"
+                      >
+                        <div
+                          className={cn(
+                            'h-full rounded-full transition-all',
+                            i === activeIndex
+                              ? 'w-full bg-amber-400 duration-500 shadow-sm shadow-amber-400/50'
+                              : i < activeIndex
+                              ? 'w-full bg-white/85'
+                              : 'w-0',
+                          )}
+                        />
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Üst Rozet: FIRSAT & DOĞRULANMIŞ */}
+                  <div className="absolute top-8 sm:top-9 left-5 right-5 sm:left-6 sm:right-6 z-10 flex items-center justify-between pointer-events-none">
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-500 text-slate-950 text-xs font-black tracking-wide shadow-lg shadow-amber-500/30">
+                      <Sparkles className="w-3.5 h-3.5 fill-slate-950" />
+                      SEÇİLİ FIRSAT
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md text-white text-xs font-semibold border border-white/15 shadow-md">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                      Doğrulanmış
+                    </span>
+                  </div>
+
+                  {/* Alt Detay Kartı (Glassmorphism Katmanı) */}
+                  <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 z-10 p-5 sm:p-6 rounded-[1.6rem] bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl border border-white/30 dark:border-zinc-800 shadow-2xl transition-all duration-300">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6">
+                      <div className="min-w-0 flex-1">
+                        <h4 className="font-sans text-lg sm:text-xl lg:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug line-clamp-1">
+                          {activeItem.title}
+                        </h4>
+                        <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 line-clamp-2 leading-relaxed font-normal">
+                          {activeItem.description}
+                        </p>
+                      </div>
+
+                      {/* Detay Butonu */}
+                      <Link
+                        href={activeHref}
+                        className="shrink-0 self-start sm:self-center inline-flex items-center gap-2 rounded-xl bg-slate-950 dark:bg-amber-500 hover:bg-slate-800 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-xs sm:text-sm font-bold px-4.5 py-3 shadow-md transition-all hover:scale-105 active:scale-95"
+                      >
+                        <span>{activeItem.ctaLabel || 'İncele'}</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </Link>
                     </div>
-                  ))}
-                </div>
-
-                {/* Üst Rozet: FIRSAT & DOĞRULANMIŞ */}
-                <div className="absolute top-8 sm:top-9 left-5 right-5 sm:left-6 sm:right-6 z-10 flex items-center justify-between pointer-events-none">
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-500 text-slate-950 text-xs font-black tracking-wide shadow-lg shadow-amber-500/30">
-                    <Sparkles className="w-3.5 h-3.5 fill-slate-950" />
-                    SEÇİLİ FIRSAT
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md text-white text-xs font-semibold border border-white/15 shadow-md">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                    Doğrulanmış
-                  </span>
-                </div>
-
-                {/* Alt Detay Kartı (Glassmorphism Katmanı) */}
-                <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 z-10 p-5 sm:p-6 rounded-[1.6rem] bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl border border-white/30 dark:border-zinc-800 shadow-2xl transition-all duration-300">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6">
-                    <div className="min-w-0 flex-1">
-                      <h4 className="font-sans text-lg sm:text-xl lg:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug line-clamp-1">
-                        {activeItem?.title}
-                      </h4>
-                      <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 line-clamp-2 leading-relaxed font-normal">
-                        {activeItem?.description}
-                      </p>
-                    </div>
-
-                    {/* Detay Butonu */}
-                    <Link
-                      href={activeHref}
-                      className="shrink-0 self-start sm:self-center inline-flex items-center gap-2 rounded-xl bg-slate-950 dark:bg-amber-500 hover:bg-slate-800 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-xs sm:text-sm font-bold px-4.5 py-3 shadow-md transition-all hover:scale-105 active:scale-95"
-                    >
-                      <span>{activeItem?.ctaLabel || 'İncele'}</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </Link>
                   </div>
                 </div>
-              </div>
+              ) : (
+                <div className="relative overflow-hidden rounded-[2.25rem] bg-gradient-to-br from-slate-50 via-white to-amber-50/60 dark:from-zinc-900 dark:via-zinc-900 dark:to-amber-950/20 border-2 border-dashed border-slate-200/90 dark:border-zinc-700/80 shadow-sm aspect-[16/10] min-h-[340px] sm:min-h-[400px] lg:min-h-[440px] w-full flex flex-col items-center justify-center text-center p-8 sm:p-12">
+                  <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 mb-5">
+                    <Store className="w-8 h-8" />
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 text-xs font-extrabold uppercase tracking-wider mb-3">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    Bu Alan Müsait
+                  </span>
+                  <h4 className="font-sans text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white max-w-md">
+                    Markanız veya Kurumsal Çözümünüz Burada Yer Alsın
+                  </h4>
+                  <p className="mt-2.5 text-sm text-slate-600 dark:text-zinc-400 max-w-md leading-relaxed">
+                    Girişimbee Market vitrininde doğrulanmış iş ortaklığı, ürün veya stratejik çözümünüzü binlerce girişimci ve yatırımcıyla buluşturun.
+                  </p>
+                  <Link
+                    href="/reklam"
+                    className="mt-6 inline-flex items-center gap-2 rounded-xl bg-slate-950 dark:bg-amber-500 hover:bg-slate-800 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-sm font-bold px-5 py-3 shadow-md transition-all hover:scale-[1.02]"
+                  >
+                    <span>Fırsat veya Reklam Başvurusu Yap</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              )}
             </div>
 
           </div>

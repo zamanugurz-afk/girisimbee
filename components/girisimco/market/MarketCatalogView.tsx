@@ -9,7 +9,6 @@ import {
   MarketAdvertiseCta,
 } from '@/features/ads';
 import type { MarketItem } from '@/features/admin/market/types/market.types';
-import { getMockPublishedMarketItems } from '@/features/admin/market';
 import { Button } from '@/components/ui/button';
 import { toPublicMarketItem } from '@/features/admin/market/lib/public-market-item';
 import {
@@ -22,7 +21,7 @@ import {
 } from '@/features/admin/market/presentation/market-copy';
 
 export function MarketCatalogView() {
-  const [items, setItems] = useState<MarketItem[]>(() => getMockPublishedMarketItems());
+  const [items, setItems] = useState<MarketItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -37,13 +36,11 @@ export function MarketCatalogView() {
         const json = (await res.json()) as { data?: { items?: MarketItem[] } };
         const live = json.data?.items ?? [];
         if (!cancelled) {
-          setItems(
-            live.length > 0 ? live.map(toPublicMarketItem) : getMockPublishedMarketItems(),
-          );
+          setItems(live.map(toPublicMarketItem));
         }
       } catch {
         if (!cancelled) {
-          setItems(getMockPublishedMarketItems());
+          setItems([]);
           setError(null);
         }
       } finally {

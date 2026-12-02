@@ -2,7 +2,6 @@ import { createClient } from '@/lib/supabase/server';
 import { ok } from '@/lib/api/response';
 import type { HeroStatsCounts } from '@/features/home/types/hero-stats.types';
 import { countPublishedMarketItems } from '@/features/admin/market/lib/market-repository';
-import { getMockPublishedMarketItems } from '@/features/admin/market/mock/market.mock';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,11 +21,9 @@ export async function GET() {
 
     const getOpportunitiesCount = async (): Promise<number> => {
       try {
-        const count = await countPublishedMarketItems(supabase);
-        if (count > 0) return count;
-        return getMockPublishedMarketItems().length;
+        return await countPublishedMarketItems(supabase);
       } catch {
-        return getMockPublishedMarketItems().length;
+        return 0;
       }
     };
 
