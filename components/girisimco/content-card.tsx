@@ -207,21 +207,23 @@ function TextListingCardLayout({
           </p>
         ) : null}
 
-        {/* Şirket / Yayıncı Satırı */}
-        <div className={cn('flex items-center gap-1.5 min-w-0', compact ? 'mt-2' : 'mt-2.5')}>
-          <div className={cn(
-            'flex shrink-0 items-center justify-center rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300',
-            compact ? 'h-4 w-4' : 'h-5 w-5'
-          )}>
-            <Building2 className={compact ? 'h-2.5 w-2.5 text-slate-500' : 'h-3 w-3 text-slate-500'} />
+        {/* Şirket Satırı (Yalnızca gerçek şirket adı varsa göster — "Doğrulanmış Üye" yer tutucusu yok) */}
+        {item.companyName ? (
+          <div className={cn('flex items-center gap-1.5 min-w-0', compact ? 'mt-2' : 'mt-2.5')}>
+            <div className={cn(
+              'flex shrink-0 items-center justify-center rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300',
+              compact ? 'h-4 w-4' : 'h-5 w-5'
+            )}>
+              <Building2 className={compact ? 'h-2.5 w-2.5 text-slate-500' : 'h-3 w-3 text-slate-500'} />
+            </div>
+            <span className={cn(
+              'truncate font-bold text-slate-800 dark:text-zinc-200',
+              compact ? 'text-[11px]' : 'text-xs'
+            )}>
+              {item.companyName}
+            </span>
           </div>
-          <span className={cn(
-            'truncate font-bold text-slate-800 dark:text-zinc-200',
-            compact ? 'text-[11px]' : 'text-xs'
-          )}>
-            {item.companyName || (item.trust?.company ? 'Kurumsal Girişim' : 'Doğrulanmış Üye')}
-          </span>
-        </div>
+        ) : null}
 
         {/* 3. Alt Metadata Yığını & Siyah İncele Butonu */}
         <div className={cn(
