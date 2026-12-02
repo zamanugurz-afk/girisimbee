@@ -230,8 +230,13 @@ export interface PersistenceContainer {
   ecosystem: EcosystemServices;
 }
 
+import { ensureOnePreviewListingPerGroup } from '@/features/listings/repository/mock/listing-seed';
+
 export function createMemoryContainer(): PersistenceContainer {
   const listingRepository = new MockListingRepository();
+  if (process.env.NODE_ENV !== 'test' && !process.env.VITEST) {
+    ensureOnePreviewListingPerGroup(listingRepository);
+  }
   const tagRepository = new MockTagRepository();
   const listingImageRepository = new MockListingImageRepository();
   const activityRepository = new MockActivityRepository();
