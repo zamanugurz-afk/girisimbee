@@ -606,4 +606,37 @@
   animation: gc-trend-page-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes gc-trend-nav-triple-blink {
+  0%,
+  5%,
+  10%,
+  15%,
+  100% {
+    transform: scale(1);
+  }
+  2.5%,
+  7.5%,
+  12.5% {
+    background-color: #f59e0b;
+    border-color: #d97706;
+    color: #0f172a;
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.28), 0 8px 22px -4px rgba(245, 158, 11, 0.45);
+    transform: scale(1.07);
+  }
+}
+
+.gc-trend-nav-nudge {
+  animation: gc-trend-nav-triple-blink 12s ease-in-out 1.2s infinite;
+}
+
+.gc-trend-nav-nudge:hover {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gc-trend-nav-nudge {
+    animation: none;
+  }
+}
+
 
