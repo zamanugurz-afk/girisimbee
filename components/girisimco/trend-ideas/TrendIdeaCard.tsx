@@ -20,9 +20,13 @@ export function TrendIdeaCard({ item }: { item: PracticalBusinessIdea; index?: n
       <article
         className={cn(
           'group flex h-full flex-col justify-between overflow-hidden rounded-2xl',
-          'border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900',
-          'shadow-[0_2px_12px_-4px_rgba(15,23,42,0.05)] transition-all duration-300 ease-out',
-          'hover:border-amber-400/80 dark:hover:border-amber-500/60 hover:shadow-[0_14px_30px_-10px_rgba(245,158,11,0.18)] hover:-translate-y-0.5',
+          'border border-slate-200/95 dark:border-zinc-800 bg-white dark:bg-zinc-900',
+          'ring-1 ring-slate-900/[0.03] dark:ring-white/[0.04]',
+          'shadow-[0_1px_2px_rgba(15,23,42,0.05),0_8px_20px_-6px_rgba(15,23,42,0.09),0_18px_34px_-16px_rgba(15,23,42,0.08)]',
+          'dark:shadow-[0_2px_6px_rgba(0,0,0,0.35),0_14px_28px_-10px_rgba(0,0,0,0.5)]',
+          'transition-all duration-300 ease-out',
+          'hover:border-amber-400/80 dark:hover:border-amber-500/60 hover:-translate-y-1.5',
+          'hover:shadow-[0_4px_10px_rgba(15,23,42,0.06),0_18px_36px_-8px_rgba(15,23,42,0.14),0_24px_46px_-14px_rgba(245,158,11,0.22)]',
           'cursor-pointer',
         )}
       >
