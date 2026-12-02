@@ -15,7 +15,7 @@ import { ExploreSuperVitrin } from '@/components/girisimco/marketplace/explore-s
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-const ITEMS_PER_PAGE = 4;
+const ITEMS_PER_PAGE = 8;
 
 interface MarketplaceBrowsePageProps {
   categorySlug?: string;
@@ -305,10 +305,10 @@ export function MarketplaceBrowseView({
               </button>
             )}
 
-            {/* Ortalanmış 4'lü (2×2) Editoryal İlan Izgarası */}
+            {/* Ortalanmış 2 Sıra × 4'lü (8 Kart) Editoryal İlan Izgarası */}
             <div className="w-full max-w-[1280px] min-w-0">
               {isLoading ? (
-                <ListingFeedSkeleton count={4} />
+                <ListingFeedSkeleton count={8} />
               ) : (
                 <div key={safePage} className="gc-trend-page-enter">
                   <ListingFeed
