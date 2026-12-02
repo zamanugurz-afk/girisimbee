@@ -36,7 +36,7 @@ export function ListingFeed({
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-5">
       {items.map((item) => (
         <ContentCard key={item.id} item={item} accent={accent} />
       ))}

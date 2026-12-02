@@ -14,19 +14,19 @@ export function ListingCardSkeleton({ className }: ListingCardSkeletonProps) {
         className,
       )}
     >
-      <div className="p-3">
-        <GcSkeleton variant="rect" className="aspect-[16/10] w-full rounded-xl" />
+      <div className="p-2.5">
+        <GcSkeleton variant="rect" className="aspect-[16/9] sm:aspect-auto sm:h-[126px] w-full rounded-xl" />
       </div>
-      <div className="h-px mx-3.5 bg-slate-200/80 dark:bg-zinc-800 shrink-0" />
-      <div className="flex flex-1 flex-col justify-between p-4">
+      <div className="h-px mx-3 bg-slate-200/80 dark:bg-zinc-800 shrink-0" />
+      <div className="flex flex-1 flex-col justify-between px-3.5 pt-2.5 pb-3">
         <div>
           <GcSkeleton variant="text" className="h-3 w-24" />
-          <GcSkeleton variant="text" className="mt-2 h-4 w-11/12" />
-          <GcSkeleton variant="text" className="mt-1.5 h-4 w-3/4" />
-          <GcSkeleton variant="text" className="mt-2.5 h-3 w-full" />
+          <GcSkeleton variant="text" className="mt-1.5 h-4 w-11/12" />
+          <GcSkeleton variant="text" className="mt-1 h-4 w-3/4" />
+          <GcSkeleton variant="text" className="mt-2 h-3 w-full" />
           <GcSkeleton variant="text" className="mt-1 h-3 w-5/6" />
         </div>
-        <GcSkeleton variant="rect" className="mt-3.5 h-10 w-full rounded-xl" />
+        <GcSkeleton variant="rect" className="mt-2.5 h-9 w-full rounded-xl" />
       </div>
     </div>
   );

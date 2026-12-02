@@ -189,7 +189,7 @@ export function ExploreSuperVitrin({
   return (
     <section
       className={cn(
-        'relative mx-auto mb-10 w-full max-w-[1280px] min-w-0 overflow-hidden rounded-[2rem] p-5 sm:p-7 transition-all duration-500 border-2 bg-gradient-to-b from-amber-500/[0.04] via-amber-500/[0.015] to-white/70 dark:from-amber-500/[0.08] dark:to-zinc-950/60 gc-super-vitrin-border-pulse',
+        'relative mx-auto mb-3.5 w-full max-w-[1280px] min-w-0 overflow-hidden rounded-[1.5rem] p-3 sm:p-3.5 transition-all duration-500 border-2 bg-gradient-to-b from-amber-500/[0.04] via-amber-500/[0.015] to-white/70 dark:from-amber-500/[0.08] dark:to-zinc-950/60 gc-super-vitrin-border-pulse',
         className,
       )}
       onMouseEnter={() => setIsPaused(true)}
@@ -197,18 +197,18 @@ export function ExploreSuperVitrin({
       aria-label="Süper İlanlar Vitrini"
     >
       {/* Arka Plan Vurgu Işığı */}
-      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute -left-16 -bottom-16 h-48 w-48 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -left-16 -bottom-16 h-40 w-40 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />
 
       {/* BAŞLIK ŞERİDİ */}
-      <div className="relative z-10 flex items-center justify-between gap-4 mb-5">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500 text-slate-950 shadow-xs">
-            <Zap className="h-4 w-4 fill-slate-950 stroke-[2.5]" />
+      <div className="relative z-10 flex items-center justify-between gap-4 mb-2.5">
+        <div className="flex items-center gap-2">
+          <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-500 text-slate-950 shadow-xs">
+            <Zap className="h-3.5 w-3.5 fill-slate-950 stroke-[2.5]" />
           </div>
-          <h2 className="font-display text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+          <h2 className="font-display text-base sm:text-[17px] font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
             <span>Süper İlanlar</span>
-            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
+            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
               Vitrin
             </span>
           </h2>
@@ -221,7 +221,7 @@ export function ExploreSuperVitrin({
                 type="button"
                 onClick={handlePrev}
                 disabled={!hasPrev}
-                className={cn('h-9 w-9', navBtnClass(hasPrev))}
+                className={cn('h-8 w-8', navBtnClass(hasPrev))}
                 aria-label="Önceki süper ilanlar"
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -233,7 +233,7 @@ export function ExploreSuperVitrin({
                 type="button"
                 onClick={handleNext}
                 disabled={!hasNext}
-                className={cn('h-9 w-9', navBtnClass(hasNext))}
+                className={cn('h-8 w-8', navBtnClass(hasNext))}
                 aria-label="Sonraki süper ilanlar"
               >
                 <ChevronRight className="h-4 w-4" />
@@ -245,7 +245,7 @@ export function ExploreSuperVitrin({
             <button
               type="button"
               onClick={onViewAllSuper}
-              className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:text-amber-800 hover:underline px-2 py-1"
+              className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:text-amber-800 hover:underline px-2 py-0.5"
             >
               Tüm Süper İlanlar ({superItems.length})
             </button>
@@ -254,7 +254,7 @@ export function ExploreSuperVitrin({
       </div>
 
       {/* 4'LÜ YAN YANA SÜPER İLANLAR EDİTORYAL IZGARASI */}
-      <div key={pageIndex} className="relative z-10 gc-trend-page-enter grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div key={pageIndex} className="relative z-10 gc-trend-page-enter grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {visibleItems.map((item) => (
           <ContentCard key={item.id} item={item} superHighlight />
         ))}

@@ -255,8 +255,8 @@ export function MarketplaceBrowseView({
   const showSideArrows = !isLoading && displayedItems.length > 0 && totalPages > 1;
 
   return (
-    <div className="gc-header-offset min-h-[100svh] flex flex-col justify-center min-w-0 overflow-x-hidden bg-slate-100/45 dark:bg-background">
-      <div className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="gc-header-offset min-h-[100svh] min-w-0 overflow-x-hidden bg-slate-100/45 dark:bg-background">
+      <div className="mx-auto w-full max-w-[1440px] px-4 pt-3 pb-10 sm:px-6 lg:px-8">
         {/* 1. EN ÜSTTE SÜPER İLANLAR VİTRİNİ (4'lü Editoryal Yapı — Yalnızca Bu Kategoride Süper İlan Varsa Görünür) */}
         <ExploreSuperVitrin
           items={items}
