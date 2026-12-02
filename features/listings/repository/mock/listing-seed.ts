@@ -99,8 +99,8 @@ const PREVIEW_VARIANT_REGIONS = [
 
 /**
  * Temporary design-preview seed: populates 10 listings per distinct listing group
- * (with 2 Super Listings per group) in local memory mode (non-test only) so every
- * category page and Super Vitrin can be visually reviewed with multi-page 4-card layouts.
+ * (with 4 Super Listings per group) in local memory mode (non-test only) so every
+ * category page and Super Vitrin displays a full 4-card (2x2) layout.
  * Easily removable with a single line in lib/persistence/container.ts.
  */
 export function ensurePreviewListingsPerGroup(
@@ -143,8 +143,8 @@ export function ensurePreviewListingsPerGroup(
       const title = region ? `${base.title}${region.suffix}` : base.title;
       const city = region ? region.city : base.city;
       const district = region ? region.district : base.district;
-      // Her ilan grubunda en az 2 Süper İlan (slot 0 ve slot 1)
-      const isSuper = slot < 2;
+      // Her ilan grubunda 4'er adet Süper İlan (slot 0, 1, 2, 3 -> tam 2×2 vitrin)
+      const isSuper = slot < 4;
 
       const listing = createListing({
         id: ids.listing(`d0000001-0001-4000-8000-${String(globalIndex).padStart(12, '0')}`),
