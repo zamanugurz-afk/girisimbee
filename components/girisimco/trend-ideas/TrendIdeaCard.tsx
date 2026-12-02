@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Store } from 'lucide-react';
+import { Store } from 'lucide-react';
 import { PracticalBusinessIdea } from '@/lib/data/monthly-trend-ideas';
 import { cn } from '@/lib/utils';
 
@@ -55,12 +55,11 @@ export function TrendIdeaCard({ item }: { item: PracticalBusinessIdea; index?: n
           )}
         </div>
 
-        {/* 3. ALT TAM GENİŞLİK GİRİŞİMBEE RENK PALETİ AKSİYON ŞERİDİ */}
-        <div className="w-full bg-amber-50/90 group-hover:bg-amber-500 dark:bg-amber-500/15 dark:group-hover:bg-amber-500 border-t border-amber-200/75 group-hover:border-amber-500 dark:border-amber-500/25 py-3 px-4 flex items-center justify-center gap-1.5 transition-colors duration-200">
-          <span className="font-display text-[13px] font-semibold tracking-[0.01em] text-amber-950 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-colors duration-200">
+        {/* 3. ALT TAM GENİŞLİK GİRİŞİMBEE RENK PALETİ AKSİYON ŞERİDİ (Hover'da Yanıp Söner) */}
+        <div className="gc-incele-hover-pulse w-full bg-amber-50/90 group-hover:bg-amber-500 dark:bg-amber-500/15 dark:group-hover:bg-amber-500 border-t border-amber-200/75 group-hover:border-amber-500 dark:border-amber-500/25 py-3 px-4 flex items-center justify-center transition-colors duration-200">
+          <span className="font-display text-[13px] font-semibold tracking-[0.02em] text-amber-950 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-colors duration-200">
             İncele
           </span>
-          <ArrowUpRight className="h-3.5 w-3.5 text-amber-800/80 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </div>
       </article>
     </Link>
