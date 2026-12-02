@@ -263,10 +263,12 @@ export function MarketplaceBrowseView({
 
   const goPrev = useCallback(() => {
     setCurrentPage((prev) => (prev > 0 ? prev - 1 : prev));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const goNext = useCallback(() => {
     setCurrentPage((prev) => (prev < totalPages - 1 ? prev + 1 : prev));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [totalPages]);
 
   useEffect(() => {
@@ -302,7 +304,7 @@ export function MarketplaceBrowseView({
   const showSideArrows = !isLoading && displayedItems.length > 0 && totalPages > 1;
 
   return (
-    <div className="gc-header-offset min-h-[100svh] flex flex-col justify-center min-w-0 overflow-x-hidden bg-slate-100/45 dark:bg-background">
+    <div className="gc-header-offset min-h-[100svh] flex flex-col justify-center min-w-0 overflow-x-clip [overflow-anchor:none] bg-slate-100/45 dark:bg-background">
       <div className="mx-auto w-full max-w-[1440px] px-4 pt-3 pb-6 sm:px-6 lg:px-8">
         {error && (
           <div className="mx-auto mb-4 max-w-[1280px] rounded-2xl border border-destructive/30 bg-destructive/5 p-4 text-center">
