@@ -215,9 +215,13 @@ export function MarketplaceBrowseView({
 
   const feedPool = useMemo(() => {
     if (!hasSuperVitrin) return displayedItems;
-    // Üstte gösterilen süper ilanları 1. sayfa alt sırasında tekrar etmemek için ayır
+    // 1. sayfadaki Süper Vitrin'in ilk 4 ilanını alt sırada tekrar etmemek için ayır;
+    // varsa kalan normal ilanları öne, 4'ten fazla süper ilanı sonraya al.
+    const supers = displayedItems.filter((item) => item.isUrgent || item.isShowcase);
+    const firstRowSuperIds = new Set(supers.slice(0, FIRST_PAGE_FEED_WITH_SUPER).map((item) => item.id));
     const regularItems = displayedItems.filter((item) => !item.isUrgent && !item.isShowcase);
-    return regularItems;
+    const extraSupers = supers.filter((item) => !firstRowSuperIds.has(item.id));
+    return [...regularItems, ...extraSupers];
   }, [displayedItems, hasSuperVitrin]);
 
   const totalPages = useMemo(() => {
