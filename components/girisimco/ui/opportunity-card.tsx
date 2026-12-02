@@ -66,8 +66,8 @@ export function OpportunityCardBody({
       {/* 2. Title */}
       <h2
         className={cn(
-          'self-end font-display font-bold tracking-tight text-[#0B1220] dark:text-foreground',
-          compact ? 'text-base sm:text-lg' : 'text-lg sm:text-[19px]',
+          'min-w-0 self-end font-display font-bold tracking-tight text-[#0B1220] dark:text-foreground break-words',
+          compact ? 'text-base sm:text-[17px] leading-snug' : 'text-[17px] sm:text-[18.5px] leading-snug',
         )}
       >
         {label}
@@ -76,26 +76,26 @@ export function OpportunityCardBody({
       {/* 3. Description */}
       <p
         className={cn(
-          'leading-relaxed text-[#64748B]',
-          compact ? 'text-xs sm:text-[13px]' : 'text-xs sm:text-[13.5px]',
+          'min-w-0 leading-relaxed text-[#64748B] break-words',
+          compact ? 'text-xs sm:text-[12.5px]' : 'text-[12.5px] sm:text-[13px]',
         )}
       >
         {description}
       </p>
 
       {/* 4. Benefits / Features List */}
-      <ul className={cn('grid grid-rows-3', compact ? 'gap-2' : 'gap-3')}>
+      <ul className={cn('min-w-0 flex flex-col', compact ? 'gap-2.5' : 'gap-3')}>
         {benefits.map((benefit, i) => (
-          <li key={benefit.title || i} className={cn('flex', compact ? 'gap-2' : 'gap-2.5')}>
+          <li key={benefit.title || i} className={cn('min-w-0 flex items-start', compact ? 'gap-2' : 'gap-2.5')}>
             <CheckCircle2
               className={cn('mt-0.5 shrink-0', compact ? 'h-3.5 w-3.5' : 'h-4 w-4')}
               style={{ color }}
               aria-hidden
             />
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <p
                 className={cn(
-                  'font-semibold leading-snug text-[#0B1220] dark:text-foreground',
+                  'font-semibold leading-snug text-[#0B1220] dark:text-foreground break-words',
                   compact ? 'text-xs' : 'text-[13px]',
                 )}
               >
@@ -104,8 +104,8 @@ export function OpportunityCardBody({
               {benefit.text ? (
                 <p
                   className={cn(
-                    'leading-relaxed text-[#64748B]',
-                    compact ? 'mt-0 text-[11px]' : 'mt-0.5 text-xs',
+                    'leading-relaxed text-[#64748B] break-words',
+                    compact ? 'mt-0.5 text-[11px]' : 'mt-0.5 text-[12px]',
                   )}
                 >
                   {benefit.text}
@@ -117,16 +117,16 @@ export function OpportunityCardBody({
       </ul>
 
       {/* 5. CTA Button */}
-      <div className="self-end pt-1">
+      <div className="min-w-0 self-end pt-1">
         <span
           className={cn(
             buttonVariants({ size: compact ? 'sm' : 'default' }),
-            'w-full hover:scale-100 font-semibold shadow-xs h-10 sm:h-11 rounded-xl text-xs sm:text-sm',
+            'w-full min-w-0 whitespace-normal text-center leading-tight hover:scale-100 font-semibold shadow-xs min-h-[2.5rem] sm:min-h-[2.75rem] h-auto py-2 px-3 rounded-xl text-xs sm:text-[13px]',
           )}
           style={{ backgroundColor: color }}
         >
-          {ctaLabel ?? label}
-          <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          <span className="truncate">{ctaLabel ?? label}</span>
+          <ArrowRight className="ml-1.5 h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
         </span>
       </div>
     </>
@@ -145,10 +145,10 @@ export function OpportunityCard({
   return (
     <div
       className={cn(
-        'group relative grid h-full w-full self-stretch text-left overflow-hidden cursor-pointer',
+        'group relative grid grid-cols-1 min-w-0 h-full w-full self-stretch text-left overflow-hidden cursor-pointer',
         compact
           ? 'min-h-0 grid-rows-[3.5rem_auto_auto_1fr_auto] gap-y-3 rounded-2xl p-4 sm:p-5'
-          : 'min-h-[29rem] grid-rows-[4.5rem_auto_auto_1fr_auto] gap-y-3.5 rounded-2xl p-4 sm:p-5',
+          : 'min-h-[27rem] grid-rows-[4.25rem_auto_auto_1fr_auto] gap-y-3.5 rounded-2xl p-4 sm:p-5',
         'border border-border/70 bg-gradient-to-b from-card to-card/70 backdrop-blur-sm',
         'transition-all duration-300',
         'hover:-translate-y-1 hover:shadow-xl dark:hover:shadow-[0_20px_35px_rgba(0,0,0,0.5)]',

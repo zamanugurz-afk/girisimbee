@@ -170,8 +170,8 @@ function CreateListingContent() {
       return (
         <main
           className={cn(
-            'relative mx-auto bg-[#FAFBFC] px-4 pb-20 pt-[calc(var(--gc-header-height,3.75rem)+2rem)] sm:pt-[calc(var(--gc-header-height,3.75rem)+2.75rem)] dark:bg-background lg:px-8',
-            'max-w-[1240px]',
+            'relative mx-auto bg-[#FAFBFC] px-4 pb-12 pt-[calc(var(--gc-header-height,3.75rem)+1.25rem)] sm:pt-[calc(var(--gc-header-height,3.75rem)+1.75rem)] dark:bg-background lg:px-8',
+            'max-w-[1400px]',
           )}
         >
           <CreateListingCategoryPicker

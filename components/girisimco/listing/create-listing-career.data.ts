@@ -73,6 +73,10 @@ export const CREATE_LISTING_VENTURE_HUB = {
       title: 'İşletme Devri',
       text: 'Faal işletmenizi devredin veya hazır işletme devralın.',
     },
+    {
+      title: 'Güvenli İletişim',
+      text: 'İletişim bilgileriniz gizli kalır; onaylı taleplerle ilerleyin.',
+    },
   ],
 } as const;
 

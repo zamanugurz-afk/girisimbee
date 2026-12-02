@@ -133,39 +133,45 @@ export function CreateListingCategoryPicker({
         </p>
       </header>
 
-      <div className="mt-8 lg:mt-10">
+      <div className="mt-6 lg:mt-7">
         <CareerFlowChoiceCards
           columns={5}
+          compact
           options={[
             {
               id: 'investment',
               label: CREATE_LISTING_INVESTMENT_HUB.title,
               description: CREATE_LISTING_INVESTMENT_HUB.description,
               benefits: CREATE_LISTING_INVESTMENT_HUB.benefits,
+              ctaLabel: 'Seç ve Devam Et',
             },
             {
               id: 'career',
               label: CREATE_LISTING_CAREER_HUB.title,
               description: CREATE_LISTING_CAREER_HUB.description,
               benefits: CREATE_LISTING_CAREER_HUB.benefits,
+              ctaLabel: 'Seç ve Devam Et',
             },
             {
               id: 'venture',
               label: CREATE_LISTING_VENTURE_HUB.title,
               description: CREATE_LISTING_VENTURE_HUB.description,
               benefits: CREATE_LISTING_VENTURE_HUB.benefits,
+              ctaLabel: 'Seç ve Devam Et',
             },
             {
               id: 'franchise',
               label: CREATE_LISTING_FRANCHISE_HUB.title,
               description: CREATE_LISTING_FRANCHISE_HUB.description,
               benefits: CREATE_LISTING_FRANCHISE_HUB.benefits,
+              ctaLabel: 'Seç ve Devam Et',
             },
             {
               id: 'services',
               label: CREATE_LISTING_SERVICE_HUB.title,
               description: CREATE_LISTING_SERVICE_HUB.description,
               benefits: CREATE_LISTING_SERVICE_HUB.benefits,
+              ctaLabel: 'Seç ve Devam Et',
             },
           ]}
           visuals={{
