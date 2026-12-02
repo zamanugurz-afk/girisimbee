@@ -2,35 +2,37 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Store } from 'lucide-react';
+import { ArrowUpRight, Store } from 'lucide-react';
 import { PracticalBusinessIdea } from '@/lib/data/monthly-trend-ideas';
 import { cn } from '@/lib/utils';
 
 /**
  * Girişimbee renk paletinde sade editorial Trend İş Fikri kartı:
- * Üstte sade başlık, ortada engelsiz görsel, altta Girişimbee kehribar/zümrüt
- * paletine uyumlu yumuşak kehribar İNCELE şeridi.
+ * Üstte rafine tipografik kategori + Plus Jakarta Sans başlık,
+ * ortada engelsiz saf görsel, altta sıcak kehribar İncele şeridi.
  */
 export function TrendIdeaCard({ item }: { item: PracticalBusinessIdea; index?: number }) {
   const detailHref = `/trend-fikirler/${item.id}`;
   const cleanTitle = item.title.replace(/\s*\([^)]*\)\s*$/, '').trim();
-  const uppercaseTrTitle = cleanTitle.toLocaleUpperCase('tr-TR');
 
   return (
     <Link href={detailHref} prefetch={true} className="block h-full">
       <article
         className={cn(
-          'group flex h-full flex-col justify-between overflow-hidden rounded-xl',
+          'group flex h-full flex-col justify-between overflow-hidden rounded-2xl',
           'border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900',
           'shadow-[0_2px_12px_-4px_rgba(15,23,42,0.05)] transition-all duration-300 ease-out',
           'hover:border-amber-400/80 dark:hover:border-amber-500/60 hover:shadow-[0_14px_30px_-10px_rgba(245,158,11,0.18)] hover:-translate-y-0.5',
           'cursor-pointer',
         )}
       >
-        {/* 1. ÜST BAŞLIK BLOĞU */}
-        <div className="px-5 pt-4 pb-3.5 min-h-[78px] flex items-start bg-gradient-to-b from-amber-50/40 via-white to-white dark:from-amber-500/[0.05] dark:via-zinc-900 dark:to-zinc-900">
-          <h3 className="text-[13px] sm:text-[13.5px] font-semibold tracking-[0.035em] leading-[1.4] text-[#0F172A] dark:text-zinc-100 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors line-clamp-2">
-            {uppercaseTrTitle}
+        {/* 1. ÜST BAŞLIK BLOĞU (Rafine Editorial Tipografi — Büyük Harf Karmaşası Yok) */}
+        <div className="px-5 pt-4 pb-4 min-h-[96px] flex flex-col justify-center bg-gradient-to-b from-amber-50/35 via-white to-white dark:from-amber-500/[0.05] dark:via-zinc-900 dark:to-zinc-900">
+          <span className="text-[10.5px] font-semibold tracking-[0.04em] text-amber-700/80 dark:text-amber-400/90 truncate">
+            {item.category}
+          </span>
+          <h3 className="mt-1 font-display text-[15px] font-semibold tracking-[-0.015em] leading-[1.35] text-[#0F172A] dark:text-zinc-100 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors line-clamp-2 [text-wrap:balance]">
+            {cleanTitle}
           </h3>
         </div>
 
@@ -54,10 +56,11 @@ export function TrendIdeaCard({ item }: { item: PracticalBusinessIdea; index?: n
         </div>
 
         {/* 3. ALT TAM GENİŞLİK GİRİŞİMBEE RENK PALETİ AKSİYON ŞERİDİ */}
-        <div className="w-full bg-amber-50/90 group-hover:bg-amber-500 dark:bg-amber-500/15 dark:group-hover:bg-amber-500 border-t border-amber-200/75 group-hover:border-amber-500 dark:border-amber-500/25 py-3.5 px-4 text-center transition-colors duration-200">
-          <span className="text-[11px] font-bold tracking-[0.18em] uppercase text-amber-900 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-colors duration-200">
-            İNCELE
+        <div className="w-full bg-amber-50/90 group-hover:bg-amber-500 dark:bg-amber-500/15 dark:group-hover:bg-amber-500 border-t border-amber-200/75 group-hover:border-amber-500 dark:border-amber-500/25 py-3 px-4 flex items-center justify-center gap-1.5 transition-colors duration-200">
+          <span className="font-display text-[13px] font-semibold tracking-[0.01em] text-amber-950 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-colors duration-200">
+            İncele
           </span>
+          <ArrowUpRight className="h-3.5 w-3.5 text-amber-800/80 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </div>
       </article>
     </Link>
@@ -69,16 +72,16 @@ export function TrendIdeaAdvertiseCta() {
     <Link
       href="/trend-fikirler"
       className={cn(
-        'group flex h-full min-h-[19rem] flex-col items-center justify-center p-6 text-center rounded-xl',
+        'group flex h-full min-h-[19rem] flex-col items-center justify-center p-6 text-center rounded-2xl',
         'border border-dashed border-amber-400/70 dark:border-amber-500/40 bg-amber-50/30 dark:bg-zinc-900 transition-colors duration-300',
         'hover:border-amber-500 hover:bg-amber-50/60',
       )}
     >
-      <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-600 dark:text-amber-400">
-        YENİ NESİL İŞ MODELLERİ
+      <span className="text-[11px] font-semibold tracking-[0.04em] text-amber-600 dark:text-amber-400">
+        Yeni Nesil İş Modelleri
       </span>
-      <h3 className="mt-2 text-sm font-semibold uppercase tracking-[0.04em] text-[#0F172A] dark:text-white">
-        YENİ NİŞ FİKİRLERİ KEŞFET
+      <h3 className="mt-1.5 font-display text-[15px] font-semibold tracking-[-0.015em] text-[#0F172A] dark:text-white">
+        Yeni Niş Fikirleri Keşfet
       </h3>
     </Link>
   );
