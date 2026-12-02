@@ -16,7 +16,7 @@ import {
 import { isAdmin } from '@/features/authorization/rbac.service';
 import { createServiceRoleClient } from '@/lib/supabase/service';
 import { isUserDiscoverableListing } from '@/features/listings/config/marketplace-category-map';
-import { getListingById } from '@/features/listings/mock/listing-detail.mock';
+import { resolvePersistenceDriver } from '@/lib/persistence/types';
 
 /** High-res in-memory cache for listing payloads with 60s TTL (mirrors revalidate = 60). */
 const PAYLOAD_CACHE_TTL_MS = 60 * 1000;
@@ -100,18 +100,20 @@ async function resolveListingRow(
     }
   }
 
-  // 3. Fallback to memory container
-  try {
-    const memContainer = getSharedMemoryContainer();
-    const memRepo = memContainer.listingRepository;
-    listing = isUuid
-      ? await memRepo.findById(raw as ListingId)
-      : await memRepo.findBySlug(raw);
-    if (listing) {
-      return { listing, activeContainer: memContainer };
+  // 3. Fallback to memory container only when memory persistence driver is active
+  if (resolvePersistenceDriver() === 'memory') {
+    try {
+      const memContainer = getSharedMemoryContainer();
+      const memRepo = memContainer.listingRepository;
+      listing = isUuid
+        ? await memRepo.findById(raw as ListingId)
+        : await memRepo.findBySlug(raw);
+      if (listing) {
+        return { listing, activeContainer: memContainer };
+      }
+    } catch {
+      // fallback
     }
-  } catch {
-    // fallback
   }
 
   return { listing: null, activeContainer: container };
@@ -126,12 +128,6 @@ export const loadListingPagePayload = cache(
   async (idOrSlug: string): Promise<ListingPagePayload | null> => {
     const raw = idOrSlug.trim();
     if (!raw) return null;
-
-    // Fast-path: Check built-in mock listing registry
-    const mockDetail = getListingById(raw);
-    if (mockDetail) {
-      return { kind: 'detail', listing: mockDetail };
-    }
 
     recordCacheMiss();
     return profileSpan('loadListingPagePayload', async () => {
