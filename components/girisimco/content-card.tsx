@@ -167,7 +167,7 @@ function TextListingCardLayout({
       {/* 2. Kart Gövdesi */}
       <div className={cn('flex flex-1 flex-col', compact ? 'p-3' : 'p-4')}>
         
-        {/* Görsel Altı Rozet Satırı (Kategori & Doğrulanmış Rozeti) */}
+        {/* Görsel Altı Kategori Rozeti */}
         <div className="flex items-center gap-1.5 flex-wrap">
           <span
             className={cn(
@@ -178,14 +178,6 @@ function TextListingCardLayout({
           >
             {Icon ? <Icon className={compact ? 'h-2.5 w-2.5' : 'h-3 w-3'} /> : null}
             <span>{typeLabel}</span>
-          </span>
-
-          <span className={cn(
-            'inline-flex items-center gap-1 bg-slate-900 dark:bg-zinc-800 text-white font-bold shadow-2xs',
-            compact ? 'px-1.5 py-0.5 rounded-md text-[10px]' : 'px-2 py-0.5 rounded-lg text-[11px]'
-          )}>
-            <ShieldCheck className={compact ? 'h-2.5 w-2.5 text-emerald-400' : 'h-3 w-3 text-emerald-400'} />
-            Doğrulanmış
           </span>
         </div>
 
