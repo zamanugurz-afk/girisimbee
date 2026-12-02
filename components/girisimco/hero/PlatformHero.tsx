@@ -280,13 +280,75 @@ export function PlatformHero({ className }: { className?: string }) {
     targetScrollId?: string,
   ) => {
     const target = targetScrollId || (href.startsWith('#') ? href : undefined);
-    if (target && target.startsWith('#')) {
-      e.preventDefault();
-      const element = document.querySelector(target);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!target || !target.startsWith('#')) return;
+
+    e.preventDefault();
+
+    // Kokpit içi sekme hedeflerinde üst sekme çubuğuyla birlikte tüm kokpiti tam kadraja al
+    const COCKPIT_1_TARGETS = new Set([
+      '#radar-section',
+      '#assistant-section',
+      '#legal-section',
+      '#grants-section',
+    ]);
+    const COCKPIT_2_TARGETS = new Set([
+      '#referans-section',
+      '#referans-radar',
+      '#mesleki-ucretler-section',
+      '#tarife-section',
+      '#teklif-al-section',
+    ]);
+
+    const scrollToFrame = () => {
+      let frameSelector = target;
+      if (COCKPIT_1_TARGETS.has(target)) {
+        frameSelector = '#cockpit-container';
+      } else if (COCKPIT_2_TARGETS.has(target)) {
+        frameSelector = '#referans-cockpit-container';
       }
-    }
+
+      const container = document.querySelector(frameSelector) as HTMLElement | null;
+      if (!container) return;
+
+      const header = document.querySelector('header');
+      const headerHeight = header ? Math.ceil(header.getBoundingClientRect().height) : 64;
+      const availableHeight = Math.max(320, window.innerHeight - headerHeight);
+
+      // Kokpit konteynerlerinde üst padding'i atlayıp sekme çubuğunu doğrudan navbar altına hizala
+      const anchorEl =
+        frameSelector === '#cockpit-container' || frameSelector === '#referans-cockpit-container'
+          ? ((container.firstElementChild?.firstElementChild as HTMLElement | null) ?? container)
+          : container;
+
+      const anchorRect = anchorEl.getBoundingClientRect();
+      const containerRect = container.getBoundingClientRect();
+      const totalHeight = containerRect.height;
+
+      let desiredTop: number;
+      if (
+        frameSelector !== '#cockpit-container' &&
+        frameSelector !== '#referans-cockpit-container' &&
+        totalHeight > 0 &&
+        totalHeight < availableHeight - 24
+      ) {
+        // Ekrana sığan bölümleri (Market vb.) navbar altındaki alanda dikey ortala
+        const verticalPad = Math.floor((availableHeight - totalHeight) / 2);
+        desiredTop = containerRect.top + window.scrollY - headerHeight - verticalPad;
+      } else {
+        // Kokpitler ve uzun bölümler: üst kenar / sekme çubuğu navbar'ın hemen altında tam görünsün
+        desiredTop = anchorRect.top + window.scrollY - headerHeight - 10;
+      }
+
+      window.scrollTo({
+        top: Math.max(0, Math.round(desiredTop)),
+        behavior: 'smooth',
+      });
+    };
+
+    // Sekme değişim state'i güncellendikten hemen sonra kaydır
+    requestAnimationFrame(() => {
+      scrollToFrame();
+    });
   };
 
   const activeSlide = HERO_SLIDES[activeSlideIndex];
