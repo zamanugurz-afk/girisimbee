@@ -68,16 +68,8 @@ export function TrendIdeaCatalogView() {
           <div className="w-full max-w-[1280px] min-w-0">
             <div
               key={page}
-              className="gc-trend-page-enter relative grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-x-10 lg:gap-y-7"
+              className="gc-trend-page-enter grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-7"
             >
-              {/* İki Sütun Arası Dikey Girişimbee Ayrım Çizgisi */}
-              {visibleItems.length > 1 && (
-                <div
-                  className="hidden lg:block pointer-events-none absolute left-1/2 -translate-x-1/2 top-3 bottom-3 w-[1px] bg-slate-200/90 dark:bg-zinc-800"
-                  aria-hidden="true"
-                />
-              )}
-
               {visibleItems.map((item, idx) => (
                 <TrendIdeaCard key={item.id} item={item} index={startIndex + idx} />
               ))}
