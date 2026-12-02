@@ -1,28 +1,42 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
-import { Flame, ArrowLeft, Search, RotateCcw, Layers, SlidersHorizontal } from 'lucide-react';
+import { Flame, Layers, RotateCcw, Search } from 'lucide-react';
 import { MONTHLY_TREND_IDEAS, CURRENT_EDITION_TITLE } from '@/lib/data/monthly-trend-ideas';
 import { TrendIdeaCard } from './TrendIdeaCard';
-import { cn } from '@/lib/utils';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Button } from '@/components/ui/button';
 
+const ALL_VALUE = '__all__';
 type SortOption = 'featured' | 'lowest_capital' | 'highest_profit' | 'fastest_payback';
 
 export function TrendIdeaCatalogView() {
-  const [selectedCategory, setSelectedCategory] = useState<string>('Tümü');
+  const [selectedCategory, setSelectedCategory] = useState<string>(ALL_VALUE);
+  const [selectedModel, setSelectedModel] = useState<string>(ALL_VALUE);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
 
   const categories = useMemo(
-    () => ['Tümü', ...Array.from(new Set(MONTHLY_TREND_IDEAS.map((i) => i.category)))],
+    () => Array.from(new Set(MONTHLY_TREND_IDEAS.map((i) => i.category))),
+    [],
+  );
+
+  const models = useMemo(
+    () => Array.from(new Set(MONTHLY_TREND_IDEAS.map((i) => i.businessModelBadge))),
     [],
   );
 
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLocaleLowerCase('tr-TR');
     const base = MONTHLY_TREND_IDEAS.filter((item) => {
-      if (selectedCategory !== 'Tümü' && item.category !== selectedCategory) return false;
+      if (selectedCategory !== ALL_VALUE && item.category !== selectedCategory) return false;
+      if (selectedModel !== ALL_VALUE && item.businessModelBadge !== selectedModel) return false;
       if (q) {
         const hay = `${item.title} ${item.tagline} ${item.category} ${item.businessModelBadge} ${item.sourceRegion ?? ''}`.toLocaleLowerCase('tr-TR');
         if (!hay.includes(q)) return false;
@@ -40,163 +54,194 @@ export function TrendIdeaCatalogView() {
       return [...base].sort((a, b) => a.financials.paybackPeriodMonths - b.financials.paybackPeriodMonths);
     }
     return base;
-  }, [selectedCategory, searchQuery, sortBy]);
+  }, [selectedCategory, selectedModel, searchQuery, sortBy]);
 
-  const hasActiveFilters = selectedCategory !== 'Tümü' || searchQuery.trim().length > 0 || sortBy !== 'featured';
+  const hasActiveFilters =
+    selectedCategory !== ALL_VALUE ||
+    selectedModel !== ALL_VALUE ||
+    searchQuery.trim().length > 0 ||
+    sortBy !== 'featured';
 
-  const resetFilters = () => {
-    setSelectedCategory('Tümü');
+  const handleResetAll = () => {
+    setSelectedCategory(ALL_VALUE);
+    setSelectedModel(ALL_VALUE);
     setSearchQuery('');
     setSortBy('featured');
   };
 
+  const total = filteredItems.length;
+
   return (
     <div className="gc-header-offset min-w-0 overflow-x-hidden bg-background">
-      {/* 1. ÜST BAŞLIK ŞERİDİ (İlan Keşfet Sayfası Mimarisi) */}
-      <div className="relative overflow-hidden border-b border-border/70 bg-gradient-to-b from-card/60 to-background">
+      {/* 1. ÜST BAŞLIK ALANI (MarketplaceBrowseView İlan Kategorisi Standardı) */}
+      <div className="relative overflow-hidden border-b border-border/70 bg-gradient-to-b from-card/60 to-background backdrop-blur-md">
         <div
-          className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(245,158,11,0.10) 0%, transparent 70%)' }}
+          className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 70%)' }}
           aria-hidden="true"
         />
+        <div className="relative mx-auto max-w-[1280px] px-5 py-8 lg:px-8 lg:py-10">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+                Trend ve Yeni Nesil İş Fikirleri
+              </h1>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                Sermayesi, amortismanı, aylık net kârı ve operasyonel fizibilitesi hesaplanmış uygulanabilir niş modeller.
+              </p>
+            </div>
 
-        <div className="relative mx-auto max-w-[1280px] px-5 py-7 lg:px-8 lg:py-9">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-            <Link
-              href="/"
-              className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-              <span>Ana Sayfaya Dön</span>
-            </Link>
-
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-600 dark:text-amber-400 border border-amber-500/20">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-600 dark:text-amber-400 border border-amber-500/20 shrink-0">
               <Flame className="h-3.5 w-3.5 fill-current" />
               <span>{CURRENT_EDITION_TITLE}</span>
             </span>
           </div>
-
-          <h1 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
-            Trend ve Yeni Nesil İş Fikirleri
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Uçuk teoriler yerine; sermayesi, amortismanı, aylık net kârı ve operasyonel fizibilitesi hesaplanmış uygulanabilir niş modeller.
-          </p>
         </div>
       </div>
 
-      {/* 2. FİLTRELEME VE 2'ŞERLİ İLAN TARZI LİSTELEME ALANI */}
+      {/* 2. FİLTRELEME VE İLAN KATEGORİSİ AKIŞI */}
       <div className="mx-auto max-w-[1280px] px-5 py-6 lg:px-8 lg:py-8">
-        {/* Arama ve Sıralama Çubuğu (İlan Filtreleri Düzeni) */}
-        <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="İş fikri, sektör veya iş modeli ara..."
-              className="h-11 w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground shadow-2xs focus:border-amber-500/60 focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition-all"
-            />
-          </div>
-
-          <div className="flex items-center gap-2.5">
-            <div className="relative flex items-center">
-              <SlidersHorizontal className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-muted-foreground" />
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                aria-label="Sıralama"
-                className="h-11 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 pl-8 pr-8 text-xs sm:text-sm font-semibold text-foreground shadow-2xs focus:border-amber-500/60 focus:outline-none focus:ring-2 focus:ring-amber-500/20 cursor-pointer"
-              >
-                <option value="featured">Önerilen Sıralama</option>
-                <option value="lowest_capital">En Düşük Sermaye</option>
-                <option value="highest_profit">En Yüksek Net Kâr</option>
-                <option value="fastest_payback">En Hızlı Amortisman</option>
-              </select>
+        {/* 2.1. İLAN KATEGORİSİ İLE BİREBİR 2 SATIRLI FİLTRE ÇUBUĞU */}
+        <div className="w-full mb-6 space-y-3">
+          {/* Üst Satır: 3 Eşit Seçim Kutusu (Sektör | İş Modeli | Sıralama) */}
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <div className="flex-1 min-w-[160px]">
+              <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+                <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-input bg-card px-3.5 text-sm font-normal">
+                  <SelectValue placeholder="Tüm Sektörler" />
+                </SelectTrigger>
+                <SelectContent themeColor="amber">
+                  <SelectItem value={ALL_VALUE}>Tüm Sektörler</SelectItem>
+                  {categories.map((cat) => (
+                    <SelectItem key={cat} value={cat}>
+                      {cat}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
 
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/70 dark:bg-rose-950/30 px-3.5 text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-100/80 transition-colors whitespace-nowrap"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span>Temizle</span>
-              </button>
-            )}
+            <div className="flex-1 min-w-[160px]">
+              <Select value={selectedModel} onValueChange={setSelectedModel}>
+                <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-input bg-card px-3.5 text-sm font-normal">
+                  <SelectValue placeholder="Tüm İş Modelleri" />
+                </SelectTrigger>
+                <SelectContent themeColor="amber">
+                  <SelectItem value={ALL_VALUE}>Tüm İş Modelleri</SelectItem>
+                  {models.map((m) => (
+                    <SelectItem key={m} value={m}>
+                      {m}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="flex-1 min-w-[150px]">
+              <Select value={sortBy} onValueChange={(v) => setSortBy(v as SortOption)}>
+                <SelectTrigger className="h-11 min-h-[44px] w-full rounded-xl border border-input bg-card px-3.5 text-sm font-normal">
+                  <SelectValue placeholder="Önerilen Sıralama" />
+                </SelectTrigger>
+                <SelectContent themeColor="amber">
+                  <SelectItem value="featured">En Yeni / Önerilen</SelectItem>
+                  <SelectItem value="lowest_capital">En Düşük Sermaye</SelectItem>
+                  <SelectItem value="highest_profit">En Yüksek Net Kâr</SelectItem>
+                  <SelectItem value="fastest_payback">En Hızlı Amortisman</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          {/* Alt Satır: Tam Genişlik Arama Çubuğu + Filtreleri Temizle */}
+          <div className="w-full flex items-center gap-2.5 sm:gap-3">
+            <div className="relative flex-1 min-w-0">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="İş fikri, başlık, sektör veya model ara..."
+                className="h-11 w-full rounded-xl border border-input bg-card pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground shadow-2xs focus:border-amber-500/60 focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition-all"
+              />
+            </div>
+
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={handleResetAll}
+              disabled={!hasActiveFilters}
+              className="h-11 px-3.5 text-xs font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40 rounded-xl transition-all flex items-center gap-1.5 shrink-0 border border-rose-200/60 dark:border-rose-900/40 shadow-2xs disabled:opacity-50"
+              title="Tüm filtreleri sıfırla"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Filtreleri Temizle</span>
+            </Button>
           </div>
         </div>
 
-        {/* Kategori Filtre Hapları */}
-        <div className="mb-7 flex flex-wrap items-center gap-2">
-          {categories.map((cat) => {
-            const active = selectedCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={cn(
-                  'rounded-xl px-3.5 py-2 text-xs sm:text-[13px] font-bold transition-all cursor-pointer whitespace-nowrap select-none',
-                  active
-                    ? 'bg-slate-900 text-white dark:bg-amber-500 dark:text-slate-950 shadow-xs'
-                    : 'bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border border-slate-200/90 dark:border-zinc-800 hover:border-amber-500/50 hover:text-slate-950 dark:hover:text-white',
-                )}
-              >
-                {cat}
-              </button>
-            );
-          })}
+        {/* 2.2. AYRIM ÇİZGİSİ (MarketplaceBrowseView Birebir) */}
+        <div className="relative my-7 sm:my-9 flex items-center justify-center">
+          <div className="absolute inset-0 flex items-center">
+            <div className="w-full border-t border-slate-200/90 dark:border-zinc-800/90" />
+          </div>
+          <div className="relative flex items-center gap-2 bg-background px-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-500/90" />
+            <span>Tüm Güncel İş Fikirleri ve Fırsatlar</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-sky-500/90" />
+          </div>
         </div>
 
-        {/* ÇERÇEVELİ İLAN AKIŞI KUTUSU (İlan Listeleme Sayfasıyla Birebir Uyumlu, 2'şerli Izgara) */}
-        <div className="relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/75 dark:bg-zinc-900/40 p-4 sm:p-6 lg:p-7 shadow-xs ring-1 ring-slate-100 dark:ring-white/5">
+        {/* 2.3. ÇERÇEVELİ İLAN KATEGORİSİ KONTEYNERİ (4'lü ListingFeed Düzeni) */}
+        <div className="relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/40 p-4 sm:p-6 lg:p-7 shadow-xs backdrop-blur-xs ring-1 ring-slate-100 dark:ring-white/5 transition-all">
           {/* Çerçeve Başlığı ve Sayaç */}
-          <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200/70 dark:border-zinc-800/80">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200/70 dark:border-zinc-800/80">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-900 dark:bg-zinc-100 text-amber-400 dark:text-zinc-900 shadow-xs">
-                <Layers className="h-4 w-4" />
+              <div className="h-8 w-8 rounded-xl bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center font-bold text-sm shadow-xs">
+                <Layers className="w-4 h-4" />
               </div>
-              <h2 className="flex items-center gap-2 text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-                <span>{selectedCategory === 'Tümü' ? 'Tüm İş Fikirleri' : selectedCategory}</span>
-                <span className="rounded-full bg-slate-100 dark:bg-zinc-800 px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:text-zinc-300 border border-slate-200/60 dark:border-zinc-700">
-                  {filteredItems.length} iş fikri
-                </span>
-              </h2>
-            </div>
-
-            <div className="text-xs font-medium text-muted-foreground">
-              2&apos;li vitrin düzeni · Fizibilite ve amortisman doğrulamalı
+              <div>
+                <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+                  <span>{selectedCategory !== ALL_VALUE ? selectedCategory : 'Trend ve Yeni Nesil İş Fikirleri'}</span>
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200/60 dark:border-zinc-700">
+                    {total} fikir
+                  </span>
+                </h2>
+              </div>
             </div>
           </div>
 
-          {filteredItems.length === 0 ? (
+          {total === 0 ? (
             <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 dark:border-zinc-800 py-14 text-center">
-              <p className="text-sm font-semibold text-foreground">Aramanızla eşleşen iş fikri bulunamadı.</p>
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-amber-500 hover:text-slate-950 transition-colors"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span>Filtreleri Sıfırla</span>
-              </button>
+              <p className="text-sm font-semibold text-foreground">Filtrelere uygun iş fikri bulunamadı.</p>
+              <Button variant="outline" size="sm" onClick={handleResetAll} className="mt-3 rounded-xl">
+                Filtreleri Temizle
+              </Button>
             </div>
           ) : (
-            <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-7">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 relative">
               {filteredItems.map((item, idx) => {
-                const isLeftColDesktop = idx % 2 === 0 && idx !== filteredItems.length - 1;
+                const isNotLastColLg = (idx + 1) % 4 !== 0 && idx !== total - 1;
+                const isNotLastColMd = (idx + 1) % 3 !== 0 && idx !== total - 1;
+                const isNotLastColSm = (idx + 1) % 2 !== 0 && idx !== total - 1;
+
                 return (
                   <div key={item.id} className="relative flex flex-col h-full">
                     <TrendIdeaCard item={item} index={idx} />
-                    {/* 2'li Masaüstü Dikey Ayrım Çizgisi (ListingFeed Standardı) */}
-                    {isLeftColDesktop && (
-                      <div
-                        className="hidden lg:block pointer-events-none absolute -right-3.5 top-4 bottom-4 w-[1px] bg-slate-200/80 dark:bg-zinc-800"
-                        aria-hidden="true"
-                      />
+
+                    {/* Masaüstü 4 Kolon Dikey Ayrım Çizgisi */}
+                    {isNotLastColLg && (
+                      <div className="hidden lg:block absolute -right-3 top-3 bottom-3 w-[1px] bg-slate-200/90 dark:bg-zinc-800 pointer-events-none" />
+                    )}
+
+                    {/* Orta Boy 3 Kolon Dikey Ayrım Çizgisi */}
+                    {isNotLastColMd && (
+                      <div className="hidden md:block lg:hidden absolute -right-3 top-3 bottom-3 w-[1px] bg-slate-200/90 dark:bg-zinc-800 pointer-events-none" />
+                    )}
+
+                    {/* Tablet 2 Kolon Dikey Ayrım Çizgisi */}
+                    {isNotLastColSm && (
+                      <div className="hidden sm:block md:hidden absolute -right-3 top-3 bottom-3 w-[1px] bg-slate-200/90 dark:bg-zinc-800 pointer-events-none" />
                     )}
                   </div>
                 );

@@ -3,15 +3,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  Sparkles,
   ArrowUpRight,
-  ShieldCheck,
-  Store,
-  Globe2,
-  Users2,
-  Coins,
-  TrendingUp,
   Clock,
+  Coins,
+  Globe2,
+  ShieldCheck,
+  Sparkles,
+  Store,
+  TrendingUp,
 } from 'lucide-react';
 import { PracticalBusinessIdea } from '@/lib/data/monthly-trend-ideas';
 import { cn } from '@/lib/utils';
@@ -20,12 +19,13 @@ function formatTryCompact(amount: number): string {
   return `₺${amount.toLocaleString('tr-TR')}`;
 }
 
+/**
+ * İlan kategorilerindeki ContentCard (TextListingCardLayout) yapısıyla birebir uyumlu
+ * Trend İş Fikri kartı: 16:10 üst görsel, rozet satırı, başlık, 2 satır özet,
+ * kaynak bölge satırı, alt finansal metadata yığını ve siyah İncele butonu.
+ */
 export function TrendIdeaCard({ item, index }: { item: PracticalBusinessIdea; index?: number }) {
   const detailHref = `/trend-fikirler/${item.id}`;
-  const spaceLabel =
-    item.setupProfile.minimumSpaceM2 > 0
-      ? `${item.setupProfile.minimumSpaceM2} m² Alan`
-      : 'Dükkansız / Mobil';
 
   return (
     <Link href={detailHref} prefetch={true} className="block h-full">
@@ -35,12 +35,12 @@ export function TrendIdeaCard({ item, index }: { item: PracticalBusinessIdea; in
           'rounded-[1.75rem] bg-white dark:bg-zinc-900',
           'border border-slate-200/90 dark:border-zinc-800',
           'shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-300 ease-out',
-          'hover:border-amber-500/50 hover:shadow-[0_14px_34px_-6px_rgba(0,0,0,0.12)] hover:-translate-y-1',
+          'hover:border-amber-500/50 hover:shadow-[0_12px_32px_-6px_rgba(0,0,0,0.12)] hover:-translate-y-1.5',
           'cursor-pointer',
         )}
       >
-        {/* 1. Tam Genişlik Üst Görsel (İlan Kartı Anatomisi — Dengeli Panoramik Oran) */}
-        <div className="relative h-[200px] sm:h-[220px] w-full overflow-hidden bg-slate-100 dark:bg-zinc-800">
+        {/* 1. Üst Görsel Alanı (16:10 Oran, Sol Üst Kategori Hapı) */}
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-zinc-800">
           {item.imageUrl ? (
             <Image
               src={item.imageUrl}
@@ -48,116 +48,88 @@ export function TrendIdeaCard({ item, index }: { item: PracticalBusinessIdea; in
               fill
               loading="lazy"
               className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-              sizes="(max-width: 1024px) 100vw, 600px"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 280px"
               unoptimized
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center text-slate-400">
-              <Store className="h-10 w-10 opacity-30" />
+              <Store className="h-9 w-9 opacity-30" />
             </div>
           )}
 
-          {/* Çok hafif üst-alt kenar kontrastı */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/25" />
+          {/* Görsel Üzeri Hafif Karartma */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20" />
 
-          {/* Sol Üst: Niş Sıra Hapı */}
-          <div className="pointer-events-none absolute top-3.5 left-3.5 z-10 flex items-center gap-1.5">
-            <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-950/75 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-white shadow-md border border-white/15">
+          {/* Sol Üstte Işıltılı Kategori Hapı (ContentCard Standardı) */}
+          <div className="pointer-events-none absolute top-3 left-3 z-10">
+            <span className="inline-flex items-center gap-1 rounded-xl bg-slate-950/70 backdrop-blur-md px-2.5 py-1 text-[11px] font-bold text-white shadow-md border border-white/15">
               <Sparkles className="h-3.5 w-3.5 text-amber-400 shrink-0" />
-              <span>{index !== undefined ? `NİŞ #${index + 1}` : 'NİŞ FİKİR'}</span>
+              <span>{index !== undefined ? `NİŞ #${index + 1}` : 'İş Fikri'}</span>
             </span>
           </div>
 
-          {/* Sağ Üst: İş Modeli Rozeti */}
-          <div className="pointer-events-none absolute top-3.5 right-3.5 z-10">
-            <span className="inline-flex items-center rounded-xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-slate-900 dark:text-white shadow-md border border-slate-200/80 dark:border-zinc-700">
-              {item.businessModelBadge}
+          {/* Sağ Üst İş Modeli Etiketi */}
+          <div className="pointer-events-none absolute top-3 right-3 z-10 max-w-[54%]">
+            <span className="inline-flex max-w-full items-center overflow-hidden rounded-xl bg-slate-950/70 backdrop-blur-md px-2.5 py-1 text-[10.5px] font-bold text-white shadow-md border border-white/15">
+              <span className="truncate">{item.businessModelBadge}</span>
             </span>
           </div>
         </div>
 
-        {/* 2. Kart Gövdesi (İlan Kartı Hiyerarşisi: Rozetler → Başlık → Açıklama → Metrikler → Alt Bar) */}
-        <div className="flex flex-1 flex-col p-4 sm:p-5">
-          {/* Rozet Satırı */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center rounded-lg bg-amber-50 dark:bg-amber-500/15 border border-amber-200/70 dark:border-amber-500/25 px-2.5 py-0.5 text-xs font-bold text-amber-700 dark:text-amber-300">
-              {item.category}
+        {/* 2. Kart Gövdesi (ContentCard Birebir Hiyerarşisi) */}
+        <div className="flex flex-1 flex-col p-4">
+          {/* Görsel Altı Rozet Satırı */}
+          <div className="flex items-center gap-1.5 flex-wrap">
+            <span className="inline-flex items-center gap-1 rounded-lg bg-amber-500/10 px-2.5 py-0.5 text-[11.5px] font-bold tracking-wide text-amber-700 dark:text-amber-300 max-w-full">
+              <span className="truncate">{item.category}</span>
             </span>
 
-            <span className="inline-flex items-center gap-1 rounded-lg bg-slate-900 dark:bg-zinc-800 px-2.5 py-0.5 text-[11px] font-bold text-white shadow-2xs">
+            <span className="inline-flex items-center gap-1 rounded-lg bg-slate-900 dark:bg-zinc-800 px-2 py-0.5 text-[11px] font-bold text-white shadow-2xs shrink-0">
               <ShieldCheck className="h-3 w-3 text-emerald-400 shrink-0" />
-              <span>Fizibilite Doğrulandı</span>
+              <span>Doğrulanmış</span>
             </span>
-
-            {item.profitMarginBadge && (
-              <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-500/20">
-                <TrendingUp className="h-3 w-3 shrink-0" />
-                <span>{item.profitMarginBadge}</span>
-              </span>
-            )}
           </div>
 
-          {/* Net ve Eksiksiz Başlık */}
-          <h3 className="mt-2.5 font-display text-base sm:text-[17.5px] font-bold leading-snug text-slate-900 dark:text-white transition-colors group-hover:text-amber-600 dark:group-hover:text-amber-400 line-clamp-2">
+          {/* Başlık */}
+          <h3 className="mt-2.5 line-clamp-2 font-display text-[15px] font-bold leading-snug text-slate-900 dark:text-white transition-colors group-hover:text-amber-600 dark:group-hover:text-amber-400">
             {item.title}
           </h3>
 
-          {/* 2 Satır Açıklama */}
-          <p className="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-slate-600 dark:text-zinc-400 line-clamp-2">
+          {/* 2 Satır Kısa Açıklama */}
+          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600 dark:text-zinc-400 font-normal">
             {item.tagline}
           </p>
 
-          {/* 3 Sütunlu Finansal Özet Şeridi */}
-          <div className="mt-3.5 grid grid-cols-3 divide-x divide-slate-200/80 dark:divide-zinc-800 overflow-hidden rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/40">
-            <div className="px-2.5 py-2 text-center">
-              <div className="inline-flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                <Coins className="h-3 w-3 text-amber-500 shrink-0" />
-                <span>Sermaye</span>
-              </div>
-              <div className="mt-0.5 text-sm font-extrabold tabular-nums text-slate-900 dark:text-white">
-                {formatTryCompact(item.financials.minCapital)}
-              </div>
+          {/* Kaynak Bölge / Trend Satırı (ContentCard Şirket Satırı Muadili) */}
+          <div className="mt-2.5 flex items-center gap-1.5 min-w-0">
+            <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300">
+              <Globe2 className="h-3 w-3 text-slate-500" />
             </div>
-
-            <div className="bg-emerald-50/80 dark:bg-emerald-500/10 px-2.5 py-2 text-center">
-              <div className="inline-flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-                <TrendingUp className="h-3 w-3 shrink-0" />
-                <span>Aylık Net Kâr</span>
-              </div>
-              <div className="mt-0.5 text-sm font-extrabold tabular-nums text-emerald-700 dark:text-emerald-300">
-                {formatTryCompact(item.financials.monthlyNetProfit)}/ay
-              </div>
-            </div>
-
-            <div className="px-2.5 py-2 text-center">
-              <div className="inline-flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                <Clock className="h-3 w-3 text-slate-400 shrink-0" />
-                <span>Amortisman</span>
-              </div>
-              <div className="mt-0.5 text-sm font-extrabold tabular-nums text-slate-900 dark:text-white">
-                {item.financials.paybackPeriodMonths} Ay
-              </div>
-            </div>
+            <span className="truncate text-xs font-bold text-slate-800 dark:text-zinc-200">
+              {item.sourceRegion || 'Global Niş Model'}
+            </span>
           </div>
 
-          {/* 3. Alt Metadata ve İlan Kartı Tarzı Siyah İncele Butonu */}
-          <div className="mt-auto pt-3.5 mt-3.5 flex items-center justify-between gap-3 border-t border-slate-100 dark:border-zinc-800/80">
-            <div className="min-w-0 flex-1 flex flex-col gap-1 text-[11.5px] font-medium text-slate-500 dark:text-zinc-400">
-              {item.sourceRegion && (
-                <span className="inline-flex items-center gap-1.5 truncate text-slate-700 dark:text-zinc-300 font-semibold">
-                  <Globe2 className="h-3.5 w-3.5 text-amber-500 shrink-0" />
-                  <span className="truncate">{item.sourceRegion}</span>
-                </span>
-              )}
-              <span className="inline-flex items-center gap-1.5 truncate">
-                <Users2 className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                <span className="truncate">
-                  {spaceLabel} · {item.setupProfile.requiredStaffCount} Kişi
-                </span>
+          {/* 3. Alt Metadata Yığını ve Siyah İncele Butonu (ContentCard Standardı) */}
+          <div className="mt-auto pt-3 mt-3 border-t border-slate-100 dark:border-zinc-800/80 flex items-end justify-between gap-2">
+            {/* Sol: Sermaye, Net Kâr ve Amortisman */}
+            <div className="min-w-0 flex-1 flex flex-col gap-0.5 text-[11px] font-medium text-slate-500 dark:text-zinc-400">
+              <span className="inline-flex items-center gap-1 font-bold text-slate-900 dark:text-zinc-100 truncate tabular-nums">
+                <Coins className="h-3 w-3 text-amber-500 shrink-0" />
+                <span className="truncate">{formatTryCompact(item.financials.minCapital)} Sermaye</span>
+              </span>
+              <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400 truncate tabular-nums">
+                <TrendingUp className="h-3 w-3 text-emerald-500 shrink-0" />
+                <span className="truncate">{formatTryCompact(item.financials.monthlyNetProfit)}/ay Kâr</span>
+              </span>
+              <span className="inline-flex items-center gap-1 truncate tabular-nums">
+                <Clock className="h-3 w-3 text-slate-400 shrink-0" />
+                <span className="truncate">{item.financials.paybackPeriodMonths} Ay Amortisman</span>
               </span>
             </div>
 
-            <span className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] group-hover:bg-amber-500 dark:bg-amber-500 dark:group-hover:bg-amber-400 px-4 py-2 text-xs font-bold text-white group-hover:text-slate-950 dark:text-slate-950 shadow-xs transition-all duration-200 group-hover:scale-[1.03]">
+            {/* Sağ: Şık Siyah İncele Butonu */}
+            <span className="shrink-0 inline-flex items-center gap-1 rounded-xl bg-[#0F172A] group-hover:bg-amber-500 dark:bg-amber-500 dark:group-hover:bg-amber-400 px-3 py-1.5 text-xs font-bold text-white group-hover:text-slate-950 dark:text-slate-950 shadow-xs transition-all group-hover:scale-105">
               <span>İncele</span>
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
