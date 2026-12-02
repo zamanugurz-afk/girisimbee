@@ -60,9 +60,6 @@ export function GirisimbeeLogo({ className, variant = 'full', size = 'md' }: Log
         if (pathname === '/') {
           event.preventDefault();
           window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else {
-          event.preventDefault();
-          window.location.href = '/';
         }
       }}
     >

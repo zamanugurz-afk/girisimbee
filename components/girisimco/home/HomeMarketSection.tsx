@@ -227,7 +227,7 @@ export function HomeMarketSection({ fold = false }: { fold?: boolean }) {
                         src={activeItem.imageUrl}
                         alt={activeItem.title}
                         fill
-                        priority
+                        loading="lazy"
                         className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                         sizes="(max-width: 1024px) 100vw, 800px"
                         unoptimized
