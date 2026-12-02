@@ -253,8 +253,8 @@ export function ExploreSuperVitrin({
         </div>
       </div>
 
-      {/* 4'LÜ (2×2) SÜPER İLANLAR EDİTORYAL IZGARASI */}
-      <div key={pageIndex} className="relative z-10 gc-trend-page-enter grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-7">
+      {/* 4'LÜ YAN YANA SÜPER İLANLAR EDİTORYAL IZGARASI */}
+      <div key={pageIndex} className="relative z-10 gc-trend-page-enter grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {visibleItems.map((item) => (
           <ContentCard key={item.id} item={item} superHighlight />
         ))}

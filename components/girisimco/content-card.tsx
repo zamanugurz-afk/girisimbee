@@ -99,7 +99,7 @@ export function ContentCard({ item, accent, compact, superHighlight = false }: C
   return card;
 }
 
-/** Girişimbee yatay 2'li editoryal ilan kartı (Trend İş Fikirleri ile birebir bütünleşik tasarım). */
+/** Girişimbee 4'lü yan yana editoryal ilan kartı: üstte paspartulu saf görsel, ortada ayrım çizgisi, altta sade tipografi ve hover'da yanıp sönen kehribar İncele şeridi. */
 function TextListingCardLayout({
   item,
   listingLink,
@@ -130,8 +130,7 @@ function TextListingCardLayout({
   return (
     <article
       className={cn(
-        'group flex h-full flex-col sm:flex-row overflow-hidden rounded-2xl',
-        compact ? 'sm:h-[252px]' : 'sm:h-[304px]',
+        'group flex h-full flex-col overflow-hidden rounded-2xl',
         'bg-white dark:bg-zinc-900 transition-all duration-300 ease-out',
         superHighlight
           ? 'border-2 border-amber-400/80 dark:border-amber-500/70 ring-1 ring-amber-500/15 shadow-[0_4px_20px_rgba(245,158,11,0.14),0_14px_30px_-10px_rgba(15,23,42,0.08)] hover:border-amber-500 hover:-translate-y-1 hover:shadow-[0_8px_28px_rgba(245,158,11,0.26),0_18px_36px_-10px_rgba(15,23,42,0.14)]'
@@ -139,22 +138,22 @@ function TextListingCardLayout({
         listingLink && 'cursor-pointer',
       )}
     >
-      {/* 1. SOL SAF GÖRSEL ALANI (Temiz Çerçeveli) */}
-      <div className="sm:w-[45%] sm:h-full shrink-0 p-3.5 sm:p-4 bg-white dark:bg-zinc-900">
-        <div className="relative aspect-[16/10] sm:aspect-auto h-full w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-zinc-800 ring-1 ring-slate-900/[0.04] dark:ring-white/[0.06]">
+      {/* 1. ÜST SAF GÖRSEL ALANI (Temiz Paspartu Çerçeveli) */}
+      <div className="p-3 bg-white dark:bg-zinc-900">
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-zinc-800 ring-1 ring-slate-900/[0.04] dark:ring-white/[0.06]">
           <Image
             src={displayImage}
             alt={item.title}
             fill
             loading="lazy"
             className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.045]"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 45vw, 320px"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
             unoptimized
           />
 
           {/* Sağ Üst Sade Favori Butonu */}
           {item.listingId && (
-            <div className="absolute top-2.5 right-2.5 z-10">
+            <div className="absolute top-2 right-2 z-10">
               <div className="rounded-xl bg-black/35 backdrop-blur-md p-0.5 border border-white/15 hover:bg-black/55 transition-colors">
                 <FavoriteButton listingId={item.listingId as ListingId} title={item.title} />
               </div>
@@ -165,15 +164,15 @@ function TextListingCardLayout({
 
       {/* GİRİŞİMBEE AYRIM ÇİZGİSİ (Görsel ile Metin Arasında) */}
       <div
-        className="h-px mx-4 sm:mx-0 sm:h-auto sm:w-px sm:my-5 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0"
+        className="h-px mx-3.5 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0"
         aria-hidden="true"
       />
 
-      {/* 2. SAĞ EDİTORYAL İÇERİK VE AKSİYON BLOĞU */}
+      {/* 2. ALT EDİTORYAL İÇERİK VE AKSİYON BLOĞU */}
       <div
         className={cn(
-          'flex flex-1 min-w-0 flex-col justify-between bg-gradient-to-br from-amber-50/30 via-white to-white dark:from-amber-500/[0.04] dark:via-zinc-900 dark:to-zinc-900',
-          compact ? 'p-4 sm:p-5' : 'p-5 sm:p-6',
+          'flex flex-1 min-w-0 flex-col justify-between bg-gradient-to-b from-amber-50/25 via-white to-white dark:from-amber-500/[0.04] dark:via-zinc-900 dark:to-zinc-900',
+          compact ? 'p-3.5' : 'p-4',
         )}
       >
         <div className="min-w-0">
@@ -185,7 +184,7 @@ function TextListingCardLayout({
                 <span>Süper</span>
               </span>
             )}
-            <span className="block text-[11.5px] font-semibold tracking-[0.04em] text-amber-700/90 dark:text-amber-400/90 truncate">
+            <span className="block text-[10.5px] font-semibold tracking-[0.04em] text-amber-700/90 dark:text-amber-400/90 truncate">
               {kickerText}
             </span>
           </div>
@@ -193,8 +192,8 @@ function TextListingCardLayout({
           {/* İlan Başlığı */}
           <h3
             className={cn(
-              'mt-1.5 font-display font-semibold tracking-[-0.02em] leading-[1.28] text-[#0F172A] dark:text-zinc-100 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors line-clamp-2 [text-wrap:balance]',
-              compact ? 'text-[16px]' : 'text-[19px]',
+              'mt-1.5 font-display font-semibold tracking-[-0.015em] leading-[1.32] text-[#0F172A] dark:text-zinc-100 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors line-clamp-2 min-h-[2.64em] [text-wrap:balance]',
+              compact ? 'text-[14px]' : 'text-[15.5px]',
             )}
           >
             {item.title}
@@ -204,8 +203,8 @@ function TextListingCardLayout({
           {description ? (
             <p
               className={cn(
-                'mt-2.5 leading-[1.6] text-slate-600 dark:text-zinc-400',
-                compact ? 'text-[13px] line-clamp-2' : item.companyName ? 'text-[14px] line-clamp-2' : 'text-[14px] line-clamp-3',
+                'mt-1.5 leading-[1.55] text-slate-600 dark:text-zinc-400 line-clamp-2',
+                compact ? 'text-[12px]' : 'text-[12.5px]',
               )}
             >
               {description}
@@ -214,8 +213,8 @@ function TextListingCardLayout({
 
           {/* Gerçek Şirket Adı (Varsa — "Doğrulanmış Üye" yer tutucusu asla gösterilmez) */}
           {item.companyName ? (
-            <div className="mt-2 flex items-center gap-1.5 min-w-0 text-[12px] font-medium text-slate-500 dark:text-zinc-400">
-              <Building2 className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+            <div className="mt-2 flex items-center gap-1.5 min-w-0 text-[11.5px] font-medium text-slate-500 dark:text-zinc-400">
+              <Building2 className="h-3 w-3 shrink-0 text-slate-400" />
               <span className="truncate">{item.companyName}</span>
             </div>
           ) : null}
@@ -224,14 +223,14 @@ function TextListingCardLayout({
         {/* 3. ALT KEHRİBAR İNCELE ÇUBUĞU (Hover'da Yanıp Söner) */}
         <div
           className={cn(
-            'gc-incele-hover-pulse mt-4 w-full rounded-xl bg-amber-50/95 group-hover:bg-amber-500 dark:bg-amber-500/15 dark:group-hover:bg-amber-500 border border-amber-200/80 group-hover:border-amber-500 dark:border-amber-500/25 px-4 flex items-center justify-center transition-colors duration-200',
-            compact ? 'py-2.5' : 'py-3',
+            'gc-incele-hover-pulse mt-3.5 w-full rounded-xl bg-amber-50/95 group-hover:bg-amber-500 dark:bg-amber-500/15 dark:group-hover:bg-amber-500 border border-amber-200/80 group-hover:border-amber-500 dark:border-amber-500/25 px-4 flex items-center justify-center transition-colors duration-200',
+            compact ? 'py-2' : 'py-2.5',
           )}
         >
           <span
             className={cn(
               'font-display font-semibold tracking-[0.02em] text-amber-950 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-colors duration-200',
-              compact ? 'text-[13px]' : 'text-[13.5px]',
+              compact ? 'text-[12.5px]' : 'text-[13px]',
             )}
           >
             İncele
