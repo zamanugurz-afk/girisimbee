@@ -1,46 +1,83 @@
 import { describe, it, expect } from 'vitest';
+import {
+  HEADER_DISCOVER_GROUPS,
+  HEADER_IDEAS_ITEMS,
+  HEADER_RADAR_GROUPS,
+} from '@/components/girisimco/header.config';
 
 describe('Header Dropdown Menu Navigation Integrity Suite', () => {
-  const marketplaceLinks = [
-    { title: 'Girişim Ortaklığı', href: '/girisim-ortaklik' },
-    { title: 'Devren İşletmeler', href: '/isletme-devri' },
-    { title: 'Franchise ve Bayilik', href: '/franchise/buy' },
-    { title: 'İş ve Kariyer İlanları', href: '/is' },
-    { title: 'Ustalar ve Hizmetler', href: '/kategori/hizmetler' },
-    { title: 'Aday ve Yetenek Havuzu', href: '/is-ariyorum' },
-  ];
+  it('validates İlanları Keşfet has 3 balanced columns of active categories with no retired routes', () => {
+    expect(HEADER_DISCOVER_GROUPS).toHaveLength(3);
+    const items = HEADER_DISCOVER_GROUPS.flatMap((g) => g.items);
+    const urls = items.map((i) => i.href);
+    expect(new Set(urls).size).toBe(urls.length);
 
-  const ideasLinks = [
-    { title: 'Trend ve Yeni Fikirler', href: '/trend-fikirler' },
-    { title: 'İş Kurma Bütçe Robotu', href: '/is-kurma-asistani' },
-    { title: 'Hibe ve Teşvik Destekleri', href: '/is-kurma-asistani#grants-section' },
-  ];
+    HEADER_DISCOVER_GROUPS.forEach((group) => {
+      expect(group.items).toHaveLength(3);
+    });
 
-  const radarLinks = [
-    { title: 'Lokasyon Radarı', href: '/radar' },
-    { title: 'İş Kurma Asistanı', href: '/is-kurma-asistani' },
-    { title: 'Resmi Başvuru Süreci', href: '/is-kurma-asistani#legal-section' },
-    { title: 'Hibe ve Teşvik Radarı', href: '/is-kurma-asistani#grants-section' },
-  ];
+    urls.forEach((url) => {
+      expect(url.startsWith('/')).toBe(true);
+      expect(url).not.toContain('jobFlow=');
+      expect(url).not.toContain('/kategori/yatirim-ara');
+      expect(url).not.toContain('/kategori/dijital-ai');
+      expect(url).not.toContain('/fikrim-var');
+    });
 
-  it('validates marketplace dropdown links are distinct and valid', () => {
-    const urls = marketplaceLinks.map(l => l.href);
-    const uniqueUrls = new Set(urls);
-    expect(uniqueUrls.size).toBe(urls.length);
-    urls.forEach(url => expect(url.startsWith('/')).toBe(true));
+    expect(urls).toEqual(
+      expect.arrayContaining([
+        '/is',
+        '/is?flow=hire',
+        '/is?flow=seek',
+        '/girisim-ortaklik',
+        '/partners',
+        '/isletme-devri',
+        '/franchise/buy',
+        '/kategori/hizmetler',
+        '/market',
+      ]),
+    );
   });
 
-  it('validates ideas dropdown links are distinct and valid', () => {
-    const urls = ideasLinks.map(l => l.href);
-    const uniqueUrls = new Set(urls);
-    expect(uniqueUrls.size).toBe(urls.length);
-    urls.forEach(url => expect(url.startsWith('/')).toBe(true));
+  it('validates İş Fikirleri dropdown links are distinct, valid, and exclude decoupled fikrim-var', () => {
+    expect(HEADER_IDEAS_ITEMS).toHaveLength(4);
+    const urls = HEADER_IDEAS_ITEMS.map((i) => i.href);
+    expect(new Set(urls).size).toBe(urls.length);
+    urls.forEach((url) => {
+      expect(url.startsWith('/')).toBe(true);
+      expect(url).not.toContain('/fikrim-var');
+      expect(url).not.toContain('#grants-section');
+    });
+    expect(urls).toEqual(
+      expect.arrayContaining([
+        '/trend-fikirler',
+        '/market',
+        '/is-kurma-asistani',
+        '/reklam',
+      ]),
+    );
   });
 
-  it('validates radar dropdown links are distinct and point to the 4 core cockpits', () => {
-    const urls = radarLinks.map(l => l.href);
-    const uniqueUrls = new Set(urls);
-    expect(uniqueUrls.size).toBe(urls.length);
-    urls.forEach(url => expect(url.startsWith('/')).toBe(true));
+  it('validates Girişim İş Radarı dropdown covers all 7 cockpit tools with canonical routes', () => {
+    expect(HEADER_RADAR_GROUPS).toHaveLength(2);
+    const items = HEADER_RADAR_GROUPS.flatMap((g) => g.items);
+    expect(items).toHaveLength(7);
+
+    const urls = items.map((i) => i.href);
+    expect(new Set(urls).size).toBe(urls.length);
+    urls.forEach((url) => {
+      expect(url.startsWith('/')).toBe(true);
+      expect(url).not.toContain('/is-kurma-asistani#');
+    });
+
+    expect(urls).toEqual([
+      '/radar',
+      '/is-kurma-asistani',
+      '/resmi-basvuru',
+      '/hibe-tesvik',
+      '/referans',
+      '/mesleki-ucretler',
+      '/#teklif-al-section',
+    ]);
   });
 });
