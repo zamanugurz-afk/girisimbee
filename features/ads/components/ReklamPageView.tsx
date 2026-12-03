@@ -185,7 +185,7 @@ export function ReklamPageView() {
 
   return (
     <div className="gc-header-offset min-h-[100svh] flex flex-col justify-center min-w-0 overflow-x-clip bg-slate-100/45 dark:bg-background">
-      <div className="mx-auto w-full max-w-[1160px] px-4 py-5 sm:px-5 lg:px-6">
+      <div className="mx-auto w-full max-w-[1040px] px-4 py-5 sm:px-5 lg:px-6">
         {doneId ? (
           <div className={cn(PORCELAIN_CARD_CLASS, 'mx-auto max-w-md')}>
             <div className="px-6 pt-7 pb-5 text-center bg-gradient-to-b from-amber-50/40 via-white to-white dark:from-amber-500/[0.06] dark:via-zinc-900 dark:to-zinc-900">
@@ -231,9 +231,10 @@ export function ReklamPageView() {
             </div>
           </div>
         ) : (
-          <div className="flex flex-col lg:flex-row lg:items-start gap-4">
-            {/* SOL KOMPAKT PORSELEN KART */}
-            <aside className="w-full lg:w-[232px] shrink-0 font-display lg:sticky lg:top-[calc(var(--gc-header-height)+12px)]">
+          <div className="flex flex-col lg:flex-row lg:items-start gap-4 xl:gap-5">
+            {/* SOL SÜTUN: KONTROL KARTI + YATAY AYRIM ÇİZGİSİ + CANLI ÖNİZLEME / SÜREÇ KARTI */}
+            <aside className="w-full lg:w-[258px] shrink-0 font-display flex flex-col gap-3">
+              {/* 1. ÜST KONTROL KARTI */}
               <div className={cn(PORCELAIN_CARD_CLASS, 'flex flex-col')}>
                 <div className="px-3.5 pt-3 pb-2.5 bg-gradient-to-b from-amber-50/40 via-white to-white dark:from-amber-500/[0.06] dark:via-zinc-900 dark:to-zinc-900">
                   <Link
@@ -308,413 +309,401 @@ export function ReklamPageView() {
                   </Link>
                 </div>
               </div>
+
+              {/* SOL SÜTUN İÇİ GİRİŞİMBEE YATAY AYRIM ÇİZGİSİ */}
+              <div className="h-px mx-2 bg-slate-200/90 dark:bg-zinc-800 shrink-0" aria-hidden="true" />
+
+              {/* 2. ALT KART: CANLI MARKET KART ÖNİZLEMESİ VEYA İŞ BİRLİĞİ SÜRECİ */}
+              {tab === 'market_ad' ? (
+                <article className={cn(PORCELAIN_CARD_CLASS, 'flex flex-col')}>
+                  <div className="p-2 bg-white dark:bg-zinc-900">
+                    <div className="relative h-[120px] w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-zinc-800 ring-1 ring-slate-900/[0.04] dark:ring-white/[0.06]">
+                      {market.imageUrl ? (
+                        <Image
+                          src={market.imageUrl}
+                          alt="Canlı kart önizlemesi"
+                          fill
+                          className="object-cover object-center"
+                          sizes="258px"
+                          unoptimized
+                        />
+                      ) : (
+                        <div className="flex h-full w-full flex-col items-center justify-center gap-1 text-slate-400">
+                          <Store className="h-5 w-5 opacity-35" />
+                          <span className="font-display text-[10px] font-medium">
+                            Canlı Kart Önizlemesi
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="h-px mx-2.5 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0" aria-hidden="true" />
+
+                  <div className="flex flex-1 flex-col justify-between px-3 pt-2.5 pb-3 bg-gradient-to-b from-amber-50/25 via-white to-white dark:from-amber-500/[0.04] dark:via-zinc-900 dark:to-zinc-900">
+                    <div className="min-w-0">
+                      <span className="block font-display text-[9.5px] font-semibold tracking-[0.04em] text-amber-700/90 dark:text-amber-400/90 truncate">
+                        {market.company.trim() || 'Girişimbee Market · Seçili Fırsat'}
+                      </span>
+                      <h3 className="mt-1 font-display text-[13px] font-semibold tracking-[-0.015em] leading-[1.26] text-[#0F172A] dark:text-zinc-100 line-clamp-2 min-h-[2.52em]">
+                        {market.title.trim() || 'Fırsat Başlığınız Burada Görünür'}
+                      </h3>
+                      <p className="mt-1 text-[11px] leading-[1.42] text-slate-600 dark:text-zinc-400 line-clamp-2 min-h-[2.84em]">
+                        {market.description.trim()
+                          || 'Kart açıklaması burada yer alır. Sunduğunuz avantajı kısaca özetleyin.'}
+                      </p>
+                    </div>
+
+                    <div className="mt-2.5 w-full rounded-xl bg-amber-50/95 border border-amber-200/80 dark:bg-amber-500/15 dark:border-amber-500/25 py-1.5 px-3 flex items-center justify-center">
+                      <span className="font-display text-[11.5px] font-semibold tracking-[0.02em] text-amber-950 dark:text-amber-300">
+                        {market.ctaLabel.trim() || 'Fırsatı İncele'}
+                      </span>
+                    </div>
+                  </div>
+                </article>
+              ) : (
+                <div className={cn(PORCELAIN_CARD_CLASS, 'flex flex-col')}>
+                  <div className="px-3.5 pt-3 pb-2.5 bg-gradient-to-b from-amber-50/35 via-white to-white dark:from-amber-500/[0.05] dark:via-zinc-900 dark:to-zinc-900">
+                    <h3 className="font-display text-[13px] font-semibold text-[#0F172A] dark:text-zinc-100">
+                      İş Birliği Süreci
+                    </h3>
+                    <p className="mt-0.5 text-[10.5px] leading-relaxed text-slate-500 dark:text-zinc-400">
+                      Kapsam incelendikten sonra özel görünürlük planı birlikte netleştirilir.
+                    </p>
+                  </div>
+
+                  <div className="h-px mx-3 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
+
+                  <div className="p-3.5 space-y-2 text-[11px] text-slate-600 dark:text-zinc-400">
+                    {[
+                      'Talep ve kapsam bilgileri ekibimize ulaşır.',
+                      '24 saat içinde özel teklif paylaşılır.',
+                      'Onay sonrası vitrinde canlıya alınır.',
+                    ].map((step, i) => (
+                      <div key={step} className="flex items-start gap-2">
+                        <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-500/15 font-display text-[10px] font-bold text-amber-800 dark:text-amber-300">
+                          {i + 1}
+                        </span>
+                        <span className="leading-snug">{step}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="h-px mx-3 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
+
+                  <div className="px-3.5 py-2.5 flex items-center gap-2 text-[11px] text-slate-700 dark:text-zinc-300">
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                    <a
+                      href={`mailto:${CONTACT_EMAILS.ads}`}
+                      className="font-display font-semibold hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
+                    >
+                      {CONTACT_EMAILS.ads}
+                    </a>
+                  </div>
+                </div>
+              )}
             </aside>
 
-            {/* DİKEY GİRİŞİMBEE AYRIM ÇİZGİSİ */}
+            {/* SOL SÜTUN İLE FORM ARASI DİKEY GİRİŞİMBEE AYRIM ÇİZGİSİ */}
             <div
               className="hidden lg:block w-px self-stretch my-2 bg-slate-200/90 dark:bg-zinc-800 shrink-0"
               aria-hidden="true"
             />
 
-            {/* SAĞ KOMPAKT FORM VE AYNI HİZADA CANLI KART */}
+            {/* SAĞ KOMPAKT PORSELEN FORM ALANI */}
             <div className="min-w-0 flex-1">
               {tab === 'market_ad' ? (
-                <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_272px] gap-4 items-start">
-                  {/* ORTA KOMPAKT FORM KARTI */}
-                  <form
-                    onSubmit={(e) => void submitMarket(e)}
-                    className={cn(PORCELAIN_CARD_CLASS, 'flex flex-col')}
-                  >
-                    <div className="px-5 py-3.5 bg-gradient-to-b from-amber-50/35 via-white to-white dark:from-amber-500/[0.05] dark:via-zinc-900 dark:to-zinc-900">
-                      <div className="flex items-center justify-between gap-2">
-                        <h2 className="font-display text-[15.5px] font-semibold tracking-[-0.015em] text-[#0F172A] dark:text-zinc-100">
-                          Sponsorlu Fırsat / Reklam İlanı
-                        </h2>
-                        <span className="inline-flex shrink-0 items-center rounded-lg border border-amber-300/80 bg-amber-50/90 dark:border-amber-500/30 dark:bg-amber-500/15 px-2.5 py-0.5 font-display text-[11px] font-semibold text-amber-950 dark:text-amber-300">
-                          {MARKET_AD_PRICE_LABEL} · Anında Canlı
+                <form
+                  onSubmit={(e) => void submitMarket(e)}
+                  className={cn(PORCELAIN_CARD_CLASS, 'flex flex-col')}
+                >
+                  <div className="px-5 py-3.5 bg-gradient-to-b from-amber-50/35 via-white to-white dark:from-amber-500/[0.05] dark:via-zinc-900 dark:to-zinc-900">
+                    <div className="flex items-center justify-between gap-2">
+                      <h2 className="font-display text-[15.5px] font-semibold tracking-[-0.015em] text-[#0F172A] dark:text-zinc-100">
+                        Sponsorlu Fırsat / Reklam İlanı
+                      </h2>
+                      <span className="inline-flex shrink-0 items-center rounded-lg border border-amber-300/80 bg-amber-50/90 dark:border-amber-500/30 dark:bg-amber-500/15 px-2.5 py-0.5 font-display text-[11px] font-semibold text-amber-950 dark:text-amber-300">
+                        {MARKET_AD_PRICE_LABEL} · Anında Canlı
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-[11.5px] text-slate-500 dark:text-zinc-400">
+                      Kart bilgilerinizi doldurun, soldaki önizlemeden kontrol edin ve hemen yayınlayın.
+                    </p>
+
+                    {!user && !authLoading ? (
+                      <div className="mt-2.5 flex items-center gap-1.5 rounded-lg border border-amber-300/70 bg-amber-50/75 dark:border-amber-500/30 dark:bg-amber-500/10 px-3 py-1.5 text-[11.5px] font-medium text-amber-950 dark:text-amber-200">
+                        <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                        <span>
+                          Ödeme ve yayın için{' '}
+                          <Link href={loginUrl(ADS_ROUTES.public)} className="font-semibold underline underline-offset-2 hover:text-amber-700">
+                            giriş yapın
+                          </Link>
+                          {' '}veya{' '}
+                          <Link href={AUTH_ROUTES.register} className="font-semibold underline underline-offset-2 hover:text-amber-700">
+                            ücretsiz kayıt olun
+                          </Link>
+                          .
                         </span>
                       </div>
-                      <p className="mt-0.5 text-[11.5px] text-slate-500 dark:text-zinc-400">
-                        Kart bilgilerinizi doldurun, sağda anlık önizleyin ve hemen yayınlayın.
-                      </p>
+                    ) : null}
+                  </div>
 
-                      {!user && !authLoading ? (
-                        <div className="mt-2.5 flex items-center gap-1.5 rounded-lg border border-amber-300/70 bg-amber-50/75 dark:border-amber-500/30 dark:bg-amber-500/10 px-3 py-1.5 text-[11.5px] font-medium text-amber-950 dark:text-amber-200">
-                          <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
-                          <span>
-                            Ödeme ve yayın için{' '}
-                            <Link href={loginUrl(ADS_ROUTES.public)} className="font-semibold underline underline-offset-2 hover:text-amber-700">
-                              giriş yapın
-                            </Link>
-                            {' '}veya{' '}
-                            <Link href={AUTH_ROUTES.register} className="font-semibold underline underline-offset-2 hover:text-amber-700">
-                              ücretsiz kayıt olun
-                            </Link>
-                            .
-                          </span>
-                        </div>
-                      ) : null}
-                    </div>
+                  <div className="h-px mx-5 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
 
-                    <div className="h-px mx-5 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
+                  <div className="px-5 py-4 space-y-3">
+                    <ContactFields
+                      values={market}
+                      onChange={(patch) => setMarket((s) => ({ ...s, ...patch }))}
+                    />
 
-                    <div className="px-5 py-4 space-y-3">
-                      <ContactFields
-                        values={market}
-                        onChange={(patch) => setMarket((s) => ({ ...s, ...patch }))}
-                      />
+                    <div className="h-px bg-slate-200/70 dark:bg-zinc-800" aria-hidden="true" />
 
-                      <div className="h-px bg-slate-200/70 dark:bg-zinc-800" aria-hidden="true" />
-
-                      <div className="grid gap-2.5 sm:grid-cols-[minmax(0,1fr)_150px]">
-                        <Field label="Reklam başlığı *" htmlFor="ad-title">
-                          <Input
-                            id="ad-title"
-                            required
-                            maxLength={120}
-                            value={market.title}
-                            onChange={(e) => setMarket((s) => ({ ...s, title: e.target.value }))}
-                            placeholder="Örn. KOBİ’ler İçin Bulut Ön Muhasebe Paketi"
-                            className={INPUT_CLASS}
-                          />
-                        </Field>
-                        <Field label="Buton metni" htmlFor="ad-cta">
-                          <Input
-                            id="ad-cta"
-                            maxLength={40}
-                            value={market.ctaLabel}
-                            onChange={(e) => setMarket((s) => ({ ...s, ctaLabel: e.target.value }))}
-                            placeholder="Fırsatı İncele"
-                            className={INPUT_CLASS}
-                          />
-                        </Field>
-                      </div>
-
-                      <Field label="Kısa açıklama" htmlFor="ad-desc">
-                        <Textarea
-                          id="ad-desc"
-                          rows={2}
-                          maxLength={500}
-                          value={market.description}
-                          onChange={(e) => setMarket((s) => ({ ...s, description: e.target.value }))}
-                          placeholder="Kart üzerinde görünecek 1–2 cümlelik özet..."
-                          className={TEXTAREA_CLASS}
+                    <div className="grid gap-2.5 sm:grid-cols-[minmax(0,1fr)_160px]">
+                      <Field label="Reklam başlığı *" htmlFor="ad-title">
+                        <Input
+                          id="ad-title"
+                          required
+                          maxLength={120}
+                          value={market.title}
+                          onChange={(e) => setMarket((s) => ({ ...s, title: e.target.value }))}
+                          placeholder="Örn. KOBİ’ler İçin Bulut Ön Muhasebe Paketi"
+                          className={INPUT_CLASS}
                         />
                       </Field>
+                      <Field label="Buton metni" htmlFor="ad-cta">
+                        <Input
+                          id="ad-cta"
+                          maxLength={40}
+                          value={market.ctaLabel}
+                          onChange={(e) => setMarket((s) => ({ ...s, ctaLabel: e.target.value }))}
+                          placeholder="Fırsatı İncele"
+                          className={INPUT_CLASS}
+                        />
+                      </Field>
+                    </div>
 
-                      <div className="grid gap-2.5 sm:grid-cols-2 items-start">
-                        <div className="space-y-1">
-                          <Label
-                            htmlFor="ad-image-file"
-                            className="block font-display text-[10.5px] font-semibold tracking-[0.01em] text-slate-500 dark:text-zinc-400"
-                          >
-                            Reklam görseli
-                          </Label>
-                          <input
-                            ref={imageInputRef}
-                            id="ad-image-file"
-                            type="file"
-                            accept="image/jpeg,image/png,image/webp,image/gif"
-                            className="sr-only"
-                            disabled={uploadingImage || submitting}
-                            onChange={(e) => void handleImageSelect(e.target.files)}
-                          />
-                          {market.imageUrl ? (
-                            <div className="relative flex h-[54px] items-center gap-2.5 overflow-hidden rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-slate-50/70 px-2">
-                              <div className="relative h-10 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-200">
-                                <Image
-                                  src={market.imageUrl}
-                                  alt="Reklam görseli önizleme"
-                                  fill
-                                  className="object-cover"
-                                  sizes="64px"
-                                  unoptimized
-                                />
-                              </div>
-                              <div className="min-w-0 flex-1">
-                                <span className="block truncate font-display text-[11.5px] font-semibold text-[#0F172A] dark:text-zinc-100">
-                                  Görsel yüklendi
-                                </span>
-                                <button
-                                  type="button"
-                                  disabled={uploadingImage}
-                                  onClick={() => imageInputRef.current?.click()}
-                                  className="font-display text-[10.5px] font-medium text-amber-700 hover:underline cursor-pointer"
-                                >
-                                  Değiştir
-                                </button>
-                              </div>
+                    <Field label="Kısa açıklama" htmlFor="ad-desc">
+                      <Textarea
+                        id="ad-desc"
+                        rows={2}
+                        maxLength={500}
+                        value={market.description}
+                        onChange={(e) => setMarket((s) => ({ ...s, description: e.target.value }))}
+                        placeholder="Kart üzerinde görünecek 1–2 cümlelik özet..."
+                        className={TEXTAREA_CLASS}
+                      />
+                    </Field>
+
+                    <div className="grid gap-2.5 sm:grid-cols-2 items-start">
+                      <div className="space-y-1">
+                        <Label
+                          htmlFor="ad-image-file"
+                          className="block font-display text-[10.5px] font-semibold tracking-[0.01em] text-slate-500 dark:text-zinc-400"
+                        >
+                          Reklam görseli
+                        </Label>
+                        <input
+                          ref={imageInputRef}
+                          id="ad-image-file"
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp,image/gif"
+                          className="sr-only"
+                          disabled={uploadingImage || submitting}
+                          onChange={(e) => void handleImageSelect(e.target.files)}
+                        />
+                        {market.imageUrl ? (
+                          <div className="relative flex h-[54px] items-center gap-2.5 overflow-hidden rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-slate-50/70 px-2">
+                            <div className="relative h-10 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-200">
+                              <Image
+                                src={market.imageUrl}
+                                alt="Reklam görseli önizleme"
+                                fill
+                                className="object-cover"
+                                sizes="64px"
+                                unoptimized
+                              />
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <span className="block truncate font-display text-[11.5px] font-semibold text-[#0F172A] dark:text-zinc-100">
+                                Görsel yüklendi
+                              </span>
                               <button
                                 type="button"
                                 disabled={uploadingImage}
-                                onClick={() => setMarket((s) => ({ ...s, imageUrl: '' }))}
-                                aria-label="Görseli kaldır"
-                                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-200/70 hover:text-slate-700 cursor-pointer"
+                                onClick={() => imageInputRef.current?.click()}
+                                className="font-display text-[10.5px] font-medium text-amber-700 hover:underline cursor-pointer"
                               >
-                                <X className="h-3.5 w-3.5" />
+                                Değiştir
                               </button>
                             </div>
-                          ) : (
                             <button
                               type="button"
-                              disabled={uploadingImage || submitting}
-                              onClick={() => {
-                                if (!user) {
-                                  toast.error('Görsel yüklemek için giriş yapmalısınız');
-                                  window.location.assign(loginUrl(ADS_ROUTES.public));
-                                  return;
-                                }
-                                imageInputRef.current?.click();
-                              }}
-                              onDragOver={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                              }}
-                              onDrop={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                void handleImageSelect(e.dataTransfer.files);
-                              }}
-                              className={cn(
-                                'flex h-[54px] w-full items-center gap-2.5 rounded-xl border border-dashed border-slate-300/90 dark:border-zinc-700',
-                                'bg-slate-50/70 dark:bg-zinc-950/60 px-3 text-left transition-colors cursor-pointer',
-                                'hover:border-amber-400 hover:bg-amber-50/40 dark:hover:bg-amber-500/10',
-                                'disabled:pointer-events-none disabled:opacity-60',
-                              )}
+                              disabled={uploadingImage}
+                              onClick={() => setMarket((s) => ({ ...s, imageUrl: '' }))}
+                              aria-label="Görseli kaldır"
+                              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-200/70 hover:text-slate-700 cursor-pointer"
                             >
-                              {uploadingImage ? (
-                                <Loader2 className="h-4 w-4 shrink-0 animate-spin text-amber-600" aria-hidden />
-                              ) : (
-                                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-400">
-                                  <ImagePlus className="h-4 w-4" aria-hidden />
-                                </span>
-                              )}
-                              <span className="min-w-0">
-                                <span className="block font-display text-[11.5px] font-semibold text-[#0F172A] dark:text-zinc-100 leading-tight">
-                                  {uploadingImage ? 'Yükleniyor…' : 'Görsel seç veya sürükle'}
-                                </span>
-                                <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5">
-                                  PNG, JPG, WebP · 16:10 · maks. 5 MB
-                                </span>
-                              </span>
+                              <X className="h-3.5 w-3.5" />
                             </button>
-                          )}
-                        </div>
-
-                        <Field label="Hedef bağlantı (URL)" htmlFor="ad-link">
-                          <Input
-                            id="ad-link"
-                            value={market.linkUrl}
-                            onChange={(e) => setMarket((s) => ({ ...s, linkUrl: e.target.value }))}
-                            placeholder="https://... (isteğe bağlı)"
-                            className={INPUT_CLASS}
-                          />
-                          <p className="mt-1 text-[10px] text-slate-500 dark:text-zinc-400 leading-snug">
-                            Boş bırakılırsa Market detay sayfası açılır.
-                          </p>
-                        </Field>
-                      </div>
-                    </div>
-
-                    <div className="h-px mx-5 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
-
-                    <div className="px-5 py-3 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between bg-slate-50/40 dark:bg-zinc-950/30">
-                      <p className="text-[11.5px] text-slate-500 dark:text-zinc-400">
-                        Güvenli ödeme sonrası <strong className="font-semibold text-[#0F172A] dark:text-zinc-200">Market</strong> vitrininde anında yayında.
-                      </p>
-                      <button
-                        type="submit"
-                        disabled={submitting || authLoading || uploadingImage}
-                        className="gc-incele-hover-pulse inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 border border-amber-500 px-4 py-2 font-display text-[12px] font-semibold text-slate-950 shadow-sm transition-colors cursor-pointer"
-                      >
-                        <span>{submitting ? 'Hazırlanıyor…' : `Öde ve Yayınla · ${MARKET_AD_PRICE_LABEL}`}</span>
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-                      </button>
-                    </div>
-                  </form>
-
-                  {/* SAĞ AYNI ÜST HİZADA CANLI KART ÖNİZLEMESİ */}
-                  <article
-                    className={cn(
-                      PORCELAIN_CARD_CLASS,
-                      'hidden xl:flex flex-col sticky top-[calc(var(--gc-header-height)+12px)]',
-                    )}
-                  >
-                    <div className="p-2 bg-white dark:bg-zinc-900">
-                      <div className="relative h-[132px] w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-zinc-800 ring-1 ring-slate-900/[0.04] dark:ring-white/[0.06]">
-                        {market.imageUrl ? (
-                          <Image
-                            src={market.imageUrl}
-                            alt="Canlı kart önizlemesi"
-                            fill
-                            className="object-cover object-center"
-                            sizes="272px"
-                            unoptimized
-                          />
-                        ) : (
-                          <div className="flex h-full w-full flex-col items-center justify-center gap-1 text-slate-400">
-                            <Store className="h-6 w-6 opacity-35" />
-                            <span className="font-display text-[10.5px] font-medium">
-                              Canlı Kart Önizlemesi
-                            </span>
                           </div>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={uploadingImage || submitting}
+                            onClick={() => {
+                              if (!user) {
+                                toast.error('Görsel yüklemek için giriş yapmalısınız');
+                                window.location.assign(loginUrl(ADS_ROUTES.public));
+                                return;
+                              }
+                              imageInputRef.current?.click();
+                            }}
+                            onDragOver={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                            }}
+                            onDrop={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              void handleImageSelect(e.dataTransfer.files);
+                            }}
+                            className={cn(
+                              'flex h-[54px] w-full items-center gap-2.5 rounded-xl border border-dashed border-slate-300/90 dark:border-zinc-700',
+                              'bg-slate-50/70 dark:bg-zinc-950/60 px-3 text-left transition-colors cursor-pointer',
+                              'hover:border-amber-400 hover:bg-amber-50/40 dark:hover:bg-amber-500/10',
+                              'disabled:pointer-events-none disabled:opacity-60',
+                            )}
+                          >
+                            {uploadingImage ? (
+                              <Loader2 className="h-4 w-4 shrink-0 animate-spin text-amber-600" aria-hidden />
+                            ) : (
+                              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-400">
+                                <ImagePlus className="h-4 w-4" aria-hidden />
+                              </span>
+                            )}
+                            <span className="min-w-0">
+                              <span className="block font-display text-[11.5px] font-semibold text-[#0F172A] dark:text-zinc-100 leading-tight">
+                                {uploadingImage ? 'Yükleniyor…' : 'Görsel seç veya sürükle'}
+                              </span>
+                              <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5">
+                                PNG, JPG, WebP · 16:10 · maks. 5 MB
+                              </span>
+                            </span>
+                          </button>
                         )}
                       </div>
-                    </div>
 
-                    <div className="h-px mx-2.5 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0" aria-hidden="true" />
-
-                    <div className="flex flex-1 flex-col justify-between px-3.5 pt-2.5 pb-3 bg-gradient-to-b from-amber-50/25 via-white to-white dark:from-amber-500/[0.04] dark:via-zinc-900 dark:to-zinc-900">
-                      <div className="min-w-0">
-                        <span className="block font-display text-[10px] font-semibold tracking-[0.04em] text-amber-700/90 dark:text-amber-400/90 truncate">
-                          {market.company.trim() || 'Girişimbee Market · Seçili Fırsat'}
-                        </span>
-                        <h3 className="mt-1 font-display text-[14px] font-semibold tracking-[-0.015em] leading-[1.28] text-[#0F172A] dark:text-zinc-100 line-clamp-2 min-h-[2.56em]">
-                          {market.title.trim() || 'Fırsat Başlığınız Burada Görünür'}
-                        </h3>
-                        <p className="mt-1 text-[11.5px] leading-[1.45] text-slate-600 dark:text-zinc-400 line-clamp-3 min-h-[4.35em]">
-                          {market.description.trim()
-                            || 'Kart açıklaması burada yer alır. Hedef kitlenize sunduğunuz avantajı kısaca özetleyin.'}
-                        </p>
-                      </div>
-
-                      <div className="mt-2.5 w-full rounded-xl bg-amber-50/95 border border-amber-200/80 dark:bg-amber-500/15 dark:border-amber-500/25 py-2 px-3 flex items-center justify-center">
-                        <span className="font-display text-[12px] font-semibold tracking-[0.02em] text-amber-950 dark:text-amber-300">
-                          {market.ctaLabel.trim() || 'Fırsatı İncele'}
-                        </span>
-                      </div>
-                    </div>
-                  </article>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_272px] gap-4 items-start">
-                  {/* KURUMSAL İŞ BİRLİĞİ KOMPAKT FORM */}
-                  <form
-                    onSubmit={(e) => void submitPartnership(e)}
-                    className={cn(PORCELAIN_CARD_CLASS, 'flex flex-col')}
-                  >
-                    <div className="px-5 py-3.5 bg-gradient-to-b from-amber-50/35 via-white to-white dark:from-amber-500/[0.05] dark:via-zinc-900 dark:to-zinc-900">
-                      <h2 className="font-display text-[16px] font-semibold tracking-[-0.015em] text-[#0F172A] dark:text-zinc-100">
-                        Kurumsal Çözüm ve İş Birliği Talebi
-                      </h2>
-                      <p className="mt-0.5 text-[11.5px] text-slate-500 dark:text-zinc-400">
-                        Özel reklam paketi, sponsorluk veya stratejik iş birliği için bilgilerinizi iletin.
-                      </p>
-                    </div>
-
-                    <div className="h-px mx-5 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
-
-                    <div className="px-5 py-4 space-y-3">
-                      <ContactFields
-                        values={partnership}
-                        onChange={(patch) => setPartnership((s) => ({ ...s, ...patch }))}
-                      />
-
-                      <div className="h-px bg-slate-200/70 dark:bg-zinc-800" aria-hidden="true" />
-
-                      <Field label="İş birliği türü *" htmlFor="p-type">
-                        <Select
-                          value={partnership.partnershipType}
-                          onValueChange={(v) =>
-                            setPartnership((s) => ({
-                              ...s,
-                              partnershipType: v as PartnershipType,
-                            }))
-                          }
-                        >
-                          <SelectTrigger id="p-type" className={INPUT_CLASS}>
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent className="font-display">
-                            {PARTNERSHIP_TYPES.map((type) => (
-                              <SelectItem key={type} value={type}>
-                                {PARTNERSHIP_TYPE_LABELS[type]}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </Field>
-
-                      <Field label="Talebiniz *" htmlFor="p-message">
-                        <Textarea
-                          id="p-message"
-                          required
-                          rows={4}
-                          minLength={20}
-                          maxLength={2000}
-                          value={partnership.message}
-                          onChange={(e) =>
-                            setPartnership((s) => ({ ...s, message: e.target.value }))
-                          }
-                          placeholder="Hedef kitle, kapsam ve süre detaylarını kısaca paylaşabilirsiniz…"
-                          className={cn(TEXTAREA_CLASS, 'min-h-[96px]')}
+                      <Field label="Hedef bağlantı (URL)" htmlFor="ad-link">
+                        <Input
+                          id="ad-link"
+                          value={market.linkUrl}
+                          onChange={(e) => setMarket((s) => ({ ...s, linkUrl: e.target.value }))}
+                          placeholder="https://... (isteğe bağlı)"
+                          className={INPUT_CLASS}
                         />
+                        <p className="mt-1 text-[10px] text-slate-500 dark:text-zinc-400 leading-snug">
+                          Boş bırakılırsa Market detay sayfası açılır.
+                        </p>
                       </Field>
-                    </div>
-
-                    <div className="h-px mx-5 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
-
-                    <div className="px-5 py-3 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between bg-slate-50/40 dark:bg-zinc-950/30">
-                      <p className="text-[11.5px] text-slate-500 dark:text-zinc-400">
-                        Talebiniz doğrudan iş geliştirme ekibimize ulaşır.
-                      </p>
-                      <button
-                        type="submit"
-                        disabled={submitting}
-                        className="gc-incele-hover-pulse inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 border border-amber-500 px-4 py-2 font-display text-[12px] font-semibold text-slate-950 shadow-sm transition-colors cursor-pointer"
-                      >
-                        <span>{submitting ? 'Gönderiliyor…' : 'Talebi Gönder'}</span>
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-                      </button>
-                    </div>
-                  </form>
-
-                  {/* SAĞ AYNI ÜST HİZADA İŞ BİRLİĞİ SÜRECİ KARTI */}
-                  <div
-                    className={cn(
-                      PORCELAIN_CARD_CLASS,
-                      'hidden xl:flex flex-col sticky top-[calc(var(--gc-header-height)+12px)]',
-                    )}
-                  >
-                    <div className="px-4 pt-3.5 pb-2.5 bg-gradient-to-b from-amber-50/35 via-white to-white dark:from-amber-500/[0.05] dark:via-zinc-900 dark:to-zinc-900">
-                      <h3 className="font-display text-[13.5px] font-semibold text-[#0F172A] dark:text-zinc-100">
-                        İş Birliği Süreci
-                      </h3>
-                      <p className="mt-0.5 text-[11px] leading-relaxed text-slate-500 dark:text-zinc-400">
-                        Kapsam incelendikten sonra özel görünürlük planı birlikte netleştirilir.
-                      </p>
-                    </div>
-
-                    <div className="h-px mx-3.5 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
-
-                    <div className="p-3.5 space-y-2.5 text-[11.5px] text-slate-600 dark:text-zinc-400">
-                      {[
-                        'Talep ve kapsam bilgileri ekibimize ulaşır.',
-                        '24 saat içinde özel teklif paylaşılır.',
-                        'Onay sonrası vitrinde canlıya alınır.',
-                      ].map((step, i) => (
-                        <div key={step} className="flex items-start gap-2">
-                          <span className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-amber-500/15 font-display text-[10.5px] font-bold text-amber-800 dark:text-amber-300">
-                            {i + 1}
-                          </span>
-                          <span className="leading-snug">{step}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="h-px mx-3.5 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
-
-                    <div className="px-3.5 py-3 flex items-center gap-2 text-[11.5px] text-slate-700 dark:text-zinc-300">
-                      <Mail className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
-                      <a
-                        href={`mailto:${CONTACT_EMAILS.ads}`}
-                        className="font-display font-semibold hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
-                      >
-                        {CONTACT_EMAILS.ads}
-                      </a>
                     </div>
                   </div>
-                </div>
+
+                  <div className="h-px mx-5 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
+
+                  <div className="px-5 py-3 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between bg-slate-50/40 dark:bg-zinc-950/30">
+                    <p className="text-[11.5px] text-slate-500 dark:text-zinc-400">
+                      Güvenli ödeme sonrası <strong className="font-semibold text-[#0F172A] dark:text-zinc-200">Market</strong> vitrininde anında yayında.
+                    </p>
+                    <button
+                      type="submit"
+                      disabled={submitting || authLoading || uploadingImage}
+                      className="gc-incele-hover-pulse inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 border border-amber-500 px-4 py-2 font-display text-[12px] font-semibold text-slate-950 shadow-sm transition-colors cursor-pointer"
+                    >
+                      <span>{submitting ? 'Hazırlanıyor…' : `Öde ve Yayınla · ${MARKET_AD_PRICE_LABEL}`}</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <form
+                  onSubmit={(e) => void submitPartnership(e)}
+                  className={cn(PORCELAIN_CARD_CLASS, 'flex flex-col')}
+                >
+                  <div className="px-5 py-3.5 bg-gradient-to-b from-amber-50/35 via-white to-white dark:from-amber-500/[0.05] dark:via-zinc-900 dark:to-zinc-900">
+                    <h2 className="font-display text-[15.5px] font-semibold tracking-[-0.015em] text-[#0F172A] dark:text-zinc-100">
+                      Kurumsal Çözüm ve İş Birliği Talebi
+                    </h2>
+                    <p className="mt-0.5 text-[11.5px] text-slate-500 dark:text-zinc-400">
+                      Özel reklam paketi, sponsorluk veya stratejik iş birliği için bilgilerinizi iletin.
+                    </p>
+                  </div>
+
+                  <div className="h-px mx-5 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
+
+                  <div className="px-5 py-4 space-y-3">
+                    <ContactFields
+                      values={partnership}
+                      onChange={(patch) => setPartnership((s) => ({ ...s, ...patch }))}
+                    />
+
+                    <div className="h-px bg-slate-200/70 dark:bg-zinc-800" aria-hidden="true" />
+
+                    <Field label="İş birliği türü *" htmlFor="p-type">
+                      <Select
+                        value={partnership.partnershipType}
+                        onValueChange={(v) =>
+                          setPartnership((s) => ({
+                            ...s,
+                            partnershipType: v as PartnershipType,
+                          }))
+                        }
+                      >
+                        <SelectTrigger id="p-type" className={INPUT_CLASS}>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="font-display">
+                          {PARTNERSHIP_TYPES.map((type) => (
+                            <SelectItem key={type} value={type}>
+                              {PARTNERSHIP_TYPE_LABELS[type]}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </Field>
+
+                    <Field label="Talebiniz *" htmlFor="p-message">
+                      <Textarea
+                        id="p-message"
+                        required
+                        rows={5}
+                        minLength={20}
+                        maxLength={2000}
+                        value={partnership.message}
+                        onChange={(e) =>
+                          setPartnership((s) => ({ ...s, message: e.target.value }))
+                        }
+                        placeholder="Hedef kitle, kapsam ve süre detaylarını kısaca paylaşabilirsiniz…"
+                        className={cn(TEXTAREA_CLASS, 'min-h-[124px]')}
+                      />
+                    </Field>
+                  </div>
+
+                  <div className="h-px mx-5 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
+
+                  <div className="px-5 py-3 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between bg-slate-50/40 dark:bg-zinc-950/30">
+                    <p className="text-[11.5px] text-slate-500 dark:text-zinc-400">
+                      Talebiniz doğrudan iş geliştirme ekibimize ulaşır.
+                    </p>
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="gc-incele-hover-pulse inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 border border-amber-500 px-4 py-2 font-display text-[12px] font-semibold text-slate-950 shadow-sm transition-colors cursor-pointer"
+                    >
+                      <span>{submitting ? 'Gönderiliyor…' : 'Talebi Gönder'}</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                    </button>
+                  </div>
+                </form>
               )}
             </div>
           </div>
