@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { BrandMarkSlot } from '@/components/girisimco/brand-mark-slot';
@@ -9,6 +10,7 @@ interface LogoProps {
   className?: string;
   variant?: 'full' | 'mark';
   size?: 'sm' | 'md' | 'lg' | 'xl';
+  onNavigate?: () => void;
 }
 
 const SIZE_CONFIG = {
@@ -42,24 +44,79 @@ const SIZE_CONFIG = {
  * Agreed lockup: [bee+G] + ir(navy) + isim(emerald) + bee(amber)
  * Existing bee mark is completely untouched.
  */
-export function GirisimbeeLogo({ className, variant = 'full', size = 'md' }: LogoProps) {
+export function GirisimbeeLogo({
+  className,
+  variant = 'full',
+  size = 'md',
+  onNavigate,
+}: LogoProps) {
   const pathname = usePathname();
+  const fallbackTimerRef = useRef<number | null>(null);
   const isMark = variant === 'mark';
   const config = SIZE_CONFIG[size] ?? SIZE_CONFIG.md;
+
+  useEffect(() => {
+    if (fallbackTimerRef.current !== null) {
+      window.clearTimeout(fallbackTimerRef.current);
+      fallbackTimerRef.current = null;
+    }
+  }, [pathname]);
+
+  useEffect(() => {
+    return () => {
+      if (fallbackTimerRef.current !== null) {
+        window.clearTimeout(fallbackTimerRef.current);
+      }
+    };
+  }, []);
 
   return (
     <Link
       href="/"
       prefetch
+      draggable={false}
       className={cn(
         'group relative z-30 inline-flex shrink-0 items-center gap-0 cursor-pointer select-none',
         className,
       )}
       aria-label="Girişimbee Ana Sayfa"
       onClick={(event) => {
-        if (pathname === '/') {
+        onNavigate?.();
+
+        if (
+          event.metaKey
+          || event.ctrlKey
+          || event.shiftKey
+          || event.altKey
+          || event.button !== 0
+        ) {
+          return;
+        }
+
+        const currentPath =
+          typeof window !== 'undefined' ? window.location.pathname : pathname;
+
+        if (currentPath === '/') {
           event.preventDefault();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (typeof window !== 'undefined') {
+            if (window.location.hash || window.location.search) {
+              window.history.replaceState(null, '', '/');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+          return;
+        }
+
+        // Next.js <Link> normal istemci geçişini yapar; önbellek/HMR takılması olursa 2.5 sn sonra güvenli dönüş yapılır
+        if (typeof window !== 'undefined') {
+          if (fallbackTimerRef.current !== null) {
+            window.clearTimeout(fallbackTimerRef.current);
+          }
+          fallbackTimerRef.current = window.setTimeout(() => {
+            if (window.location.pathname === currentPath) {
+              window.location.assign('/');
+            }
+          }, 2500);
         }
       }}
     >

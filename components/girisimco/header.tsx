@@ -120,8 +120,14 @@ export function Header() {
     >
       <div className="relative mx-auto flex h-[var(--gc-header-height)] max-w-[1440px] items-center justify-between gap-1.5 sm:gap-2 lg:gap-3 xl:gap-4 px-3.5 sm:px-5 lg:px-5 xl:px-8">
         {/* Sol: Logo */}
-        <div className="flex shrink-0 items-center">
-          <SiteLogo className="shrink-0 relative z-20" />
+        <div className="relative z-30 flex shrink-0 items-center">
+          <SiteLogo
+            className="shrink-0"
+            onNavigate={() => {
+              setActiveDropdown(null);
+              setMobileOpen(false);
+            }}
+          />
         </div>
 
         {/* ========================================================================= */}
