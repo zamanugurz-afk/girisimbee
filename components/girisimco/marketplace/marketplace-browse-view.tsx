@@ -418,9 +418,14 @@ export function MarketplaceBrowseView({
 
           {/* SAĞ ANA VİTRİN ALANI — Süper İlanlar ve Alttaki İlanlar Birebir Aynı Sütun Çizgisinde */}
           <div className={cn('min-w-0', showSidebarFilter ? 'flex-1' : 'w-full')}>
-            <div className="flex items-center justify-center gap-2.5 xl:gap-3.5">
-              {/* Sol Sayfa Geçiş Oku (Masaüstü) */}
-              {showSideArrows && (
+            <div
+              className={cn(
+                'flex items-center justify-center gap-2.5 xl:gap-3.5',
+                showSideArrows && showSuperVitrinOnCurrentPage && 'xl:px-[54px]',
+              )}
+            >
+              {/* Sol Sayfa Geçiş Oku (Yalnızca Süper Vitrin yoksa klasik dikey orta konumda) */}
+              {showSideArrows && !showSuperVitrinOnCurrentPage && (
                 <button
                   type="button"
                   onClick={goPrev}
@@ -435,9 +440,10 @@ export function MarketplaceBrowseView({
 
               {/* Ortalanmış 2 Sıra × 4'lü (Toplam 8 İlan/Sayfa) Vitrin Alanı */}
               <div id="tum-ilanlar-akisi" className={cn('min-w-0', showSidebarFilter ? 'flex-1' : 'w-full max-w-[1280px]')}>
-                {/* 1. SAYFADA EN ÜSTTE: 4 SÜPER İLAN */}
+                {/* 1. ÜSTTE: 4 SÜPER İLAN */}
                 {showSuperVitrinOnCurrentPage && (
                   <ExploreSuperVitrin
+                    className="mb-0"
                     items={items}
                     totalCount={total}
                     parentLoading={isLoading}
@@ -459,7 +465,41 @@ export function MarketplaceBrowseView({
                   />
                 )}
 
-                {/* 1. SAYFADA ALTTA 4 İLAN | 2. SAYFADAN İTİBAREN TOPLAM 8 İLAN (Süper Vitrin ile birebir eşit yatay hizalama) */}
+                {/* SÜPER İLANLAR İLE ALTTAKİ İLANLAR ARASI BOŞLUK VE TAM ORTAYA HİZALI SAĞ/SOL OKLAR */}
+                {showSuperVitrinOnCurrentPage && (
+                  <div className="relative h-7" aria-hidden={!showSideArrows}>
+                    {showSideArrows && (
+                      <>
+                        <div className="hidden xl:block absolute -left-[54px] top-1/2 -translate-y-1/2 z-10">
+                          <button
+                            type="button"
+                            onClick={goPrev}
+                            disabled={!hasPrev}
+                            aria-label="Önceki sayfa"
+                            title="Önceki sayfa"
+                            className={navBtnClass(hasPrev)}
+                          >
+                            <ChevronLeft className="h-4.5 w-4.5" />
+                          </button>
+                        </div>
+                        <div className="hidden xl:block absolute -right-[54px] top-1/2 -translate-y-1/2 z-10">
+                          <button
+                            type="button"
+                            onClick={goNext}
+                            disabled={!hasNext}
+                            aria-label="Sonraki sayfa"
+                            title="Sonraki sayfa"
+                            className={navBtnClass(hasNext)}
+                          >
+                            <ChevronRight className="h-4.5 w-4.5" />
+                          </button>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                )}
+
+                {/* ALTTA 4 İLAN (Süper Vitrin yoksa 8 İlan — Süper Vitrin ile birebir eşit yatay hizalama) */}
                 <div className="px-3 sm:px-3.5 border-x-2 border-transparent">
                   {isLoading ? (
                     <ListingFeedSkeleton count={8} />
@@ -503,8 +543,8 @@ export function MarketplaceBrowseView({
                 </div>
               </div>
 
-              {/* Sağ Sayfa Geçiş Oku (Masaüstü) */}
-              {showSideArrows && (
+              {/* Sağ Sayfa Geçiş Oku (Yalnızca Süper Vitrin yoksa klasik dikey orta konumda) */}
+              {showSideArrows && !showSuperVitrinOnCurrentPage && (
                 <button
                   type="button"
                   onClick={goNext}
