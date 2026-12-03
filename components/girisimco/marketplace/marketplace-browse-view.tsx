@@ -310,7 +310,7 @@ export function MarketplaceBrowseView({
     );
 
   const showSideArrows = !isLoading && displayedItems.length > 0 && totalPages > 1;
-  const showSidebarFilter = categorySlug === 'ortak-bul';
+  const showSidebarFilter = true;
   const resolvedTitle =
     title ?? categoryMeta?.label ?? (initialQuery ? `"${initialQuery}" araması` : 'İlanları Keşfet');
 
@@ -332,7 +332,7 @@ export function MarketplaceBrowseView({
             !showSidebarFilter && 'justify-center',
           )}
         >
-          {/* SOL FİLTRE KARTI — Şimdilik yalnızca Ortak Arıyorum (/partners) sayfasında aktif */}
+          {/* SOL FİLTRE KARTI — Market ve Trend İş Fikirleri hariç tüm ilan sayfalarında aktif */}
           {showSidebarFilter && (
             <aside className="w-full lg:w-[244px] shrink-0 font-display lg:sticky lg:top-[calc(var(--gc-header-height)+12px)]">
               <div
