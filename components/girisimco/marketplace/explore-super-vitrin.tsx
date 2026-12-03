@@ -150,41 +150,37 @@ export function ExploreSuperVitrin({
 
   const totalPages = Math.ceil(superItems.length / ITEMS_PER_PAGE);
 
+  // 4'ten fazla süper ilan varsa 10 sn aralıklarla diğer süper ilanlara otomatik geçiş (hover'da duraklar, manuel geçişte sayaç sıfırlanır)
   useEffect(() => {
     if (isPaused || totalPages <= 1) return;
 
-    const interval = setInterval(() => {
+    const timer = window.setTimeout(() => {
       setPageIndex((prev) => (prev + 1) % totalPages);
     }, AUTO_ROTATE_INTERVAL_MS);
 
-    return () => clearInterval(interval);
-  }, [totalPages, isPaused]);
+    return () => window.clearTimeout(timer);
+  }, [totalPages, isPaused, pageIndex]);
 
   if (superItems.length === 0) return null;
 
-  const visibleItems = superItems.slice(
-    pageIndex * ITEMS_PER_PAGE,
-    pageIndex * ITEMS_PER_PAGE + ITEMS_PER_PAGE,
-  );
-
-  const hasPrev = pageIndex > 0;
-  const hasNext = pageIndex < totalPages - 1;
+  // 4'ten fazla süper ilan varsa her geçişte 4'lü vitrin daima dolu kalır
+  const visibleItems: ContentItem[] = [];
+  const start = pageIndex * ITEMS_PER_PAGE;
+  const slotCount = Math.min(ITEMS_PER_PAGE, superItems.length);
+  for (let i = 0; i < slotCount; i += 1) {
+    visibleItems.push(superItems[(start + i) % superItems.length]);
+  }
 
   const handlePrev = () => {
-    setPageIndex((prev) => (prev > 0 ? prev - 1 : prev));
+    setPageIndex((prev) => (prev - 1 + totalPages) % totalPages);
   };
 
   const handleNext = () => {
-    setPageIndex((prev) => (prev < totalPages - 1 ? prev + 1 : prev));
+    setPageIndex((prev) => (prev + 1) % totalPages);
   };
 
-  const navBtnClass = (enabled: boolean) =>
-    cn(
-      'flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-all duration-200',
-      enabled
-        ? 'gc-trend-nav-nudge bg-white dark:bg-zinc-900 border border-amber-300/90 dark:border-amber-500/40 text-amber-950 dark:text-amber-300 shadow-[0_2px_8px_rgba(15,23,42,0.06),0_10px_22px_-8px_rgba(245,158,11,0.2)] hover:border-amber-500 hover:bg-amber-50 hover:scale-105 active:scale-95 cursor-pointer'
-        : 'bg-white/60 dark:bg-zinc-900/50 border border-slate-200/70 dark:border-zinc-800/70 text-slate-300 dark:text-zinc-700 cursor-not-allowed',
-    );
+  const navBtnClass =
+    'flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-200 bg-white dark:bg-zinc-900 border border-amber-300/90 dark:border-amber-500/40 text-amber-950 dark:text-amber-300 shadow-[0_2px_8px_rgba(15,23,42,0.06)] hover:border-amber-500 hover:bg-amber-50 hover:scale-105 active:scale-95 cursor-pointer';
 
   return (
     <section
@@ -196,6 +192,20 @@ export function ExploreSuperVitrin({
       onMouseLeave={() => setIsPaused(false)}
       aria-label="Süper İlanlar Vitrini"
     >
+      {/* 4'ten fazla süper ilan varsa üst kenarda ince 10 sn geçiş ilerleme çizgisi */}
+      {totalPages > 1 && (
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-amber-500/15 overflow-hidden"
+          aria-hidden="true"
+        >
+          <div
+            key={`vitrin-progress-${pageIndex}`}
+            className="h-full w-full bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 gc-super-vitrin-progress"
+            style={{ animationPlayState: isPaused ? 'paused' : 'running' }}
+          />
+        </div>
+      )}
+
       {/* Arka Plan Vurgu Işığı */}
       <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -left-16 -bottom-16 h-40 w-40 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />
@@ -220,8 +230,7 @@ export function ExploreSuperVitrin({
               <button
                 type="button"
                 onClick={handlePrev}
-                disabled={!hasPrev}
-                className={cn('h-8 w-8', navBtnClass(hasPrev))}
+                className={navBtnClass}
                 aria-label="Önceki süper ilanlar"
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -232,8 +241,7 @@ export function ExploreSuperVitrin({
               <button
                 type="button"
                 onClick={handleNext}
-                disabled={!hasNext}
-                className={cn('h-8 w-8', navBtnClass(hasNext))}
+                className={navBtnClass}
                 aria-label="Sonraki süper ilanlar"
               >
                 <ChevronRight className="h-4 w-4" />
@@ -256,38 +264,9 @@ export function ExploreSuperVitrin({
       {/* 4'LÜ YAN YANA SÜPER İLANLAR EDİTORYAL IZGARASI */}
       <div key={pageIndex} className="relative z-10 gc-trend-page-enter grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {visibleItems.map((item) => (
-          <ContentCard key={item.id} item={item} superHighlight />
+          <ContentCard key={`${pageIndex}-${item.id}`} item={item} superHighlight />
         ))}
       </div>
-
-      {/* Alt Sayfa Göstergesi (Birden fazla 4'lü vitrin sayfası varsa) */}
-      {totalPages > 1 && (
-        <div className="relative z-10 mt-6 flex items-center justify-center">
-          <div className="flex items-center gap-2 rounded-full bg-white/90 dark:bg-zinc-900/90 border border-amber-200/80 dark:border-amber-500/25 px-3.5 py-2 shadow-sm">
-            {Array.from({ length: totalPages }).map((_, i) => {
-              const active = i === pageIndex;
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => setPageIndex(i)}
-                  aria-label={`Süper ilanlar ${i + 1}. sayfa`}
-                  aria-current={active ? 'page' : undefined}
-                  className={cn(
-                    'h-2 rounded-full transition-all duration-300 cursor-pointer',
-                    active
-                      ? 'w-7 bg-amber-500'
-                      : 'w-2 bg-slate-300 hover:bg-amber-400/75 dark:bg-zinc-700',
-                  )}
-                />
-              );
-            })}
-            <span className="ml-1.5 text-[11px] font-semibold tabular-nums text-slate-500 dark:text-zinc-400">
-              {pageIndex + 1} / {totalPages}
-            </span>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

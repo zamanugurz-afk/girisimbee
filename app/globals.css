@@ -606,6 +606,20 @@
   animation: gc-trend-page-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes gc-super-vitrin-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.gc-super-vitrin-progress {
+  transform-origin: left center;
+  animation: gc-super-vitrin-progress 10s linear forwards;
+}
+
 @keyframes gc-trend-nav-triple-blink {
   0%,
   5%,

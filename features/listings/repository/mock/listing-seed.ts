@@ -143,8 +143,8 @@ export function ensurePreviewListingsPerGroup(
       const title = region ? `${base.title}${region.suffix}` : base.title;
       const city = region ? region.city : base.city;
       const district = region ? region.district : base.district;
-      // Her ilan grubunda 4'er adet Süper İlan (slot 0, 1, 2, 3 -> tam 2×2 vitrin)
-      const isSuper = slot < 4;
+      // Her ilan grubunda 6'şar adet Süper İlan (4'ten fazla olduğu için 10 sn aralıkla otomatik geçiş test edilebilir)
+      const isSuper = slot < 6;
 
       const listing = createListing({
         id: ids.listing(`d0000001-0001-4000-8000-${String(globalIndex).padStart(12, '0')}`),
