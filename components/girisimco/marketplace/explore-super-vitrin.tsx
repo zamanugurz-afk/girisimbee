@@ -185,7 +185,7 @@ export function ExploreSuperVitrin({
   return (
     <section
       className={cn(
-        'relative mb-7 w-full min-w-0 overflow-hidden rounded-[1.5rem] px-3 py-3.5 sm:px-3.5 sm:py-4 transition-all duration-500 border-2 bg-gradient-to-b from-amber-500/[0.04] via-amber-500/[0.015] to-white/70 dark:from-amber-500/[0.08] dark:to-zinc-950/60 gc-super-vitrin-border-pulse',
+        'relative mb-7 w-full min-w-0 overflow-hidden rounded-[1.5rem] p-3 sm:p-3.5 transition-all duration-500 border-2 bg-gradient-to-b from-amber-500/[0.04] via-amber-500/[0.015] to-white/70 dark:from-amber-500/[0.08] dark:to-zinc-950/60 gc-super-vitrin-border-pulse',
         className,
       )}
       onMouseEnter={() => setIsPaused(true)}
@@ -211,14 +211,14 @@ export function ExploreSuperVitrin({
       <div className="pointer-events-none absolute -left-16 -bottom-16 h-40 w-40 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />
 
       {/* BAŞLIK ŞERİDİ */}
-      <div className="relative z-10 flex items-center justify-between gap-4 mb-3.5">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500 text-slate-950 shadow-xs">
-            <Zap className="h-4 w-4 fill-slate-950 stroke-[2.5]" />
+      <div className="relative z-10 flex items-center justify-between gap-4 mb-2.5">
+        <div className="flex items-center gap-2">
+          <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-500 text-slate-950 shadow-xs">
+            <Zap className="h-3.5 w-3.5 fill-slate-950 stroke-[2.5]" />
           </div>
-          <h2 className="font-display text-[17px] sm:text-[18.5px] font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+          <h2 className="font-display text-base sm:text-[17px] font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
             <span>Süper İlanlar</span>
-            <span className="text-[11.5px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
+            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
               Vitrin
             </span>
           </h2>
