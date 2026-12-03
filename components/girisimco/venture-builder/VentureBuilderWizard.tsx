@@ -48,6 +48,7 @@ import {
   VehicleType,
 } from '@/lib/types/venture-builder';
 import { TURKEY_CITY_RENTAL_RATES } from '@/features/business-setup/data/district-rental-rates';
+import { getAllDistrictsForCity } from '@/features/shared/constants/turkey-geo-centers';
 import { VentureIdeaPreviewCard } from './VentureIdeaPreviewCard';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -285,18 +286,16 @@ export function VentureBuilderWizard() {
   const [selectedModelType, setSelectedModelType] = useState<string>('product_craft');
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  // Şehir / İlçe listesi
+  // Şehir / İlçe listesi (81 İl · 973 Resmi İlçe)
   const cityOptions = useMemo(() => Object.keys(TURKEY_CITY_RENTAL_RATES), []);
   const currentCityKey = draft.authorCity || 'İstanbul';
-  const districtOptions = useMemo(() => {
-    return Object.keys(TURKEY_CITY_RENTAL_RATES[currentCityKey]?.districtRates || { Merkez: 1000 });
-  }, [currentCityKey]);
+  const districtOptions = useMemo(() => getAllDistrictsForCity(currentCityKey), [currentCityKey]);
 
   const [selectedDistrict, setSelectedDistrict] = useState<string>(districtOptions[0] || 'Kadıköy');
 
   const handleCityChange = (city: string) => {
     updateBasicInfo({ authorCity: city });
-    const newDistricts = Object.keys(TURKEY_CITY_RENTAL_RATES[city]?.districtRates || {});
+    const newDistricts = getAllDistrictsForCity(city);
     setSelectedDistrict(newDistricts[0] || 'Merkez');
   };
 

@@ -45,6 +45,12 @@ export default function InvestmentRadarMap({
   const [pannedCenter, setPannedCenter] = useState<{ lat: number; lng: number } | null>(null);
   const [isMapReady, setIsMapReady] = useState(false);
 
+  const centerLatRef = useRef(centerLat);
+  centerLatRef.current = centerLat;
+
+  const centerLngRef = useRef(centerLng);
+  centerLngRef.current = centerLng;
+
   const radiusMetersRef = useRef(radiusMeters);
   radiusMetersRef.current = radiusMeters;
 
@@ -177,8 +183,10 @@ export default function InvestmentRadarMap({
 
       map.on('moveend', () => {
         const center = map.getCenter();
-        const latDiff = (center.lat - centerLat) * 111320;
-        const lngDiff = (center.lng - centerLng) * 111320 * Math.cos((centerLat * Math.PI) / 180);
+        const curLat = centerLatRef.current;
+        const curLng = centerLngRef.current;
+        const latDiff = (center.lat - curLat) * 111320;
+        const lngDiff = (center.lng - curLng) * 111320 * Math.cos((curLat * Math.PI) / 180);
         const dist = Math.sqrt(latDiff * latDiff + lngDiff * lngDiff);
         if (dist > Math.max(250, radiusMetersRef.current * 0.4)) {
           setPannedCenter({ lat: center.lat, lng: center.lng });

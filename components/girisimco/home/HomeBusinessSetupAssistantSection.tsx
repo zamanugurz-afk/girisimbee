@@ -59,6 +59,7 @@ import {
   getDistrictRentalRate,
   RENTAL_RATES_METADATA,
 } from '@/features/business-setup/data/district-rental-rates';
+import { getAllDistrictsForCity } from '@/features/shared/constants/turkey-geo-centers';
 import {
   calculateBusinessSetupBudget,
 } from '@/features/business-setup/services/business-setup-calculator.service';
@@ -201,14 +202,11 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
     );
   }, [m2]);
 
-  // Şehir değiştikçe ilk geçerli ilçeyi seç
+  // Şehir değiştikçe ilk geçerli ilçeyi seç (973 resmi ilçe üzerinden doğrula)
   useEffect(() => {
-    const cityData = TURKEY_CITY_RENTAL_RATES[selectedCity];
-    if (cityData && cityData.districtRates) {
-      const districts = Object.keys(cityData.districtRates);
-      if (districts.length > 0 && !cityData.districtRates[selectedDistrict]) {
-        setSelectedDistrict(districts[0]);
-      }
+    const districts = getAllDistrictsForCity(selectedCity);
+    if (districts.length > 0 && !districts.includes(selectedDistrict)) {
+      setSelectedDistrict(districts[0]);
     }
   }, [selectedCity, selectedDistrict, setSelectedDistrict]);
 
@@ -307,12 +305,9 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
     ).slice(0, 5);
   }, [customEqName]);
 
-  // Şehir ve İlçe Seçenekleri
+  // Şehir ve İlçe Seçenekleri (81 İl · 973 Resmi İlçe)
   const cityOptions = useMemo(() => Object.keys(TURKEY_CITY_RENTAL_RATES), []);
-  const districtOptions = useMemo(() => {
-    const cityData = TURKEY_CITY_RENTAL_RATES[selectedCity];
-    return cityData?.districtRates ? Object.keys(cityData.districtRates) : ['Merkez'];
-  }, [selectedCity]);
+  const districtOptions = useMemo(() => getAllDistrictsForCity(selectedCity), [selectedCity]);
 
   // Para Formatlayıcı
   const formatCurrency = (val: number) => {

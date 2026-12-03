@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useCallback, useMemo, type ReactNode } from 'react';
 import { mapBusinessSectorToTariffProfession } from '@/features/common/cockpit-sector-sync';
+import { getAllDistrictsForCity } from '@/features/shared/constants/turkey-geo-centers';
 
 export interface UnifiedCockpitContextValue {
   selectedCity: string;
@@ -39,6 +40,10 @@ export function UnifiedCockpitProvider({ children }: { children: ReactNode }) {
 
   const setSelectedCity = useCallback((city: string) => {
     setSelectedCityState(city);
+    const validDistricts = getAllDistrictsForCity(city);
+    setSelectedDistrictState((prev) =>
+      validDistricts.includes(prev) ? prev : (validDistricts[0] || 'Merkez'),
+    );
     setLocationSelectionVersion((v) => v + 1);
   }, []);
 

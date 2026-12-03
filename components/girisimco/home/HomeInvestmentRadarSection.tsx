@@ -43,6 +43,10 @@ import {
   TURKEY_CITY_DISTRICTS,
   getDistrictGeoCenter,
 } from '@/features/merchant-referral/data/merchant-referral-catalog';
+import {
+  getAllDistrictsForCity,
+  searchAllTurkeyDistricts,
+} from '@/features/shared/constants/turkey-geo-centers';
 import { Button } from '@/components/ui/button';
 import { useUnifiedCockpit } from '@/features/common/context/UnifiedCockpitContext';
 import {
@@ -110,6 +114,7 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
     setSelectedSectorId,
     sectorSelectionVersion,
     locationSelectionVersion,
+    setSynchronizedSelection,
   } = useUnifiedCockpit();
 
   const [selectedCategories, setSelectedCategories] = useState<RadarCategoryKey[]>([]);
@@ -137,6 +142,7 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
 
   const isInitialMount = useRef(true);
   const hasTriggeredFirstPulse = useRef(false);
+  const userHasSelectedLocationRef = useRef(false);
   const lastSyncedSectorVersionRef = useRef<number>(0);
   const lastSyncedLocationVersionRef = useRef<number>(0);
   const lastEmittedSectorIdRef = useRef<string | null>(null);
@@ -173,6 +179,7 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
       return;
     }
     lastSyncedLocationVersionRef.current = locationSelectionVersion;
+    userHasSelectedLocationRef.current = true;
     const geo = getDistrictGeoCenter(selectedCity, selectedDistrict);
     setCenterLat(geo.lat);
     setCenterLng(geo.lng);
@@ -180,29 +187,17 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
     setActiveLocationTitle(`${selectedCity} — ${selectedDistrict}`);
   }, [selectedCity, selectedDistrict, locationSelectionVersion]);
 
-  // 81 İl ve İlçe Seçici Verileri (Diğer Tüm Kokpit Sekmeleri ile Birebir Uyumlu)
+  // 81 İl ve 973 Resmi İlçe Seçici Verileri (Diğer Tüm Kokpit Sekmeleri ile Birebir Uyumlu)
   const cityOptions = useMemo(() => Object.keys(TURKEY_CITY_RENTAL_RATES), []);
   const districtOptions = useMemo(() => {
-    const catalogDistricts = TURKEY_CITY_DISTRICTS[selectedCity];
-    if (catalogDistricts && catalogDistricts.length > 0) {
-      return catalogDistricts;
-    }
-    const rentalDistricts = TURKEY_CITY_RENTAL_RATES[selectedCity]?.districtRates;
-    if (rentalDistricts) {
-      const keys = Object.keys(rentalDistricts);
-      if (keys.length > 0) return keys;
-    }
-    return ['Merkez'];
+    return getAllDistrictsForCity(selectedCity);
   }, [selectedCity]);
 
   const handleCitySelectChange = (city: string) => {
-    setSelectedCity(city);
-    const nextDistricts =
-      TURKEY_CITY_DISTRICTS[city] ||
-      Object.keys(TURKEY_CITY_RENTAL_RATES[city]?.districtRates || {}) ||
-      ['Merkez'];
+    userHasSelectedLocationRef.current = true;
+    const nextDistricts = getAllDistrictsForCity(city);
     const firstDistrict = nextDistricts[0] || 'Merkez';
-    setSelectedDistrict(firstDistrict);
+    setSynchronizedSelection({ city, district: firstDistrict });
     const geo = getDistrictGeoCenter(city, firstDistrict);
     setCenterLat(geo.lat);
     setCenterLng(geo.lng);
@@ -213,6 +208,7 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
   };
 
   const handleDistrictSelectChange = (district: string) => {
+    userHasSelectedLocationRef.current = true;
     setSelectedDistrict(district);
     const geo = getDistrictGeoCenter(selectedCity, district);
     setCenterLat(geo.lat);
@@ -269,12 +265,18 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
     };
   }, [isLocationDropdownOpen]);
 
-  // Helper to fetch IP-based location from server
-  const fetchIpLocation = async () => {
+  // Helper to fetch IP-based location from server (only for explicit locate or untouched initial mount)
+  const fetchIpLocation = async (respectUserSelection = false) => {
     try {
       const res = await fetch('/api/radar/user-location');
+      if (respectUserSelection && userHasSelectedLocationRef.current) {
+        return false;
+      }
       if (res.ok) {
         const data = await res.json();
+        if (respectUserSelection && userHasSelectedLocationRef.current) {
+          return false;
+        }
         if (data && data.lat && data.lng) {
           setCenterLat(data.lat);
           setCenterLng(data.lng);
@@ -291,14 +293,14 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
     return false;
   };
 
-  // 1. AUTO IP ve BROWSER GEOLOCATION ON MOUNT
+  // 1. AUTO IP ve BROWSER GEOLOCATION ON MOUNT (asla kullanıcının manuel seçiminin üzerine yazmaz)
   useEffect(() => {
     let isMounted = true;
 
     if (typeof window !== 'undefined' && 'geolocation' in navigator) {
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          if (!isMounted) return;
+          if (!isMounted || userHasSelectedLocationRef.current) return;
           const lat = pos.coords.latitude;
           const lng = pos.coords.longitude;
           setCenterLat(lat);
@@ -307,14 +309,14 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
           setActiveLocationTitle('Mevcut Konumunuz');
         },
         async () => {
-          // If browser GPS permission denied/ignored, seamlessly load from IP location!
-          if (!isMounted) return;
-          await fetchIpLocation();
+          // If browser GPS permission denied/ignored, seamlessly load from IP location ONLY if user has not picked a location yet!
+          if (!isMounted || userHasSelectedLocationRef.current) return;
+          await fetchIpLocation(true);
         },
         { timeout: 3500, maximumAge: 60000 },
       );
     } else {
-      fetchIpLocation();
+      void fetchIpLocation(true);
     }
 
     return () => {
@@ -322,7 +324,7 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
     };
   }, []);
 
-  // 2. LOCATION SEARCH AUTOCOMPLETE (DEBOUNCED)
+  // 2. LOCATION SEARCH AUTOCOMPLETE (81 İl + 973 Resmi İlçe + Semtler + Nominatim)
   useEffect(() => {
     if (!locationSearchQuery.trim()) {
       setLocationSearchResults([]);
@@ -337,33 +339,63 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
     locationSearchDebounceRef.current = setTimeout(async () => {
       setIsSearchingLocation(true);
       try {
-        const localMatches = TURKEY_POPULAR_DISTRICTS.filter((d) =>
-          normalizeTrText(d.name).includes(normalizeTrText(locationSearchQuery)),
+        const normQ = normalizeTrText(locationSearchQuery);
+        const allDistrictHits: LocationSearchResult[] = searchAllTurkeyDistricts(locationSearchQuery, 6).map(
+          (hit) => ({
+            name: hit.name,
+            lat: hit.lat,
+            lng: hit.lng,
+            city: hit.city,
+            district: hit.district,
+            isDistrictWide: hit.isDistrictWide,
+          }),
+        );
+        const popularMatches = TURKEY_POPULAR_DISTRICTS.filter((d) =>
+          normalizeTrText(d.name).includes(normQ),
         );
 
-        const res = await fetch(
-          `https://nominatim.openstreetmap.org/search?format=json&countrycodes=tr&limit=5&q=${encodeURIComponent(
-            locationSearchQuery,
-          )}`,
-          { headers: { 'Accept-Language': 'tr' } },
-        );
-        const geoResults = await res.json();
+        const seenNames = new Set<string>();
+        const localMerged: LocationSearchResult[] = [];
+        for (const item of [...allDistrictHits, ...popularMatches]) {
+          const key = normalizeTrText(item.name);
+          if (!seenNames.has(key)) {
+            seenNames.add(key);
+            localMerged.push(item);
+          }
+        }
 
-        const formattedGeo: LocationSearchResult[] = geoResults.map((item: any) => ({
-          name: item.display_name.split(',').slice(0, 3).join(', '),
-          lat: parseFloat(item.lat),
-          lng: parseFloat(item.lon),
-          isDistrictWide: item.type === 'administrative' || item.type === 'city',
-        }));
+        // Önce anında yerel 973 ilçe sonuçlarını göster; yetersizse Nominatim ile zenginleştir
+        let formattedGeo: LocationSearchResult[] = [];
+        if (localMerged.length < 4) {
+          try {
+            const res = await fetch(
+              `https://nominatim.openstreetmap.org/search?format=json&countrycodes=tr&limit=4&q=${encodeURIComponent(
+                locationSearchQuery,
+              )}`,
+              { headers: { 'Accept-Language': 'tr' } },
+            );
+            if (res.ok) {
+              const geoResults = await res.json();
+              formattedGeo = geoResults.map((item: any) => ({
+                name: item.display_name.split(',').slice(0, 3).join(', '),
+                lat: parseFloat(item.lat),
+                lng: parseFloat(item.lon),
+                isDistrictWide: item.type === 'administrative' || item.type === 'city',
+              }));
+            }
+          } catch {
+            // Yerel 973 ilçe sonuçları yeterlidir
+          }
+        }
 
-        const merged = [...localMatches, ...formattedGeo].slice(0, 6);
+        const merged = [...localMerged, ...formattedGeo].slice(0, 8);
         setLocationSearchResults(merged);
       } catch (e) {
         console.error('Location search failed', e);
       } finally {
         setIsSearchingLocation(false);
       }
-    }, 280);
+    }, 220);
 
     return () => {
       if (locationSearchDebounceRef.current) clearTimeout(locationSearchDebounceRef.current);
@@ -479,6 +511,10 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
 
   // Handle Location Select
   const handleSelectLocationResult = (loc: LocationSearchResult) => {
+    userHasSelectedLocationRef.current = true;
+    if (loc.city && loc.district) {
+      setSynchronizedSelection({ city: loc.city, district: loc.district });
+    }
     setCenterLat(loc.lat);
     setCenterLng(loc.lng);
     if (loc.isDistrictWide || loc.name.includes('Tüm İlçe') || loc.name.includes('İlçe Geneli')) {
@@ -520,6 +556,7 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
 
   // Handle Map circle dragging or clicking
   const handleCircleChanged = (lat: number, lng: number, radius: number) => {
+    userHasSelectedLocationRef.current = true;
     setCenterLat(lat);
     setCenterLng(lng);
     setRadiusMeters(radius);

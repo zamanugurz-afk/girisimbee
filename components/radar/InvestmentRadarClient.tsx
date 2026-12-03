@@ -37,6 +37,7 @@ import {
   type LocationSearchResult,
 } from '@/features/radar/config/radar.config';
 import { resolveDemographicProfile } from '@/features/radar/lib/spatial-calculator';
+import { searchAllTurkeyDistricts } from '@/features/shared/constants/turkey-geo-centers';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -114,6 +115,7 @@ export function InvestmentRadarClient() {
 
   const isInitialMount = useRef(true);
   const hasTriggeredFirstPulse = useRef(false);
+  const userHasSelectedLocationRef = useRef(false);
   const abortControllerRef = useRef<AbortController | null>(null);
   const locationSearchDebounceRef = useRef<NodeJS.Timeout | null>(null);
   const locationDropdownRef = useRef<HTMLDivElement>(null);
@@ -165,11 +167,13 @@ export function InvestmentRadarClient() {
   }, [isLocationDropdownOpen]);
 
   // Helper to fetch IP-based location from server
-  const fetchIpLocation = async () => {
+  const fetchIpLocation = async (respectUserSelection = false) => {
     try {
       const res = await fetch('/api/radar/user-location');
+      if (respectUserSelection && userHasSelectedLocationRef.current) return false;
       if (res.ok) {
         const data = await res.json();
+        if (respectUserSelection && userHasSelectedLocationRef.current) return false;
         if (data && data.lat && data.lng) {
           setCenterLat(data.lat);
           setCenterLng(data.lng);
@@ -248,20 +252,20 @@ export function InvestmentRadarClient() {
         if ('geolocation' in navigator) {
           navigator.geolocation.getCurrentPosition(
             (pos) => {
-              if (!isMounted) return;
+              if (!isMounted || userHasSelectedLocationRef.current) return;
               setCenterLat(pos.coords.latitude);
               setCenterLng(pos.coords.longitude);
               setZoom(15);
               setActiveLocationTitle('Mevcut Konumunuz');
             },
             async () => {
-              if (!isMounted) return;
-              await fetchIpLocation();
+              if (!isMounted || userHasSelectedLocationRef.current) return;
+              await fetchIpLocation(true);
             },
             { timeout: 3500, maximumAge: 60000 },
           );
         } else {
-          fetchIpLocation();
+          void fetchIpLocation(true);
         }
       }
     }
@@ -303,15 +307,34 @@ export function InvestmentRadarClient() {
 
     const normQ = normalizeTrText(locationSearchQuery);
 
-    // Instant local match with Turkish normalization
-    const localMatches = TURKEY_POPULAR_DISTRICTS.filter((loc) => {
+    // Instant local match across all 81 provinces & 973 official districts + popular neighborhoods
+    const allDistrictHits: LocationSearchResult[] = searchAllTurkeyDistricts(locationSearchQuery, 6).map(
+      (hit) => ({
+        id: `tr-${normalizeTrText(hit.city)}-${normalizeTrText(hit.district)}`,
+        name: hit.name,
+        lat: hit.lat,
+        lng: hit.lng,
+        city: hit.city,
+        district: hit.district,
+        isDistrictWide: hit.isDistrictWide,
+      }),
+    );
+
+    const popularMatches = TURKEY_POPULAR_DISTRICTS.filter((loc) => {
       const nName = normalizeTrText(loc.name);
       const nCity = normalizeTrText(loc.city || '');
       const nDist = normalizeTrText(loc.district || '');
       return nName.includes(normQ) || nCity.includes(normQ) || nDist.includes(normQ);
     });
 
-    setLocationSearchResults(localMatches);
+    const localMatches: LocationSearchResult[] = [];
+    for (const item of [...allDistrictHits, ...popularMatches]) {
+      if (!localMatches.some((c) => Math.abs(c.lat - item.lat) < 0.004 && Math.abs(c.lng - item.lng) < 0.004)) {
+        localMatches.push(item);
+      }
+    }
+
+    setLocationSearchResults(localMatches.slice(0, 8));
     setIsSearchingLocation(true);
 
     // Online Nominatim query
@@ -452,6 +475,7 @@ export function InvestmentRadarClient() {
 
   // Handle Location Select
   const handleSelectLocationResult = (loc: LocationSearchResult) => {
+    userHasSelectedLocationRef.current = true;
     setCenterLat(loc.lat);
     setCenterLng(loc.lng);
     if (loc.isDistrictWide || loc.name.includes('Tüm İlçe') || loc.name.includes('İlçe Geneli')) {

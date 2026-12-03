@@ -24,6 +24,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { TURKEY_CITY_RENTAL_RATES } from '@/features/business-setup/data/district-rental-rates';
+import { getAllDistrictsForCity } from '@/features/shared/constants/turkey-geo-centers';
 import {
   ALL_SECTOR_INCENTIVE_PROFILES,
   getCityIncentiveZone,
@@ -102,13 +103,9 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
   const [isCopied, setIsCopied] = useState<boolean>(false);
   const [consultantFormSubmitted, setConsultantFormSubmitted] = useState<boolean>(false);
 
-  // İl & İlçe Seçenekleri
+  // İl ve İlçe Seçenekleri (81 İl · 973 Resmi İlçe)
   const cityOptions = useMemo(() => Object.keys(TURKEY_CITY_RENTAL_RATES), []);
-  const districtOptions = useMemo(() => {
-    const cityData = TURKEY_CITY_RENTAL_RATES[selectedCity];
-    if (!cityData || !cityData.districtRates) return ['Merkez'];
-    return Object.keys(cityData.districtRates);
-  }, [selectedCity]);
+  const districtOptions = useMemo(() => getAllDistrictsForCity(selectedCity), [selectedCity]);
 
   // Seçili İl Bölgesel Teşvik Derecesi
   const incentiveZone = useMemo(() => getCityIncentiveZone(selectedCity), [selectedCity]);

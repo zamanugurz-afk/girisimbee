@@ -3,6 +3,14 @@ import {
   MerchantSectorCategory,
   MerchantSectorTab,
 } from '@/features/merchant-referral/types/merchant-referral.types';
+import {
+  TURKEY_ALL_81_CITIES,
+  TURKEY_ALL_CITY_DISTRICTS,
+  TURKEY_CITY_GEO_CENTERS,
+  TURKEY_DISTRICT_GEO_CENTERS,
+  resolveTurkeyGeoCenter,
+  type TurkeyGeoCenter,
+} from '@/features/shared/constants/turkey-geo-centers';
 
 export const MERCHANT_SECTOR_TABS: MerchantSectorTab[] = [
   {
@@ -1247,170 +1255,23 @@ export const ALL_NEIGHBOR_PARTNERS: string[] = Array.from(
 ).sort((a, b) => a.localeCompare(b, 'tr-TR'));
 
 // =============================================================================
-// REFERANS HARİTASI İL, İLÇE VE KOORDİNAT MERKEZLERİ
+// REFERANS HARİTASI İL, İLÇE VE KOORDİNAT MERKEZLERİ (81 İL · 973 RESMİ İLÇE)
 // =============================================================================
-export interface LocationCenter {
-  lat: number;
-  lng: number;
-  zoom: number;
-}
+export type LocationCenter = TurkeyGeoCenter;
 
-export const TURKEY_REFERANS_CITIES = [
-  'İstanbul',
-  'Ankara',
-  'İzmir',
-  'Bursa',
-  'Antalya',
-  'Adana',
-  'Kocaeli',
-  'Gaziantep',
-  'Konya',
-  'Eskişehir',
-  'Muğla',
-] as const;
+export const TURKEY_REFERANS_CITIES = TURKEY_ALL_81_CITIES;
 
-export const TURKEY_CITY_DISTRICTS: Record<string, string[]> = {
-  'İstanbul': [
-    'Kadıköy',
-    'Üsküdar',
-    'Ataşehir',
-    'Beşiktaş',
-    'Şişli',
-    'Maltepe',
-    'Kartal',
-    'Bakırköy',
-    'Beyoğlu',
-    'Fatih',
-    'Sarıyer',
-    'Pendik',
-    'Ümraniye',
-  ],
-  'Ankara': ['Çankaya', 'Yenimahalle', 'Keçiören', 'Etimesgut', 'Mamak', 'Gölbaşı'],
-  'İzmir': ['Konak', 'Karşıyaka', 'Bornova', 'Bayraklı', 'Buca', 'Çiğli', 'Alsancak'],
-  'Bursa': ['Nilüfer', 'Osmangazi', 'Yıldırım', 'Mudanya'],
-  'Antalya': ['Muratpaşa', 'Konyaaltı', 'Kepez', 'Alanya'],
-  'Adana': ['Seyhan', 'Çukurova', 'Yüreğir'],
-  'Kocaeli': ['İzmit', 'Gebze', 'Gölcük'],
-  'Gaziantep': ['Şahinbey', 'Şehitkamil'],
-  'Konya': ['Selçuklu', 'Meram', 'Karatay'],
-  'Eskişehir': ['Tepebaşı', 'Odunpazarı'],
-  'Muğla': ['Bodrum', 'Fethiye', 'Marmaris', 'Menteşe'],
-};
+export const TURKEY_CITY_DISTRICTS: Record<string, string[]> = TURKEY_ALL_CITY_DISTRICTS;
 
-export const DISTRICT_GEO_CENTERS: Record<string, LocationCenter> = {
-  // İSTANBUL
-  'İstanbul-Kadıköy': { lat: 40.9880, lng: 29.0340, zoom: 14 },
-  'İstanbul-Üsküdar': { lat: 41.0265, lng: 29.0165, zoom: 14 },
-  'İstanbul-Ataşehir': { lat: 40.9833, lng: 29.1167, zoom: 14 },
-  'İstanbul-Beşiktaş': { lat: 41.0428, lng: 29.0077, zoom: 14 },
-  'İstanbul-Şişli': { lat: 41.0600, lng: 28.9870, zoom: 14 },
-  'İstanbul-Maltepe': { lat: 40.9250, lng: 29.1350, zoom: 14 },
-  'İstanbul-Kartal': { lat: 40.8885, lng: 29.1855, zoom: 14 },
-  'İstanbul-Bakırköy': { lat: 40.9800, lng: 28.8720, zoom: 14 },
-  'İstanbul-Beyoğlu': { lat: 41.0370, lng: 28.9770, zoom: 14 },
-  'İstanbul-Fatih': { lat: 41.0180, lng: 28.9490, zoom: 14 },
-  'İstanbul-Sarıyer': { lat: 41.1667, lng: 29.0500, zoom: 13 },
-  'İstanbul-Pendik': { lat: 40.8750, lng: 29.2330, zoom: 13 },
-  'İstanbul-Ümraniye': { lat: 41.0330, lng: 29.1160, zoom: 14 },
-
-  // ANKARA
-  'Ankara-Çankaya': { lat: 39.9042, lng: 32.8597, zoom: 14 },
-  'Ankara-Yenimahalle': { lat: 39.9650, lng: 32.8120, zoom: 14 },
-  'Ankara-Keçiören': { lat: 39.9830, lng: 32.8650, zoom: 14 },
-  'Ankara-Etimesgut': { lat: 39.9500, lng: 32.6833, zoom: 14 },
-  'Ankara-Mamak': { lat: 39.9300, lng: 32.9100, zoom: 14 },
-  'Ankara-Gölbaşı': { lat: 39.7900, lng: 32.8050, zoom: 14 },
-
-  // İZMİR
-  'İzmir-Konak': { lat: 38.4192, lng: 27.1287, zoom: 14 },
-  'İzmir-Karşıyaka': { lat: 38.4590, lng: 27.1120, zoom: 14 },
-  'İzmir-Bornova': { lat: 38.4680, lng: 27.2180, zoom: 14 },
-  'İzmir-Bayraklı': { lat: 38.4625, lng: 27.1685, zoom: 14 },
-  'İzmir-Buca': { lat: 38.3850, lng: 27.1750, zoom: 14 },
-  'İzmir-Çiğli': { lat: 38.4950, lng: 27.0600, zoom: 14 },
-  'İzmir-Alsancak': { lat: 38.4380, lng: 27.1420, zoom: 14 },
-
-  // BURSA
-  'Bursa-Nilüfer': { lat: 40.2185, lng: 28.9830, zoom: 14 },
-  'Bursa-Osmangazi': { lat: 40.1885, lng: 29.0610, zoom: 14 },
-  'Bursa-Yıldırım': { lat: 40.1925, lng: 29.1025, zoom: 14 },
-  'Bursa-Mudanya': { lat: 40.3750, lng: 28.8833, zoom: 14 },
-
-  // ANTALYA
-  'Antalya-Muratpaşa': { lat: 36.8841, lng: 30.7056, zoom: 14 },
-  'Antalya-Konyaaltı': { lat: 36.8700, lng: 30.6300, zoom: 14 },
-  'Antalya-Kepez': { lat: 36.9300, lng: 30.6800, zoom: 14 },
-  'Antalya-Alanya': { lat: 36.5438, lng: 31.9998, zoom: 14 },
-
-  // ADANA
-  'Adana-Seyhan': { lat: 36.9950, lng: 35.3250, zoom: 14 },
-  'Adana-Çukurova': { lat: 37.0500, lng: 35.2800, zoom: 14 },
-  'Adana-Yüreğir': { lat: 36.9850, lng: 35.3500, zoom: 14 },
-
-  // KOCAELİ
-  'Kocaeli-İzmit': { lat: 40.7650, lng: 29.9400, zoom: 14 },
-  'Kocaeli-Gebze': { lat: 40.8028, lng: 29.4306, zoom: 14 },
-  'Kocaeli-Gölcük': { lat: 40.7180, lng: 29.8250, zoom: 14 },
-
-  // GAZİANTEP
-  'Gaziantep-Şahinbey': { lat: 37.0500, lng: 37.3600, zoom: 14 },
-  'Gaziantep-Şehitkamil': { lat: 37.0850, lng: 37.3800, zoom: 14 },
-
-  // KONYA
-  'Konya-Selçuklu': { lat: 37.9150, lng: 32.4850, zoom: 14 },
-  'Konya-Meram': { lat: 37.8600, lng: 32.4400, zoom: 14 },
-  'Konya-Karatay': { lat: 37.8700, lng: 32.5100, zoom: 14 },
-
-  // ESKİŞEHİR
-  'Eskişehir-Tepebaşı': { lat: 39.7850, lng: 30.5100, zoom: 14 },
-  'Eskişehir-Odunpazarı': { lat: 39.7600, lng: 30.5300, zoom: 14 },
-
-  // MUĞLA
-  'Muğla-Bodrum': { lat: 37.0383, lng: 27.4292, zoom: 14 },
-  'Muğla-Fethiye': { lat: 36.6214, lng: 29.1164, zoom: 14 },
-  'Muğla-Marmaris': { lat: 36.8550, lng: 28.2740, zoom: 14 },
-  'Muğla-Menteşe': { lat: 37.2153, lng: 28.3636, zoom: 14 },
-};
+export const DISTRICT_GEO_CENTERS: Record<string, LocationCenter> = TURKEY_DISTRICT_GEO_CENTERS;
 
 // =============================================================================
-// TÜRKİYE İL GENEL MERKEZ VE ZOOM KOORDİNATLARI (TÜMÜ SEÇİLDİĞİNDE)
+// TÜRKİYE İL GENEL MERKEZ VE ZOOM KOORDİNATLARI (81 İL — TÜMÜ SEÇİLDİĞİNDE)
 // =============================================================================
-export const CITY_GEO_CENTERS: Record<string, LocationCenter> = {
-  'İstanbul': { lat: 41.0151, lng: 29.0200, zoom: 10 },
-  'Ankara': { lat: 39.9334, lng: 32.8597, zoom: 10 },
-  'İzmir': { lat: 38.4237, lng: 27.1428, zoom: 10 },
-  'Bursa': { lat: 40.1885, lng: 29.0610, zoom: 10 },
-  'Antalya': { lat: 36.8969, lng: 30.7133, zoom: 10 },
-  'Adana': { lat: 37.0000, lng: 35.3213, zoom: 10 },
-  'Kocaeli': { lat: 40.7654, lng: 29.9406, zoom: 10 },
-  'Gaziantep': { lat: 37.0662, lng: 37.3833, zoom: 10 },
-  'Konya': { lat: 37.8746, lng: 32.4932, zoom: 10 },
-  'Eskişehir': { lat: 39.7767, lng: 30.5206, zoom: 10 },
-  'Muğla': { lat: 37.0500, lng: 28.1000, zoom: 9 },
-};
+export const CITY_GEO_CENTERS: Record<string, LocationCenter> = TURKEY_CITY_GEO_CENTERS;
 
 export function getDistrictGeoCenter(city: string, district?: string): LocationCenter {
-  // Eğer "Tümü" seçildiyse veya ilçe belirtilmediyse ilin tamamını gösteren merkez koordinatları
-  if (!district || district === 'all' || district === 'Tümü' || district.toLowerCase() === 'tümü') {
-    if (CITY_GEO_CENTERS[city]) {
-      return CITY_GEO_CENTERS[city];
-    }
-  }
-  const key = `${city}-${district}`;
-  if (DISTRICT_GEO_CENTERS[key]) {
-    return DISTRICT_GEO_CENTERS[key];
-  }
-  // Şehir adıyla başlayan ilk ilçeyi bul
-  const fallbackKey = Object.keys(DISTRICT_GEO_CENTERS).find((k) =>
-    k.toLowerCase().startsWith(`${city.toLowerCase()}-`),
-  );
-  if (fallbackKey && DISTRICT_GEO_CENTERS[fallbackKey]) {
-    return DISTRICT_GEO_CENTERS[fallbackKey];
-  }
-  if (CITY_GEO_CENTERS[city]) {
-    return CITY_GEO_CENTERS[city];
-  }
-  return { lat: 40.9880, lng: 29.0340, zoom: 14 }; // Default Kadıköy
+  return resolveTurkeyGeoCenter(city, district);
 }
 
 // =============================================================================

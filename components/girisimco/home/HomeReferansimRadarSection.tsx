@@ -165,24 +165,21 @@ export function HomeReferansimRadarSection({
   );
   const [radiusMeters, setRadiusMeters] = useState<number>(1000);
 
-  // Dışarıdan gelen lokasyon senkronizasyonu
+  // Dışarıdan gelen lokasyon senkronizasyonu (atomik il + ilçe eşlemesi — eski şehirle koordinat çakışmasını önler)
   useEffect(() => {
-    if (initialCity && initialCity !== selectedCity) {
-      setSelectedCity(initialCity);
-      const isAll = initialDistrict === 'all' || initialDistrict === 'Tümü';
-      setCenterCoords(getDistrictGeoCenter(initialCity, isAll ? 'all' : (initialDistrict || 'Merkez')));
-      setRadiusMeters(isAll ? 25000 : 1000);
-    }
-  }, [initialCity]);
+    const nextCity = initialCity || selectedCity;
+    const nextDistrict = initialDistrict || selectedDistrict;
+    if (nextCity === selectedCity && nextDistrict === selectedDistrict) return;
 
-  useEffect(() => {
-    if (initialDistrict && initialDistrict !== selectedDistrict) {
-      setSelectedDistrict(initialDistrict);
-      const isAll = initialDistrict === 'all' || initialDistrict === 'Tümü';
-      setCenterCoords(getDistrictGeoCenter(selectedCity, isAll ? 'all' : initialDistrict));
-      setRadiusMeters(isAll ? 25000 : 1000);
-    }
-  }, [initialDistrict]);
+    setSelectedCity(nextCity);
+    setSelectedDistrict(nextDistrict);
+    const isAll =
+      nextDistrict === 'all'
+      || nextDistrict === 'Tümü'
+      || nextDistrict.toLocaleLowerCase('tr-TR').startsWith('tüm ');
+    setCenterCoords(getDistrictGeoCenter(nextCity, isAll ? 'all' : nextDistrict));
+    setRadiusMeters(isAll ? 25000 : 1000);
+  }, [initialCity, initialDistrict]);
 
   // Şehir değiştiğinde: eğer "Tümü" seçiliyse tüm ili koru, değilse o ilin ilk ilçesini seç
   const handleCityChange = (city: string) => {

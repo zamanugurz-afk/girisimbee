@@ -2094,11 +2094,29 @@ export function resolveDemographicProfile(
   const radiusKm = radiusMeters / 1000;
   const areaKm2 = Math.PI * Math.pow(radiusKm, 2);
 
-  const loc = (locationName || '').toLowerCase().trim();
+  const normalizeTr = (value: string) =>
+    (value || '')
+      .replace(/İ/g, 'i')
+      .replace(/I/g, 'ı')
+      .replace(/Ğ/g, 'g')
+      .replace(/Ü/g, 'u')
+      .replace(/Ş/g, 's')
+      .replace(/Ö/g, 'o')
+      .replace(/Ç/g, 'c')
+      .replace(/ğ/g, 'g')
+      .replace(/ü/g, 'u')
+      .replace(/ş/g, 's')
+      .replace(/ö/g, 'o')
+      .replace(/ç/g, 'c')
+      .replace(/ı/g, 'i')
+      .toLowerCase()
+      .trim();
+
+  const loc = normalizeTr(locationName || '');
 
   // Find best matching census metadata by name (longest/most specific name first so 'sarıkamış' matches before 'kars')
   let matchedMeta: DistrictCensusMeta | undefined = TURKEY_CENSUS_INDEX
-    .filter((m) => loc.includes(m.name.toLowerCase()))
+    .filter((m) => loc.includes(normalizeTr(m.name)))
     .sort((a, b) => b.name.length - a.name.length)[0];
 
   // High-precision coordinate fallbacks if location name text is generic

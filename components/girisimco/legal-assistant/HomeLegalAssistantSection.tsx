@@ -40,6 +40,7 @@ import type {
   DocumentTemplateContent,
 } from '@/features/legal-assistant/types/legal-assistant.types';
 import { TURKEY_CITY_RENTAL_RATES } from '@/features/business-setup/data/district-rental-rates';
+import { getAllDistrictsForCity } from '@/features/shared/constants/turkey-geo-centers';
 import { useUnifiedCockpit } from '@/features/common/context/UnifiedCockpitContext';
 import { getRegulatoryBadgeText } from '@/features/common/config/market-version.config';
 import { Button } from '@/components/ui/button';
@@ -141,13 +142,7 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
   const [isCopied, setIsCopied] = useState<boolean>(false);
 
   const cityOptions = useMemo(() => Object.keys(TURKEY_CITY_RENTAL_RATES), []);
-  const districtOptions = useMemo(() => {
-    const cityData = TURKEY_CITY_RENTAL_RATES[selectedCity];
-    if (cityData?.districtRates) {
-      return Object.keys(cityData.districtRates);
-    }
-    return ['Merkez', 'Kadıköy', 'Beşiktaş', 'Maltepe', 'Çankaya'];
-  }, [selectedCity]);
+  const districtOptions = useMemo(() => getAllDistrictsForCity(selectedCity), [selectedCity]);
 
   const availableRoadmaps = useMemo(() => {
     return ALL_LEGAL_ROADMAPS;
