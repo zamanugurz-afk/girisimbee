@@ -421,6 +421,14 @@ export function MarketplaceBrowseView({
             </aside>
           )}
 
+          {/* FİLTRE İLE İLANLAR ARASI DİKEY GİRİŞİMBEE AYRIM ÇİZGİSİ */}
+          {showSidebarFilter && (
+            <div
+              className="hidden lg:block w-px self-stretch my-3 bg-slate-200/90 dark:bg-zinc-800 shrink-0"
+              aria-hidden="true"
+            />
+          )}
+
           {/* SAĞ ANA VİTRİN ALANI — Süper İlanlar ve Alttaki İlanlar Birebir Aynı Sütun Çizgisinde */}
           <div className={cn('min-w-0', showSidebarFilter ? 'flex-1' : 'w-full')}>
             <div className="flex items-center justify-center gap-2.5 xl:gap-3.5">
