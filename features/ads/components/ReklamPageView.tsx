@@ -75,10 +75,10 @@ const PORCELAIN_CARD_CLASS = cn(
 );
 
 const INPUT_CLASS =
-  'h-[34px] min-h-[34px] rounded-xl border-slate-200/90 dark:border-zinc-800 bg-slate-50/60 focus-visible:bg-white focus-visible:border-amber-400 focus-visible:ring-amber-400/20 dark:bg-zinc-950/60 px-3 font-display text-[12px] font-medium tracking-[-0.01em] text-[#0F172A] dark:text-zinc-100 placeholder:font-normal placeholder:text-slate-400 shadow-none transition-colors';
+  'h-10 min-h-[40px] rounded-xl border-slate-200/90 dark:border-zinc-800 bg-slate-50/60 focus-visible:bg-white focus-visible:border-amber-400 focus-visible:ring-amber-400/20 dark:bg-zinc-950/60 px-3.5 font-display text-[13px] font-medium tracking-[-0.01em] text-[#0F172A] dark:text-zinc-100 placeholder:font-normal placeholder:text-slate-400 shadow-none transition-colors';
 
 const TEXTAREA_CLASS =
-  'min-h-[58px] rounded-xl border-slate-200/90 dark:border-zinc-800 bg-slate-50/60 focus-visible:bg-white focus-visible:border-amber-400 focus-visible:ring-amber-400/20 dark:bg-zinc-950/60 px-3 py-2 font-display text-[12px] font-medium tracking-[-0.01em] text-[#0F172A] dark:text-zinc-100 placeholder:font-normal placeholder:text-slate-400 shadow-none transition-colors resize-none';
+  'min-h-[78px] rounded-xl border-slate-200/90 dark:border-zinc-800 bg-slate-50/60 focus-visible:bg-white focus-visible:border-amber-400 focus-visible:ring-amber-400/20 dark:bg-zinc-950/60 px-3.5 py-2.5 font-display text-[13px] font-medium tracking-[-0.01em] text-[#0F172A] dark:text-zinc-100 placeholder:font-normal placeholder:text-slate-400 shadow-none transition-colors resize-none';
 
 export function ReklamPageView() {
   const { user, isLoading: authLoading } = useAuth();
@@ -185,17 +185,17 @@ export function ReklamPageView() {
 
   return (
     <div className="gc-header-offset min-h-[100svh] flex flex-col justify-center min-w-0 overflow-x-clip bg-slate-100/45 dark:bg-background">
-      <div className="mx-auto w-full max-w-[1040px] px-4 py-5 sm:px-5 lg:px-6">
+      <div className="mx-auto w-full max-w-[1220px] px-4 py-6 sm:px-6 lg:px-8">
         {doneId ? (
-          <div className={cn(PORCELAIN_CARD_CLASS, 'mx-auto max-w-md')}>
-            <div className="px-6 pt-7 pb-5 text-center bg-gradient-to-b from-amber-50/40 via-white to-white dark:from-amber-500/[0.06] dark:via-zinc-900 dark:to-zinc-900">
-              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                <CheckCircle2 className="h-5 w-5" aria-hidden />
+          <div className={cn(PORCELAIN_CARD_CLASS, 'mx-auto max-w-lg')}>
+            <div className="px-6 pt-8 pb-6 text-center bg-gradient-to-b from-amber-50/40 via-white to-white dark:from-amber-500/[0.06] dark:via-zinc-900 dark:to-zinc-900">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                <CheckCircle2 className="h-6 w-6" aria-hidden />
               </div>
-              <h1 className="mt-3.5 font-display text-lg font-semibold tracking-[-0.015em] text-[#0F172A] dark:text-zinc-100">
+              <h1 className="mt-4 font-display text-xl font-semibold tracking-[-0.015em] text-[#0F172A] dark:text-zinc-100">
                 {publishedItemId ? 'İlanınız Yayına Alındı' : 'Talebiniz Alındı'}
               </h1>
-              <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-600 dark:text-zinc-400">
+              <p className="mt-2 text-[13px] leading-relaxed text-slate-600 dark:text-zinc-400">
                 {publishedItemId
                   ? 'Ödemeniz başarıyla doğrulandı. Fırsat kartınız Girişimbee Market vitrininde yayında.'
                   : `Ekibimiz talebinizi inceleyip ${CONTACT_EMAILS.ads} üzerinden sizinle iletişime geçecektir.`}
@@ -204,54 +204,53 @@ export function ReklamPageView() {
 
             <div className="h-px mx-5 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
 
-            <div className="p-4 flex flex-wrap items-center justify-center gap-2">
+            <div className="p-5 flex flex-wrap items-center justify-center gap-2.5">
               {publishedItemId ? (
                 <Link href={`/market/${publishedItemId}`} className="group">
-                  <div className="gc-incele-hover-pulse rounded-xl bg-amber-50/95 group-hover:bg-amber-500 border border-amber-200/80 group-hover:border-amber-500 py-2 px-4 flex items-center gap-1.5 transition-colors duration-200">
-                    <span className="font-display text-[12px] font-semibold text-amber-950 group-hover:text-slate-950">
+                  <div className="gc-incele-hover-pulse rounded-xl bg-amber-50/95 group-hover:bg-amber-500 border border-amber-200/80 group-hover:border-amber-500 py-2.5 px-4 flex items-center gap-1.5 transition-colors duration-200">
+                    <span className="font-display text-[13px] font-semibold text-amber-950 group-hover:text-slate-950">
                       Kartı Görüntüle
                     </span>
-                    <ArrowRight className="h-3.5 w-3.5 text-amber-950 group-hover:text-slate-950" aria-hidden />
+                    <ArrowRight className="h-4 w-4 text-amber-950 group-hover:text-slate-950" aria-hidden />
                   </div>
                 </Link>
               ) : (
                 <Button
                   type="button"
                   variant="outline"
-                  size="sm"
-                  className="rounded-xl font-display text-[12px]"
+                  className="rounded-xl font-display text-[13px]"
                   onClick={() => setDoneId(null)}
                 >
                   Yeni Başvuru
                 </Button>
               )}
-              <Button asChild variant="outline" size="sm" className="rounded-xl font-display text-[12px]">
+              <Button asChild variant="outline" className="rounded-xl font-display text-[13px]">
                 <Link href={ADS_ROUTES.market}>Market Vitrini</Link>
               </Button>
             </div>
           </div>
         ) : (
-          <div className="flex flex-col lg:flex-row lg:items-start gap-4 xl:gap-5">
+          <div className="flex flex-col lg:flex-row lg:items-start gap-5 xl:gap-6">
             {/* SOL SÜTUN: KONTROL KARTI + YATAY AYRIM ÇİZGİSİ + CANLI ÖNİZLEME / SÜREÇ KARTI */}
-            <aside className="w-full lg:w-[258px] shrink-0 font-display flex flex-col gap-3">
+            <aside className="w-full lg:w-[300px] shrink-0 font-display flex flex-col gap-4">
               {/* 1. ÜST KONTROL KARTI */}
               <div className={cn(PORCELAIN_CARD_CLASS, 'flex flex-col')}>
-                <div className="px-3.5 pt-3 pb-2.5 bg-gradient-to-b from-amber-50/40 via-white to-white dark:from-amber-500/[0.06] dark:via-zinc-900 dark:to-zinc-900">
+                <div className="px-4 pt-4 pb-3 bg-gradient-to-b from-amber-50/40 via-white to-white dark:from-amber-500/[0.06] dark:via-zinc-900 dark:to-zinc-900">
                   <Link
                     href={ADS_ROUTES.market}
-                    className="mb-1 inline-flex items-center gap-1 font-display text-[10px] font-semibold text-slate-500 hover:text-amber-700 dark:text-zinc-400 dark:hover:text-amber-400 transition-colors"
+                    className="mb-1.5 inline-flex items-center gap-1 font-display text-[11px] font-semibold text-slate-500 hover:text-amber-700 dark:text-zinc-400 dark:hover:text-amber-400 transition-colors"
                   >
-                    <ArrowLeft className="h-2.5 w-2.5" />
+                    <ArrowLeft className="h-3 w-3" />
                     <span>Girişimbee Market</span>
                   </Link>
-                  <h1 className="font-display text-[14.5px] font-semibold tracking-[-0.015em] leading-[1.28] text-[#0F172A] dark:text-zinc-100">
+                  <h1 className="font-display text-[16px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#0F172A] dark:text-zinc-100">
                     Çözümünü Yayınla
                   </h1>
                 </div>
 
-                <div className="h-px mx-3 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0" aria-hidden="true" />
+                <div className="h-px mx-3.5 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0" aria-hidden="true" />
 
-                <div className="p-3 flex flex-col gap-1.5">
+                <div className="p-3.5 flex flex-col gap-2">
                   <TabButton
                     active={tab === 'market_ad'}
                     onClick={() => setTab('market_ad')}
@@ -269,26 +268,26 @@ export function ReklamPageView() {
                   />
                 </div>
 
-                <div className="h-px mx-3 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0" aria-hidden="true" />
+                <div className="h-px mx-3.5 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0" aria-hidden="true" />
 
-                <div className="px-3.5 py-2.5 space-y-1.5">
+                <div className="px-4 py-3 space-y-2">
                   {(tab === 'market_ad'
                     ? [
-                        `${MARKET_AD_PRICE_LABEL} sabit ücret`,
+                        `${MARKET_AD_PRICE_LABEL} sabit yayın ücreti`,
                         'Ana sayfa ve Market vitrini',
                         'Ödeme sonrası anında yayında',
                       ]
                     : [
-                        'Özel kurumsal paket',
+                        'Özel kurumsal çözüm paketi',
                         'Doğrudan ekip incelemesi',
-                        '24 saat içinde dönüş',
+                        '24 saat içinde geri dönüş',
                       ]
                   ).map((point) => (
                     <div
                       key={point}
-                      className="flex items-center gap-2 text-[11px] leading-snug text-slate-600 dark:text-zinc-400"
+                      className="flex items-center gap-2 text-[12px] leading-snug text-slate-600 dark:text-zinc-400"
                     >
-                      <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400">
+                      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400">
                         <Check className="h-2.5 w-2.5 stroke-[2.5]" />
                       </span>
                       <span>{point}</span>
@@ -296,13 +295,13 @@ export function ReklamPageView() {
                   ))}
                 </div>
 
-                <div className="h-px mx-3 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0" aria-hidden="true" />
+                <div className="h-px mx-3.5 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0" aria-hidden="true" />
 
-                <div className="p-3 pt-2.5">
+                <div className="p-3.5 pt-3">
                   <Link href={ADS_ROUTES.market} className="group block w-full">
-                    <div className="gc-incele-hover-pulse w-full rounded-xl bg-amber-50/95 group-hover:bg-amber-500 dark:bg-amber-500/15 dark:group-hover:bg-amber-500 border border-amber-200/80 group-hover:border-amber-500 dark:border-amber-500/25 py-2 px-3 flex items-center justify-center gap-1.5 transition-colors duration-200">
-                      <Store className="h-3 w-3 text-amber-950 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-colors" />
-                      <span className="font-display text-[12px] font-semibold tracking-[0.02em] text-amber-950 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-colors duration-200">
+                    <div className="gc-incele-hover-pulse w-full rounded-xl bg-amber-50/95 group-hover:bg-amber-500 dark:bg-amber-500/15 dark:group-hover:bg-amber-500 border border-amber-200/80 group-hover:border-amber-500 dark:border-amber-500/25 py-2.5 px-3 flex items-center justify-center gap-1.5 transition-colors duration-200">
+                      <Store className="h-3.5 w-3.5 text-amber-950 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-colors" />
+                      <span className="font-display text-[12.5px] font-semibold tracking-[0.02em] text-amber-950 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-colors duration-200">
                         Market Vitrini
                       </span>
                     </div>
@@ -316,21 +315,21 @@ export function ReklamPageView() {
               {/* 2. ALT KART: CANLI MARKET KART ÖNİZLEMESİ VEYA İŞ BİRLİĞİ SÜRECİ */}
               {tab === 'market_ad' ? (
                 <article className={cn(PORCELAIN_CARD_CLASS, 'flex flex-col')}>
-                  <div className="p-2 bg-white dark:bg-zinc-900">
-                    <div className="relative h-[120px] w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-zinc-800 ring-1 ring-slate-900/[0.04] dark:ring-white/[0.06]">
+                  <div className="p-2.5 bg-white dark:bg-zinc-900">
+                    <div className="relative h-[144px] w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-zinc-800 ring-1 ring-slate-900/[0.04] dark:ring-white/[0.06]">
                       {market.imageUrl ? (
                         <Image
                           src={market.imageUrl}
                           alt="Canlı kart önizlemesi"
                           fill
                           className="object-cover object-center"
-                          sizes="258px"
+                          sizes="300px"
                           unoptimized
                         />
                       ) : (
-                        <div className="flex h-full w-full flex-col items-center justify-center gap-1 text-slate-400">
-                          <Store className="h-5 w-5 opacity-35" />
-                          <span className="font-display text-[10px] font-medium">
+                        <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 text-slate-400">
+                          <Store className="h-6 w-6 opacity-35" />
+                          <span className="font-display text-[11px] font-medium">
                             Canlı Kart Önizlemesi
                           </span>
                         </div>
@@ -338,24 +337,24 @@ export function ReklamPageView() {
                     </div>
                   </div>
 
-                  <div className="h-px mx-2.5 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0" aria-hidden="true" />
+                  <div className="h-px mx-3 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0" aria-hidden="true" />
 
-                  <div className="flex flex-1 flex-col justify-between px-3 pt-2.5 pb-3 bg-gradient-to-b from-amber-50/25 via-white to-white dark:from-amber-500/[0.04] dark:via-zinc-900 dark:to-zinc-900">
+                  <div className="flex flex-1 flex-col justify-between px-3.5 pt-3 pb-3.5 bg-gradient-to-b from-amber-50/25 via-white to-white dark:from-amber-500/[0.04] dark:via-zinc-900 dark:to-zinc-900">
                     <div className="min-w-0">
-                      <span className="block font-display text-[9.5px] font-semibold tracking-[0.04em] text-amber-700/90 dark:text-amber-400/90 truncate">
+                      <span className="block font-display text-[10.5px] font-semibold tracking-[0.04em] text-amber-700/90 dark:text-amber-400/90 truncate">
                         {market.company.trim() || 'Girişimbee Market · Seçili Fırsat'}
                       </span>
-                      <h3 className="mt-1 font-display text-[13px] font-semibold tracking-[-0.015em] leading-[1.26] text-[#0F172A] dark:text-zinc-100 line-clamp-2 min-h-[2.52em]">
+                      <h3 className="mt-1 font-display text-[14.5px] font-semibold tracking-[-0.015em] leading-[1.28] text-[#0F172A] dark:text-zinc-100 line-clamp-2 min-h-[2.56em]">
                         {market.title.trim() || 'Fırsat Başlığınız Burada Görünür'}
                       </h3>
-                      <p className="mt-1 text-[11px] leading-[1.42] text-slate-600 dark:text-zinc-400 line-clamp-2 min-h-[2.84em]">
+                      <p className="mt-1.5 text-[12px] leading-[1.45] text-slate-600 dark:text-zinc-400 line-clamp-2 min-h-[2.9em]">
                         {market.description.trim()
                           || 'Kart açıklaması burada yer alır. Sunduğunuz avantajı kısaca özetleyin.'}
                       </p>
                     </div>
 
-                    <div className="mt-2.5 w-full rounded-xl bg-amber-50/95 border border-amber-200/80 dark:bg-amber-500/15 dark:border-amber-500/25 py-1.5 px-3 flex items-center justify-center">
-                      <span className="font-display text-[11.5px] font-semibold tracking-[0.02em] text-amber-950 dark:text-amber-300">
+                    <div className="mt-3 w-full rounded-xl bg-amber-50/95 border border-amber-200/80 dark:bg-amber-500/15 dark:border-amber-500/25 py-2 px-3 flex items-center justify-center">
+                      <span className="font-display text-[12.5px] font-semibold tracking-[0.02em] text-amber-950 dark:text-amber-300">
                         {market.ctaLabel.trim() || 'Fırsatı İncele'}
                       </span>
                     </div>
@@ -363,25 +362,25 @@ export function ReklamPageView() {
                 </article>
               ) : (
                 <div className={cn(PORCELAIN_CARD_CLASS, 'flex flex-col')}>
-                  <div className="px-3.5 pt-3 pb-2.5 bg-gradient-to-b from-amber-50/35 via-white to-white dark:from-amber-500/[0.05] dark:via-zinc-900 dark:to-zinc-900">
-                    <h3 className="font-display text-[13px] font-semibold text-[#0F172A] dark:text-zinc-100">
+                  <div className="px-4 pt-3.5 pb-3 bg-gradient-to-b from-amber-50/35 via-white to-white dark:from-amber-500/[0.05] dark:via-zinc-900 dark:to-zinc-900">
+                    <h3 className="font-display text-[14.5px] font-semibold text-[#0F172A] dark:text-zinc-100">
                       İş Birliği Süreci
                     </h3>
-                    <p className="mt-0.5 text-[10.5px] leading-relaxed text-slate-500 dark:text-zinc-400">
+                    <p className="mt-1 text-[11.5px] leading-relaxed text-slate-500 dark:text-zinc-400">
                       Kapsam incelendikten sonra özel görünürlük planı birlikte netleştirilir.
                     </p>
                   </div>
 
-                  <div className="h-px mx-3 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
+                  <div className="h-px mx-3.5 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
 
-                  <div className="p-3.5 space-y-2 text-[11px] text-slate-600 dark:text-zinc-400">
+                  <div className="p-4 space-y-2.5 text-[12px] text-slate-600 dark:text-zinc-400">
                     {[
                       'Talep ve kapsam bilgileri ekibimize ulaşır.',
                       '24 saat içinde özel teklif paylaşılır.',
                       'Onay sonrası vitrinde canlıya alınır.',
                     ].map((step, i) => (
-                      <div key={step} className="flex items-start gap-2">
-                        <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-500/15 font-display text-[10px] font-bold text-amber-800 dark:text-amber-300">
+                      <div key={step} className="flex items-start gap-2.5">
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-500/15 font-display text-[11px] font-bold text-amber-800 dark:text-amber-300">
                           {i + 1}
                         </span>
                         <span className="leading-snug">{step}</span>
@@ -389,10 +388,10 @@ export function ReklamPageView() {
                     ))}
                   </div>
 
-                  <div className="h-px mx-3 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
+                  <div className="h-px mx-3.5 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
 
-                  <div className="px-3.5 py-2.5 flex items-center gap-2 text-[11px] text-slate-700 dark:text-zinc-300">
-                    <Mail className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                  <div className="px-4 py-3 flex items-center gap-2 text-[12px] text-slate-700 dark:text-zinc-300">
+                    <Mail className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
                     <a
                       href={`mailto:${CONTACT_EMAILS.ads}`}
                       className="font-display font-semibold hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
@@ -406,33 +405,33 @@ export function ReklamPageView() {
 
             {/* SOL SÜTUN İLE FORM ARASI DİKEY GİRİŞİMBEE AYRIM ÇİZGİSİ */}
             <div
-              className="hidden lg:block w-px self-stretch my-2 bg-slate-200/90 dark:bg-zinc-800 shrink-0"
+              className="hidden lg:block w-px self-stretch my-2.5 bg-slate-200/90 dark:bg-zinc-800 shrink-0"
               aria-hidden="true"
             />
 
-            {/* SAĞ KOMPAKT PORSELEN FORM ALANI */}
+            {/* SAĞ PORSELEN FORM ALANI */}
             <div className="min-w-0 flex-1">
               {tab === 'market_ad' ? (
                 <form
                   onSubmit={(e) => void submitMarket(e)}
                   className={cn(PORCELAIN_CARD_CLASS, 'flex flex-col')}
                 >
-                  <div className="px-5 py-3.5 bg-gradient-to-b from-amber-50/35 via-white to-white dark:from-amber-500/[0.05] dark:via-zinc-900 dark:to-zinc-900">
-                    <div className="flex items-center justify-between gap-2">
-                      <h2 className="font-display text-[15.5px] font-semibold tracking-[-0.015em] text-[#0F172A] dark:text-zinc-100">
+                  <div className="px-6 py-4 bg-gradient-to-b from-amber-50/35 via-white to-white dark:from-amber-500/[0.05] dark:via-zinc-900 dark:to-zinc-900">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h2 className="font-display text-[18px] font-semibold tracking-[-0.015em] text-[#0F172A] dark:text-zinc-100">
                         Sponsorlu Fırsat / Reklam İlanı
                       </h2>
-                      <span className="inline-flex shrink-0 items-center rounded-lg border border-amber-300/80 bg-amber-50/90 dark:border-amber-500/30 dark:bg-amber-500/15 px-2.5 py-0.5 font-display text-[11px] font-semibold text-amber-950 dark:text-amber-300">
+                      <span className="inline-flex shrink-0 items-center rounded-lg border border-amber-300/80 bg-amber-50/90 dark:border-amber-500/30 dark:bg-amber-500/15 px-3 py-1 font-display text-[12px] font-semibold text-amber-950 dark:text-amber-300">
                         {MARKET_AD_PRICE_LABEL} · Anında Canlı
                       </span>
                     </div>
-                    <p className="mt-0.5 text-[11.5px] text-slate-500 dark:text-zinc-400">
+                    <p className="mt-1 text-[12.5px] text-slate-500 dark:text-zinc-400">
                       Kart bilgilerinizi doldurun, soldaki önizlemeden kontrol edin ve hemen yayınlayın.
                     </p>
 
                     {!user && !authLoading ? (
-                      <div className="mt-2.5 flex items-center gap-1.5 rounded-lg border border-amber-300/70 bg-amber-50/75 dark:border-amber-500/30 dark:bg-amber-500/10 px-3 py-1.5 text-[11.5px] font-medium text-amber-950 dark:text-amber-200">
-                        <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                      <div className="mt-3 flex items-center gap-2 rounded-xl border border-amber-300/70 bg-amber-50/75 dark:border-amber-500/30 dark:bg-amber-500/10 px-3.5 py-2 text-[12px] font-medium text-amber-950 dark:text-amber-200">
+                        <ShieldCheck className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
                         <span>
                           Ödeme ve yayın için{' '}
                           <Link href={loginUrl(ADS_ROUTES.public)} className="font-semibold underline underline-offset-2 hover:text-amber-700">
@@ -448,9 +447,9 @@ export function ReklamPageView() {
                     ) : null}
                   </div>
 
-                  <div className="h-px mx-5 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
+                  <div className="h-px mx-6 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
 
-                  <div className="px-5 py-4 space-y-3">
+                  <div className="px-6 py-5 space-y-4">
                     <ContactFields
                       values={market}
                       onChange={(patch) => setMarket((s) => ({ ...s, ...patch }))}
@@ -458,7 +457,7 @@ export function ReklamPageView() {
 
                     <div className="h-px bg-slate-200/70 dark:bg-zinc-800" aria-hidden="true" />
 
-                    <div className="grid gap-2.5 sm:grid-cols-[minmax(0,1fr)_160px]">
+                    <div className="grid gap-3.5 sm:grid-cols-[minmax(0,1fr)_180px]">
                       <Field label="Reklam başlığı *" htmlFor="ad-title">
                         <Input
                           id="ad-title"
@@ -485,7 +484,7 @@ export function ReklamPageView() {
                     <Field label="Kısa açıklama" htmlFor="ad-desc">
                       <Textarea
                         id="ad-desc"
-                        rows={2}
+                        rows={3}
                         maxLength={500}
                         value={market.description}
                         onChange={(e) => setMarket((s) => ({ ...s, description: e.target.value }))}
@@ -494,11 +493,11 @@ export function ReklamPageView() {
                       />
                     </Field>
 
-                    <div className="grid gap-2.5 sm:grid-cols-2 items-start">
-                      <div className="space-y-1">
+                    <div className="grid gap-3.5 sm:grid-cols-2 items-start">
+                      <div className="space-y-1.5">
                         <Label
                           htmlFor="ad-image-file"
-                          className="block font-display text-[10.5px] font-semibold tracking-[0.01em] text-slate-500 dark:text-zinc-400"
+                          className="block font-display text-[11.5px] font-semibold tracking-[0.01em] text-slate-600 dark:text-zinc-400"
                         >
                           Reklam görseli
                         </Label>
@@ -512,26 +511,26 @@ export function ReklamPageView() {
                           onChange={(e) => void handleImageSelect(e.target.files)}
                         />
                         {market.imageUrl ? (
-                          <div className="relative flex h-[54px] items-center gap-2.5 overflow-hidden rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-slate-50/70 px-2">
-                            <div className="relative h-10 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-200">
+                          <div className="relative flex h-[64px] items-center gap-3 overflow-hidden rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-slate-50/70 px-2.5">
+                            <div className="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-slate-200">
                               <Image
                                 src={market.imageUrl}
                                 alt="Reklam görseli önizleme"
                                 fill
                                 className="object-cover"
-                                sizes="64px"
+                                sizes="80px"
                                 unoptimized
                               />
                             </div>
                             <div className="min-w-0 flex-1">
-                              <span className="block truncate font-display text-[11.5px] font-semibold text-[#0F172A] dark:text-zinc-100">
+                              <span className="block truncate font-display text-[12.5px] font-semibold text-[#0F172A] dark:text-zinc-100">
                                 Görsel yüklendi
                               </span>
                               <button
                                 type="button"
                                 disabled={uploadingImage}
                                 onClick={() => imageInputRef.current?.click()}
-                                className="font-display text-[10.5px] font-medium text-amber-700 hover:underline cursor-pointer"
+                                className="font-display text-[11px] font-medium text-amber-700 hover:underline cursor-pointer"
                               >
                                 Değiştir
                               </button>
@@ -541,9 +540,9 @@ export function ReklamPageView() {
                               disabled={uploadingImage}
                               onClick={() => setMarket((s) => ({ ...s, imageUrl: '' }))}
                               aria-label="Görseli kaldır"
-                              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-200/70 hover:text-slate-700 cursor-pointer"
+                              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-200/70 hover:text-slate-700 cursor-pointer"
                             >
-                              <X className="h-3.5 w-3.5" />
+                              <X className="h-4 w-4" />
                             </button>
                           </div>
                         ) : (
@@ -568,24 +567,24 @@ export function ReklamPageView() {
                               void handleImageSelect(e.dataTransfer.files);
                             }}
                             className={cn(
-                              'flex h-[54px] w-full items-center gap-2.5 rounded-xl border border-dashed border-slate-300/90 dark:border-zinc-700',
-                              'bg-slate-50/70 dark:bg-zinc-950/60 px-3 text-left transition-colors cursor-pointer',
+                              'flex h-[64px] w-full items-center gap-3 rounded-xl border border-dashed border-slate-300/90 dark:border-zinc-700',
+                              'bg-slate-50/70 dark:bg-zinc-950/60 px-3.5 text-left transition-colors cursor-pointer',
                               'hover:border-amber-400 hover:bg-amber-50/40 dark:hover:bg-amber-500/10',
                               'disabled:pointer-events-none disabled:opacity-60',
                             )}
                           >
                             {uploadingImage ? (
-                              <Loader2 className="h-4 w-4 shrink-0 animate-spin text-amber-600" aria-hidden />
+                              <Loader2 className="h-5 w-5 shrink-0 animate-spin text-amber-600" aria-hidden />
                             ) : (
-                              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-400">
-                                <ImagePlus className="h-4 w-4" aria-hidden />
+                              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
+                                <ImagePlus className="h-4.5 w-4.5" aria-hidden />
                               </span>
                             )}
                             <span className="min-w-0">
-                              <span className="block font-display text-[11.5px] font-semibold text-[#0F172A] dark:text-zinc-100 leading-tight">
+                              <span className="block font-display text-[12.5px] font-semibold text-[#0F172A] dark:text-zinc-100 leading-tight">
                                 {uploadingImage ? 'Yükleniyor…' : 'Görsel seç veya sürükle'}
                               </span>
-                              <span className="block text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5">
+                              <span className="block text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5">
                                 PNG, JPG, WebP · 16:10 · maks. 5 MB
                               </span>
                             </span>
@@ -601,26 +600,26 @@ export function ReklamPageView() {
                           placeholder="https://... (isteğe bağlı)"
                           className={INPUT_CLASS}
                         />
-                        <p className="mt-1 text-[10px] text-slate-500 dark:text-zinc-400 leading-snug">
+                        <p className="mt-1.5 text-[11px] text-slate-500 dark:text-zinc-400 leading-snug">
                           Boş bırakılırsa Market detay sayfası açılır.
                         </p>
                       </Field>
                     </div>
                   </div>
 
-                  <div className="h-px mx-5 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
+                  <div className="h-px mx-6 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
 
-                  <div className="px-5 py-3 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between bg-slate-50/40 dark:bg-zinc-950/30">
-                    <p className="text-[11.5px] text-slate-500 dark:text-zinc-400">
+                  <div className="px-6 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-slate-50/40 dark:bg-zinc-950/30">
+                    <p className="text-[12.5px] text-slate-600 dark:text-zinc-400">
                       Güvenli ödeme sonrası <strong className="font-semibold text-[#0F172A] dark:text-zinc-200">Market</strong> vitrininde anında yayında.
                     </p>
                     <button
                       type="submit"
                       disabled={submitting || authLoading || uploadingImage}
-                      className="gc-incele-hover-pulse inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 border border-amber-500 px-4 py-2 font-display text-[12px] font-semibold text-slate-950 shadow-sm transition-colors cursor-pointer"
+                      className="gc-incele-hover-pulse inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 border border-amber-500 px-5 py-2.5 font-display text-[13px] font-semibold text-slate-950 shadow-sm transition-colors cursor-pointer"
                     >
                       <span>{submitting ? 'Hazırlanıyor…' : `Öde ve Yayınla · ${MARKET_AD_PRICE_LABEL}`}</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                      <ArrowRight className="h-4 w-4" aria-hidden />
                     </button>
                   </div>
                 </form>
@@ -629,18 +628,18 @@ export function ReklamPageView() {
                   onSubmit={(e) => void submitPartnership(e)}
                   className={cn(PORCELAIN_CARD_CLASS, 'flex flex-col')}
                 >
-                  <div className="px-5 py-3.5 bg-gradient-to-b from-amber-50/35 via-white to-white dark:from-amber-500/[0.05] dark:via-zinc-900 dark:to-zinc-900">
-                    <h2 className="font-display text-[15.5px] font-semibold tracking-[-0.015em] text-[#0F172A] dark:text-zinc-100">
+                  <div className="px-6 py-4 bg-gradient-to-b from-amber-50/35 via-white to-white dark:from-amber-500/[0.05] dark:via-zinc-900 dark:to-zinc-900">
+                    <h2 className="font-display text-[18px] font-semibold tracking-[-0.015em] text-[#0F172A] dark:text-zinc-100">
                       Kurumsal Çözüm ve İş Birliği Talebi
                     </h2>
-                    <p className="mt-0.5 text-[11.5px] text-slate-500 dark:text-zinc-400">
+                    <p className="mt-1 text-[12.5px] text-slate-500 dark:text-zinc-400">
                       Özel reklam paketi, sponsorluk veya stratejik iş birliği için bilgilerinizi iletin.
                     </p>
                   </div>
 
-                  <div className="h-px mx-5 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
+                  <div className="h-px mx-6 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
 
-                  <div className="px-5 py-4 space-y-3">
+                  <div className="px-6 py-5 space-y-4">
                     <ContactFields
                       values={partnership}
                       onChange={(patch) => setPartnership((s) => ({ ...s, ...patch }))}
@@ -683,24 +682,24 @@ export function ReklamPageView() {
                           setPartnership((s) => ({ ...s, message: e.target.value }))
                         }
                         placeholder="Hedef kitle, kapsam ve süre detaylarını kısaca paylaşabilirsiniz…"
-                        className={cn(TEXTAREA_CLASS, 'min-h-[124px]')}
+                        className={cn(TEXTAREA_CLASS, 'min-h-[144px]')}
                       />
                     </Field>
                   </div>
 
-                  <div className="h-px mx-5 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
+                  <div className="h-px mx-6 bg-slate-200/90 dark:bg-zinc-700/80" aria-hidden="true" />
 
-                  <div className="px-5 py-3 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between bg-slate-50/40 dark:bg-zinc-950/30">
-                    <p className="text-[11.5px] text-slate-500 dark:text-zinc-400">
+                  <div className="px-6 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-slate-50/40 dark:bg-zinc-950/30">
+                    <p className="text-[12.5px] text-slate-600 dark:text-zinc-400">
                       Talebiniz doğrudan iş geliştirme ekibimize ulaşır.
                     </p>
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="gc-incele-hover-pulse inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 border border-amber-500 px-4 py-2 font-display text-[12px] font-semibold text-slate-950 shadow-sm transition-colors cursor-pointer"
+                      className="gc-incele-hover-pulse inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 border border-amber-500 px-5 py-2.5 font-display text-[13px] font-semibold text-slate-950 shadow-sm transition-colors cursor-pointer"
                     >
                       <span>{submitting ? 'Gönderiliyor…' : 'Talebi Gönder'}</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                      <ArrowRight className="h-4 w-4" aria-hidden />
                     </button>
                   </div>
                 </form>
@@ -731,33 +730,33 @@ function TabButton({
       type="button"
       onClick={onClick}
       className={cn(
-        'w-full rounded-xl border px-2.5 py-2 text-left transition-all duration-200 cursor-pointer',
+        'w-full rounded-xl border px-3 py-2.5 text-left transition-all duration-200 cursor-pointer',
         active
           ? 'border-amber-400/90 bg-amber-50/75 dark:border-amber-500/70 dark:bg-amber-500/15 ring-1 ring-amber-400/30'
           : 'border-slate-200/90 dark:border-zinc-800 bg-slate-50/60 hover:bg-white hover:border-amber-400/60 dark:bg-zinc-950/60 dark:hover:border-zinc-700',
       )}
     >
-      <span className="flex items-center gap-2">
+      <span className="flex items-center gap-2.5">
         <span
           className={cn(
-            'flex h-6 w-6 shrink-0 items-center justify-center rounded-lg transition-colors',
+            'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors',
             active
               ? 'bg-amber-500 text-slate-950'
               : 'bg-slate-200/70 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400',
           )}
         >
-          <Icon className="h-3.5 w-3.5" aria-hidden />
+          <Icon className="h-4 w-4" aria-hidden />
         </span>
         <span className="min-w-0 flex-1">
           <span
             className={cn(
-              'block font-display text-[12px] font-semibold leading-tight',
+              'block font-display text-[13px] font-semibold leading-tight',
               active ? 'text-[#0F172A] dark:text-white' : 'text-slate-700 dark:text-zinc-200',
             )}
           >
             {title}
           </span>
-          <span className="mt-0.5 block text-[10.5px] leading-tight text-slate-500 dark:text-zinc-400 truncate">
+          <span className="mt-0.5 block text-[11.5px] leading-tight text-slate-500 dark:text-zinc-400 truncate">
             {subtitle}
           </span>
         </span>
@@ -774,7 +773,7 @@ function ContactFields({
   onChange: (patch: Partial<typeof values>) => void;
 }) {
   return (
-    <div className="grid gap-2.5 sm:grid-cols-2">
+    <div className="grid gap-3.5 sm:grid-cols-2">
       <Field label="Ad soyad *" htmlFor="c-name">
         <Input
           id="c-name"
@@ -828,10 +827,10 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className="space-y-1">
+    <div className="space-y-1.5">
       <Label
         htmlFor={htmlFor}
-        className="block font-display text-[10.5px] font-semibold tracking-[0.01em] text-slate-500 dark:text-zinc-400"
+        className="block font-display text-[11.5px] font-semibold tracking-[0.01em] text-slate-600 dark:text-zinc-400"
       >
         {label}
       </Label>
