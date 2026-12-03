@@ -231,10 +231,9 @@ export function MarketplaceBrowseView({
   );
   const countToDisplay = hasLocalFilters ? displayedItems.length : total;
 
-  // 1. sayfada bu kategoride Süper İlanlar varsa:
-  //    Üst sıra = 4 Süper İlan, Alt sıra = 4 normal ilan (toplam 8 benzersiz ilan)
-  // 2. sayfadan itibaren:
-  //    Süper Vitrin gizlenir ve toplam 8 ilan (2 sıra × 4) gösterilir.
+  // Kategoride Süper İlanlar varsa her sayfada üst sırada 4 Süper İlan sabit görünür,
+  // alt sırada ise sayfa başına 4 ilan (toplam 8 kart/sayfa) listelenir.
+  // Süper İlan yoksa her sayfada 2 sıra × 4 (toplam 8 ilan/sayfa) gösterilir.
   const hasSuperVitrin = useMemo(() => {
     if (filters.isUrgent) return false;
     return displayedItems.some((item) => item.isUrgent || item.isShowcase);
@@ -249,16 +248,11 @@ export function MarketplaceBrowseView({
     return [...regularItems, ...extraSupers];
   }, [displayedItems, hasSuperVitrin]);
 
-  const totalPages = useMemo(() => {
-    if (hasSuperVitrin) {
-      if (feedPool.length <= FIRST_PAGE_FEED_WITH_SUPER) return 1;
-      return 1 + Math.ceil((feedPool.length - FIRST_PAGE_FEED_WITH_SUPER) / STANDARD_PAGE_SIZE);
-    }
-    return Math.max(1, Math.ceil(feedPool.length / STANDARD_PAGE_SIZE));
-  }, [feedPool.length, hasSuperVitrin]);
+  const pageSize = hasSuperVitrin ? FIRST_PAGE_FEED_WITH_SUPER : STANDARD_PAGE_SIZE;
+  const totalPages = Math.max(1, Math.ceil(feedPool.length / pageSize));
 
   const safePage = Math.min(currentPage, totalPages - 1);
-  const showSuperVitrinOnCurrentPage = hasSuperVitrin && safePage === 0;
+  const showSuperVitrinOnCurrentPage = hasSuperVitrin;
 
   useEffect(() => {
     if (isLoading || isLoadingMore || !hasMore) return;
@@ -268,16 +262,9 @@ export function MarketplaceBrowseView({
   }, [isLoading, isLoadingMore, hasMore, safePage, totalPages, loadMore]);
 
   const paginatedItems = useMemo(() => {
-    if (hasSuperVitrin) {
-      if (safePage === 0) {
-        return feedPool.slice(0, FIRST_PAGE_FEED_WITH_SUPER);
-      }
-      const start = FIRST_PAGE_FEED_WITH_SUPER + (safePage - 1) * STANDARD_PAGE_SIZE;
-      return feedPool.slice(start, start + STANDARD_PAGE_SIZE);
-    }
-    const start = safePage * STANDARD_PAGE_SIZE;
-    return feedPool.slice(start, start + STANDARD_PAGE_SIZE);
-  }, [feedPool, hasSuperVitrin, safePage]);
+    const start = safePage * pageSize;
+    return feedPool.slice(start, start + pageSize);
+  }, [feedPool, pageSize, safePage]);
 
   const hasPrev = safePage > 0;
   const hasNext = safePage < totalPages - 1;
