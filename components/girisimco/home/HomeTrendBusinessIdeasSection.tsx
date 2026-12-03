@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { MONTHLY_TREND_IDEAS, PracticalBusinessIdea } from '@/lib/data/monthly-trend-ideas';
 import { cn } from '@/lib/utils';
-import { GC_PAGE_CONTAINER_CLASS } from './layout-scale.config';
+import { GC_PAGE_CONTAINER_CLASS, GC_COCKPIT_CARD_HEIGHT_CLASS } from './layout-scale.config';
 
 export function HomeTrendBusinessIdeasSection({ fold = false }: { fold?: boolean }) {
   const items = MONTHLY_TREND_IDEAS;
@@ -50,14 +50,19 @@ export function HomeTrendBusinessIdeasSection({ fold = false }: { fold?: boolean
           fold ? 'py-0' : 'py-0',
         )}
       >
-        {/* Main Editorial Card Container */}
-        <div className="relative overflow-hidden rounded-[2.25rem] bg-white/90 dark:bg-zinc-900/90 border border-slate-200/80 dark:border-zinc-800/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)] p-6 sm:p-10 lg:p-14">
+        {/* Main Editorial Card Container — Lokasyon Radarı ve Benim Referansım İle Birebir Aynı Ölçü (852px) */}
+        <div
+          className={cn(
+            'relative overflow-hidden rounded-3xl bg-white/90 dark:bg-zinc-900/90 border-2 border-slate-200/90 dark:border-zinc-800 shadow-xl backdrop-blur-md ring-1 ring-slate-100 dark:ring-white/5 p-6 sm:p-10 lg:p-12 flex flex-col',
+            GC_COCKPIT_CARD_HEIGHT_CLASS,
+          )}
+        >
           
           {/* Subtle Ambient Glows inside card */}
           <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />
           <div className="pointer-events-none absolute -left-20 -bottom-20 h-72 w-72 rounded-full bg-cyan-500/10 blur-3xl" aria-hidden="true" />
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch lg:flex-1 lg:min-h-0">
             
             {/* ========================================================================= */}
             {/* SOL ALAN: EDITORIAL BAŞLIK, VURGULU ÇİZGİ, AÇIKLAMA VE FİKİR LİSTESİ     */}
@@ -151,11 +156,11 @@ export function HomeTrendBusinessIdeasSection({ fold = false }: { fold?: boolean
             {/* SAĞ ALAN: 5 SN'DE BİR DÖNEN BÜYÜK GÖRSEL KART & VİTRİN ŞOVU               */}
             {/* ========================================================================= */}
             <div
-              className="lg:col-span-7 flex flex-col justify-center w-full"
+              className="lg:col-span-7 flex flex-col justify-center w-full lg:h-full"
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >
-              <div className="group relative overflow-hidden rounded-[2.25rem] bg-slate-100 dark:bg-zinc-800 border border-slate-200/90 dark:border-zinc-700 shadow-2xl aspect-[16/10] sm:aspect-[16/10] lg:aspect-[16/10] min-h-[380px] sm:min-h-[440px] lg:min-h-[480px] w-full">
+              <div className="group relative overflow-hidden rounded-[2rem] bg-slate-100 dark:bg-zinc-800 border border-slate-200/90 dark:border-zinc-700 shadow-2xl min-h-[400px] sm:min-h-[480px] lg:min-h-0 lg:h-full w-full">
                 
                 {/* Büyük Görsel (Fade geçişli) */}
                 <div key={activeItem?.id} className="absolute inset-0 transition-opacity duration-700 animate-fade-in">
