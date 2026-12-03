@@ -323,6 +323,7 @@ export function MarketplaceBrowseView({
     );
 
   const showSideArrows = !isLoading && displayedItems.length > 0 && totalPages > 1;
+  const showSidebarFilter = categorySlug === 'ortak-bul';
   const resolvedTitle =
     title ?? categoryMeta?.label ?? (initialQuery ? `"${initialQuery}" araması` : 'İlanları Keşfet');
 
@@ -338,85 +339,92 @@ export function MarketplaceBrowseView({
           </div>
         )}
 
-        <div className="flex flex-col lg:flex-row lg:items-start gap-4 xl:gap-5">
-          {/* SOL FİLTRE KARTI — İlan Kartlarımızla Birebir Aynı Porselen + Ayrım Çizgisi + Kehribar Şerit Stili */}
-          <aside className="w-full lg:w-[244px] shrink-0 lg:sticky lg:top-[calc(var(--gc-header-height)+12px)]">
-            <div
-              className={cn(
-                'flex flex-col overflow-hidden rounded-2xl',
-                'bg-white dark:bg-zinc-900',
-                'border border-slate-200/95 dark:border-zinc-800',
-                'ring-1 ring-slate-900/[0.03] dark:ring-white/[0.04]',
-                'shadow-[0_1px_2px_rgba(15,23,42,0.05),0_8px_20px_-6px_rgba(15,23,42,0.09),0_18px_34px_-16px_rgba(15,23,42,0.08)]',
-                'dark:shadow-[0_2px_6px_rgba(0,0,0,0.35),0_14px_28px_-10px_rgba(0,0,0,0.5)]',
-              )}
-            >
-              {/* Üst Başlık Bloğu */}
-              <div className="px-4 pt-3.5 pb-3 bg-gradient-to-b from-amber-50/40 via-white to-white dark:from-amber-500/[0.06] dark:via-zinc-900 dark:to-zinc-900">
-                {backHref && (
-                  <Link
-                    href={backHref}
-                    className="mb-1.5 inline-flex items-center gap-1 text-[10.5px] font-semibold text-slate-500 hover:text-amber-700 dark:text-zinc-400 dark:hover:text-amber-400 transition-colors"
-                  >
-                    <ArrowLeft className="h-3 w-3" />
-                    <span>{backLabel ?? 'Geri Dön'}</span>
-                  </Link>
+        <div
+          className={cn(
+            'flex flex-col lg:flex-row lg:items-start gap-4 xl:gap-5',
+            !showSidebarFilter && 'justify-center',
+          )}
+        >
+          {/* SOL FİLTRE KARTI — Şimdilik yalnızca Ortak Arıyorum (/partners) sayfasında aktif */}
+          {showSidebarFilter && (
+            <aside className="w-full lg:w-[244px] shrink-0 lg:sticky lg:top-[calc(var(--gc-header-height)+12px)]">
+              <div
+                className={cn(
+                  'flex flex-col overflow-hidden rounded-2xl',
+                  'bg-white dark:bg-zinc-900',
+                  'border border-slate-200/95 dark:border-zinc-800',
+                  'ring-1 ring-slate-900/[0.03] dark:ring-white/[0.04]',
+                  'shadow-[0_1px_2px_rgba(15,23,42,0.05),0_8px_20px_-6px_rgba(15,23,42,0.09),0_18px_34px_-16px_rgba(15,23,42,0.08)]',
+                  'dark:shadow-[0_2px_6px_rgba(0,0,0,0.35),0_14px_28px_-10px_rgba(0,0,0,0.5)]',
                 )}
-                <span className="block text-[9.5px] font-semibold tracking-[0.04em] text-amber-700/90 dark:text-amber-400/90 uppercase">
-                  FİLTRELE {!isLoading ? `· ${countToDisplay.toLocaleString('tr-TR')} ${resultNoun}` : ''}
-                </span>
-                <h1 className="mt-0.5 font-display text-[15px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#0F172A] dark:text-zinc-100">
-                  {resolvedTitle}
-                </h1>
+              >
+                {/* Üst Başlık Bloğu */}
+                <div className="px-4 pt-3.5 pb-3 bg-gradient-to-b from-amber-50/40 via-white to-white dark:from-amber-500/[0.06] dark:via-zinc-900 dark:to-zinc-900">
+                  {backHref && (
+                    <Link
+                      href={backHref}
+                      className="mb-1.5 inline-flex items-center gap-1 text-[10.5px] font-semibold text-slate-500 hover:text-amber-700 dark:text-zinc-400 dark:hover:text-amber-400 transition-colors"
+                    >
+                      <ArrowLeft className="h-3 w-3" />
+                      <span>{backLabel ?? 'Geri Dön'}</span>
+                    </Link>
+                  )}
+                  <span className="block text-[9.5px] font-semibold tracking-[0.04em] text-amber-700/90 dark:text-amber-400/90 uppercase">
+                    FİLTRELE {!isLoading ? `· ${countToDisplay.toLocaleString('tr-TR')} ${resultNoun}` : ''}
+                  </span>
+                  <h1 className="mt-0.5 font-display text-[15px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#0F172A] dark:text-zinc-100">
+                    {resolvedTitle}
+                  </h1>
+                </div>
+
+                {/* Girişimbee Ayrım Çizgisi */}
+                <div className="h-px mx-3.5 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0" aria-hidden="true" />
+
+                {/* Filtre Kontrolleri */}
+                <div id="tum-filtreler-alani" className="p-3.5">
+                  <ListingFilters
+                    layout="sidebar"
+                    items={items}
+                    filters={filters}
+                    onChange={updateFilters}
+                    hideCategory={hideCategoryFilter ?? Boolean(categorySlug)}
+                    showJobFlowFilters={showJobFlowFilters}
+                    showVentureFlowFilters={
+                      showVentureFlowFilters
+                      ?? (categorySlug === 'ortak-bul' || categorySlug === 'isletme-devri')
+                    }
+                    searchSlot={
+                      <MarketplaceSearchBar
+                        defaultQuery={initialQuery ?? filters.query}
+                        className="w-full"
+                      />
+                    }
+                  />
+                </div>
+
+                {/* Girişimbee Ayrım Çizgisi */}
+                <div className="h-px mx-3.5 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0" aria-hidden="true" />
+
+                {/* Alt Kehribar Aksiyon Şeridi (İlan Kartlarındaki İncele Şeridiyle Aynı Stil) */}
+                <div className="p-3.5 pt-3">
+                  <Link
+                    href={resolvedEmptyCta.href}
+                    className="group block w-full"
+                  >
+                    <div className="gc-incele-hover-pulse w-full rounded-xl bg-amber-50/95 group-hover:bg-amber-500 dark:bg-amber-500/15 dark:group-hover:bg-amber-500 border border-amber-200/80 group-hover:border-amber-500 dark:border-amber-500/25 py-2.5 px-3 flex items-center justify-center gap-1.5 transition-colors duration-200">
+                      <Plus className="h-3.5 w-3.5 text-amber-950 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-colors" />
+                      <span className="font-display text-[12.5px] font-semibold tracking-[0.02em] text-amber-950 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-colors duration-200">
+                        İlan Ver
+                      </span>
+                    </div>
+                  </Link>
+                </div>
               </div>
-
-              {/* Girişimbee Ayrım Çizgisi */}
-              <div className="h-px mx-3.5 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0" aria-hidden="true" />
-
-              {/* Filtre Kontrolleri */}
-              <div id="tum-filtreler-alani" className="p-3.5">
-                <ListingFilters
-                  layout="sidebar"
-                  items={items}
-                  filters={filters}
-                  onChange={updateFilters}
-                  hideCategory={hideCategoryFilter ?? Boolean(categorySlug)}
-                  showJobFlowFilters={showJobFlowFilters}
-                  showVentureFlowFilters={
-                    showVentureFlowFilters
-                    ?? (categorySlug === 'ortak-bul' || categorySlug === 'isletme-devri')
-                  }
-                  searchSlot={
-                    <MarketplaceSearchBar
-                      defaultQuery={initialQuery ?? filters.query}
-                      className="w-full"
-                    />
-                  }
-                />
-              </div>
-
-              {/* Girişimbee Ayrım Çizgisi */}
-              <div className="h-px mx-3.5 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0" aria-hidden="true" />
-
-              {/* Alt Kehribar Aksiyon Şeridi (İlan Kartlarındaki İncele Şeridiyle Aynı Stil) */}
-              <div className="p-3.5 pt-3">
-                <Link
-                  href={resolvedEmptyCta.href}
-                  className="group block w-full"
-                >
-                  <div className="gc-incele-hover-pulse w-full rounded-xl bg-amber-50/95 group-hover:bg-amber-500 dark:bg-amber-500/15 dark:group-hover:bg-amber-500 border border-amber-200/80 group-hover:border-amber-500 dark:border-amber-500/25 py-2.5 px-3 flex items-center justify-center gap-1.5 transition-colors duration-200">
-                    <Plus className="h-3.5 w-3.5 text-amber-950 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-colors" />
-                    <span className="font-display text-[12.5px] font-semibold tracking-[0.02em] text-amber-950 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-colors duration-200">
-                      İlan Ver
-                    </span>
-                  </div>
-                </Link>
-              </div>
-            </div>
-          </aside>
+            </aside>
+          )}
 
           {/* SAĞ ANA VİTRİN ALANI — Süper İlanlar ve Alttaki İlanlar Birebir Aynı Sütun Çizgisinde */}
-          <div className="flex-1 min-w-0">
+          <div className={cn('min-w-0', showSidebarFilter ? 'flex-1' : 'w-full')}>
             <div className="flex items-center justify-center gap-2.5 xl:gap-3.5">
               {/* Sol Sayfa Geçiş Oku (Masaüstü) */}
               {showSideArrows && (
@@ -433,7 +441,7 @@ export function MarketplaceBrowseView({
               )}
 
               {/* Ortalanmış 2 Sıra × 4'lü (Toplam 8 İlan/Sayfa) Vitrin Alanı */}
-              <div id="tum-ilanlar-akisi" className="flex-1 min-w-0">
+              <div id="tum-ilanlar-akisi" className={cn('min-w-0', showSidebarFilter ? 'flex-1' : 'w-full max-w-[1280px]')}>
                 {/* 1. SAYFADA EN ÜSTTE: 4 SÜPER İLAN */}
                 {showSuperVitrinOnCurrentPage && (
                   <ExploreSuperVitrin
