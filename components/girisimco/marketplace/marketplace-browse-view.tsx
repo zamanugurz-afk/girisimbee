@@ -530,60 +530,65 @@ export function MarketplaceBrowseView({
                 </button>
               )}
             </div>
-
-            {/* Alt Minimal Sayfa Göstergesi ve Mobil/Orta Ekran Geçiş Okları */}
-            {!isLoading && totalPages > 1 && (
-              <div className="mt-4 flex items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={goPrev}
-                  disabled={!hasPrev}
-                  aria-label="Önceki sayfa"
-                  className={cn('xl:hidden h-9 w-9', navBtnClass(hasPrev))}
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-
-                <div className="flex items-center gap-2 rounded-full bg-white/85 dark:bg-zinc-900/85 border border-slate-200/80 dark:border-zinc-800 px-3.5 py-1.5 shadow-sm">
-                  {Array.from({ length: totalPages }).map((_, i) => {
-                    const active = i === safePage;
-                    return (
-                      <button
-                        key={i}
-                        type="button"
-                        onClick={() => {
-                          setCurrentPage(i);
-                          window.scrollTo({ top: 0, behavior: 'smooth' });
-                        }}
-                        aria-label={`${i + 1}. sayfa`}
-                        aria-current={active ? 'page' : undefined}
-                        className={cn(
-                          'h-2 rounded-full transition-all duration-300 cursor-pointer',
-                          active
-                            ? 'w-7 bg-amber-500'
-                            : 'w-2 bg-slate-300 hover:bg-amber-400/75 dark:bg-zinc-700 dark:hover:bg-amber-400/75',
-                        )}
-                      />
-                    );
-                  })}
-                  <span className="ml-1.5 text-[11px] font-semibold tabular-nums text-slate-500 dark:text-zinc-400">
-                    {safePage + 1} / {totalPages}
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={goNext}
-                  disabled={!hasNext}
-                  aria-label="Sonraki sayfa"
-                  className={cn('xl:hidden h-9 w-9', navBtnClass(hasNext))}
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
-            )}
           </div>
         </div>
+
+        {/* Alt Minimal Sayfa Göstergesi — Flex satırının dışında yer aldığı için sol sticky filtre tam 2. sıranın alt kenarında durur */}
+        {!isLoading && totalPages > 1 && (
+          <div
+            className={cn(
+              'mt-4 flex items-center justify-center gap-3',
+              showSidebarFilter && 'lg:pl-[277px] xl:pl-[285px]',
+            )}
+          >
+            <button
+              type="button"
+              onClick={goPrev}
+              disabled={!hasPrev}
+              aria-label="Önceki sayfa"
+              className={cn('xl:hidden h-9 w-9', navBtnClass(hasPrev))}
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+
+            <div className="flex items-center gap-2 rounded-full bg-white/85 dark:bg-zinc-900/85 border border-slate-200/80 dark:border-zinc-800 px-3.5 py-1.5 shadow-sm">
+              {Array.from({ length: totalPages }).map((_, i) => {
+                const active = i === safePage;
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => {
+                      setCurrentPage(i);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    aria-label={`${i + 1}. sayfa`}
+                    aria-current={active ? 'page' : undefined}
+                    className={cn(
+                      'h-2 rounded-full transition-all duration-300 cursor-pointer',
+                      active
+                        ? 'w-7 bg-amber-500'
+                        : 'w-2 bg-slate-300 hover:bg-amber-400/75 dark:bg-zinc-700 dark:hover:bg-amber-400/75',
+                    )}
+                  />
+                );
+              })}
+              <span className="ml-1.5 text-[11px] font-semibold tabular-nums text-slate-500 dark:text-zinc-400">
+                {safePage + 1} / {totalPages}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={goNext}
+              disabled={!hasNext}
+              aria-label="Sonraki sayfa"
+              className={cn('xl:hidden h-9 w-9', navBtnClass(hasNext))}
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
