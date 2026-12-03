@@ -189,7 +189,7 @@ export function ExploreSuperVitrin({
   return (
     <section
       className={cn(
-        'relative mx-auto mb-3.5 w-full max-w-[1280px] min-w-0 overflow-hidden rounded-[1.5rem] p-3 sm:p-3.5 transition-all duration-500 border-2 bg-gradient-to-b from-amber-500/[0.04] via-amber-500/[0.015] to-white/70 dark:from-amber-500/[0.08] dark:to-zinc-950/60 gc-super-vitrin-border-pulse',
+        'relative mb-3.5 w-full min-w-0 overflow-hidden rounded-[1.5rem] p-3 sm:p-3.5 transition-all duration-500 border-2 bg-gradient-to-b from-amber-500/[0.04] via-amber-500/[0.015] to-white/70 dark:from-amber-500/[0.08] dark:to-zinc-950/60 gc-super-vitrin-border-pulse',
         className,
       )}
       onMouseEnter={() => setIsPaused(true)}

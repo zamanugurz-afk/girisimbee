@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowLeft, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import { resolveCategorySlug } from '@/features/listings/config/marketplace.config';
 import { useMarketplaceBrowse } from '@/features/listings/hooks/use-marketplace-browse';
 import type { MarketplaceFilterState } from '@/features/listings/types/marketplace.types';
@@ -9,8 +10,10 @@ import {
   JOB_HIRE_CARD_COLOR,
   JOB_SEEKER_CARD_COLOR,
 } from '@/features/listings/utils/listing-card-display';
+import { ListingFilters } from '@/components/girisimco/marketplace/listing-filters';
 import { ListingFeed } from '@/components/girisimco/marketplace/listing-feed';
 import { ListingFeedSkeleton } from '@/components/girisimco/ui/listing-card-skeleton';
+import { MarketplaceSearchBar } from '@/components/girisimco/marketplace/marketplace-search-bar';
 import { ExploreSuperVitrin } from '@/components/girisimco/marketplace/explore-super-vitrin';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -42,10 +45,17 @@ export function MarketplaceBrowseView({
   categorySlug,
   initialQuery,
   initialFilters,
+  title,
   accent,
+  backHref,
+  backLabel,
+  hideCategoryFilter,
+  showJobFlowFilters = false,
+  showVentureFlowFilters,
   emptyTitle,
   emptyDescription,
   emptyCta,
+  resultNoun = 'ilan',
 }: MarketplaceBrowsePageProps) {
   const categoryMeta = categorySlug ? resolveCategorySlug(categorySlug) : null;
   const headerAccent = accent ?? categoryMeta?.accent;
@@ -207,6 +217,20 @@ export function MarketplaceBrowseView({
     filters.city,
   ]);
 
+  const hasLocalFilters = Boolean(
+    filters.sector
+    || filters.position
+    || filters.careerLevel
+    || filters.stage
+    || filters.partnerType
+    || filters.businessType
+    || filters.conceptType
+    || filters.solutionType
+    || filters.targetAudience
+    || filters.city,
+  );
+  const countToDisplay = hasLocalFilters ? displayedItems.length : total;
+
   // 1. sayfada bu kategoride Süper İlanlar varsa:
   //    Üst sıra = 4 Süper İlan, Alt sıra = 4 normal ilan (toplam 8 benzersiz ilan)
   // 2. sayfadan itibaren:
@@ -218,8 +242,6 @@ export function MarketplaceBrowseView({
 
   const feedPool = useMemo(() => {
     if (!hasSuperVitrin) return displayedItems;
-    // 1. sayfadaki Süper Vitrin'in ilk 4 ilanını alt sırada tekrar etmemek için ayır;
-    // varsa kalan normal ilanları öne, 4'ten fazla süper ilanı sonraya al.
     const supers = displayedItems.filter((item) => item.isUrgent || item.isShowcase);
     const firstRowSuperIds = new Set(supers.slice(0, FIRST_PAGE_FEED_WITH_SUPER).map((item) => item.id));
     const regularItems = displayedItems.filter((item) => !item.isUrgent && !item.isShowcase);
@@ -238,7 +260,6 @@ export function MarketplaceBrowseView({
   const safePage = Math.min(currentPage, totalPages - 1);
   const showSuperVitrinOnCurrentPage = hasSuperVitrin && safePage === 0;
 
-  // Daha fazla ilan varsa ve kullanıcı son yüklü sayfaya yaklaştığında otomatik sonraki partiyi yükle
   useEffect(() => {
     if (isLoading || isLoadingMore || !hasMore) return;
     if (safePage >= totalPages - 1) {
@@ -295,19 +316,21 @@ export function MarketplaceBrowseView({
 
   const navBtnClass = (enabled: boolean) =>
     cn(
-      'flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-all duration-200',
+      'flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-200',
       enabled
         ? 'gc-trend-nav-nudge bg-white dark:bg-zinc-900 border border-slate-200/95 dark:border-zinc-800 text-slate-700 dark:text-zinc-200 shadow-[0_2px_8px_rgba(15,23,42,0.06),0_10px_22px_-8px_rgba(15,23,42,0.12)] hover:border-amber-400 hover:bg-amber-50 hover:text-amber-950 dark:hover:border-amber-500/70 dark:hover:bg-amber-500/15 dark:hover:text-amber-300 hover:scale-105 active:scale-95 cursor-pointer'
         : 'bg-white/60 dark:bg-zinc-900/50 border border-slate-200/70 dark:border-zinc-800/70 text-slate-300 dark:text-zinc-700 cursor-not-allowed',
     );
 
   const showSideArrows = !isLoading && displayedItems.length > 0 && totalPages > 1;
+  const resolvedTitle =
+    title ?? categoryMeta?.label ?? (initialQuery ? `"${initialQuery}" araması` : 'İlanları Keşfet');
 
   return (
     <div className="gc-header-offset min-h-[100svh] flex flex-col justify-center min-w-0 overflow-x-clip [overflow-anchor:none] bg-slate-100/45 dark:bg-background">
-      <div className="mx-auto w-full max-w-[1440px] px-4 pt-3 pb-6 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1440px] px-4 pt-3 pb-6 sm:px-5 lg:px-6">
         {error && (
-          <div className="mx-auto mb-4 max-w-[1280px] rounded-2xl border border-destructive/30 bg-destructive/5 p-4 text-center">
+          <div className="mb-4 rounded-2xl border border-destructive/30 bg-destructive/5 p-4 text-center">
             <p className="text-sm text-destructive">{error}</p>
             <Button variant="outline" size="sm" className="mt-3 rounded-lg" onClick={refresh}>
               Tekrar Dene
@@ -315,152 +338,238 @@ export function MarketplaceBrowseView({
           </div>
         )}
 
-        <div className="flex items-center justify-center gap-4 xl:gap-6">
-          {/* Sol Sayfa Geçiş Oku (Masaüstü) */}
-          {showSideArrows && (
-            <button
-              type="button"
-              onClick={goPrev}
-              disabled={!hasPrev}
-              aria-label="Önceki sayfa"
-              title="Önceki sayfa"
-              className={cn('hidden lg:flex', navBtnClass(hasPrev))}
+        <div className="flex flex-col lg:flex-row lg:items-start gap-4 xl:gap-5">
+          {/* SOL FİLTRE KARTI — İlan Kartlarımızla Birebir Aynı Porselen + Ayrım Çizgisi + Kehribar Şerit Stili */}
+          <aside className="w-full lg:w-[244px] shrink-0 lg:sticky lg:top-[calc(var(--gc-header-height)+12px)]">
+            <div
+              className={cn(
+                'flex flex-col overflow-hidden rounded-2xl',
+                'bg-white dark:bg-zinc-900',
+                'border border-slate-200/95 dark:border-zinc-800',
+                'ring-1 ring-slate-900/[0.03] dark:ring-white/[0.04]',
+                'shadow-[0_1px_2px_rgba(15,23,42,0.05),0_8px_20px_-6px_rgba(15,23,42,0.09),0_18px_34px_-16px_rgba(15,23,42,0.08)]',
+                'dark:shadow-[0_2px_6px_rgba(0,0,0,0.35),0_14px_28px_-10px_rgba(0,0,0,0.5)]',
+              )}
             >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-          )}
+              {/* Üst Başlık Bloğu */}
+              <div className="px-4 pt-3.5 pb-3 bg-gradient-to-b from-amber-50/40 via-white to-white dark:from-amber-500/[0.06] dark:via-zinc-900 dark:to-zinc-900">
+                {backHref && (
+                  <Link
+                    href={backHref}
+                    className="mb-1.5 inline-flex items-center gap-1 text-[10.5px] font-semibold text-slate-500 hover:text-amber-700 dark:text-zinc-400 dark:hover:text-amber-400 transition-colors"
+                  >
+                    <ArrowLeft className="h-3 w-3" />
+                    <span>{backLabel ?? 'Geri Dön'}</span>
+                  </Link>
+                )}
+                <span className="block text-[9.5px] font-semibold tracking-[0.04em] text-amber-700/90 dark:text-amber-400/90 uppercase">
+                  FİLTRELE {!isLoading ? `· ${countToDisplay.toLocaleString('tr-TR')} ${resultNoun}` : ''}
+                </span>
+                <h1 className="mt-0.5 font-display text-[15px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#0F172A] dark:text-zinc-100">
+                  {resolvedTitle}
+                </h1>
+              </div>
 
-          {/* Ortalanmış 2 Sıra × 4'lü (Toplam 8 İlan/Sayfa) Vitrin Alanı */}
-          <div id="tum-ilanlar-akisi" className="w-full max-w-[1280px] min-w-0">
-            {/* 1. SAYFADA EN ÜSTTE: 4 SÜPER İLAN */}
-            {showSuperVitrinOnCurrentPage && (
-              <ExploreSuperVitrin
-                items={items}
-                totalCount={total}
-                parentLoading={isLoading}
-                hasExtraFilters={hasExtraFilters}
-                categorySlug={filters.categorySlug ?? categorySlug}
-                jobFlow={filters.jobFlow}
-                partnershipIntent={filters.partnershipIntent}
-                onViewAllSuper={() => {
-                  updateFilters({
-                    isUrgent: true,
-                    categorySlug: (filters.categorySlug ?? categorySlug) ?? undefined,
-                    jobFlow: filters.jobFlow,
-                    partnershipIntent: filters.partnershipIntent,
-                    sector: undefined,
-                    city: undefined,
-                  });
-                  scrollToFeed();
-                }}
-              />
-            )}
+              {/* Girişimbee Ayrım Çizgisi */}
+              <div className="h-px mx-3.5 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0" aria-hidden="true" />
 
-            {/* 1. SAYFADA ALTTA 4 İLAN | 2. SAYFADAN İTİBAREN TOPLAM 8 İLAN (2×4) */}
-            {isLoading ? (
-              <ListingFeedSkeleton count={8} />
-            ) : (paginatedItems.length > 0 || !showSuperVitrinOnCurrentPage) ? (
-              <div key={safePage} className="gc-trend-page-enter">
-                <ListingFeed
-                  items={paginatedItems}
-                  accent={feedAccent}
-                  emptyMessage={
-                    emptyTitle
-                      ? (
-                        filters.query
-                        || filters.city
-                        || filters.isFeatured
-                        || filters.isUrgent
-                        || filters.publishedAfter
-                          ? 'Bu filtrelere uygun sonuç bulunmuyor.'
-                          : emptyTitle
-                      )
-                      : (
-                        filters.query
-                        || filters.categorySlug
-                        || filters.city
-                        || filters.jobFlow
-                        || filters.isFeatured
-                        || filters.isUrgent
-                        || filters.publishedAfter
-                          ? 'Bu filtrelere uygun ilan bulunmuyor.'
-                          : undefined
-                      )
+              {/* Filtre Kontrolleri */}
+              <div id="tum-filtreler-alani" className="p-3.5">
+                <ListingFilters
+                  layout="sidebar"
+                  items={items}
+                  filters={filters}
+                  onChange={updateFilters}
+                  hideCategory={hideCategoryFilter ?? Boolean(categorySlug)}
+                  showJobFlowFilters={showJobFlowFilters}
+                  showVentureFlowFilters={
+                    showVentureFlowFilters
+                    ?? (categorySlug === 'ortak-bul' || categorySlug === 'isletme-devri')
                   }
-                  emptyDescription={
-                    emptyTitle && !hasExtraFilters
-                      ? emptyDescription
-                      : 'Yayınlanan ilanlar burada listelenecek.'
+                  searchSlot={
+                    <MarketplaceSearchBar
+                      defaultQuery={initialQuery ?? filters.query}
+                      className="w-full"
+                    />
                   }
-                  emptyCta={resolvedEmptyCta}
                 />
               </div>
-            ) : null}
-          </div>
 
-          {/* Sağ Sayfa Geçiş Oku (Masaüstü) */}
-          {showSideArrows && (
-            <button
-              type="button"
-              onClick={goNext}
-              disabled={!hasNext}
-              aria-label="Sonraki sayfa"
-              title="Sonraki sayfa"
-              className={cn('hidden lg:flex', navBtnClass(hasNext))}
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-          )}
-        </div>
+              {/* Girişimbee Ayrım Çizgisi */}
+              <div className="h-px mx-3.5 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0" aria-hidden="true" />
 
-        {/* Alt Minimal Sayfa Göstergesi ve Mobil Geçiş Okları */}
-        {!isLoading && totalPages > 1 && (
-          <div className="mt-4 flex items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={goPrev}
-              disabled={!hasPrev}
-              aria-label="Önceki sayfa"
-              className={cn('lg:hidden h-10 w-10', navBtnClass(hasPrev))}
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
+              {/* Alt Kehribar Aksiyon Şeridi (İlan Kartlarındaki İncele Şeridiyle Aynı Stil) */}
+              <div className="p-3.5 pt-3">
+                <Link
+                  href={resolvedEmptyCta.href}
+                  className="group block w-full"
+                >
+                  <div className="gc-incele-hover-pulse w-full rounded-xl bg-amber-50/95 group-hover:bg-amber-500 dark:bg-amber-500/15 dark:group-hover:bg-amber-500 border border-amber-200/80 group-hover:border-amber-500 dark:border-amber-500/25 py-2.5 px-3 flex items-center justify-center gap-1.5 transition-colors duration-200">
+                    <Plus className="h-3.5 w-3.5 text-amber-950 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-colors" />
+                    <span className="font-display text-[12.5px] font-semibold tracking-[0.02em] text-amber-950 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-colors duration-200">
+                      İlan Ver
+                    </span>
+                  </div>
+                </Link>
+              </div>
+            </div>
+          </aside>
 
-            <div className="flex items-center gap-2 rounded-full bg-white/85 dark:bg-zinc-900/85 border border-slate-200/80 dark:border-zinc-800 px-3.5 py-1.5 shadow-sm">
-              {Array.from({ length: totalPages }).map((_, i) => {
-                const active = i === safePage;
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => setCurrentPage(i)}
-                    aria-label={`${i + 1}. sayfa`}
-                    aria-current={active ? 'page' : undefined}
-                    className={cn(
-                      'h-2 rounded-full transition-all duration-300 cursor-pointer',
-                      active
-                        ? 'w-7 bg-amber-500'
-                        : 'w-2 bg-slate-300 hover:bg-amber-400/75 dark:bg-zinc-700 dark:hover:bg-amber-400/75',
-                    )}
+          {/* SAĞ ANA VİTRİN ALANI — Süper İlanlar ve Alttaki İlanlar Birebir Aynı Sütun Çizgisinde */}
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center justify-center gap-2.5 xl:gap-3.5">
+              {/* Sol Sayfa Geçiş Oku (Masaüstü) */}
+              {showSideArrows && (
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  disabled={!hasPrev}
+                  aria-label="Önceki sayfa"
+                  title="Önceki sayfa"
+                  className={cn('hidden xl:flex', navBtnClass(hasPrev))}
+                >
+                  <ChevronLeft className="h-4.5 w-4.5" />
+                </button>
+              )}
+
+              {/* Ortalanmış 2 Sıra × 4'lü (Toplam 8 İlan/Sayfa) Vitrin Alanı */}
+              <div id="tum-ilanlar-akisi" className="flex-1 min-w-0">
+                {/* 1. SAYFADA EN ÜSTTE: 4 SÜPER İLAN */}
+                {showSuperVitrinOnCurrentPage && (
+                  <ExploreSuperVitrin
+                    items={items}
+                    totalCount={total}
+                    parentLoading={isLoading}
+                    hasExtraFilters={hasExtraFilters}
+                    categorySlug={filters.categorySlug ?? categorySlug}
+                    jobFlow={filters.jobFlow}
+                    partnershipIntent={filters.partnershipIntent}
+                    onViewAllSuper={() => {
+                      updateFilters({
+                        isUrgent: true,
+                        categorySlug: (filters.categorySlug ?? categorySlug) ?? undefined,
+                        jobFlow: filters.jobFlow,
+                        partnershipIntent: filters.partnershipIntent,
+                        sector: undefined,
+                        city: undefined,
+                      });
+                      scrollToFeed();
+                    }}
                   />
-                );
-              })}
-              <span className="ml-1.5 text-[11px] font-semibold tabular-nums text-slate-500 dark:text-zinc-400">
-                {safePage + 1} / {totalPages}
-              </span>
+                )}
+
+                {/* 1. SAYFADA ALTTA 4 İLAN | 2. SAYFADAN İTİBAREN TOPLAM 8 İLAN (Süper Vitrin ile birebir eşit yatay hizalama) */}
+                <div className="px-3 sm:px-3.5 border-x-2 border-transparent">
+                  {isLoading ? (
+                    <ListingFeedSkeleton count={8} />
+                  ) : (paginatedItems.length > 0 || !showSuperVitrinOnCurrentPage) ? (
+                    <div key={safePage} className="gc-trend-page-enter">
+                      <ListingFeed
+                        items={paginatedItems}
+                        accent={feedAccent}
+                        emptyMessage={
+                          emptyTitle
+                            ? (
+                              filters.query
+                              || filters.city
+                              || filters.isFeatured
+                              || filters.isUrgent
+                              || filters.publishedAfter
+                                ? 'Bu filtrelere uygun sonuç bulunmuyor.'
+                                : emptyTitle
+                            )
+                            : (
+                              filters.query
+                              || filters.categorySlug
+                              || filters.city
+                              || filters.jobFlow
+                              || filters.isFeatured
+                              || filters.isUrgent
+                              || filters.publishedAfter
+                                ? 'Bu filtrelere uygun ilan bulunmuyor.'
+                                : undefined
+                            )
+                        }
+                        emptyDescription={
+                          emptyTitle && !hasExtraFilters
+                            ? emptyDescription
+                            : 'Yayınlanan ilanlar burada listelenecek.'
+                        }
+                        emptyCta={resolvedEmptyCta}
+                      />
+                    </div>
+                  ) : null}
+                </div>
+              </div>
+
+              {/* Sağ Sayfa Geçiş Oku (Masaüstü) */}
+              {showSideArrows && (
+                <button
+                  type="button"
+                  onClick={goNext}
+                  disabled={!hasNext}
+                  aria-label="Sonraki sayfa"
+                  title="Sonraki sayfa"
+                  className={cn('hidden xl:flex', navBtnClass(hasNext))}
+                >
+                  <ChevronRight className="h-4.5 w-4.5" />
+                </button>
+              )}
             </div>
 
-            <button
-              type="button"
-              onClick={goNext}
-              disabled={!hasNext}
-              aria-label="Sonraki sayfa"
-              className={cn('lg:hidden h-10 w-10', navBtnClass(hasNext))}
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
+            {/* Alt Minimal Sayfa Göstergesi ve Mobil/Orta Ekran Geçiş Okları */}
+            {!isLoading && totalPages > 1 && (
+              <div className="mt-4 flex items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  disabled={!hasPrev}
+                  aria-label="Önceki sayfa"
+                  className={cn('xl:hidden h-9 w-9', navBtnClass(hasPrev))}
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+
+                <div className="flex items-center gap-2 rounded-full bg-white/85 dark:bg-zinc-900/85 border border-slate-200/80 dark:border-zinc-800 px-3.5 py-1.5 shadow-sm">
+                  {Array.from({ length: totalPages }).map((_, i) => {
+                    const active = i === safePage;
+                    return (
+                      <button
+                        key={i}
+                        type="button"
+                        onClick={() => {
+                          setCurrentPage(i);
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                        aria-label={`${i + 1}. sayfa`}
+                        aria-current={active ? 'page' : undefined}
+                        className={cn(
+                          'h-2 rounded-full transition-all duration-300 cursor-pointer',
+                          active
+                            ? 'w-7 bg-amber-500'
+                            : 'w-2 bg-slate-300 hover:bg-amber-400/75 dark:bg-zinc-700 dark:hover:bg-amber-400/75',
+                        )}
+                      />
+                    );
+                  })}
+                  <span className="ml-1.5 text-[11px] font-semibold tabular-nums text-slate-500 dark:text-zinc-400">
+                    {safePage + 1} / {totalPages}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={goNext}
+                  disabled={!hasNext}
+                  aria-label="Sonraki sayfa"
+                  className={cn('xl:hidden h-9 w-9', navBtnClass(hasNext))}
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            )}
           </div>
-        )}
+        </div>
       </div>
     </div>
   );
