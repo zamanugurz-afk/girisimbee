@@ -138,16 +138,21 @@ function TextListingCardLayout({
         listingLink && 'cursor-pointer',
       )}
     >
-      {/* 1. ÜST SAF GÖRSEL ALANI (Temiz Paspartu Çerçeveli — Tek Ekranda 2 Sıra Ölçeği) */}
-      <div className="p-2 bg-white dark:bg-zinc-900">
-        <div className="relative aspect-[16/9] sm:aspect-auto sm:h-[106px] w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-zinc-800 ring-1 ring-slate-900/[0.04] dark:ring-white/[0.06]">
+      {/* 1. ÜST SAF GÖRSEL ALANI (Süper İlanlarda Daha Büyük Vitrin Ölçeği) */}
+      <div className={cn('bg-white dark:bg-zinc-900', superHighlight ? 'p-2.5' : 'p-2')}>
+        <div
+          className={cn(
+            'relative aspect-[16/9] sm:aspect-auto w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-zinc-800 ring-1 ring-slate-900/[0.04] dark:ring-white/[0.06]',
+            superHighlight ? 'sm:h-[146px]' : 'sm:h-[106px]',
+          )}
+        >
           <Image
             src={displayImage}
             alt={item.title}
             fill
             loading="lazy"
             className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.045]"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
             unoptimized
           />
 
@@ -164,7 +169,10 @@ function TextListingCardLayout({
 
       {/* GİRİŞİMBEE AYRIM ÇİZGİSİ (Görsel ile Metin Arasında) */}
       <div
-        className="h-px mx-2.5 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0"
+        className={cn(
+          'h-px bg-slate-200/90 dark:bg-zinc-700/80 shrink-0',
+          superHighlight ? 'mx-3' : 'mx-2.5',
+        )}
         aria-hidden="true"
       />
 
@@ -172,19 +180,28 @@ function TextListingCardLayout({
       <div
         className={cn(
           'flex flex-1 min-w-0 flex-col justify-between bg-gradient-to-b from-amber-50/25 via-white to-white dark:from-amber-500/[0.04] dark:via-zinc-900 dark:to-zinc-900',
-          compact ? 'px-3 py-2' : 'px-3 pt-2 pb-2.5',
+          superHighlight
+            ? 'px-3.5 pt-2.5 pb-3.5'
+            : compact
+              ? 'px-3 py-2'
+              : 'px-3 pt-2 pb-2.5',
         )}
       >
         <div className="min-w-0">
           {/* Kategori ve Konum Üst Satırı */}
           <div className="flex items-center gap-1.5 min-w-0">
             {superHighlight && (
-              <span className="inline-flex shrink-0 items-center gap-0.5 rounded-md bg-amber-500 px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-slate-950">
-                <Zap className="h-2.5 w-2.5 fill-slate-950" />
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-amber-500 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-slate-950">
+                <Zap className="h-3 w-3 fill-slate-950" />
                 <span>Süper</span>
               </span>
             )}
-            <span className="block text-[9.5px] font-semibold tracking-[0.04em] text-amber-700/90 dark:text-amber-400/90 truncate">
+            <span
+              className={cn(
+                'block font-semibold tracking-[0.04em] text-amber-700/90 dark:text-amber-400/90 truncate',
+                superHighlight ? 'text-[10.5px]' : 'text-[9.5px]',
+              )}
+            >
               {kickerText}
             </span>
           </div>
@@ -192,8 +209,12 @@ function TextListingCardLayout({
           {/* İlan Başlığı */}
           <h3
             className={cn(
-              'mt-1 font-display font-semibold tracking-[-0.015em] leading-[1.25] text-[#0F172A] dark:text-zinc-100 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors line-clamp-2 min-h-[2.5em] [text-wrap:balance]',
-              compact ? 'text-[13px]' : 'text-[13.5px]',
+              'font-display font-semibold tracking-[-0.015em] text-[#0F172A] dark:text-zinc-100 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors line-clamp-2 [text-wrap:balance]',
+              superHighlight
+                ? 'mt-1.5 text-[15px] leading-[1.28] min-h-[2.56em]'
+                : compact
+                  ? 'mt-1 text-[13px] leading-[1.25] min-h-[2.5em]'
+                  : 'mt-1 text-[13.5px] leading-[1.25] min-h-[2.5em]',
             )}
           >
             {item.title}
@@ -203,8 +224,12 @@ function TextListingCardLayout({
           {description ? (
             <p
               className={cn(
-                'mt-1 leading-[1.38] text-slate-600 dark:text-zinc-400 line-clamp-2 min-h-[2.76em]',
-                compact ? 'text-[11px]' : 'text-[11.5px]',
+                'text-slate-600 dark:text-zinc-400 line-clamp-2',
+                superHighlight
+                  ? 'mt-1.5 text-[12.5px] leading-[1.42] min-h-[2.84em]'
+                  : compact
+                    ? 'mt-1 text-[11px] leading-[1.38] min-h-[2.76em]'
+                    : 'mt-1 text-[11.5px] leading-[1.38] min-h-[2.76em]',
               )}
             >
               {description}
@@ -223,14 +248,14 @@ function TextListingCardLayout({
         {/* 3. ALT KEHRİBAR İNCELE ÇUBUĞU (Hover'da Yanıp Söner) */}
         <div
           className={cn(
-            'gc-incele-hover-pulse mt-2 w-full rounded-xl bg-amber-50/95 group-hover:bg-amber-500 dark:bg-amber-500/15 dark:group-hover:bg-amber-500 border border-amber-200/80 group-hover:border-amber-500 dark:border-amber-500/25 px-3 flex items-center justify-center transition-colors duration-200',
-            compact ? 'py-1.5' : 'py-1.5',
+            'gc-incele-hover-pulse w-full rounded-xl bg-amber-50/95 group-hover:bg-amber-500 dark:bg-amber-500/15 dark:group-hover:bg-amber-500 border border-amber-200/80 group-hover:border-amber-500 dark:border-amber-500/25 px-3 flex items-center justify-center transition-colors duration-200',
+            superHighlight ? 'mt-3 py-2' : 'mt-2 py-1.5',
           )}
         >
           <span
             className={cn(
               'font-display font-semibold tracking-[0.02em] text-amber-950 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-colors duration-200',
-              compact ? 'text-[11.5px]' : 'text-[12px]',
+              superHighlight ? 'text-[13px]' : compact ? 'text-[11.5px]' : 'text-[12px]',
             )}
           >
             İncele
