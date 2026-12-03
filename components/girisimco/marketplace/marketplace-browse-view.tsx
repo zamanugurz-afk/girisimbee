@@ -347,7 +347,7 @@ export function MarketplaceBrowseView({
         >
           {/* SOL FİLTRE KARTI — Şimdilik yalnızca Ortak Arıyorum (/partners) sayfasında aktif */}
           {showSidebarFilter && (
-            <aside className="w-full lg:w-[244px] shrink-0 lg:sticky lg:top-[calc(var(--gc-header-height)+12px)]">
+            <aside className="w-full lg:w-[244px] shrink-0 font-display lg:sticky lg:top-[calc(var(--gc-header-height)+12px)]">
               <div
                 className={cn(
                   'flex flex-col overflow-hidden rounded-2xl',
@@ -363,16 +363,13 @@ export function MarketplaceBrowseView({
                   {backHref && (
                     <Link
                       href={backHref}
-                      className="mb-1.5 inline-flex items-center gap-1 text-[10.5px] font-semibold text-slate-500 hover:text-amber-700 dark:text-zinc-400 dark:hover:text-amber-400 transition-colors"
+                      className="mb-1.5 inline-flex items-center gap-1 font-display text-[10.5px] font-semibold text-slate-500 hover:text-amber-700 dark:text-zinc-400 dark:hover:text-amber-400 transition-colors"
                     >
                       <ArrowLeft className="h-3 w-3" />
                       <span>{backLabel ?? 'Geri Dön'}</span>
                     </Link>
                   )}
-                  <span className="block text-[9.5px] font-semibold tracking-[0.04em] text-amber-700/90 dark:text-amber-400/90 uppercase">
-                    FİLTRELE {!isLoading ? `· ${countToDisplay.toLocaleString('tr-TR')} ${resultNoun}` : ''}
-                  </span>
-                  <h1 className="mt-0.5 font-display text-[15px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#0F172A] dark:text-zinc-100">
+                  <h1 className="font-display text-[15px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#0F172A] dark:text-zinc-100">
                     {resolvedTitle}
                   </h1>
                 </div>
@@ -397,6 +394,7 @@ export function MarketplaceBrowseView({
                       <MarketplaceSearchBar
                         defaultQuery={initialQuery ?? filters.query}
                         className="w-full"
+                        inputClassName="h-9 min-h-[36px] bg-slate-50/60 focus:bg-white focus:border-amber-400 focus:ring-amber-400/20 font-display text-[12.5px] font-medium tracking-[-0.01em] text-[#0F172A] dark:text-zinc-100 placeholder:font-normal placeholder:text-slate-400"
                       />
                     }
                   />

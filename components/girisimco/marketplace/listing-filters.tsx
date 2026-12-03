@@ -257,8 +257,11 @@ export function ListingFilters({
   const isSidebar = layout === 'sidebar';
   const fieldWrapClass = isSidebar ? 'w-full' : 'flex-1 min-w-[140px] lg:min-w-[160px]';
   const triggerClass = isSidebar
-    ? 'h-9 min-h-[36px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-slate-50/60 hover:bg-white hover:border-amber-400/70 dark:bg-zinc-950/60 px-3 text-[12.5px] font-medium text-slate-700 dark:text-zinc-200 shadow-none transition-colors'
+    ? 'h-9 min-h-[36px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-slate-50/60 hover:bg-white hover:border-amber-400/70 dark:bg-zinc-950/60 px-3 font-display text-[12.5px] font-medium tracking-[-0.01em] text-[#0F172A] dark:text-zinc-100 shadow-none transition-colors'
     : 'h-10 min-h-[40px] w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-[13px] font-normal shadow-2xs';
+  const labelClass =
+    'mb-1 block font-display text-[10.5px] font-semibold tracking-[0.01em] text-slate-500 dark:text-zinc-400';
+  const contentClass = isSidebar ? 'font-display' : undefined;
 
   return (
     <div className={cn('w-full space-y-2.5', className)}>
@@ -282,7 +285,7 @@ export function ListingFilters({
         {!hideCategory && (
           <div className={fieldWrapClass}>
             {isSidebar && (
-              <span className="mb-1 block text-[10px] font-semibold tracking-[0.03em] text-slate-500 dark:text-zinc-400">
+              <span className={labelClass}>
                 Kategori
               </span>
             )}
@@ -293,7 +296,7 @@ export function ListingFilters({
               <SelectTrigger className={triggerClass}>
                 <SelectValue placeholder="Tüm Kategoriler" />
               </SelectTrigger>
-              <SelectContent themeColor={themeColor}>
+              <SelectContent themeColor={themeColor} className={contentClass}>
                 <SelectItem value={ALL_VALUE}>Tüm Kategoriler</SelectItem>
                 {getUserDiscoverableCategorySlugs().map((slug) => {
                   const meta = resolveCategorySlug(slug);
@@ -315,7 +318,7 @@ export function ListingFilters({
             {/* Sektör */}
             <div className={fieldWrapClass}>
               {isSidebar && (
-                <span className="mb-1 block text-[10px] font-semibold tracking-[0.03em] text-slate-500 dark:text-zinc-400">
+                <span className={labelClass}>
                   Sektör
                 </span>
               )}
@@ -344,7 +347,7 @@ export function ListingFilters({
                 <SelectTrigger className={triggerClass}>
                   <SelectValue placeholder="Sektör seçin" />
                 </SelectTrigger>
-                <SelectContent themeColor={themeColor}>
+                <SelectContent themeColor={themeColor} className={contentClass}>
                   <SelectItem value={ALL_VALUE}>Tüm Sektörler</SelectItem>
                   {availableSectors.map((sec) => (
                     <SelectItem key={sec.value} value={sec.value}>
@@ -358,7 +361,7 @@ export function ListingFilters({
             {/* Pozisyon */}
             <div className={fieldWrapClass}>
               {isSidebar && (
-                <span className="mb-1 block text-[10px] font-semibold tracking-[0.03em] text-slate-500 dark:text-zinc-400">
+                <span className={labelClass}>
                   Pozisyon
                 </span>
               )}
@@ -375,7 +378,7 @@ export function ListingFilters({
                 <SelectTrigger className={triggerClass}>
                   <SelectValue placeholder="Pozisyon seçin" />
                 </SelectTrigger>
-                <SelectContent themeColor={themeColor}>
+                <SelectContent themeColor={themeColor} className={contentClass}>
                   <SelectItem value={ALL_VALUE}>Tüm Pozisyonlar</SelectItem>
                   {availablePositions.map((pos) => (
                     <SelectItem key={pos.value} value={pos.value}>
@@ -389,7 +392,7 @@ export function ListingFilters({
             {/* Deneyim Seviyesi / Çalışma Şekli */}
             <div className={fieldWrapClass}>
               {isSidebar && (
-                <span className="mb-1 block text-[10px] font-semibold tracking-[0.03em] text-slate-500 dark:text-zinc-400">
+                <span className={labelClass}>
                   {isSeek ? 'Deneyim Seviyesi' : 'Çalışma Şekli'}
                 </span>
               )}
@@ -405,7 +408,7 @@ export function ListingFilters({
                 <SelectTrigger className={triggerClass}>
                   <SelectValue placeholder={isSeek ? 'Deneyim seviyesi' : 'Çalışma şekli'} />
                 </SelectTrigger>
-                <SelectContent themeColor={themeColor}>
+                <SelectContent themeColor={themeColor} className={contentClass}>
                   <SelectItem value={ALL_VALUE}>
                     {isSeek ? 'Tüm Seviyeler' : 'Tüm Çalışma Şekilleri'}
                   </SelectItem>
@@ -425,7 +428,7 @@ export function ListingFilters({
           <>
             <div className={fieldWrapClass}>
               {isSidebar && (
-                <span className="mb-1 block text-[10px] font-semibold tracking-[0.03em] text-slate-500 dark:text-zinc-400">
+                <span className={labelClass}>
                   Sektör
                 </span>
               )}
@@ -444,7 +447,7 @@ export function ListingFilters({
                 <SelectTrigger className={triggerClass}>
                   <SelectValue placeholder="Sektör seçin" />
                 </SelectTrigger>
-                <SelectContent themeColor={themeColor}>
+                <SelectContent themeColor={themeColor} className={contentClass}>
                   <SelectItem value={ALL_VALUE}>Tüm Sektörler</SelectItem>
                   {availableSectors.map((sec) => (
                     <SelectItem key={sec.value} value={sec.value}>
@@ -458,7 +461,7 @@ export function ListingFilters({
             {availableStages.length > 0 && (
               <div className={fieldWrapClass}>
                 {isSidebar && (
-                  <span className="mb-1 block text-[10px] font-semibold tracking-[0.03em] text-slate-500 dark:text-zinc-400">
+                  <span className={labelClass}>
                     Aşama
                   </span>
                 )}
@@ -474,7 +477,7 @@ export function ListingFilters({
                   <SelectTrigger className={triggerClass}>
                     <SelectValue placeholder="Aşama seçin" />
                   </SelectTrigger>
-                  <SelectContent themeColor={themeColor}>
+                  <SelectContent themeColor={themeColor} className={contentClass}>
                     <SelectItem value={ALL_VALUE}>Tüm Aşamalar</SelectItem>
                     {availableStages.map((st) => (
                       <SelectItem key={st.value} value={st.value}>
@@ -489,7 +492,7 @@ export function ListingFilters({
             {availablePartnerTypes.length > 0 && (
               <div className={fieldWrapClass}>
                 {isSidebar && (
-                  <span className="mb-1 block text-[10px] font-semibold tracking-[0.03em] text-slate-500 dark:text-zinc-400">
+                  <span className={labelClass}>
                     Ortak Tipi
                   </span>
                 )}
@@ -505,7 +508,7 @@ export function ListingFilters({
                   <SelectTrigger className={triggerClass}>
                     <SelectValue placeholder="Ortak tipi seçin" />
                   </SelectTrigger>
-                  <SelectContent themeColor={themeColor}>
+                  <SelectContent themeColor={themeColor} className={contentClass}>
                     <SelectItem value={ALL_VALUE}>Tüm Ortak Tipleri</SelectItem>
                     {availablePartnerTypes.map((pt) => (
                       <SelectItem key={pt.value} value={pt.value}>
@@ -524,7 +527,7 @@ export function ListingFilters({
           <>
             <div className={fieldWrapClass}>
               {isSidebar && (
-                <span className="mb-1 block text-[10px] font-semibold tracking-[0.03em] text-slate-500 dark:text-zinc-400">
+                <span className={labelClass}>
                   Sektör
                 </span>
               )}
@@ -542,7 +545,7 @@ export function ListingFilters({
                 <SelectTrigger className={triggerClass}>
                   <SelectValue placeholder="Sektör seçin" />
                 </SelectTrigger>
-                <SelectContent themeColor={themeColor}>
+                <SelectContent themeColor={themeColor} className={contentClass}>
                   <SelectItem value={ALL_VALUE}>Tüm Sektörler</SelectItem>
                   {availableSectors.map((sec) => (
                     <SelectItem key={sec.value} value={sec.value}>
@@ -556,7 +559,7 @@ export function ListingFilters({
             {availableBusinessTypes.length > 0 && (
               <div className={fieldWrapClass}>
                 {isSidebar && (
-                  <span className="mb-1 block text-[10px] font-semibold tracking-[0.03em] text-slate-500 dark:text-zinc-400">
+                  <span className={labelClass}>
                     İşletme Türü
                   </span>
                 )}
@@ -572,7 +575,7 @@ export function ListingFilters({
                   <SelectTrigger className={triggerClass}>
                     <SelectValue placeholder="İşletme türü seçin" />
                   </SelectTrigger>
-                  <SelectContent themeColor={themeColor}>
+                  <SelectContent themeColor={themeColor} className={contentClass}>
                     <SelectItem value={ALL_VALUE}>Tüm İşletme Türleri</SelectItem>
                     {availableBusinessTypes.map((bt) => (
                       <SelectItem key={bt.value} value={bt.value}>
@@ -591,7 +594,7 @@ export function ListingFilters({
           <>
             <div className={fieldWrapClass}>
               {isSidebar && (
-                <span className="mb-1 block text-[10px] font-semibold tracking-[0.03em] text-slate-500 dark:text-zinc-400">
+                <span className={labelClass}>
                   Sektör
                 </span>
               )}
@@ -609,7 +612,7 @@ export function ListingFilters({
                 <SelectTrigger className={triggerClass}>
                   <SelectValue placeholder="Sektör seçin" />
                 </SelectTrigger>
-                <SelectContent themeColor={themeColor}>
+                <SelectContent themeColor={themeColor} className={contentClass}>
                   <SelectItem value={ALL_VALUE}>Tüm Sektörler</SelectItem>
                   {availableSectors.map((sec) => (
                     <SelectItem key={sec.value} value={sec.value}>
@@ -623,7 +626,7 @@ export function ListingFilters({
             {availableConceptTypes.length > 0 && (
               <div className={fieldWrapClass}>
                 {isSidebar && (
-                  <span className="mb-1 block text-[10px] font-semibold tracking-[0.03em] text-slate-500 dark:text-zinc-400">
+                  <span className={labelClass}>
                     Konsept Türü
                   </span>
                 )}
@@ -639,7 +642,7 @@ export function ListingFilters({
                   <SelectTrigger className={triggerClass}>
                     <SelectValue placeholder="Konsept türü seçin" />
                   </SelectTrigger>
-                  <SelectContent themeColor={themeColor}>
+                  <SelectContent themeColor={themeColor} className={contentClass}>
                     <SelectItem value={ALL_VALUE}>Tüm Konseptler</SelectItem>
                     {availableConceptTypes.map((ct) => (
                       <SelectItem key={ct.value} value={ct.value}>
@@ -657,7 +660,7 @@ export function ListingFilters({
         {isServices && (
           <div className={fieldWrapClass}>
             {isSidebar && (
-              <span className="mb-1 block text-[10px] font-semibold tracking-[0.03em] text-slate-500 dark:text-zinc-400">
+              <span className={labelClass}>
                 Hizmet Alanı
               </span>
             )}
@@ -674,7 +677,7 @@ export function ListingFilters({
               <SelectTrigger className={triggerClass}>
                 <SelectValue placeholder="Tüm Hizmet Alanları" />
               </SelectTrigger>
-              <SelectContent themeColor={themeColor}>
+              <SelectContent themeColor={themeColor} className={contentClass}>
                 <SelectItem value={ALL_VALUE}>Tüm Hizmet Alanları</SelectItem>
                 {availableSectors.length > 0
                   ? availableSectors.map((sec) => (
@@ -696,7 +699,7 @@ export function ListingFilters({
         {!isCareer && !isPartnership && !isBusinessTransfer && !isFranchise && !isServices && availableSectors.length > 0 && (
           <div className={fieldWrapClass}>
             {isSidebar && (
-              <span className="mb-1 block text-[10px] font-semibold tracking-[0.03em] text-slate-500 dark:text-zinc-400">
+              <span className={labelClass}>
                 Sektör
               </span>
             )}
@@ -713,7 +716,7 @@ export function ListingFilters({
               <SelectTrigger className={triggerClass}>
                 <SelectValue placeholder="Sektör seçin" />
               </SelectTrigger>
-              <SelectContent themeColor={themeColor}>
+              <SelectContent themeColor={themeColor} className={contentClass}>
                 <SelectItem value={ALL_VALUE}>Tüm Sektörler</SelectItem>
                 {availableSectors.map((sec) => (
                   <SelectItem key={sec.value} value={sec.value}>
@@ -729,7 +732,7 @@ export function ListingFilters({
         {availableCities.length > 0 && (
           <div className={fieldWrapClass}>
             {isSidebar && (
-              <span className="mb-1 block text-[10px] font-semibold tracking-[0.03em] text-slate-500 dark:text-zinc-400">
+              <span className={labelClass}>
                 Şehir
               </span>
             )}
@@ -740,7 +743,7 @@ export function ListingFilters({
               <SelectTrigger className={triggerClass}>
                 <SelectValue placeholder="Şehir seçin" />
               </SelectTrigger>
-              <SelectContent themeColor={themeColor}>
+              <SelectContent themeColor={themeColor} className={contentClass}>
                 <SelectItem value={ALL_VALUE}>Tüm Şehirler</SelectItem>
                 {availableCities.map((city) => (
                   <SelectItem key={city.value} value={city.value}>
@@ -755,7 +758,7 @@ export function ListingFilters({
         {/* SIRALAMA FİLTRESİ */}
         <div className={fieldWrapClass}>
           {isSidebar && (
-            <span className="mb-1 block text-[10px] font-semibold tracking-[0.03em] text-slate-500 dark:text-zinc-400">
+            <span className={labelClass}>
               Sıralama
             </span>
           )}
