@@ -769,7 +769,7 @@ export function ListingFilters({
             <SelectTrigger className={triggerClass}>
               <SelectValue placeholder="Sıralama seçin" />
             </SelectTrigger>
-            <SelectContent themeColor={themeColor}>
+            <SelectContent themeColor={themeColor} className={contentClass}>
               {LISTING_SORT_OPTIONS.map((opt) => (
                 <SelectItem key={opt.value} value={opt.value}>
                   {opt.label}
