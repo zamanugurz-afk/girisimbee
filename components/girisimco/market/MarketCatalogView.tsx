@@ -21,7 +21,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-const ITEMS_PER_PAGE = 6;
+const ITEMS_PER_PAGE = 4;
 const ALL_VALUE = '__all__';
 
 type MarketSortOption = 'featured' | 'newest' | 'az';
@@ -54,20 +54,20 @@ function MarketEditorialCard({ item }: { item: MarketItem }) {
   const cardBody = (
     <article
       className={cn(
-        'group flex h-full flex-col overflow-hidden rounded-2xl',
-        'bg-white dark:bg-zinc-900 transition-all duration-300 ease-out',
-        'border border-slate-200/95 dark:border-zinc-800',
+        'group flex h-full flex-col sm:flex-row sm:h-[322px] overflow-hidden rounded-2xl',
+        'border border-slate-200/95 dark:border-zinc-800 bg-white dark:bg-zinc-900',
         'ring-1 ring-slate-900/[0.03] dark:ring-white/[0.04]',
         'shadow-[0_1px_2px_rgba(15,23,42,0.05),0_8px_20px_-6px_rgba(15,23,42,0.09),0_18px_34px_-16px_rgba(15,23,42,0.08)]',
         'dark:shadow-[0_2px_6px_rgba(0,0,0,0.35),0_14px_28px_-10px_rgba(0,0,0,0.5)]',
+        'transition-all duration-300 ease-out',
         'hover:border-amber-400/80 dark:hover:border-amber-500/60 hover:-translate-y-1',
         'hover:shadow-[0_4px_10px_rgba(15,23,42,0.06),0_18px_36px_-8px_rgba(15,23,42,0.14),0_24px_46px_-14px_rgba(245,158,11,0.22)]',
         'cursor-pointer',
       )}
     >
-      {/* 1. ÜST GENİŞ PASPARTULU SAF GÖRSEL ALANI */}
-      <div className="p-2.5 bg-white dark:bg-zinc-900">
-        <div className="relative aspect-[16/10] sm:aspect-auto sm:h-[164px] w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-zinc-800 ring-1 ring-slate-900/[0.04] dark:ring-white/[0.06]">
+      {/* 1. SOL SAF GÖRSEL ALANI (Trend İş Fikirleri İle Birebir Aynı Paspartulu Yapı) */}
+      <div className="sm:w-[45%] sm:h-full shrink-0 p-3.5 sm:p-4 bg-white dark:bg-zinc-900">
+        <div className="relative aspect-[16/10] sm:aspect-auto h-full w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-zinc-800 ring-1 ring-slate-900/[0.04] dark:ring-white/[0.06]">
           {item.imageUrl ? (
             <Image
               src={item.imageUrl}
@@ -75,7 +75,7 @@ function MarketEditorialCard({ item }: { item: MarketItem }) {
               fill
               loading="lazy"
               className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.045]"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 45vw, 320px"
               unoptimized
             />
           ) : (
@@ -86,33 +86,33 @@ function MarketEditorialCard({ item }: { item: MarketItem }) {
         </div>
       </div>
 
-      {/* GİRİŞİMBEE AYRIM ÇİZGİSİ */}
+      {/* GİRİŞİMBEE AYRIM ÇİZGİSİ (Görsel ile Metin Arasında) */}
       <div
-        className="h-px mx-3 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0"
+        className="h-px mx-4 sm:mx-0 sm:h-auto sm:w-px sm:my-5 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0"
         aria-hidden="true"
       />
 
-      {/* 2. ALT GENİŞ EDİTORYAL İÇERİK VE AKSİYON BLOĞU */}
-      <div className="flex flex-1 min-w-0 flex-col justify-between px-4 pt-3 pb-3.5 bg-gradient-to-b from-amber-50/25 via-white to-white dark:from-amber-500/[0.04] dark:via-zinc-900 dark:to-zinc-900">
+      {/* 2. SAĞ EDİTORYAL İÇERİK VE AKSİYON BLOĞU */}
+      <div className="flex flex-1 min-w-0 flex-col justify-between p-5 bg-gradient-to-br from-amber-50/30 via-white to-white dark:from-amber-500/[0.04] dark:via-zinc-900 dark:to-zinc-900">
         <div className="min-w-0">
-          <span className="block font-display text-[10.5px] font-semibold tracking-[0.04em] text-amber-700/90 dark:text-amber-400/90 truncate">
+          <span className="block text-[11px] font-semibold tracking-[0.04em] text-amber-700/90 dark:text-amber-400/90 truncate">
             {categoryLabel}
           </span>
 
-          <h3 className="mt-1.5 font-display text-[15.5px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#0F172A] dark:text-zinc-100 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors line-clamp-2 min-h-[2.6em] [text-wrap:balance]">
+          <h3 className="mt-1.5 font-display text-[17.5px] font-semibold tracking-[-0.02em] leading-[1.28] text-[#0F172A] dark:text-zinc-100 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors line-clamp-3 [text-wrap:balance]">
             {item.title}
           </h3>
 
           {item.description ? (
-            <p className="mt-1.5 text-[12.5px] leading-[1.5] text-slate-600 dark:text-zinc-400 line-clamp-3 min-h-[4.5em]">
+            <p className="mt-2 text-[13.5px] leading-[1.55] text-slate-600 dark:text-zinc-400 line-clamp-3">
               {item.description}
             </p>
           ) : null}
         </div>
 
-        {/* 3. ALT KEHRİBAR İNCELE ÇUBUĞU */}
-        <div className="gc-incele-hover-pulse mt-3 w-full rounded-xl bg-amber-50/95 group-hover:bg-amber-500 dark:bg-amber-500/15 dark:group-hover:bg-amber-500 border border-amber-200/80 group-hover:border-amber-500 dark:border-amber-500/25 py-2.5 px-3.5 flex items-center justify-center transition-colors duration-200">
-          <span className="font-display text-[13px] font-semibold tracking-[0.02em] text-amber-950 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-colors duration-200">
+        {/* 3. ALT KEHRİBAR İNCELE ÇUBUĞU (Hover'da Yanıp Söner) */}
+        <div className="gc-incele-hover-pulse mt-3 w-full rounded-xl bg-amber-50/95 group-hover:bg-amber-500 dark:bg-amber-500/15 dark:group-hover:bg-amber-500 border border-amber-200/80 group-hover:border-amber-500 dark:border-amber-500/25 py-2.5 px-4 flex items-center justify-center transition-colors duration-200">
+          <span className="font-display text-[13.5px] font-semibold tracking-[0.02em] text-amber-950 group-hover:text-slate-950 dark:text-amber-300 dark:group-hover:text-slate-950 transition-colors duration-200">
             {ctaText}
           </span>
         </div>
@@ -401,7 +401,7 @@ export function MarketCatalogView() {
             aria-hidden="true"
           />
 
-          {/* SAĞ GENİŞ MARKET VİTRİN ALANI (3'lü Büyük Editoryal Kartlar) */}
+          {/* SAĞ GENİŞ 2×2 BÜYÜK EDİTORYAL MARKET VİTRİNİ (Trend İş Fikirleri İle Aynı Yapı) */}
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-center gap-2.5 xl:gap-3.5">
               {/* Sol Sayfa Geçiş Oku */}
@@ -420,11 +420,11 @@ export function MarketCatalogView() {
 
               <div className="min-w-0 flex-1">
                 {loading ? (
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    {Array.from({ length: 6 }).map((_, i) => (
+                  <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+                    {Array.from({ length: 4 }).map((_, i) => (
                       <div
                         key={i}
-                        className="h-[360px] animate-pulse rounded-2xl border border-slate-200/90 bg-white dark:border-zinc-800 dark:bg-zinc-900"
+                        className="h-[322px] animate-pulse rounded-2xl border border-slate-200/90 bg-white dark:border-zinc-800 dark:bg-zinc-900"
                       />
                     ))}
                   </div>
@@ -453,7 +453,7 @@ export function MarketCatalogView() {
                 ) : (
                   <div
                     key={safePage}
-                    className="gc-trend-page-enter grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+                    className="gc-trend-page-enter grid grid-cols-1 gap-5 xl:grid-cols-2"
                   >
                     {paginatedItems.map((item) => (
                       <MarketEditorialCard key={item.id} item={item} />
