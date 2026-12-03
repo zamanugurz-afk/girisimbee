@@ -63,91 +63,123 @@ export function PlatformHome() {
           <div className={cn("relative z-10 mx-auto w-full px-4 sm:px-6 lg:px-8 shrink-0 mt-8 sm:mt-10 lg:mt-12 mb-3 sm:mb-5", GC_PAGE_CONTAINER_CLASS)}>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {/* Kariyer */}
-              <div className="group relative bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-lg hover:border-emerald-500/40 hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between cursor-pointer">
-                <Link href="/is" className="absolute inset-0 z-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40" aria-label="Kariyer ve İş Fırsatları" />
-                <div className="relative z-1 pointer-events-none">
+              <div className="group relative overflow-hidden bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-slate-200/80 dark:border-zinc-800 rounded-2xl shadow-sm hover:shadow-lg hover:border-emerald-500/40 hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between">
+                <Link
+                  href="/ilan/olustur?hub=career"
+                  aria-label="Kariyer ve İş Fırsatları — İlan Ver"
+                  className="group/create flex-1 px-5 pt-5 pb-4 sm:px-6 sm:pt-6 sm:pb-4 block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-500/40"
+                >
                   <div className="flex items-center justify-between mb-3.5">
-                    <span className="p-3 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:scale-105 transition-transform duration-300"><Briefcase className="w-5 h-5" /></span>
+                    <span className="p-3 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover/create:scale-105 transition-transform duration-300"><Briefcase className="w-5 h-5" /></span>
                     <span aria-hidden className="inline-flex">
-                      <ArrowUpRight className="w-4.5 h-4.5 text-zinc-400 group-hover:text-emerald-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 duration-300" />
+                      <ArrowUpRight className="w-4.5 h-4.5 text-zinc-400 group-hover/create:text-emerald-500 transition-transform group-hover/create:translate-x-0.5 group-hover/create:-translate-y-0.5 duration-300" />
                     </span>
                   </div>
                   <div>
-                    <h4 className={cn("font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors duration-200", GC_BENTO_TITLE_SIZE_CLASS)}>Kariyer ve İş Fırsatları</h4>
+                    <h4 className={cn("font-bold text-zinc-900 dark:text-zinc-100 group-hover/create:text-emerald-600 dark:group-hover/create:text-emerald-400 transition-colors duration-200", GC_BENTO_TITLE_SIZE_CLASS)}>Kariyer ve İş Fırsatları</h4>
                     <p className={cn("text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed min-h-[38px]", GC_BENTO_DESC_SIZE_CLASS)}>Yeteneklerinizi sergileyin, doğru iş fırsatlarıyla buluşun.</p>
                   </div>
-                </div>
-                <div className="relative z-1 pointer-events-none mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-[12.5px] text-zinc-400">
-                  <span className="font-semibold text-zinc-600 dark:text-zinc-300 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">● {isLoading ? '—' : counts.jobs} Aktif İlan</span>
-                </div>
+                </Link>
+                <Link
+                  href="/is"
+                  aria-label="Kariyer ve İş Fırsatları aktif ilanlarını gör"
+                  className="group/browse px-5 pt-3 pb-5 sm:px-6 sm:pt-3 sm:pb-6 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-[12.5px] text-zinc-400 hover:bg-emerald-50/50 dark:hover:bg-emerald-500/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-500/40"
+                >
+                  <span className="font-semibold text-zinc-600 dark:text-zinc-300 group-hover/browse:text-emerald-600 dark:group-hover/browse:text-emerald-400 transition-colors">● {isLoading ? '—' : counts.jobs} Aktif İlan</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 opacity-0 -translate-x-1 group-hover/browse:opacity-100 group-hover/browse:translate-x-0 group-hover/browse:text-emerald-600 dark:group-hover/browse:text-emerald-400 transition-all duration-200" aria-hidden />
+                </Link>
               </div>
 
               {/* Ortaklık ve Devir */}
-              <div className="group relative bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-lg hover:border-amber-500/40 hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between cursor-pointer">
-                <Link href="/girisim-ortaklik" className="absolute inset-0 z-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/40" aria-label="Ortaklık ve Devir" />
-                <div className="relative z-1 pointer-events-none">
+              <div className="group relative overflow-hidden bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-slate-200/80 dark:border-zinc-800 rounded-2xl shadow-sm hover:shadow-lg hover:border-amber-500/40 hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between">
+                <Link
+                  href="/ilan/olustur?hub=venture"
+                  aria-label="Ortaklık ve Devir — İlan Ver"
+                  className="group/create flex-1 px-5 pt-5 pb-4 sm:px-6 sm:pt-6 sm:pb-4 block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-500/40"
+                >
                   <div className="flex items-center justify-between mb-3.5">
-                    <span className="p-3 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 group-hover:scale-105 transition-transform duration-300"><Users2 className="w-5 h-5" /></span>
+                    <span className="p-3 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 group-hover/create:scale-105 transition-transform duration-300"><Users2 className="w-5 h-5" /></span>
                     <span aria-hidden className="inline-flex">
-                      <ArrowUpRight className="w-4.5 h-4.5 text-zinc-400 group-hover:text-amber-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 duration-300" />
+                      <ArrowUpRight className="w-4.5 h-4.5 text-zinc-400 group-hover/create:text-amber-500 transition-transform group-hover/create:translate-x-0.5 group-hover/create:-translate-y-0.5 duration-300" />
                     </span>
                   </div>
                   <div>
-                    <h4 className={cn("font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors duration-200", GC_BENTO_TITLE_SIZE_CLASS)}>Ortaklık ve Devir</h4>
+                    <h4 className={cn("font-bold text-zinc-900 dark:text-zinc-100 group-hover/create:text-amber-600 dark:group-hover/create:text-amber-400 transition-colors duration-200", GC_BENTO_TITLE_SIZE_CLASS)}>Ortaklık ve Devir</h4>
                     <p className={cn("text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed min-h-[38px]", GC_BENTO_DESC_SIZE_CLASS)}>Ortaklık ve işletme devri fırsatlarını keşfedin veya kendi fırsatınızı yayınlayın.</p>
                   </div>
-                </div>
-                <div className="relative z-1 pointer-events-none mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-[12.5px] text-zinc-400">
-                  <span className="font-semibold text-zinc-600 dark:text-zinc-300 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">● {isLoading ? '—' : counts.partners} Aktif İlan</span>
-                </div>
+                </Link>
+                <Link
+                  href="/girisim-ortaklik"
+                  aria-label="Ortaklık ve Devir aktif ilanlarını gör"
+                  className="group/browse px-5 pt-3 pb-5 sm:px-6 sm:pt-3 sm:pb-6 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-[12.5px] text-zinc-400 hover:bg-amber-50/50 dark:hover:bg-amber-500/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-500/40"
+                >
+                  <span className="font-semibold text-zinc-600 dark:text-zinc-300 group-hover/browse:text-amber-600 dark:group-hover/browse:text-amber-400 transition-colors">● {isLoading ? '—' : counts.partners} Aktif İlan</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 opacity-0 -translate-x-1 group-hover/browse:opacity-100 group-hover/browse:translate-x-0 group-hover/browse:text-amber-600 dark:group-hover/browse:text-amber-400 transition-all duration-200" aria-hidden />
+                </Link>
               </div>
 
               {/* Franchise ve Bayilik */}
-              <div className="group relative bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-lg hover:border-rose-500/40 hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between cursor-pointer">
-                <Link href="/franchise/buy" className="absolute inset-0 z-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40" aria-label="Franchise ve Bayilik" />
-                <div className="relative z-1 pointer-events-none">
+              <div className="group relative overflow-hidden bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-slate-200/80 dark:border-zinc-800 rounded-2xl shadow-sm hover:shadow-lg hover:border-rose-500/40 hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between">
+                <Link
+                  href="/ilan/olustur?category=franchise"
+                  aria-label="Franchise ve Bayilik — İlan Ver"
+                  className="group/create flex-1 px-5 pt-5 pb-4 sm:px-6 sm:pt-6 sm:pb-4 block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rose-500/40"
+                >
                   <div className="flex items-center justify-between mb-3.5">
-                    <span className="p-3 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 group-hover:scale-105 transition-transform duration-300"><Store className="w-5 h-5" /></span>
+                    <span className="p-3 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 group-hover/create:scale-105 transition-transform duration-300"><Store className="w-5 h-5" /></span>
                     <span aria-hidden className="inline-flex">
-                      <ArrowUpRight className="w-4.5 h-4.5 text-zinc-400 group-hover:text-rose-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 duration-300" />
+                      <ArrowUpRight className="w-4.5 h-4.5 text-zinc-400 group-hover/create:text-rose-500 transition-transform group-hover/create:translate-x-0.5 group-hover/create:-translate-y-0.5 duration-300" />
                     </span>
                   </div>
                   <div>
-                    <h4 className={cn("font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors duration-200", GC_BENTO_TITLE_SIZE_CLASS)}>Franchise ve Bayilik</h4>
+                    <h4 className={cn("font-bold text-zinc-900 dark:text-zinc-100 group-hover/create:text-rose-600 dark:group-hover/create:text-rose-400 transition-colors duration-200", GC_BENTO_TITLE_SIZE_CLASS)}>Franchise ve Bayilik</h4>
                     <p className={cn("text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed min-h-[38px]", GC_BENTO_DESC_SIZE_CLASS)}>Kanıtlanmış iş modelleriyle kendi işletmenizi kurun veya markanızı büyütün.</p>
                   </div>
-                </div>
-                <div className="relative z-1 pointer-events-none mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-[12.5px] text-zinc-400">
-                  <span className="font-semibold text-zinc-600 dark:text-zinc-300 group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">● {isLoading ? '—' : counts.franchise} Aktif Fırsat</span>
-                </div>
+                </Link>
+                <Link
+                  href="/franchise/buy"
+                  aria-label="Franchise ve Bayilik aktif fırsatlarını gör"
+                  className="group/browse px-5 pt-3 pb-5 sm:px-6 sm:pt-3 sm:pb-6 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-[12.5px] text-zinc-400 hover:bg-rose-50/50 dark:hover:bg-rose-500/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rose-500/40"
+                >
+                  <span className="font-semibold text-zinc-600 dark:text-zinc-300 group-hover/browse:text-rose-600 dark:group-hover/browse:text-rose-400 transition-colors">● {isLoading ? '—' : counts.franchise} Aktif Fırsat</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 opacity-0 -translate-x-1 group-hover/browse:opacity-100 group-hover/browse:translate-x-0 group-hover/browse:text-rose-600 dark:group-hover/browse:text-rose-400 transition-all duration-200" aria-hidden />
+                </Link>
               </div>
 
               {/* Ustalar ve Hizmetler */}
-              <div className="group relative bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-lg hover:border-indigo-500/40 hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between cursor-pointer">
-                <Link href="/kategori/hizmetler" className="absolute inset-0 z-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40" aria-label="Ustalar ve Hizmetler" />
-                <div className="relative z-1 pointer-events-none">
+              <div className="group relative overflow-hidden bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-slate-200/80 dark:border-zinc-800 rounded-2xl shadow-sm hover:shadow-lg hover:border-indigo-500/40 hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between">
+                <Link
+                  href="/ilan/olustur?category=hizmetler"
+                  aria-label="Ustalar ve Hizmetler — İlan Ver"
+                  className="group/create flex-1 px-5 pt-5 pb-4 sm:px-6 sm:pt-6 sm:pb-4 block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500/40"
+                >
                   <div className="flex items-center justify-between mb-3.5">
-                    <span className="p-3 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 group-hover:scale-105 transition-transform duration-300">
+                    <span className="p-3 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 group-hover/create:scale-105 transition-transform duration-300">
                       <Wrench className="w-5 h-5" />
                     </span>
                     <span aria-hidden className="inline-flex">
-                      <ArrowUpRight className="w-4.5 h-4.5 text-zinc-400 group-hover:text-indigo-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 duration-300" />
+                      <ArrowUpRight className="w-4.5 h-4.5 text-zinc-400 group-hover/create:text-indigo-500 transition-transform group-hover/create:translate-x-0.5 group-hover/create:-translate-y-0.5 duration-300" />
                     </span>
                   </div>
                   <div>
-                    <h4 className={cn("font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-200", GC_BENTO_TITLE_SIZE_CLASS)}>
+                    <h4 className={cn("font-bold text-zinc-900 dark:text-zinc-100 group-hover/create:text-indigo-600 dark:group-hover/create:text-indigo-400 transition-colors duration-200", GC_BENTO_TITLE_SIZE_CLASS)}>
                       Ustalar ve Hizmetler
                     </h4>
                     <p className={cn("text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed min-h-[38px]", GC_BENTO_DESC_SIZE_CLASS)}>
                       Temizlikten tesisata, nakliyeden tadilata aradığınız tüm yerel usta ve hizmetleri keşfedin.
                     </p>
                   </div>
-                </div>
-                <div className="relative z-1 pointer-events-none mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-[12.5px] text-zinc-400">
-                  <span className="font-semibold text-zinc-600 dark:text-zinc-300 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                </Link>
+                <Link
+                  href="/kategori/hizmetler"
+                  aria-label="Ustalar ve Hizmetler aktif hizmetlerini gör"
+                  className="group/browse px-5 pt-3 pb-5 sm:px-6 sm:pt-3 sm:pb-6 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-[12.5px] text-zinc-400 hover:bg-indigo-50/50 dark:hover:bg-indigo-500/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500/40"
+                >
+                  <span className="font-semibold text-zinc-600 dark:text-zinc-300 group-hover/browse:text-indigo-600 dark:group-hover/browse:text-indigo-400 transition-colors">
                     ● {isLoading ? '—' : (counts.services ?? 0)} Aktif Hizmet
                   </span>
-                </div>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 opacity-0 -translate-x-1 group-hover/browse:opacity-100 group-hover/browse:translate-x-0 group-hover/browse:text-indigo-600 dark:group-hover/browse:text-indigo-400 transition-all duration-200" aria-hidden />
+                </Link>
               </div>
             </div>
           </div>
