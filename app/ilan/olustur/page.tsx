@@ -58,6 +58,8 @@ import { useActiveCompany } from '@/features/companies';
 import { CreateListingAuthGate } from '@/components/girisimco/listing/create-listing-auth-gate';
 import { Building2, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { CorporateCompanyProfileForm } from '@/components/girisimco/listing/corporate-company-profile-form';
+import type { CreateCompanyInput } from '@/features/companies/types/company.types';
 
 function CreateListingContent() {
   const router = useRouter();
@@ -68,11 +70,6 @@ function CreateListingContent() {
   const [sessionReady, setSessionReady] = useState(false);
   const [guestBrowseCategories, setGuestBrowseCategories] = useState(false);
 
-  // Kurumsal profil hızlı oluşturma durumu
-  const [newCompanyName, setNewCompanyName] = useState('');
-  const [newCompanyIndustry, setNewCompanyIndustry] = useState('');
-  const [newCompanyCity, setNewCompanyCity] = useState('İstanbul');
-  const [isCreatingCompany, setIsCreatingCompany] = useState(false);
 
   const urlPartnershipIntent = parsePartnershipIntentParam(searchParams.get('intent'));
   const resolvedInitialCategory = categoryRegistry.resolveCategoryId(
@@ -195,29 +192,20 @@ function CreateListingContent() {
     );
   }
 
-  async function handleQuickCompanyCreate(e: React.FormEvent) {
-    e.preventDefault();
-    if (!user || !newCompanyName.trim()) return;
-    setIsCreatingCompany(true);
+  async function handleCompanyProfileCreate(payload: Omit<CreateCompanyInput, 'ownerId' | 'slug'>) {
+    if (!user) return;
     try {
       const compService = getCompanyService();
-      const compSlug = suggestCompanySlug(newCompanyName.trim());
       const comp = await compService.create({
+        ...payload,
         ownerId: user.id as any,
-        name: newCompanyName.trim(),
-        slug: compSlug,
-        industry: newCompanyIndustry || 'Hizmet ve Ticaret',
-        city: newCompanyCity || 'İstanbul',
-        contactEmail: user.email,
-        description: `${newCompanyName.trim()} kurumsal iş yeri profili.`,
+        slug: suggestCompanySlug(payload.name),
       });
       await refreshCompanies();
       switchToCompany(comp.id);
       toast.success(`🏢 ${comp.name} kurumsal profili oluşturuldu!`);
     } catch (err: any) {
       toast.error(err?.message || 'Şirket oluşturulamadı.');
-    } finally {
-      setIsCreatingCompany(false);
     }
   }
 
@@ -562,87 +550,13 @@ function CreateListingContent() {
 
       {/* Kurumsal Zorunlu Kategori ve Şirket Yokluğu Kontrolü */}
       {isCorporateOnlyCategory && userCompanies.length === 0 ? (
-        <div className="mx-auto max-w-xl rounded-3xl border-2 border-emerald-500/30 bg-white dark:bg-zinc-900 p-6 sm:p-8 shadow-xl space-y-5">
-          <div className="flex items-center gap-3.5">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shrink-0">
-              <Building2 className="h-6 w-6" />
-            </span>
-            <div>
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-                Kurumsal Şirket Profili Gereklidir
-              </h2>
-              <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
-                {categoryId === CATEGORY_IDS.bayilikAl ? 'Franchise ve Bayilik' : 'İşe Alım ve İşveren'} ilanları yalnızca kayıtlı bir şirket/firma adına verilebilir.
-              </p>
-            </div>
-          </div>
-
-          <div className="rounded-xl bg-slate-50 dark:bg-zinc-800/50 p-4 border border-slate-200/80 dark:border-zinc-700/60 text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">
-            Şirketinizin ticari unvanını tanımlayarak hemen devam edebilirsiniz. Şirket profiliniz ilanınızda resmi doğrulanmış iş yeri rozetiyle yer alacaktır.
-          </div>
-
-          <form onSubmit={handleQuickCompanyCreate} className="space-y-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">
-                Şirket / Ticari Unvanı *
-              </label>
-              <input
-                type="text"
-                required
-                value={newCompanyName}
-                onChange={(e) => setNewCompanyName(e.target.value)}
-                placeholder="Örn: Nova Gıda ve Ticaret A.Ş."
-                className="w-full h-10 px-3.5 rounded-xl border border-slate-200/80 dark:border-zinc-700 bg-background text-sm"
-              />
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">
-                  Faaliyet Sektörü
-                </label>
-                <input
-                  type="text"
-                  value={newCompanyIndustry}
-                  onChange={(e) => setNewCompanyIndustry(e.target.value)}
-                  placeholder="Gıda, Hizmet, Perakende..."
-                  className="w-full h-10 px-3.5 rounded-xl border border-slate-200/80 dark:border-zinc-700 bg-background text-sm"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">
-                  Merkez İl
-                </label>
-                <input
-                  type="text"
-                  value={newCompanyCity}
-                  onChange={(e) => setNewCompanyCity(e.target.value)}
-                  placeholder="İstanbul"
-                  className="w-full h-10 px-3.5 rounded-xl border border-slate-200/80 dark:border-zinc-700 bg-background text-sm"
-                />
-              </div>
-            </div>
-
-            <div className="pt-2 flex items-center justify-between gap-3">
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={resetCategorySelection}
-                className="text-xs"
-              >
-                Farklı Kategori Seç
-              </Button>
-
-              <Button
-                type="submit"
-                disabled={isCreatingCompany || !newCompanyName.trim()}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs h-10 px-5 rounded-xl shadow-md"
-              >
-                {isCreatingCompany ? 'Oluşturuluyor...' : 'Şirketi Tanımla ve Devam Et →'}
-              </Button>
-            </div>
-          </form>
+        <div className="flex-1 min-h-0 w-full lg:flex lg:flex-col">
+          <CorporateCompanyProfileForm
+            categoryLabel={categoryId === CATEGORY_IDS.bayilikAl ? 'Franchise ve Bayilik' : 'İşe Alım ve İşveren'}
+            defaultEmail={user?.email}
+            onSubmit={handleCompanyProfileCreate}
+            onBack={resetCategorySelection}
+          />
         </div>
       ) : isReady && formListingType && categoryId ? (
         <div className="flex-1 min-h-0 w-full lg:flex lg:flex-col">

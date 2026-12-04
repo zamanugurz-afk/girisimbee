@@ -654,3 +654,36 @@
 }
 
 
+
+/* ─────────────────────────────────────────────────────────────────────────
+   İlan formu tipografisi — tüm ilan adımlarında giriş alanları, combobox ve
+   açılır listeler soldaki "İlan Adımları" yazısıyla aynı ölçüde (12px / Inter).
+   ───────────────────────────────────────────────────────────────────────── */
+.gc-listing-form input:not([type='checkbox']):not([type='radio']):not([type='range']),
+.gc-listing-form textarea,
+.gc-listing-form select,
+.gc-listing-form button[role='combobox'],
+.gc-listing-form [role='combobox'],
+.gc-listing-form [cmdk-input] {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.gc-listing-form input::placeholder,
+.gc-listing-form textarea::placeholder {
+  font-size: 0.75rem;
+}
+.gc-listing-form textarea {
+  line-height: 1.25rem;
+}
+.gc-listing-form button[role='combobox'] > span,
+.gc-listing-form [role='combobox'] > span {
+  font-size: 0.75rem;
+}
+/* Radix Select / Popover içerikleri portal ile body'ye taşınır — ilan formu açıkken eşitle */
+body:has(.gc-listing-form) [data-radix-popper-content-wrapper] [role='option'],
+body:has(.gc-listing-form) [data-radix-popper-content-wrapper] [cmdk-item],
+body:has(.gc-listing-form) [data-radix-popper-content-wrapper] input {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}

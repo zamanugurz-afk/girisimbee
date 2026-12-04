@@ -2837,7 +2837,7 @@ export function CategoryListingForm({
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch lg:h-full lg:flex-1 lg:min-h-0">
+      <div className="gc-listing-form grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch lg:h-full lg:flex-1 lg:min-h-0">
         {/* LEFT COLUMN: Stepper Navigation (3 cols on desktop - full height) */}
         <div className="hidden lg:flex lg:col-span-3 lg:h-full lg:min-h-0">
           <div className={cn('w-full h-full rounded-2xl border bg-white p-5 lg:p-6 dark:bg-zinc-900 flex flex-col justify-between shadow-xs transition-all duration-200', theme.cardBorder, theme.cardGlow)}>
@@ -2925,7 +2925,7 @@ export function CategoryListingForm({
                   <User className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                  <h2 className="font-display text-sm font-bold text-slate-900 dark:text-white">
                     {currentStep.title}
                   </h2>
                   <p className="text-xs text-slate-500 mt-0.5">

@@ -51,6 +51,8 @@ export type CreateCompanyInput = Pick<Company, 'ownerId' | 'name' | 'slug'> & {
   employeeCount?: CompanySize | null;
   foundedYear?: number | null;
   contactEmail?: string | null;
+  /** Legal / contact extras (tax number, tax office, legal type, phone, authorized person …). */
+  metadata?: Record<string, unknown>;
 };
 
 export type UpdateCompanyInput = Partial<
