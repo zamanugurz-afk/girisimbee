@@ -3496,7 +3496,7 @@ export function CategoryListingForm({
                   eyebrow: 'İletişim Bilgileri',
                   question: 'İletişim telefonunuz ve e-posta adresiniz nedir?',
                   hint: 'İlgilenen tarafların ve sistemin size ulaşabilmesi için zorunludur.',
-                  autoAdvanceTrigger: 'text',
+                  disableAutoAdvance: true,
                   completionFingerprint: `${contactPhone ?? ''}|${contactEmail ?? ''}`,
                   isComplete: Boolean(
                     contactPhone &&
@@ -4093,7 +4093,8 @@ export function CategoryListingForm({
                       imageUrl: bp.imageUrl,
                       autoAdvanceTrigger: bp.autoAdvanceTrigger,
                       disableAutoAdvance: Boolean(
-                        bp.includeImages ||
+                        isInvestmentSummaryStep ||
+                          bp.includeImages ||
                           bp.includeAiSummary ||
                           bp.coreKeys.includes('longDescription') ||
                           onlyOptional,

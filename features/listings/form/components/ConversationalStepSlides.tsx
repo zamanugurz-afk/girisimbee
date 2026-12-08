@@ -43,46 +43,137 @@ export function ConversationalStepSlides({
   const accentHex = theme?.colorHex ?? '#3B82F6';
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
+  const [hasOpenDropdown, setHasOpenDropdown] = useState(false);
+  const initialFingerprintRef = useRef<string>('');
+  const lastSlideIdRef = useRef<string>('');
+  const autoAdvanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
 
   const safeIndex = Math.min(activeIndex, Math.max(0, slides.length - 1));
   const currentSlide = slides[safeIndex];
   const isFirst = safeIndex === 0;
   const isLast = safeIndex === slides.length - 1;
+  const currentSlideId = currentSlide?.id ?? '';
   const currentIsComplete = Boolean(currentSlide?.isComplete);
+  const currentTrigger = currentSlide?.autoAdvanceTrigger ?? 'select';
+  const currentDisableAutoAdvance = Boolean(currentSlide?.disableAutoAdvance);
+  const currentFingerprint = currentSlide?.completionFingerprint ?? '';
+
+  if (lastSlideIdRef.current !== currentSlideId) {
+    lastSlideIdRef.current = currentSlideId;
+    initialFingerprintRef.current = currentFingerprint;
+  }
 
   // İlk tamamlanmamış slayt indeksini bul (zorunlu adımları atlamayı engellemek için)
   const firstIncompleteIndex = slides.findIndex((s) => !s.isComplete);
   const maxReachableIndex =
     firstIncompleteIndex === -1 ? slides.length - 1 : firstIncompleteIndex;
 
+  const clearAutoAdvanceTimer = useCallback(() => {
+    if (autoAdvanceTimerRef.current) {
+      clearTimeout(autoAdvanceTimerRef.current);
+      autoAdvanceTimerRef.current = null;
+    }
+  }, []);
+
   const goTo = useCallback(
     (nextIdx: number) => {
+      clearAutoAdvanceTimer();
       const clamped = Math.max(0, Math.min(maxReachableIndex, nextIdx));
       if (clamped === safeIndex) return;
       setDirection(clamped > safeIndex ? 1 : -1);
       setActiveIndex(clamped);
     },
-    [maxReachableIndex, safeIndex],
+    [clearAutoAdvanceTimer, maxReachableIndex, safeIndex],
   );
 
   const goNextSlide = useCallback(() => {
     if (!currentSlide?.isComplete) return;
+    clearAutoAdvanceTimer();
     if (isLast) {
       onCompleteStep();
     } else {
       setDirection(1);
       setActiveIndex((prev) => Math.min(slides.length - 1, prev + 1));
     }
-  }, [currentSlide?.isComplete, isLast, onCompleteStep, slides.length]);
+  }, [clearAutoAdvanceTimer, currentSlide?.isComplete, isLast, onCompleteStep, slides.length]);
 
   const goPrevSlide = useCallback(() => {
+    clearAutoAdvanceTimer();
     if (isFirst) return;
     setDirection(-1);
     setActiveIndex((prev) => Math.max(0, prev - 1));
-  }, [isFirst]);
+  }, [clearAutoAdvanceTimer, isFirst]);
 
   const goNextSlideRef = useRef(goNextSlide);
   goNextSlideRef.current = goNextSlide;
+
+  // Combobox / Popover açıkken otomatik geçişi beklet
+  useEffect(() => {
+    const checkDropdownOpen = () => {
+      const hasRadixPopper = Boolean(
+        document.querySelector('[data-radix-popper-content-wrapper]'),
+      );
+      const hasExpandedTrigger = Boolean(
+        stageRef.current?.querySelector(
+          '[role="combobox"][aria-expanded="true"], [aria-haspopup="listbox"][aria-expanded="true"], [data-state="open"][aria-expanded="true"]',
+        ),
+      );
+      setHasOpenDropdown(hasRadixPopper || hasExpandedTrigger);
+    };
+
+    checkDropdownOpen();
+
+    const bodyObserver = new MutationObserver(checkDropdownOpen);
+    bodyObserver.observe(document.body, { childList: true, subtree: false });
+
+    const stageObserver = new MutationObserver(checkDropdownOpen);
+    if (stageRef.current) {
+      stageObserver.observe(stageRef.current, {
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['aria-expanded', 'data-state'],
+      });
+    }
+
+    return () => {
+      bodyObserver.disconnect();
+      stageObserver.disconnect();
+    };
+  }, []);
+
+  // Yatırımcı özetine kadar olan adımlarda tüm zorunlu alanlar dolunca (ve combobox kapalıyken) otomatik geç
+  useEffect(() => {
+    clearAutoAdvanceTimer();
+    if (
+      disabled ||
+      !currentSlideId ||
+      !currentIsComplete ||
+      hasOpenDropdown ||
+      currentDisableAutoAdvance
+    ) {
+      return;
+    }
+    if (currentFingerprint === initialFingerprintRef.current) {
+      return;
+    }
+
+    const delayMs = currentTrigger === 'text' ? 900 : 400;
+    autoAdvanceTimerRef.current = setTimeout(() => {
+      goNextSlideRef.current();
+    }, delayMs);
+
+    return () => clearAutoAdvanceTimer();
+  }, [
+    clearAutoAdvanceTimer,
+    currentDisableAutoAdvance,
+    currentFingerprint,
+    currentIsComplete,
+    currentSlideId,
+    currentTrigger,
+    disabled,
+    hasOpenDropdown,
+  ]);
 
   // Enter tuşu ile tek satır inputlardan hızlı geçiş
   useEffect(() => {
@@ -106,8 +197,10 @@ export function ConversationalStepSlides({
 
   if (!currentSlide) return null;
 
+  const shouldPulseNextArrow = currentDisableAutoAdvance && currentIsComplete && !disabled;
+
   return (
-    <div className="flex flex-col justify-between min-h-[515px] py-1 gap-5">
+    <div ref={stageRef} className="flex flex-col justify-between min-h-[515px] py-1 gap-5">
       {/* Ana 2 Parçalı Yatay Sahne: Sol Dikey Soru Listesi + Sağ Görsel Slayt Kartı */}
       <div className="flex-1 flex flex-col lg:flex-row items-stretch gap-5 lg:gap-6">
         {/* SOL DİKEY SORU LİSTESİ (TrendIdeaCatalogView Birebir Sol Kart Mimarisi) */}
@@ -327,21 +420,34 @@ export function ConversationalStepSlides({
             </AnimatePresence>
           </div>
 
-          {/* Sağ Kategori Rengine Uyumlu Yuvarlak İleri Ok Butonu */}
+          {/* Sağ Kategori Rengine Uyumlu Yuvarlak İleri Ok Butonu (Manuel adımlarda yanıp söner) */}
           <button
             type="button"
             onClick={goNextSlide}
             disabled={disabled || !currentIsComplete}
             aria-label={isLast ? 'Sonraki adıma geç' : 'Sonraki soru'}
+            style={
+              shouldPulseNextArrow
+                ? {
+                    boxShadow: `0 0 0 4px ${accentHex}2E, 0 6px 18px ${accentHex}40`,
+                  }
+                : undefined
+            }
             className={cn(
               'h-11 w-11 rounded-full border flex items-center justify-center shrink-0 transition-all duration-200',
               disabled || !currentIsComplete
                 ? 'bg-slate-50 dark:bg-zinc-900 border-slate-200/70 dark:border-zinc-800 text-slate-300 dark:text-zinc-700 cursor-not-allowed'
-                : cn(
-                    'cursor-pointer active:scale-95 shadow-sm hover:shadow-md',
-                    theme?.stepBadgeBg ?? 'bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-300',
-                    theme?.cardBorder ?? 'border-blue-300/80 dark:border-blue-800/80',
-                  ),
+                : shouldPulseNextArrow
+                  ? cn(
+                      'cursor-pointer active:scale-95 animate-pulse',
+                      theme?.ctaButtonBg ?? 'bg-blue-600 text-white border-blue-600',
+                      'border-transparent',
+                    )
+                  : cn(
+                      'cursor-pointer active:scale-95 shadow-sm hover:shadow-md',
+                      theme?.stepBadgeBg ?? 'bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-300',
+                      theme?.cardBorder ?? 'border-blue-300/80 dark:border-blue-800/80',
+                    ),
             )}
           >
             <ChevronRight className="h-5 w-5" />

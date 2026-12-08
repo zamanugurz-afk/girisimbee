@@ -46,13 +46,15 @@ function buildStructuredFallbackAnalysis(context: InvestmentAiSafeContext) {
     );
   }
   if (context.fundingAmount) {
+    const cleanVal = (context.valuation ?? '').trim();
     const valPart =
-      context.valuation && context.valuation !== 'Belirtilmedi'
-        ? ` (${context.valuation} değerleme ile)`
+      cleanVal && !/belirtilmedi/i.test(cleanVal)
+        ? ` (${cleanVal} değerleme ile)`
         : '';
+    const cleanEq = (context.equityOffered ?? '').replace(/%/g, '').trim();
     const eqPart =
-      context.equityOffered && context.equityOffered !== 'Belirtilmedi'
-        ? ` karşılığında %${context.equityOffered} hisse`
+      cleanEq && !/belirtilmedi/i.test(cleanEq)
+        ? ` karşılığında %${cleanEq} hisse`
         : '';
     sentences.push(
       `Bu turda ${context.fundingAmount}${valPart}${eqPart} hedeflenmekte olup${funds ? ` fonun ${funds} alanlarında değerlendirilmesi` : ' büyüme ve ürün geliştirme odaklı kullanılması'} planlanmaktadır.`,

@@ -69,11 +69,29 @@ export function InvestmentAiAnalyzePanel({
           ? { ...cachedAnalyze, fingerprint }
           : null;
 
-  const applyDraft = useCallback((next: InvestmentAiAnalysis & { fingerprint: string }) => {
-    setLocal(next);
-    setDraft(next.professionalInvestmentSummary);
-    setView((current) => (current === 'edit' ? current : 'preview'));
-  }, []);
+  const [justApplied, setJustApplied] = useState(false);
+
+  const applyDraft = useCallback(
+    (next: InvestmentAiAnalysis & { fingerprint: string }) => {
+      setLocal(next);
+      setDraft(next.professionalInvestmentSummary);
+      const text = next.professionalInvestmentSummary.trim();
+      if (text) {
+        onAcceptSummary({
+          longDescription: text,
+          shortDescription: (next.shortInvestmentSummary || text).slice(0, 500),
+        });
+        onStore({
+          ...next,
+          professionalInvestmentSummary: text,
+          accepted: true,
+        });
+        setJustApplied(true);
+      }
+      setView('idle');
+    },
+    [onAcceptSummary, onStore],
+  );
 
   const startAnalyze = useCallback(async () => {
     if (!profileReady) return;
@@ -145,7 +163,9 @@ export function InvestmentAiAnalyzePanel({
             AI ile yatırımcı özetini geliştir
           </p>
           <p className="text-[11px] text-muted-foreground leading-snug">
-            Girdiğiniz bilgilerden öneri hazırlar. Kullan demeden ilana yazılmaz.
+            {justApplied
+              ? '✓ Detaylı açıklama alanı yapay zeka ile güncellendi; dilerseniz üstten düzenleyebilirsiniz.'
+              : 'Girdiğiniz bilgilerden profesyonel özeti doğrudan Detaylı Açıklama alanına yazar.'}
           </p>
         </div>
 
