@@ -3,7 +3,10 @@
 import React, { createContext, useContext, useState, useCallback, useMemo, type ReactNode } from 'react';
 import { mapBusinessSectorToTariffProfession } from '@/features/common/cockpit-sector-sync';
 import { getAllDistrictsForCity } from '@/features/shared/constants/turkey-geo-centers';
-import type { CompanyEntityType } from '@/features/common/company-entity-type';
+import {
+  resolveSectorCompanyRules,
+  type CompanyEntityType,
+} from '@/features/common/company-entity-type';
 
 export interface UnifiedCockpitContextValue {
   selectedCity: string;
@@ -59,6 +62,10 @@ export function UnifiedCockpitProvider({ children }: { children: ReactNode }) {
   const setSelectedSectorId = useCallback((sectorId: string) => {
     setSelectedSectorIdState(sectorId);
     setSectorSelectionVersion((v) => v + 1);
+    const rules = resolveSectorCompanyRules(sectorId);
+    setSelectedCompanyType((prev) =>
+      rules.allowed.includes(prev) ? prev : rules.recommended,
+    );
     const mappedProfession = mapBusinessSectorToTariffProfession(sectorId);
     if (mappedProfession) {
       setSelectedProfessionId(mappedProfession);
@@ -84,6 +91,10 @@ export function UnifiedCockpitProvider({ children }: { children: ReactNode }) {
       if (selection.sectorId) {
         setSelectedSectorIdState(selection.sectorId);
         setSectorSelectionVersion((v) => v + 1);
+        const rules = resolveSectorCompanyRules(selection.sectorId);
+        setSelectedCompanyType((prev) =>
+          rules.allowed.includes(prev) ? prev : rules.recommended,
+        );
         const mappedProfession = mapBusinessSectorToTariffProfession(selection.sectorId);
         if (mappedProfession && !selection.professionId) {
           setSelectedProfessionId(mappedProfession);

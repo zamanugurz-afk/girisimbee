@@ -68,9 +68,9 @@ import {
   type RevenueScenarioKey,
 } from '@/features/business-setup/lib/regional-economic-index';
 import {
-  COMPANY_ENTITY_OPTIONS,
   getCompanyEntityConfig,
 } from '@/features/common/company-entity-type';
+import { CompanyEntitySelector } from '@/components/girisimco/common/CompanyEntitySelector';
 import type {
   SetupEquipment,
   SetupStaffRole,
@@ -489,32 +489,13 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                   </select>
                 </div>
 
-                {/* Şirket Türü (Şahıs / Limited / Anonim) */}
-                <div className="pt-1.5 space-y-1">
-                  <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block">
-                    Şirket Türü
-                  </label>
-                  <div className="grid grid-cols-3 gap-1 rounded-xl bg-slate-100/90 dark:bg-zinc-800/70 p-0.5 border border-slate-200/80 dark:border-zinc-700/70">
-                    {COMPANY_ENTITY_OPTIONS.map((opt) => {
-                      const active = selectedCompanyType === opt.id;
-                      return (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => setSelectedCompanyType(opt.id)}
-                          className={cn(
-                            'h-7 rounded-lg text-[11px] font-bold transition-all cursor-pointer',
-                            active
-                              ? 'bg-sky-600 text-white shadow-2xs'
-                              : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white',
-                          )}
-                        >
-                          {opt.shortLabel}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+                {/* Şirket Türü (Sektöre göre uygunluk ve en uygun öneri) */}
+                <CompanyEntitySelector
+                  sectorId={selectedSectorId}
+                  value={selectedCompanyType}
+                  onChange={setSelectedCompanyType}
+                  accent="sky"
+                />
               </div>
 
               {/* 2. 7 Adımlı Dikey Stepper Menüsü */}
