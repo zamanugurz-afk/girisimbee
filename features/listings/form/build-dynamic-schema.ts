@@ -316,7 +316,7 @@ export const coreListingFieldsSchema = z.object({
   longDescription: z
     .string({ required_error: 'Detaylı açıklama zorunludur.' })
     .trim()
-    .min(100, 'Detaylı açıklama en az 100 karakter olmalı.')
+    .min(30, 'Detaylı açıklama en az 30 karakter olmalı.')
     .max(10000),
   location: z.string().max(200).nullable().optional(),
   city: z.string().max(100).nullable().optional(),

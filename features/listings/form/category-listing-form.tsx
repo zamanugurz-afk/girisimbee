@@ -2553,7 +2553,10 @@ export function CategoryListingForm({
         });
         setFieldErrors(errorsToShow);
         scheduleScrollToFirstError(errorsToShow);
-        toast.error('Lütfen bu adımdaki zorunlu alanları doldurun.');
+        const firstErrorMsg = Object.values(errorsToShow).find(
+          (msg) => typeof msg === 'string' && msg.trim().length > 0,
+        );
+        toast.error(firstErrorMsg ?? 'Lütfen bu adımdaki zorunlu alanları doldurun.');
       }
       return false;
     }
@@ -4058,7 +4061,7 @@ export function CategoryListingForm({
                       if (ck === 'shortDescription')
                         return Boolean(core.shortDescription?.trim() && core.shortDescription.trim().length >= 3);
                       if (ck === 'longDescription')
-                        return Boolean(core.longDescription?.trim() && core.longDescription.trim().length >= 10);
+                        return Boolean(core.longDescription?.trim() && core.longDescription.trim().length >= 30);
                       if (ck === 'city') return Boolean(core.city?.trim() && core.district?.trim());
                       if (ck === 'remotePolicy') return Boolean(core.remotePolicy);
                       return true;
