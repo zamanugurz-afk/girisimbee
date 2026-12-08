@@ -4,15 +4,11 @@ import React, { useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  BadgeCheck,
   Building2,
   ChevronDown,
-  Globe,
   Loader2,
-  MapPin,
   Phone,
   ShieldCheck,
-  UserRound,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
@@ -20,7 +16,7 @@ import {
   TURKEY_ALL_81_CITIES,
   getAllDistrictsForCity,
 } from '@/features/shared/constants/turkey-geo-centers';
-import type { CompanySize, CreateCompanyInput } from '@/features/companies/types/company.types';
+import type { CreateCompanyInput } from '@/features/companies/types/company.types';
 
 export const COMPANY_LEGAL_TYPES = [
   'Şahıs Şirketi',
@@ -54,28 +50,16 @@ export const COMPANY_INDUSTRIES = [
   'Diğer',
 ] as const;
 
-const EMPLOYEE_SIZES: CompanySize[] = ['1-10', '11-50', '51-200', '201-500', '500+'];
-
 export interface CorporateCompanyProfileValues {
   name: string;
-  brandName: string;
   legalType: string;
+  industry: string;
   taxNumber: string;
   taxOffice: string;
-  mersisNumber: string;
-  industry: string;
-  foundedYear: string;
-  employeeCount: string;
   city: string;
   district: string;
-  address: string;
-  phone: string;
-  email: string;
-  website: string;
-  linkedInUrl: string;
-  description: string;
   authorizedName: string;
-  authorizedTitle: string;
+  phone: string;
   consent: boolean;
 }
 
@@ -83,77 +67,54 @@ type Errors = Partial<Record<keyof CorporateCompanyProfileValues, string>>;
 
 const digitsOnly = (v: string) => v.replace(/\D/g, '');
 
-/** Validation shared by UI and tests. Şahıs şirketi → 11 haneli TCKN, diğerleri → 10 haneli VKN. */
+/** Minimum hayati kurumsal doğrulama: Şahıs şirketi → 11 haneli TCKN, diğerleri → 10 haneli VKN. */
 export function validateCorporateCompanyProfile(v: CorporateCompanyProfileValues): Errors {
   const e: Errors = {};
-  const currentYear = new Date().getFullYear();
-  if (v.name.trim().length < 3) e.name = 'En az 3 karakter olmalı.';
+  if (v.name.trim().length < 3) e.name = 'Ticari unvan en az 3 karakter olmalı.';
   if (!v.legalType) e.legalType = 'Şirket türünü seçin.';
+  if (!v.industry) e.industry = 'Faaliyet sektörünü seçin.';
   const tax = digitsOnly(v.taxNumber);
   const expectedLen = v.legalType === 'Şahıs Şirketi' ? 11 : 10;
   if (tax.length !== expectedLen) {
-    e.taxNumber = expectedLen === 11 ? '11 haneli TCKN girin.' : '10 haneli VKN girin.';
+    e.taxNumber = expectedLen === 11 ? '11 haneli TC Kimlik No girin.' : '10 haneli Vergi Kimlik No girin.';
   }
   if (v.taxOffice.trim().length < 2) e.taxOffice = 'Vergi dairesini yazın.';
-  if (v.mersisNumber && digitsOnly(v.mersisNumber).length !== 16) e.mersisNumber = '16 haneli olmalı.';
-  if (!v.industry) e.industry = 'Faaliyet sektörünü seçin.';
-  if (v.foundedYear) {
-    const y = Number(v.foundedYear);
-    if (!Number.isInteger(y) || y < 1900 || y > currentYear) e.foundedYear = `1900–${currentYear} arası.`;
-  }
   if (!v.city) e.city = 'İl seçin.';
   if (!v.district) e.district = 'İlçe seçin.';
-  if (v.address.trim().length < 10) e.address = 'En az 10 karakter açık adres yazın.';
+  if (v.authorizedName.trim().split(/\s+/).length < 2) e.authorizedName = 'Yetkili ad ve soyadını yazın.';
   const phone = digitsOnly(v.phone);
-  if (phone.length < 10 || phone.length > 12) e.phone = 'Geçerli telefon girin.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) e.email = 'Geçerli e-posta girin.';
-  if (v.website && !/^(https?:\/\/)?[\w-]+(\.[\w-]+)+/i.test(v.website.trim())) e.website = 'Geçerli web adresi girin.';
-  if (v.authorizedName.trim().split(/\s+/).length < 2) e.authorizedName = 'Ad ve soyad yazın.';
-  if (!v.consent) e.consent = 'Devam etmek için beyanı onaylayın.';
+  if (phone.length < 10 || phone.length > 12) e.phone = 'Geçerli bir telefon numarası girin.';
+  if (!v.consent) e.consent = 'Devam etmek için yetki beyanını onaylayın.';
   return e;
-}
-
-function normalizeUrl(url: string): string | null {
-  const t = url.trim();
-  if (!t) return null;
-  return /^https?:\/\//i.test(t) ? t : `https://${t}`;
 }
 
 export function toCreateCompanyPayload(
   v: CorporateCompanyProfileValues,
+  defaultEmail?: string | null,
 ): Omit<CreateCompanyInput, 'ownerId' | 'slug'> {
   return {
     name: v.name.trim(),
     industry: v.industry,
     city: v.city,
-    location: [v.address.trim(), v.district, v.city].filter(Boolean).join(', '),
+    location: [v.district, v.city].filter(Boolean).join(', '),
     country: 'TR',
-    contactEmail: v.email.trim(),
-    website: normalizeUrl(v.website),
-    linkedInUrl: normalizeUrl(v.linkedInUrl),
-    foundedYear: v.foundedYear ? Number(v.foundedYear) : null,
-    employeeCount: (v.employeeCount as CompanySize) || null,
-    description: v.description.trim() || `${v.name.trim()} kurumsal iş yeri profili.`,
+    contactEmail: defaultEmail?.trim() || null,
+    description: `${v.name.trim()} kurumsal iş yeri profili.`,
     metadata: {
-      brandName: v.brandName.trim() || null,
       legalType: v.legalType,
       taxNumber: digitsOnly(v.taxNumber),
       taxOffice: v.taxOffice.trim(),
-      mersisNumber: digitsOnly(v.mersisNumber) || null,
       district: v.district,
-      address: v.address.trim(),
       phone: digitsOnly(v.phone),
       authorizedName: v.authorizedName.trim(),
-      authorizedTitle: v.authorizedTitle.trim() || null,
       profileSource: 'create-listing-gate',
       consentAt: new Date().toISOString(),
     },
   };
 }
 
-/* ── Göz yormayan yumuşak porselen giriş kontrolleri (12px / h-9) ── */
 const inputBase =
-  'w-full h-9 rounded-lg border border-slate-200/85 bg-slate-50/60 px-3 text-xs text-slate-800 placeholder:text-slate-400/90 transition-all hover:border-slate-300/90 hover:bg-white focus:bg-white focus:outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/10 dark:border-zinc-700/80 dark:bg-zinc-900/70 dark:text-zinc-100 dark:focus:bg-zinc-900 disabled:bg-slate-100/70 disabled:text-slate-400 disabled:cursor-not-allowed dark:disabled:bg-zinc-900/40';
+  'w-full h-9.5 rounded-xl border border-slate-200/85 bg-slate-50/60 px-3.5 text-xs text-slate-800 placeholder:text-slate-400/90 transition-all hover:border-slate-300 hover:bg-white focus:bg-white focus:outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/12 dark:border-zinc-700/80 dark:bg-zinc-900/70 dark:text-zinc-100 dark:focus:bg-zinc-900 disabled:bg-slate-100/70 disabled:text-slate-400 disabled:cursor-not-allowed dark:disabled:bg-zinc-900/40';
 
 const selectBase = cn(inputBase, 'appearance-none pr-8 cursor-pointer');
 
@@ -169,7 +130,7 @@ function SelectWrap({
       {children}
       <ChevronDown
         className={cn(
-          'pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400',
+          'pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400',
           disabled && 'opacity-40',
         )}
       />
@@ -191,45 +152,16 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className={cn('min-w-0 space-y-1', className)}>
-      <label className="block truncate text-[11.5px] font-medium text-slate-600 dark:text-zinc-300">
+    <div className={cn('min-w-0 space-y-1.5', className)}>
+      <label className="block truncate text-xs font-medium text-slate-700 dark:text-zinc-300">
         {label}
         {required && <span className="ml-0.5 text-rose-500">*</span>}
       </label>
       {children}
-      {error && <p className="text-[10.5px] font-medium leading-tight text-rose-600">{error}</p>}
+      {error && <p className="text-[11px] font-medium leading-tight text-rose-600">{error}</p>}
     </div>
   );
 }
-
-function SectionBand({
-  icon: Icon,
-  title,
-  children,
-}: {
-  icon: React.ComponentType<{ className?: string }>;
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="py-3.5 first:pt-0 last:pb-0">
-      <div className="mb-2.5 flex items-center gap-2">
-        <Icon className="h-3.5 w-3.5 shrink-0 text-emerald-600/80 dark:text-emerald-400" />
-        <h3 className="font-display text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500 dark:text-zinc-400">
-          {title}
-        </h3>
-      </div>
-      {/* Sıkı 3 sütunlu dikey ızgara — tüm satırlarda 0px dikey hizalama */}
-      <div className="grid grid-cols-1 gap-x-4 gap-y-2.5 sm:grid-cols-3">{children}</div>
-    </section>
-  );
-}
-
-const SIDE_STEPS = [
-  { title: 'Şirket Kimliği ve Vergi', desc: 'Unvan, tür, sektör, VKN' },
-  { title: 'Merkez Adres ve İletişim', desc: 'İl, ilçe, adres, telefon' },
-  { title: 'Yetkili ve Kurumsal Özet', desc: 'Yetkili kişi, tanıtım, onay' },
-];
 
 export function CorporateCompanyProfileForm({
   categoryLabel,
@@ -244,24 +176,14 @@ export function CorporateCompanyProfileForm({
 }) {
   const [values, setValues] = useState<CorporateCompanyProfileValues>({
     name: '',
-    brandName: '',
     legalType: '',
+    industry: '',
     taxNumber: '',
     taxOffice: '',
-    mersisNumber: '',
-    industry: '',
-    foundedYear: '',
-    employeeCount: '',
     city: '',
     district: '',
-    address: '',
-    phone: '',
-    email: defaultEmail ?? '',
-    website: '',
-    linkedInUrl: '',
-    description: '',
     authorizedName: '',
-    authorizedTitle: '',
+    phone: '',
     consent: false,
   });
   const [errors, setErrors] = useState<Errors>({});
@@ -275,423 +197,227 @@ export function CorporateCompanyProfileForm({
     if (errors[key]) setErrors((prev) => ({ ...prev, [key]: undefined }));
   };
 
-  const stepDone = [
-    Boolean(values.name.trim() && values.legalType && values.industry && values.taxNumber && values.taxOffice.trim()),
-    Boolean(values.city && values.district && values.address.trim() && values.phone.trim() && values.email.trim()),
-    Boolean(values.authorizedName.trim() && values.consent),
-  ];
-  const completed = stepDone.filter(Boolean).length;
-
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const nextErrors = validateCorporateCompanyProfile(values);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
-      toast.error('Lütfen işaretli alanları kontrol edin.');
+      toast.error('Lütfen eksik veya hatalı alanları kontrol edin.');
       return;
     }
     setSubmitting(true);
     try {
-      await onSubmit(toCreateCompanyPayload(values));
+      await onSubmit(toCreateCompanyPayload(values, defaultEmail));
     } finally {
       setSubmitting(false);
     }
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      className="grid w-full grid-cols-1 gap-5 lg:grid-cols-12 lg:h-full lg:min-h-0 lg:flex-1"
-    >
-      {/* SOL: Sakin ilerleme ve bilgilendirme rayı */}
-      <aside className="hidden lg:flex lg:col-span-3 lg:min-h-0">
-        <div className="flex h-full w-full flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900">
-          <div className="min-h-0">
-            <div className="mb-3.5 flex items-center justify-between px-1">
-              <p className="font-display text-[11px] font-bold uppercase tracking-[0.08em] text-slate-400 dark:text-zinc-500">
-                Şirket Profili
-              </p>
-              <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
-                {completed} / {SIDE_STEPS.length}
-              </span>
-            </div>
-
-            <ol className="space-y-1.5">
-              {SIDE_STEPS.map((s, idx) => {
-                const done = stepDone[idx];
-                const isNext = !done && (idx === 0 || stepDone[idx - 1]);
-                return (
-                  <li
-                    key={s.title}
-                    className={cn(
-                      'flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors',
-                      done
-                        ? 'bg-emerald-50/70 dark:bg-emerald-950/25'
-                        : isNext
-                          ? 'bg-slate-50 ring-1 ring-emerald-500/25 dark:bg-zinc-800/70'
-                          : '',
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        'font-display flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold',
-                        done
-                          ? 'bg-emerald-600 text-white'
-                          : isNext
-                            ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
-                            : 'bg-slate-100 text-slate-400 dark:bg-zinc-800 dark:text-zinc-500',
-                      )}
-                    >
-                      {done ? <BadgeCheck className="h-3.5 w-3.5" /> : `0${idx + 1}`}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate text-xs font-semibold text-slate-700 dark:text-zinc-200">{s.title}</p>
-                      <p className="truncate text-[11px] text-slate-400 dark:text-zinc-500">{s.desc}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-
-            <div className="mt-5 rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 dark:border-zinc-800 dark:bg-zinc-800/40">
-              <p className="text-[11.5px] font-semibold text-slate-700 dark:text-zinc-200">Neden gerekli?</p>
-              <p className="mt-1 text-[11px] leading-relaxed text-slate-500 dark:text-zinc-400">
-                {categoryLabel} ilanları yalnızca kayıtlı bir şirket adına yayınlanır. Bir kez tanımladığınızda tüm
-                ilanlarınızda doğrulanmış iş yeri rozetiyle kullanılır.
-              </p>
-            </div>
+    <div className="flex w-full flex-1 flex-col items-center justify-center py-2">
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        className="w-full max-w-[740px] rounded-2xl border border-slate-200/85 bg-white px-6 py-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 sm:px-8 sm:py-7"
+      >
+        {/* Başlık */}
+        <div className="mb-6 flex items-center gap-3.5 border-b border-slate-100 pb-4 dark:border-zinc-800">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <Building2 className="h-5 w-5" />
           </div>
-
-          <div className="mt-4 flex items-center gap-2.5 border-t border-slate-100 px-1 pt-3.5 dark:border-zinc-800">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
-            <div className="min-w-0">
-              <p className="truncate text-[11.5px] font-semibold text-slate-800 dark:text-zinc-100">
-                KVKK Uyumlu ve Güvenli
-              </p>
-              <p className="truncate text-[11px] text-slate-400 dark:text-zinc-500">
-                Vergi ve MERSİS bilgileri herkese açık gösterilmez.
-              </p>
-            </div>
+          <div className="min-w-0">
+            <h2 className="font-display text-[15px] font-bold text-slate-900 dark:text-white">
+              Kurumsal Kimlik Tanımla
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
+              {categoryLabel} ilanı vermek için yalnızca temel şirket bilgilerinizi bir kez girmeniz yeterlidir.
+            </p>
           </div>
         </div>
-      </aside>
 
-      {/* SAĞ: Tek sayfa, sıkı 3 sütun hizalı sakin form kartı */}
-      <div className="col-span-1 flex min-h-0 flex-col lg:col-span-9">
-        <div className="flex h-full min-h-0 flex-col justify-between rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 sm:px-6 sm:py-5">
-          {/* Üst Başlık */}
-          <div className="mb-3 flex shrink-0 items-center justify-between gap-3 border-b border-slate-100 pb-3 dark:border-zinc-800">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                <Building2 className="h-4 w-4" />
-              </div>
-              <div className="min-w-0">
-                <h2 className="font-display text-sm font-bold text-slate-900 dark:text-white truncate">
-                  Kurumsal Şirket Profili Oluştur
-                </h2>
-                <p className="text-[11.5px] text-slate-500 dark:text-zinc-400 truncate">
-                  {categoryLabel} ilanı vermek için şirket bilgilerinizi tek ekranda tanımlayın.
-                </p>
-              </div>
-            </div>
-            <span className="shrink-0 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
-              {completed} / {SIDE_STEPS.length} Tamamlandı
-            </span>
-          </div>
+        {/* 5 Satır · Sıkı 2 Sütunlu Sade Izgara (Yalnızca 9 Hayati Bilgi) */}
+        <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">
+          {/* Satır 1: Ticari Unvan (Tam Genişlik) */}
+          <Field label="Şirket / Ticari Unvanı" required error={errors.name} className="sm:col-span-2">
+            <input
+              className={cn(inputBase, errors.name && 'border-rose-400')}
+              value={values.name}
+              onChange={(e) => set('name', e.target.value)}
+              placeholder="Örn: Nova Gıda Sanayi ve Ticaret A.Ş."
+            />
+          </Field>
 
-          {/* Gövde — 3 sütunda 0px dikey hizalı, sade ve ferah akış */}
-          <div className="min-h-0 flex-1 divide-y divide-slate-100 dark:divide-zinc-800 lg:overflow-y-auto pr-0.5">
-            {/* BÖLÜM 1: ŞİRKET KİMLİĞİ VE VERGİ */}
-            <SectionBand icon={Building2} title="Şirket Kimliği ve Vergi Bilgileri">
-              {/* Satır 1: 2 + 1 */}
-              <Field label="Ticari Unvan" required error={errors.name} className="sm:col-span-2">
-                <input
-                  className={cn(inputBase, errors.name && 'border-rose-400')}
-                  value={values.name}
-                  onChange={(e) => set('name', e.target.value)}
-                  placeholder="Örn: Nova Gıda Sanayi ve Ticaret A.Ş."
-                />
-              </Field>
-              <Field label="Şirket Türü" required error={errors.legalType}>
-                <SelectWrap>
-                  <select
-                    className={cn(selectBase, errors.legalType && 'border-rose-400')}
-                    value={values.legalType}
-                    onChange={(e) => set('legalType', e.target.value)}
-                  >
-                    <option value="">Şirket türü seçin</option>
-                    {COMPANY_LEGAL_TYPES.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </select>
-                </SelectWrap>
-              </Field>
-
-              {/* Satır 2: 1 + 1 + 1 (3. sütun içinde Kuruluş + Çalışan eşit ikiye bölünür) */}
-              <Field label="Faaliyet Sektörü" required error={errors.industry}>
-                <SelectWrap>
-                  <select
-                    className={cn(selectBase, errors.industry && 'border-rose-400')}
-                    value={values.industry}
-                    onChange={(e) => set('industry', e.target.value)}
-                  >
-                    <option value="">Sektör seçin</option>
-                    {COMPANY_INDUSTRIES.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </select>
-                </SelectWrap>
-              </Field>
-              <Field label="Marka / Tabela Adı">
-                <input
-                  className={inputBase}
-                  value={values.brandName}
-                  onChange={(e) => set('brandName', e.target.value)}
-                  placeholder="İsteğe bağlı — Örn: Nova Kafe"
-                />
-              </Field>
-              <div className="grid grid-cols-2 gap-2.5 min-w-0">
-                <Field label="Kuruluş Yılı" error={errors.foundedYear}>
-                  <input
-                    className={cn(inputBase, errors.foundedYear && 'border-rose-400')}
-                    inputMode="numeric"
-                    maxLength={4}
-                    value={values.foundedYear}
-                    onChange={(e) => set('foundedYear', digitsOnly(e.target.value))}
-                    placeholder="2018"
-                  />
-                </Field>
-                <Field label="Çalışan">
-                  <SelectWrap>
-                    <select
-                      className={selectBase}
-                      value={values.employeeCount}
-                      onChange={(e) => set('employeeCount', e.target.value)}
-                    >
-                      <option value="">Seçin</option>
-                      {EMPLOYEE_SIZES.map((s) => (
-                        <option key={s} value={s}>
-                          {s} kişi
-                        </option>
-                      ))}
-                    </select>
-                  </SelectWrap>
-                </Field>
-              </div>
-
-              {/* Satır 3: 1 + 1 + 1 */}
-              <Field
-                label={isSahis ? 'TC Kimlik No' : 'Vergi Kimlik No'}
-                required
-                error={errors.taxNumber}
+          {/* Satır 2: Şirket Türü + Faaliyet Sektörü */}
+          <Field label="Şirket Türü" required error={errors.legalType}>
+            <SelectWrap>
+              <select
+                className={cn(selectBase, errors.legalType && 'border-rose-400')}
+                value={values.legalType}
+                onChange={(e) => set('legalType', e.target.value)}
               >
-                <input
-                  className={cn(inputBase, errors.taxNumber && 'border-rose-400')}
-                  inputMode="numeric"
-                  maxLength={isSahis ? 11 : 10}
-                  value={values.taxNumber}
-                  onChange={(e) => set('taxNumber', digitsOnly(e.target.value))}
-                  placeholder={isSahis ? '11 haneli TCKN' : '10 haneli VKN'}
-                />
-              </Field>
-              <Field label="Vergi Dairesi" required error={errors.taxOffice}>
-                <input
-                  className={cn(inputBase, errors.taxOffice && 'border-rose-400')}
-                  value={values.taxOffice}
-                  onChange={(e) => set('taxOffice', e.target.value)}
-                  placeholder="Örn: Kadıköy Vergi Dairesi"
-                />
-              </Field>
-              <Field label="MERSİS No" error={errors.mersisNumber}>
-                <input
-                  className={cn(inputBase, errors.mersisNumber && 'border-rose-400')}
-                  inputMode="numeric"
-                  maxLength={16}
-                  value={values.mersisNumber}
-                  onChange={(e) => set('mersisNumber', digitsOnly(e.target.value))}
-                  placeholder="16 haneli (isteğe bağlı)"
-                />
-              </Field>
-            </SectionBand>
+                <option value="">Şirket türü seçin</option>
+                {COMPANY_LEGAL_TYPES.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+            </SelectWrap>
+          </Field>
+          <Field label="Faaliyet Sektörü" required error={errors.industry}>
+            <SelectWrap>
+              <select
+                className={cn(selectBase, errors.industry && 'border-rose-400')}
+                value={values.industry}
+                onChange={(e) => set('industry', e.target.value)}
+              >
+                <option value="">Sektör seçin</option>
+                {COMPANY_INDUSTRIES.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+            </SelectWrap>
+          </Field>
 
-            {/* BÖLÜM 2: MERKEZ ADRES VE İLETİŞİM */}
-            <SectionBand icon={MapPin} title="Merkez Adres ve İletişim">
-              {/* Satır 4: 1 + 1 + 1 */}
-              <Field label="İl" required error={errors.city}>
-                <SelectWrap>
-                  <select
-                    className={cn(selectBase, errors.city && 'border-rose-400')}
-                    value={values.city}
-                    onChange={(e) => set('city', e.target.value)}
-                  >
-                    <option value="">İl seçin</option>
-                    {TURKEY_ALL_81_CITIES.map((c) => (
-                      <option key={c} value={c}>
-                        {c}
-                      </option>
-                    ))}
-                  </select>
-                </SelectWrap>
-              </Field>
-              <Field label="İlçe" required error={errors.district}>
-                <SelectWrap disabled={!values.city}>
-                  <select
-                    className={cn(selectBase, errors.district && 'border-rose-400')}
-                    value={values.district}
-                    onChange={(e) => set('district', e.target.value)}
-                    disabled={!values.city}
-                  >
-                    <option value="">{values.city ? 'İlçe seçin' : 'Önce il seçin'}</option>
-                    {districts.map((d) => (
-                      <option key={d} value={d}>
-                        {d}
-                      </option>
-                    ))}
-                  </select>
-                </SelectWrap>
-              </Field>
-              <Field label="Kurumsal Telefon" required error={errors.phone}>
-                <div className="relative">
-                  <Phone className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-                  <input
-                    className={cn(inputBase, 'pl-8', errors.phone && 'border-rose-400')}
-                    inputMode="tel"
-                    value={values.phone}
-                    onChange={(e) => set('phone', e.target.value)}
-                    placeholder="0212 000 00 00"
-                  />
-                </div>
-              </Field>
+          {/* Satır 3: Vergi Kimlik No (veya TCKN) + Vergi Dairesi */}
+          <Field label={isSahis ? 'TC Kimlik No' : 'Vergi Kimlik No'} required error={errors.taxNumber}>
+            <input
+              className={cn(inputBase, errors.taxNumber && 'border-rose-400')}
+              inputMode="numeric"
+              maxLength={isSahis ? 11 : 10}
+              value={values.taxNumber}
+              onChange={(e) => set('taxNumber', digitsOnly(e.target.value))}
+              placeholder={isSahis ? '11 haneli TCKN' : '10 haneli VKN'}
+            />
+          </Field>
+          <Field label="Vergi Dairesi" required error={errors.taxOffice}>
+            <input
+              className={cn(inputBase, errors.taxOffice && 'border-rose-400')}
+              value={values.taxOffice}
+              onChange={(e) => set('taxOffice', e.target.value)}
+              placeholder="Örn: Kadıköy Vergi Dairesi"
+            />
+          </Field>
 
-              {/* Satır 5: 2 + 1 */}
-              <Field label="Açık Adres" required error={errors.address} className="sm:col-span-2">
-                <input
-                  className={cn(inputBase, errors.address && 'border-rose-400')}
-                  value={values.address}
-                  onChange={(e) => set('address', e.target.value)}
-                  placeholder="Mahalle, cadde/sokak, bina ve kapı no"
-                />
-              </Field>
-              <Field label="Kurumsal E-posta" required error={errors.email}>
-                <input
-                  className={cn(inputBase, errors.email && 'border-rose-400')}
-                  type="email"
-                  value={values.email}
-                  onChange={(e) => set('email', e.target.value)}
-                  placeholder="info@sirketiniz.com"
-                />
-              </Field>
-            </SectionBand>
+          {/* Satır 4: Merkez İl + İlçe */}
+          <Field label="Merkez İl" required error={errors.city}>
+            <SelectWrap>
+              <select
+                className={cn(selectBase, errors.city && 'border-rose-400')}
+                value={values.city}
+                onChange={(e) => set('city', e.target.value)}
+              >
+                <option value="">İl seçin</option>
+                {TURKEY_ALL_81_CITIES.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </SelectWrap>
+          </Field>
+          <Field label="İlçe" required error={errors.district}>
+            <SelectWrap disabled={!values.city}>
+              <select
+                className={cn(selectBase, errors.district && 'border-rose-400')}
+                value={values.district}
+                onChange={(e) => set('district', e.target.value)}
+                disabled={!values.city}
+              >
+                <option value="">{values.city ? 'İlçe seçin' : 'Önce il seçin'}</option>
+                {districts.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
+                ))}
+              </select>
+            </SelectWrap>
+          </Field>
 
-            {/* BÖLÜM 3: YETKİLİ VE KURUMSAL ÖZET */}
-            <SectionBand icon={UserRound} title="Yetkili Kişi ve Kurumsal Özet">
-              {/* Satır 6: 1 + 1 + 1 */}
-              <Field label="Yetkili Ad Soyad" required error={errors.authorizedName}>
-                <input
-                  className={cn(inputBase, errors.authorizedName && 'border-rose-400')}
-                  value={values.authorizedName}
-                  onChange={(e) => set('authorizedName', e.target.value)}
-                  placeholder="Örn: Ayşe Yılmaz"
-                />
-              </Field>
-              <Field label="Yetkili Unvanı">
-                <input
-                  className={inputBase}
-                  value={values.authorizedTitle}
-                  onChange={(e) => set('authorizedTitle', e.target.value)}
-                  placeholder="Örn: Genel Müdür"
-                />
-              </Field>
-              <Field label="Web Sitesi" error={errors.website}>
-                <div className="relative">
-                  <Globe className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-                  <input
-                    className={cn(inputBase, 'pl-8', errors.website && 'border-rose-400')}
-                    value={values.website}
-                    onChange={(e) => set('website', e.target.value)}
-                    placeholder="www.sirketiniz.com"
-                  />
-                </div>
-              </Field>
+          {/* Satır 5: Yetkili Ad Soyad + Kurumsal Telefon */}
+          <Field label="Yetkili Ad Soyad" required error={errors.authorizedName}>
+            <input
+              className={cn(inputBase, errors.authorizedName && 'border-rose-400')}
+              value={values.authorizedName}
+              onChange={(e) => set('authorizedName', e.target.value)}
+              placeholder="Örn: Ayşe Yılmaz"
+            />
+          </Field>
+          <Field label="Kurumsal Telefon" required error={errors.phone}>
+            <div className="relative">
+              <Phone className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+              <input
+                className={cn(inputBase, 'pl-8.5', errors.phone && 'border-rose-400')}
+                inputMode="tel"
+                value={values.phone}
+                onChange={(e) => set('phone', e.target.value)}
+                placeholder="0212 000 00 00"
+              />
+            </div>
+          </Field>
 
-              {/* Satır 7: 2 + 1 */}
-              <Field label="Şirket Tanıtımı" className="sm:col-span-2">
-                <input
-                  className={inputBase}
-                  maxLength={600}
-                  value={values.description}
-                  onChange={(e) => set('description', e.target.value)}
-                  placeholder="Faaliyet alanınız, şube veya marka yapınız hakkında kısa özet (isteğe bağlı)"
-                />
-              </Field>
-              <Field label="LinkedIn">
-                <input
-                  className={inputBase}
-                  value={values.linkedInUrl}
-                  onChange={(e) => set('linkedInUrl', e.target.value)}
-                  placeholder="linkedin.com/company/..."
-                />
-              </Field>
-
-              {/* Onay Kutusu — Tam Genişlik */}
-              <div className="sm:col-span-3 pt-0.5">
-                <label
-                  className={cn(
-                    'flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 transition-colors',
-                    errors.consent
-                      ? 'border-rose-300 bg-rose-50/40 dark:border-rose-900/60 dark:bg-rose-950/20'
-                      : 'border-slate-200/75 bg-slate-50/60 hover:border-emerald-300/70 dark:border-zinc-800 dark:bg-zinc-800/40',
-                  )}
-                >
-                  <input
-                    type="checkbox"
-                    className="h-3.5 w-3.5 shrink-0 accent-emerald-600"
-                    checked={values.consent}
-                    onChange={(e) => set('consent', e.target.checked)}
-                  />
-                  <span className="text-[11px] leading-snug text-slate-600 dark:text-zinc-300">
-                    Girdiğim bilgilerin doğruluğunu ve bu şirket adına ilan vermeye yetkili olduğumu beyan ederim;
-                    bilgilerim KVKK kapsamında doğrulama amacıyla işlenir.
-                  </span>
-                </label>
-                {errors.consent && <p className="mt-1 text-[10.5px] font-medium text-rose-600">{errors.consent}</p>}
-              </div>
-            </SectionBand>
-          </div>
-
-          {/* Alt Eylem Çubuğu */}
-          <div className="mt-3 flex shrink-0 flex-col-reverse gap-2.5 border-t border-slate-100 pt-3 dark:border-zinc-800 sm:flex-row sm:items-center sm:justify-between">
-            <button
-              type="button"
-              onClick={onBack}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition-colors hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Farklı Kategori Seç
-            </button>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-5 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-emerald-700 disabled:opacity-60"
-            >
-              {submitting ? (
-                <>
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" /> Oluşturuluyor...
-                </>
-              ) : (
-                <>
-                  Şirketi Kaydet ve İlana Devam Et <ArrowRight className="h-3.5 w-3.5" />
-                </>
+          {/* Tek Satırlık Yetki ve KVKK Beyanı */}
+          <div className="sm:col-span-2 pt-1">
+            <label
+              className={cn(
+                'flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-2.5 transition-colors',
+                errors.consent
+                  ? 'border-rose-300 bg-rose-50/40 dark:border-rose-900/60 dark:bg-rose-950/20'
+                  : 'border-slate-200/75 bg-slate-50/60 hover:border-emerald-300/70 dark:border-zinc-800 dark:bg-zinc-800/40',
               )}
-            </button>
+            >
+              <input
+                type="checkbox"
+                className="h-3.5 w-3.5 shrink-0 accent-emerald-600"
+                checked={values.consent}
+                onChange={(e) => set('consent', e.target.checked)}
+              />
+              <span className="text-[11.5px] leading-snug text-slate-600 dark:text-zinc-300">
+                Bu şirket adına ilan vermeye yetkili olduğumu ve bilgilerin doğruluğunu beyan ederim.
+              </span>
+            </label>
+            {errors.consent && <p className="mt-1 text-[11px] font-medium text-rose-600">{errors.consent}</p>}
           </div>
         </div>
-      </div>
-    </form>
+
+        {/* Alt Eylem Çubuğu */}
+        <div className="mt-6 flex flex-col-reverse gap-3 border-t border-slate-100 pt-4 dark:border-zinc-800 sm:flex-row sm:items-center sm:justify-between">
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition-colors hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Farklı Kategori Seç
+          </button>
+          <button
+            type="submit"
+            disabled={submitting}
+            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-5 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-emerald-700 disabled:opacity-60"
+          >
+            {submitting ? (
+              <>
+                <Loader2 className="h-3.5 w-3.5 animate-spin" /> Oluşturuluyor...
+              </>
+            ) : (
+              <>
+                Şirketi Tanımla ve İlana Devam Et <ArrowRight className="h-3.5 w-3.5" />
+              </>
+            )}
+          </button>
+        </div>
+      </form>
+
+      {/* Kart altı sakin güven notu */}
+      <p className="mt-3.5 flex items-center gap-1.5 text-[11px] text-slate-400 dark:text-zinc-500">
+        <ShieldCheck className="h-3.5 w-3.5 text-emerald-600/80 shrink-0" />
+        <span>
+          Vergi bilgileriniz herkese açık gösterilmez; logo, web sitesi ve diğer detayları dilediğiniz zaman Şirket
+          Profilim sayfasından ekleyebilirsiniz.
+        </span>
+      </p>
+    </div>
   );
 }
