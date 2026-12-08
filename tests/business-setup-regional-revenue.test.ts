@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { BUSINESS_SETUP_TEMPLATES_MAP } from '@/features/business-setup/data/business-setup-templates';
+import { getBusinessTemplateById } from '@/features/business-setup/data/business-setup-templates';
 import { calculateBusinessSetupBudget } from '@/features/business-setup/services/business-setup-calculator.service';
 import { resolveRegionalEconomicCalibration } from '@/features/business-setup/lib/regional-economic-index';
 
 describe('Business Setup Regional Economic Revenue Calibration', () => {
-  const cigkofte = BUSINESS_SETUP_TEMPLATES_MAP['cigkofte-subesi'];
+  const cigkofte = getBusinessTemplateById('cigkofte-subesi')!;
 
   function runFor(city: string, district: string, revenueScenario: 'conservative' | 'realistic' | 'high_traffic' = 'realistic') {
     return calculateBusinessSetupBudget({
