@@ -124,7 +124,7 @@ const STEP_PUBLISH: ListingFormStepDef = {
 export const STEP_PACKAGE_AND_PERMISSIONS: ListingFormStepDef = {
   id: 'package',
   title: 'Paket ve İzinler',
-  description: 'Yayın paketi seçimi, iletişim ve yasal onaylar',
+  description: 'Paket, iletişim ve onaylar',
   package: true,
   kvkk: true,
   publish: true,
@@ -172,8 +172,8 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
   [CATEGORY_IDS.yatirimBul]: withConsolidatedPublishFlow(
     {
       id: 'identity',
-      title: 'Girişim Kimliği ve Ürün',
-      description: 'Girişim adı, sektör, iş modeli, problem, çözüm ve konum bilgileri',
+      title: 'Kimlik ve Ürün',
+      description: 'Ad, sektör, model ve ürün',
       coreFields: ['title', 'city'],
       customFieldKeys: [
         'productName',
@@ -189,8 +189,8 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     },
     {
       id: 'funding',
-      title: 'Durum ve Yatırım Hedefi',
-      description: 'Aşama, aranan yatırım, hisse, mevcut gelir/büyüme ve fon kullanımı',
+      title: 'Yatırım Hedefi',
+      description: 'Aşama, gelir ve tutar',
       customFieldKeys: [
         'stage',
         'investmentAmount',
@@ -211,8 +211,8 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     },
     {
       id: 'summary',
-      title: 'Özet, Hikaye ve Görseller',
-      description: 'Yatırımcının okuyacağı detaylı açıklama, sunum bağlantıları ve görseller',
+      title: 'Özet ve Görsel',
+      description: 'Hikaye, link ve görseller',
       coreFields: ['longDescription'],
       customFieldKeys: [
         'pitchDeckUrl',
@@ -227,8 +227,8 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
   [CATEGORY_IDS.yatirimYap]: withConsolidatedPublishFlow(
     {
       id: 'identity',
-      title: 'Yatırımcı Kimliği ve Kriterler',
-      description: 'Profil başlığı, yatırımcı tipi, hedef coğrafya, sektör ve ürün kriterleri',
+      title: 'Kimlik ve Kriterler',
+      description: 'Tip, bölge ve sektörler',
       coreFields: ['title'],
       customFieldKeys: [
         'investorType',
@@ -243,8 +243,8 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     },
     {
       id: 'ticket',
-      title: 'Bilet, Aşama ve Yatırım Tezi',
-      description: 'Yatırım bileti, aşama tercihleri, hisse yaklaşımı ve yatırım tezi',
+      title: 'Bilet ve Tez',
+      description: 'Tutar, aşama ve kriterler',
       customFieldKeys: [
         'investmentAmount',
         'investmentAmountCustom',
@@ -261,8 +261,8 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     },
     {
       id: 'thesis',
-      title: 'Özet ve Görseller',
-      description: 'Yatırımcı özeti, detaylı tanıtım ve görseller',
+      title: 'Özet ve Görsel',
+      description: 'Profil özeti ve görseller',
       coreFields: ['shortDescription', 'longDescription'],
       meta: ['images'],
     },
@@ -271,19 +271,19 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     {
       id: 'basics',
       title: 'Temel Bilgiler',
-      description: 'Girişim başlığı, kısa özet ve sektör',
+      description: 'Başlık, özet ve sektör',
       coreFields: ['title', 'shortDescription', 'city'],
     },
     {
       id: 'partnership',
-      title: 'Girişim ve Ortaklık Tipi',
-      description: 'Aradığınız ortaklık tipi, uzmanlık ve iş birliği beklentilerinizi belirleyin.',
+      title: 'Ortaklık Tipi',
+      description: 'Model ve uzmanlık alanı',
       customFieldKeys: getPartnerFormFieldKeys('seeking'),
     },
     {
       id: 'details',
-      title: 'Koşullar ve Detay',
-      description: 'Detaylı açıklama, vizyon, ekip ve ortaklık modeli',
+      title: 'Detay ve Görsel',
+      description: 'Açıklama ve görseller',
       coreFields: ['longDescription'],
       meta: ['images'],
     },
@@ -316,16 +316,16 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     },
     {
       id: 'education',
-      title: 'Eğitim, Dil ve Uzmanlıklar',
-      description: 'Eğitim geçmişi, yabancı dil, sertifikalar, mesleki yetkinlikler ve araçlar',
+      title: 'Eğitim ve Yetkinlik',
+      description: 'Eğitim, dil ve beceriler',
       careerEducationEditor: true,
       careerSkillsEditor: true,
       customFieldKeys: [],
     },
     {
       id: 'preferences',
-      title: 'Tercihler ve Kariyer Özeti',
-      description: 'Çalışma modeli, şehir, maaş beklentisi, başlangıç zamanı ve kendinizi tanıtan özet',
+      title: 'Tercih ve Özet',
+      description: 'Model, şehir, maaş ve özet',
       careerPreferenceEditor: true,
       coreFields: ['longDescription'],
       customFieldKeys: [
@@ -341,7 +341,7 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     {
       id: 'package',
       title: 'Paket ve İzinler',
-      description: 'Yayın paketi seçimi, iletişim ve yasal onaylar',
+      description: 'Paket, iletişim ve onaylar',
       package: true,
       kvkk: true,
       publish: true,
@@ -351,7 +351,7 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     {
       id: 'basics',
       title: 'Temel Bilgiler',
-      description: 'Şirket, pozisyon, sektör ve seviye',
+      description: 'Şirket, rol ve seviye',
       customFieldKeys: [
         'companyName',
         'desiredRole',
@@ -363,8 +363,8 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     },
     {
       id: 'profile',
-      title: 'Pozisyon, Yetkinlik ve Eğitim',
-      description: 'İş tanımı, aranan sorumluluklar, yetkinlikler, eğitim seviyesi ve diller',
+      title: 'Rol ve Yetkinlik',
+      description: 'Görev, beceri ve eğitim',
       hireRoleNeedsEditor: true,
       careerSkillsEditor: true,
       careerEducationEditor: true,
@@ -372,8 +372,8 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     },
     {
       id: 'offer',
-      title: 'Tercihler ve İlan Detayları',
-      description: 'Lokasyon, çalışma modeli, ücret aralığı ve iş ilanı genel açıklaması',
+      title: 'Tercih ve Detay',
+      description: 'Konum, ücret ve açıklama',
       coreFields: ['longDescription'],
       customFieldKeys: [
         'workType',
@@ -388,7 +388,7 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     {
       id: 'package',
       title: 'Paket ve İzinler',
-      description: 'Yayın paketi seçimi, iletişim ve yasal onaylar',
+      description: 'Paket, iletişim ve onaylar',
       package: true,
       kvkk: true,
       publish: true,
@@ -398,7 +398,7 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     {
       id: 'basics',
       title: 'Marka ve Sektör',
-      description: 'Marka adı, kuruluş yılı, konsept türü ve ana sektör',
+      description: 'Marka, yıl ve konsept',
       coreFields: ['title', 'shortDescription'],
       customFieldKeys: [
         'companyName',
@@ -411,8 +411,8 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     },
     {
       id: 'financials',
-      title: 'Yatırım ve Finansal Koşullar',
-      description: 'Toplam yatırım, isim hakkı, ciro payı ve sunulan destekler',
+      title: 'Finansal Koşullar',
+      description: 'Yatırım, bedel ve destekler',
       customFieldKeys: [
         'totalInvestment',
         'franchiseFee',
@@ -432,8 +432,8 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     },
     {
       id: 'details',
-      title: 'Lokasyon ve Hukuki Şartlar',
-      description: 'Marka tescili, sözleşme şartları, mağaza tipi ve detaylı açıklama',
+      title: 'Şartlar ve Görsel',
+      description: 'Tescil, şehir ve görseller',
       coreFields: ['longDescription'],
       customFieldKeys: [
         'trademarkStatus',
@@ -449,15 +449,15 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
   [CATEGORY_IDS.genelIlan]: withConsolidatedPublishFlow(
     {
       id: 'basics',
-      title: 'İlan Bilgileri ve Detaylar',
-      description: 'Başlık, kısa özet, şehir, tür, durum, fiyat ve sektör bilgileri',
+      title: 'İlan Bilgileri',
+      description: 'Başlık, şehir ve özellikler',
       coreFields: ['title', 'shortDescription', 'city'],
       customFieldKeys: 'all',
     },
     {
       id: 'details',
-      title: 'Açıklama ve Görseller',
-      description: 'Detaylı açıklama ve isteğe bağlı ilan görselleri',
+      title: 'Detay ve Görsel',
+      description: 'Açıklama ve görseller',
       coreFields: ['longDescription'],
       meta: ['images'],
     },
@@ -465,8 +465,8 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
   [CATEGORY_IDS.dijitalAi]: withConsolidatedPublishFlow(
     {
       id: 'basics',
-      title: 'Ürün Özeti ve Kimliği',
-      description: 'Çözüm adı, kısa tanıtım, tür, teslim modeli, hedef kitle, fiyat ve demo bağlantısı',
+      title: 'Ürün ve Kimlik',
+      description: 'Ad, tür, fiyat ve demo',
       coreFields: ['title', 'shortDescription'],
       customFieldKeys: [
         'solutionType',
@@ -478,14 +478,14 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     },
     {
       id: 'digital-ai-capabilities',
-      title: 'Yetenekler ve Diller',
-      description: 'Çözüm yetenekleri (en az birini seçin) ve desteklenen diller',
+      title: 'Yetenek ve Dil',
+      description: 'Özellikler ve diller',
       customFieldKeys: ['capabilities', 'supportedLanguages'],
     },
     {
       id: 'digital-ai-scope',
-      title: 'Kapsam, Konum ve Görseller',
-      description: 'Detaylı açıklama, şehir ve çözüm görselleri',
+      title: 'Kapsam ve Görsel',
+      description: 'Açıklama, şehir ve görsel',
       coreFields: ['longDescription', 'city'],
       meta: ['images'],
     },
@@ -494,7 +494,7 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     {
       id: 'basics',
       title: 'İşletme Bilgileri',
-      description: 'İşletme adı, türü ve ana sektör',
+      description: 'Ad, tür ve ana sektör',
       coreFields: ['title', 'shortDescription'],
       customFieldKeys: [
         'businessName',
@@ -508,8 +508,8 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     },
     {
       id: 'financials',
-      title: 'Devir ve Finansal Koşullar',
-      description: 'Devir bedeli, bütçe, kira ve faaliyet durumu',
+      title: 'Finansal Koşullar',
+      description: 'Bedel, kira, ciro ve durum',
       customFieldKeys: [
         'transferPrice',
         'budgetMax',
@@ -526,8 +526,8 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     },
     {
       id: 'details',
-      title: 'Kapsam ve Lokasyon',
-      description: 'Lokasyon, devir kapsamı ve detaylı açıklama',
+      title: 'Kapsam ve Görsel',
+      description: 'Konum, kapsam ve görsel',
       coreFields: ['longDescription', 'city'],
       customFieldKeys: [
         'transferScope',
@@ -539,8 +539,8 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
   [CATEGORY_IDS.hizmetler]: withConsolidatedPublishFlow(
     {
       id: 'basics',
-      title: 'Usta ve Kartvizit Bilgileri',
-      description: 'Hizmet alanı, işletme unvanı, usta adı ve deneyim (yayınlandığında Benim Referansım kartviziti otomatik oluşturulur)',
+      title: 'Usta ve Kartvizit',
+      description: 'Branş, unvan ve deneyim',
       coreFields: ['title'],
       customFieldKeys: [
         'serviceCategory',
@@ -552,8 +552,8 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     },
     {
       id: 'scope',
-      title: 'Konum, Hizmet Kapsamı ve Saatler',
-      description: 'Harita merkez il/ilçe, çalışma saatleri, verilen hizmet kalemleri ve gidilen bölgeler',
+      title: 'Konum ve Hizmetler',
+      description: 'İl, ilçe, saat ve kalemler',
       coreFields: ['city'],
       customFieldKeys: [
         'workingHours',
@@ -564,8 +564,8 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     },
     {
       id: 'details',
-      title: 'Kartvizit Detayları, Adres ve Referanslar',
-      description: 'Kartvizitte görünecek web sitesi, adres, komşu jesti, detaylı tanıtım ve referans fotoğrafları (telefon ve e-posta son adımdan otomatik alınır)',
+      title: 'Adres ve Referans',
+      description: 'Adres, link ve görseller',
       coreFields: ['longDescription'],
       customFieldKeys: [
         'websiteUrl',
@@ -623,14 +623,14 @@ export function getListingFormSteps(
         },
         {
           id: 'partnership',
-          title: 'Sunduğum Değer ve Yetkinlikler',
-          description: 'Ortaklık modeli, uzmanlık, yetkinlik ve kullanabildiğiniz araçları belirleyin.',
+          title: 'Yetkinlik ve Değer',
+          description: 'Model, beceri ve araçlar',
           customFieldKeys: partnerCustomKeys.length > 0 ? partnerCustomKeys : keys,
         },
         {
           id: 'details',
-          title: 'Kendinizi Tanıtın',
-          description: 'Kısa profil, lokasyon, deneyimler ve detaylı açıklama',
+          title: 'Profil ve Konum',
+          description: 'Şehir, özet ve görseller',
           coreFields: ['longDescription', 'city'],
           customFieldKeys: ['contactName'],
           meta: ['images'],
@@ -643,20 +643,20 @@ export function getListingFormSteps(
       {
         id: 'basics',
         title: 'Temel Bilgiler',
-        description: 'Girişim başlığı, kısa özet ve sektör',
+        description: 'Başlık, özet ve sektör',
         coreFields: ['title', 'shortDescription'],
         customFieldKeys: basicCustomKeys.length > 0 ? basicCustomKeys : keys,
       },
       {
         id: 'partnership',
-        title: 'Girişim ve Ortaklık Tipi',
-        description: 'Aradığınız ortaklık tipi, uzmanlık ve iş birliği beklentilerinizi belirleyin.',
+        title: 'Ortaklık Tipi',
+        description: 'Model ve uzmanlık alanı',
         customFieldKeys: partnerCustomKeys.length > 0 ? partnerCustomKeys : keys,
       },
       {
         id: 'details',
-        title: 'Koşullar ve Detay',
-        description: 'Detaylı açıklama, vizyon, ekip, konum ve ortaklık modeli',
+        title: 'Detay ve Görsel',
+        description: 'Konum, açıklama ve görsel',
         coreFields: ['longDescription', 'city'],
         customFieldKeys: ['contactName'],
         meta: ['images'],
@@ -678,8 +678,8 @@ export function getListingFormSteps(
       return withConsolidatedPublishFlow(
         {
           id: 'basics',
-          title: 'Devralma Hedefleri',
-          description: 'Aradığınız işletme türleri, sektörler ve yönetim modeli',
+          title: 'Devralma Hedefi',
+          description: 'Tür, sektör ve model',
           coreFields: ['title', 'shortDescription'],
           customFieldKeys: [
             'preferredBusinessTypes',
@@ -692,7 +692,7 @@ export function getListingFormSteps(
         {
           id: 'financials',
           title: 'Bütçe ve Deneyim',
-          description: 'Devralma bütçesi, kira toleransı ve işletmecilik deneyimi',
+          description: 'Bütçe, kira ve tecrübe',
           customFieldKeys: [
             'budgetMax',
             'monthlyRentMax',
@@ -701,8 +701,8 @@ export function getListingFormSteps(
         },
         {
           id: 'details',
-          title: 'Hedef Lokasyon ve Profil',
-          description: 'Hedef il, ilçe ve kendinizi tanıtan detaylı açıklama',
+          title: 'Konum ve Profil',
+          description: 'Hedef şehir ve açıklama',
           coreFields: ['longDescription', 'city'],
           customFieldKeys: ['contactName'],
         },
@@ -713,7 +713,7 @@ export function getListingFormSteps(
       {
         id: 'basics',
         title: 'İşletme Bilgileri',
-        description: 'İşletme adı, türü ve ana sektör',
+        description: 'Ad, tür ve ana sektör',
         coreFields: ['title', 'shortDescription'],
         customFieldKeys: [
           'businessName',
@@ -724,8 +724,8 @@ export function getListingFormSteps(
       },
       {
         id: 'financials',
-        title: 'Devir Koşulları ve Finansallar',
-        description: 'Devir bedeli, aylık kira, ciro, kâr marjı ve devir kapsamı',
+        title: 'Finansal Koşullar',
+        description: 'Bedel, kira, ciro ve kapsam',
         customFieldKeys: [
           'transferPrice',
           'monthlyRent',
@@ -740,8 +740,8 @@ export function getListingFormSteps(
       },
       {
         id: 'details',
-        title: 'Lokasyon ve Tanıtım',
-        description: 'İl, ilçe ve işletmenizi tanıtan detaylı açıklama',
+        title: 'Konum ve Görsel',
+        description: 'Şehir, açıklama ve görsel',
         coreFields: ['longDescription', 'city'],
         customFieldKeys: ['contactName'],
         meta: ['images'],

@@ -4264,119 +4264,110 @@ export function CategoryListingForm({
                   </div>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-2 items-start">
-                  {(() => {
-                    const orderedKeys = (isSeekingIdentityStep
-                      ? restCustomKeys.filter((key) => key !== 'productName')
-                      : restCustomKeys
-                    ).filter((key) => fieldByKey.has(key));
+                (() => {
+                  const orderedKeys = restCustomKeys.filter((key) => fieldByKey.has(key));
+                  if (orderedKeys.length === 0) return null;
 
-                    const isNaturallyFullWidth = (key: string): boolean => {
-                      const f = fieldByKey.get(key);
-                      if (!f) return false;
-                      if (f.type === 'multi-enum' || f.type === 'textarea') return true;
-                      return (
-                        key === 'expertise' ||
-                        key === 'offeredSkills' ||
-                        key === 'expertiseOther' ||
-                        key === 'offeredSkillsOther' ||
-                        key === 'sectors' ||
-                        key === 'preferredSectors' ||
-                        key === 'preferredRoles' ||
-                        key === 'preferredBusinessTypes' ||
-                        key === 'preferredBusinessTypesOther' ||
-                        key === 'businessModel' ||
-                        key === 'targetCustomer' ||
-                        key === 'useOfFunds' ||
-                        key === 'useOfFundsDetail' ||
-                        key === 'investmentThesis' ||
-                        key === 'transferScope' ||
-                        key === 'relevantExperience' ||
-                        key === 'capabilities' ||
-                        key === 'requiredResponsibilities' ||
-                        key === 'availableCities' ||
-                        key === 'businessAddress' ||
-                        key === 'neighborOffer' ||
-                        key === 'introductionVideoUrl' ||
-                        key === 'presentationPdfUrl' ||
-                        key === 'sampleContractUrl'
-                      );
-                    };
+                  const isWideChoiceField = (key: string): boolean => {
+                    const f = fieldByKey.get(key);
+                    if (!f) return false;
+                    return (
+                      f.type === 'multi-enum' ||
+                      f.type === 'textarea' ||
+                      f.type === 'boolean' ||
+                      key === 'businessAddress' ||
+                      key === 'neighborOffer' ||
+                      key === 'useOfFundsDetail' ||
+                      key === 'investmentThesis' ||
+                      key === 'relevantExperience' ||
+                      key === 'requiredResponsibilities'
+                    );
+                  };
 
-                    // Tek kalan kısa alanı tam genişliğe yayarak yarım boş satır oluşmasını engelle
-                    const spanMap = new Map<string, boolean>();
-                    let colCursor = 0;
-                    for (let i = 0; i < orderedKeys.length; i++) {
-                      const key = orderedKeys[i];
-                      if (isNaturallyFullWidth(key)) {
-                        spanMap.set(key, true);
-                        colCursor = 0;
-                      } else {
-                        const nextKey = orderedKeys[i + 1];
-                        const nextIsFull = !nextKey || isNaturallyFullWidth(nextKey);
-                        if (colCursor === 0 && nextIsFull) {
-                          spanMap.set(key, true);
-                          colCursor = 0;
-                        } else {
-                          spanMap.set(key, false);
-                          colCursor = colCursor === 0 ? 1 : 0;
-                        }
-                      }
-                    }
+                  const compactKeys = orderedKeys.filter((k) => !isWideChoiceField(k));
+                  const choiceKeys = orderedKeys.filter((k) => isWideChoiceField(k));
 
-                    return orderedKeys.map((key) => {
-                      const field = fieldByKey.get(key);
-                      if (!field) return null;
-                      const isFullWidth = spanMap.get(key) ?? false;
+                  // Sol ve sağ sütunu dengeli böl (orta dikey ayrım çizgili nizami 2 sütun)
+                  let leftKeys: string[] = [];
+                  let rightKeys: string[] = [];
 
-                      return (
-                        <div key={key} className={cn('space-y-1 w-full min-w-0', isFullWidth && 'md:col-span-2')}>
-                          <DynamicField
-                            field={field}
-                            value={
-                              categoryId === CATEGORY_IDS.yatirimBul
-                                ? displaySeekingMetricValue(key, mergedCustomFields)
-                                : mergedCustomFields[key]
+                  if (compactKeys.length > 0 && choiceKeys.length > 0) {
+                    leftKeys = compactKeys;
+                    rightKeys = choiceKeys;
+                  } else {
+                    const mid = Math.ceil(orderedKeys.length / 2);
+                    leftKeys = orderedKeys.slice(0, mid);
+                    rightKeys = orderedKeys.slice(mid);
+                  }
+
+                  const renderCustomKey = (key: string) => {
+                    const field = fieldByKey.get(key);
+                    if (!field) return null;
+                    return (
+                      <div key={key} className="space-y-1 w-full min-w-0">
+                        <DynamicField
+                          field={field}
+                          value={
+                            categoryId === CATEGORY_IDS.yatirimBul
+                              ? displaySeekingMetricValue(key, mergedCustomFields)
+                              : mergedCustomFields[key]
+                          }
+                          onChange={(val) => {
+                            handleCustomFieldChange(key, val);
+                            if (cvFilledKeys.has(key)) {
+                              setCvFilledKeys((prev) => {
+                                const next = new Set(prev);
+                                next.delete(key);
+                                return next;
+                              });
                             }
-                            onChange={(val) => {
-                              handleCustomFieldChange(key, val);
-                              if (cvFilledKeys.has(key)) {
-                                setCvFilledKeys((prev) => {
-                                  const next = new Set(prev);
-                                  next.delete(key);
-                                  return next;
-                                });
-                              }
-                            }}
-                            isCvFilled={cvFilledKeys.has(key)}
-                            error={resolveFieldError(fieldErrors, key)}
+                          }}
+                          isCvFilled={cvFilledKeys.has(key)}
+                          error={resolveFieldError(fieldErrors, key)}
+                          disabled={disabled || isBusy}
+                          context={dynamicFieldContext}
+                        />
+                        {(key === 'desiredRoleOther' || key === 'roleOther') && String(mergedCustomFields[key] ?? '').trim() ? (
+                          <CareerManualAssist
+                            kind="role"
+                            text={String(mergedCustomFields[key] ?? '')}
+                            catalog={getPositionsForSector(
+                              String(mergedCustomFields.primarySector ?? ''),
+                            )}
+                            sector={String(mergedCustomFields.primarySector ?? '')}
+                            experienceLevel={String(mergedCustomFields.experienceLevel ?? '')}
                             disabled={disabled || isBusy}
-                            context={dynamicFieldContext}
+                            onAcceptCatalog={(items) => {
+                              const first = items[0];
+                              if (!first) return;
+                              const targetKey = key === 'desiredRoleOther' ? 'desiredRole' : 'role';
+                              setCustomField(targetKey, first);
+                              setCustomField(key, '');
+                            }}
                           />
-                          {(key === 'desiredRoleOther' || key === 'roleOther') && String(mergedCustomFields[key] ?? '').trim() ? (
-                            <CareerManualAssist
-                              kind="role"
-                              text={String(mergedCustomFields[key] ?? '')}
-                              catalog={getPositionsForSector(
-                                String(mergedCustomFields.primarySector ?? ''),
-                              )}
-                              sector={String(mergedCustomFields.primarySector ?? '')}
-                              experienceLevel={String(mergedCustomFields.experienceLevel ?? '')}
-                              disabled={disabled || isBusy}
-                              onAcceptCatalog={(items) => {
-                                const first = items[0];
-                                if (!first) return;
-                                const targetKey = key === 'desiredRoleOther' ? 'desiredRole' : 'role';
-                                setCustomField(targetKey, first);
-                                setCustomField(key, '');
-                              }}
-                            />
-                          ) : null}
-                        </div>
-                      );
-                    });
-                  })()}
-                </div>
+                        ) : null}
+                      </div>
+                    );
+                  };
+
+                  if (rightKeys.length === 0) {
+                    return <div className="space-y-3">{leftKeys.map(renderCustomKey)}</div>;
+                  }
+
+                  return (
+                    <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 items-start">
+                      <div
+                        aria-hidden="true"
+                        className={cn(
+                          'hidden md:block absolute left-1/2 top-0 bottom-0 -ml-px w-px pointer-events-none',
+                          theme.dividerColor,
+                        )}
+                      />
+                      <div className="space-y-3 w-full min-w-0">{leftKeys.map(renderCustomKey)}</div>
+                      <div className="space-y-3 w-full min-w-0">{rightKeys.map(renderCustomKey)}</div>
+                    </div>
+                  );
+                })()
               )}
 
               {isSeekingFundingStep && !visibleStepCustomKeys.includes('useOfFundsDetail') ? (
