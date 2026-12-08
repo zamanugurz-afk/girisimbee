@@ -172,7 +172,7 @@ function CreateListingContent() {
             'relative mx-auto bg-[#FAFBFC] px-4 pb-12 pt-[calc(var(--gc-header-height,3.75rem)+1.25rem)] sm:pt-[calc(var(--gc-header-height,3.75rem)+1.75rem)] dark:bg-background lg:px-8',
             'w-full',
           )}
-          style={{ maxWidth: 1520 }}
+          style={{ maxWidth: 1640 }}
         >
           <CreateListingCategoryPicker
             onSelect={selectCategory}
@@ -638,7 +638,7 @@ function CreateListingContent() {
         'relative mx-auto bg-[#FAFBFC] px-4 pt-[calc(var(--gc-header-height,3.75rem)+1.75rem)] pb-10 dark:bg-background sm:px-6 lg:px-8',
         'w-full min-h-screen flex flex-col justify-center',
       )}
-      style={{ maxWidth: !categoryId ? 1520 : 1440 }}
+      style={{ maxWidth: !categoryId ? 1640 : 1440 }}
     >
       {!categoryId ? (
         <CreateListingCategoryPicker
