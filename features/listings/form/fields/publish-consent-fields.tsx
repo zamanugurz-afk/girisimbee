@@ -330,11 +330,11 @@ export function PublishConsentFields({
       </div>
       )}
 
-      {/* 3. Yasal Onay Checkbox Kartları (slayt modunda 2x2 kompakt grid) */}
+      {/* 3. Yasal Onay Checkbox Kartları (slayt modunda 2x2 eşit yükseklikli grid) */}
       <div
         className={cn(
           section === 'consents'
-            ? 'grid grid-cols-1 sm:grid-cols-2 gap-2.5'
+            ? 'grid grid-cols-1 sm:grid-cols-2 auto-rows-fr gap-3'
             : 'space-y-2.5 pt-1',
         )}
       >
@@ -346,8 +346,8 @@ export function PublishConsentFields({
               key={item.key}
               htmlFor={`publish-consent-${item.key}`}
               className={cn(
-                'flex items-start gap-2.5 rounded-xl border transition-all duration-150 cursor-pointer select-none',
-                section === 'consents' ? 'p-3' : 'p-3.5',
+                'flex items-start gap-3 rounded-xl border transition-all duration-150 cursor-pointer select-none h-full',
+                section === 'consents' ? 'p-3.5' : 'p-3.5',
                 isChecked
                   ? currentTheme.checkedCard
                   : 'border-slate-200/80 bg-white hover:border-slate-300 dark:border-border dark:bg-card',
@@ -360,24 +360,27 @@ export function PublishConsentFields({
                 disabled={disabled}
                 className={cn('mt-0.5 shrink-0 rounded-md', currentTheme.checkbox)}
               />
-              <div className="space-y-0.5 min-w-0 flex-1">
-                <div className="flex flex-wrap items-baseline gap-1.5">
+              <div className="flex flex-col justify-between min-w-0 flex-1 h-full gap-2">
+                <div className="space-y-1">
+                  <p className="font-display text-[13px] font-semibold tracking-[-0.01em] leading-snug text-[#0F172A] dark:text-zinc-100">
+                    {item.label}
+                  </p>
+                  <p className="text-[12px] leading-[1.5] text-slate-600 dark:text-zinc-400">
+                    {docConfig.plainDescription(variant)}
+                  </p>
+                </div>
+                <div className="pt-0.5">
                   <LegalDocLink
                     href={docConfig.docRoute}
                     className={cn(
-                      'text-xs sm:text-sm font-semibold text-slate-900 dark:text-foreground no-underline transition-colors inline-flex items-center gap-1.5 cursor-pointer',
+                      'inline-flex items-center text-[11.5px] font-semibold underline underline-offset-2 transition-colors cursor-pointer',
+                      currentTheme.badgeText,
                       currentTheme.linkText,
                     )}
                   >
-                    <span>{item.label}</span>
-                    <span className={cn('text-[11px] font-semibold underline underline-offset-2', currentTheme.badgeText)}>
-                      {docConfig.docLabel}
-                    </span>
+                    {docConfig.docLabel.replace(/^\(|\)$/g, '')}
                   </LegalDocLink>
                 </div>
-                <p className="text-xs text-slate-500 dark:text-muted-foreground leading-relaxed">
-                  {docConfig.plainDescription(variant)}
-                </p>
               </div>
             </label>
           );
