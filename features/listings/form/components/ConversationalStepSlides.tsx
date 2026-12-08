@@ -249,7 +249,7 @@ export function ConversationalStepSlides({
   if (!currentSlide) return null;
 
   return (
-    <div ref={stageRef} className="flex flex-col justify-between min-h-[515px] py-1 gap-5">
+    <div ref={stageRef} className="flex flex-col justify-between min-h-[515px] lg:h-[515px] py-1 gap-5">
       {/* Ana 2 Parçalı Yatay Sahne: Sol Dikey Soru Listesi + Sağ Görsel Slayt Kartı */}
       <div className="flex-1 flex flex-col lg:flex-row items-stretch gap-5 lg:gap-6">
         {/* SOL DİKEY SORU LİSTESİ (TrendIdeaCatalogView Birebir Sol Kart Mimarisi) */}
@@ -310,7 +310,7 @@ export function ConversationalStepSlides({
                       : undefined
                   }
                   className={cn(
-                    'flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 font-display text-[12.5px] font-medium tracking-[-0.01em] transition-all border whitespace-nowrap lg:w-full lg:flex-1 text-left',
+                    'flex items-center justify-between gap-2 rounded-xl px-3 h-[48px] shrink-0 font-display text-[12.5px] font-medium tracking-[-0.01em] transition-all border whitespace-nowrap lg:w-full text-left',
                     isLocked ? 'cursor-not-allowed opacity-55' : 'cursor-pointer',
                     isActive
                       ? cn(
@@ -387,7 +387,7 @@ export function ConversationalStepSlides({
                 exit={{ opacity: 0, x: direction * -48, scale: 0.985 }}
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 className={cn(
-                  'group relative flex flex-col sm:flex-row overflow-hidden rounded-2xl min-h-[440px]',
+                  'group relative flex flex-col sm:flex-row overflow-hidden rounded-2xl min-h-[440px] sm:h-[440px]',
                   'bg-white dark:bg-zinc-900',
                   'border ring-1 ring-slate-900/[0.03] dark:ring-white/[0.04]',
                   'shadow-[0_1px_2px_rgba(15,23,42,0.05),0_8px_20px_-6px_rgba(15,23,42,0.09),0_18px_34px_-16px_rgba(15,23,42,0.08)]',
@@ -431,7 +431,7 @@ export function ConversationalStepSlides({
                   style={{
                     background: `linear-gradient(135deg, ${accentHex}0A 0%, transparent 55%)`,
                   }}
-                  className="flex flex-1 min-w-0 flex-col justify-center gap-6 p-5 sm:p-7"
+                  className="flex flex-1 min-w-0 flex-col justify-center gap-5 p-5 sm:p-6 overflow-y-auto"
                 >
                   {/* Üst Başlık ve İpucu */}
                   <div className="space-y-1.5">

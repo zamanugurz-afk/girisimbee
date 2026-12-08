@@ -311,9 +311,10 @@ export function PublishConsentFields({
         </div>
       ))}
 
-      {/* 2. Yasal İzinler ve Rıza Beyanları Header */}
+      {/* 2. Yasal İzinler ve Rıza Beyanları Header (yalnızca 'all' modunda) */}
       {showConsentsSection && (
         <>
+      {section === 'all' && (
       <div className="flex items-center gap-2.5 pb-2 border-b border-border/60 pt-2">
         <div className={cn('flex h-8 w-8 items-center justify-center rounded-xl', currentTheme.headerIcon)}>
           <ShieldCheck className="h-4 w-4 stroke-[2.5]" />
@@ -327,9 +328,16 @@ export function PublishConsentFields({
           </p>
         </div>
       </div>
+      )}
 
-      {/* 3. Yasal Onay Checkbox Kartları */}
-      <div className="space-y-2.5 pt-1">
+      {/* 3. Yasal Onay Checkbox Kartları (slayt modunda 2x2 kompakt grid) */}
+      <div
+        className={cn(
+          section === 'consents'
+            ? 'grid grid-cols-1 sm:grid-cols-2 gap-2.5'
+            : 'space-y-2.5 pt-1',
+        )}
+      >
         {PUBLISH_CONSENT_POLICY_ITEMS.map((item) => {
           const isChecked = value[item.key];
           const docConfig = CONSENT_DOC_CONFIG[item.key];
@@ -338,7 +346,8 @@ export function PublishConsentFields({
               key={item.key}
               htmlFor={`publish-consent-${item.key}`}
               className={cn(
-                'flex items-start gap-3 rounded-xl border p-3.5 transition-all duration-150 cursor-pointer select-none',
+                'flex items-start gap-2.5 rounded-xl border transition-all duration-150 cursor-pointer select-none',
+                section === 'consents' ? 'p-3' : 'p-3.5',
                 isChecked
                   ? currentTheme.checkedCard
                   : 'border-slate-200/80 bg-white hover:border-slate-300 dark:border-border dark:bg-card',
