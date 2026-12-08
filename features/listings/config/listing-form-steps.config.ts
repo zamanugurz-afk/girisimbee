@@ -179,12 +179,12 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
         'productName',
         'sector',
         'foundedYear',
-        'productStatus',
         'businessModel',
         'targetCustomer',
         'problem',
         'solution',
         'differentiation',
+        'productStatus',
       ],
     },
     {

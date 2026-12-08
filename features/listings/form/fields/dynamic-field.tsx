@@ -775,7 +775,7 @@ function FieldControl({
 
       return (
         <>
-          <div className="grid gap-1.5 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <div className="grid gap-1.5 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {options.map((option) => {
               const checked = selected.includes(option);
               return (
@@ -783,7 +783,7 @@ function FieldControl({
                   key={option}
                   htmlFor={`${id}-${option}`}
                   className={cn(
-                    'flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-2 text-xs transition-all select-none',
+                    'flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[11.5px] transition-all select-none',
                     checked
                       ? 'border-amber-500/60 bg-amber-500/8 font-medium text-foreground dark:border-amber-500/50 dark:bg-amber-500/10'
                       : 'border-border/80 text-muted-foreground hover:border-border hover:bg-muted/30 hover:text-foreground',

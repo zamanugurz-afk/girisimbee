@@ -2935,16 +2935,16 @@ export function CategoryListingForm({
 
         {/* MAIN COLUMN: Active Step Form (9 cols on desktop - bar kullanmadan tek sayfada tam görünüm) */}
         <div className="col-span-1 lg:col-span-9 flex flex-col">
-          <div className={cn('w-full rounded-2xl border bg-white p-5 sm:p-6 dark:bg-zinc-900 transition-all duration-200 shadow-xs flex flex-col justify-between', theme.cardBorder, theme.cardGlow)}>
+          <div className={cn('w-full rounded-2xl border bg-white p-4 sm:p-5 dark:bg-zinc-900 transition-all duration-200 shadow-xs flex flex-col justify-between', theme.cardBorder, theme.cardGlow)}>
             {/* Top Step Header */}
-            <div className="border-b border-border/60 pb-3 mb-3 lg:hidden shrink-0">
+            <div className="border-b border-border/60 pb-2.5 mb-2.5 lg:hidden shrink-0">
               <FormStepIndicator steps={steps} currentIndex={stepIndex} />
             </div>
 
-            <div className={cn('shrink-0 mb-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between border-b pb-4', theme.headerBorder)}>
-              <div className="flex items-center gap-3.5">
-                <div className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl', theme.stepBadgeBg)}>
-                  <User className="h-5 w-5" />
+            <div className={cn('shrink-0 mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b pb-3', theme.headerBorder)}>
+              <div className="flex items-center gap-3">
+                <div className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-xl', theme.stepBadgeBg)}>
+                  <User className="h-4.5 w-4.5" />
                 </div>
                 <div>
                   <h2 className="font-sans text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
@@ -3003,8 +3003,8 @@ export function CategoryListingForm({
               </div>
             </div>
 
-            {/* Form Body (İç kaydırma çubuğu olmadan tam görünüm) */}
-            <div className="space-y-4">
+            {/* Form Body (İç kaydırma çubuğu olmadan tek ekranda tam görünüm) */}
+            <div className="space-y-2.5">
 
 
           {isPreviewStep && careerPreviewData && (
@@ -4162,7 +4162,7 @@ export function CategoryListingForm({
                   </div>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3.5 items-start">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-2 items-start">
                   {(() => {
                     const orderedKeys = (isSeekingIdentityStep
                       ? restCustomKeys.filter((key) => key !== 'productName')
@@ -4228,7 +4228,7 @@ export function CategoryListingForm({
                       const isFullWidth = spanMap.get(key) ?? false;
 
                       return (
-                        <div key={key} className={cn('space-y-2 w-full min-w-0', isFullWidth && 'md:col-span-2')}>
+                        <div key={key} className={cn('space-y-1 w-full min-w-0', isFullWidth && 'md:col-span-2')}>
                           <DynamicField
                             field={field}
                             value={

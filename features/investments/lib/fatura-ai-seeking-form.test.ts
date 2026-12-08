@@ -86,12 +86,12 @@ describe('GC-CBA9994B Fatura AI seeking form walkthrough', () => {
     expect(visibleOn('identity')).toEqual([
       'sector',
       'foundedYear',
-      'productStatus',
       'businessModel',
       'targetCustomer',
       'problem',
       'solution',
       'differentiation',
+      'productStatus',
     ]);
   });
 
