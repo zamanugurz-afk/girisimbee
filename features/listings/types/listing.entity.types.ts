@@ -176,7 +176,7 @@ export const LISTING_INDEXES: IndexDefinition[] = [
 ];
 
 export const LISTING_LIFECYCLE: Record<ListingStatus, readonly ListingStatus[]> = {
-  draft: ['pending_review', 'deleted'],
+  draft: ['pending_review', 'published', 'rejected', 'deleted'],
   pending_review: ['published', 'rejected', 'deleted'],
   published: ['paused', 'expired', 'archived', 'sold', 'deleted'],
   paused: ['published', 'archived', 'deleted'],

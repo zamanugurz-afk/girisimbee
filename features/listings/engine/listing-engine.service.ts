@@ -31,6 +31,7 @@ import type { PublishEntitlementResult } from '@/features/monetization/types/lis
 import { MockListingRepository } from '@/features/listings/repository/mock/listing.repository.mock';
 import { evaluateListingContentQuality } from '@/features/listings/lib/listing-content-quality';
 import { validateListingContentPolicy } from '@/features/listings/lib/listing-content-policy';
+import { scanContentForProhibitedMaterial } from '@/features/trust-safety/services/automated-moderation.service';
 
 function zodToValidationError(error: ZodError): ValidationError {
   const fieldErrors: Record<string, string[]> = {};
@@ -330,7 +331,15 @@ export class ListingEngine implements IListingEngineService {
       throw e;
     }
 
-    const targetStatus: ListingStatus = 'pending_review';
+    const moderationScan = scanContentForProhibitedMaterial({
+      title: existing.title,
+      shortDescription: existing.shortDescription,
+      longDescription: existing.longDescription,
+      tags: tags.map((t) => t.name),
+      customFields: existing.customFields,
+    });
+
+    const targetStatus: ListingStatus = moderationScan.passed ? 'published' : 'rejected';
 
     const isFirstPublish = existing.publishedAt === null;
     const requiresEntitlementCheck = isFirstPublish;
@@ -340,7 +349,11 @@ export class ListingEngine implements IListingEngineService {
       entitlement = await this.packageService.assertCanPublish(ctx.actorId, existing);
     }
 
-    const listing = await this.listingRepo.transitionStatus(id, targetStatus);
+    const listing = await this.listingRepo.transitionStatus(
+      id,
+      targetStatus,
+      moderationScan.passed ? undefined : (moderationScan.summaryReason ?? undefined),
+    );
 
     if (isFirstPublish && this.packageService && entitlement) {
       try {
@@ -351,9 +364,11 @@ export class ListingEngine implements IListingEngineService {
     }
 
     const successMessage =
-      listing.status === 'pending_review'
-        ? `"${listing.title}" incelemeye gönderildi`
-        : `"${listing.title}" yayınlandı`;
+      listing.status === 'rejected'
+        ? `"${listing.title}" otomatik güvenlik filtresine takıldığı için yayınlanmadı`
+        : listing.status === 'pending_review'
+          ? `"${listing.title}" incelemeye gönderildi`
+          : `"${listing.title}" yayınlandı`;
 
     await this.activityRepo.create({
       verb: 'listing.published',

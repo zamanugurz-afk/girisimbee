@@ -21,6 +21,7 @@ import {
   type MarketItem,
 } from '@/features/admin/market/types/market.types';
 import { sendAdInquiryConfirmation, sendTransactionalEmail } from '@/lib/email/send';
+import { evaluateAndProcessSubmission } from '@/features/trust-safety/services/automated-moderation.service';
 
 export const MARKET_AD_PRICE_CENTS = MARKET_AD_PRICE_TL * 100;
 
@@ -227,6 +228,33 @@ export async function fulfillMarketAdPayment(params: {
   const createdBy = params.userId ?? inquiry.createdBy;
   if (!createdBy) {
     throw new Error('Yayın için kullanıcı bilgisi gerekli.');
+  }
+
+  // Market reklamları için otomatik güvenlik ve yasaklı içerik taraması
+  const marketModeration = evaluateAndProcessSubmission({
+    actor: {
+      userId: createdBy,
+      email: inquiry.email ?? null,
+      phone: inquiry.phone ?? null,
+    },
+    content: {
+      title: inquiry.title,
+      shortDescription: inquiry.description ?? '',
+      linkUrl: inquiry.linkUrl,
+      imageNames: inquiry.imageUrl ? [inquiry.imageUrl] : [],
+    },
+    sourceType: 'market',
+    sourceId: inquiry.id,
+  });
+
+  if (!marketModeration.passed) {
+    await updateAdInquiry(params.supabase, inquiry.id, {
+      status: 'rejected',
+    });
+    throw new Error(
+      marketModeration.reason ||
+        'Market reklamınız otomatik güvenlik filtresine takıldığı için yayınlanmadı.',
+    );
   }
 
   const marketItem = await createMarketItem(

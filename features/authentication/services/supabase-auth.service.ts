@@ -13,6 +13,7 @@ import { resolveAuthSiteUrl } from '@/lib/site-url';
 import { isMissingRelationError } from '@/lib/persistence/supabase-payload';
 import { roleTrace } from '@/features/authorization/lib/role-trace';
 import { normalizeTurkishPhone, normalizeUsername } from '@/lib/domain/phone';
+import { isIdentityBanned } from '@/features/trust-safety/services/automated-moderation.service';
 
 /** Auth redirect origin — browser origin, never unstable custom domains. */
 export function getSiteUrl(): string {
@@ -253,6 +254,19 @@ export async function signUpWithEmail(supabase: SupabaseClient, input: SignUpInp
   const email = normalizeAuthEmail(input.email);
   const username = input.username ? normalizeUsername(input.username) : undefined;
   const phone = input.phone ? normalizeTurkishPhone(input.phone) : undefined;
+
+  const banCheck = isIdentityBanned({ email, phone });
+  if (banCheck.banned) {
+    return {
+      data: { user: null, session: null },
+      error: {
+        name: 'AccountBannedError',
+        message:
+          'Bu e-posta veya telefon numarası platform güvenlik kuralları ihlali nedeniyle kalıcı olarak engellenmiştir. Yeni kayıt oluşturulamaz.',
+        status: 403,
+      },
+    };
+  }
   const displayName =
     input.displayName?.trim()
     || `${input.firstName} ${input.lastName}`.trim();
@@ -334,8 +348,22 @@ function mapSignInAuthErrorMessage(message: string): string {
 }
 
 export async function signInWithEmail(supabase: SupabaseClient, input: SignInInput) {
+  const normalizedEmail = normalizeAuthEmail(input.email);
+  const banCheck = isIdentityBanned({ email: normalizedEmail });
+  if (banCheck.banned) {
+    return {
+      data: { user: null, session: null },
+      error: {
+        name: 'AccountBannedError',
+        message:
+          'Bu hesap veya e-posta adresi tekrarlanan güvenlik kuralları ihlali nedeniyle kalıcı olarak engellenmiştir.',
+        status: 403,
+      },
+    };
+  }
+
   const result = await supabase.auth.signInWithPassword({
-    email: normalizeAuthEmail(input.email),
+    email: normalizedEmail,
     password: input.password,
   });
   if (result.error) {

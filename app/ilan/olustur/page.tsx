@@ -41,6 +41,7 @@ import {
 import { registerListingTextFingerprint } from '@/features/listings/lib/listing-duplicate-registry';
 import { enqueueSuspiciousContent } from '@/features/admin/content-policy/mock/suspicious-content.mock';
 import { syncHizmetListingToReferansim } from '@/features/merchant-referral/services/hizmet-listing-kartvizit-sync.service';
+import { evaluateAndProcessSubmission } from '@/features/trust-safety/services/automated-moderation.service';
 import {
   CreateListingCategoryPicker,
   CreateListingSelectedCategoryBar,
@@ -310,6 +311,49 @@ function CreateListingContent() {
     }
     if (!listingTypeId) {
       throw new Error('İlan tipi seçilmedi.');
+    }
+
+    // Otomatik Güvenlik ve İçerik Moderasyonu (Müstehcenlik, Yasa Dışı Bahis, Kara Para vb.)
+    const moderationResult = evaluateAndProcessSubmission({
+      actor: {
+        userId: currentUser?.id ?? user?.id ?? String(actorId),
+        email:
+          (typeof values.customFields?.contactEmail === 'string' && values.customFields.contactEmail) ||
+          currentUser?.email ||
+          user?.email ||
+          null,
+        phone:
+          values.contactPhone ||
+          (typeof values.customFields?.contactPhone === 'string' ? values.customFields.contactPhone : null),
+      },
+      content: {
+        title: values.core.title,
+        shortDescription: values.core.shortDescription,
+        longDescription: values.core.longDescription,
+        tags: values.tags,
+        customFields: values.customFields,
+        imageNames: values.images?.map((img) => img.url || ''),
+      },
+      sourceType: 'listing',
+    });
+
+    if (!moderationResult.passed) {
+      enqueueSuspiciousContent({
+        listingId: `blocked-${Date.now()}`,
+        title: String(values.core?.title ?? ''),
+        snippet: String(values.core?.shortDescription ?? ''),
+        flags: moderationResult.matches.map((m) => m.categoryLabel),
+        ownerLabel: currentUser?.email ?? user?.email ?? String(actorId),
+      });
+      toast.error(
+        moderationResult.isNowBanned
+          ? 'Hesabınız tekrarlanan yasaklı içerik ihlali nedeniyle kalıcı olarak engellendi.'
+          : 'İlanınız güvenlik filtresine takıldığı için yayınlanmadı. Uyarı mesajı profilinize gönderildi.',
+      );
+      throw new Error(
+        moderationResult.reason ||
+          'İlanınız güvenlik politikalarına aykırı içerik barındırdığı için yayınlanmadı.',
+      );
     }
 
     const moduleKey = LISTING_TYPE_CONFIGS.find((c) => c.categoryId === categoryId)?.slug ?? categoryId;
