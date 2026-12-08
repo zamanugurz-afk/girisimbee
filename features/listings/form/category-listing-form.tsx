@@ -2838,9 +2838,9 @@ export function CategoryListingForm({
   return (
     <>
       <div className="gc-listing-form grid grid-cols-1 gap-6 lg:grid-cols-12 items-start w-full">
-        {/* LEFT COLUMN: Stepper Navigation (3 cols on desktop - sticky, zero inner scrollbar) */}
+        {/* LEFT COLUMN: Stepper Navigation (3 cols on desktop - sticky, matched min-height) */}
         <div className="hidden lg:flex lg:col-span-3 lg:sticky lg:top-[calc(var(--gc-header-height,3.75rem)+0.75rem)]">
-          <div className={cn('w-full rounded-2xl border bg-white p-5 lg:p-6 dark:bg-zinc-900 flex flex-col justify-between shadow-xs transition-all duration-200', theme.cardBorder, theme.cardGlow)}>
+          <div className={cn('w-full min-h-[640px] rounded-2xl border bg-white p-5 lg:p-6 dark:bg-zinc-900 flex flex-col justify-between shadow-xs transition-all duration-200', theme.cardBorder, theme.cardGlow)}>
             <div className="flex flex-col">
               <div className="flex items-center justify-between gap-2 mb-4 px-1 shrink-0">
                 <div className="flex items-center gap-2 min-w-0">
@@ -2933,18 +2933,18 @@ export function CategoryListingForm({
           </div>
         </div>
 
-        {/* MAIN COLUMN: Active Step Form (9 cols on desktop - bar kullanmadan tek sayfada tam görünüm) */}
+        {/* MAIN COLUMN: Active Step Form (9 cols on desktop - ferah tek sayfa görünüm) */}
         <div className="col-span-1 lg:col-span-9 flex flex-col">
-          <div className={cn('w-full rounded-2xl border bg-white p-4 sm:p-5 dark:bg-zinc-900 transition-all duration-200 shadow-xs flex flex-col justify-between', theme.cardBorder, theme.cardGlow)}>
+          <div className={cn('w-full min-h-[640px] rounded-2xl border bg-white p-6 sm:p-8 dark:bg-zinc-900 transition-all duration-200 shadow-xs flex flex-col justify-between', theme.cardBorder, theme.cardGlow)}>
             {/* Top Step Header */}
-            <div className="border-b border-border/60 pb-2.5 mb-2.5 lg:hidden shrink-0">
+            <div className="border-b border-border/60 pb-3 mb-3 lg:hidden shrink-0">
               <FormStepIndicator steps={steps} currentIndex={stepIndex} />
             </div>
 
-            <div className={cn('shrink-0 mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b pb-3', theme.headerBorder)}>
-              <div className="flex items-center gap-3">
-                <div className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-xl', theme.stepBadgeBg)}>
-                  <User className="h-4.5 w-4.5" />
+            <div className={cn('shrink-0 mb-5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between border-b pb-4', theme.headerBorder)}>
+              <div className="flex items-center gap-3.5">
+                <div className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl', theme.stepBadgeBg)}>
+                  <User className="h-5 w-5" />
                 </div>
                 <div>
                   <h2 className="font-sans text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
@@ -3003,8 +3003,8 @@ export function CategoryListingForm({
               </div>
             </div>
 
-            {/* Form Body (İç kaydırma çubuğu olmadan tek ekranda tam görünüm) */}
-            <div className="space-y-2.5">
+            {/* Form Body (İç kaydırma çubuğu olmadan ferah tek sayfa görünüm) */}
+            <div className="flex-1 space-y-5">
 
 
           {isPreviewStep && careerPreviewData && (
@@ -3590,7 +3590,7 @@ export function CategoryListingForm({
               ) : null}
 
               {isSeekingIdentityStep ? (
-                <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 items-start">
+                <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5 items-start">
                   {/* Orta İnce Dikey Ayrım Çizgisi */}
                   <div
                     aria-hidden="true"
@@ -3601,7 +3601,7 @@ export function CategoryListingForm({
                   />
 
                   {/* SOL SÜTUN: Girişim Kimliği ve Konum */}
-                  <div className="space-y-3 w-full min-w-0">
+                  <div className="space-y-4 w-full min-w-0">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
                       Girişim Kimliği ve Konum
                     </p>
@@ -3619,7 +3619,7 @@ export function CategoryListingForm({
                       themeColor={categoryThemeColor}
                     />
 
-                    <div className="space-y-2">
+                    <div className="space-y-2.5">
                       <div className="flex items-center gap-2">
                         <Checkbox
                           id="seeking-distinct-product-name"
@@ -3651,7 +3651,7 @@ export function CategoryListingForm({
                     </div>
 
                     {fieldByKey.get('sector') || fieldByKey.get('foundedYear') ? (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
                         {fieldByKey.get('sector') ? (
                           <div className="min-w-0">
                             <DynamicField
@@ -3679,6 +3679,19 @@ export function CategoryListingForm({
                       </div>
                     ) : null}
 
+                    {fieldByKey.get('productStatus') ? (
+                      <div className="min-w-0">
+                        <DynamicField
+                          field={fieldByKey.get('productStatus')!}
+                          value={mergedCustomFields.productStatus}
+                          onChange={(val) => handleCustomFieldChange('productStatus', val)}
+                          error={resolveFieldError(fieldErrors, 'productStatus')}
+                          disabled={disabled || isBusy}
+                          context={dynamicFieldContext}
+                        />
+                      </div>
+                    ) : null}
+
                     <CoreListingFields
                       values={core}
                       onChange={(next) => {
@@ -3703,12 +3716,12 @@ export function CategoryListingForm({
                   </div>
 
                   {/* SAĞ SÜTUN: İş Modeli ve Ürün Değer Önerisi */}
-                  <div className="space-y-3 w-full min-w-0">
-                    <p className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+                  <div className="space-y-4 w-full min-w-0">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
                       İş Modeli ve Ürün Değer Önerisi
                     </p>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
                       {(['businessModel', 'targetCustomer'] as const).map((key) => {
                         const field = fieldByKey.get(key);
                         if (!field) return null;
@@ -3727,43 +3740,22 @@ export function CategoryListingForm({
                       })}
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
-                      {(['productStatus', 'differentiation'] as const).map((key) => {
-                        const field = fieldByKey.get(key);
-                        if (!field) return null;
-                        return (
-                          <div key={key} className="min-w-0">
-                            <DynamicField
-                              field={field}
-                              value={mergedCustomFields[key]}
-                              onChange={(val) => handleCustomFieldChange(key, val)}
-                              error={resolveFieldError(fieldErrors, key)}
-                              disabled={disabled || isBusy}
-                              context={dynamicFieldContext}
-                            />
-                          </div>
-                        );
-                      })}
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
-                      {(['problem', 'solution'] as const).map((key) => {
-                        const field = fieldByKey.get(key);
-                        if (!field) return null;
-                        return (
-                          <div key={key} className="min-w-0">
-                            <DynamicField
-                              field={field}
-                              value={mergedCustomFields[key]}
-                              onChange={(val) => handleCustomFieldChange(key, val)}
-                              error={resolveFieldError(fieldErrors, key)}
-                              disabled={disabled || isBusy}
-                              context={dynamicFieldContext}
-                            />
-                          </div>
-                        );
-                      })}
-                    </div>
+                    {(['problem', 'solution', 'differentiation'] as const).map((key) => {
+                      const field = fieldByKey.get(key);
+                      if (!field) return null;
+                      return (
+                        <div key={key} className="min-w-0">
+                          <DynamicField
+                            field={field}
+                            value={mergedCustomFields[key]}
+                            onChange={(val) => handleCustomFieldChange(key, val)}
+                            error={resolveFieldError(fieldErrors, key)}
+                            disabled={disabled || isBusy}
+                            context={dynamicFieldContext}
+                          />
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               ) : isFormStep && stepIndex === 0 && (categoryId === CATEGORY_IDS.isletmeDevri || categoryId === CATEGORY_IDS.bayilikAl || categoryId === CATEGORY_IDS.ortakBul) ? (
