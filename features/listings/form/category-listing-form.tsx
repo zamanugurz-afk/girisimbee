@@ -2915,67 +2915,69 @@ export function CategoryListingForm({
               <FormStepIndicator steps={steps} currentIndex={stepIndex} />
             </div>
 
-            <div className={cn('shrink-0 mb-5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between border-b pb-4', theme.headerBorder)}>
-              <div className="flex items-center gap-3.5">
-                <div className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl', theme.stepBadgeBg)}>
-                  <User className="h-5 w-5" />
+            {!isSeekingIdentityStep && (
+              <div className={cn('shrink-0 mb-5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between border-b pb-4', theme.headerBorder)}>
+                <div className="flex items-center gap-3.5">
+                  <div className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl', theme.stepBadgeBg)}>
+                    <User className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h2 className="font-sans text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
+                      {currentStep.title}
+                    </h2>
+                    <p className="text-[11px] text-slate-500 mt-0.5 leading-normal">
+                      {stepIndex === 0 ? 'İlanınızın temelini oluşturalım.' : currentStep.description}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h2 className="font-sans text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
-                    {currentStep.title}
-                  </h2>
-                  <p className="text-[11px] text-slate-500 mt-0.5 leading-normal">
-                    {stepIndex === 0 ? 'İlanınızın temelini oluşturalım.' : currentStep.description}
-                  </p>
-                </div>
-              </div>
 
-              <div className="flex items-center gap-2.5 shrink-0">
-                {isFormStep && !disabled && showSampleFill && (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    className="h-8.5 px-3 rounded-lg text-xs font-semibold"
-                    onClick={() => {
-                      const sample = getSampleListingValues(categoryId, { partnershipIntent });
-                      if (!sample) {
-                        toast.message('Bu kategori için örnek veri yok.');
-                        return;
-                      }
-                      if (sample.core) {
-                        setCore((prev) => ({ ...prev, ...sample.core! }));
-                      }
-                      if (sample.customFields) {
-                        mutateCustomFields(
-                          (prev) =>
-                            mergeCustomFieldDefaults(listingType.fieldSchema, {
-                              ...prev,
-                              ...sample.customFields,
-                            }),
-                          'sampleFill',
-                        );
-                        setShowDistinctProductName(
-                          hasDistinctProductName(
-                            sample.core?.title ?? core.title,
-                            sample.customFields.productName,
-                          ),
-                        );
-                        setShowUseOfFundsDetail(
-                          Boolean(String(sample.customFields.useOfFundsDetail ?? '').trim()),
-                        );
-                      }
-                      toast.success('Örnek içerik dolduruldu. Gözden geçirip düzenleyebilirsiniz.');
-                    }}
-                  >
-                    Örnek doldur
-                  </Button>
-                )}
-                <span className={cn('rounded-full px-3 py-1 text-xs font-bold', theme.stepCounterBadge)}>
-                  {stepIndex + 1} / {steps.length}
-                </span>
+                <div className="flex items-center gap-2.5 shrink-0">
+                  {isFormStep && !disabled && showSampleFill && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="h-8.5 px-3 rounded-lg text-xs font-semibold"
+                      onClick={() => {
+                        const sample = getSampleListingValues(categoryId, { partnershipIntent });
+                        if (!sample) {
+                          toast.message('Bu kategori için örnek veri yok.');
+                          return;
+                        }
+                        if (sample.core) {
+                          setCore((prev) => ({ ...prev, ...sample.core! }));
+                        }
+                        if (sample.customFields) {
+                          mutateCustomFields(
+                            (prev) =>
+                              mergeCustomFieldDefaults(listingType.fieldSchema, {
+                                ...prev,
+                                ...sample.customFields,
+                              }),
+                            'sampleFill',
+                          );
+                          setShowDistinctProductName(
+                            hasDistinctProductName(
+                              sample.core?.title ?? core.title,
+                              sample.customFields.productName,
+                            ),
+                          );
+                          setShowUseOfFundsDetail(
+                            Boolean(String(sample.customFields.useOfFundsDetail ?? '').trim()),
+                          );
+                        }
+                        toast.success('Örnek içerik dolduruldu. Gözden geçirip düzenleyebilirsiniz.');
+                      }}
+                    >
+                      Örnek doldur
+                    </Button>
+                  )}
+                  <span className={cn('rounded-full px-3 py-1 text-xs font-bold', theme.stepCounterBadge)}>
+                    {stepIndex + 1} / {steps.length}
+                  </span>
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Form Body (Alt çizgiye yapışmayan ferah tek sayfa görünüm) */}
             <div className="flex-1 space-y-5 pb-8">
@@ -3567,6 +3569,9 @@ export function CategoryListingForm({
                 <ConversationalStepSlides
                   disabled={disabled || isBusy}
                   onCompleteStep={goNext}
+                  stepTitle={currentStep.title}
+                  stepDescription={stepIndex === 0 ? 'İlanınızın temelini oluşturalım.' : currentStep.description}
+                  stepIconBadgeClass={theme.stepBadgeBg}
                   accentBgClass={theme.ctaButtonBg}
                   accentTextClass={theme.categoryLabelText}
                   accentBarClass={theme.progressActiveDot}

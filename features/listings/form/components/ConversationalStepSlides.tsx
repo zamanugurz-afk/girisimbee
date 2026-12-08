@@ -2,7 +2,7 @@
 
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export interface ConversationalSlideItem {
@@ -23,6 +23,9 @@ export interface ConversationalSlideItem {
 interface ConversationalStepSlidesProps {
   slides: ConversationalSlideItem[];
   onCompleteStep: () => void;
+  stepTitle?: string;
+  stepDescription?: string;
+  stepIconBadgeClass?: string;
   accentBgClass?: string;
   accentTextClass?: string;
   accentBarClass?: string;
@@ -32,6 +35,9 @@ interface ConversationalStepSlidesProps {
 export function ConversationalStepSlides({
   slides,
   onCompleteStep,
+  stepTitle,
+  stepDescription,
+  stepIconBadgeClass = 'bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400',
   accentTextClass = 'text-blue-600 dark:text-blue-400',
   disabled = false,
 }: ConversationalStepSlidesProps) {
@@ -45,7 +51,6 @@ export function ConversationalStepSlides({
   const currentSlide = slides[safeIndex];
   const isFirst = safeIndex === 0;
   const isLast = safeIndex === slides.length - 1;
-  const completedCount = slides.filter((s) => s.isComplete).length;
 
   const clearAutoAdvanceTimer = useCallback(() => {
     if (autoAdvanceTimerRef.current) {
@@ -170,15 +175,24 @@ export function ConversationalStepSlides({
       {/* Ana 2 Parçalı Yatay Sahne: Sol Dikey Soru Listesi + Sağ Görsel Slayt Kartı */}
       <div className="flex-1 flex flex-col lg:flex-row items-stretch gap-5 lg:gap-6">
         {/* SOL DİKEY SORU LİSTESİ (Resmin Solunda Yukarıdan Aşağı) */}
-        <div className="w-full lg:w-[220px] shrink-0 rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-slate-50/60 dark:bg-zinc-900/50 p-3 flex flex-col justify-between gap-2.5">
-          <div className="flex items-center justify-between px-1.5 pb-2 border-b border-slate-200/70 dark:border-zinc-800">
-            <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-              Sorular
-            </span>
-            <span className="text-[10.5px] font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-full tabular-nums">
-              {completedCount}/{slides.length}
-            </span>
-          </div>
+        <div className="w-full lg:w-[236px] shrink-0 rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-slate-50/60 dark:bg-zinc-900/50 p-3.5 flex flex-col justify-between gap-3">
+          {stepTitle ? (
+            <div className="flex items-center gap-2.5 pb-3 border-b border-slate-200/70 dark:border-zinc-800">
+              <div className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-xl', stepIconBadgeClass)}>
+                <User className="h-4 w-4" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="font-sans text-[13px] font-bold text-slate-900 dark:text-white leading-snug truncate">
+                  {stepTitle}
+                </h2>
+                {stepDescription && (
+                  <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 leading-snug line-clamp-2">
+                    {stepDescription}
+                  </p>
+                )}
+              </div>
+            </div>
+          ) : null}
 
           <div className="flex-1 flex flex-row lg:flex-col gap-1.5 overflow-x-auto lg:overflow-x-visible no-scrollbar">
             {slides.map((s, idx) => {
