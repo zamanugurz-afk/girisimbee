@@ -3579,16 +3579,18 @@ export function CategoryListingForm({
                     {
                       id: 'title',
                       eyebrow: 'İlan Başlığı',
-                      question: 'Girişiminizin ilan başlığı nedir?',
-                      hint: 'Yatırımcıların ilk göreceği kısa ve net başlığı yazın.',
+                      question: 'Girişiminizin ilan başlığı ve marka adı nedir?',
+                      hint: 'Yatırımcıların ilk göreceği kısa başlığı ve ürün/marka adınızı yazın.',
                       imageUrl: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80',
                       autoAdvanceTrigger: 'text',
-                      completionFingerprint: `${core.title ?? ''}|${showDistinctProductName ? '1' : '0'}|${String(mergedCustomFields.productName ?? '')}`,
-                      isComplete:
-                        Boolean(core.title?.trim() && core.title.trim().length >= 3) &&
-                        (!showDistinctProductName || Boolean(String(mergedCustomFields.productName ?? '').trim())),
+                      completionFingerprint: `${core.title ?? ''}|${String(mergedCustomFields.productName ?? '')}`,
+                      isComplete: Boolean(
+                        core.title?.trim() &&
+                          core.title.trim().length >= 3 &&
+                          String(mergedCustomFields.productName ?? '').trim().length >= 2,
+                      ),
                       render: () => (
-                        <div className="space-y-3">
+                        <div className="space-y-3.5">
                           <CoreListingFields
                             values={core}
                             onChange={handleCoreChange}
@@ -3601,23 +3603,7 @@ export function CategoryListingForm({
                             disabled={disabled || isBusy}
                             themeColor={categoryThemeColor}
                           />
-                          <label
-                            htmlFor="seeking-distinct-product-name"
-                            className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-zinc-300 cursor-pointer select-none"
-                          >
-                            <Checkbox
-                              id="seeking-distinct-product-name"
-                              checked={showDistinctProductName}
-                              onCheckedChange={(checked) => {
-                                const next = checked === true;
-                                setShowDistinctProductName(next);
-                                if (!next) setCustomField('productName', '');
-                              }}
-                              disabled={disabled || isBusy}
-                            />
-                            <span>Ürün veya marka adı girişim adından farklı</span>
-                          </label>
-                          {showDistinctProductName && fieldByKey.get('productName') ? (
+                          {fieldByKey.get('productName') ? (
                             <DynamicField
                               field={fieldByKey.get('productName')!}
                               value={mergedCustomFields.productName}
