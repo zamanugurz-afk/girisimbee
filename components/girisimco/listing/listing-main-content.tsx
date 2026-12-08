@@ -141,7 +141,7 @@ export function ListingMainContent({ listing }: ListingMainContentProps) {
   const coverUrl = listing.gallery[0]?.imageUrl ?? null;
 
   return (
-    <div className={isUnifiedCard ? '' : 'space-y-8'}>
+    <div className={isUnifiedCard ? 'flex-1 min-h-0 flex flex-col' : 'space-y-8'}>
       {showCareerCard && listing.careerCard ? (
         <CareerProfilePreview
           headingAs="h1"

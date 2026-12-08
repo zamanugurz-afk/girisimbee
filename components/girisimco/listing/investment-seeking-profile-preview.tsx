@@ -172,14 +172,16 @@ export function InvestmentSeekingProfilePreview({
   };
 
   return (
-    <div className={cn('w-full space-y-5', className)}>
+    <div className={cn('w-full flex-1 min-h-0 flex flex-col gap-4', className)}>
       {listing.listingId && isOwner ? (
-        <ListingOwnerActionsBar listingId={listing.listingId} title={startupName} />
+        <div className="shrink-0">
+          <ListingOwnerActionsBar listingId={listing.listingId} title={startupName} />
+        </div>
       ) : null}
 
-      <div className="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)] 2xl:grid-cols-[320px_minmax(0,1fr)] gap-5">
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)] 2xl:grid-cols-[320px_minmax(0,1fr)] gap-5">
         {/* SOL SÜTUN - AYRIK 300PX STICKY ASIDE */}
-        <aside className="space-y-3.5 sm:space-y-4">
+        <aside className="space-y-3.5 sm:space-y-4 pb-4 border-b-2 border-emerald-300/85 dark:border-emerald-700/70 lg:pb-0 lg:border-b-0 lg:border-r-2 lg:pr-5 lg:h-full lg:overflow-y-auto [scrollbar-width:thin]">
           {/* 1. KART: Başlık, Görsel & Konum */}
           <div
             className={cn(
@@ -357,7 +359,7 @@ export function InvestmentSeekingProfilePreview({
         </aside>
 
         {/* SAĞ SÜTUN - GENİŞ MAIN İÇERİK */}
-        <main className="space-y-5">
+        <main className="space-y-5 lg:h-full lg:overflow-y-auto lg:pr-1 [scrollbar-width:thin]">
           {/* ÜST BİLGİ ŞERİDİ */}
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-muted-foreground px-1">
             <div className="flex items-center gap-2">

@@ -973,21 +973,26 @@ export function CareerProfilePreview({
   }
 
   return (
-    <div className="w-full space-y-5">
+    <div className="w-full flex-1 min-h-0 flex flex-col gap-4">
       {listingId && isOwner ? (
-        <ListingOwnerActionsBar
-          listingId={listingId}
-          title={publicName || (isHire ? 'Açık Pozisyon' : 'Kariyer İlanı')}
-          views={chrome?.views}
-        />
+        <div className="shrink-0">
+          <ListingOwnerActionsBar
+            listingId={listingId}
+            title={publicName || (isHire ? 'Açık Pozisyon' : 'Kariyer İlanı')}
+            views={chrome?.views}
+          />
+        </div>
       ) : null}
 
       <div className={cn(
-        "grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)] 2xl:grid-cols-[320px_minmax(0,1fr)]",
+        "flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)] 2xl:grid-cols-[320px_minmax(0,1fr)]",
         isCompact ? "gap-3.5 sm:gap-4" : "gap-5"
       )}>
         <aside className={cn(
-          "space-y-3 sm:space-y-3.5",
+          "space-y-3 sm:space-y-3.5 pb-4 border-b-2 lg:pb-0 lg:border-b-0 lg:border-r-2 lg:pr-5 lg:h-full lg:overflow-y-auto [scrollbar-width:thin]",
+          isHire
+            ? "border-emerald-300/85 dark:border-emerald-700/70"
+            : "border-sky-300/85 dark:border-sky-700/70",
           !isCompact && "sm:space-y-4"
         )}>
           <div className={cn("rounded-2xl border bg-white dark:bg-card", isCompact ? "p-3.5 sm:p-4" : "p-4 sm:p-5", theme.cardBorder, theme.cardGlow)}>
@@ -1284,7 +1289,7 @@ export function CareerProfilePreview({
           )}
         </aside>
 
-        <main className="space-y-4">
+        <main className="space-y-4 lg:h-full lg:overflow-y-auto lg:pr-1 [scrollbar-width:thin]">
           {/* 1. ÜST ÖZET & VURGU KARTI */}
           {summary ? (
             <div

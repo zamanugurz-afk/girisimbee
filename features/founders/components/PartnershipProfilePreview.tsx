@@ -194,14 +194,16 @@ export function PartnershipProfilePreview({
   const targetCustomerText = toDisplay(p.targetCustomer);
 
   return (
-    <div className={cn('w-full space-y-5', className)}>
+    <div className={cn('w-full flex-1 min-h-0 flex flex-col gap-4', className)}>
       {listingId && isOwner ? (
-        <ListingOwnerActionsBar listingId={listingId} title={displayTitle} />
+        <div className="shrink-0">
+          <ListingOwnerActionsBar listingId={listingId} title={displayTitle} />
+        </div>
       ) : null}
 
-      <div className="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)] 2xl:grid-cols-[320px_minmax(0,1fr)] gap-5">
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)] 2xl:grid-cols-[320px_minmax(0,1fr)] gap-5">
         {/* SOL SÜTUN - AYRIK KARTLAR */}
-        <aside className="space-y-3.5 sm:space-y-4">
+        <aside className="space-y-3.5 sm:space-y-4 pb-4 border-b-2 border-amber-300/85 dark:border-amber-700/70 lg:pb-0 lg:border-b-0 lg:border-r-2 lg:pr-5 lg:h-full lg:overflow-y-auto [scrollbar-width:thin]">
           {/* 1. KART: Başlık, Görsel & Konum */}
           <div
             className={cn(
@@ -452,7 +454,7 @@ export function PartnershipProfilePreview({
         />
 
         {/* SAĞ GENİŞ KOLON - YENİ NESİL PREMIUM GÖVDE */}
-        <main className="space-y-4">
+        <main className="space-y-4 lg:h-full lg:overflow-y-auto lg:pr-1 [scrollbar-width:thin]">
           {/* 1. ÜST ÖZET & VURGU KARTI */}
           <div className="rounded-2xl border border-amber-200/90 dark:border-amber-950/60 bg-white dark:bg-card p-4 sm:p-5 shadow-xs flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 shadow-2xs">
