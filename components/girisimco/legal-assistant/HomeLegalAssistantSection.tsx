@@ -347,9 +347,9 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
           {/* ========================================================================= */}
           <div className="lg:col-span-3 flex flex-col justify-between space-y-4 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-5 lg:pb-0 lg:pr-5">
             <div>
-              {/* 1. Lokasyon Seçimi */}
-              <div className="mb-3.5 space-y-1.5">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
+              {/* 1. Lokasyon ve Şirket Türü Kartı */}
+              <div className="mb-3 p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs space-y-2">
+                <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block">
                   Kurulum Lokasyonu (81 İl)
                 </label>
 
@@ -391,8 +391,8 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
               </div>
 
               {/* 2. 6 Adımlı Dikey Stepper Menüsü */}
-              <div className="space-y-1">
-                <div className="flex items-center justify-between pb-1">
+              <div className="p-3 rounded-2xl border border-slate-200/85 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/90 shadow-2xs space-y-1.5">
+                <div className="flex items-center justify-between pb-1 border-b border-slate-100 dark:border-zinc-800/80">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                     Resmi Başvuru Adımları
                   </span>
@@ -412,10 +412,10 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
                         type="button"
                         onClick={() => setActiveStep(step.id)}
                         className={cn(
-                          'w-full text-left p-2.5 rounded-2xl transition-all duration-200 flex items-center justify-between gap-2.5 cursor-pointer',
+                          'w-full text-left px-2 py-1.5 rounded-xl transition-all duration-200 flex items-center justify-between gap-2 cursor-pointer',
                           isActive
-                            ? 'bg-indigo-500/10 dark:bg-indigo-500/15 border border-indigo-500/40 shadow-xs'
-                            : 'hover:bg-slate-100/80 dark:hover:bg-zinc-800/50 border border-transparent',
+                            ? 'bg-indigo-500/10 dark:bg-indigo-500/15 border border-indigo-500/40 shadow-2xs'
+                            : 'hover:bg-slate-50 dark:hover:bg-zinc-800/50 border border-transparent',
                         )}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">

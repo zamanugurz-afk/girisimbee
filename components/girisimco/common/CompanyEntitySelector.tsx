@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   COMPANY_ENTITY_OPTIONS,
@@ -28,15 +29,21 @@ export function CompanyEntitySelector({
   accent = 'sky',
 }: CompanyEntitySelectorProps) {
   const rules = resolveSectorCompanyRules(sectorId);
+  const recommendedShort =
+    COMPANY_ENTITY_OPTIONS.find((o) => o.id === rules.recommended)?.shortLabel ?? 'Limited';
 
   return (
-    <div className="pt-1.5 space-y-1">
-      <div className="flex items-center justify-between gap-1">
-        <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground">
+    <div className="pt-2 border-t border-slate-100 dark:border-zinc-800 space-y-1.5">
+      <div className="flex items-center justify-between gap-1.5">
+        <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground shrink-0">
           Şirket Türü
         </label>
-        <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 truncate">
-          Önerilen: {COMPANY_ENTITY_OPTIONS.find((o) => o.id === rules.recommended)?.shortLabel}
+        <span
+          className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 truncate cursor-help"
+          title={rules.reason}
+        >
+          <span className="truncate">Önerilen: {recommendedShort}</span>
+          <Info className="w-3 h-3 shrink-0 opacity-75" aria-hidden />
         </span>
       </div>
 
@@ -58,8 +65,8 @@ export function CompanyEntitySelector({
                 !isAllowed
                   ? `Bu sektör için ${opt.label} uygun değildir — ${rules.reason}`
                   : isRecommended
-                    ? `${opt.label} (Bu sektör için en uygun seçenek)`
-                    : opt.label
+                    ? `${opt.label} (Önerilen) — ${rules.reason}`
+                    : `${opt.label} — ${rules.reason}`
               }
               className={cn(
                 'h-7 rounded-lg text-[11px] font-bold transition-all flex items-center justify-center gap-1',
@@ -78,10 +85,6 @@ export function CompanyEntitySelector({
           );
         })}
       </div>
-
-      <p className="text-[10px] leading-snug text-muted-foreground line-clamp-2" title={rules.reason}>
-        {rules.reason}
-      </p>
     </div>
   );
 }

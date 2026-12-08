@@ -296,9 +296,9 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
           {/* ========================================================================= */}
           <div className="lg:col-span-3 flex flex-col justify-between space-y-4 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-5 lg:pb-0 lg:pr-5">
             <div className="space-y-4">
-              {/* 1. Kurulum Lokasyonu */}
-              <div className="space-y-1.5">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
+              {/* 1. Kurulum Lokasyonu ve Şirket Türü Kartı */}
+              <div className="p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs space-y-2">
+                <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block">
                   Kurulum Lokasyonu (81 İl)
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -349,10 +349,15 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
               </div>
 
               {/* 2. Dikey 5 Adımlı Teşvik Stepper */}
-              <div className="space-y-1.5 pt-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
-                  Teşvik ve Hibe Adımları
-                </span>
+              <div className="p-3 rounded-2xl border border-slate-200/85 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/90 shadow-2xs space-y-1.5">
+                <div className="flex items-center justify-between pb-1 border-b border-slate-100 dark:border-zinc-800/80">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                    Teşvik ve Hibe Adımları
+                  </span>
+                  <span className="text-[10.5px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                    {currentStepId} / 5
+                  </span>
+                </div>
 
                 <div className="space-y-1">
                   {GRANT_STEPS.map((step) => {
@@ -365,12 +370,12 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
                         type="button"
                         onClick={() => setCurrentStepId(step.id)}
                         className={cn(
-                          'w-full text-left p-2.5 rounded-xl text-xs transition-all flex items-start gap-2.5 cursor-pointer select-none',
+                          'w-full text-left px-2 py-1.5 rounded-xl text-xs transition-all flex items-start gap-2 cursor-pointer select-none border',
                           isActive
-                            ? 'bg-emerald-500/15 text-emerald-950 dark:text-emerald-200 border border-emerald-500/40 shadow-xs'
+                            ? 'bg-emerald-500/15 text-emerald-950 dark:text-emerald-200 border-emerald-500/40 shadow-2xs'
                             : isCompleted
-                              ? 'bg-slate-100/60 dark:bg-zinc-800/40 text-slate-700 dark:text-zinc-300 hover:bg-slate-100'
-                              : 'hover:bg-slate-100 dark:hover:bg-zinc-800/40 text-muted-foreground',
+                              ? 'bg-slate-50/80 dark:bg-zinc-800/40 text-slate-700 dark:text-zinc-300 border-transparent hover:bg-slate-100'
+                              : 'hover:bg-slate-50 dark:hover:bg-zinc-800/40 text-muted-foreground border-transparent',
                         )}
                       >
                         <span

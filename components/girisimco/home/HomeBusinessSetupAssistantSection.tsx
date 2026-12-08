@@ -450,14 +450,13 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch lg:flex-1 lg:min-h-0">
           
           {/* ===================================================================== */}
-          {/* A. SOL SÜTUN: LOKASYON SEÇİMİ & 7 ADIMLI STEPPER (~280px - lg:col-span-3) */}
+          {/* A. SOL SÜTUN: ÇERÇEVELİ LOKASYON, ŞİRKET TÜRÜ VE 7 ADIMLI STEPPER      */}
           {/* ===================================================================== */}
-          <div className="lg:col-span-3 flex flex-col justify-between space-y-4 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-5 lg:pb-0 lg:pr-5">
-            <div>
-              
-              {/* 1. Lokasyon Seçimi */}
-              <div className="mb-3.5 space-y-1.5">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
+          <div className="lg:col-span-3 flex flex-col justify-between gap-2.5 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-4 lg:pb-0 lg:pr-5 min-h-0">
+            <div className="space-y-2.5 min-h-0">
+              {/* 1. Lokasyon ve Şirket Türü Kartı (Lokasyon Radarı Çerçeve Standardı) */}
+              <div className="p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs space-y-2">
+                <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block">
                   Kurulum Lokasyonu (81 İl)
                 </label>
 
@@ -498,13 +497,13 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                 />
               </div>
 
-              {/* 2. 7 Adımlı Dikey Stepper Menüsü */}
-              <div className="space-y-1">
-                <div className="flex items-center justify-between pb-1">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+              {/* 2. 7 Adımlı Dikey Stepper Kartı */}
+              <div className="p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs space-y-1.5">
+                <div className="flex items-center justify-between px-0.5 pb-1 border-b border-slate-100 dark:border-zinc-800">
+                  <span className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground">
                     Planlama Adımları
                   </span>
-                  <span className="text-[10.5px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">
+                  <span className="text-[10.5px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full tabular-nums">
                     {activeStep} / 7
                   </span>
                 </div>
@@ -520,22 +519,22 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                         type="button"
                         onClick={() => setActiveStep(step.id)}
                         className={cn(
-                          'w-full flex items-center gap-2.5 p-2 rounded-xl text-left transition-all text-xs font-medium border',
+                          'w-full flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-left transition-all text-xs font-medium border cursor-pointer',
                           isActive
-                            ? 'bg-amber-500/15 border-amber-500/50 text-slate-900 dark:text-white shadow-xs font-bold'
+                            ? 'bg-amber-500/12 border-amber-500/50 text-slate-900 dark:text-white shadow-2xs font-bold'
                             : isCompleted
-                            ? 'bg-white/80 dark:bg-zinc-900/60 border-slate-200/80 dark:border-zinc-800/80 text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800/50'
-                            : 'bg-transparent border-transparent text-slate-500 dark:text-zinc-400 hover:bg-slate-50 dark:hover:bg-zinc-800/30'
+                            ? 'bg-slate-50/70 dark:bg-zinc-900/60 border-slate-200/70 dark:border-zinc-800/80 text-slate-700 dark:text-zinc-300 hover:bg-slate-100/70 dark:hover:bg-zinc-800/50'
+                            : 'bg-transparent border-transparent text-slate-500 dark:text-zinc-400 hover:bg-slate-50 dark:hover:bg-zinc-800/40'
                         )}
                       >
                         <div
                           className={cn(
                             'w-6 h-6 rounded-lg flex items-center justify-center text-[11px] shrink-0 font-bold',
                             isActive
-                              ? 'bg-amber-500 text-white shadow-xs shadow-amber-500/30'
+                              ? 'bg-amber-500 text-white shadow-2xs shadow-amber-500/30'
                               : isCompleted
                               ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400'
-                              : 'bg-slate-200/80 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400'
+                              : 'bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400'
                           )}
                         >
                           {isCompleted ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : step.id}
@@ -543,7 +542,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
 
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-xs font-bold leading-tight">{step.label}</p>
-                          <p className="truncate text-[10px] text-muted-foreground mt-0.5">{step.sub}</p>
+                          <p className="truncate text-[10px] text-muted-foreground leading-tight mt-0.5">{step.sub}</p>
                         </div>
 
                         <ChevronRight
@@ -557,28 +556,29 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                   })}
                 </div>
               </div>
-
-              {/* 3. Seçili Şablon Mini Rozeti */}
-              <div className="mt-3.5 pt-3 border-t border-slate-100 dark:border-zinc-800">
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-800/50 border border-slate-200/70 dark:border-zinc-700/60 flex items-center gap-2.5">
-                  <span className="text-xl shrink-0 p-1.5 rounded-lg bg-white dark:bg-zinc-800 shadow-xs border border-slate-200/60 dark:border-zinc-700">
-                    {activeTemplate.emoji}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <h4 className="text-xs font-bold text-slate-900 dark:text-zinc-100 truncate">
-                      {activeTemplate.name}
-                    </h4>
-                    <p className="text-[10.5px] text-amber-700 dark:text-amber-400 font-semibold truncate mt-0.5">
-                      {selectedCity} • {selectedDistrict} ({m2} m²)
-                    </p>
-                  </div>
-                </div>
-              </div>
             </div>
 
-            {/* Sol Alt Bilgi Kartı */}
-            <div className="p-3 rounded-xl bg-slate-100/70 dark:bg-zinc-800/50 border border-slate-200/70 dark:border-zinc-700/60 text-[11px] text-muted-foreground leading-relaxed space-y-1">
-              <div>💡 <strong>2026 Mevzuat Uyumlu:</strong> Asgari sermaye şartı, m²&apos;ye göre yangın tüpü ve resmi harçlar mevzuata göre ölçeklenir.</div>
+            {/* 3. Tek Parça Seçili Sektör ve 2026 Mevzuat Alt Kartı (Taşma Olmadan) */}
+            <div className="p-2.5 rounded-2xl bg-slate-50/90 dark:bg-zinc-800/50 border border-slate-200/85 dark:border-zinc-700/60 shadow-2xs space-y-2 shrink-0">
+              <div className="flex items-center gap-2.5">
+                <span className="text-lg shrink-0 p-1.5 rounded-xl bg-white dark:bg-zinc-800 shadow-2xs border border-slate-200/70 dark:border-zinc-700 leading-none">
+                  {activeTemplate.emoji}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h4 className="text-xs font-bold text-slate-900 dark:text-zinc-100 truncate">
+                    {activeTemplate.name}
+                  </h4>
+                  <p className="text-[10.5px] text-amber-700 dark:text-amber-400 font-semibold truncate mt-0.5">
+                    {selectedCity} • {selectedDistrict} ({m2} m²)
+                  </p>
+                </div>
+              </div>
+              <div className="pt-1.5 border-t border-slate-200/70 dark:border-zinc-700/60 flex items-center gap-1.5 text-[10.5px] text-muted-foreground">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden />
+                <span className="truncate">
+                  <strong className="text-slate-700 dark:text-zinc-200">2026 Mevzuat Uyumlu</strong> · m² ve harçlar canlı
+                </span>
+              </div>
             </div>
           </div>
 
