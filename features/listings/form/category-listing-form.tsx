@@ -2842,11 +2842,33 @@ export function CategoryListingForm({
         <div className="hidden lg:flex lg:col-span-3 lg:h-full lg:min-h-0">
           <div className={cn('w-full h-full rounded-2xl border bg-white p-5 lg:p-6 dark:bg-zinc-900 flex flex-col justify-between shadow-xs transition-all duration-200', theme.cardBorder, theme.cardGlow)}>
             <div className="flex-1 flex flex-col min-h-0">
-              <div className="flex items-center justify-between mb-4 px-1 shrink-0">
-                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                  İlan Adımları
-                </p>
-                <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400">
+              <div className="flex items-center justify-between gap-2 mb-4 px-1 shrink-0">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span
+                    className={cn('h-2 w-2 rounded-full shrink-0 animate-pulse', theme.progressActiveDot)}
+                    aria-hidden
+                  />
+                  <p
+                    className={cn(
+                      'font-display text-xs font-extrabold uppercase tracking-wider truncate animate-pulse',
+                      theme.categoryLabelText,
+                    )}
+                    title={
+                      categoryId === CATEGORY_IDS.ortakBul
+                        ? partnershipIntent === 'joining'
+                          ? 'Ortak Olmak İstiyorum'
+                          : 'Ortak Arıyorum'
+                        : listingType.name || theme.name
+                    }
+                  >
+                    {categoryId === CATEGORY_IDS.ortakBul
+                      ? partnershipIntent === 'joining'
+                        ? 'Ortak Olmak İstiyorum'
+                        : 'Ortak Arıyorum'
+                      : listingType.name || theme.name}
+                  </p>
+                </div>
+                <span className={cn('rounded-full px-2 py-0.5 text-[11px] font-bold shrink-0', theme.stepCounterBadge)}>
                   {stepIndex + 1} / {steps.length}
                 </span>
               </div>
