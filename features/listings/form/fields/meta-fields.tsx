@@ -1,12 +1,13 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { GripVertical, ImagePlus, Star, X } from 'lucide-react';
+import { GripVertical, ImagePlus, Sparkles, Star, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import type { ListingImageInput } from '@/features/listings/types/listing-engine.types';
 import { uploadListingMedia } from '@/features/listings/lib/upload-listing-media';
+import { resolveContextualListingImage } from '@/features/listings/services/contextual-listing-image-resolver';
 import { cn } from '@/lib/utils';
 import { FormFieldFooter } from '@/features/listings/form/form-field-footer';
 import { FieldLabelWithTooltip } from '@/features/listings/form/field-label-with-tooltip';
@@ -29,6 +30,13 @@ export interface ImagesInputProps {
   userId?: string;
   label?: string;
   helperText?: string;
+  aiImageContext?: {
+    title?: string;
+    description?: string;
+    sector?: string;
+    categorySlug?: string;
+    customFields?: Record<string, unknown>;
+  };
 }
 
 export function ImagesInput({
@@ -39,12 +47,32 @@ export function ImagesInput({
   userId,
   label = 'Görseller',
   helperText = META_FIELD_UI.images.helperText,
+  aiImageContext,
 }: ImagesInputProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [dragIndex, setDragIndex] = useState<number | null>(null);
 
   const sorted = [...value].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+  const hasAiCover = sorted.some((img) => img.alt === 'Yapay Zeka Kapak Görseli');
+
+  function handleLeaveToAi() {
+    if (disabled || uploading) return;
+    const resolvedUrl = resolveContextualListingImage({
+      title: aiImageContext?.title,
+      description: aiImageContext?.description,
+      sector: aiImageContext?.sector,
+      categorySlug: aiImageContext?.categorySlug,
+      customFields: aiImageContext?.customFields,
+    });
+    const withoutOldAi = sorted.filter((img) => img.alt !== 'Yapay Zeka Kapak Görseli');
+    const next: ListingImageInput[] = [
+      { url: resolvedUrl, alt: 'Yapay Zeka Kapak Görseli', sortOrder: 0 },
+      ...withoutOldAi,
+    ].slice(0, max);
+    onChange(normalizeSortOrder(next));
+    toast.success('İlanınıza uygun kapak görseli yapay zeka ile seçildi.');
+  }
 
   async function handleFiles(files: FileList | null) {
     if (!files?.length || disabled || uploading) return;
@@ -143,16 +171,34 @@ export function ImagesInput({
         onChange={(e) => void handleFiles(e.target.files)}
       />
 
-      <Button
-        type="button"
-        variant="outline"
-        className="w-full rounded-lg"
-        disabled={disabled || uploading || sorted.length >= max}
-        onClick={() => fileInputRef.current?.click()}
-      >
-        <ImagePlus className="mr-2 h-4 w-4" />
-        {uploading ? 'Yükleniyor…' : 'Görsel Yükle'}
-      </Button>
+      <div className="space-y-2">
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full rounded-lg"
+          disabled={disabled || uploading || sorted.length >= max}
+          onClick={() => fileInputRef.current?.click()}
+        >
+          <ImagePlus className="mr-2 h-4 w-4" />
+          {uploading ? 'Yükleniyor…' : 'Görsel Yükle'}
+        </Button>
+
+        <Button
+          type="button"
+          variant="outline"
+          className={cn(
+            'w-full rounded-lg border-dashed transition-colors',
+            hasAiCover
+              ? 'border-blue-400/90 bg-blue-500/10 text-blue-700 hover:bg-blue-500/15 dark:border-blue-600 dark:bg-blue-500/20 dark:text-blue-200'
+              : 'border-slate-300/90 bg-slate-50/70 text-slate-700 hover:border-blue-400/80 hover:bg-blue-50/50 hover:text-blue-700 dark:border-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300',
+          )}
+          disabled={disabled || uploading}
+          onClick={handleLeaveToAi}
+        >
+          <Sparkles className="mr-2 h-4 w-4" />
+          {hasAiCover ? '✓ Yapay Zekaya Bırakıldı' : 'Yapay Zekaya Bırak'}
+        </Button>
+      </div>
 
       <FormFieldFooter helperText={helperText} />
 

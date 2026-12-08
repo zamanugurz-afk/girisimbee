@@ -4190,6 +4190,13 @@ export function CategoryListingForm({
                               onChange={setImages}
                               disabled={disabled || isBusy}
                               userId={userId}
+                              aiImageContext={{
+                                title: core.title,
+                                description: core.longDescription || core.shortDescription,
+                                sector: String(mergedCustomFields.sector || mergedCustomFields.primarySector || ''),
+                                categorySlug: categoryId,
+                                customFields: mergedCustomFields,
+                              }}
                               label={categoryId === CATEGORY_IDS.iseAl ? 'Firma Görseli' : undefined}
                               helperText={
                                 categoryId === CATEGORY_IDS.iseAl
