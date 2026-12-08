@@ -640,7 +640,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                               <h4 className="text-sm font-bold text-slate-900 dark:text-zinc-100 leading-snug line-clamp-1">
                                 {tpl.name}
                               </h4>
-                              <span className="text-[11px] text-muted-foreground block line-clamp-1 mt-0.5">
+                              <span className="text-[11px] text-muted-foreground block truncate mt-0.5">
                                 {tpl.categoryGroup} • {tpl.defaultM2} m²
                               </span>
                             </div>
@@ -1720,9 +1720,9 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                   {activeTemplate.legalBasis}
                 </p>
 
-                <div className="pt-1.5 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs">
-                  <span className="text-muted-foreground font-medium">Asgari Sermaye:</span>
-                  <span className="font-black text-blue-900 dark:text-blue-300">
+                <div className="pt-1.5 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-2 text-xs">
+                  <span className="text-muted-foreground font-medium truncate">Asgari Sermaye:</span>
+                  <span className="font-black text-blue-900 dark:text-blue-300 whitespace-nowrap tabular-nums text-right shrink-0">
                     {formatCurrency(activeTemplate.statutoryCapital)}
                   </span>
                 </div>
@@ -1747,31 +1747,31 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                 </div>
 
                 <div className="space-y-1.5 text-xs">
-                  <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800">
-                    <span className="text-muted-foreground">
-                      {activeStep === 7 ? 'İlk Kurulum Yatırımı:' : 'Taslak Kurulum Bütçesi:'}
+                  <div className="flex items-center justify-between gap-2 py-1 border-b border-slate-100 dark:border-zinc-800">
+                    <span className="text-muted-foreground truncate">
+                      {activeStep === 7 ? 'İlk Kurulum Yatırımı:' : 'Taslak Kurulum:'}
                     </span>
-                    <span className="font-black text-slate-900 dark:text-zinc-100">
+                    <span className="font-black text-slate-900 dark:text-zinc-100 whitespace-nowrap tabular-nums text-right shrink-0">
                       {formatCurrency(calculationResult.totalInitialInvestment)}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800">
-                    <span className="text-muted-foreground">
+                  <div className="flex items-center justify-between gap-2 py-1 border-b border-slate-100 dark:border-zinc-800">
+                    <span className="text-muted-foreground truncate">
                       {activeStep === 7 ? 'Aylık Sabit Gider:' : 'Taslak Aylık Gider:'}
                     </span>
-                    <span className="font-bold text-rose-600 dark:text-rose-400">
+                    <span className="font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap tabular-nums text-right shrink-0">
                       {formatCurrency(calculationResult.monthlyOperatingCost)} / Ay
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between py-1">
-                    <span className="text-muted-foreground">
-                      {activeStep === 7 ? 'Tahmini Amortisman:' : 'Öngörülen Geri Dönüş:'}
+                  <div className="flex items-center justify-between gap-2 py-1">
+                    <span className="text-muted-foreground truncate">
+                      {activeStep === 7 ? 'Tahmini Amortisman:' : 'Geri Dönüş:'}
                     </span>
                     <span
                       className={cn(
-                        'font-bold',
+                        'font-bold whitespace-nowrap tabular-nums text-right shrink-0',
                         activeStep === 7
                           ? calculationResult.revenueProjection.isProfitable
                             ? 'text-emerald-600 dark:text-emerald-400'
@@ -1783,7 +1783,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                         ? calculationResult.revenueProjection.isProfitable
                           ? `${calculationResult.revenueProjection.paybackMonths} Ay`
                           : 'Revizyon Gerekir'
-                        : 'Adım 7\'de hesaplanır'}
+                        : 'Adım 7\'de'}
                     </span>
                   </div>
                 </div>

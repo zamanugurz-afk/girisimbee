@@ -885,23 +885,23 @@ export function HomeProfessionalTariffsSection({
                 </div>
 
                 <div className="space-y-1 text-xs">
-                  <div className="flex items-center justify-between py-0.5 border-b border-slate-100 dark:border-zinc-800">
-                    <span className="text-muted-foreground">Yasal Taban:</span>
-                    <span className="font-bold text-slate-900 dark:text-zinc-100 tabular-nums whitespace-nowrap">
+                  <div className="flex items-center justify-between gap-2 py-0.5 border-b border-slate-100 dark:border-zinc-800">
+                    <span className="text-muted-foreground truncate">Yasal Taban:</span>
+                    <span className="font-bold text-slate-900 dark:text-zinc-100 tabular-nums whitespace-nowrap text-right shrink-0">
                       {formatCurrencyTRY(calculationSummary.totalOfficialFloorFee)}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between py-0.5 border-b border-slate-100 dark:border-zinc-800">
-                    <span className="text-muted-foreground truncate max-w-[130px]">{selectedDistrict} Piyasası:</span>
-                    <span className="font-bold text-slate-900 dark:text-zinc-100 tabular-nums whitespace-nowrap">
+                  <div className="flex items-center justify-between gap-2 py-0.5 border-b border-slate-100 dark:border-zinc-800">
+                    <span className="text-muted-foreground truncate">{selectedDistrict} Piyasası:</span>
+                    <span className="font-bold text-slate-900 dark:text-zinc-100 tabular-nums whitespace-nowrap text-right shrink-0">
                       {formatCurrencyTRY(calculationSummary.totalMarketFee)}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between py-0.5">
-                    <span className="text-muted-foreground">KDV Dahil Toplam:</span>
-                    <span className="font-black text-emerald-600 dark:text-emerald-400 tabular-nums whitespace-nowrap">
+                  <div className="flex items-center justify-between gap-2 py-0.5">
+                    <span className="text-muted-foreground truncate">KDV Dahil Toplam:</span>
+                    <span className="font-black text-emerald-600 dark:text-emerald-400 tabular-nums whitespace-nowrap text-right shrink-0">
                       {formatCurrencyTRY(calculationSummary.estimatedTotalWithVat)}
                     </span>
                   </div>

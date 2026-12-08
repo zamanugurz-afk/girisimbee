@@ -885,23 +885,23 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
                 </div>
 
                 <div className="space-y-1.5 text-xs">
-                  <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800">
-                    <span className="text-muted-foreground">Toplam Tahmini Harç:</span>
-                    <span className="font-black text-slate-900 dark:text-zinc-100 whitespace-nowrap">
+                  <div className="flex items-center justify-between gap-2 py-1 border-b border-slate-100 dark:border-zinc-800">
+                    <span className="text-muted-foreground truncate">Tahmini Harç:</span>
+                    <span className="font-black text-slate-900 dark:text-zinc-100 whitespace-nowrap tabular-nums text-right shrink-0">
                       {formatCurrency(currentRoadmap.totalEstimatedLegalCost)}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800">
-                    <span className="text-muted-foreground">Tahmini Süre:</span>
-                    <span className="font-bold text-slate-900 dark:text-zinc-100 whitespace-nowrap">
+                  <div className="flex items-center justify-between gap-2 py-1 border-b border-slate-100 dark:border-zinc-800">
+                    <span className="text-muted-foreground truncate">Tahmini Süre:</span>
+                    <span className="font-bold text-slate-900 dark:text-zinc-100 whitespace-nowrap text-right shrink-0">
                       {currentRoadmap.estimatedTotalDays}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between py-1">
-                    <span className="text-muted-foreground">Aktif Aşama:</span>
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                  <div className="flex items-center justify-between gap-2 py-1">
+                    <span className="text-muted-foreground truncate">Aktif Aşama:</span>
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap tabular-nums text-right shrink-0">
                       {activeStep} / 6 Adım
                     </span>
                   </div>

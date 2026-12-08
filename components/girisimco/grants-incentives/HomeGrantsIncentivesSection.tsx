@@ -1012,21 +1012,21 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
                 </div>
 
                 <div className="space-y-1.5 text-xs">
-                  <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800">
-                    <span className="text-muted-foreground">KOSGEB NACE:</span>
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                  <div className="flex items-center justify-between gap-2 py-1 border-b border-slate-100 dark:border-zinc-800">
+                    <span className="text-muted-foreground truncate">KOSGEB NACE:</span>
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap text-right shrink-0">
                       ✓ Destek Kapsamında
                     </span>
                   </div>
-                  <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800">
-                    <span className="text-muted-foreground">Bölgesel Derece:</span>
-                    <span className="font-bold text-slate-900 dark:text-zinc-100 whitespace-nowrap">
+                  <div className="flex items-center justify-between gap-2 py-1 border-b border-slate-100 dark:border-zinc-800">
+                    <span className="text-muted-foreground truncate">Bölgesel Derece:</span>
+                    <span className="font-bold text-slate-900 dark:text-zinc-100 whitespace-nowrap tabular-nums text-right shrink-0">
                       {incentiveZone.zone}. Bölge
                     </span>
                   </div>
-                  <div className="flex items-center justify-between py-1">
-                    <span className="text-muted-foreground">Genç Girişimci:</span>
-                    <span className="font-bold text-sky-600 dark:text-sky-400 whitespace-nowrap">
+                  <div className="flex items-center justify-between gap-2 py-1">
+                    <span className="text-muted-foreground truncate">Genç Girişimci:</span>
+                    <span className="font-bold text-sky-600 dark:text-sky-400 whitespace-nowrap text-right shrink-0">
                       {filters.isYoungEntrepreneur ? '%100 Aktif' : 'Pasif'}
                     </span>
                   </div>

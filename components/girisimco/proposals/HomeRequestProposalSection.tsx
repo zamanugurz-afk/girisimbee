@@ -837,9 +837,9 @@ export function HomeRequestProposalSection({
                   Girişimbee üzerinde hiçbir usta veya meslek sahibi resmi taban ücretin altında korsan fiyat veremez.
                 </p>
 
-                <div className="pt-1.5 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs">
-                  <span className="text-muted-foreground font-medium">Yasal Taban Sınırı:</span>
-                  <span className="font-black text-slate-900 dark:text-white tabular-nums whitespace-nowrap">
+                <div className="pt-1.5 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-2 text-xs">
+                  <span className="text-muted-foreground font-medium truncate">Yasal Taban Sınırı:</span>
+                  <span className="font-black text-slate-900 dark:text-white tabular-nums whitespace-nowrap text-right shrink-0">
                     {formatCurrencyTRY(budgetSummary.totalFloorFee)}
                   </span>
                 </div>
@@ -857,23 +857,23 @@ export function HomeRequestProposalSection({
                 </div>
 
                 <div className="space-y-1.5 text-xs">
-                  <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800">
-                    <span className="text-muted-foreground">Seçili Kalem:</span>
-                    <span className="font-bold text-slate-900 dark:text-zinc-100 whitespace-nowrap">
+                  <div className="flex items-center justify-between gap-2 py-1 border-b border-slate-100 dark:border-zinc-800">
+                    <span className="text-muted-foreground truncate">Seçili Kalem:</span>
+                    <span className="font-bold text-slate-900 dark:text-zinc-100 whitespace-nowrap tabular-nums text-right shrink-0">
                       {selectedJobObjects.length} Hizmet
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800">
-                    <span className="text-muted-foreground">Bölge Segmenti:</span>
+                  <div className="flex items-center justify-between gap-2 py-1 border-b border-slate-100 dark:border-zinc-800">
+                    <span className="text-muted-foreground truncate">Bölge Segmenti:</span>
                     <span className="font-bold text-slate-900 dark:text-zinc-100 truncate text-right max-w-[135px]">
                       {regionalInfo.tierName}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between py-1">
-                    <span className="text-muted-foreground">Bölge Rayici:</span>
-                    <span className="font-black text-emerald-600 dark:text-emerald-400 tabular-nums whitespace-nowrap">
+                  <div className="flex items-center justify-between gap-2 py-1">
+                    <span className="text-muted-foreground truncate">Bölge Rayici:</span>
+                    <span className="font-black text-emerald-600 dark:text-emerald-400 tabular-nums whitespace-nowrap text-right shrink-0">
                       {formatCurrencyTRY(budgetSummary.totalMarketFee)}
                     </span>
                   </div>
