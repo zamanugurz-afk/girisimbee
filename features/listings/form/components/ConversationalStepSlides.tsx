@@ -15,6 +15,8 @@ export interface ConversationalSlideItem {
   isComplete: boolean;
   /** 'select' = seçim yapıldığında kısa gecikmeyle otomatik geç; 'text' = yazma bitince (blur / kısa bekleme / Enter) otomatik geç */
   autoAdvanceTrigger?: 'select' | 'text';
+  /** Görsel yükleme gibi çoklu işlem yapılan slaytlarda otomatik atlamayı kapat */
+  disableAutoAdvance?: boolean;
   /** Değer değiştikçe yazma zamanlayıcısını sıfırlamak için opsiyonel imza */
   completionFingerprint?: string;
   summaryValue?: string;
@@ -112,6 +114,7 @@ export function ConversationalStepSlides({
   const currentSlideId = currentSlide?.id ?? '';
   const currentIsComplete = Boolean(currentSlide?.isComplete);
   const currentTrigger = currentSlide?.autoAdvanceTrigger ?? 'select';
+  const currentDisableAutoAdvance = Boolean(currentSlide?.disableAutoAdvance);
   const currentFingerprint = currentSlide?.completionFingerprint ?? '';
 
   if (lastSlideIdRef.current !== currentSlideId) {
@@ -161,7 +164,13 @@ export function ConversationalStepSlides({
 
   useEffect(() => {
     clearAutoAdvanceTimer();
-    if (disabled || !currentSlideId || !currentIsComplete || hasOpenDropdown) {
+    if (
+      disabled ||
+      !currentSlideId ||
+      !currentIsComplete ||
+      hasOpenDropdown ||
+      currentDisableAutoAdvance
+    ) {
       return;
     }
     const valueChangedOnThisSlide = currentFingerprint !== initialFingerprintRef.current;

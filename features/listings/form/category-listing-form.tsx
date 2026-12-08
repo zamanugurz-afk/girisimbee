@@ -43,7 +43,16 @@ import { CoreListingFields } from '@/features/listings/form/fields/core-fields';
 import { ImagesInput } from '@/features/listings/form/fields/meta-fields';
 import { StructuredTagsSelect } from '@/features/listings/form/fields/structured-tags-select';
 import { CvUploadField } from '@/features/listings/form/fields/cv-upload-field';
-import { ConversationalStepSlides } from '@/features/listings/form/components/ConversationalStepSlides';
+import {
+  ConversationalStepSlides,
+  type ConversationalSlideItem,
+} from '@/features/listings/form/components/ConversationalStepSlides';
+import {
+  buildGenericStepSlides,
+  buildSeekingFundingSlides,
+  buildSeekingSummarySlides,
+  type SlideGroupBlueprint,
+} from '@/features/listings/form/lib/conversational-slide-blueprint';
 import { CvUploadCard } from '@/features/listings/form/fields/cv-upload-card';
 import { CvExtractionHud } from '@/features/listings/form/fields/cv-extraction-hud';
 import { ListingQualityChecklist } from '@/features/listings/form/fields/listing-quality-checklist';
@@ -1572,6 +1581,23 @@ export function CategoryListingForm({
   );
   const isSeekingIdentityStep =
     categoryId === CATEGORY_IDS.yatirimBul && currentStep.id === 'identity';
+  const hasSpecialCareerEditor = Boolean(
+    currentStep.cv ||
+      currentStep.experienceEditor ||
+      currentStep.careerSkillsEditor ||
+      currentStep.careerEducationEditor ||
+      currentStep.careerPreferenceEditor ||
+      currentStep.hireRoleNeedsEditor,
+  );
+  const isUniversalConversationalStep =
+    isFormStep &&
+    !isSeekingIdentityStep &&
+    !hasSpecialCareerEditor &&
+    !isPackageStep &&
+    !isPublishStep &&
+    !isPreviewStep &&
+    !isKvkkStep;
+  const usesConversationalLayout = isSeekingIdentityStep || isUniversalConversationalStep;
   const isSeekingIdentityAllComplete =
     Boolean(core.title?.trim() && core.title.trim().length >= 3) &&
     Boolean(String(mergedCustomFields.productName ?? '').trim().length >= 2) &&
@@ -2942,7 +2968,7 @@ export function CategoryListingForm({
               <FormStepIndicator steps={steps} currentIndex={stepIndex} />
             </div>
 
-            {!isSeekingIdentityStep && (
+            {!usesConversationalLayout && (
               <div className={cn('shrink-0 mb-5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between border-b pb-4', theme.headerBorder)}>
                 <div className="flex items-center gap-3.5">
                   <div className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl', theme.stepBadgeBg)}>
@@ -3485,7 +3511,7 @@ export function CategoryListingForm({
                 </div>
               ) : null}
 
-              {isInvestmentSummaryStep && !editingInvestmentSummary ? (
+              {isInvestmentSummaryStep && !isUniversalConversationalStep && !editingInvestmentSummary ? (
                 <div className="space-y-3 rounded-xl border border-border/70 bg-muted/20 px-4 py-3">
                   <p className="text-sm font-medium text-foreground">Yatırımcı özeti</p>
                   <p className="text-xs text-muted-foreground">
@@ -3517,7 +3543,7 @@ export function CategoryListingForm({
 
               {currentStep.coreFields
                 && currentStep.coreFields.length > 0
-                && !isSeekingIdentityStep
+                && !usesConversationalLayout
                 && !(isInvestmentSummaryStep && !editingInvestmentSummary)
                 && !(isFormStep && stepIndex === 0 && (
                   categoryId === CATEGORY_IDS.isBul
@@ -3552,7 +3578,7 @@ export function CategoryListingForm({
                 />
               )}
 
-              {isInvestmentSummaryStep && editingInvestmentSummary ? (
+              {isInvestmentSummaryStep && !isUniversalConversationalStep && editingInvestmentSummary ? (
                 <div className="flex justify-end">
                   <Button
                     type="button"
@@ -3565,7 +3591,7 @@ export function CategoryListingForm({
                 </div>
               ) : null}
 
-              {isInvestmentSummaryStep ? (
+              {isInvestmentSummaryStep && !isUniversalConversationalStep ? (
                 <InvestmentAiAnalyzePanel
                   title={core.title ?? ''}
                   city={core.city}
@@ -3594,6 +3620,7 @@ export function CategoryListingForm({
 
               {isSeekingIdentityStep ? (
                 <ConversationalStepSlides
+                  key={`${categoryId}-${currentStep.id}`}
                   disabled={disabled || isBusy}
                   onCompleteStep={goNext}
                   stepTitle={currentStep.title}
@@ -3819,6 +3846,208 @@ export function CategoryListingForm({
                     },
                   ]}
                 />
+              ) : isUniversalConversationalStep ? (
+                (() => {
+                  const OPTIONAL_KEYS = new Set([
+                    'pitchDeckUrl',
+                    'demoUrl',
+                    'website',
+                    'useOfFundsDetail',
+                    'investmentAmountCustom',
+                    'financialProjectionsSummary',
+                    'exitStrategy',
+                    'competitiveAdvantage',
+                    'sectorOther',
+                    'businessTypeOther',
+                    'preferredBusinessTypesOther',
+                    'preferredDistrictOther',
+                    'desiredRoleOther',
+                  ]);
+
+                  const blueprints: SlideGroupBlueprint[] = isSeekingFundingStep
+                    ? buildSeekingFundingSlides(visibleStepCustomKeys, fieldByKey)
+                    : isInvestmentSummaryStep
+                      ? buildSeekingSummarySlides(
+                          visibleStepCustomKeys,
+                          fieldByKey,
+                          Boolean(currentStep.meta?.includes('images')),
+                        )
+                      : buildGenericStepSlides({
+                          stepId: currentStep.id,
+                          stepTitle: currentStep.title,
+                          coreFields: currentStep.coreFields ?? [],
+                          customKeys: visibleStepCustomKeys,
+                          fieldByKey,
+                          hasImages: Boolean(currentStep.meta?.includes('images')),
+                        });
+
+                  const isValFilled = (v: unknown) => {
+                    if (Array.isArray(v)) return v.length > 0;
+                    if (typeof v === 'boolean') return true;
+                    return String(v ?? '').trim().length > 0;
+                  };
+
+                  const slides: ConversationalSlideItem[] = blueprints.map((bp) => {
+                    const requiredCustomKeys = bp.customKeys.filter(
+                      (k) => fieldByKey.get(k)?.required || !OPTIONAL_KEYS.has(k),
+                    );
+                    const coreComplete = bp.coreKeys.every((ck) => {
+                      if (ck === 'title') return Boolean(core.title?.trim() && core.title.trim().length >= 3);
+                      if (ck === 'shortDescription')
+                        return Boolean(core.shortDescription?.trim() && core.shortDescription.trim().length >= 3);
+                      if (ck === 'longDescription')
+                        return Boolean(core.longDescription?.trim() && core.longDescription.trim().length >= 10);
+                      if (ck === 'city') return Boolean(core.city?.trim() && core.district?.trim());
+                      if (ck === 'remotePolicy') return Boolean(core.remotePolicy);
+                      return true;
+                    });
+                    const customComplete = requiredCustomKeys.every((k) =>
+                      isValFilled(mergedCustomFields[k]),
+                    );
+                    const onlyOptional =
+                      bp.includeImages ||
+                      (bp.coreKeys.length === 0 && requiredCustomKeys.length === 0);
+
+                    const fingerprint = [
+                      ...bp.coreKeys.map((ck) =>
+                        ck === 'city'
+                          ? `${core.city ?? ''}|${core.district ?? ''}`
+                          : String((core as Record<string, unknown>)[ck] ?? ''),
+                      ),
+                      ...bp.customKeys.map((k) => {
+                        const v = mergedCustomFields[k];
+                        return Array.isArray(v) ? JSON.stringify(v) : String(v ?? '');
+                      }),
+                    ].join('||');
+
+                    return {
+                      id: bp.id,
+                      eyebrow: bp.eyebrow,
+                      question: bp.question,
+                      hint: bp.hint,
+                      imageUrl: bp.imageUrl,
+                      autoAdvanceTrigger: bp.autoAdvanceTrigger,
+                      disableAutoAdvance: Boolean(bp.includeImages || bp.includeAiSummary || onlyOptional),
+                      completionFingerprint: fingerprint,
+                      isComplete: bp.includeImages ? true : coreComplete && customComplete,
+                      render: () => (
+                        <div className="space-y-3.5">
+                          {bp.coreKeys.length > 0 && (
+                            <CoreListingFields
+                              values={core}
+                              onChange={(next) => {
+                                const cityChanged = next.city !== core.city;
+                                handleCoreChange(next);
+                                if (cityChanged) {
+                                  setCustomField('district', '');
+                                  setCustomField('districtOther', '');
+                                }
+                              }}
+                              include={bp.coreKeys}
+                              extendedCities={usesExtendedCities && bp.coreKeys.includes('city')}
+                              cityRequired={bp.coreKeys.includes('city')}
+                              districtRequired={bp.coreKeys.includes('city')}
+                              labels={coreFieldLabels}
+                              fieldUi={coreFieldUi}
+                              errors={{
+                                title: resolveFieldError(fieldErrors, 'title'),
+                                shortDescription: resolveFieldError(fieldErrors, 'shortDescription'),
+                                longDescription: resolveFieldError(fieldErrors, 'longDescription'),
+                                city: resolveFieldError(fieldErrors, 'city'),
+                                remotePolicy: resolveFieldError(fieldErrors, 'remotePolicy'),
+                              }}
+                              disabled={disabled || isBusy}
+                              themeColor={categoryThemeColor}
+                            />
+                          )}
+
+                          {bp.customKeys.length > 0 && (
+                            <div
+                              className={cn(
+                                'gap-3.5 items-start',
+                                bp.customKeys.length >= 2 &&
+                                  !bp.customKeys.some((k) => fieldByKey.get(k)?.type === 'textarea')
+                                  ? 'grid grid-cols-1 sm:grid-cols-2'
+                                  : 'space-y-3.5',
+                              )}
+                            >
+                              {bp.customKeys.map((key) => {
+                                const field = fieldByKey.get(key);
+                                if (!field) return null;
+                                const isReq = Boolean(field.required || !OPTIONAL_KEYS.has(key));
+                                return (
+                                  <div key={key} className="min-w-0">
+                                    <DynamicField
+                                      field={isReq ? { ...field, required: true } : field}
+                                      value={mergedCustomFields[key]}
+                                      onChange={(val) => handleCustomFieldChange(key, val)}
+                                      error={resolveFieldError(fieldErrors, key)}
+                                      disabled={disabled || isBusy}
+                                      context={dynamicFieldContext}
+                                    />
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          )}
+
+                          {bp.includeAiSummary && (
+                            <InvestmentAiAnalyzePanel
+                              title={core.title ?? ''}
+                              city={core.city}
+                              customFields={mergedCustomFields}
+                              longDescription={core.longDescription ?? ''}
+                              disabled={disabled || isBusy}
+                              stored={acceptedInvestmentAiAnalysisOrNull(
+                                mergedCustomFields.investmentAiAnalysis,
+                              )}
+                              onStore={(value) =>
+                                setCustomField(
+                                  'investmentAiAnalysis',
+                                  acceptedInvestmentAiAnalysisOrNull(value),
+                                )
+                              }
+                              onAcceptSummary={({ longDescription, shortDescription }) => {
+                                setCore((prev) => ({
+                                  ...prev,
+                                  longDescription,
+                                  shortDescription: shortDescription || prev.shortDescription,
+                                }));
+                              }}
+                            />
+                          )}
+
+                          {bp.includeImages && (
+                            <ImagesInput
+                              value={images}
+                              onChange={setImages}
+                              disabled={disabled || isBusy}
+                              userId={userId}
+                              label={categoryId === CATEGORY_IDS.iseAl ? 'Firma Görseli' : undefined}
+                              helperText={
+                                categoryId === CATEGORY_IDS.iseAl
+                                  ? 'Firma logosu veya ofis görseli ekleyebilirsiniz. İlk görsel kapak olarak kullanılır.'
+                                  : undefined
+                              }
+                            />
+                          )}
+                        </div>
+                      ),
+                    };
+                  });
+
+                  return (
+                    <ConversationalStepSlides
+                      key={`${categoryId}-${currentStep.id}`}
+                      disabled={disabled || isBusy}
+                      onCompleteStep={goNext}
+                      stepTitle={currentStep.title}
+                      stepDescription={currentStep.description}
+                      theme={theme}
+                      slides={slides}
+                    />
+                  );
+                })()
               ) : isFormStep && stepIndex === 0 && (categoryId === CATEGORY_IDS.isletmeDevri || categoryId === CATEGORY_IDS.bayilikAl || categoryId === CATEGORY_IDS.ortakBul) ? (
                 <div className="space-y-4">
                   {userCompanies.length > 0 && (fieldByKey.get('businessName') || fieldByKey.get('companyName')) && (
@@ -4450,7 +4679,7 @@ export function CategoryListingForm({
                 })()
               )}
 
-              {isSeekingFundingStep && !visibleStepCustomKeys.includes('useOfFundsDetail') ? (
+              {isSeekingFundingStep && !isUniversalConversationalStep && !visibleStepCustomKeys.includes('useOfFundsDetail') ? (
                 <Button
                   type="button"
                   variant="outline"
@@ -4470,7 +4699,7 @@ export function CategoryListingForm({
                   disabled={disabled || isBusy}
                 />
               )}
-              {currentStep.meta?.includes('images') && (
+              {currentStep.meta?.includes('images') && !isUniversalConversationalStep && (
                 <ImagesInput
                   value={images}
                   onChange={setImages}
@@ -4543,7 +4772,7 @@ export function CategoryListingForm({
             <div
               className={cn(
                 'shrink-0 mt-auto flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end',
-                isSeekingIdentityStep ? 'pt-2' : cn('pt-5 border-t', theme.footerBorder),
+                usesConversationalLayout ? 'pt-2' : cn('pt-5 border-t', theme.footerBorder),
               )}
             >
               <div className="flex items-center gap-2.5">
