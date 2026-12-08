@@ -2838,107 +2838,80 @@ export function CategoryListingForm({
 
   return (
     <>
-      <div className="gc-listing-form grid grid-cols-1 gap-6 lg:grid-cols-12 items-start w-full">
-        {/* LEFT COLUMN: Stepper Navigation (3 cols on desktop - sticky, matched 700px min-height) */}
-        <div className="hidden lg:flex lg:col-span-3 lg:sticky lg:top-[calc(var(--gc-header-height,3.75rem)+1rem)]">
-          <div className={cn('w-full min-h-[700px] rounded-2xl border bg-white p-6 lg:p-7 dark:bg-zinc-900 flex flex-col justify-between shadow-xs transition-all duration-200', theme.cardBorder, theme.cardGlow)}>
-            <div className="flex flex-col">
-              <div className="flex items-center justify-between gap-2 mb-4 px-1 shrink-0">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span
-                    className={cn('h-2 w-2 rounded-full shrink-0 animate-pulse', theme.progressActiveDot)}
-                    aria-hidden
-                  />
-                  <p
-                    className={cn(
-                      'font-display text-xs font-extrabold uppercase tracking-wider truncate animate-pulse',
-                      theme.categoryLabelText,
-                    )}
-                    title={
-                      categoryId === CATEGORY_IDS.ortakBul
-                        ? partnershipIntent === 'joining'
-                          ? 'Ortak Olmak İstiyorum'
-                          : 'Ortak Arıyorum'
-                        : listingType.name || theme.name
-                    }
-                  >
-                    {categoryId === CATEGORY_IDS.ortakBul
-                      ? partnershipIntent === 'joining'
-                        ? 'Ortak Olmak İstiyorum'
-                        : 'Ortak Arıyorum'
-                      : listingType.name || theme.name}
-                  </p>
-                </div>
-                <span className={cn('rounded-full px-2 py-0.5 text-[11px] font-bold shrink-0', theme.stepCounterBadge)}>
-                  {stepIndex + 1} / {steps.length}
-                </span>
-              </div>
-              <nav className="space-y-2">
-                {steps.map((step, idx) => {
-                  const isCurrent = idx === stepIndex;
-                  const isPast = idx < stepIndex;
-                  return (
-                    <button
-                      key={step.id}
-                      type="button"
-                      onClick={() => goToStep(idx, 'sidebar-click')}
-                      disabled={disabled || isBusy || (idx > stepIndex + 1 && !isPast)}
-                      className={cn(
-                        'flex w-full items-center gap-3.5 rounded-xl px-3.5 py-2.5 text-left transition-all relative',
-                        isCurrent
-                          ? `border-l-4 ${theme.stepperActiveBorder} ${theme.stepperActiveBg} ${theme.stepperActiveText} shadow-xs font-semibold`
-                          : isPast
-                            ? 'text-slate-800 hover:bg-slate-50 dark:text-zinc-200'
-                            : 'text-slate-400 opacity-60 cursor-not-allowed',
-                      )}
-                    >
-                      <span
-                        className={cn(
-                          'font-display text-xs font-bold tracking-tight shrink-0 flex h-7 w-7 items-center justify-center rounded-lg transition-colors',
-                          isCurrent
-                            ? `${theme.categoryLabelText} bg-white dark:bg-zinc-800 shadow-xs`
-                            : isPast
-                              ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-300'
-                              : 'text-slate-400 bg-slate-100 dark:bg-zinc-800 dark:text-zinc-500',
-                        )}
-                      >
-                        0{idx + 1}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <p className={cn('text-xs font-semibold truncate leading-snug', isCurrent ? 'text-blue-700 dark:text-blue-400 font-bold' : 'text-slate-800 dark:text-zinc-200')}>
-                          {step.title}
-                        </p>
-                        {step.description && (
-                          <p className="text-[11px] text-slate-500 dark:text-zinc-400 truncate leading-normal mt-0.5">
-                            {step.description}
-                          </p>
-                        )}
-                      </div>
-                    </button>
-                  );
-                })}
-              </nav>
-            </div>
-
-            <div className={cn('pt-4 border-t mt-4 shrink-0 flex items-center gap-2.5 text-xs text-slate-500 px-1', theme.footerBorder)}>
-              <Shield className="h-4 w-4 text-blue-600 shrink-0" />
-              <div className="min-w-0">
-                <p className="font-semibold text-slate-900 dark:text-zinc-100 text-xs truncate">
-                  KVKK Uyumlu ve Güvenli
-                </p>
-                <p className="text-[11px] text-slate-500 dark:text-zinc-400 truncate">
-                  Kişisel verileriniz güvende.
-                </p>
-              </div>
-            </div>
+      <div className="gc-listing-form mx-auto w-full max-w-[1060px] space-y-4">
+        {/* ÜST YATAY ADIM ÇUBUĞU (Sol panel olmadan sade ve ortalanmış) */}
+        <div
+          className={cn(
+            'rounded-2xl border bg-white/95 dark:bg-zinc-900/95 px-4 sm:px-6 py-3 shadow-2xs flex flex-wrap items-center justify-between gap-3',
+            theme.cardBorder,
+          )}
+        >
+          <div className="flex items-center gap-2 min-w-0 shrink-0">
+            <span
+              className={cn('h-2 w-2 rounded-full shrink-0 animate-pulse', theme.progressActiveDot)}
+              aria-hidden
+            />
+            <p
+              className={cn(
+                'font-display text-xs font-extrabold uppercase tracking-wider truncate',
+                theme.categoryLabelText,
+              )}
+            >
+              {categoryId === CATEGORY_IDS.ortakBul
+                ? partnershipIntent === 'joining'
+                  ? 'Ortak Olmak İstiyorum'
+                  : 'Ortak Arıyorum'
+                : listingType.name || theme.name}
+            </p>
           </div>
+
+          <nav className="hidden md:flex items-center gap-1.5 flex-wrap justify-center">
+            {steps.map((step, idx) => {
+              const isCurrent = idx === stepIndex;
+              const isPast = idx < stepIndex;
+              return (
+                <button
+                  key={step.id}
+                  type="button"
+                  onClick={() => goToStep(idx, 'sidebar-click')}
+                  disabled={disabled || isBusy || (idx > stepIndex + 1 && !isPast)}
+                  className={cn(
+                    'inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all border',
+                    isCurrent
+                      ? `${theme.stepperActiveBg} ${theme.stepperActiveText} border-current/20 shadow-2xs font-bold`
+                      : isPast
+                        ? 'bg-emerald-50/70 text-emerald-700 border-emerald-200/70 hover:bg-emerald-50 dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-800/60 cursor-pointer'
+                        : 'bg-transparent text-slate-400 border-transparent opacity-70 cursor-not-allowed',
+                  )}
+                >
+                  <span
+                    className={cn(
+                      'inline-flex h-5 w-5 items-center justify-center rounded-md text-[10px] font-bold tabular-nums',
+                      isCurrent
+                        ? 'bg-white dark:bg-zinc-800 shadow-2xs'
+                        : isPast
+                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                          : 'bg-slate-100 dark:bg-zinc-800 text-slate-400',
+                    )}
+                  >
+                    0{idx + 1}
+                  </span>
+                  <span className="whitespace-nowrap">{step.title}</span>
+                </button>
+              );
+            })}
+          </nav>
+
+          <span className={cn('rounded-full px-2.5 py-0.5 text-[11px] font-bold shrink-0 tabular-nums', theme.stepCounterBadge)}>
+            {stepIndex + 1} / {steps.length}
+          </span>
         </div>
 
-        {/* MAIN COLUMN: Active Step Form (9 cols on desktop - ferah ortalanmış tam görünüm) */}
-        <div className="col-span-1 lg:col-span-9 flex flex-col">
-          <div className={cn('w-full min-h-[700px] rounded-2xl border bg-white p-6 sm:p-8 lg:p-9 dark:bg-zinc-900 transition-all duration-200 shadow-xs flex flex-col justify-between', theme.cardBorder, theme.cardGlow)}>
-            {/* Top Step Header */}
-            <div className="border-b border-border/60 pb-3 mb-3 lg:hidden shrink-0">
+        {/* ANA SAHNE: Tam Ortalanmış Form ve Kart Alanı */}
+        <div className="w-full flex flex-col">
+          <div className={cn('w-full min-h-[640px] rounded-2xl border bg-white p-6 sm:p-8 dark:bg-zinc-900 transition-all duration-200 shadow-xs flex flex-col justify-between', theme.cardBorder, theme.cardGlow)}>
+            {/* Mobil Step Indicator */}
+            <div className="border-b border-border/60 pb-3 mb-3 md:hidden shrink-0">
               <FormStepIndicator steps={steps} currentIndex={stepIndex} />
             </div>
 
