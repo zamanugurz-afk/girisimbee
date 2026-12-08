@@ -226,42 +226,34 @@ export function CoreListingFields({
       })()}
 
       {(show('city') || show('district') || show('remotePolicy')) && (
-        <div className="space-y-3">
-          {allowLocationNotSpecified && show('city') && !disabled ? (() => {
-            const isLocNotSpecified = values.city === 'Belirtilmedi';
-            return (
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-900/50 px-3 py-2">
-                <span className="text-[11.5px] text-slate-600 dark:text-zinc-400">
-                  Fiziki şube / ofis gerektirmeyen dijital ürün ise konum belirtmeyebilirsiniz.
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (isLocNotSpecified) {
-                      onChange({ ...values, city: null, district: null });
-                    } else {
-                      onChange({ ...values, city: 'Belirtilmedi', district: 'Belirtilmedi' });
-                    }
-                  }}
-                  className={
-                    isLocNotSpecified
-                      ? 'shrink-0 inline-flex items-center gap-1 rounded-lg border border-blue-300/90 bg-blue-500/10 px-2.5 py-1 text-[11px] font-semibold text-blue-700 dark:border-blue-700/70 dark:bg-blue-500/20 dark:text-blue-300 transition-colors cursor-pointer'
-                      : 'shrink-0 inline-flex items-center gap-1 rounded-lg border border-slate-200/90 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:border-slate-300 hover:text-slate-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 transition-colors cursor-pointer'
-                  }
-                >
-                  {isLocNotSpecified ? '✓ Belirtilmedi' : 'Belirtilmedi'}
-                </button>
-              </div>
-            );
-          })() : null}
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 items-start">
           {show('city') && (() => {
             const ui = uiFor('city');
             const isLocNotSpecified = values.city === 'Belirtilmedi';
             return (
               <div className="space-y-2 w-full min-w-0">
-                <FieldLabelWithTooltip htmlFor="core-city" label="İl" required={cityRequired && !isLocNotSpecified} />
+                <div className="flex items-center justify-between gap-2">
+                  <FieldLabelWithTooltip htmlFor="core-city" label="İl" required={cityRequired && !isLocNotSpecified} />
+                  {allowLocationNotSpecified && !disabled ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (isLocNotSpecified) {
+                          onChange({ ...values, city: null, district: null });
+                        } else {
+                          onChange({ ...values, city: 'Belirtilmedi', district: 'Belirtilmedi' });
+                        }
+                      }}
+                      className={
+                        isLocNotSpecified
+                          ? 'inline-flex items-center gap-1 rounded-lg border border-blue-300/90 bg-blue-500/10 px-2 py-0.5 text-[11px] font-semibold text-blue-700 dark:border-blue-700/70 dark:bg-blue-500/20 dark:text-blue-300 transition-colors cursor-pointer'
+                          : 'inline-flex items-center gap-1 rounded-lg border border-slate-200/90 bg-slate-50/90 px-2 py-0.5 text-[11px] font-semibold text-slate-500 hover:border-slate-300 hover:text-slate-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 transition-colors cursor-pointer'
+                      }
+                    >
+                      {isLocNotSpecified ? '✓ Belirtilmedi' : 'Belirtilmedi'}
+                    </button>
+                  ) : null}
+                </div>
                 {isLocNotSpecified ? (
                   <Input
                     id="core-city"
@@ -351,7 +343,6 @@ export function CoreListingFields({
               </div>
             );
           })()}
-          </div>
         </div>
       )}
     </div>
