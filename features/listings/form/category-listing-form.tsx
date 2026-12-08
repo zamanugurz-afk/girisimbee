@@ -3571,10 +3571,7 @@ export function CategoryListingForm({
                   onCompleteStep={goNext}
                   stepTitle={currentStep.title}
                   stepDescription={stepIndex === 0 ? 'İlanınızın temelini oluşturalım.' : currentStep.description}
-                  stepIconBadgeClass={theme.stepBadgeBg}
-                  accentBgClass={theme.ctaButtonBg}
-                  accentTextClass={theme.categoryLabelText}
-                  accentBarClass={theme.progressActiveDot}
+                  theme={theme}
                   slides={[
                     {
                       id: 'title',

@@ -4,6 +4,7 @@ import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import type { ListingCategoryTheme } from '@/features/listings/config/listing-form-theme.config';
 
 export interface ConversationalSlideItem {
   id: string;
@@ -25,10 +26,7 @@ interface ConversationalStepSlidesProps {
   onCompleteStep: () => void;
   stepTitle?: string;
   stepDescription?: string;
-  stepIconBadgeClass?: string;
-  accentBgClass?: string;
-  accentTextClass?: string;
-  accentBarClass?: string;
+  theme?: ListingCategoryTheme;
   disabled?: boolean;
 }
 
@@ -37,10 +35,10 @@ export function ConversationalStepSlides({
   onCompleteStep,
   stepTitle,
   stepDescription,
-  stepIconBadgeClass = 'bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400',
-  accentTextClass = 'text-blue-600 dark:text-blue-400',
+  theme,
   disabled = false,
 }: ConversationalStepSlidesProps) {
+  const accentHex = theme?.colorHex ?? '#3B82F6';
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const hasInteractedRef = useRef(false);
@@ -188,7 +186,12 @@ export function ConversationalStepSlides({
           {stepTitle ? (
             <>
               {/* Üst Başlık Bloğu */}
-              <div className="px-4 pt-3.5 pb-3 bg-gradient-to-b from-amber-50/40 via-white to-white dark:from-amber-500/[0.06] dark:via-zinc-900 dark:to-zinc-900">
+              <div
+                className="px-4 pt-3.5 pb-3"
+                style={{
+                  background: `linear-gradient(180deg, ${accentHex}12 0%, transparent 100%)`,
+                }}
+              >
                 <h2 className="font-display text-[15px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#0F172A] dark:text-zinc-100 truncate">
                   {stepTitle}
                 </h2>
@@ -215,10 +218,15 @@ export function ConversationalStepSlides({
                   className={cn(
                     'flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 font-display text-[12.5px] font-medium tracking-[-0.01em] transition-all cursor-pointer border whitespace-nowrap lg:w-full lg:flex-1 text-left',
                     isActive
-                      ? 'bg-amber-50/95 text-amber-950 border-amber-300/90 ring-1 ring-amber-400/20 shadow-2xs dark:bg-amber-500/15 dark:text-amber-200 dark:border-amber-500/40 font-semibold'
+                      ? cn(
+                          theme?.stepperActiveBg ?? 'bg-blue-500/10 dark:bg-blue-500/20',
+                          theme?.cardBorder ?? 'border-blue-300/90 dark:border-blue-700/80',
+                          theme?.stepperActiveText ?? 'text-blue-950 dark:text-blue-100 font-semibold',
+                          'shadow-2xs',
+                        )
                       : s.isComplete
                         ? 'bg-emerald-50/70 text-emerald-900 border-emerald-200/80 hover:bg-emerald-50 dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-800/60'
-                        : 'bg-slate-50/60 text-[#0F172A] border-slate-200/90 hover:bg-white hover:border-amber-300/80 dark:bg-zinc-950/50 dark:text-zinc-200 dark:border-zinc-800',
+                        : 'bg-slate-50/60 text-[#0F172A] border-slate-200/90 hover:bg-white hover:border-slate-300 dark:bg-zinc-950/50 dark:text-zinc-200 dark:border-zinc-800',
                   )}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -226,7 +234,7 @@ export function ConversationalStepSlides({
                       className={cn(
                         'inline-flex h-5 w-5 items-center justify-center rounded-md text-[10.5px] font-bold shrink-0 tabular-nums',
                         isActive
-                          ? 'bg-amber-500 text-white'
+                          ? theme?.stepperActiveNumberBg ?? 'bg-blue-600 text-white'
                           : s.isComplete
                             ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
                             : 'bg-white border border-slate-200/80 dark:bg-zinc-800 dark:border-zinc-700 text-slate-500',
@@ -264,13 +272,16 @@ export function ConversationalStepSlides({
               'h-11 w-11 rounded-full border flex items-center justify-center shrink-0 transition-all duration-200',
               isFirst || disabled
                 ? 'bg-slate-50 dark:bg-zinc-900 border-slate-200/70 dark:border-zinc-800 text-slate-300 dark:text-zinc-700 cursor-not-allowed'
-                : 'bg-white dark:bg-zinc-900 border-slate-200/90 dark:border-zinc-700 text-slate-600 dark:text-zinc-300 shadow-sm hover:border-amber-400 hover:text-amber-600 hover:shadow-md cursor-pointer active:scale-95',
+                : cn(
+                    'bg-white dark:bg-zinc-900 border-slate-200/90 dark:border-zinc-700 text-slate-600 dark:text-zinc-300 shadow-sm hover:shadow-md cursor-pointer active:scale-95',
+                    theme?.categoryLabelText ? `hover:${theme.categoryLabelText.split(' ')[0]}` : 'hover:text-blue-600',
+                  ),
             )}
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
 
-          {/* Trend İş Fikirleri Kart Mimarisi (Birebir Sadık Çerçeve, Gölge ve Ayrım Çizgisi) */}
+          {/* Trend İş Fikirleri Kart Mimarisi (Kategori Kart Rengine Tam Uyumlu) */}
           <div className="relative flex-1 min-w-0">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -281,14 +292,14 @@ export function ConversationalStepSlides({
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 className={cn(
                   'group relative flex flex-col sm:flex-row overflow-hidden rounded-2xl min-h-[440px]',
-                  'border border-slate-200/95 dark:border-zinc-800 bg-white dark:bg-zinc-900',
-                  'ring-1 ring-slate-900/[0.03] dark:ring-white/[0.04]',
+                  'bg-white dark:bg-zinc-900',
+                  'border ring-1 ring-slate-900/[0.03] dark:ring-white/[0.04]',
                   'shadow-[0_1px_2px_rgba(15,23,42,0.05),0_8px_20px_-6px_rgba(15,23,42,0.09),0_18px_34px_-16px_rgba(15,23,42,0.08)]',
                   'dark:shadow-[0_2px_6px_rgba(0,0,0,0.35),0_14px_28px_-10px_rgba(0,0,0,0.5)]',
                   'transition-all duration-300 ease-out',
-                  'hover:border-amber-400/80 dark:hover:border-amber-500/60',
-                  'hover:shadow-[0_4px_10px_rgba(15,23,42,0.06),0_18px_36px_-8px_rgba(15,23,42,0.14),0_24px_46px_-14px_rgba(245,158,11,0.22)]',
-                  currentSlide.isComplete && 'border-amber-400/80 dark:border-amber-500/60',
+                  currentSlide.isComplete
+                    ? cn(theme?.cardBorder ?? 'border-blue-300/90 dark:border-blue-700/80', theme?.cardGlow)
+                    : 'border-slate-200/95 dark:border-zinc-800',
                 )}
               >
                 {/* 1. SOL SAF GÖRSEL ALANI (İçeriği Öne Çıkaran Dengeli Oran) */}
@@ -320,7 +331,10 @@ export function ConversationalStepSlides({
                   onChangeCapture={markInteracted}
                   onKeyDownCapture={markInteracted}
                   onBlurCapture={handleFieldBlurCapture}
-                  className="flex flex-1 min-w-0 flex-col justify-center gap-6 p-5 sm:p-7 bg-gradient-to-br from-amber-50/30 via-white to-white dark:from-amber-500/[0.04] dark:via-zinc-900 dark:to-zinc-900"
+                  style={{
+                    background: `linear-gradient(135deg, ${accentHex}0A 0%, transparent 55%)`,
+                  }}
+                  className="flex flex-1 min-w-0 flex-col justify-center gap-6 p-5 sm:p-7"
                 >
                   {/* Üst Başlık ve İpucu */}
                   <div className="space-y-1.5">
@@ -329,7 +343,7 @@ export function ConversationalStepSlides({
                         className={cn(
                           'font-display text-lg sm:text-[21px] font-semibold tracking-[-0.02em] leading-[1.28] transition-colors [text-wrap:balance]',
                           currentSlide.isComplete
-                            ? 'text-amber-700 dark:text-amber-400'
+                            ? theme?.categoryLabelText ?? 'text-blue-700 dark:text-blue-300'
                             : 'text-[#0F172A] dark:text-zinc-100',
                         )}
                       >
@@ -358,15 +372,16 @@ export function ConversationalStepSlides({
             </AnimatePresence>
           </div>
 
-          {/* Sağ Sıcak Krem/Amber Yuvarlak İleri Ok Butonu */}
+          {/* Sağ Kategori Rengine Uyumlu Yuvarlak İleri Ok Butonu */}
           <button
             type="button"
             onClick={goNextSlide}
             disabled={disabled}
             aria-label={isLast ? 'Sonraki adıma geç' : 'Sonraki soru'}
             className={cn(
-              'h-11 w-11 rounded-full border flex items-center justify-center shrink-0 transition-all duration-200 cursor-pointer active:scale-95',
-              'bg-amber-50/95 hover:bg-amber-500 text-amber-800 hover:text-white border-amber-200/80 hover:border-amber-500 shadow-sm hover:shadow-md dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60',
+              'h-11 w-11 rounded-full border flex items-center justify-center shrink-0 transition-all duration-200 cursor-pointer active:scale-95 shadow-sm hover:shadow-md',
+              theme?.stepBadgeBg ?? 'bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-300',
+              theme?.cardBorder ?? 'border-blue-300/80 dark:border-blue-800/80',
               disabled && 'opacity-50 cursor-not-allowed',
             )}
           >
