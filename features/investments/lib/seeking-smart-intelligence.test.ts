@@ -14,7 +14,10 @@ import {
   isNonPhysicalProductContext,
 } from '@/features/investments/lib/seeking-smart-intelligence';
 import { isSeekingCustomFieldVisible } from '@/features/investments/lib/seeking-form-visibility';
-import { formatLiveTitleCaseTr } from '@/features/listings/lib/listing-content-quality';
+import {
+  formatLiveSentenceCaseTr,
+  formatLiveTitleCaseTr,
+} from '@/features/listings/lib/listing-content-quality';
 
 describe('seeking-smart-intelligence', () => {
   it('infers AI / SaaS / Fintech sectors from manual title and product name', () => {
@@ -131,5 +134,12 @@ describe('seeking-smart-intelligence', () => {
     expect(isNonPhysicalProductContext({ businessModel: ['SaaS'] })).toBe(true);
     expect(isNonPhysicalProductContext({ title: 'Rota360 AI E-Fatura Platformu' })).toBe(true);
     expect(isNonPhysicalProductContext({ sector: 'Perakende', title: 'Kadıköy Butik Kafe' })).toBe(false);
+  });
+
+  it('capitalizes first letter and sentence starts in live Turkish Sentence Case without touching URLs', () => {
+    expect(formatLiveSentenceCaseTr('işletmelerin referans sorununa çözüm. ikinci cümle!')).toBe(
+      'İşletmelerin referans sorununa çözüm. İkinci cümle!',
+    );
+    expect(formatLiveSentenceCaseTr('https://rota360.com/demo')).toBe('https://rota360.com/demo');
   });
 });

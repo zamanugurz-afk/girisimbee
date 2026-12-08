@@ -36,6 +36,7 @@ import { sortSectorsPopularThenAz, sortCitiesForPicker } from '@/features/listin
 import { LISTING_CITY_OPTIONS } from '@/features/shared/constants/turkish-cities';
 import { MultiComboboxField } from '@/features/listings/form/fields/multi-combobox-field';
 import {
+  formatLiveSentenceCaseTr,
   formatLiveTitleCaseTr,
   normalizeListingTitle,
   normalizeListingDescription,
@@ -690,11 +691,14 @@ function FieldControl({
               }}
               onChange={(e) => {
                 const rawVal = e.target.value;
-                onChange(
-                  TITLE_CASE_FIELD_KEYS.has(field.key)
-                    ? formatLiveTitleCaseTr(rawVal)
-                    : rawVal,
-                );
+                const isUrlOrEmail = /(url|website|email|mail|phone|tel|link)/i.test(field.key);
+                if (TITLE_CASE_FIELD_KEYS.has(field.key)) {
+                  onChange(formatLiveTitleCaseTr(rawVal));
+                } else if (!isUrlOrEmail) {
+                  onChange(formatLiveSentenceCaseTr(rawVal));
+                } else {
+                  onChange(rawVal);
+                }
               }}
               onBlur={applyTitleCaseIfNeeded}
               disabled={disabled}
@@ -1032,7 +1036,7 @@ function FieldControl({
             lang="tr"
             spellCheck
             value={stringValue}
-            onChange={(e) => onChange(e.target.value)}
+            onChange={(e) => onChange(formatLiveSentenceCaseTr(e.target.value))}
             onBlur={() => {
               if (stringValue.trim()) {
                 const next = normalizeListingDescription(stringValue);

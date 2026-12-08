@@ -114,6 +114,21 @@ export function formatLiveTitleCaseTr(raw: string): string {
     .join('');
 }
 
+/**
+ * Live Turkish Sentence Case formatter safe for controlled `onChange` inputs:
+ * - Capitalizes the very first letter (tr-TR) and the first letter after `. `, `! `, `? `, or newline
+ * - Skips URLs and email addresses cleanly
+ */
+export function formatLiveSentenceCaseTr(raw: string): string {
+  if (!raw) return raw;
+  const trimmedStart = raw.trimStart();
+  if (/^(https?:\/\/|www\.|mailto:)/i.test(trimmedStart)) return raw;
+
+  return raw.replace(/(^|[.!?]\s+|\n\s*)([a-zçğıöşü])/gu, (_, prefix: string, ch: string) => {
+    return prefix + ch.toLocaleUpperCase('tr-TR');
+  });
+}
+
 /** Small words kept lowercase in title case (unless first word). */
 const TITLE_SMALL_WORDS = new Set([
   've',

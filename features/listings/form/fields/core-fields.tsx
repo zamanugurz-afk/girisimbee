@@ -17,6 +17,7 @@ import { FormFieldFooter } from '@/features/listings/form/form-field-footer';
 import { FieldLabelWithTooltip } from '@/features/listings/form/field-label-with-tooltip';
 import { getCoreFieldUi } from '@/features/listings/form/listing-field-metadata';
 import {
+  formatLiveSentenceCaseTr,
   formatLiveTitleCaseTr,
   normalizeListingDescription,
   normalizeListingTitle,
@@ -156,7 +157,7 @@ export function CoreListingFields({
               spellCheck
               value={values.shortDescription}
               onChange={(e) => {
-                set('shortDescription', e.target.value);
+                set('shortDescription', formatLiveSentenceCaseTr(e.target.value));
               }}
               onBlur={() => {
                 if (values.shortDescription?.trim()) {
@@ -198,7 +199,7 @@ export function CoreListingFields({
               spellCheck
               value={values.longDescription ?? ''}
               onChange={(e) => {
-                set('longDescription', e.target.value);
+                set('longDescription', formatLiveSentenceCaseTr(e.target.value));
               }}
               onBlur={() => {
                 if (values.longDescription?.trim()) {
