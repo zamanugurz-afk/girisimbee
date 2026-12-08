@@ -1599,6 +1599,14 @@ export function CategoryListingForm({
     !isPreviewStep &&
     !isKvkkStep;
   const isPackageAndPublishCombined = isPackageStep && isPublishStep;
+  const isPublishContactComplete = Boolean(
+    contactPhone &&
+      contactPhone.replace(/\D/g, '').length >= 10 &&
+      contactEmail &&
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail.trim()),
+  );
+  const isPublishAllReady =
+    isPublishContactComplete && validatePublishConsents(publishConsents);
   const isStandalonePackageStep = isPackageStep && !isPublishStep;
   const isStandalonePublishStep = isPublishStep && !isPackageStep;
   const usesConversationalLayout =
@@ -5008,7 +5016,7 @@ export function CategoryListingForm({
                     {showPublishButton && onPublish && (
                       <Button
                         type="button"
-                        disabled={disabled || isBusy}
+                        disabled={disabled || isBusy || !isPublishAllReady}
                         onClick={() => void runFinalStepAction('publish', onPublish)}
                         className="h-10 px-6 rounded-xl text-xs sm:text-sm font-bold bg-orange-600 hover:bg-orange-700 text-white shadow-xs flex items-center gap-1.5"
                       >
