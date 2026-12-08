@@ -80,7 +80,7 @@ const REFERANS_TABS: ReferansTabConfig[] = [
   {
     id: 'proposals',
     title: 'Teklif Al ve Karşılaştır',
-    badge: 'ŞEFFAF FİYAT',
+    badge: 'TEKLİF',
     Icon: Zap,
     activeBorder: 'border-emerald-500/80 dark:border-emerald-500/80',
     activeGlow: 'shadow-[0_0_16px_rgba(16,185,129,0.22)] ring-1 ring-emerald-500/30',
@@ -436,7 +436,7 @@ export function HomeGirisimbeeReferansSection({
             <span className="truncate">
               {activeTab === 'radar' && 'Bireysel kullanıcılar için doğrudan hizmet ve teklif alma • Esnaf ve işletmeler için yerel iş paslaşma ağı'}
               {activeTab === 'tariffs' && '81 il ve ilçede meslek odaları, TBB, TÜRMOB ve TESK 2026 güncel hizmet ücret tarifelerini hesaplayın'}
-              {activeTab === 'proposals' && 'Bölgenizdeki doğrulanmış esnaf ve uzmanlardan yasal asgari taban garantili şeffaf teklifler toplayın'}
+              {activeTab === 'proposals' && 'Bölgenizdeki esnaf ve uzmanlardan fiyat teklifi alın ve karşılaştırın'}
             </span>
           </div>
 

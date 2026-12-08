@@ -82,7 +82,7 @@ export function getDynamicProposalFormConfig(professionId?: string): DynamicProp
         noteLabel: 'Müvekkile İletilecek Vekalet ve Masraf Bilgisi',
         notePlaceholder: 'Örn: Baro pulu, tebligat giderleri ve duruşma yol masrafları hakkında bilgi...',
         defaultNote:
-          'Girişimbee güvencesiyle TBB 2026 AAÜT resmi asgari tarifesine tam uyumlu, resmi vekalet sözleşmeli hukuki danışmanlık ve dava takibi sunuyoruz.',
+          'TBB 2026 AAÜT tarifesi referans alınarak resmi vekalet sözleşmeli hukuki danışmanlık ve dava takibi sunuyoruz.',
       };
 
     // 2. MALİ MÜŞAVİR (SMMM)
@@ -136,7 +136,7 @@ export function getDynamicProposalFormConfig(professionId?: string): DynamicProp
         noteLabel: 'Mükellefe İletilecek Müşavirlik ve Fatura Notu',
         notePlaceholder: 'Örn: İlk 2 ay e-fatura entegrasyonu ve beyanname takibi dahil fiyatımızdır.',
         defaultNote:
-          'TÜRMOB 2026 resmi asgari ücret tarifesine tam uyumlu, resmi sözleşmeli SMMM danışmanlık hizmeti sunuyoruz.',
+          'TÜRMOB 2026 ücret tarifesi referans alınarak sözleşmeli SMMM danışmanlık hizmeti sunuyoruz.',
       };
 
     // 3. EVDEN EVE NAKLİYAT ve LOJİSTİK
@@ -239,7 +239,7 @@ export function getDynamicProposalFormConfig(professionId?: string): DynamicProp
         noteLabel: 'Hasta Sahibine İletilecek Klinik Notu',
         notePlaceholder: 'Örn: Açlık durumu, taşıma çantası gereksinimi...',
         defaultNote:
-          'Veteriner Hekimler Odası 2026 taban tarifesine tam uyumlu, steril klinik ortamında uzman teşhis ve tedavi protokolü.',
+          'Veteriner Hekimler Odası 2026 tarifesi referans alınarak klinik ortamında uzman teşhis ve tedavi protokolü.',
       };
 
     // 5. OTO EKSPERTİZ ve SANAYİ
@@ -357,7 +357,7 @@ export function getDynamicProposalFormConfig(professionId?: string): DynamicProp
         noteLabel: 'Müşteriye İletilecek Usta Teklif Notu',
         notePlaceholder: 'Örn: Kullanılacak malzeme markası, montaj şartları...',
         defaultNote:
-          'Girişimbee onaylı kartvizit güvencesiyle temiz, garantili ve TSE standartlarında usta işçiliği sunuyoruz.',
+          'Temiz, özenli ve standartlara uygun usta işçiliği sunuyoruz.',
       };
   }
 }

@@ -51,10 +51,10 @@ export default function ProfessionalTariffsPage() {
           <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 space-y-1.5 shadow-xs">
             <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-zinc-100">
               <CheckCircle2 className="w-4 h-4 text-sky-500" />
-              <span>Yasal Asgari Taban Garantisi</span>
+              <span>Referans Tarife Bilgisi</span>
             </div>
             <p className="text-[11px] text-muted-foreground leading-relaxed">
-              TBB, TÜRMOB, TMMOB, TESK ve ilgili bakanlıkların 2026 Resmî Gazete tebliğlerindeki asgari taban fiyatların altına inilmez.
+              TBB, TÜRMOB, TMMOB, TESK ve ilgili kurumların 2026 yılı yayımlanan tarifeleri bilgilendirme amaçlı referans alınır; nihai ücret taraflar arasında belirlenir.
             </p>
           </div>
 

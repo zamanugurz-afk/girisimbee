@@ -391,10 +391,10 @@ export function ProposalCrmCockpitView({
             <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200/80 dark:border-zinc-700/80 space-y-1 text-[10px] text-muted-foreground">
               <div className="flex items-center gap-1.5 font-bold text-slate-800 dark:text-zinc-200">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                <span>2026 Resmi Taban Kalkanı</span>
+                <span>2026 Referans Tarife Bilgisi</span>
               </div>
               <p className="leading-tight">
-                TBB ve TÜRMOB 2026 resmi asgari tarifesiyle korunan teklif altyapısı.
+                Yayımlanan 2026 tarife ve piyasa verileri bilgilendirme amaçlıdır.
               </p>
             </div>
           }
@@ -744,12 +744,12 @@ export function ProposalCrmCockpitView({
                   <div className="rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 p-3.5 text-xs text-emerald-950 dark:text-emerald-200 space-y-2">
                     <div className="flex items-center gap-1.5 font-bold text-emerald-800 dark:text-emerald-300">
                       <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
-                      <span>Yasal Asgari Taban Güvencesi (2026 Resmi Tarife)</span>
+                      <span>2026 Referans Tarife Bilgisi</span>
                     </div>
                     
                     <div className="grid grid-cols-2 gap-2 pt-1 border-t border-emerald-200 dark:border-emerald-800">
                       <div className="bg-white dark:bg-zinc-900 rounded-xl p-2.5 border border-emerald-100 dark:border-emerald-900 shadow-2xs">
-                        <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Yasal Asgari Taban</span>
+                        <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Referans Taban</span>
                         <span className="font-mono text-sm font-extrabold text-emerald-700 dark:text-emerald-400">
                           {submitModal.job.officialFloorFeeTRY.toLocaleString('tr-TR')} ₺
                         </span>

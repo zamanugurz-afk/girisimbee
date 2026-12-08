@@ -325,7 +325,7 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
           `Kritik Puf Noktasi: ${s.proTips}\n`;
       }).join('\n\n') +
       `\n========================================================================\n` +
-      `Bu rapor 2026 resmi mevzuatina tam uyumlu olarak Girisimbee tarafindan uretilmistir.\n`;
+      `Bu rapor 2026 yili genel mevzuat verileri referans alinarak bilgilendirme amaciyla Girisimbee tarafindan hazirlanmistir.\n`;
 
     const sanitizedSector = currentRoadmap.sectorName.replace(/[^a-zA-Z0-9_\-]/g, '_').toLowerCase();
     downloadTextFile(`${sanitizedSector}_${selectedCity.toLowerCase()}_yol_haritasi_raporu.doc`, reportText);
@@ -470,7 +470,7 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
 
                 <div className="pt-2 mt-2 border-t border-slate-100 dark:border-zinc-800 flex items-center gap-1.5 text-[10.5px] text-indigo-700 dark:text-indigo-300 font-bold shrink-0">
                   <ShieldCheck className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
-                  <span className="truncate">2026 Mevzuatı Tam Uyumlu</span>
+                  <span className="truncate">2026 Mevzuat Rehberi · Bilgilendirme</span>
                 </div>
               </div>
           </div>

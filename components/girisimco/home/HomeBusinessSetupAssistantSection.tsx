@@ -568,7 +568,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                 <div className="pt-2 mt-2 border-t border-slate-100 dark:border-zinc-800 flex items-center gap-1.5 text-[10.5px] text-muted-foreground shrink-0">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden />
                   <span className="truncate">
-                    <strong className="text-slate-700 dark:text-zinc-200">2026 Mevzuat Uyumlu</strong> · m² ve harçlar canlı
+                    <strong className="text-slate-700 dark:text-zinc-200">2026 Referans Verileri</strong> · Bilgilendirme amaçlı
                   </span>
                 </div>
               </div>
