@@ -2838,7 +2838,7 @@ export function CategoryListingForm({
 
   return (
     <>
-      <div className="gc-listing-form mx-auto w-full max-w-[1060px] space-y-4">
+      <div className="gc-listing-form mx-auto w-full max-w-[1320px] space-y-4">
         {/* ÜST YATAY ADIM ÇUBUĞU (Sol panel olmadan sade ve ortalanmış) */}
         <div
           className={cn(

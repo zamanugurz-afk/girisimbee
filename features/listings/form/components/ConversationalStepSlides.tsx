@@ -144,7 +144,7 @@ export function ConversationalStepSlides({
           </button>
 
           {/* Kart Destesi (Trend İş Fikirleri Kart Mimarisi: Sol Görsel + Sağ İçerik) */}
-          <div className="relative flex-1 max-w-3xl">
+          <div className="relative flex-1 max-w-[920px]">
             {/* Arka Kart Gölgesi */}
             {!isLast && (
               <div
