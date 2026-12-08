@@ -634,20 +634,76 @@ function FieldControl({
         );
       }
 
+      const supportsStringNotSpecified =
+        !disabled &&
+        (new Set([
+          'valuation',
+          'pitchDeckUrl',
+          'demoUrl',
+          'website',
+          'websiteUrl',
+          'valuationApproach',
+          'equityPreference',
+          'royaltyFee',
+          'advertisingFee',
+          'returnPeriod',
+          'averageSetupDuration',
+          'salaryExpectation',
+          'salaryRange',
+          'monthlyRevenue',
+          'monthlyRent',
+          'profitMargin',
+          'growthRate',
+          'activeCustomers',
+          'users',
+          'mrr',
+          'gmv',
+          'exitStrategy',
+          'competitiveAdvantage',
+          'financialProjectionsSummary',
+        ]).has(field.key) ||
+          /\((varsa|opsiyonel)\)/i.test(field.label));
+      const isStringNotSpecified = supportsStringNotSpecified && displayValue === 'Belirtilmedi';
+
       return (
         <div>
-          <Input
-            id={id}
-            lang="tr"
-            spellCheck
-            value={displayValue}
-            onChange={(e) => onChange(e.target.value)}
-            onBlur={applyTitleCaseIfNeeded}
-            disabled={disabled}
-            placeholder={ui.placeholder ?? `${field.label} girin`}
-            maxLength={ui.maxLength}
-            className={formControlErrorClass(error)}
-          />
+          <div className="relative">
+            <Input
+              id={id}
+              lang="tr"
+              spellCheck
+              readOnly={isStringNotSpecified}
+              value={displayValue}
+              onClick={() => {
+                if (isStringNotSpecified && !disabled) onChange('');
+              }}
+              onChange={(e) => onChange(e.target.value)}
+              onBlur={applyTitleCaseIfNeeded}
+              disabled={disabled}
+              placeholder={ui.placeholder ?? `${field.label} girin`}
+              maxLength={ui.maxLength}
+              className={cn(
+                supportsStringNotSpecified && 'pr-28',
+                isStringNotSpecified &&
+                  'cursor-pointer bg-slate-50/80 text-slate-500 dark:bg-zinc-900/60 dark:text-zinc-400',
+                formControlErrorClass(error),
+              )}
+            />
+            {supportsStringNotSpecified && (
+              <button
+                type="button"
+                onClick={() => onChange(isStringNotSpecified ? '' : 'Belirtilmedi')}
+                className={cn(
+                  'absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition-colors cursor-pointer',
+                  isStringNotSpecified
+                    ? 'border-blue-300/90 bg-blue-500/10 text-blue-700 dark:border-blue-700/70 dark:bg-blue-500/20 dark:text-blue-300'
+                    : 'border-slate-200/90 bg-slate-50/90 text-slate-500 hover:border-slate-300 hover:text-slate-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400',
+                )}
+              >
+                {isStringNotSpecified ? '✓ Belirtilmedi' : 'Belirtilmedi'}
+              </button>
+            )}
+          </div>
           <FormFieldFooter
             helperText={ui.helperText}
             error={error}
