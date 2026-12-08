@@ -13,6 +13,7 @@ import { PartnershipProfilePreview } from '@/features/founders/components/Partne
 import { FranchiseProfilePreview } from '@/features/franchise/components/FranchiseProfilePreview';
 import { ServiceListingDetailView } from '@/features/listings/components/detail/ServiceListingDetailView';
 import { InvestmentSeekingProfilePreview } from '@/components/girisimco/listing/investment-seeking-profile-preview';
+import { StandardListingProfilePreview } from '@/components/girisimco/listing/StandardListingProfilePreview';
 import type { ListingDetail } from '@/features/listings';
 import { isEmptyDisplayValue } from '@/features/listings/utils/display-value';
 import { cn } from '@/lib/utils';
@@ -98,44 +99,17 @@ export function ListingMainContent({ listing }: ListingMainContentProps) {
   const showInvestorCard =
     Boolean(listing.investorCard)
     && listing.category.id === 'invest';
-  const showInvestment =
-    !showInvestorCard
-    && !showInvestmentSeekingCard
-    && INVESTMENT_CATEGORIES.has(listing.category.id)
-    && hasInvestmentFacts(listing);
-  const showCustomFacts =
-    !showCareerCard
-    && !showPartnershipCard
-    && !showFranchiseCard
-    && !showServiceCard
-    && !showInvestmentSeekingCard
-    && !showInvestorCard
-    && (listing.customFacts?.length ?? 0) > 0;
-  const showCapabilities = (listing.capabilityModules?.length ?? 0) > 0;
-  const showCompany =
-    !showCareerCard
-    && !showPartnershipCard
-    && !showFranchiseCard
-    && !showServiceCard
-    && !showInvestmentSeekingCard
-    && !showInvestorCard
-    && hasCompanyFacts(listing)
-    && listing.category.id !== 'find-investment';
+  const isUnifiedCard = true;
+  const showAbout = false;
+  const showInvestment = false;
+  const showCustomFacts = false;
+  const showCapabilities = false;
+  const showCompany = false;
+  const showAttachments = false;
+  const showTimeline = false;
   const companySectionTitle = isFranchiseBrandListing(listing)
     ? 'Marka bilgileri'
     : 'Şirket bilgileri';
-  const showAttachments = listing.attachments.length > 0;
-  const showTimeline = listing.timeline.length > 0;
-  const isUnifiedCard =
-    showCareerCard ||
-    showPartnershipCard ||
-    showFranchiseCard ||
-    showServiceCard ||
-    showInvestmentSeekingCard;
-  const showAbout =
-    !isUnifiedCard
-    && !showInvestorCard
-    && !isEmptyDisplayValue(listing.longDescription);
   const customFactsTitle = customFactsSectionTitle(listing);
 
   const coverUrl = listing.gallery[0]?.imageUrl ?? null;
@@ -195,8 +169,12 @@ export function ListingMainContent({ listing }: ListingMainContentProps) {
         />
       ) : null}
 
-      {showInvestorCard && listing.investorCard ? (
-        <InvestorProfilePreview data={listing.investorCard} showTitle={false} />
+      {!showCareerCard &&
+      !showPartnershipCard &&
+      !showFranchiseCard &&
+      !showServiceCard &&
+      !showInvestmentSeekingCard ? (
+        <StandardListingProfilePreview listing={listing} />
       ) : null}
 
       {showAbout ? (

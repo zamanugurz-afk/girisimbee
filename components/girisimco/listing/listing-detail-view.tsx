@@ -109,12 +109,7 @@ export function ListingDetailView({ listing }: ListingDetailViewProps) {
     listing.category.id === 'yatirim-ara' ||
     listing.category.id === 'yatirim-bul' ||
     listing.category.id === 'find-investment';
-  const isUnifiedCardListing =
-    isCareerListing ||
-    isPartnershipListing ||
-    isFranchiseListing ||
-    isServiceListing ||
-    isInvestmentSeekingListing;
+  const isUnifiedCardListing = true;
 
   const framePalette = resolveCategoryFramePalette(listing);
 

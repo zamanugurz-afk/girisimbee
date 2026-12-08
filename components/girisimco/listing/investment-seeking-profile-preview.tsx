@@ -22,6 +22,8 @@ import {
   Calendar,
   Eye,
   Lock,
+  Sliders,
+  ChevronRight,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DirectContactDialog } from '@/components/girisimco/listing/direct-contact-dialog';
@@ -356,250 +358,180 @@ export function InvestmentSeekingProfilePreview({
           ) : null}
         </aside>
 
-        {/* SAĞ SÜTUN - GENİŞ MAIN İÇERİK */}
-        <main className="space-y-5">
-          {/* ÜST BİLGİ ŞERİDİ */}
-          <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-muted-foreground px-1">
-            <div className="flex items-center gap-2">
-              <span className="font-mono font-medium">#{listing.listingNumber || listing.listingId?.slice(0, 8)}</span>
-              {listing.publishedAt ? (
-                <>
-                  <span>·</span>
-                  <span className="flex items-center gap-1">
-                    <Calendar className="h-3.5 w-3.5" />
-                    {new Date(listing.publishedAt).toLocaleDateString('tr-TR')}
-                  </span>
-                </>
-              ) : null}
+        {/* SAĞ SÜTUN - 01/02/03 YENİ NESİL PREMIUM GÖVDE */}
+        <main className="space-y-4">
+          {/* 1. ÜST ÖZET VE VİZYON KARTI */}
+          <div className="rounded-2xl border border-emerald-200/90 dark:border-emerald-950/60 bg-white dark:bg-card p-4 sm:p-5 shadow-xs flex items-center gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 shadow-2xs">
+              <Rocket className="h-6 w-6" />
             </div>
-            {listing.views != null ? (
-              <span className="flex items-center gap-1">
-                <Eye className="h-3.5 w-3.5" />
-                {listing.views} görüntülenme
+            <div className="min-w-0 flex-1 space-y-1">
+              <p className="text-xs sm:text-[13.5px] font-medium leading-relaxed text-slate-800 dark:text-slate-200 line-clamp-4">
+                {summaryText}
+              </p>
+            </div>
+          </div>
+
+          {/* 2. ORTA BÖLÜM: 01/02/03 YATIRIM TEZİ VE FON ALANLARI */}
+          <div className="rounded-2xl border border-emerald-200/90 dark:border-border bg-white dark:bg-card p-5 sm:p-6 shadow-xs space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-xs sm:text-[13px] font-extrabold uppercase tracking-wider text-slate-900 dark:text-foreground">
+                <Layers className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                <span>GİRİŞİM TEZİ VE YATIRIM KAPSAMI</span>
+              </div>
+              <span className="rounded-full px-3 py-0.5 text-[11px] font-bold border bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200/60 dark:border-emerald-800/40 text-emerald-700 dark:text-emerald-400">
+                3 BÖLÜM
               </span>
-            ) : null}
-          </div>
-
-          {/* BAŞLIK & VİZYON */}
-          <div className="rounded-3xl border border-slate-200/90 dark:border-border bg-white dark:bg-card p-6 sm:p-7 shadow-xs space-y-2">
-            <h1 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-foreground">
-              {listing.title}
-            </h1>
-            {listing.shortDescription ? (
-              <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-zinc-400">
-                {listing.shortDescription}
-              </p>
-            ) : null}
-          </div>
-
-          {/* 1. BÖLÜM: YÖNETİCİ ÖZETİ & GİRİŞİM TEZİ */}
-          <div className="rounded-3xl border border-slate-200/90 dark:border-border bg-white dark:bg-card p-6 sm:p-7 shadow-xs space-y-4">
-            <div className="flex items-center gap-2.5 pb-2 border-b border-slate-100 dark:border-border">
-              <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                <Sparkles className="h-4 w-4" />
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-foreground">
-                  Yönetici Özeti ve Girişim Tezi
-                </h3>
-                <p className="text-[11px] text-slate-500 dark:text-muted-foreground">
-                  Girişimin büyüme potansiyeli, faaliyet alanı ve pazar hedefi.
-                </p>
-              </div>
             </div>
 
-            <div className="text-sm sm:text-[15px] leading-relaxed text-slate-700 dark:text-zinc-300">
-              <ListingRichText content={summaryText} />
-            </div>
-
-            {/* Öne Çıkan Özellikler (Highlights) */}
-            {investment?.highlights && investment.highlights.length > 0 ? (
-              <div className="pt-3 border-t border-slate-100 dark:border-border">
-                <p className="text-xs font-bold text-slate-800 dark:text-zinc-200 mb-2">
-                  Girişimin Güçlü Yönleri
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {investment.highlights.map((hl, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-start gap-2 p-2.5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-100/80 dark:border-emerald-900/30 text-xs text-slate-800 dark:text-zinc-200"
-                    >
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span>{hl}</span>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <div className="lg:col-span-7 xl:col-span-8 space-y-3">
+                {/* 01 - Problem ve Çözüm */}
+                <div className="rounded-2xl border border-emerald-100/90 dark:border-border bg-white dark:bg-card/50 overflow-hidden shadow-2xs flex items-stretch">
+                  <div className="w-14 sm:w-16 bg-[#059669] text-white flex flex-col items-center justify-between py-4 px-2 shrink-0">
+                    <span className="text-xl sm:text-2xl font-extrabold tracking-tight">01</span>
+                    <Sparkles className="h-5 w-5 opacity-80" />
+                  </div>
+                  <div className="p-3.5 sm:p-4 flex-1 min-w-0 space-y-1.5">
+                    <div>
+                      <h4 className="font-bold text-slate-900 dark:text-foreground text-xs sm:text-[13.5px]">
+                        Problem ve Sunulan Çözüm
+                      </h4>
+                      <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                        {sector} · {stage}
+                      </p>
                     </div>
-                  ))}
+                    <ul className="space-y-1 text-[11.5px] sm:text-xs text-slate-600 dark:text-slate-300">
+                      <li className="flex items-start gap-1.5">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>{problem}</span>
+                      </li>
+                      <li className="flex items-start gap-1.5">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>{solution}</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                {/* 02 - İş Modeli ve Çekiş */}
+                <div className="rounded-2xl border border-emerald-100/90 dark:border-border bg-white dark:bg-card/50 overflow-hidden shadow-2xs flex items-stretch">
+                  <div className="w-14 sm:w-16 bg-[#047857] text-white flex flex-col items-center justify-between py-4 px-2 shrink-0">
+                    <span className="text-xl sm:text-2xl font-extrabold tracking-tight">02</span>
+                    <TrendingUp className="h-5 w-5 opacity-80" />
+                  </div>
+                  <div className="p-3.5 sm:p-4 flex-1 min-w-0 space-y-1.5">
+                    <div>
+                      <h4 className="font-bold text-slate-900 dark:text-foreground text-xs sm:text-[13.5px]">
+                        Yatırım Turu ve Büyüme Göstergeleri
+                      </h4>
+                      <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                        Hedef: {fundingAmount} · Sunulan Pay: {equityOffered}
+                      </p>
+                    </div>
+                    <ul className="space-y-1 text-[11.5px] sm:text-xs text-slate-600 dark:text-slate-300">
+                      <li className="flex items-start gap-1.5">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>
+                          {valuation ? `Değerleme: ${valuation} · ` : ''}
+                          Ürün durumu: {productStatus}.
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-1.5">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>
+                          {mrr
+                            ? `Aylık Gelir (MRR): ${mrr}`
+                            : differentiation || 'Ölçeklenebilir gelir modeli ve güçlü büyüme potansiyeli.'}
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                {/* 03 - Fon Kullanımı ve Ekip */}
+                <div className="rounded-2xl border border-emerald-100/90 dark:border-border bg-white dark:bg-card/50 overflow-hidden shadow-2xs flex items-stretch">
+                  <div className="w-14 sm:w-16 bg-[#065f46] text-white flex flex-col items-center justify-between py-4 px-2 shrink-0">
+                    <span className="text-xl sm:text-2xl font-extrabold tracking-tight">03</span>
+                    <PieChart className="h-5 w-5 opacity-80" />
+                  </div>
+                  <div className="p-3.5 sm:p-4 flex-1 min-w-0 space-y-1.5">
+                    <div>
+                      <h4 className="font-bold text-slate-900 dark:text-foreground text-xs sm:text-[13.5px]">
+                        Fon Kullanım Planı ve Kurucu Ekip
+                      </h4>
+                      <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                        {teamLabel}
+                      </p>
+                    </div>
+                    <ul className="space-y-1 text-[11.5px] sm:text-xs text-slate-600 dark:text-slate-300">
+                      <li className="flex items-start gap-1.5">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>
+                          {useOfFundsDetail || (useOfFunds ? `Fon dağılımı: ${useOfFunds}.` : 'Ürün geliştirme, teknoloji ve büyüme odaklı sermaye kullanımı.')}
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-1.5">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>Detaylı sunum (pitch deck) ve finansal projeksiyonlar talep üzerine paylaşılır.</span>
+                      </li>
+                    </ul>
+                  </div>
                 </div>
               </div>
-            ) : null}
+
+              {/* Sağ Liste: Fon Alanları ve Öne Çıkanlar */}
+              <div className="lg:col-span-5 xl:col-span-4 rounded-2xl border border-emerald-200/90 dark:border-emerald-900/40 bg-emerald-50/20 dark:bg-zinc-900/40 p-4 space-y-3">
+                <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-900 dark:text-foreground">
+                  <Sliders className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <span>FON ALANLARI VE GÜÇLÜ YÖNLER</span>
+                </div>
+                <div className="space-y-2">
+                  {Array.from(
+                    new Set([
+                      ...(useOfFunds ? useOfFunds.split(',').map((s) => s.trim()).filter(Boolean) : []),
+                      ...(investment?.highlights ?? []),
+                      ...(investment?.tractionMetrics?.map((m) => `${m.label}: ${m.value}`) ?? []),
+                      sector,
+                      stage,
+                    ]),
+                  )
+                    .slice(0, 6)
+                    .map((item) => (
+                      <div
+                        key={item}
+                        className="flex items-center justify-between gap-2 rounded-xl border border-emerald-100/90 dark:border-emerald-900/40 bg-white dark:bg-card px-3 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200"
+                      >
+                        <span className="flex items-center gap-2 min-w-0">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                          <span className="truncate">{item}</span>
+                        </span>
+                        <ChevronRight className="h-3.5 w-3.5 text-slate-300 shrink-0" />
+                      </div>
+                    ))}
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* 2. BÖLÜM: PROBLEM VE ÇÖZÜM İKİLİSİ */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* Problem Kartı */}
-            <div className="rounded-3xl border border-rose-200/90 dark:border-rose-900/40 bg-white dark:bg-card p-5 sm:p-6 shadow-xs space-y-2.5">
-              <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400">
-                <div className="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40">
-                  <AlertCircle className="h-4 w-4" />
+          {/* 3. ALT GÜVEN ŞERİDİ (4 KUTU) */}
+          <div className="rounded-2xl border border-emerald-200/90 dark:border-emerald-950/60 bg-white dark:bg-card p-3.5 sm:p-4 shadow-xs grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {[
+              { icon: Sparkles, title: 'Doğrulanmış Girişim', sub: 'İncelenmiş kurucu ve proje profili' },
+              { icon: ShieldCheck, title: 'Güvenli İletişim', sub: 'Onaylı mesajlaşma ve NDA uyumu' },
+              { icon: FileText, title: 'Pitch Deck Hazır', sub: 'Sunum ve finansal veri paylaşımı' },
+              { icon: TrendingUp, title: 'Ölçeklenebilir Model', sub: 'Yüksek büyüme ve pazar potansiyeli' },
+            ].map(({ icon: Icon, title, sub }) => (
+              <div key={title} className="flex items-center gap-2.5 min-w-0">
+                <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                  <Icon className="h-4 w-4" />
                 </div>
-                <h4 className="text-xs font-bold uppercase tracking-wider">Çözülen Problem</h4>
-              </div>
-              <p className="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-zinc-300">
-                {problem}
-              </p>
-            </div>
-
-            {/* Çözüm Kartı */}
-            <div className="rounded-3xl border border-emerald-200/90 dark:border-emerald-900/40 bg-white dark:bg-card p-5 sm:p-6 shadow-xs space-y-2.5">
-              <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
-                <div className="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40">
-                  <CheckCircle2 className="h-4 w-4" />
-                </div>
-                <h4 className="text-xs font-bold uppercase tracking-wider">Sunulan Çözüm</h4>
-              </div>
-              <p className="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-zinc-300">
-                {solution}
-              </p>
-            </div>
-          </div>
-
-          {/* 3. BÖLÜM: ÇEKİŞ (TRACTION) & METRİKLER */}
-          {(mrr || customerCount || growthRate || (investment?.tractionMetrics && investment.tractionMetrics.length > 0)) ? (
-            <div className="rounded-3xl border border-slate-200/90 dark:border-border bg-white dark:bg-card p-6 sm:p-7 shadow-xs space-y-4">
-              <div className="flex items-center gap-2.5 pb-2 border-b border-slate-100 dark:border-border">
-                <div className="p-2 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
-                  <TrendingUp className="h-4 w-4" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-foreground">
-                    Çekiş (Traction) & Büyüme Göstergeleri
-                  </h3>
-                  <p className="text-[11px] text-slate-500 dark:text-muted-foreground">
-                    Doğrulanmış pazar kanıtları, gelir ve müşteri metrikleri.
-                  </p>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-slate-900 dark:text-foreground truncate">{title}</p>
+                  <p className="text-[10.5px] text-slate-500 dark:text-muted-foreground leading-tight line-clamp-2">{sub}</p>
                 </div>
               </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {mrr ? (
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-muted/40 border border-slate-100 dark:border-border">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-muted-foreground">
-                      Aylık Gelir (MRR)
-                    </span>
-                    <p className="text-base sm:text-lg font-bold text-slate-900 dark:text-foreground mt-1">
-                      {mrr}
-                    </p>
-                  </div>
-                ) : null}
-
-                {customerCount ? (
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-muted/40 border border-slate-100 dark:border-border">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-muted-foreground">
-                      Aktif Müşteri / Kullanıcı
-                    </span>
-                    <p className="text-base sm:text-lg font-bold text-slate-900 dark:text-foreground mt-1">
-                      {customerCount}
-                    </p>
-                  </div>
-                ) : null}
-
-                {growthRate ? (
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-muted/40 border border-slate-100 dark:border-border">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-muted-foreground">
-                      Büyüme Oranı
-                    </span>
-                    <p className="text-base sm:text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-1">
-                      {growthRate.endsWith('%') ? growthRate : `%${growthRate.replace(/%/g, '')}`}
-                    </p>
-                  </div>
-                ) : null}
-
-                {investment?.tractionMetrics?.map((m, i) => (
-                  <div
-                    key={i}
-                    className="p-3.5 rounded-2xl bg-slate-50 dark:bg-muted/40 border border-slate-100 dark:border-border"
-                  >
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-muted-foreground truncate block">
-                      {m.label}
-                    </span>
-                    <p className="text-sm sm:text-base font-bold text-slate-900 dark:text-foreground mt-1">
-                      {m.value}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ) : null}
-
-          {/* 4. BÖLÜM: YATIRIMIN KULLANIM ALANLARI */}
-          {useOfFunds ? (
-            <div className="rounded-3xl border border-slate-200/90 dark:border-border bg-white dark:bg-card p-6 sm:p-7 shadow-xs space-y-4">
-              <div className="flex items-center gap-2.5 pb-2 border-b border-slate-100 dark:border-border">
-                <div className="p-2 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
-                  <PieChart className="h-4 w-4" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-foreground">
-                    Fonun Kullanım Dağılımı
-                  </h3>
-                  <p className="text-[11px] text-slate-500 dark:text-muted-foreground">
-                    Alınacak yatırım sermayesinin tahsis edileceği ana alanlar.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                {useOfFunds.split(',').map((item, idx) => (
-                  <span
-                    key={idx}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800"
-                  >
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                    {item.trim()}
-                  </span>
-                ))}
-              </div>
-
-              {useOfFundsDetail ? (
-                <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-zinc-400 pt-1">
-                  {useOfFundsDetail}
-                </p>
-              ) : null}
-            </div>
-          ) : null}
-
-          {/* 5. BÖLÜM: RAKİPLERDEN FARK VE SUNUM */}
-          {differentiation ? (
-            <div className="rounded-3xl border border-slate-200/90 dark:border-border bg-white dark:bg-card p-6 sm:p-7 shadow-xs space-y-3">
-              <div className="flex items-center gap-2 text-slate-900 dark:text-foreground">
-                <Target className="h-4 w-4 text-emerald-600" />
-                <h3 className="text-sm font-bold">Rakiplerden Farklılaşma ve Rekabet Avantajı</h3>
-              </div>
-              <p className="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-zinc-300">
-                {differentiation}
-              </p>
-            </div>
-          ) : null}
-
-          {/* 6. BÖLÜM: GİRİŞİM DOSYALARI & BAĞLANTILAR */}
-          <div className="rounded-3xl border border-slate-200/90 dark:border-border bg-white dark:bg-card p-6 sm:p-7 shadow-xs space-y-3">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-foreground flex items-center gap-2">
-              <FileText className="h-4 w-4 text-emerald-600" />
-              Girişim Sunumu (Pitch Deck) & Bilgi Talebi
-            </h3>
-            <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-              Detaylı finansal projeksiyonlar, sunum dosyası ve canlı demo oturumu için girişim ekibiyle doğrudan iletişime geçebilirsiniz.
-            </p>
-            <div className="pt-2">
-              <Button
-                type="button"
-                onClick={handleContactClick}
-                variant="outline"
-                className="text-xs font-bold rounded-xl border-emerald-300 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-300"
-              >
-                <Rocket className="h-3.5 w-3.5 mr-1.5" />
-                Sunum ve Görüşme Talebi İlet
-              </Button>
-            </div>
+            ))}
           </div>
         </main>
       </div>
