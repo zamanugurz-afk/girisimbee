@@ -2925,10 +2925,10 @@ export function CategoryListingForm({
                   <User className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="font-display text-sm font-bold text-slate-900 dark:text-white">
+                  <h2 className="font-sans text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
                     {currentStep.title}
                   </h2>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-[11px] text-slate-500 mt-0.5 leading-normal">
                     {stepIndex === 0 ? 'İlanınızın temelini oluşturalım.' : currentStep.description}
                   </p>
                 </div>

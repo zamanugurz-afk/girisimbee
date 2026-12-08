@@ -214,22 +214,22 @@ export function CorporateCompanyProfileForm({
   }
 
   return (
-    <div className="flex w-full flex-1 flex-col items-center justify-center py-2">
+    <div className="gc-listing-form flex w-full flex-1 flex-col items-center justify-center py-2">
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="w-full max-w-[740px] rounded-2xl border border-slate-200/85 bg-white px-6 py-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 sm:px-8 sm:py-7"
+        className="w-full max-w-[740px] rounded-2xl border border-slate-200/85 bg-white px-6 py-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 sm:px-7 sm:py-6"
       >
         {/* Başlık */}
-        <div className="mb-6 flex items-center gap-3.5 border-b border-slate-100 pb-4 dark:border-zinc-800">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-            <Building2 className="h-5 w-5" />
+        <div className="mb-5 flex items-center gap-3.5 border-b border-slate-100 pb-4 dark:border-zinc-800">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <Building2 className="h-4.5 w-4.5" />
           </div>
           <div className="min-w-0">
-            <h2 className="font-display text-[15px] font-bold text-slate-900 dark:text-white">
+            <h2 className="font-sans text-[13px] font-bold leading-snug text-slate-900 dark:text-white">
               Kurumsal Kimlik Tanımla
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
+            <p className="mt-0.5 text-[11px] leading-normal text-slate-500 dark:text-zinc-400">
               {categoryLabel} ilanı vermek için yalnızca temel şirket bilgilerinizi bir kez girmeniz yeterlidir.
             </p>
           </div>
@@ -374,7 +374,7 @@ export function CorporateCompanyProfileForm({
                 checked={values.consent}
                 onChange={(e) => set('consent', e.target.checked)}
               />
-              <span className="text-[11.5px] leading-snug text-slate-600 dark:text-zinc-300">
+              <span className="text-[11px] font-normal leading-snug text-slate-600 dark:text-zinc-300">
                 Bu şirket adına ilan vermeye yetkili olduğumu ve bilgilerin doğruluğunu beyan ederim.
               </span>
             </label>
@@ -395,7 +395,7 @@ export function CorporateCompanyProfileForm({
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-5 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-emerald-700 disabled:opacity-60"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-5 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-emerald-700 disabled:opacity-60"
           >
             {submitting ? (
               <>
