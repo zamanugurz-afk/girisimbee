@@ -400,7 +400,14 @@ function CreateListingContent() {
           district: typeof values.customFields?.district === 'string' && values.customFields.district.trim()
             ? values.customFields.district.trim()
             : null,
-          customFields: values.customFields,
+          customFields: {
+            ...values.customFields,
+            contactPhone: values.contactPhone || values.customFields?.contactPhone || '',
+            contactEmail:
+              (typeof values.customFields?.contactEmail === 'string' && values.customFields.contactEmail.trim())
+                ? values.customFields.contactEmail.trim()
+                : user?.email || '',
+          },
         });
       } catch (e) {
         console.warn('Auto-sync hizmet kartvizit error:', e);

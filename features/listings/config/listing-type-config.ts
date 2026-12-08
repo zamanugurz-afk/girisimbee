@@ -1556,18 +1556,6 @@ export const HIZMET_FIELD_SCHEMA: ListingFieldSchema = {
       options: [...HIZMET_PRICING_OPTIONS],
     },
     {
-      key: 'contactPhone',
-      label: 'Kartvizit İletişim Telefonu',
-      type: 'string',
-      required: true,
-    },
-    {
-      key: 'contactEmail',
-      label: 'Kurumsal / Usta E-Posta (Opsiyonel)',
-      type: 'string',
-      required: false,
-    },
-    {
       key: 'websiteUrl',
       label: 'Web Sitesi veya Sosyal Medya (Opsiyonel)',
       type: 'string',

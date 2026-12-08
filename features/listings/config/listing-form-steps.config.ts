@@ -485,7 +485,6 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
         'minSquareMeters',
         'storeLocationType',
         'availableCities',
-        'contactPhone',
         'contactName',
       ],
       meta: ['images'],
@@ -611,12 +610,10 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     },
     {
       id: 'details',
-      title: 'Kartvizit İletişim, Detaylar ve Referanslar',
-      description: 'Kartvizitte görünecek iletişim, adres, komşu jesti, detaylı tanıtım ve referans fotoğrafları',
+      title: 'Kartvizit Detayları, Adres ve Referanslar',
+      description: 'Kartvizitte görünecek web sitesi, adres, komşu jesti, detaylı tanıtım ve referans fotoğrafları (telefon ve e-posta son adımdan otomatik alınır)',
       coreFields: ['longDescription'],
       customFieldKeys: [
-        'contactPhone',
-        'contactEmail',
         'websiteUrl',
         'whatsappAvailable',
         'businessAddress',
@@ -679,9 +676,9 @@ export function getListingFormSteps(
         {
           id: 'details',
           title: 'Kendinizi Tanıtın',
-          description: 'Kısa profil, lokasyon, deneyimler, iletişim ve detaylı açıklama',
+          description: 'Kısa profil, lokasyon, deneyimler ve detaylı açıklama',
           coreFields: ['longDescription', 'city'],
-          customFieldKeys: ['contactPhone', 'contactName'],
+          customFieldKeys: ['contactName'],
           meta: ['images'],
         },
       );
@@ -705,9 +702,9 @@ export function getListingFormSteps(
       {
         id: 'details',
         title: 'Koşullar ve Detay',
-        description: 'Detaylı açıklama, vizyon, ekip, konum, iletişim ve ortaklık modeli',
+        description: 'Detaylı açıklama, vizyon, ekip, konum ve ortaklık modeli',
         coreFields: ['longDescription', 'city'],
-        customFieldKeys: ['contactPhone', 'contactName'],
+        customFieldKeys: ['contactName'],
         meta: ['images'],
       },
     );
@@ -753,7 +750,7 @@ export function getListingFormSteps(
           title: 'Hedef Lokasyon ve Profil',
           description: 'Hedef il, ilçe ve kendinizi tanıtan detaylı açıklama',
           coreFields: ['longDescription', 'city'],
-          customFieldKeys: ['contactPhone', 'contactName'],
+          customFieldKeys: ['contactName'],
         },
       );
     }
@@ -790,9 +787,9 @@ export function getListingFormSteps(
       {
         id: 'details',
         title: 'Lokasyon ve Tanıtım',
-        description: 'İl, ilçe, iletişim bilgileri ve işletmenizi tanıtan detaylı açıklama',
+        description: 'İl, ilçe ve işletmenizi tanıtan detaylı açıklama',
         coreFields: ['longDescription', 'city'],
-        customFieldKeys: ['contactPhone', 'contactName'],
+        customFieldKeys: ['contactName'],
         meta: ['images'],
       },
     );

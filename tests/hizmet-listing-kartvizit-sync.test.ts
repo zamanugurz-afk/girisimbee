@@ -16,8 +16,6 @@ describe('Ustalar ve Hizmetler → Benim Referansım Kartvizit Otomatik Senkroni
       'serviceCategory',
       'craftsmanTitle',
       'ownerFullName',
-      'contactPhone',
-      'contactEmail',
       'websiteUrl',
       'businessAddress',
       'whatsappAvailable',
@@ -26,6 +24,10 @@ describe('Ustalar ve Hizmetler → Benim Referansım Kartvizit Otomatik Senkroni
     for (const key of requiredKartvizitKeys) {
       expect(schemaKeys.has(key)).toBe(true);
     }
+
+    // Mükerrer iletişim alanları (telefon/e-posta) erken adımlarda olmamalı; son adımdan alınır
+    expect(schemaKeys.has('contactPhone')).toBe(false);
+    expect(schemaKeys.has('contactEmail')).toBe(false);
 
     const steps = getListingFormSteps(CATEGORY_IDS.hizmetler);
     const allStepCustomKeys = new Set(steps.flatMap((s) => s.customFieldKeys ?? []));
