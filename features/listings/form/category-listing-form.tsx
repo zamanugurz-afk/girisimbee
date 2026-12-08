@@ -2838,9 +2838,9 @@ export function CategoryListingForm({
   return (
     <>
       <div className="gc-listing-form grid grid-cols-1 gap-6 lg:grid-cols-12 items-start w-full">
-        {/* LEFT COLUMN: Stepper Navigation (3 cols on desktop - sticky, matched 700px min-height) */}
+        {/* LEFT COLUMN: Stepper Navigation (3 cols on desktop - sticky, matched 640px min-height) */}
         <div className="hidden lg:flex lg:col-span-3 lg:sticky lg:top-[calc(var(--gc-header-height,3.75rem)+1rem)]">
-          <div className={cn('w-full min-h-[700px] rounded-2xl border bg-white p-6 lg:p-7 dark:bg-zinc-900 flex flex-col justify-between shadow-xs transition-all duration-200', theme.cardBorder, theme.cardGlow)}>
+          <div className={cn('w-full min-h-[640px] rounded-2xl border bg-white p-6 dark:bg-zinc-900 flex flex-col justify-between shadow-xs transition-all duration-200', theme.cardBorder, theme.cardGlow)}>
             <div className="flex flex-col">
               <div className="flex items-center justify-between gap-2 mb-4 px-1 shrink-0">
                 <div className="flex items-center gap-2 min-w-0">
@@ -2935,7 +2935,7 @@ export function CategoryListingForm({
 
         {/* MAIN COLUMN: Active Step Form (9 cols on desktop - ferah ortalanmış tam görünüm) */}
         <div className="col-span-1 lg:col-span-9 flex flex-col">
-          <div className={cn('w-full min-h-[700px] rounded-2xl border bg-white p-6 sm:p-8 lg:p-9 dark:bg-zinc-900 transition-all duration-200 shadow-xs flex flex-col justify-between', theme.cardBorder, theme.cardGlow)}>
+          <div className={cn('w-full min-h-[640px] rounded-2xl border bg-white p-6 sm:p-7 lg:p-8 dark:bg-zinc-900 transition-all duration-200 shadow-xs flex flex-col justify-between', theme.cardBorder, theme.cardGlow)}>
             {/* Top Step Header */}
             <div className="border-b border-border/60 pb-3 mb-3 lg:hidden shrink-0">
               <FormStepIndicator steps={steps} currentIndex={stepIndex} />
@@ -3590,62 +3590,48 @@ export function CategoryListingForm({
               ) : null}
 
               {isSeekingIdentityStep ? (
-                <div className="relative">
-                  {/* Orta İnce Dikey Ayrım Çizgisi */}
-                  <div
-                    aria-hidden="true"
-                    className={cn(
-                      'hidden md:block absolute left-1/2 top-0 bottom-0 -ml-px w-px pointer-events-none',
-                      theme.dividerColor,
-                    )}
-                  />
+                <div className="space-y-4">
+                  {/* BÖLÜM 1: Girişim Kimliği ve Konum */}
+                  <div className="rounded-2xl border border-slate-200/75 dark:border-zinc-800/80 bg-slate-50/55 dark:bg-zinc-900/40 p-4 sm:p-5 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                        Girişim Kimliği ve Konum
+                      </p>
+                      <label
+                        htmlFor="seeking-distinct-product-name"
+                        className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-slate-600 dark:text-zinc-300 cursor-pointer select-none"
+                      >
+                        <Checkbox
+                          id="seeking-distinct-product-name"
+                          checked={showDistinctProductName}
+                          onCheckedChange={(checked) => {
+                            const next = checked === true;
+                            setShowDistinctProductName(next);
+                            if (!next) setCustomField('productName', '');
+                          }}
+                          disabled={disabled || isBusy}
+                        />
+                        <span>Ürün veya marka adı girişim adından farklı</span>
+                      </label>
+                    </div>
 
-                  {/* Sütun Üst Başlıkları (Birebir Eşit Hizada) */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 pb-2 mb-3">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
-                      Girişim Kimliği ve Konum
-                    </p>
-                    <p className="hidden md:block text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
-                      İş Modeli ve Ürün Değer Önerisi
-                    </p>
-                  </div>
-
-                  {/* SATIR 1: Başlık ↔ İş Modeli ve Hedef Müşteri */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 items-start mb-4">
-                    <div className="space-y-2.5 w-full min-w-0">
-                      <CoreListingFields
-                        values={core}
-                        onChange={handleCoreChange}
-                        include={['title']}
-                        labels={coreFieldLabels}
-                        fieldUi={coreFieldUi}
-                        errors={{
-                          title: resolveFieldError(fieldErrors, 'title'),
-                        }}
-                        disabled={disabled || isBusy}
-                        themeColor={categoryThemeColor}
-                      />
-
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2">
-                          <Checkbox
-                            id="seeking-distinct-product-name"
-                            checked={showDistinctProductName}
-                            onCheckedChange={(checked) => {
-                              const next = checked === true;
-                              setShowDistinctProductName(next);
-                              if (!next) setCustomField('productName', '');
-                            }}
-                            disabled={disabled || isBusy}
-                          />
-                          <Label
-                            htmlFor="seeking-distinct-product-name"
-                            className="text-xs font-normal leading-4 cursor-pointer"
-                          >
-                            Ürün veya marka adı girişim adından farklı
-                          </Label>
-                        </div>
-                        {showDistinctProductName && fieldByKey.get('productName') ? (
+                    <div className={cn('grid grid-cols-1 gap-3.5 items-start', showDistinctProductName && 'md:grid-cols-2')}>
+                      <div className="min-w-0">
+                        <CoreListingFields
+                          values={core}
+                          onChange={handleCoreChange}
+                          include={['title']}
+                          labels={coreFieldLabels}
+                          fieldUi={coreFieldUi}
+                          errors={{
+                            title: resolveFieldError(fieldErrors, 'title'),
+                          }}
+                          disabled={disabled || isBusy}
+                          themeColor={categoryThemeColor}
+                        />
+                      </div>
+                      {showDistinctProductName && fieldByKey.get('productName') ? (
+                        <div className="min-w-0">
                           <DynamicField
                             field={fieldByKey.get('productName')!}
                             value={mergedCustomFields.productName}
@@ -3654,12 +3640,69 @@ export function CategoryListingForm({
                             disabled={disabled || isBusy}
                             context={dynamicFieldContext}
                           />
-                        ) : null}
-                      </div>
+                        </div>
+                      ) : null}
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start w-full min-w-0">
-                      {(['businessModel', 'targetCustomer'] as const).map((key) => {
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-start">
+                      {fieldByKey.get('sector') ? (
+                        <div className="md:col-span-4 min-w-0">
+                          <DynamicField
+                            field={fieldByKey.get('sector')!}
+                            value={mergedCustomFields.sector}
+                            onChange={(val) => handleCustomFieldChange('sector', val)}
+                            error={resolveFieldError(fieldErrors, 'sector')}
+                            disabled={disabled || isBusy}
+                            context={dynamicFieldContext}
+                          />
+                        </div>
+                      ) : null}
+                      {fieldByKey.get('foundedYear') ? (
+                        <div className="md:col-span-2 min-w-0">
+                          <DynamicField
+                            field={fieldByKey.get('foundedYear')!}
+                            value={mergedCustomFields.foundedYear}
+                            onChange={(val) => handleCustomFieldChange('foundedYear', val)}
+                            error={resolveFieldError(fieldErrors, 'foundedYear')}
+                            disabled={disabled || isBusy}
+                            context={dynamicFieldContext}
+                          />
+                        </div>
+                      ) : null}
+                      <div className="md:col-span-6 min-w-0">
+                        <CoreListingFields
+                          values={core}
+                          onChange={(next) => {
+                            const cityChanged = next.city !== core.city;
+                            handleCoreChange(next);
+                            if (cityChanged) {
+                              setCustomField('district', '');
+                              setCustomField('districtOther', '');
+                            }
+                          }}
+                          include={['city']}
+                          extendedCities={usesExtendedCities}
+                          cityRequired
+                          labels={coreFieldLabels}
+                          fieldUi={coreFieldUi}
+                          errors={{
+                            city: resolveFieldError(fieldErrors, 'city'),
+                          }}
+                          disabled={disabled || isBusy}
+                          themeColor={categoryThemeColor}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* BÖLÜM 2: Ürün, İş Modeli ve Değer Önerisi */}
+                  <div className="rounded-2xl border border-slate-200/75 dark:border-zinc-800/80 bg-slate-50/55 dark:bg-zinc-900/40 p-4 sm:p-5 space-y-4">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                      Ürün, İş Modeli ve Değer Önerisi
+                    </p>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 items-start">
+                      {(['productStatus', 'businessModel', 'targetCustomer'] as const).map((key) => {
                         const field = fieldByKey.get(key);
                         if (!field) return null;
                         return (
@@ -3676,117 +3719,24 @@ export function CategoryListingForm({
                         );
                       })}
                     </div>
-                  </div>
 
-                  {/* SATIR 2: Ana Sektör & Kuruluş Yılı ↔ Çözülen Problem */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 items-start mb-4">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start w-full min-w-0">
-                      {fieldByKey.get('sector') ? (
-                        <div className="min-w-0">
-                          <DynamicField
-                            field={fieldByKey.get('sector')!}
-                            value={mergedCustomFields.sector}
-                            onChange={(val) => handleCustomFieldChange('sector', val)}
-                            error={resolveFieldError(fieldErrors, 'sector')}
-                            disabled={disabled || isBusy}
-                            context={dynamicFieldContext}
-                          />
-                        </div>
-                      ) : null}
-                      {fieldByKey.get('foundedYear') ? (
-                        <div className="min-w-0">
-                          <DynamicField
-                            field={fieldByKey.get('foundedYear')!}
-                            value={mergedCustomFields.foundedYear}
-                            onChange={(val) => handleCustomFieldChange('foundedYear', val)}
-                            error={resolveFieldError(fieldErrors, 'foundedYear')}
-                            disabled={disabled || isBusy}
-                            context={dynamicFieldContext}
-                          />
-                        </div>
-                      ) : null}
-                    </div>
-
-                    <div className="w-full min-w-0">
-                      {fieldByKey.get('problem') ? (
-                        <DynamicField
-                          field={fieldByKey.get('problem')!}
-                          value={mergedCustomFields.problem}
-                          onChange={(val) => handleCustomFieldChange('problem', val)}
-                          error={resolveFieldError(fieldErrors, 'problem')}
-                          disabled={disabled || isBusy}
-                          context={dynamicFieldContext}
-                        />
-                      ) : null}
-                    </div>
-                  </div>
-
-                  {/* SATIR 3: Ürün Durumu ↔ Çözüm */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 items-start mb-4">
-                    <div className="w-full min-w-0">
-                      {fieldByKey.get('productStatus') ? (
-                        <DynamicField
-                          field={fieldByKey.get('productStatus')!}
-                          value={mergedCustomFields.productStatus}
-                          onChange={(val) => handleCustomFieldChange('productStatus', val)}
-                          error={resolveFieldError(fieldErrors, 'productStatus')}
-                          disabled={disabled || isBusy}
-                          context={dynamicFieldContext}
-                        />
-                      ) : null}
-                    </div>
-
-                    <div className="w-full min-w-0">
-                      {fieldByKey.get('solution') ? (
-                        <DynamicField
-                          field={fieldByKey.get('solution')!}
-                          value={mergedCustomFields.solution}
-                          onChange={(val) => handleCustomFieldChange('solution', val)}
-                          error={resolveFieldError(fieldErrors, 'solution')}
-                          disabled={disabled || isBusy}
-                          context={dynamicFieldContext}
-                        />
-                      ) : null}
-                    </div>
-                  </div>
-
-                  {/* SATIR 4: İl & İlçe ↔ Rakiplerden Farkınız */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 items-start">
-                    <div className="w-full min-w-0">
-                      <CoreListingFields
-                        values={core}
-                        onChange={(next) => {
-                          const cityChanged = next.city !== core.city;
-                          handleCoreChange(next);
-                          if (cityChanged) {
-                            setCustomField('district', '');
-                            setCustomField('districtOther', '');
-                          }
-                        }}
-                        include={['city']}
-                        extendedCities={usesExtendedCities}
-                        cityRequired
-                        labels={coreFieldLabels}
-                        fieldUi={coreFieldUi}
-                        errors={{
-                          city: resolveFieldError(fieldErrors, 'city'),
-                        }}
-                        disabled={disabled || isBusy}
-                        themeColor={categoryThemeColor}
-                      />
-                    </div>
-
-                    <div className="w-full min-w-0">
-                      {fieldByKey.get('differentiation') ? (
-                        <DynamicField
-                          field={fieldByKey.get('differentiation')!}
-                          value={mergedCustomFields.differentiation}
-                          onChange={(val) => handleCustomFieldChange('differentiation', val)}
-                          error={resolveFieldError(fieldErrors, 'differentiation')}
-                          disabled={disabled || isBusy}
-                          context={dynamicFieldContext}
-                        />
-                      ) : null}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 items-start">
+                      {(['problem', 'solution', 'differentiation'] as const).map((key) => {
+                        const field = fieldByKey.get(key);
+                        if (!field) return null;
+                        return (
+                          <div key={key} className="min-w-0">
+                            <DynamicField
+                              field={field}
+                              value={mergedCustomFields[key]}
+                              onChange={(val) => handleCustomFieldChange(key, val)}
+                              error={resolveFieldError(fieldErrors, key)}
+                              disabled={disabled || isBusy}
+                              context={dynamicFieldContext}
+                            />
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
@@ -4319,13 +4269,15 @@ export function CategoryListingForm({
                   const orderedKeys = restCustomKeys.filter((key) => fieldByKey.has(key));
                   if (orderedKeys.length === 0) return null;
 
-                  const isWideChoiceField = (key: string): boolean => {
+                  const isFullRowField = (key: string): boolean => {
                     const f = fieldByKey.get(key);
                     if (!f) return false;
                     return (
-                      f.type === 'multi-enum' ||
                       f.type === 'textarea' ||
-                      f.type === 'boolean' ||
+                      key === 'servicesList' ||
+                      key === 'serviceDistricts' ||
+                      key === 'capabilities' ||
+                      key === 'availableCities' ||
                       key === 'businessAddress' ||
                       key === 'neighborOffer' ||
                       key === 'useOfFundsDetail' ||
@@ -4335,104 +4287,63 @@ export function CategoryListingForm({
                     );
                   };
 
-                  const compactKeys = orderedKeys.filter((k) => !isWideChoiceField(k));
-                  const choiceKeys = orderedKeys.filter((k) => isWideChoiceField(k));
-
-                  // Sol ve sağ sütunu dengeli böl (orta dikey ayrım çizgili nizami 2 sütun)
-                  let leftKeys: string[] = [];
-                  let rightKeys: string[] = [];
-
-                  if (compactKeys.length > 0 && choiceKeys.length > 0) {
-                    leftKeys = compactKeys;
-                    rightKeys = choiceKeys;
-                  } else {
-                    const mid = Math.ceil(orderedKeys.length / 2);
-                    leftKeys = orderedKeys.slice(0, mid);
-                    rightKeys = orderedKeys.slice(mid);
-                  }
-
-                  const renderCustomKey = (key: string) => {
-                    const field = fieldByKey.get(key);
-                    if (!field) return null;
-                    return (
-                      <div key={key} className="space-y-1 w-full min-w-0">
-                        <DynamicField
-                          field={field}
-                          value={
-                            categoryId === CATEGORY_IDS.yatirimBul
-                              ? displaySeekingMetricValue(key, mergedCustomFields)
-                              : mergedCustomFields[key]
-                          }
-                          onChange={(val) => {
-                            handleCustomFieldChange(key, val);
-                            if (cvFilledKeys.has(key)) {
-                              setCvFilledKeys((prev) => {
-                                const next = new Set(prev);
-                                next.delete(key);
-                                return next;
-                              });
-                            }
-                          }}
-                          isCvFilled={cvFilledKeys.has(key)}
-                          error={resolveFieldError(fieldErrors, key)}
-                          disabled={disabled || isBusy}
-                          context={dynamicFieldContext}
-                        />
-                        {(key === 'desiredRoleOther' || key === 'roleOther') && String(mergedCustomFields[key] ?? '').trim() ? (
-                          <CareerManualAssist
-                            kind="role"
-                            text={String(mergedCustomFields[key] ?? '')}
-                            catalog={getPositionsForSector(
-                              String(mergedCustomFields.primarySector ?? ''),
-                            )}
-                            sector={String(mergedCustomFields.primarySector ?? '')}
-                            experienceLevel={String(mergedCustomFields.experienceLevel ?? '')}
-                            disabled={disabled || isBusy}
-                            onAcceptCatalog={(items) => {
-                              const first = items[0];
-                              if (!first) return;
-                              const targetKey = key === 'desiredRoleOther' ? 'desiredRole' : 'role';
-                              setCustomField(targetKey, first);
-                              setCustomField(key, '');
-                            }}
-                          />
-                        ) : null}
-                      </div>
-                    );
-                  };
-
-                  if (rightKeys.length === 0) {
-                    return <div className="space-y-4">{leftKeys.map(renderCustomKey)}</div>;
-                  }
-
-                  const rowCount = Math.max(leftKeys.length, rightKeys.length);
-
                   return (
-                    <div className="relative">
-                      <div
-                        aria-hidden="true"
-                        className={cn(
-                          'hidden md:block absolute left-1/2 top-0 bottom-0 -ml-px w-px pointer-events-none',
-                          theme.dividerColor,
-                        )}
-                      />
-                      {Array.from({ length: rowCount }).map((_, rowIdx) => {
-                        const lKey = leftKeys[rowIdx];
-                        const rKey = rightKeys[rowIdx];
-                        const isLastRow = rowIdx === rowCount - 1;
-                        return (
-                          <div
-                            key={`${lKey ?? 'empty-l'}-${rKey ?? 'empty-r'}`}
-                            className={cn(
-                              'grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 items-start',
-                              !isLastRow && 'mb-4',
-                            )}
-                          >
-                            <div className="w-full min-w-0">{lKey ? renderCustomKey(lKey) : null}</div>
-                            <div className="w-full min-w-0">{rKey ? renderCustomKey(rKey) : null}</div>
-                          </div>
-                        );
-                      })}
+                    <div className="rounded-2xl border border-slate-200/75 dark:border-zinc-800/80 bg-slate-50/55 dark:bg-zinc-900/40 p-4 sm:p-5">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4 items-start">
+                        {orderedKeys.map((key) => {
+                          const field = fieldByKey.get(key);
+                          if (!field) return null;
+                          const spanFull = isFullRowField(key);
+                          return (
+                            <div
+                              key={key}
+                              className={cn('space-y-1 w-full min-w-0', spanFull && 'md:col-span-2')}
+                            >
+                              <DynamicField
+                                field={field}
+                                value={
+                                  categoryId === CATEGORY_IDS.yatirimBul
+                                    ? displaySeekingMetricValue(key, mergedCustomFields)
+                                    : mergedCustomFields[key]
+                                }
+                                onChange={(val) => {
+                                  handleCustomFieldChange(key, val);
+                                  if (cvFilledKeys.has(key)) {
+                                    setCvFilledKeys((prev) => {
+                                      const next = new Set(prev);
+                                      next.delete(key);
+                                      return next;
+                                    });
+                                  }
+                                }}
+                                isCvFilled={cvFilledKeys.has(key)}
+                                error={resolveFieldError(fieldErrors, key)}
+                                disabled={disabled || isBusy}
+                                context={dynamicFieldContext}
+                              />
+                              {(key === 'desiredRoleOther' || key === 'roleOther') && String(mergedCustomFields[key] ?? '').trim() ? (
+                                <CareerManualAssist
+                                  kind="role"
+                                  text={String(mergedCustomFields[key] ?? '')}
+                                  catalog={getPositionsForSector(
+                                    String(mergedCustomFields.primarySector ?? ''),
+                                  )}
+                                  sector={String(mergedCustomFields.primarySector ?? '')}
+                                  experienceLevel={String(mergedCustomFields.experienceLevel ?? '')}
+                                  disabled={disabled || isBusy}
+                                  onAcceptCatalog={(items) => {
+                                    const first = items[0];
+                                    if (!first) return;
+                                    const targetKey = key === 'desiredRoleOther' ? 'desiredRole' : 'role';
+                                    setCustomField(targetKey, first);
+                                    setCustomField(key, '');
+                                  }}
+                                />
+                              ) : null}
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
                   );
                 })()
