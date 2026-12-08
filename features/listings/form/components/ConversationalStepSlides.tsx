@@ -88,7 +88,7 @@ export function ConversationalStepSlides({
   if (!currentSlide) return null;
 
   return (
-    <div className="flex flex-col justify-between min-h-[460px] py-2 gap-5">
+    <div className="flex flex-col justify-between min-h-[515px] py-1 gap-5">
       {/* Ana 2 Parçalı Yatay Sahne: Sol Dikey Soru Listesi + Sağ Görsel Slayt Kartı */}
       <div className="flex-1 flex flex-col lg:flex-row items-stretch gap-5 lg:gap-6">
         {/* SOL DİKEY SORU LİSTESİ (Resmin Solunda Yukarıdan Aşağı) */}
@@ -145,7 +145,7 @@ export function ConversationalStepSlides({
         </div>
 
         {/* SAĞ ODAK SAHNESİ: Sol Ok + Görsel Slayt Kartı + Sağ Ok */}
-        <div className="flex-1 min-w-0 flex flex-col justify-center gap-4">
+        <div className="flex-1 min-w-0 flex flex-col justify-between gap-5">
           <div className="w-full flex items-center justify-center gap-3 sm:gap-4 flex-1">
             {/* Sol Yuvarlak Geri Ok Butonu */}
             <button
@@ -181,7 +181,7 @@ export function ConversationalStepSlides({
                   exit={{ opacity: 0, x: direction * -48, scale: 0.985 }}
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                   className={cn(
-                    'relative rounded-[24px] border bg-white dark:bg-zinc-900 p-4 sm:p-5 shadow-[0_10px_34px_rgba(15,23,42,0.06)] dark:shadow-[0_10px_34px_rgba(0,0,0,0.35)] flex flex-col sm:flex-row items-stretch gap-5 transition-colors min-h-[360px]',
+                    'relative rounded-[24px] border bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-[0_10px_34px_rgba(15,23,42,0.06)] dark:shadow-[0_10px_34px_rgba(0,0,0,0.35)] flex flex-col sm:flex-row items-stretch gap-6 transition-colors min-h-[430px]',
                     currentSlide.isComplete
                       ? 'border-amber-300/90 dark:border-amber-500/50 shadow-[0_10px_34px_rgba(245,158,11,0.10)]'
                       : 'border-slate-200/90 dark:border-zinc-800',
@@ -189,7 +189,7 @@ export function ConversationalStepSlides({
                 >
                   {/* SOL GÖRSEL ŞERİDİ (Trend İş Fikirleri Birebir Oranı) */}
                   {currentSlide.imageUrl && (
-                    <div className="relative w-full h-40 sm:h-auto sm:w-[35%] shrink-0 rounded-2xl overflow-hidden bg-slate-100 dark:bg-zinc-800">
+                    <div className="relative w-full h-44 sm:h-auto sm:w-[38%] shrink-0 rounded-2xl overflow-hidden bg-slate-100 dark:bg-zinc-800">
                       <img
                         src={currentSlide.imageUrl}
                         alt={currentSlide.eyebrow}
@@ -201,8 +201,8 @@ export function ConversationalStepSlides({
                   {/* SAĞ İÇERİK VE FORM ALANI */}
                   <div
                     className={cn(
-                      'flex-1 min-w-0 flex flex-col justify-between gap-4 py-1',
-                      currentSlide.imageUrl && 'sm:border-l sm:border-slate-100 dark:sm:border-zinc-800/80 sm:pl-5',
+                      'flex-1 min-w-0 flex flex-col justify-between gap-5 py-2',
+                      currentSlide.imageUrl && 'sm:border-l sm:border-slate-100 dark:sm:border-zinc-800/80 sm:pl-6',
                     )}
                   >
                     {/* Üst Başlık ve İpucu */}
@@ -284,9 +284,9 @@ export function ConversationalStepSlides({
           </div>
 
           {/* Alt Trend-Stili Nokta ve Sayfa Göstergesi */}
-          <div className="flex items-center justify-center pt-1">
-            <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3.5 py-1.5 shadow-2xs">
-              <div className="flex items-center gap-1.5">
+          <div className="flex items-center justify-center pt-3">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-2.5 py-1 shadow-2xs">
+              <div className="flex items-center gap-1">
                 {slides.map((s, idx) => {
                   const isActive = idx === safeIndex;
                   return (
@@ -296,18 +296,18 @@ export function ConversationalStepSlides({
                       onClick={() => goTo(idx)}
                       aria-label={`Soru ${idx + 1}: ${s.eyebrow}`}
                       className={cn(
-                        'h-2 rounded-full transition-all duration-200 cursor-pointer',
+                        'h-1.5 rounded-full transition-all duration-200 cursor-pointer',
                         isActive
-                          ? 'w-6 bg-amber-500'
+                          ? 'w-4 bg-amber-500'
                           : s.isComplete
-                            ? 'w-2 bg-emerald-400 hover:bg-emerald-500'
-                            : 'w-2 bg-slate-200 dark:bg-zinc-700 hover:bg-slate-300',
+                            ? 'w-1.5 bg-emerald-400 hover:bg-emerald-500'
+                            : 'w-1.5 bg-slate-200 dark:bg-zinc-700 hover:bg-slate-300',
                       )}
                     />
                   );
                 })}
               </div>
-              <span className="ml-1 text-[11px] font-bold text-slate-500 dark:text-zinc-400 tabular-nums">
+              <span className="ml-0.5 text-[10px] font-bold text-slate-500 dark:text-zinc-400 tabular-nums">
                 {safeIndex + 1} / {slides.length}
               </span>
             </div>
