@@ -195,10 +195,6 @@ export function PartnershipProfilePreview({
 
   return (
     <div className={cn('w-full space-y-4', className)}>
-      {listingId && isOwner ? (
-        <ListingOwnerActionsBar listingId={listingId} title={displayTitle} />
-      ) : null}
-
       <div className="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)] 2xl:grid-cols-[320px_minmax(0,1fr)] gap-5">
         {/* SOL SÜTUN - AYRIK KARTLAR */}
         <aside className="space-y-3.5 sm:space-y-4 pb-4 border-b border-amber-200/90 dark:border-amber-800/50 lg:pb-0 lg:border-b-0 lg:border-r lg:pr-5">
@@ -684,15 +680,6 @@ export function PartnershipProfilePreview({
               </div>
             </div>
           </div>
-
-          {/* İlan Sahibi Paket & Vitrin Paneli */}
-          {listingId && isOwner ? (
-            <div className="pt-3 border-t border-slate-100 dark:border-border/60">
-              <PremiumGate>
-                <ListingOwnerPackagePanel listingId={listingId} />
-              </PremiumGate>
-            </div>
-          ) : null}
         </main>
       </div>
     </div>

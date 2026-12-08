@@ -175,10 +175,6 @@ export function InvestmentSeekingProfilePreview({
 
   return (
     <div className={cn('w-full space-y-4', className)}>
-      {listing.listingId && isOwner ? (
-        <ListingOwnerActionsBar listingId={listing.listingId} title={startupName} />
-      ) : null}
-
       <div className="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)] 2xl:grid-cols-[320px_minmax(0,1fr)] gap-5">
         {/* SOL SÜTUN - AYRIK 300PX STICKY ASIDE */}
         <aside className="space-y-3.5 sm:space-y-4 pb-4 border-b border-emerald-200/90 dark:border-emerald-800/50 lg:pb-0 lg:border-b-0 lg:border-r lg:pr-5">
@@ -268,7 +264,11 @@ export function InvestmentSeekingProfilePreview({
                     Sunulan Pay
                   </p>
                   <p className="text-sm font-bold text-slate-800 dark:text-foreground mt-0.5">
-                    {equityOffered.endsWith('%') ? equityOffered : `%${equityOffered.replace(/%/g, '')}`}
+                    {equityOffered.replace(/%/g, '').trim().toLowerCase() === 'belirtilmedi'
+                      ? 'Belirtilmedi'
+                      : equityOffered.endsWith('%')
+                        ? equityOffered
+                        : `%${equityOffered.replace(/%/g, '')}`}
                   </p>
                 </div>
 
@@ -349,13 +349,6 @@ export function InvestmentSeekingProfilePreview({
               </p>
             </div>
           </div>
-
-          {/* 5. KART: Paket / Vitrin Durumu (Yalnızca İlan Sahibi) */}
-          {listing.listingId && isOwner ? (
-            <div className="pt-1">
-              <ListingOwnerPackagePanel listingId={listing.listingId} />
-            </div>
-          ) : null}
         </aside>
 
         {/* SAĞ SÜTUN - 01/02/03 YENİ NESİL PREMIUM GÖVDE */}
@@ -426,7 +419,10 @@ export function InvestmentSeekingProfilePreview({
                         Yatırım Turu ve Büyüme Göstergeleri
                       </h4>
                       <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
-                        Hedef: {fundingAmount} · Sunulan Pay: {equityOffered}
+                        Hedef: {fundingAmount} · Sunulan Pay:{' '}
+                        {equityOffered.replace(/%/g, '').trim().toLowerCase() === 'belirtilmedi'
+                          ? 'Belirtilmedi'
+                          : equityOffered}
                       </p>
                     </div>
                     <ul className="space-y-1 text-[11.5px] sm:text-xs text-slate-600 dark:text-slate-300">

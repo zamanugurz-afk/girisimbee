@@ -257,17 +257,6 @@ export function StandardListingProfilePreview({
 
   return (
     <div className={cn('w-full space-y-4', className)}>
-      {listing.listingId && isOwner ? (
-        <ListingOwnerActionsBar
-          listingId={listing.listingId}
-          slug={listing.slug}
-          title={listing.title}
-          views={listing.stats?.views ?? listing.views}
-          favorites={listing.stats?.favorites}
-          applications={listing.stats?.inquiries}
-        />
-      ) : null}
-
       <div className="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)] 2xl:grid-cols-[320px_minmax(0,1fr)] gap-5">
         {/* SOL SÜTUN */}
         <aside

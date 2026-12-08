@@ -974,14 +974,6 @@ export function CareerProfilePreview({
 
   return (
     <div className="w-full space-y-4">
-      {listingId && isOwner ? (
-        <ListingOwnerActionsBar
-          listingId={listingId}
-          title={publicName || (isHire ? 'Açık Pozisyon' : 'Kariyer İlanı')}
-          views={chrome?.views}
-        />
-      ) : null}
-
       <div className={cn(
         "grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)] 2xl:grid-cols-[320px_minmax(0,1fr)]",
         isCompact ? "gap-3.5 sm:gap-4" : "gap-5"
@@ -1600,13 +1592,6 @@ export function CareerProfilePreview({
             </div>
           </div>
 
-          {!authLoading && isOwner && listingId ? (
-            <div className="mt-auto pt-2 space-y-3.5" id="owner-package-panel">
-              <PremiumGate>
-                <ListingOwnerPackagePanel listingId={listingId} />
-              </PremiumGate>
-            </div>
-          ) : null}
         </main>
       </div>
 
