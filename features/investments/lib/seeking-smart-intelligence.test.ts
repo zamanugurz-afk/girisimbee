@@ -13,6 +13,7 @@ import {
   estimateValuationFromOffer,
 } from '@/features/investments/lib/seeking-smart-intelligence';
 import { isSeekingCustomFieldVisible } from '@/features/investments/lib/seeking-form-visibility';
+import { formatLiveTitleCaseTr } from '@/features/listings/lib/listing-content-quality';
 
 describe('seeking-smart-intelligence', () => {
   it('infers AI / SaaS / Fintech sectors from manual title and product name', () => {
@@ -114,5 +115,13 @@ describe('seeking-smart-intelligence', () => {
     expect(
       estimateValuationFromOffer('500.000 - 1.000.000 TL', '', 'Belirtilmedi'),
     ).toBeNull();
+  });
+
+  it('formats manual title and brand fields in live Turkish Title Case while preserving spaces and acronyms', () => {
+    expect(formatLiveTitleCaseTr('işletme referans ai modeliyle referans sistemi')).toBe(
+      'İşletme Referans AI Modeliyle Referans Sistemi',
+    );
+    expect(formatLiveTitleCaseTr('ROTA360 e-fatura saas ')).toBe('Rota360 E-Fatura SaaS ');
+    expect(formatLiveTitleCaseTr('aile')).toBe('Aile');
   });
 });

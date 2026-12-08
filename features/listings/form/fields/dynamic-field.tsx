@@ -35,7 +35,11 @@ import {
 import { sortSectorsPopularThenAz, sortCitiesForPicker } from '@/features/listings/lib/picker-sort';
 import { LISTING_CITY_OPTIONS } from '@/features/shared/constants/turkish-cities';
 import { MultiComboboxField } from '@/features/listings/form/fields/multi-combobox-field';
-import { normalizeListingTitle, normalizeListingDescription } from '@/features/listings/lib/listing-content-quality';
+import {
+  formatLiveTitleCaseTr,
+  normalizeListingTitle,
+  normalizeListingDescription,
+} from '@/features/listings/lib/listing-content-quality';
 import { ConditionalSectorPicker } from '@/features/listings/form/fields/conditional-sector-picker';
 import { cn } from '@/lib/utils';
 import {
@@ -58,6 +62,9 @@ const TITLE_CASE_FIELD_KEYS = new Set([
   'brandName',
   'displayName',
   'productName',
+  'startupName',
+  'franchiseName',
+  'storeName',
   'businessName',
   'craftsmanTitle',
   'ownerName',
@@ -681,7 +688,14 @@ function FieldControl({
               onClick={() => {
                 if (isStringNotSpecified && !disabled) onChange('');
               }}
-              onChange={(e) => onChange(e.target.value)}
+              onChange={(e) => {
+                const rawVal = e.target.value;
+                onChange(
+                  TITLE_CASE_FIELD_KEYS.has(field.key)
+                    ? formatLiveTitleCaseTr(rawVal)
+                    : rawVal,
+                );
+              }}
               onBlur={applyTitleCaseIfNeeded}
               disabled={disabled}
               placeholder={ui.placeholder ?? `${field.label} girin`}

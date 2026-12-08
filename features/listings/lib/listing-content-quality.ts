@@ -79,9 +79,40 @@ export const LISTING_TERM_WHITELIST = [
   'EUR',
 ] as const;
 
-const WHITELIST_LOOKUP = new Map(
-  LISTING_TERM_WHITELIST.map((term) => [term.toLocaleLowerCase('tr-TR'), term]),
+const WHITELIST_LOOKUP = new Map<string, string>(
+  LISTING_TERM_WHITELIST.flatMap((term) => [
+    [term.toLocaleLowerCase('tr-TR'), term],
+    [term.toLowerCase(), term],
+  ]),
 );
+
+/**
+ * Live Turkish Title Case formatter safe for controlled `onChange` inputs:
+ * - Preserves trailing spaces and whitespace boundaries while typing
+ * - Capitalizes the first letter of every word and lowercases the rest (tr-TR)
+ * - Preserves whitelisted tech/business acronyms (AI, SaaS, ERP, B2B, KOBİ, etc.)
+ *   and gracefully reverts to Title Case if the user continues typing a longer word
+ */
+export function formatLiveTitleCaseTr(raw: string): string {
+  if (!raw) return raw;
+  return raw
+    .split(/(\s+)/)
+    .map((segment) => {
+      if (!segment || /^\s+$/.test(segment)) return segment;
+      return segment
+        .split('-')
+        .map((part) => {
+          if (!part) return part;
+          const lower = part.toLocaleLowerCase('tr-TR');
+          const whitelisted = WHITELIST_LOOKUP.get(lower);
+          if (whitelisted) return whitelisted;
+          const first = lower.charAt(0).toLocaleUpperCase('tr-TR');
+          return first + lower.slice(1);
+        })
+        .join('-');
+    })
+    .join('');
+}
 
 /** Small words kept lowercase in title case (unless first word). */
 const TITLE_SMALL_WORDS = new Set([
