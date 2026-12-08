@@ -46,6 +46,7 @@ export function ConversationalStepSlides({
   const initialFingerprintRef = useRef<string>('');
   const lastSlideIdRef = useRef<string>('');
   const autoAdvanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const slideContentRef = useRef<HTMLDivElement | null>(null);
 
   const safeIndex = Math.min(activeIndex, Math.max(0, slides.length - 1));
@@ -120,36 +121,43 @@ export function ConversationalStepSlides({
 
   // Combobox / Select / Popover açılır menüleri açıkken otomatik geçişi beklet;
   // ancak kullanıcı seçimini bitirip combobox'ı kapattıktan sonra geçiş yap.
+  // Radix Popover/Select portalları doğrudan document.body altında [data-radix-popper-content-wrapper] olarak açılır;
+  // AnimatePresence geçişlerinden etkilenmemesi için hem document.body hem kalıcı stageRef izlenir.
   useEffect(() => {
-    const container = slideContentRef.current;
-    if (!container) {
-      setHasOpenDropdown(false);
-      return;
-    }
-
     const checkDropdownOpen = () => {
-      const expandedInSlide = Boolean(
-        container.querySelector(
+      const hasRadixPopper = Boolean(
+        document.querySelector('[data-radix-popper-content-wrapper]'),
+      );
+      const hasExpandedTrigger = Boolean(
+        stageRef.current?.querySelector(
           '[role="combobox"][aria-expanded="true"], [aria-haspopup="listbox"][aria-expanded="true"], [data-state="open"][aria-expanded="true"]',
         ),
       );
-      setHasOpenDropdown(expandedInSlide);
+      setHasOpenDropdown(hasRadixPopper || hasExpandedTrigger);
     };
 
     checkDropdownOpen();
 
-    const observer = new MutationObserver(checkDropdownOpen);
-    observer.observe(container, {
-      subtree: true,
-      attributes: true,
-      attributeFilter: ['aria-expanded', 'data-state'],
+    const bodyObserver = new MutationObserver(checkDropdownOpen);
+    bodyObserver.observe(document.body, {
+      childList: true,
+      subtree: false,
     });
 
+    const stageObserver = new MutationObserver(checkDropdownOpen);
+    if (stageRef.current) {
+      stageObserver.observe(stageRef.current, {
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['aria-expanded', 'data-state'],
+      });
+    }
+
     return () => {
-      observer.disconnect();
-      setHasOpenDropdown(false);
+      bodyObserver.disconnect();
+      stageObserver.disconnect();
     };
-  }, [currentSlideId]);
+  }, []);
 
   useEffect(() => {
     clearAutoAdvanceTimer();
@@ -224,7 +232,7 @@ export function ConversationalStepSlides({
   if (!currentSlide) return null;
 
   return (
-    <div className="flex flex-col justify-between min-h-[515px] py-1 gap-5">
+    <div ref={stageRef} className="flex flex-col justify-between min-h-[515px] py-1 gap-5">
       {/* Ana 2 Parçalı Yatay Sahne: Sol Dikey Soru Listesi + Sağ Görsel Slayt Kartı */}
       <div className="flex-1 flex flex-col lg:flex-row items-stretch gap-5 lg:gap-6">
         {/* SOL DİKEY SORU LİSTESİ (TrendIdeaCatalogView Birebir Sol Kart Mimarisi) */}

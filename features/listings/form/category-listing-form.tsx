@@ -2885,12 +2885,22 @@ export function CategoryListingForm({
             {steps.map((step, idx) => {
               const isCurrent = idx === stepIndex;
               const isPast = idx < stepIndex;
+              const isStepBlockedForward =
+                isSeekingIdentityStep && !isSeekingIdentityAllComplete && idx > stepIndex;
               return (
                 <button
                   key={step.id}
                   type="button"
-                  onClick={() => goToStep(idx, 'sidebar-click')}
-                  disabled={disabled || isBusy || (idx > stepIndex + 1 && !isPast)}
+                  onClick={() => {
+                    if (isStepBlockedForward) {
+                      toast.error('Devam etmeden önce tüm zorunlu alanları doldurun.');
+                      return;
+                    }
+                    goToStep(idx, 'sidebar-click');
+                  }}
+                  disabled={
+                    disabled || isBusy || isStepBlockedForward || (idx > stepIndex + 1 && !isPast)
+                  }
                   className={cn(
                     'inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all border',
                     isCurrent
