@@ -236,6 +236,12 @@ export function ConversationalStepSlides({
           </div>
         </div>
 
+        {/* GİRİŞİMBEE AYRIM ÇİZGİSİ (Sol Soru Listesi ile Sağ Odak Sahnesi Arasında) */}
+        <div
+          className="h-px w-full lg:h-auto lg:w-px lg:my-2 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0"
+          aria-hidden="true"
+        />
+
         {/* SAĞ ODAK SAHNESİ: Sol Ok + Görsel Slayt Kartı + Sağ Ok */}
         <div className="flex-1 min-w-0 flex items-center justify-center gap-3 sm:gap-4">
           {/* Sol Yuvarlak Geri Ok Butonu */}
