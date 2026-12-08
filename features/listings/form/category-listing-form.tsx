@@ -4089,7 +4089,12 @@ export function CategoryListingForm({
                       hint: bp.hint,
                       imageUrl: bp.imageUrl,
                       autoAdvanceTrigger: bp.autoAdvanceTrigger,
-                      disableAutoAdvance: Boolean(bp.includeImages || bp.includeAiSummary || onlyOptional),
+                      disableAutoAdvance: Boolean(
+                        bp.includeImages ||
+                          bp.includeAiSummary ||
+                          bp.coreKeys.includes('longDescription') ||
+                          onlyOptional,
+                      ),
                       completionFingerprint: fingerprint,
                       isComplete: bp.includeImages ? true : coreComplete && customComplete,
                       render: () => (

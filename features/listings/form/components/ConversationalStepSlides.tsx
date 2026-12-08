@@ -200,7 +200,7 @@ export function ConversationalStepSlides({
 
   const handleFieldBlurCapture = useCallback(
     (e: React.FocusEvent<HTMLDivElement>) => {
-      if (disabled || !currentIsComplete || hasOpenDropdown) return;
+      if (disabled || !currentIsComplete || hasOpenDropdown || currentDisableAutoAdvance) return;
       const valueChangedOnThisSlide = currentFingerprint !== initialFingerprintRef.current;
       if (!valueChangedOnThisSlide && !hasInteractedRef.current) return;
       const related = e.relatedTarget as Node | null;
@@ -215,7 +215,15 @@ export function ConversationalStepSlides({
         }, 300);
       }
     },
-    [clearAutoAdvanceTimer, currentFingerprint, currentIsComplete, currentTrigger, disabled, hasOpenDropdown],
+    [
+      clearAutoAdvanceTimer,
+      currentDisableAutoAdvance,
+      currentFingerprint,
+      currentIsComplete,
+      currentTrigger,
+      disabled,
+      hasOpenDropdown,
+    ],
   );
 
   // Enter tuşu ile tek satır inputlardan anında geçiş
