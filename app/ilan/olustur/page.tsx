@@ -397,8 +397,8 @@ function CreateListingContent() {
           shortDescription: values.core.shortDescription,
           longDescription: values.core.longDescription,
           city: values.core.city ?? null,
-          district: typeof values.customFields?.primaryDistrict === 'string'
-            ? values.customFields.primaryDistrict
+          district: typeof values.customFields?.district === 'string' && values.customFields.district.trim()
+            ? values.customFields.district.trim()
             : null,
           customFields: values.customFields,
         });

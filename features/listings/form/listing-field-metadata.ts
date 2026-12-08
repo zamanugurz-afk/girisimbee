@@ -226,10 +226,6 @@ export const CUSTOM_FIELD_UI: Record<string, FieldUiMeta> = {
     placeholder: 'Örn: Mehmet Yılmaz (Usta / Yetkili Ad Soyad)',
     maxLength: 100,
   },
-  primaryDistrict: {
-    placeholder: 'Örn: Kadıköy, Çankaya, Konak',
-    maxLength: 80,
-  },
   serviceCategory: {
     placeholder: 'Hizmet alanı seçin',
   },

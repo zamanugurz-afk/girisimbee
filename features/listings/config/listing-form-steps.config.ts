@@ -178,9 +178,9 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
       customFieldKeys: [
         'productName',
         'sector',
+        'foundedYear',
         'businessModel',
         'targetCustomer',
-        'foundedYear',
       ],
     },
     {
@@ -600,14 +600,13 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     {
       id: 'scope',
       title: 'Konum, Hizmet Kapsamı ve Saatler',
-      description: 'Harita merkez il/ilçe, verilen hizmet kalemleri, gidilen bölgeler ve çalışma saatleri',
+      description: 'Harita merkez il/ilçe, çalışma saatleri, verilen hizmet kalemleri ve gidilen bölgeler',
       coreFields: ['city'],
       customFieldKeys: [
-        'primaryDistrict',
-        'servicesList',
-        'serviceDistricts',
         'workingHours',
         'emergency247',
+        'servicesList',
+        'serviceDistricts',
       ],
     },
     {
@@ -619,8 +618,8 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
         'contactPhone',
         'contactEmail',
         'websiteUrl',
-        'businessAddress',
         'whatsappAvailable',
+        'businessAddress',
         'neighborOffer',
       ],
       meta: ['images'],

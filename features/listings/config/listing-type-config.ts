@@ -1517,12 +1517,6 @@ export const HIZMET_FIELD_SCHEMA: ListingFieldSchema = {
       required: true,
     },
     {
-      key: 'primaryDistrict',
-      label: 'Merkez İlçe (Kartvizit Harita Konumu)',
-      type: 'string',
-      required: true,
-    },
-    {
       key: 'servicesList',
       label: 'Verilen Hizmet Kalemleri ve Uzmanlıklar',
       type: 'multi-enum',

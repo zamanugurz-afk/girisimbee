@@ -16,7 +16,6 @@ describe('Ustalar ve Hizmetler → Benim Referansım Kartvizit Otomatik Senkroni
       'serviceCategory',
       'craftsmanTitle',
       'ownerFullName',
-      'primaryDistrict',
       'contactPhone',
       'contactEmail',
       'websiteUrl',

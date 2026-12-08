@@ -4161,79 +4161,117 @@ export function CategoryListingForm({
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3.5 items-start">
-                  {(isSeekingIdentityStep
-                    ? restCustomKeys.filter((key) => key !== 'productName')
-                    : restCustomKeys
-                  ).map((key) => {
-                    const field = fieldByKey.get(key);
-                    if (!field) return null;
-                    const isFullWidth =
-                      key === 'expertise' ||
-                      key === 'offeredSkills' ||
-                      key === 'expertiseOther' ||
-                      key === 'offeredSkillsOther' ||
-                      key === 'sectors' ||
-                      key === 'preferredSectors' ||
-                      key === 'preferredRoles' ||
-                      key === 'preferredBusinessTypes' ||
-                      key === 'businessModel' ||
-                      key === 'targetCustomer' ||
-                      key === 'useOfFunds' ||
-                      key === 'transferScope' ||
-                      key === 'relevantExperience' ||
-                      key === 'capabilities' ||
-                      key === 'requiredResponsibilities' ||
-                      key === 'availableCities' ||
-                      key === 'introductionVideoUrl' ||
-                      key === 'presentationPdfUrl' ||
-                      key === 'sampleContractUrl';
+                  {(() => {
+                    const orderedKeys = (isSeekingIdentityStep
+                      ? restCustomKeys.filter((key) => key !== 'productName')
+                      : restCustomKeys
+                    ).filter((key) => fieldByKey.has(key));
 
-                    return (
-                      <div key={key} className={cn('space-y-2 w-full min-w-0', isFullWidth && 'md:col-span-2')}>
-                        <DynamicField
-                          field={field}
-                          value={
-                            categoryId === CATEGORY_IDS.yatirimBul
-                              ? displaySeekingMetricValue(key, mergedCustomFields)
-                              : mergedCustomFields[key]
-                          }
-                          onChange={(val) => {
-                            handleCustomFieldChange(key, val);
-                            if (cvFilledKeys.has(key)) {
-                              setCvFilledKeys((prev) => {
-                                const next = new Set(prev);
-                                next.delete(key);
-                                return next;
-                              });
+                    const isNaturallyFullWidth = (key: string): boolean => {
+                      const f = fieldByKey.get(key);
+                      if (!f) return false;
+                      if (f.type === 'multi-enum' || f.type === 'textarea') return true;
+                      return (
+                        key === 'expertise' ||
+                        key === 'offeredSkills' ||
+                        key === 'expertiseOther' ||
+                        key === 'offeredSkillsOther' ||
+                        key === 'sectors' ||
+                        key === 'preferredSectors' ||
+                        key === 'preferredRoles' ||
+                        key === 'preferredBusinessTypes' ||
+                        key === 'preferredBusinessTypesOther' ||
+                        key === 'businessModel' ||
+                        key === 'targetCustomer' ||
+                        key === 'useOfFunds' ||
+                        key === 'useOfFundsDetail' ||
+                        key === 'investmentThesis' ||
+                        key === 'transferScope' ||
+                        key === 'relevantExperience' ||
+                        key === 'capabilities' ||
+                        key === 'requiredResponsibilities' ||
+                        key === 'availableCities' ||
+                        key === 'businessAddress' ||
+                        key === 'neighborOffer' ||
+                        key === 'introductionVideoUrl' ||
+                        key === 'presentationPdfUrl' ||
+                        key === 'sampleContractUrl'
+                      );
+                    };
+
+                    // Tek kalan kısa alanı tam genişliğe yayarak yarım boş satır oluşmasını engelle
+                    const spanMap = new Map<string, boolean>();
+                    let colCursor = 0;
+                    for (let i = 0; i < orderedKeys.length; i++) {
+                      const key = orderedKeys[i];
+                      if (isNaturallyFullWidth(key)) {
+                        spanMap.set(key, true);
+                        colCursor = 0;
+                      } else {
+                        const nextKey = orderedKeys[i + 1];
+                        const nextIsFull = !nextKey || isNaturallyFullWidth(nextKey);
+                        if (colCursor === 0 && nextIsFull) {
+                          spanMap.set(key, true);
+                          colCursor = 0;
+                        } else {
+                          spanMap.set(key, false);
+                          colCursor = colCursor === 0 ? 1 : 0;
+                        }
+                      }
+                    }
+
+                    return orderedKeys.map((key) => {
+                      const field = fieldByKey.get(key);
+                      if (!field) return null;
+                      const isFullWidth = spanMap.get(key) ?? false;
+
+                      return (
+                        <div key={key} className={cn('space-y-2 w-full min-w-0', isFullWidth && 'md:col-span-2')}>
+                          <DynamicField
+                            field={field}
+                            value={
+                              categoryId === CATEGORY_IDS.yatirimBul
+                                ? displaySeekingMetricValue(key, mergedCustomFields)
+                                : mergedCustomFields[key]
                             }
-                          }}
-                          isCvFilled={cvFilledKeys.has(key)}
-                          error={resolveFieldError(fieldErrors, key)}
-                          disabled={disabled || isBusy}
-                          context={dynamicFieldContext}
-                        />
-                        {(key === 'desiredRoleOther' || key === 'roleOther') && String(mergedCustomFields[key] ?? '').trim() ? (
-                          <CareerManualAssist
-                            kind="role"
-                            text={String(mergedCustomFields[key] ?? '')}
-                            catalog={getPositionsForSector(
-                              String(mergedCustomFields.primarySector ?? ''),
-                            )}
-                            sector={String(mergedCustomFields.primarySector ?? '')}
-                            experienceLevel={String(mergedCustomFields.experienceLevel ?? '')}
-                            disabled={disabled || isBusy}
-                            onAcceptCatalog={(items) => {
-                              const first = items[0];
-                              if (!first) return;
-                              const targetKey = key === 'desiredRoleOther' ? 'desiredRole' : 'role';
-                              setCustomField(targetKey, first);
-                              setCustomField(key, '');
+                            onChange={(val) => {
+                              handleCustomFieldChange(key, val);
+                              if (cvFilledKeys.has(key)) {
+                                setCvFilledKeys((prev) => {
+                                  const next = new Set(prev);
+                                  next.delete(key);
+                                  return next;
+                                });
+                              }
                             }}
+                            isCvFilled={cvFilledKeys.has(key)}
+                            error={resolveFieldError(fieldErrors, key)}
+                            disabled={disabled || isBusy}
+                            context={dynamicFieldContext}
                           />
-                        ) : null}
-                      </div>
-                    );
-                  })}
+                          {(key === 'desiredRoleOther' || key === 'roleOther') && String(mergedCustomFields[key] ?? '').trim() ? (
+                            <CareerManualAssist
+                              kind="role"
+                              text={String(mergedCustomFields[key] ?? '')}
+                              catalog={getPositionsForSector(
+                                String(mergedCustomFields.primarySector ?? ''),
+                              )}
+                              sector={String(mergedCustomFields.primarySector ?? '')}
+                              experienceLevel={String(mergedCustomFields.experienceLevel ?? '')}
+                              disabled={disabled || isBusy}
+                              onAcceptCatalog={(items) => {
+                                const first = items[0];
+                                if (!first) return;
+                                const targetKey = key === 'desiredRoleOther' ? 'desiredRole' : 'role';
+                                setCustomField(targetKey, first);
+                                setCustomField(key, '');
+                              }}
+                            />
+                          ) : null}
+                        </div>
+                      );
+                    });
+                  })()}
                 </div>
               )}
 
