@@ -382,30 +382,16 @@ export function ConversationalStepSlides({
                 >
                   {/* Üst Başlık ve İpucu */}
                   <div className="space-y-1.5">
-                    <div className="flex items-start justify-between gap-3">
-                      <h3
-                        className={cn(
-                          'font-display text-lg sm:text-[21px] font-semibold tracking-[-0.02em] leading-[1.28] transition-colors [text-wrap:balance]',
-                          currentSlide.isComplete
-                            ? theme?.categoryLabelText ?? 'text-blue-700 dark:text-blue-300'
-                            : 'text-[#0F172A] dark:text-zinc-100',
-                        )}
-                      >
-                        {currentSlide.question}
-                      </h3>
-                      {currentSlide.isComplete && (
-                        <span
-                          className={cn(
-                            'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10.5px] font-bold shrink-0 mt-0.5',
-                            theme?.stepCounterBadge ?? 'bg-blue-500/10 text-blue-700 dark:text-blue-300',
-                            theme?.cardBorder ?? 'border-blue-300/80 dark:border-blue-700/70',
-                          )}
-                        >
-                          <Check className="h-3 w-3 stroke-[2.5]" />
-                          Dolduruldu
-                        </span>
+                    <h3
+                      className={cn(
+                        'font-display text-lg sm:text-[21px] font-semibold tracking-[-0.02em] leading-[1.28] transition-colors',
+                        currentSlide.isComplete
+                          ? theme?.categoryLabelText ?? 'text-blue-700 dark:text-blue-300'
+                          : 'text-[#0F172A] dark:text-zinc-100',
                       )}
-                    </div>
+                    >
+                      {currentSlide.question}
+                    </h3>
                     {currentSlide.hint && (
                       <p className="text-[13px] leading-[1.55] text-slate-600 dark:text-zinc-400">
                         {currentSlide.hint}
