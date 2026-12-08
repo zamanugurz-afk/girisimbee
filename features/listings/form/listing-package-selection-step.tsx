@@ -57,6 +57,8 @@ interface ListingPackageSelectionStepProps {
   categoryFreeAvailable?: boolean;
   /** Category dynamic theme color (emerald, sky, amber, blue, purple, teal, rose). Default: emerald. */
   themeColor?: string;
+  /** Compact frameless layout for inside ConversationalStepSlides (matches 440px slide height). */
+  compact?: boolean;
 }
 
 function publishConfigFor(variant: 'franchise' | 'dijital_ai' | 'job') {
@@ -82,6 +84,7 @@ export function ListingPackageSelectionStep({
   variant = 'placement',
   categoryFreeAvailable = true,
   themeColor = 'emerald',
+  compact = false,
 }: ListingPackageSelectionStepProps) {
   const [simulating, setSimulating] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
@@ -403,8 +406,15 @@ export function ListingPackageSelectionStep({
   const currentTheme = (themeClasses as any)[activeTheme] || themeClasses.emerald;
 
   return (
-    <div className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 shadow-xs dark:border-border dark:bg-card space-y-4">
-      {/* Frame Header */}
+    <div
+      className={cn(
+        compact
+          ? 'space-y-3'
+          : 'rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 shadow-xs dark:border-border dark:bg-card space-y-4',
+      )}
+    >
+      {/* Frame Header (hidden in compact slide mode where slide title already serves as header) */}
+      {!compact && (
       <div className="flex items-center justify-between pb-2.5 border-b border-border/60">
         <div className="flex items-center gap-2.5">
           <div className={cn('flex h-7 w-7 items-center justify-center rounded-lg', currentTheme.headerIcon)}>
@@ -427,6 +437,7 @@ export function ListingPackageSelectionStep({
           Yayın Planı
         </span>
       </div>
+      )}
 
       {/* 2 Equal Package Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 items-stretch">

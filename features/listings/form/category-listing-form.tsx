@@ -775,7 +775,7 @@ export function CategoryListingForm({
     if (categoryId === CATEGORY_IDS.iseAl || categoryId === 'ise-al' || categoryId === 'hire') return 'emerald';
     if (categoryId === CATEGORY_IDS.isBul || categoryId === 'is-ariyorum' || categoryId === 'seek') return 'sky';
     if (categoryId === CATEGORY_IDS.ortakBul || categoryId === 'ortak-bul' || categoryId === 'ortak-ariyorum' || categoryId === 'venture' || categoryId === 'ortaklik') return 'amber';
-    if (categoryId === CATEGORY_IDS.yatirimBul || categoryId === 'yatirim-bul' || categoryId === 'girisim') return 'amber';
+    if (categoryId === CATEGORY_IDS.yatirimBul || categoryId === 'yatirim-bul' || categoryId === 'girisim') return 'blue';
     if (categoryId === CATEGORY_IDS.yatirimYap || categoryId === 'yatirim-yap' || categoryId === 'invest') return 'blue';
     if (categoryId === CATEGORY_IDS.bayilikAl || categoryId === 'bayilik-al' || categoryId === 'franchise') return 'purple';
     if (categoryId === CATEGORY_IDS.isletmeDevri || categoryId === 'isletme-devri') return 'teal';
@@ -1003,6 +1003,7 @@ export function CategoryListingForm({
     return [];
   }, [categoryId, isBusinessTransferBuy, mergedCustomFields, core.title, core.shortDescription, core.longDescription, core.city]);
   const lastAutoCareerSummaryRef = useRef('');
+  const userEditedLongDescRef = useRef(false);
   const lastAutoInvestmentSummaryRef = useRef('');
   const lastAutoInvestmentShortRef = useRef('');
   const lastAutoInvestorSummaryRef = useRef('');
@@ -1099,7 +1100,7 @@ export function CategoryListingForm({
   }, [categoryId, core.city, core.title, mergedCustomFields]);
 
   useEffect(() => {
-    if (!isInvestmentSummaryStep || !investmentSummaryDraft) return;
+    if (!isInvestmentSummaryStep || !investmentSummaryDraft || userEditedLongDescRef.current) return;
     const currentLong = polishInvestmentText(core.longDescription);
     const currentShort = polishInvestmentText(core.shortDescription);
     const longUntouched =
@@ -2192,7 +2193,12 @@ export function CategoryListingForm({
   }, [mutateCustomFields]);
 
   const handleCoreChange = useCallback((next: CoreListingFieldsInput) => {
-    setCore(next);
+    setCore((prev) => {
+      if (next.longDescription !== prev.longDescription) {
+        userEditedLongDescRef.current = true;
+      }
+      return next;
+    });
     setFieldErrors((prev) => {
       const nextErrors = { ...prev };
       for (const key of Object.keys(nextErrors)) {
@@ -3353,6 +3359,7 @@ export function CategoryListingForm({
                   disableAutoAdvance: true,
                   render: () => (
                     <ListingPackageSelectionStep
+                      compact
                       value={packageSelection}
                       onChange={setPackageSelection}
                       disabled={disabled || isBusy}
@@ -3457,6 +3464,7 @@ export function CategoryListingForm({
                   disableAutoAdvance: true,
                   render: () => (
                     <ListingPackageSelectionStep
+                      compact
                       value={packageSelection}
                       onChange={setPackageSelection}
                       disabled={disabled || isBusy}
