@@ -1,4 +1,5 @@
 import type { BusinessTemplate, SetupEquipment } from '../types/business-setup.types';
+import { compareSectorsByPopularity } from '@/features/common/sector-popularity';
 
 /**
  * m²'ye göre dinamik ekipman ve demirbaş adetlerini hesaplar.
@@ -5502,7 +5503,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 };
 
 export const BUSINESS_SETUP_TEMPLATES: BusinessTemplate[] = Object.values(BUSINESS_TEMPLATES).sort((a, b) =>
-  a.name.localeCompare(b.name, 'tr')
+  compareSectorsByPopularity(a.id, a.name, b.id, b.name)
 );
 
 export function getBusinessTemplateById(id: string): BusinessTemplate {

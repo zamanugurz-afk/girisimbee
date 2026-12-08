@@ -4,6 +4,7 @@ import type {
   RequiredDocumentItem,
   DocumentTemplateContent,
 } from '../types/legal-assistant.types';
+import { compareSectorsByPopularity } from '@/features/common/sector-popularity';
 
 // =========================================================================
 // YARDIMCI FABRİKA: 25 SEKTÖR İÇİN 5 ADIMLI KAPSAMLI RESMİ YOL HARİTASI
@@ -1327,7 +1328,7 @@ for (const [key, meta] of Object.entries(SECTOR_METAS)) {
 }
 
 export const ALL_LEGAL_ROADMAPS: SectorLegalRoadmap[] = Object.values(LEGAL_APPLICATION_ROADMAPS).sort((a, b) =>
-  a.sectorName.localeCompare(b.sectorName, 'tr')
+  compareSectorsByPopularity(a.sectorId, a.sectorName, b.sectorId, b.sectorName)
 );
 
 export function getSectorLegalRoadmap(sectorId: string): SectorLegalRoadmap {

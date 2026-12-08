@@ -4,6 +4,8 @@
  * kullanılan meslek havuzu bu merkezi kaynaktan alfabetik (A-Z) olarak sıralanır.
  */
 
+import { compareSectorsByPopularity } from '@/features/common/sector-popularity';
+
 export interface MasterSectorDefinition {
   id: string;
   name: string;
@@ -831,7 +833,9 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
  * Türkçe alfabeye göre sıralanmış (A-Z) master sektör listesi döndürür.
  */
 export function getSortedMasterSectors(): MasterSectorDefinition[] {
-  return [...MASTER_SECTORS_LIST].sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+  return [...MASTER_SECTORS_LIST].sort((a, b) =>
+    compareSectorsByPopularity(a.id, a.name, b.id, b.name),
+  );
 }
 
 export function getMasterSectorById(sectorId: string): MasterSectorDefinition {

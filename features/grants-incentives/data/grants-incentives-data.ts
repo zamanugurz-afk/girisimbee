@@ -3,6 +3,7 @@ import type {
   GrantSupportItem,
   RegionalIncentiveZone,
 } from '../types/grants-incentives.types';
+import { compareSectorsByPopularity } from '@/features/common/sector-popularity';
 
 // =========================================================================
 // 1. TÜRKİYE 81 İL BÖLGESEL YATIRIM TEŞVİK DERECELERİ (1. - 6. BÖLGE)
@@ -644,7 +645,7 @@ for (const [id, def] of Object.entries(DEFAULT_NACE_MAPPING)) {
 
 export const ALL_SECTOR_INCENTIVE_PROFILES: SectorIncentiveProfile[] = Object.values(
   SECTOR_INCENTIVE_PROFILES,
-).sort((a, b) => a.sectorName.localeCompare(b.sectorName, 'tr'));
+).sort((a, b) => compareSectorsByPopularity(a.sectorId, a.sectorName, b.sectorId, b.sectorName));
 
 export function getSectorIncentiveProfile(sectorId: string): SectorIncentiveProfile {
   return (
