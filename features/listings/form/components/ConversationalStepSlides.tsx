@@ -10,6 +10,7 @@ export interface ConversationalSlideItem {
   eyebrow: string;
   question: string;
   hint?: string;
+  imageUrl?: string;
   isComplete: boolean;
   summaryValue?: string;
   render: () => React.ReactNode;
@@ -142,9 +143,9 @@ export function ConversationalStepSlides({
             <ChevronLeft className="h-5 w-5" />
           </button>
 
-          {/* Kart Destesi (Arka Katman Derinliği + Önde Odak Kartı) */}
-          <div className="relative flex-1 max-w-2xl">
-            {/* Arka Kart Gölgesi (Sıradaki kart hissi) */}
+          {/* Kart Destesi (Trend İş Fikirleri Kart Mimarisi: Sol Görsel + Sağ İçerik) */}
+          <div className="relative flex-1 max-w-3xl">
+            {/* Arka Kart Gölgesi */}
             {!isLast && (
               <div
                 aria-hidden="true"
@@ -160,23 +161,51 @@ export function ConversationalStepSlides({
                 exit={{ opacity: 0, x: direction * -48, scale: 0.985 }}
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 className={cn(
-                  'relative rounded-[24px] border bg-white dark:bg-zinc-900 p-6 sm:p-7 shadow-[0_10px_34px_rgba(15,23,42,0.06)] dark:shadow-[0_10px_34px_rgba(0,0,0,0.35)] space-y-5 transition-colors',
+                  'relative rounded-[24px] border bg-white dark:bg-zinc-900 p-4 sm:p-5 shadow-[0_10px_34px_rgba(15,23,42,0.06)] dark:shadow-[0_10px_34px_rgba(0,0,0,0.35)] flex flex-col sm:flex-row items-stretch gap-5 transition-colors min-h-[340px]',
                   currentSlide.isComplete
-                    ? 'border-amber-300/80 dark:border-amber-500/40'
+                    ? 'border-amber-300/90 dark:border-amber-500/50 shadow-[0_10px_34px_rgba(245,158,11,0.10)]'
                     : 'border-slate-200/90 dark:border-zinc-800',
                 )}
               >
-                {/* Kart Üst Başlık Bandı */}
-                <div className="flex items-start justify-between gap-3">
-                  <div className="space-y-1">
-                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                      <span className={cn('tabular-nums', accentTextClass)}>
-                        0{safeIndex + 1}
+                {/* SOL GÖRSEL ŞERİDİ (Trend İş Fikirleri Birebir Oranı) */}
+                {currentSlide.imageUrl && (
+                  <div className="relative w-full h-40 sm:h-auto sm:w-[35%] shrink-0 rounded-2xl overflow-hidden bg-slate-100 dark:bg-zinc-800">
+                    <img
+                      src={currentSlide.imageUrl}
+                      alt={currentSlide.eyebrow}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                )}
+
+                {/* SAĞ İÇERİK VE FORM ALANI */}
+                <div
+                  className={cn(
+                    'flex-1 min-w-0 flex flex-col justify-between gap-4 py-1',
+                    currentSlide.imageUrl && 'sm:border-l sm:border-slate-100 dark:sm:border-zinc-800/80 sm:pl-5',
+                  )}
+                >
+                  {/* Üst Başlık ve İpucu */}
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-amber-600 dark:text-amber-400">
+                        {currentSlide.eyebrow}
                       </span>
-                      <span className="text-slate-300 dark:text-zinc-700">/</span>
-                      <span>{currentSlide.eyebrow}</span>
+                      {currentSlide.isComplete && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 px-2.5 py-0.5 text-[10.5px] font-bold shrink-0">
+                          <Check className="h-3 w-3 stroke-[2.5]" />
+                          Dolduruldu
+                        </span>
+                      )}
                     </div>
-                    <h3 className="font-sans text-lg sm:text-[21px] font-bold tracking-tight text-slate-900 dark:text-white leading-snug">
+                    <h3
+                      className={cn(
+                        'font-sans text-lg sm:text-[21px] font-bold tracking-tight leading-snug transition-colors',
+                        currentSlide.isComplete
+                          ? 'text-amber-700 dark:text-amber-300'
+                          : 'text-slate-900 dark:text-white',
+                      )}
+                    >
                       {currentSlide.question}
                     </h3>
                     {currentSlide.hint && (
@@ -186,44 +215,47 @@ export function ConversationalStepSlides({
                     )}
                   </div>
 
-                  {currentSlide.isComplete && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 px-2.5 py-0.5 text-[10.5px] font-bold shrink-0">
-                      <Check className="h-3 w-3 stroke-[2.5]" />
-                      Dolduruldu
-                    </span>
-                  )}
-                </div>
+                  {/* Form Alanları */}
+                  <div className="space-y-3 my-auto">
+                    {currentSlide.render()}
+                  </div>
 
-                {/* Kart Form İçeriği */}
-                <div className="pt-1 space-y-3.5">
-                  {currentSlide.render()}
-                </div>
-
-                {/* Kart Alt İpucu (Sadece Enter bilgisi — ikinci mavi Devam butonu yok) */}
-                <div className="pt-1 flex items-center justify-between text-[11px] text-slate-400 dark:text-zinc-500">
-                  <span className="inline-flex items-center gap-1">
-                    <CornerDownLeft className="h-3 w-3" />
-                    Enter veya sağdaki ok ile sonraki karta geçin
-                  </span>
-                  <span className="font-semibold tabular-nums">
-                    {safeIndex + 1} / {slides.length}
-                  </span>
+                  {/* Alt Trend-Stili Sıcak Geçiş Butonu */}
+                  <div className="pt-1 space-y-1.5">
+                    <button
+                      type="button"
+                      onClick={goNextSlide}
+                      disabled={disabled}
+                      className={cn(
+                        'w-full h-11 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer border',
+                        currentSlide.isComplete
+                          ? 'bg-amber-500 hover:bg-amber-600 text-white border-amber-500 shadow-sm shadow-amber-500/20'
+                          : 'bg-amber-50/90 hover:bg-amber-100/90 text-amber-900 border-amber-200/80 dark:bg-amber-950/30 dark:hover:bg-amber-950/50 dark:text-amber-200 dark:border-amber-800/60',
+                        disabled && 'opacity-50 cursor-not-allowed',
+                      )}
+                    >
+                      <span>{isLast ? 'Sonraki Adıma Geç' : 'Sonraki Soru'}</span>
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                    <p className="text-center text-[10.5px] text-slate-400 dark:text-zinc-500 inline-flex items-center justify-center w-full gap-1">
+                      <CornerDownLeft className="h-3 w-3" />
+                      Enter tuşuyla da hızlıca geçebilirsiniz
+                    </p>
+                  </div>
                 </div>
               </motion.div>
             </AnimatePresence>
           </div>
 
-          {/* Sağ Sıcak Amber Yuvarlak İleri Ok Butonu (Trend İş Fikirleri İmzası) */}
+          {/* Sağ Sıcak Krem/Amber Yuvarlak İleri Ok Butonu (Trend İş Fikirleri İmzası) */}
           <button
             type="button"
             onClick={goNextSlide}
             disabled={disabled}
             aria-label={isLast ? 'Sonraki adıma geç' : 'Sonraki soru'}
             className={cn(
-              'h-11 w-11 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 cursor-pointer active:scale-95',
-              isLast
-                ? 'bg-emerald-500 hover:bg-emerald-600 text-white shadow-md shadow-emerald-500/25'
-                : 'bg-amber-500 hover:bg-amber-600 text-white shadow-md shadow-amber-500/25',
+              'h-11 w-11 rounded-full border flex items-center justify-center shrink-0 transition-all duration-200 cursor-pointer active:scale-95',
+              'bg-amber-50/95 hover:bg-amber-500 text-amber-800 hover:text-white border-amber-200/80 hover:border-amber-500 shadow-sm hover:shadow-md dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60',
               disabled && 'opacity-50 cursor-not-allowed',
             )}
           >
