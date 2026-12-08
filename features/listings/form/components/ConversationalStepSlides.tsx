@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, ChevronLeft, ChevronRight, CornerDownLeft } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export interface ConversationalSlideItem {
@@ -12,6 +12,10 @@ export interface ConversationalSlideItem {
   hint?: string;
   imageUrl?: string;
   isComplete: boolean;
+  /** 'select' = seçim yapıldığında kısa gecikmeyle otomatik geç; 'text' = yazma bitince (blur / kısa bekleme / Enter) otomatik geç */
+  autoAdvanceTrigger?: 'select' | 'text';
+  /** Değer değiştikçe yazma zamanlayıcısını sıfırlamak için opsiyonel imza */
+  completionFingerprint?: string;
   summaryValue?: string;
   render: () => React.ReactNode;
 }
@@ -33,6 +37,9 @@ export function ConversationalStepSlides({
 }: ConversationalStepSlidesProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
+  const hasInteractedRef = useRef(false);
+  const autoAdvanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const slideContentRef = useRef<HTMLDivElement | null>(null);
 
   const safeIndex = Math.min(activeIndex, Math.max(0, slides.length - 1));
   const currentSlide = slides[safeIndex];
@@ -40,32 +47,103 @@ export function ConversationalStepSlides({
   const isLast = safeIndex === slides.length - 1;
   const completedCount = slides.filter((s) => s.isComplete).length;
 
+  const clearAutoAdvanceTimer = useCallback(() => {
+    if (autoAdvanceTimerRef.current) {
+      clearTimeout(autoAdvanceTimerRef.current);
+      autoAdvanceTimerRef.current = null;
+    }
+  }, []);
+
   const goTo = useCallback(
     (nextIdx: number) => {
+      clearAutoAdvanceTimer();
       const clamped = Math.max(0, Math.min(slides.length - 1, nextIdx));
       if (clamped === safeIndex) return;
+      hasInteractedRef.current = false;
       setDirection(clamped > safeIndex ? 1 : -1);
       setActiveIndex(clamped);
     },
-    [safeIndex, slides.length],
+    [clearAutoAdvanceTimer, safeIndex, slides.length],
   );
 
   const goNextSlide = useCallback(() => {
+    clearAutoAdvanceTimer();
+    hasInteractedRef.current = false;
     if (isLast) {
       onCompleteStep();
     } else {
       setDirection(1);
       setActiveIndex((prev) => Math.min(slides.length - 1, prev + 1));
     }
-  }, [isLast, onCompleteStep, slides.length]);
+  }, [clearAutoAdvanceTimer, isLast, onCompleteStep, slides.length]);
 
   const goPrevSlide = useCallback(() => {
+    clearAutoAdvanceTimer();
     if (isFirst) return;
+    hasInteractedRef.current = false;
     setDirection(-1);
     setActiveIndex((prev) => Math.max(0, prev - 1));
-  }, [isFirst]);
+  }, [clearAutoAdvanceTimer, isFirst]);
 
-  // Enter tuşu ile tek satır inputlardan bir sonraki karta yumuşak geçiş
+  // Slayt değiştiğinde etkileşim bayrağını ve bekleyen zamanlayıcıyı sıfırla
+  useEffect(() => {
+    hasInteractedRef.current = false;
+    clearAutoAdvanceTimer();
+    return () => clearAutoAdvanceTimer();
+  }, [safeIndex, clearAutoAdvanceTimer]);
+
+  // Bilgiler tamamlandığında otomatik olarak bir sonraki slayta / adıma geçiş
+  const currentSlideId = currentSlide?.id ?? '';
+  const currentIsComplete = Boolean(currentSlide?.isComplete);
+  const currentTrigger = currentSlide?.autoAdvanceTrigger ?? 'select';
+  const currentFingerprint = currentSlide?.completionFingerprint ?? '';
+
+  useEffect(() => {
+    clearAutoAdvanceTimer();
+    if (disabled || !currentSlideId || !currentIsComplete || !hasInteractedRef.current) {
+      return;
+    }
+
+    const delayMs = currentTrigger === 'text' ? 1600 : 520;
+    autoAdvanceTimerRef.current = setTimeout(() => {
+      // Kullanıcı başka bir açılır menüde veya metin alanında aktif değilse ya da bekleme süresi dolduysa geç
+      goNextSlide();
+    }, delayMs);
+
+    return () => clearAutoAdvanceTimer();
+  }, [
+    clearAutoAdvanceTimer,
+    currentFingerprint,
+    currentIsComplete,
+    currentSlideId,
+    currentTrigger,
+    disabled,
+    goNextSlide,
+  ]);
+
+  const markInteracted = useCallback(() => {
+    hasInteractedRef.current = true;
+  }, []);
+
+  const handleFieldBlurCapture = useCallback(
+    (e: React.FocusEvent<HTMLDivElement>) => {
+      if (disabled || !currentIsComplete || !hasInteractedRef.current) return;
+      const related = e.relatedTarget as Node | null;
+      // Odak kart içindeki başka bir alana (örn. 2. input'a) geçiyorsa erken atlama
+      if (related && slideContentRef.current?.contains(related)) {
+        return;
+      }
+      if (currentTrigger === 'text') {
+        clearAutoAdvanceTimer();
+        autoAdvanceTimerRef.current = setTimeout(() => {
+          goNextSlide();
+        }, 350);
+      }
+    },
+    [clearAutoAdvanceTimer, currentIsComplete, currentTrigger, disabled, goNextSlide],
+  );
+
+  // Enter tuşu ile tek satır inputlardan anında geçiş
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (disabled) return;
@@ -76,14 +154,14 @@ export function ConversationalStepSlides({
       if (tag === 'textarea' || tag === 'button' || target.getAttribute('role') === 'combobox') {
         return;
       }
-      if (tag === 'input') {
+      if (tag === 'input' && currentIsComplete) {
         e.preventDefault();
         goNextSlide();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [disabled, goNextSlide]);
+  }, [currentIsComplete, disabled, goNextSlide]);
 
   if (!currentSlide) return null;
 
@@ -200,8 +278,14 @@ export function ConversationalStepSlides({
 
                   {/* SAĞ İÇERİK VE FORM ALANI */}
                   <div
+                    ref={slideContentRef}
+                    onPointerDownCapture={markInteracted}
+                    onInputCapture={markInteracted}
+                    onChangeCapture={markInteracted}
+                    onKeyDownCapture={markInteracted}
+                    onBlurCapture={handleFieldBlurCapture}
                     className={cn(
-                      'flex-1 min-w-0 flex flex-col justify-between gap-5 py-2',
+                      'flex-1 min-w-0 flex flex-col justify-center gap-6 py-2',
                       currentSlide.imageUrl && 'sm:border-l sm:border-slate-100 dark:sm:border-zinc-800/80 sm:pl-6',
                     )}
                   >
@@ -236,31 +320,8 @@ export function ConversationalStepSlides({
                     </div>
 
                     {/* Form Alanları */}
-                    <div className="space-y-3 my-auto">
+                    <div className="space-y-3">
                       {currentSlide.render()}
-                    </div>
-
-                    {/* Alt Trend-Stili Sıcak Geçiş Butonu */}
-                    <div className="pt-1 space-y-1.5">
-                      <button
-                        type="button"
-                        onClick={goNextSlide}
-                        disabled={disabled}
-                        className={cn(
-                          'w-full h-11 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer border',
-                          currentSlide.isComplete
-                            ? 'bg-amber-500 hover:bg-amber-600 text-white border-amber-500 shadow-sm shadow-amber-500/20'
-                            : 'bg-amber-50/90 hover:bg-amber-100/90 text-amber-900 border-amber-200/80 dark:bg-amber-950/30 dark:hover:bg-amber-950/50 dark:text-amber-200 dark:border-amber-800/60',
-                          disabled && 'opacity-50 cursor-not-allowed',
-                        )}
-                      >
-                        <span>{isLast ? 'Sonraki Adıma Geç' : 'Sonraki Soru'}</span>
-                        <ChevronRight className="h-4 w-4" />
-                      </button>
-                      <p className="text-center text-[10.5px] text-slate-400 dark:text-zinc-500 inline-flex items-center justify-center w-full gap-1">
-                        <CornerDownLeft className="h-3 w-3" />
-                        Enter tuşuyla da hızlıca geçebilirsiniz
-                      </p>
                     </div>
                   </div>
                 </motion.div>

@@ -3577,7 +3577,11 @@ export function CategoryListingForm({
                       question: 'Girişiminizin ilan başlığı nedir?',
                       hint: 'Yatırımcıların ilk göreceği kısa ve net başlığı yazın.',
                       imageUrl: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80',
-                      isComplete: Boolean(core.title?.trim()),
+                      autoAdvanceTrigger: 'text',
+                      completionFingerprint: `${core.title ?? ''}|${showDistinctProductName ? '1' : '0'}|${String(mergedCustomFields.productName ?? '')}`,
+                      isComplete:
+                        Boolean(core.title?.trim() && core.title.trim().length >= 3) &&
+                        (!showDistinctProductName || Boolean(String(mergedCustomFields.productName ?? '').trim())),
                       render: () => (
                         <div className="space-y-3">
                           <CoreListingFields
@@ -3627,6 +3631,8 @@ export function CategoryListingForm({
                       question: 'Hangi ana sektörde faaliyet gösteriyorsunuz?',
                       hint: 'Ana sektörünüzü seçin ve varsa kuruluş yılınızı ekleyin.',
                       imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=500&q=80',
+                      autoAdvanceTrigger: 'select',
+                      completionFingerprint: `${String(mergedCustomFields.sector ?? '')}|${String(mergedCustomFields.foundedYear ?? '')}`,
                       isComplete: Boolean(String(mergedCustomFields.sector ?? '').trim()),
                       render: () => (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
@@ -3663,6 +3669,8 @@ export function CategoryListingForm({
                       question: 'Ürününüz şu anda hangi durumda?',
                       hint: 'Geliştirme ve canlı kullanım aşamanızı seçin.',
                       imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80',
+                      autoAdvanceTrigger: 'select',
+                      completionFingerprint: String(mergedCustomFields.productStatus ?? ''),
                       isComplete: Boolean(String(mergedCustomFields.productStatus ?? '').trim()),
                       render: () =>
                         fieldByKey.get('productStatus') ? (
@@ -3682,6 +3690,8 @@ export function CategoryListingForm({
                       question: 'Girişiminiz hangi şehir ve ilçede bulunuyor?',
                       hint: 'Merkez lokasyonunuz yatırımcı eşleşmelerinde kullanılır.',
                       imageUrl: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=500&q=80',
+                      autoAdvanceTrigger: 'select',
+                      completionFingerprint: String(core.city ?? ''),
                       isComplete: Boolean(core.city?.trim()),
                       render: () => (
                         <CoreListingFields
@@ -3713,6 +3723,8 @@ export function CategoryListingForm({
                       question: 'Gelir modeliniz ve hedef müşteriniz nedir?',
                       hint: 'Birden fazla iş modeli ve müşteri segmenti seçebilirsiniz.',
                       imageUrl: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=500&q=80',
+                      autoAdvanceTrigger: 'select',
+                      completionFingerprint: `${JSON.stringify(mergedCustomFields.businessModel ?? [])}|${JSON.stringify(mergedCustomFields.targetCustomer ?? [])}`,
                       isComplete: Boolean(
                         Array.isArray(mergedCustomFields.businessModel) &&
                           mergedCustomFields.businessModel.length > 0 &&
@@ -3746,6 +3758,8 @@ export function CategoryListingForm({
                       question: 'Hangi problemi çözüyorsunuz ve farkınız nedir?',
                       hint: 'Problem, çözüm ve rakiplerden ayrıştığınız noktayı özetleyin.',
                       imageUrl: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=500&q=80',
+                      autoAdvanceTrigger: 'text',
+                      completionFingerprint: `${String(mergedCustomFields.problem ?? '')}|${String(mergedCustomFields.solution ?? '')}|${String(mergedCustomFields.differentiation ?? '')}`,
                       isComplete: Boolean(
                         String(mergedCustomFields.problem ?? '').trim() &&
                           String(mergedCustomFields.solution ?? '').trim() &&
