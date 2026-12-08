@@ -96,6 +96,9 @@ export function ConversationalStepSlides({
     setActiveIndex((prev) => Math.max(0, prev - 1));
   }, [clearAutoAdvanceTimer, isFirst]);
 
+  const goNextSlideRef = useRef(goNextSlide);
+  goNextSlideRef.current = goNextSlide;
+
   // Slayt değiştiğinde etkileşim bayrağını ve bekleyen zamanlayıcıyı sıfırla
   useEffect(() => {
     hasInteractedRef.current = false;
@@ -124,9 +127,9 @@ export function ConversationalStepSlides({
       return;
     }
 
-    const delayMs = currentTrigger === 'text' ? 950 : 420;
+    const delayMs = currentTrigger === 'text' ? 900 : 420;
     autoAdvanceTimerRef.current = setTimeout(() => {
-      goNextSlide();
+      goNextSlideRef.current();
     }, delayMs);
 
     return () => clearAutoAdvanceTimer();
@@ -137,7 +140,6 @@ export function ConversationalStepSlides({
     currentSlideId,
     currentTrigger,
     disabled,
-    goNextSlide,
   ]);
 
   const markInteracted = useCallback(() => {
@@ -146,7 +148,9 @@ export function ConversationalStepSlides({
 
   const handleFieldBlurCapture = useCallback(
     (e: React.FocusEvent<HTMLDivElement>) => {
-      if (disabled || !currentIsComplete || !hasInteractedRef.current) return;
+      if (disabled || !currentIsComplete) return;
+      const valueChangedOnThisSlide = currentFingerprint !== initialFingerprintRef.current;
+      if (!valueChangedOnThisSlide && !hasInteractedRef.current) return;
       const related = e.relatedTarget as Node | null;
       // Odak kart içindeki başka bir alana (örn. 2. input'a) geçiyorsa erken atlama
       if (related && slideContentRef.current?.contains(related)) {
@@ -155,11 +159,11 @@ export function ConversationalStepSlides({
       if (currentTrigger === 'text') {
         clearAutoAdvanceTimer();
         autoAdvanceTimerRef.current = setTimeout(() => {
-          goNextSlide();
-        }, 350);
+          goNextSlideRef.current();
+        }, 300);
       }
     },
-    [clearAutoAdvanceTimer, currentIsComplete, currentTrigger, disabled, goNextSlide],
+    [clearAutoAdvanceTimer, currentFingerprint, currentIsComplete, currentTrigger, disabled],
   );
 
   // Enter tuşu ile tek satır inputlardan anında geçiş
@@ -175,12 +179,12 @@ export function ConversationalStepSlides({
       }
       if (tag === 'input' && currentIsComplete) {
         e.preventDefault();
-        goNextSlide();
+        goNextSlideRef.current();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentIsComplete, disabled, goNextSlide]);
+  }, [currentIsComplete, disabled]);
 
   if (!currentSlide) return null;
 
