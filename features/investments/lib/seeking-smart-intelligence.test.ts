@@ -1,0 +1,118 @@
+import { describe, expect, it } from 'vitest';
+import {
+  INVESTOR_SECTOR_OPTIONS,
+  BUSINESS_MODEL_OPTIONS,
+  TARGET_CUSTOMER_OPTIONS,
+  PRODUCT_STATUS_OPTIONS,
+  SEEKING_INVESTMENT_AMOUNT_RANGES,
+  USE_OF_FUNDS_OPTIONS,
+} from '@/features/listings/config/listing-field-options';
+import {
+  rankSeekingFieldOptions,
+  computeSeekingSmartCascade,
+  estimateValuationFromOffer,
+} from '@/features/investments/lib/seeking-smart-intelligence';
+import { isSeekingCustomFieldVisible } from '@/features/investments/lib/seeking-form-visibility';
+
+describe('seeking-smart-intelligence', () => {
+  it('infers AI / SaaS / Fintech sectors from manual title and product name', () => {
+    const res = rankSeekingFieldOptions('sector', INVESTOR_SECTOR_OPTIONS, {
+      title: 'Rota360 AI E-Fatura SaaS Otomasyonu',
+      values: { productName: 'Rota360 ERP' },
+    });
+
+    expect(res.topMatch).toBeTruthy();
+    expect(['SaaS / Yazılım', 'Yapay zeka', 'Fintech']).toContain(res.rankedOptions[0]);
+    expect(res.recommendedSet.has('SaaS / Yazılım')).toBe(true);
+    expect(res.recommendedSet.has('Yapay zeka')).toBe(true);
+  });
+
+  it('prioritizes B2B / KOBİ / Enterprise customers when SaaS + KOBİ manual text is entered', () => {
+    const res = rankSeekingFieldOptions('targetCustomer', TARGET_CUSTOMER_OPTIONS, {
+      title: 'KOBİ ler için Yapay Zeka ERP',
+      values: {
+        sector: 'SaaS / Yazılım',
+        businessModel: ['SaaS', 'Abonelik'],
+      },
+    });
+
+    expect(['B2B', 'KOBİ']).toContain(res.rankedOptions[0]);
+    expect(res.recommendedSet.has('KOBİ')).toBe(true);
+    expect(res.recommendedSet.has('B2B')).toBe(true);
+  });
+
+  it('prioritizes SaaS & Abonelik business models for Yapay zeka sector', () => {
+    const res = rankSeekingFieldOptions('businessModel', BUSINESS_MODEL_OPTIONS, {
+      title: 'AI Otomasyon Platformu',
+      values: { sector: 'Yapay zeka' },
+    });
+
+    expect(res.rankedOptions[0]).toBe('SaaS');
+    expect(res.recommendedSet.has('Abonelik')).toBe(true);
+  });
+
+  it('ranks productStatus and investmentAmount based on startup stage', () => {
+    const prod = rankSeekingFieldOptions('productStatus', PRODUCT_STATUS_OPTIONS, {
+      values: { stage: 'MVP aşaması' },
+    });
+    expect(prod.rankedOptions[0]).toBe('MVP');
+    expect(prod.recommendedSet.has('Beta')).toBe(true);
+
+    const amount = rankSeekingFieldOptions('investmentAmount', SEEKING_INVESTMENT_AMOUNT_RANGES, {
+      values: { stage: 'Büyüme aşaması' },
+    });
+    expect(amount.rankedOptions[0]).toBe('2.500.000 - 5.000.000 TL');
+  });
+
+  it('prioritizes AI / software funds for Yapay zeka + MVP', () => {
+    const funds = rankSeekingFieldOptions('useOfFunds', USE_OF_FUNDS_OPTIONS, {
+      values: { sector: 'Yapay zeka', stage: 'MVP aşaması' },
+    });
+
+    expect(funds.recommendedSet.has('Yapay zeka')).toBe(true);
+    expect(funds.recommendedSet.has('Yazılım geliştirme')).toBe(true);
+  });
+
+  it('cascades smart defaults for Fikir aşaması without overwriting existing user values', () => {
+    const emptyCascade = computeSeekingSmartCascade('stage', 'Fikir aşaması', {});
+    expect(emptyCascade).toEqual({
+      productStatus: 'Fikir',
+      revenueStatus: 'Gelir yok',
+      tractionStatus: 'Müşteri yok',
+    });
+
+    const partialCascade = computeSeekingSmartCascade('stage', 'Fikir aşaması', {
+      productStatus: 'MVP',
+    });
+    expect(partialCascade.productStatus).toBeUndefined();
+    expect(partialCascade.revenueStatus).toBe('Gelir yok');
+  });
+
+  it('hides demoUrl for pure idea stage', () => {
+    expect(
+      isSeekingCustomFieldVisible('demoUrl', {
+        customFields: { stage: 'Fikir aşaması', productStatus: 'Fikir' },
+      }),
+    ).toBe(false);
+
+    expect(
+      isSeekingCustomFieldVisible('demoUrl', {
+        customFields: { stage: 'MVP aşaması', productStatus: 'MVP' },
+      }),
+    ).toBe(true);
+  });
+
+  it('estimates implied post-money valuation from range midpoint and equity %', () => {
+    expect(
+      estimateValuationFromOffer('500.000 - 1.000.000 TL', '', 10),
+    ).toBe('7.500.000 TL');
+
+    expect(
+      estimateValuationFromOffer('Özel tutar', '2.000.000', 20),
+    ).toBe('10.000.000 TL');
+
+    expect(
+      estimateValuationFromOffer('500.000 - 1.000.000 TL', '', 'Belirtilmedi'),
+    ).toBeNull();
+  });
+});

@@ -3,6 +3,7 @@
  * Canonical customFields keys stay unchanged; only UI and write-through mapping change.
  */
 import { CUSTOM_INVESTMENT_AMOUNT_OPTION } from '@/features/listings/config/listing-field-options';
+import { computeSeekingSmartCascade } from '@/features/investments/lib/seeking-smart-intelligence';
 
 export const SEEKING_REVENUE_NONE = 'Gelir yok';
 export const SEEKING_TRACTION_NONE = 'Müşteri yok';
@@ -122,6 +123,11 @@ export function isSeekingCustomFieldVisible(
       return hasCustomers && isUserBasedCustomer(customFields);
     case 'growthRate':
       return hasRevenue;
+    case 'demoUrl':
+      return !(
+        asText(customFields.stage) === 'Fikir aşaması' &&
+        (asText(customFields.productStatus) === 'Fikir' || !asText(customFields.productStatus))
+      );
     case 'useOfFundsDetail':
       return Boolean(
         input.revealUseOfFundsDetail
@@ -142,11 +148,18 @@ export function filterVisibleSeekingCustomFields(
 export function seekingFieldChangeExtras(
   key: string,
   value: unknown,
+  currentValues: Record<string, unknown> = {},
 ): Record<string, unknown> {
-  if (key !== 'mrr') return {};
-  const extras: Record<string, unknown> = { monthlyRevenue: value };
-  const arr = deriveArrFromMrr(value);
-  if (arr) extras.arr = arr;
+  const extras: Record<string, unknown> = computeSeekingSmartCascade(
+    key,
+    value,
+    currentValues,
+  );
+  if (key === 'mrr') {
+    extras.monthlyRevenue = value;
+    const arr = deriveArrFromMrr(value);
+    if (arr) extras.arr = arr;
+  }
   return extras;
 }
 

@@ -1937,7 +1937,10 @@ export function CategoryListingForm({
         }
       }
       if (categoryId === CATEGORY_IDS.yatirimBul) {
-        const extras = seekingFieldChangeExtras(key, value);
+        const extras = seekingFieldChangeExtras(key, value, {
+          ...customFields,
+          [key]: value,
+        });
         for (const [extraKey, extraValue] of Object.entries(extras)) {
           setCustomField(extraKey, extraValue);
         }

@@ -46,6 +46,10 @@ import {
 import { SmartCustomSelector } from '@/features/shared/components/smart-custom-selector';
 import { getDistrictsForCity, getDistrictsForCities } from '@/features/shared/constants/turkish-districts';
 import { rankOptionsBySmartIntent } from '@/features/listings/lib/smart-field-matcher';
+import {
+  rankSeekingFieldOptions,
+  estimateValuationFromOffer,
+} from '@/features/investments/lib/seeking-smart-intelligence';
 
 /** Free-text name fields — Title Case on blur (İlk Harf Büyük). */
 const TITLE_CASE_FIELD_KEYS = new Set([
@@ -710,6 +714,26 @@ function FieldControl({
             currentLength={ui.maxLength ? stringLength : undefined}
             maxLength={ui.maxLength}
           />
+          {field.key === 'valuation' && !disabled ? (() => {
+            const suggestedVal = estimateValuationFromOffer(
+              context?.values?.investmentAmount,
+              context?.values?.investmentAmountCustom,
+              context?.values?.equityOffered,
+            );
+            if (!suggestedVal || stringValue === suggestedVal) return null;
+            return (
+              <div className="pt-1 flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => onChange(suggestedVal)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200/80 bg-blue-50/80 px-2.5 py-1 text-[11px] font-semibold text-blue-700 hover:bg-blue-100/80 dark:border-blue-800/60 dark:bg-blue-950/40 dark:text-blue-300 transition-colors cursor-pointer"
+                >
+                  <span>✨ Tahmini Değerleme: {suggestedVal}</span>
+                  <span className="underline">Uygula</span>
+                </button>
+              </div>
+            );
+          })() : null}
         </div>
       );
     }
@@ -861,11 +885,23 @@ function FieldControl({
     case 'enum': {
       let options = field.options ?? [];
       const titleContext = String(context?.coreTitle ?? context?.values?.title ?? '');
+      const seekingRank = rankSeekingFieldOptions(field.key, options, {
+        title: titleContext,
+        values: context?.values,
+      });
       const smartRank = rankOptionsBySmartIntent(options, titleContext, field.key);
-      if (smartRank.bestMatch) {
+      const recommendedSet = new Set<string>();
+
+      if (seekingRank.recommendedSet.size > 0) {
+        options = seekingRank.rankedOptions;
+        seekingRank.recommendedSet.forEach((opt) => recommendedSet.add(opt));
+      } else if (smartRank.bestMatch) {
         options = smartRank.rankedOptions;
+        options.forEach((opt) => {
+          if (smartRank.isMatch(opt)) recommendedSet.add(opt);
+        });
       }
-      if (field.key === 'primarySector' && !smartRank.bestMatch) {
+      if (field.key === 'primarySector' && recommendedSet.size === 0) {
         options = sortSectorsPopularThenAz(options);
       }
       if (field.key === 'desiredRole') {
@@ -913,7 +949,7 @@ function FieldControl({
             </SelectTrigger>
             <SelectContent themeColor={context?.themeColor}>
               {options.map((opt) => {
-                const isRecommended = smartRank.isMatch(opt);
+                const isRecommended = recommendedSet.has(opt);
                 return (
                   <SelectItem key={opt} value={opt}>
                     <span className="flex items-center gap-1.5">
@@ -936,7 +972,14 @@ function FieldControl({
 
     case 'multi-enum': {
       let options = field.options ?? [];
-      if (field.key === 'sectors' || field.key === 'preferredSectors') {
+      const titleContext = String(context?.coreTitle ?? context?.values?.title ?? '');
+      const seekingRank = rankSeekingFieldOptions(field.key, options, {
+        title: titleContext,
+        values: context?.values,
+      });
+      if (seekingRank.recommendedSet.size > 0) {
+        options = seekingRank.rankedOptions;
+      } else if (field.key === 'sectors' || field.key === 'preferredSectors') {
         options = sortSectorsPopularThenAz(options);
       }
 
@@ -948,6 +991,7 @@ function FieldControl({
             value={value}
             onChange={onChange}
             options={options}
+            recommendedOptions={seekingRank.recommendedSet}
             disabled={disabled}
             error={error}
             placeholder={
