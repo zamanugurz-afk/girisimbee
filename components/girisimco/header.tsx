@@ -196,6 +196,13 @@ export function Header() {
     setMobileOpen(false);
   };
 
+  const handleCreateListingClick = () => {
+    closeAllMenus();
+    if (pathname === '/ilan/olustur' && typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('gc:create-listing-home'));
+    }
+  };
+
   return (
     <header
       ref={headerRef}
@@ -549,7 +556,7 @@ export function Header() {
             className="hidden sm:inline-flex h-8.5 xl:h-9 rounded-full bg-gradient-to-r from-emerald-500 to-[#00A86B] hover:from-emerald-600 hover:to-[#00925D] px-3 xl:px-4 text-xs font-black text-white shadow-sm shadow-emerald-500/25 hover:shadow-md hover:shadow-emerald-500/35 hover:scale-[1.02] active:scale-[0.98] transition-all whitespace-nowrap"
             asChild
           >
-            <Link href="/ilan/olustur">
+            <Link href="/ilan/olustur" onClick={handleCreateListingClick}>
               <Plus className="mr-1 h-3.5 w-3.5 stroke-[2.5]" />
               {MVP_COPY.postCta}
             </Link>
@@ -690,7 +697,7 @@ export function Header() {
               <ThemeToggle />
             </div>
             <Button size="sm" className="w-full rounded-full bg-[#00A86B] hover:bg-[#00925D] font-bold" asChild>
-              <Link href="/ilan/olustur" onClick={closeAllMenus}>
+              <Link href="/ilan/olustur" onClick={handleCreateListingClick}>
                 <Plus className="mr-1 h-3.5 w-3.5" />
                 {MVP_COPY.postCta}
               </Link>

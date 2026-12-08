@@ -264,6 +264,29 @@ function CreateListingContent() {
     router.push('/ilan/olustur');
   }
 
+  // Üst menüdeki "+ İlan Ver" butonuna basıldığında her zaman İlan Ver ana ekranına dön
+  useEffect(() => {
+    const handleResetHome = () => {
+      setOverrideCategory(null);
+      setOverrideIntent(null);
+      setCareerHubOpen(false);
+      setGuestBrowseCategories(false);
+      router.push('/ilan/olustur');
+    };
+    window.addEventListener('gc:create-listing-home', handleResetHome);
+    return () => window.removeEventListener('gc:create-listing-home', handleResetHome);
+  }, [router]);
+
+  // URL /ilan/olustur (parametresiz) olduğunda yerel kategori seçimini sıfırla
+  const searchKey = searchParams.toString();
+  useEffect(() => {
+    if (!searchKey) {
+      setOverrideCategory(null);
+      setOverrideIntent(null);
+      setCareerHubOpen(false);
+    }
+  }, [searchKey]);
+
   async function handlePublish(values: ListingFormValues) {
     let currentUser = user;
     if (!currentUser) {
