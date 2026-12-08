@@ -3590,54 +3590,156 @@ export function CategoryListingForm({
               ) : null}
 
               {isSeekingIdentityStep ? (
-                <CoreListingFields
-                  values={core}
-                  onChange={handleCoreChange}
-                  include={['title']}
-                  labels={coreFieldLabels}
-                  fieldUi={coreFieldUi}
-                  errors={{
-                    title: resolveFieldError(fieldErrors, 'title'),
-                  }}
-                  disabled={disabled || isBusy}
-                  themeColor={categoryThemeColor}
-                />
-              ) : null}
+                <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 items-start">
+                  {/* Orta İnce Dikey Ayrım Çizgisi */}
+                  <div
+                    aria-hidden="true"
+                    className={cn(
+                      'hidden md:block absolute left-1/2 top-0 bottom-0 -ml-px w-px pointer-events-none',
+                      theme.dividerColor,
+                    )}
+                  />
 
-              {isSeekingIdentityStep ? (
-                <div className="space-y-3">
-                  <div className="flex items-start gap-2">
-                    <Checkbox
-                      id="seeking-distinct-product-name"
-                      checked={showDistinctProductName}
-                      onCheckedChange={(checked) => {
-                        const next = checked === true;
-                        setShowDistinctProductName(next);
-                        if (!next) setCustomField('productName', '');
+                  {/* SOL SÜTUN: Girişim Kimliği ve Konum */}
+                  <div className="space-y-3 w-full min-w-0">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+                      Girişim Kimliği ve Konum
+                    </p>
+
+                    <CoreListingFields
+                      values={core}
+                      onChange={handleCoreChange}
+                      include={['title']}
+                      labels={coreFieldLabels}
+                      fieldUi={coreFieldUi}
+                      errors={{
+                        title: resolveFieldError(fieldErrors, 'title'),
                       }}
                       disabled={disabled || isBusy}
+                      themeColor={categoryThemeColor}
                     />
-                    <Label
-                      htmlFor="seeking-distinct-product-name"
-                      className="text-sm font-normal leading-5"
-                    >
-                      Ürün veya marka adı girişim adından farklı
-                    </Label>
-                  </div>
-                  {showDistinctProductName && fieldByKey.get('productName') ? (
-                    <DynamicField
-                      field={fieldByKey.get('productName')!}
-                      value={mergedCustomFields.productName}
-                      onChange={(val) => handleCustomFieldChange('productName', val)}
-                      error={resolveFieldError(fieldErrors, 'productName')}
-                      disabled={disabled || isBusy}
-                      context={dynamicFieldContext}
-                    />
-                  ) : null}
-                </div>
-              ) : null}
 
-              {isFormStep && stepIndex === 0 && (categoryId === CATEGORY_IDS.isletmeDevri || categoryId === CATEGORY_IDS.bayilikAl || categoryId === CATEGORY_IDS.ortakBul) ? (
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2">
+                        <Checkbox
+                          id="seeking-distinct-product-name"
+                          checked={showDistinctProductName}
+                          onCheckedChange={(checked) => {
+                            const next = checked === true;
+                            setShowDistinctProductName(next);
+                            if (!next) setCustomField('productName', '');
+                          }}
+                          disabled={disabled || isBusy}
+                        />
+                        <Label
+                          htmlFor="seeking-distinct-product-name"
+                          className="text-xs font-normal leading-4 cursor-pointer"
+                        >
+                          Ürün veya marka adı girişim adından farklı
+                        </Label>
+                      </div>
+                      {showDistinctProductName && fieldByKey.get('productName') ? (
+                        <DynamicField
+                          field={fieldByKey.get('productName')!}
+                          value={mergedCustomFields.productName}
+                          onChange={(val) => handleCustomFieldChange('productName', val)}
+                          error={resolveFieldError(fieldErrors, 'productName')}
+                          disabled={disabled || isBusy}
+                          context={dynamicFieldContext}
+                        />
+                      ) : null}
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+                      {fieldByKey.get('sector') ? (
+                        <div className="min-w-0">
+                          <DynamicField
+                            field={fieldByKey.get('sector')!}
+                            value={mergedCustomFields.sector}
+                            onChange={(val) => handleCustomFieldChange('sector', val)}
+                            error={resolveFieldError(fieldErrors, 'sector')}
+                            disabled={disabled || isBusy}
+                            context={dynamicFieldContext}
+                          />
+                        </div>
+                      ) : null}
+                      {fieldByKey.get('foundedYear') ? (
+                        <div className="min-w-0">
+                          <DynamicField
+                            field={fieldByKey.get('foundedYear')!}
+                            value={mergedCustomFields.foundedYear}
+                            onChange={(val) => handleCustomFieldChange('foundedYear', val)}
+                            error={resolveFieldError(fieldErrors, 'foundedYear')}
+                            disabled={disabled || isBusy}
+                            context={dynamicFieldContext}
+                          />
+                        </div>
+                      ) : null}
+                    </div>
+
+                    {fieldByKey.get('productStatus') ? (
+                      <div className="min-w-0">
+                        <DynamicField
+                          field={fieldByKey.get('productStatus')!}
+                          value={mergedCustomFields.productStatus}
+                          onChange={(val) => handleCustomFieldChange('productStatus', val)}
+                          error={resolveFieldError(fieldErrors, 'productStatus')}
+                          disabled={disabled || isBusy}
+                          context={dynamicFieldContext}
+                        />
+                      </div>
+                    ) : null}
+
+                    <CoreListingFields
+                      values={core}
+                      onChange={(next) => {
+                        const cityChanged = next.city !== core.city;
+                        handleCoreChange(next);
+                        if (cityChanged) {
+                          setCustomField('district', '');
+                          setCustomField('districtOther', '');
+                        }
+                      }}
+                      include={['city']}
+                      extendedCities={usesExtendedCities}
+                      cityRequired
+                      labels={coreFieldLabels}
+                      fieldUi={coreFieldUi}
+                      errors={{
+                        city: resolveFieldError(fieldErrors, 'city'),
+                      }}
+                      disabled={disabled || isBusy}
+                      themeColor={categoryThemeColor}
+                    />
+                  </div>
+
+                  {/* SAĞ SÜTUN: İş Modeli ve Ürün Değer Önerisi */}
+                  <div className="space-y-3 w-full min-w-0">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+                      İş Modeli ve Ürün Değer Önerisi
+                    </p>
+
+                    {(['businessModel', 'targetCustomer', 'problem', 'solution', 'differentiation'] as const).map(
+                      (key) => {
+                        const field = fieldByKey.get(key);
+                        if (!field) return null;
+                        return (
+                          <div key={key} className="min-w-0">
+                            <DynamicField
+                              field={field}
+                              value={mergedCustomFields[key]}
+                              onChange={(val) => handleCustomFieldChange(key, val)}
+                              error={resolveFieldError(fieldErrors, key)}
+                              disabled={disabled || isBusy}
+                              context={dynamicFieldContext}
+                            />
+                          </div>
+                        );
+                      },
+                    )}
+                  </div>
+                </div>
+              ) : isFormStep && stepIndex === 0 && (categoryId === CATEGORY_IDS.isletmeDevri || categoryId === CATEGORY_IDS.bayilikAl || categoryId === CATEGORY_IDS.ortakBul) ? (
                 <div className="space-y-4">
                   {userCompanies.length > 0 && (fieldByKey.get('businessName') || fieldByKey.get('companyName')) && (
                     <div className="flex items-center justify-between text-xs px-3 py-2 bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-800/40 rounded-lg">
@@ -4287,30 +4389,6 @@ export function CategoryListingForm({
                 >
                   Kullanım detayı ekle
                 </Button>
-              ) : null}
-
-              {isSeekingIdentityStep ? (
-                <CoreListingFields
-                  values={core}
-                  onChange={(next) => {
-                    const cityChanged = next.city !== core.city;
-                    handleCoreChange(next);
-                    if (cityChanged) {
-                      setCustomField('district', '');
-                      setCustomField('districtOther', '');
-                    }
-                  }}
-                  include={['city']}
-                  extendedCities={usesExtendedCities}
-                  cityRequired
-                  labels={coreFieldLabels}
-                  fieldUi={coreFieldUi}
-                  errors={{
-                    city: resolveFieldError(fieldErrors, 'city'),
-                  }}
-                  disabled={disabled || isBusy}
-                  themeColor={categoryThemeColor}
-                />
               ) : null}
 
               {currentStep.meta?.includes('tags') && (

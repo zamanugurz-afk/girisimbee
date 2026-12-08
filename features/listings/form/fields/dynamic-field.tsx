@@ -775,7 +775,7 @@ function FieldControl({
 
       return (
         <>
-          <div className="grid gap-1.5 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          <div className="grid gap-1.5 grid-cols-2 sm:grid-cols-3">
             {options.map((option) => {
               const checked = selected.includes(option);
               return (
