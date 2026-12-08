@@ -170,8 +170,9 @@ function CreateListingContent() {
         <main
           className={cn(
             'relative mx-auto bg-[#FAFBFC] px-4 pb-12 pt-[calc(var(--gc-header-height,3.75rem)+1.25rem)] sm:pt-[calc(var(--gc-header-height,3.75rem)+1.75rem)] dark:bg-background lg:px-8',
-            'max-w-[1400px]',
+            'w-full',
           )}
+          style={{ maxWidth: 1520 }}
         >
           <CreateListingCategoryPicker
             onSelect={selectCategory}
@@ -635,8 +636,9 @@ function CreateListingContent() {
     <main
       className={cn(
         'relative mx-auto bg-[#FAFBFC] px-4 pt-[calc(var(--gc-header-height,3.75rem)+1.75rem)] pb-10 dark:bg-background sm:px-6 lg:px-8',
-        'w-full max-w-[1440px] min-h-screen flex flex-col justify-center',
+        'w-full min-h-screen flex flex-col justify-center',
       )}
+      style={{ maxWidth: !categoryId ? 1520 : 1440 }}
     >
       {!categoryId ? (
         <CreateListingCategoryPicker
