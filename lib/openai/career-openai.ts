@@ -2,7 +2,7 @@ import 'server-only';
 
 /** Product default — keep in sync with the production health check. */
 export const CAREER_OPENAI_MODEL = 'gpt-4o-mini-2024-07-18';
-export const CAREER_GEMINI_MODEL = 'gemini-1.5-flash';
+export const CAREER_GEMINI_MODEL = 'gemini-2.0-flash';
 
 export class OpenAiUnavailableError extends Error {
   constructor(message = 'AI şu anda kullanılamıyor. Formu manuel tamamlayabilirsiniz.') {

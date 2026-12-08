@@ -138,50 +138,54 @@ export function InvestmentAiAnalyzePanel({
   const showRestore = dismissedFingerprint === fingerprint && Boolean(cachedAnalyze?.professionalInvestmentSummary);
 
   return (
-    <div className="space-y-3 rounded-xl border border-primary/20 bg-primary/[0.03] px-3 py-3">
-      <div className="space-y-1">
-        <p className="text-sm font-medium text-foreground">AI ile yatırımcı özetini geliştir</p>
-        <p className="text-xs text-muted-foreground">
-          Girdiğiniz bilgilerden bir öneri hazırlar. Kullan demeden ilana yazılmaz.
-        </p>
-      </div>
-
-      {loading ? (
-        <p className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Loader2 className="h-3.5 w-3.5 animate-spin" />
-          Yatırımcı özeti hazırlanıyor…
-          <Button type="button" variant="ghost" size="sm" onClick={cancel}>
-            İptal
-          </Button>
-        </p>
-      ) : null}
-
-      {view === 'idle' ? (
-        <div className="flex flex-wrap gap-2">
-          <Button
-            type="button"
-            size="sm"
-            disabled={disabled || loading || !profileReady}
-            onClick={() => void startAnalyze()}
-          >
+    <div className="space-y-2.5 rounded-xl border border-primary/20 bg-primary/[0.03] px-3.5 py-2.5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="min-w-0">
+          <p className="text-xs sm:text-[13px] font-semibold text-foreground leading-snug">
             AI ile yatırımcı özetini geliştir
-          </Button>
-          {showRestore ? (
+          </p>
+          <p className="text-[11px] text-muted-foreground leading-snug">
+            Girdiğiniz bilgilerden öneri hazırlar. Kullan demeden ilana yazılmaz.
+          </p>
+        </div>
+
+        {loading ? (
+          <div className="flex items-center gap-2 text-xs text-muted-foreground shrink-0">
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            <span>Hazırlanıyor…</span>
+            <Button type="button" variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={cancel}>
+              İptal
+            </Button>
+          </div>
+        ) : view === 'idle' ? (
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <Button
               type="button"
-              variant="outline"
               size="sm"
-              disabled={disabled || loading}
-              onClick={() => {
-                setDismissedFingerprint(null);
-                void startAnalyze();
-              }}
+              className="h-8 px-3.5 rounded-lg text-xs font-semibold"
+              disabled={disabled || loading || !profileReady}
+              onClick={() => void startAnalyze()}
             >
-              Kayıtlı AI taslağını göster
+              AI ile geliştir
             </Button>
-          ) : null}
-        </div>
-      ) : null}
+            {showRestore ? (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-8 px-2.5 rounded-lg text-xs"
+                disabled={disabled || loading}
+                onClick={() => {
+                  setDismissedFingerprint(null);
+                  void startAnalyze();
+                }}
+              >
+                Kayıtlı taslağı göster
+              </Button>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
 
       {!profileReady ? (
         <p className="text-xs text-muted-foreground">
