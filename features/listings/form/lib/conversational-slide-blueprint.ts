@@ -312,7 +312,7 @@ export function buildGenericStepSlides(params: {
       id: `${stepId}-custom-${i}`,
       eyebrow,
       question,
-      hint: 'Tüm zorunlu alanları doldurduğunuzda otomatik olarak sonraki soruya geçilir.',
+      hint: 'Tüm zorunlu alanları doldurduktan sonra sağdaki ok ile sonraki soruya geçebilirsiniz.',
       imageUrl: pickVisualForKeys(chunk, stepId),
       coreKeys: [],
       customKeys: chunk,
