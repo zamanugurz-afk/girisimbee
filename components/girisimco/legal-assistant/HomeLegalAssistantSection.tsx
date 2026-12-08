@@ -389,13 +389,23 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
                 />
               </div>
 
-              {/* 2. 6 Adımlı Dikey Stepper Menüsü */}
+              {/* 2. Seçili Sektör Başlıklı 6 Adımlı Dikey Stepper Menüsü */}
               <div className="flex-1 min-h-0 flex flex-col p-3.5 rounded-2xl border border-slate-200/85 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/90 shadow-2xs">
-                <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100 dark:border-zinc-800/80 shrink-0">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                    Resmi Başvuru Adımları
-                  </span>
-                  <span className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-500/10 px-2.5 py-0.5 rounded-full tabular-nums">
+                <div className="flex items-center justify-between gap-2 pb-2.5 mb-2 border-b border-slate-100 dark:border-zinc-800/80 shrink-0">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="text-lg shrink-0 p-1.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200/70 dark:border-zinc-700 leading-none">
+                      {currentRoadmap.emoji}
+                    </span>
+                    <div className="min-w-0">
+                      <h4 className="text-xs font-bold text-slate-900 dark:text-zinc-100 truncate leading-tight">
+                        {currentRoadmap.sectorName}
+                      </h4>
+                      <p className="text-[10.5px] text-indigo-700 dark:text-indigo-400 font-semibold truncate mt-0.5">
+                        {selectedCity} • {selectedDistrict}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded-full tabular-nums shrink-0">
                     {activeStep} / 6
                   </span>
                 </div>
@@ -457,26 +467,12 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
                     );
                   })}
                 </div>
-              </div>
 
-            {/* Sol Alt Özet Sektör Rozeti */}
-            <div className="p-3 rounded-2xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200/80 dark:border-zinc-700/80 space-y-1 shrink-0">
-              <div className="flex items-center gap-2">
-                <span className="text-xl shrink-0">{currentRoadmap.emoji}</span>
-                <div className="min-w-0">
-                  <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 block truncate">
-                    {currentRoadmap.sectorName}
-                  </span>
-                  <span className="text-[10.5px] text-muted-foreground block truncate">
-                    {selectedCity} - {selectedDistrict}
-                  </span>
+                <div className="pt-2 mt-2 border-t border-slate-100 dark:border-zinc-800 flex items-center gap-1.5 text-[10.5px] text-indigo-700 dark:text-indigo-300 font-bold shrink-0">
+                  <ShieldCheck className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                  <span className="truncate">2026 Mevzuatı Tam Uyumlu</span>
                 </div>
               </div>
-              <div className="flex items-center gap-1 text-[10px] text-indigo-700 dark:text-indigo-300 font-bold pt-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" />
-                <span>2026 Mevzuatı Tam Uyumlu</span>
-              </div>
-            </div>
           </div>
 
           {/* ========================================================================= */}

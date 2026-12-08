@@ -496,13 +496,23 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                 />
               </div>
 
-              {/* 2. 7 Adımlı Dikey Stepper Kartı */}
+              {/* 2. Seçili Sektör Başlıklı 7 Adımlı Dikey Stepper Kartı */}
               <div className="flex-1 min-h-0 flex flex-col p-3.5 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs">
-                <div className="flex items-center justify-between px-0.5 pb-2 mb-2 border-b border-slate-100 dark:border-zinc-800 shrink-0">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                    Planlama Adımları
-                  </span>
-                  <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-full tabular-nums">
+                <div className="flex items-center justify-between gap-2 pb-2.5 mb-2 border-b border-slate-100 dark:border-zinc-800 shrink-0">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="text-lg shrink-0 p-1.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200/70 dark:border-zinc-700 leading-none">
+                      {activeTemplate.emoji}
+                    </span>
+                    <div className="min-w-0">
+                      <h4 className="text-xs font-bold text-slate-900 dark:text-zinc-100 truncate leading-tight">
+                        {activeTemplate.name}
+                      </h4>
+                      <p className="text-[10.5px] text-amber-700 dark:text-amber-400 font-semibold truncate mt-0.5">
+                        {selectedCity} • {selectedDistrict} ({m2} m²)
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full tabular-nums shrink-0">
                     {activeStep} / 7
                   </span>
                 </div>
@@ -554,30 +564,14 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                     );
                   })}
                 </div>
-              </div>
 
-            {/* 3. Tek Parça Seçili Sektör ve 2026 Mevzuat Alt Kartı (Taşma Olmadan) */}
-            <div className="p-2.5 rounded-2xl bg-slate-50/90 dark:bg-zinc-800/50 border border-slate-200/85 dark:border-zinc-700/60 shadow-2xs space-y-2 shrink-0">
-              <div className="flex items-center gap-2.5">
-                <span className="text-lg shrink-0 p-1.5 rounded-xl bg-white dark:bg-zinc-800 shadow-2xs border border-slate-200/70 dark:border-zinc-700 leading-none">
-                  {activeTemplate.emoji}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h4 className="text-xs font-bold text-slate-900 dark:text-zinc-100 truncate">
-                    {activeTemplate.name}
-                  </h4>
-                  <p className="text-[10.5px] text-amber-700 dark:text-amber-400 font-semibold truncate mt-0.5">
-                    {selectedCity} • {selectedDistrict} ({m2} m²)
-                  </p>
+                <div className="pt-2 mt-2 border-t border-slate-100 dark:border-zinc-800 flex items-center gap-1.5 text-[10.5px] text-muted-foreground shrink-0">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden />
+                  <span className="truncate">
+                    <strong className="text-slate-700 dark:text-zinc-200">2026 Mevzuat Uyumlu</strong> · m² ve harçlar canlı
+                  </span>
                 </div>
               </div>
-              <div className="pt-1.5 border-t border-slate-200/70 dark:border-zinc-700/60 flex items-center gap-1.5 text-[10.5px] text-muted-foreground">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden />
-                <span className="truncate">
-                  <strong className="text-slate-700 dark:text-zinc-200">2026 Mevzuat Uyumlu</strong> · m² ve harçlar canlı
-                </span>
-              </div>
-            </div>
           </div>
 
           {/* ===================================================================== */}

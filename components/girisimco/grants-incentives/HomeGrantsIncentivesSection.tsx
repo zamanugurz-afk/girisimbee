@@ -347,13 +347,23 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
                 </div>
               </div>
 
-              {/* 2. Dikey 5 Adımlı Teşvik Stepper */}
+              {/* 2. Seçili Sektör Başlıklı 5 Adımlı Teşvik Stepper */}
               <div className="flex-1 min-h-0 flex flex-col p-3.5 rounded-2xl border border-slate-200/85 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/90 shadow-2xs">
-                <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100 dark:border-zinc-800/80 shrink-0">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                    Teşvik ve Hibe Adımları
-                  </span>
-                  <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-2.5 py-0.5 rounded-full tabular-nums">
+                <div className="flex items-center justify-between gap-2 pb-2.5 mb-2 border-b border-slate-100 dark:border-zinc-800/80 shrink-0">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="text-lg shrink-0 p-1.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200/70 dark:border-zinc-700 leading-none">
+                      {currentProfile.emoji}
+                    </span>
+                    <div className="min-w-0">
+                      <h4 className="text-xs font-bold text-slate-900 dark:text-zinc-100 truncate leading-tight">
+                        {currentProfile.sectorName}
+                      </h4>
+                      <p className="text-[10.5px] font-mono text-emerald-700 dark:text-emerald-400 font-semibold truncate mt-0.5">
+                        NACE: {currentProfile.naceCode}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded-full tabular-nums shrink-0">
                     {currentStepId} / 5
                   </span>
                 </div>
@@ -408,21 +418,11 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
                     );
                   })}
                 </div>
-              </div>
 
-            {/* Sol Alt Seçili Sektör & NACE Özet Rozeti */}
-            <div className="p-3 rounded-2xl bg-slate-100/90 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 space-y-1 shrink-0">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-zinc-100">
-                <span>{currentProfile.emoji}</span>
-                <span className="truncate">{currentProfile.sectorName}</span>
+                <div className="pt-2 mt-2 border-t border-slate-100 dark:border-zinc-800 text-[10.5px] text-muted-foreground truncate shrink-0" title={currentProfile.naceDescription}>
+                  {currentProfile.naceDescription}
+                </div>
               </div>
-              <div className="text-[10.5px] font-mono text-emerald-700 dark:text-emerald-400 font-semibold">
-                NACE: {currentProfile.naceCode}
-              </div>
-              <p className="text-[10px] text-muted-foreground line-clamp-2 leading-tight">
-                {currentProfile.naceDescription}
-              </p>
-            </div>
           </div>
 
           {/* ========================================================================= */}
