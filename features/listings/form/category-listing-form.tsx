@@ -659,10 +659,21 @@ export function CategoryListingForm({
   }, [storageKey, customFields]);
 
   useEffect(() => {
-    if (!contactEmail && user?.email) {
-      setContactEmail(user.email);
+    const userPhone =
+      (user as { phone?: string | null } | null)?.phone?.trim() ||
+      (activeCompany as { phone?: string | null } | null)?.phone?.trim() ||
+      '';
+    const userEmail =
+      user?.email?.trim() ||
+      (activeCompany as { email?: string | null } | null)?.email?.trim() ||
+      '';
+    if (!contactEmail && userEmail) {
+      setContactEmail(userEmail);
     }
-  }, [user, contactEmail]);
+    if (!contactPhone && userPhone) {
+      setContactPhone(userPhone);
+    }
+  }, [user, activeCompany, contactEmail, contactPhone]);
 
   const currentStep = steps[stepIndex];
   const isPreviewStep = Boolean(currentStep.preview);
@@ -1745,8 +1756,8 @@ export function CategoryListingForm({
       try {
         const phone = await resolvePublishContactPhone(userId as UserId);
         if (cancelled) return;
-        setContactPhone(phone);
         if (phone) {
+          setContactPhone((prev) => (prev && prev.trim() ? prev : phone));
           void syncMarketplaceProfilePhone(userId as UserId, phone).catch(() => {
             /* best-effort sync for publish gate */
           });
