@@ -264,10 +264,10 @@ export function DynamicField({
   return (
     <div className="space-y-1.5 sm:space-y-2">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Label htmlFor={id} className="text-xs sm:text-sm font-semibold text-foreground">
+        <div className="flex items-center gap-2 min-w-0">
+          <Label htmlFor={id} className="text-xs sm:text-[13px] font-semibold text-foreground leading-snug">
             {field.label}
-            {field.required && <span className="ml-1 text-destructive">*</span>}
+            {field.required && <span className="text-destructive whitespace-nowrap">{'\u00A0'}*</span>}
           </Label>
           {field.type === 'multi-enum' && field.key !== 'sectors' && field.key !== 'preferredSectors' && Array.isArray(value) && value.length > 0 && (
             <Badge
@@ -762,9 +762,18 @@ function FieldControl({
             onValueChange={onChange}
             disabled={disabled}
           >
-            <SelectTrigger id={id} className={cn('w-full min-w-0 truncate text-left', formControlErrorClass(error))}>
+            <SelectTrigger
+              id={id}
+              className={cn(
+                'w-full min-w-0 gap-2 text-left [&>span]:min-w-0 [&>span]:truncate [&>span]:block',
+                formControlErrorClass(error),
+              )}
+            >
               <SelectValue
-                placeholder={ui.placeholder ?? `${field.label} seçin`}
+                placeholder={
+                  ui.placeholder ??
+                  (field.label.length > 22 ? 'Seçim yapın' : `${field.label} seçin`)
+                }
                 className="truncate"
               />
             </SelectTrigger>
@@ -807,7 +816,10 @@ function FieldControl({
             options={options}
             disabled={disabled}
             error={error}
-            placeholder={ui.placeholder ?? `${field.label} seçin`}
+            placeholder={
+              ui.placeholder ??
+              (field.label.length > 22 ? 'Seçim yapın' : `${field.label} seçin`)
+            }
             searchPlaceholder={
               field.key === 'sectors' || field.key === 'preferredSectors'
                 ? 'Sektör ara…'

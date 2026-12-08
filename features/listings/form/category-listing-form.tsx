@@ -3964,10 +3964,15 @@ export function CategoryListingForm({
                           {bp.customKeys.length > 0 && (
                             <div
                               className={cn(
-                                'gap-3.5 items-start',
+                                'gap-3.5',
                                 bp.customKeys.length >= 2 &&
                                   !bp.customKeys.some((k) => fieldByKey.get(k)?.type === 'textarea')
-                                  ? 'grid grid-cols-1 sm:grid-cols-2'
+                                  ? cn(
+                                      'grid grid-cols-1 sm:grid-cols-2',
+                                      bp.customKeys.some((k) => fieldByKey.get(k)?.type === 'multi-enum')
+                                        ? 'items-start'
+                                        : 'items-end',
+                                    )
                                   : 'space-y-3.5',
                               )}
                             >

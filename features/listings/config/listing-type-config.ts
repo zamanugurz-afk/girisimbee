@@ -120,7 +120,7 @@ export const SEEKING_INVESTMENT_FIELD_SCHEMA: ListingFieldSchema = {
     },
     {
       key: 'stage',
-      label: 'Girişiminiz hangi gelişim aşamasında?',
+      label: 'Gelişim Aşaması',
       type: 'enum',
       required: true,
       options: [...STARTUP_STAGES],
@@ -194,7 +194,7 @@ export const SEEKING_INVESTMENT_FIELD_SCHEMA: ListingFieldSchema = {
     },
     {
       key: 'tractionStatus',
-      label: 'Pazarda bugün hangi kanıtınız var?',
+      label: 'Pazar Kanıtı / Çekiş',
       type: 'enum',
       required: true,
       options: [...TRACTION_STATUS_OPTIONS],
