@@ -1572,6 +1572,18 @@ export function CategoryListingForm({
   );
   const isSeekingIdentityStep =
     categoryId === CATEGORY_IDS.yatirimBul && currentStep.id === 'identity';
+  const isSeekingIdentityAllComplete =
+    Boolean(core.title?.trim() && core.title.trim().length >= 3) &&
+    Boolean(String(mergedCustomFields.productName ?? '').trim().length >= 2) &&
+    Boolean(String(mergedCustomFields.sector ?? '').trim()) &&
+    Boolean(String(mergedCustomFields.foundedYear ?? '').trim().length >= 4) &&
+    Boolean(String(mergedCustomFields.productStatus ?? '').trim()) &&
+    Boolean(core.city?.trim()) &&
+    Boolean(Array.isArray(mergedCustomFields.businessModel) && mergedCustomFields.businessModel.length > 0) &&
+    Boolean(Array.isArray(mergedCustomFields.targetCustomer) && mergedCustomFields.targetCustomer.length > 0) &&
+    Boolean(String(mergedCustomFields.problem ?? '').trim()) &&
+    Boolean(String(mergedCustomFields.solution ?? '').trim()) &&
+    Boolean(String(mergedCustomFields.differentiation ?? '').trim());
   const isSeekingFundingStep =
     categoryId === CATEGORY_IDS.yatirimBul && currentStep.id === 'funding';
 
@@ -2557,6 +2569,10 @@ export function CategoryListingForm({
     }
 
     if (isFormStep) {
+      if (isSeekingIdentityStep && !isSeekingIdentityAllComplete) {
+        toast.error('Devam etmeden önce tüm zorunlu alanları doldurun.');
+        return;
+      }
       if (!validateCurrentStep()) return;
 
       // Smart pre-fill between Step 0 (Basics) and subsequent steps for Job Seekers (isBul)
@@ -4535,7 +4551,7 @@ export function CategoryListingForm({
                   <Button
                     type="button"
                     onClick={goNext}
-                    disabled={disabled || isBusy}
+                    disabled={disabled || isBusy || (isSeekingIdentityStep && !isSeekingIdentityAllComplete)}
                     className={cn('h-10 px-6 rounded-xl text-xs sm:text-sm font-bold shadow-xs flex items-center gap-1.5 transition-all', theme.ctaButtonBg)}
                   >
                     <span>Devam Et</span>

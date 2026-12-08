@@ -41,6 +41,7 @@ export function ConversationalStepSlides({
   const accentHex = theme?.colorHex ?? '#3B82F6';
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
+  const [hasOpenDropdown, setHasOpenDropdown] = useState(false);
   const hasInteractedRef = useRef(false);
   const initialFingerprintRef = useRef<string>('');
   const lastSlideIdRef = useRef<string>('');
@@ -117,9 +118,42 @@ export function ConversationalStepSlides({
     initialFingerprintRef.current = currentFingerprint;
   }
 
+  // Combobox / Select / Popover açılır menüleri açıkken otomatik geçişi beklet;
+  // ancak kullanıcı seçimini bitirip combobox'ı kapattıktan sonra geçiş yap.
+  useEffect(() => {
+    const container = slideContentRef.current;
+    if (!container) {
+      setHasOpenDropdown(false);
+      return;
+    }
+
+    const checkDropdownOpen = () => {
+      const expandedInSlide = Boolean(
+        container.querySelector(
+          '[role="combobox"][aria-expanded="true"], [aria-haspopup="listbox"][aria-expanded="true"], [data-state="open"][aria-expanded="true"]',
+        ),
+      );
+      setHasOpenDropdown(expandedInSlide);
+    };
+
+    checkDropdownOpen();
+
+    const observer = new MutationObserver(checkDropdownOpen);
+    observer.observe(container, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['aria-expanded', 'data-state'],
+    });
+
+    return () => {
+      observer.disconnect();
+      setHasOpenDropdown(false);
+    };
+  }, [currentSlideId]);
+
   useEffect(() => {
     clearAutoAdvanceTimer();
-    if (disabled || !currentSlideId || !currentIsComplete) {
+    if (disabled || !currentSlideId || !currentIsComplete || hasOpenDropdown) {
       return;
     }
     const valueChangedOnThisSlide = currentFingerprint !== initialFingerprintRef.current;
@@ -127,7 +161,7 @@ export function ConversationalStepSlides({
       return;
     }
 
-    const delayMs = currentTrigger === 'text' ? 900 : 420;
+    const delayMs = currentTrigger === 'text' ? 900 : 380;
     autoAdvanceTimerRef.current = setTimeout(() => {
       goNextSlideRef.current();
     }, delayMs);
@@ -140,6 +174,7 @@ export function ConversationalStepSlides({
     currentSlideId,
     currentTrigger,
     disabled,
+    hasOpenDropdown,
   ]);
 
   const markInteracted = useCallback(() => {
@@ -148,7 +183,7 @@ export function ConversationalStepSlides({
 
   const handleFieldBlurCapture = useCallback(
     (e: React.FocusEvent<HTMLDivElement>) => {
-      if (disabled || !currentIsComplete) return;
+      if (disabled || !currentIsComplete || hasOpenDropdown) return;
       const valueChangedOnThisSlide = currentFingerprint !== initialFingerprintRef.current;
       if (!valueChangedOnThisSlide && !hasInteractedRef.current) return;
       const related = e.relatedTarget as Node | null;
@@ -163,7 +198,7 @@ export function ConversationalStepSlides({
         }, 300);
       }
     },
-    [clearAutoAdvanceTimer, currentFingerprint, currentIsComplete, currentTrigger, disabled],
+    [clearAutoAdvanceTimer, currentFingerprint, currentIsComplete, currentTrigger, disabled, hasOpenDropdown],
   );
 
   // Enter tuşu ile tek satır inputlardan anında geçiş
