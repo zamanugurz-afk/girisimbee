@@ -588,59 +588,88 @@ export function HomeReferansimRadarSection({
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch lg:h-full">
             
             {/* ========================================================================= */}
-            {/* A. SOL SÜTUN: LOKASYON SEÇİMİ (İL/İLÇE) & MESLEK LİSTESİ (~280px - col 3) */}
+            {/* A. SOL SÜTUN: ÇERÇEVELİ LOKASYON VE MESLEK LİSTESİ (~280px - col 3)        */}
             {/* ========================================================================= */}
-            <div className="lg:col-span-3 flex flex-col justify-between space-y-3 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-5 lg:pb-0 lg:pr-5 lg:h-full">
-              <div>
-                {/* 1. Lokasyon Seçimi: 81 İl ve İlçe (Lokasyon Radarı Standardı) */}
-                <div className="mb-3 space-y-1.5">
-                  <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
-                    Lokasyon Seçimi (81 İl)
-                  </label>
+            <div className="lg:col-span-3 flex flex-col gap-3 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-5 lg:pb-0 lg:pr-5 lg:h-full min-h-0">
+              {/* 1. Lokasyon Seçimi Kartı (81 İl ve İlçe — Kokpit Standardı) */}
+              <div className="p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs space-y-2 shrink-0">
+                <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block">
+                  Lokasyon Seçimi (81 İl)
+                </label>
 
-                  {/* İl ve İlçe İkili Seçici Izgarası */}
-                  <div className="grid grid-cols-2 gap-1.5">
-                    <select
-                      aria-label="İl Seçimi"
-                      value={selectedCity}
-                      onChange={(e) => handleCityChange(e.target.value)}
-                      className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
-                    >
-                      {availableCities.map((city) => (
-                        <option key={city} value={city}>
-                          {TURKEY_CITY_RENTAL_RATES[city]?.plate
-                            ? `${city} (${TURKEY_CITY_RENTAL_RATES[city].plate})`
-                            : city}
-                        </option>
-                      ))}
-                    </select>
+                {/* İl ve İlçe İkili Seçici Izgarası */}
+                <div className="grid grid-cols-2 gap-1.5">
+                  <select
+                    aria-label="İl Seçimi"
+                    value={selectedCity}
+                    onChange={(e) => handleCityChange(e.target.value)}
+                    className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
+                  >
+                    {availableCities.map((city) => (
+                      <option key={city} value={city}>
+                        {TURKEY_CITY_RENTAL_RATES[city]?.plate
+                          ? `${city} (${TURKEY_CITY_RENTAL_RATES[city].plate})`
+                          : city}
+                      </option>
+                    ))}
+                  </select>
 
-                    <select
-                      aria-label="İlçe Seçimi"
-                      value={selectedDistrict}
-                      onChange={(e) => handleDistrictChange(e.target.value)}
-                      className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
-                    >
-                      <option value="all">Tümü</option>
-                      {availableDistricts.map((dist) => (
-                        <option key={dist} value={dist}>
-                          {dist}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                  <select
+                    aria-label="İlçe Seçimi"
+                    value={selectedDistrict}
+                    onChange={(e) => handleDistrictChange(e.target.value)}
+                    className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
+                  >
+                    <option value="all">Tümü</option>
+                    {availableDistricts.map((dist) => (
+                      <option key={dist} value={dist}>
+                        {dist}
+                      </option>
+                    ))}
+                  </select>
                 </div>
+              </div>
 
-                {/* 2. Doğrudan Meslek Arama Çubuğu (Sektör değil, Meslek) */}
-                <div className="mb-2.5">
+              {/* 2. Seçili Meslek Başlıklı Tam Yükseklik Meslek Listesi Kartı */}
+              <div className="flex-1 min-h-0 flex flex-col p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs">
+                {/* Seçili Meslek Başlığı */}
+                {(() => {
+                  const activeProfObj =
+                    selectedProfessionId === 'all'
+                      ? null
+                      : TURKEY_ALL_PROFESSIONS.find((p) => p.id === selectedProfessionId);
+                  return (
+                    <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-100 dark:border-zinc-800 shrink-0">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="text-base shrink-0 p-1.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200/70 dark:border-zinc-700 leading-none">
+                          {activeProfObj ? activeProfObj.emoji : '🌐'}
+                        </span>
+                        <div className="min-w-0">
+                          <h4 className="text-xs font-bold text-slate-900 dark:text-zinc-100 truncate leading-tight">
+                            {activeProfObj ? activeProfObj.title : 'Tüm Meslekler'}
+                          </h4>
+                          <p className="text-[10.5px] text-amber-700 dark:text-amber-400 font-semibold truncate mt-0.5">
+                            {selectedCity} • {selectedDistrict === 'all' ? 'Tümü' : selectedDistrict}
+                          </p>
+                        </div>
+                      </div>
+                      <span className="text-[10.5px] font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-full tabular-nums shrink-0">
+                        {filteredCards.length} Kart
+                      </span>
+                    </div>
+                  );
+                })()}
+
+                {/* Doğrudan Meslek Arama Çubuğu */}
+                <div className="mb-2 shrink-0">
                   <div className="relative flex items-center">
                     <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
                     <input
                       type="text"
-                      placeholder="Meslek ara (örn: Sigortacı, Avukat, Çilingir)..."
+                      placeholder="Meslek ara (örn: Sigortacı, Avukat)..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="h-10 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 pl-8 pr-8 text-xs font-semibold text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+                      className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 pl-8 pr-8 text-xs font-semibold text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/40"
                     />
                     {searchQuery && (
                       <button
@@ -654,16 +683,16 @@ export function HomeReferansimRadarSection({
                   </div>
                 </div>
 
-                {/* 3. Dikey Meslek Listesi (Genişletilmiş Yükseklik: h-[340px] lg:h-[405px]) */}
-                <div className="h-[340px] lg:h-[550px] overflow-y-auto space-y-1.5 pr-1 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-zinc-800">
+                {/* Dikey Meslek Listesi (Kalan Tüm Alanı Doldurur) */}
+                <div className="flex-1 min-h-0 h-[340px] lg:h-auto overflow-y-auto space-y-1.5 pr-1 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-zinc-800">
                   {/* Tüm Meslekler Butonu */}
                   <button
                     type="button"
                     onClick={() => handleSelectProfession('all')}
                     className={cn(
-                      'w-full flex items-center justify-between p-2.5 rounded-xl text-left transition-all duration-200 group border',
+                      'w-full flex items-center justify-between p-2 rounded-xl text-left transition-all duration-200 group border cursor-pointer',
                       selectedProfessionId === 'all'
-                        ? 'bg-amber-500/15 border-amber-500/60 text-slate-900 dark:text-white shadow-xs font-bold ring-1 ring-amber-500/30'
+                        ? 'bg-amber-500/15 border-amber-500/60 text-slate-900 dark:text-white shadow-2xs font-bold ring-1 ring-amber-500/30'
                         : 'bg-white/80 dark:bg-zinc-900/60 border-slate-200/80 dark:border-zinc-800/80 text-slate-700 dark:text-zinc-300 hover:border-slate-300 dark:hover:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800/50 font-medium',
                     )}
                   >
@@ -672,7 +701,7 @@ export function HomeReferansimRadarSection({
                       <span className="text-xs truncate font-bold">Tüm Meslekler</span>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/30">
+                      <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/30 tabular-nums">
                         {districtCards.length || allCards.length} Toplam
                       </span>
                     </div>
@@ -690,9 +719,9 @@ export function HomeReferansimRadarSection({
                         onClick={() => handleSelectProfession(prof.id)}
                         title={prof.title}
                         className={cn(
-                          'w-full flex items-center justify-between p-2 rounded-xl text-left transition-all duration-200 group border',
+                          'w-full flex items-center justify-between p-2 rounded-xl text-left transition-all duration-200 group border cursor-pointer',
                           isSelected
-                            ? 'bg-amber-500/15 border-amber-500/60 text-slate-900 dark:text-white shadow-xs font-bold ring-1 ring-amber-500/30'
+                            ? 'bg-amber-500/15 border-amber-500/60 text-slate-900 dark:text-white shadow-2xs font-bold ring-1 ring-amber-500/30'
                             : 'bg-white/60 dark:bg-zinc-900/40 border-slate-200/60 dark:border-zinc-800/60 text-slate-700 dark:text-zinc-300 hover:border-slate-300 dark:hover:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800/40 font-medium',
                         )}
                       >
@@ -702,11 +731,11 @@ export function HomeReferansimRadarSection({
                         </div>
                         <div className="flex items-center gap-1 shrink-0">
                           {count > 0 ? (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-800 dark:text-amber-200 border border-amber-500/30">
+                            <span className="text-[10px] px-1.5 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-800 dark:text-amber-200 border border-amber-500/30 tabular-nums">
                               {count}
                             </span>
                           ) : (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded-md font-semibold text-muted-foreground bg-slate-100 dark:bg-zinc-800">
+                            <span className="text-[10px] px-1.5 py-0.5 rounded-md font-semibold text-muted-foreground bg-slate-100 dark:bg-zinc-800 tabular-nums">
                               0
                             </span>
                           )}
@@ -726,26 +755,17 @@ export function HomeReferansimRadarSection({
                     </div>
                   )}
                 </div>
-              </div>
 
-              {/* Sol Alt Bilgilendirme Kartı: Bireysel, Esnaf ve İşletme Çift Yönlü Rehber */}
-              <div className="p-2.5 rounded-xl bg-slate-100/70 dark:bg-zinc-800/50 border border-slate-200/70 dark:border-zinc-700/60 text-[10.5px] text-muted-foreground leading-snug shrink-0 space-y-1">
-                <div className="flex items-center gap-1.5 font-bold text-slate-900 dark:text-zinc-100 text-[11px]">
+                {/* İnce Tek Satır Dipnot (Alt kart kaldırıldı) */}
+                <div
+                  className="pt-2 mt-2 border-t border-slate-100 dark:border-zinc-800 flex items-center gap-1.5 text-[10.5px] text-muted-foreground shrink-0"
+                  title="Bireysel kullanıcılar doğrudan teklif isteyebilir; esnaflar kartvizit bırakarak komşu paslaşma ağı kurabilir."
+                >
                   <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                  <span>Ortak Paylaşım Rehberi</span>
+                  <span className="truncate">
+                    <strong className="text-slate-700 dark:text-zinc-200">Ortak Paylaşım Ağı</strong> · Bireysel ve Esnaf
+                  </span>
                 </div>
-                <p className="flex items-start gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-teal-500 shrink-0 mt-1" />
-                  <span>
-                    <strong className="text-slate-800 dark:text-zinc-200">Bireysel:</strong> Bölgenizdeki esnafları seçip doğrudan hizmet veya fiyat teklifi isteyin.
-                  </span>
-                </p>
-                <p className="flex items-start gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0 mt-1" />
-                  <span>
-                    <strong className="text-slate-800 dark:text-zinc-200">Esnaf ve İşletme:</strong> Kartvizit bırakarak komşu esnaflarla paslaşma ağı kurun.
-                  </span>
-                </p>
               </div>
             </div>
 

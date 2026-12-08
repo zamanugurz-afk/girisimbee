@@ -284,54 +284,75 @@ export function HomeProfessionalTariffsSection({
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch lg:h-full min-h-0">
           {/* ===================================================================== */}
-          {/* A. SOL SÜTUN: LOKASYON & MESLEK KATALOĞU (~280px - lg:col-span-3)      */}
+          {/* A. SOL SÜTUN: ÇERÇEVELİ LOKASYON VE MESLEK KATALOĞU (lg:col-span-3)    */}
           {/* ===================================================================== */}
-          <div className="lg:col-span-3 flex flex-col justify-between space-y-2.5 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-5 lg:pb-0 lg:pr-5 lg:h-full min-h-0 overflow-hidden">
-            <div className="flex flex-col flex-1 min-h-0 space-y-2.5 overflow-hidden">
-              {/* 1. Lokasyon Seçici (81 İl ve İlçe — Lokasyon Radarı Standardı) */}
-              <div className="space-y-1.5 shrink-0">
-                <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
-                    Hizmet Lokasyonu (81 İl)
-                  </label>
-                  <span className="text-[9.5px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded-md">
-                    {regionalInfo.multiplier.toFixed(2)}x Çarpan
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-1.5">
-                  <select
-                    aria-label="İl Seçimi"
-                    value={selectedCity}
-                    onChange={(e) => handleCityChange(e.target.value)}
-                    className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
-                  >
-                    {cityOptions.map((c) => (
-                      <option key={c} value={c}>
-                        {TURKEY_CITY_RENTAL_RATES[c]?.plate
-                          ? `${c} (${TURKEY_CITY_RENTAL_RATES[c].plate})`
-                          : c}
-                      </option>
-                    ))}
-                  </select>
-
-                  <select
-                    aria-label="İlçe Seçimi"
-                    value={selectedDistrict}
-                    onChange={(e) => handleDistrictChange(e.target.value)}
-                    className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
-                  >
-                    {districtOptions.map((d) => (
-                      <option key={d} value={d}>
-                        {d}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+          <div className="lg:col-span-3 flex flex-col gap-3 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-5 lg:pb-0 lg:pr-5 lg:h-full min-h-0 overflow-hidden">
+            {/* 1. Lokasyon Seçici Kartı (81 İl ve İlçe — Kokpit Standardı) */}
+            <div className="p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs space-y-2 shrink-0">
+              <div className="flex items-center justify-between gap-2">
+                <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block">
+                  Hizmet Lokasyonu (81 İl)
+                </label>
+                <span className="text-[10px] font-bold text-sky-700 dark:text-sky-300 bg-sky-500/10 px-2 py-0.5 rounded-full tabular-nums shrink-0">
+                  {regionalInfo.multiplier.toFixed(2)}x Çarpan
+                </span>
               </div>
 
-              {/* 2. Kategori Grubu Seçici */}
-              <div className="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5">
+              <div className="grid grid-cols-2 gap-1.5">
+                <select
+                  aria-label="İl Seçimi"
+                  value={selectedCity}
+                  onChange={(e) => handleCityChange(e.target.value)}
+                  className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-sky-500/40 cursor-pointer"
+                >
+                  {cityOptions.map((c) => (
+                    <option key={c} value={c}>
+                      {TURKEY_CITY_RENTAL_RATES[c]?.plate
+                        ? `${c} (${TURKEY_CITY_RENTAL_RATES[c].plate})`
+                        : c}
+                    </option>
+                  ))}
+                </select>
+
+                <select
+                  aria-label="İlçe Seçimi"
+                  value={selectedDistrict}
+                  onChange={(e) => handleDistrictChange(e.target.value)}
+                  className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-sky-500/40 cursor-pointer"
+                >
+                  {districtOptions.map((d) => (
+                    <option key={d} value={d}>
+                      {d}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* 2. Seçili Meslek Başlıklı Tam Yükseklik Meslek Listesi Kartı */}
+            <div className="flex-1 min-h-0 flex flex-col p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs overflow-hidden">
+              {/* Seçili Meslek Başlığı */}
+              <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-100 dark:border-zinc-800 shrink-0">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-base shrink-0 p-1.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200/70 dark:border-zinc-700 leading-none">
+                    {activeProfession.iconEmoji}
+                  </span>
+                  <div className="min-w-0">
+                    <h4 className="text-xs font-bold text-slate-900 dark:text-zinc-100 truncate leading-tight">
+                      {activeProfession.shortTitle}
+                    </h4>
+                    <p className="text-[10.5px] text-sky-700 dark:text-sky-400 font-semibold truncate mt-0.5">
+                      {activeProfession.officialBadge}
+                    </p>
+                  </div>
+                </div>
+                <span className="text-[10.5px] font-bold text-sky-700 dark:text-sky-300 bg-sky-500/10 px-2 py-0.5 rounded-full tabular-nums shrink-0">
+                  {activeProfession.jobItems.length} Kalem
+                </span>
+              </div>
+
+              {/* Kategori Grubu Seçici */}
+              <div className="flex items-center gap-1 overflow-x-auto no-scrollbar pb-2 shrink-0">
                 {TARIFF_CATEGORY_GROUPS.map((grp) => {
                   const isActive = selectedGroupId === grp.id;
                   return (
@@ -340,9 +361,9 @@ export function HomeProfessionalTariffsSection({
                       type="button"
                       onClick={() => setSelectedGroupId(grp.id)}
                       className={cn(
-                        'px-2 py-1 rounded-lg text-[10.5px] font-bold whitespace-nowrap transition-all shrink-0',
+                        'px-2 py-1 rounded-lg text-[10.5px] font-bold whitespace-nowrap transition-all shrink-0 cursor-pointer',
                         isActive
-                          ? 'bg-amber-500 text-white shadow-xs'
+                          ? 'bg-sky-600 text-white shadow-2xs'
                           : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white',
                       )}
                     >
@@ -352,19 +373,19 @@ export function HomeProfessionalTariffsSection({
                 })}
               </div>
 
-              {/* 3. Meslek Arama Çubuğu */}
-              <div className="relative shrink-0">
+              {/* Meslek Arama Çubuğu */}
+              <div className="relative mb-2 shrink-0">
                 <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
                 <input
                   type="text"
                   placeholder="Meslek ara (örn: Avukat, SMMM, Mimar)..."
                   value={professionSearch}
                   onChange={(e) => setProfessionSearch(e.target.value)}
-                  className="h-8 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 pl-8 pr-3 text-xs font-semibold text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+                  className="h-8.5 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 pl-8 pr-3 text-xs font-semibold text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-sky-500/40"
                 />
               </div>
 
-              {/* 4. Meslekler Dikey Listesi (Scrollable) */}
+              {/* Meslekler Dikey Listesi (Kalan Tüm Alanı Doldurur) */}
               <div className="flex-1 overflow-y-auto pr-1 space-y-1.5 tariffs-scroll-container min-h-0">
                 {filteredProfessions.map((prof) => {
                   const isSelected = activeProfession.id === prof.id;
@@ -374,14 +395,14 @@ export function HomeProfessionalTariffsSection({
                       type="button"
                       onClick={() => handleSelectProfession(prof.id)}
                       className={cn(
-                        'w-full text-left p-2.5 rounded-xl border transition-all duration-200 flex items-center justify-between gap-2 cursor-pointer group',
+                        'w-full text-left p-2 rounded-xl border transition-all duration-200 flex items-center justify-between gap-2 cursor-pointer group',
                         isSelected
-                          ? 'bg-amber-50/90 dark:bg-amber-950/30 border-amber-500/80 shadow-xs ring-1 ring-amber-500/20'
+                          ? 'bg-sky-50/90 dark:bg-sky-950/30 border-sky-500/70 shadow-2xs ring-1 ring-sky-500/20'
                           : 'bg-white/80 dark:bg-zinc-800/60 border-slate-200/80 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800',
                       )}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="text-xl select-none shrink-0 group-hover:scale-110 transition-transform">
+                        <span className="text-lg select-none shrink-0 group-hover:scale-110 transition-transform">
                           {prof.iconEmoji}
                         </span>
                         <div className="min-w-0">
@@ -389,7 +410,7 @@ export function HomeProfessionalTariffsSection({
                             className={cn(
                               'text-xs font-bold truncate leading-tight',
                               isSelected
-                                ? 'text-amber-900 dark:text-amber-200'
+                                ? 'text-sky-900 dark:text-sky-200'
                                 : 'text-slate-800 dark:text-zinc-200',
                             )}
                           >
@@ -402,7 +423,7 @@ export function HomeProfessionalTariffsSection({
                       </div>
 
                       <div className="flex flex-col items-end shrink-0">
-                        <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-700/60 text-slate-700 dark:text-zinc-300">
+                        <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-700/60 text-slate-700 dark:text-zinc-300 tabular-nums">
                           {prof.jobItems.length} Kalem
                         </span>
                       </div>
@@ -410,22 +431,16 @@ export function HomeProfessionalTariffsSection({
                   );
                 })}
               </div>
-            </div>
 
-            {/* Sol Alt: Seçili Meslek Resmi Tebliğ Özeti */}
-            <div className="pt-2 border-t border-slate-200/70 dark:border-zinc-800/80 shrink-0">
-              <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200/80 dark:border-zinc-700/80 flex items-center justify-between text-xs">
-                <div className="flex items-center gap-2 min-w-0">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-bold text-slate-900 dark:text-white block truncate">
-                      {activeProfession.officialBadge}
-                    </span>
-                    <span className="text-[9px] text-muted-foreground block truncate">
-                      {activeProfession.governingBody}
-                    </span>
-                  </div>
-                </div>
+              {/* İnce Tek Satır Resmi Tebliğ Dipnotu (Alt kart kaldırıldı) */}
+              <div
+                className="pt-2 mt-2 border-t border-slate-100 dark:border-zinc-800 flex items-center gap-1.5 text-[10.5px] text-muted-foreground shrink-0"
+                title={`${activeProfession.officialBadge} — ${activeProfession.governingBody}`}
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <span className="truncate font-semibold text-slate-700 dark:text-zinc-300">
+                  {activeProfession.governingBody}
+                </span>
               </div>
             </div>
           </div>
