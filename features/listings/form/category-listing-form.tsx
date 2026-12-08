@@ -2838,9 +2838,9 @@ export function CategoryListingForm({
   return (
     <>
       <div className="gc-listing-form grid grid-cols-1 gap-6 lg:grid-cols-12 items-start w-full">
-        {/* LEFT COLUMN: Stepper Navigation (3 cols on desktop - sticky, matched min-height) */}
-        <div className="hidden lg:flex lg:col-span-3 lg:sticky lg:top-[calc(var(--gc-header-height,3.75rem)+0.75rem)]">
-          <div className={cn('w-full min-h-[640px] rounded-2xl border bg-white p-5 lg:p-6 dark:bg-zinc-900 flex flex-col justify-between shadow-xs transition-all duration-200', theme.cardBorder, theme.cardGlow)}>
+        {/* LEFT COLUMN: Stepper Navigation (3 cols on desktop - sticky, matched 700px min-height) */}
+        <div className="hidden lg:flex lg:col-span-3 lg:sticky lg:top-[calc(var(--gc-header-height,3.75rem)+1rem)]">
+          <div className={cn('w-full min-h-[700px] rounded-2xl border bg-white p-6 lg:p-7 dark:bg-zinc-900 flex flex-col justify-between shadow-xs transition-all duration-200', theme.cardBorder, theme.cardGlow)}>
             <div className="flex flex-col">
               <div className="flex items-center justify-between gap-2 mb-4 px-1 shrink-0">
                 <div className="flex items-center gap-2 min-w-0">
@@ -2933,9 +2933,9 @@ export function CategoryListingForm({
           </div>
         </div>
 
-        {/* MAIN COLUMN: Active Step Form (9 cols on desktop - ferah tek sayfa görünüm) */}
+        {/* MAIN COLUMN: Active Step Form (9 cols on desktop - ferah ortalanmış tam görünüm) */}
         <div className="col-span-1 lg:col-span-9 flex flex-col">
-          <div className={cn('w-full min-h-[640px] rounded-2xl border bg-white p-6 sm:p-8 dark:bg-zinc-900 transition-all duration-200 shadow-xs flex flex-col justify-between', theme.cardBorder, theme.cardGlow)}>
+          <div className={cn('w-full min-h-[700px] rounded-2xl border bg-white p-6 sm:p-8 lg:p-9 dark:bg-zinc-900 transition-all duration-200 shadow-xs flex flex-col justify-between', theme.cardBorder, theme.cardGlow)}>
             {/* Top Step Header */}
             <div className="border-b border-border/60 pb-3 mb-3 lg:hidden shrink-0">
               <FormStepIndicator steps={steps} currentIndex={stepIndex} />
@@ -3003,8 +3003,8 @@ export function CategoryListingForm({
               </div>
             </div>
 
-            {/* Form Body (İç kaydırma çubuğu olmadan ferah tek sayfa görünüm) */}
-            <div className="flex-1 space-y-5">
+            {/* Form Body (Alt çizgiye yapışmayan ferah tek sayfa görünüm) */}
+            <div className="flex-1 space-y-5 pb-8">
 
 
           {isPreviewStep && careerPreviewData && (
@@ -3601,7 +3601,7 @@ export function CategoryListingForm({
                   />
 
                   {/* SOL SÜTUN: Girişim Kimliği ve Konum */}
-                  <div className="space-y-4 w-full min-w-0">
+                  <div className="space-y-5 w-full min-w-0">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
                       Girişim Kimliği ve Konum
                     </p>
@@ -3716,7 +3716,7 @@ export function CategoryListingForm({
                   </div>
 
                   {/* SAĞ SÜTUN: İş Modeli ve Ürün Değer Önerisi */}
-                  <div className="space-y-4 w-full min-w-0">
+                  <div className="space-y-5 w-full min-w-0">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
                       İş Modeli ve Ürün Değer Önerisi
                     </p>
@@ -4479,7 +4479,7 @@ export function CategoryListingForm({
         </div>
 
             {/* Middle Card Footer */}
-            <div className={cn('shrink-0 pt-4 mt-auto border-t flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between', theme.footerBorder)}>
+            <div className={cn('shrink-0 pt-5 mt-auto border-t flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between', theme.footerBorder)}>
               <div className="flex items-center gap-2.5 text-xs text-slate-500 max-w-sm">
                 <Shield className="h-4 w-4 text-blue-600 shrink-0" />
                 <span className="text-xs leading-tight">

@@ -634,8 +634,8 @@ function CreateListingContent() {
   return (
     <main
       className={cn(
-        'relative mx-auto bg-[#FAFBFC] px-4 pb-8 pt-[calc(var(--gc-header-height,3.75rem)+0.5rem)] sm:pt-[calc(var(--gc-header-height,3.75rem)+0.75rem)] dark:bg-background sm:px-6 lg:px-8',
-        'w-full max-w-[1440px] min-h-[calc(100vh-var(--gc-header-height,3.75rem))] flex flex-col',
+        'relative mx-auto bg-[#FAFBFC] px-4 py-6 sm:py-8 dark:bg-background sm:px-6 lg:px-8',
+        'w-full max-w-[1440px] min-h-[calc(100vh-var(--gc-header-height,3.75rem))] flex flex-col justify-center',
       )}
     >
       {!categoryId ? (
@@ -657,7 +657,7 @@ function CreateListingContent() {
           />
         </div>
       ) : isReady && formListingType && categoryId ? (
-        <div className="flex-1 min-h-0 w-full lg:flex lg:flex-col">
+        <div className="w-full flex flex-col">
           {userCompanies.length > 0 && (
             <div className="mb-2 shrink-0 rounded-xl border border-emerald-500/20 bg-emerald-50/50 dark:bg-emerald-950/20 px-3.5 py-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
               <div className="flex items-center gap-2.5 text-xs">
@@ -675,7 +675,7 @@ function CreateListingContent() {
             </div>
           )}
 
-          <div className="flex-1 min-h-0 w-full lg:flex lg:flex-col">
+          <div className="w-full flex flex-col">
             <CategoryListingForm
               key={`${categoryId}-${listingTypeId ?? 'default'}-${partnershipIntent ?? 'none'}`}
               listingType={formListingType}
