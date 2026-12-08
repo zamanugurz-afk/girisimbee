@@ -155,13 +155,8 @@ export function MultiComboboxField({
                         className="h-4 w-4 rounded-[4px] border-slate-300 dark:border-slate-600 data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600 dark:data-[state=checked]:bg-blue-500 shrink-0"
                         onClick={(e) => e.stopPropagation()}
                       />
-                      <span className="flex-1 text-sm font-normal leading-snug text-slate-900 dark:text-slate-100 flex items-center gap-1.5 min-w-0">
-                        <span className="truncate">{option}</span>
-                        {isRecommended && (
-                          <span className="inline-flex shrink-0 items-center rounded-md bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60">
-                            ✨ Önerilen
-                          </span>
-                        )}
+                      <span className="flex-1 text-sm font-normal leading-snug text-slate-900 dark:text-slate-100 truncate">
+                        {option}
                       </span>
                       {isSelected && (
                         <Check className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0 ml-auto" />

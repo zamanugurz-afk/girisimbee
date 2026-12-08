@@ -966,21 +966,11 @@ function FieldControl({
               />
             </SelectTrigger>
             <SelectContent themeColor={context?.themeColor}>
-              {options.map((opt) => {
-                const isRecommended = recommendedSet.has(opt);
-                return (
-                  <SelectItem key={opt} value={opt}>
-                    <span className="flex items-center gap-1.5">
-                      <span>{field.key === 'experienceLevel' ? getExperienceLevelLabel(opt) : opt}</span>
-                      {isRecommended && (
-                        <span className="inline-flex items-center rounded-md bg-indigo-50 px-1.5 py-0.5 text-[10px] font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">
-                          ✨ Önerilen
-                        </span>
-                      )}
-                    </span>
-                  </SelectItem>
-                );
-              })}
+              {options.map((opt) => (
+                <SelectItem key={opt} value={opt}>
+                  {field.key === 'experienceLevel' ? getExperienceLevelLabel(opt) : opt}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
           <FormFieldFooter helperText={ui.helperText} error={error} />
