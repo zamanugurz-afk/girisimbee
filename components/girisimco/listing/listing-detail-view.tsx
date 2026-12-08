@@ -119,14 +119,14 @@ export function ListingDetailView({ listing }: ListingDetailViewProps) {
   const framePalette = resolveCategoryFramePalette(listing);
 
   return (
-    <main className="relative min-h-screen bg-gradient-to-b from-muted/30 via-background to-background dark:from-background dark:via-background pt-[calc(var(--gc-header-height,3.75rem)+0.75rem)] pb-4">
+    <main className="relative min-h-screen bg-gradient-to-b from-muted/30 via-background to-background dark:from-background dark:via-background pt-[calc(var(--gc-header-height,3.75rem)+1.25rem)] pb-6 lg:pt-[var(--gc-header-height,3.75rem)] lg:pb-0 lg:flex lg:items-center lg:justify-center">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/[0.07] via-transparent to-transparent" />
 
-      <div className="relative mx-auto max-w-[1360px] px-3 sm:px-5 lg:px-6">
+      <div className="relative w-full mx-auto max-w-[1360px] px-3 sm:px-5 lg:px-6 lg:py-4">
         <div
           className={cn(
             'rounded-3xl border-2 bg-white/95 dark:bg-card/95 p-4 sm:p-5 lg:p-6 transition-colors',
-            'lg:h-[min(780px,calc(100vh-var(--gc-header-height,3.75rem)-1.75rem))] lg:min-h-[580px] lg:overflow-hidden flex flex-col',
+            'lg:h-[min(780px,calc(100vh-var(--gc-header-height,3.75rem)-3.5rem))] lg:min-h-[580px] lg:overflow-hidden flex flex-col',
             framePalette.outerBorder,
             framePalette.outerShadow,
           )}
