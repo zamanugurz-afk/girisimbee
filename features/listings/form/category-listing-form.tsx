@@ -3590,7 +3590,7 @@ export function CategoryListingForm({
               ) : null}
 
               {isSeekingIdentityStep ? (
-                <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5 items-start">
+                <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5 items-center">
                   {/* Orta İnce Dikey Ayrım Çizgisi */}
                   <div
                     aria-hidden="true"
@@ -3793,7 +3793,7 @@ export function CategoryListingForm({
                     </div>
                   )}
 
-                  <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3.5 items-start">
+                  <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 items-center">
                     {/* Middle Vertical Divider */}
                     <div
                       aria-hidden="true"
@@ -3906,7 +3906,7 @@ export function CategoryListingForm({
                     </div>
                   )}
 
-                  <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3.5 items-start">
+                  <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 items-center">
                     {/* Middle Vertical Divider */}
                     <div
                       aria-hidden="true"
@@ -4374,7 +4374,7 @@ export function CategoryListingForm({
                   }
 
                   return (
-                    <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 items-start">
+                    <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5 items-center">
                       <div
                         aria-hidden="true"
                         className={cn(
@@ -4382,8 +4382,8 @@ export function CategoryListingForm({
                           theme.dividerColor,
                         )}
                       />
-                      <div className="space-y-3 w-full min-w-0">{leftKeys.map(renderCustomKey)}</div>
-                      <div className="space-y-3 w-full min-w-0">{rightKeys.map(renderCustomKey)}</div>
+                      <div className="space-y-4 w-full min-w-0">{leftKeys.map(renderCustomKey)}</div>
+                      <div className="space-y-4 w-full min-w-0">{rightKeys.map(renderCustomKey)}</div>
                     </div>
                   );
                 })()
