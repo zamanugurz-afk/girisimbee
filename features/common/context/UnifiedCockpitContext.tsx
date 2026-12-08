@@ -63,9 +63,7 @@ export function UnifiedCockpitProvider({ children }: { children: ReactNode }) {
     setSelectedSectorIdState(sectorId);
     setSectorSelectionVersion((v) => v + 1);
     const rules = resolveSectorCompanyRules(sectorId);
-    setSelectedCompanyType((prev) =>
-      rules.allowed.includes(prev) ? prev : rules.recommended,
-    );
+    setSelectedCompanyType(rules.recommended);
     const mappedProfession = mapBusinessSectorToTariffProfession(sectorId);
     if (mappedProfession) {
       setSelectedProfessionId(mappedProfession);
@@ -92,9 +90,7 @@ export function UnifiedCockpitProvider({ children }: { children: ReactNode }) {
         setSelectedSectorIdState(selection.sectorId);
         setSectorSelectionVersion((v) => v + 1);
         const rules = resolveSectorCompanyRules(selection.sectorId);
-        setSelectedCompanyType((prev) =>
-          rules.allowed.includes(prev) ? prev : rules.recommended,
-        );
+        setSelectedCompanyType(rules.recommended);
         const mappedProfession = mapBusinessSectorToTariffProfession(selection.sectorId);
         if (mappedProfession && !selection.professionId) {
           setSelectedProfessionId(mappedProfession);
