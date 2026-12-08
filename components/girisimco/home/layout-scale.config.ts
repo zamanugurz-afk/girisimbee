@@ -13,11 +13,11 @@ export const IS_WIDE_LAYOUT_MODE = true;
 
 /**
  * Sayfa ve Bölümlerin Ana Konteyner Genişliği:
- * - Dengeli Geniş Mod ("çok az küçültülmüş" altın oran): max-w-[1360px]
+ * - Dengeli Geniş Mod (altın oran +20px sağ/sol ferahlık): max-w-[1400px]
  * - Standart Mod (Orijinal dar): max-w-[1280px]
  */
 export const GC_PAGE_CONTAINER_CLASS = IS_WIDE_LAYOUT_MODE
-  ? 'max-w-[1360px]'
+  ? 'max-w-[1400px]'
   : 'max-w-[1280px]';
 
 /**
