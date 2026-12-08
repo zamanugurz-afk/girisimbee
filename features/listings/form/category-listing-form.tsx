@@ -1597,7 +1597,9 @@ export function CategoryListingForm({
     !isPublishStep &&
     !isPreviewStep &&
     !isKvkkStep;
-  const usesConversationalLayout = isSeekingIdentityStep || isUniversalConversationalStep;
+  const isPackageAndPublishCombined = isPackageStep && isPublishStep;
+  const usesConversationalLayout =
+    isSeekingIdentityStep || isUniversalConversationalStep || isPackageAndPublishCombined;
   const isSeekingIdentityAllComplete =
     Boolean(core.title?.trim() && core.title.trim().length >= 3) &&
     Boolean(String(mergedCustomFields.productName ?? '').trim().length >= 2) &&
@@ -3327,7 +3329,111 @@ export function CategoryListingForm({
             />
           )}
 
-          {isPackageStep && (
+          {isPackageAndPublishCombined ? (
+            <ConversationalStepSlides
+              key={`${categoryId}-package-publish`}
+              disabled={disabled || isBusy}
+              onCompleteStep={() => {}}
+              stepTitle={currentStep.title}
+              stepDescription={currentStep.description}
+              theme={theme}
+              slides={[
+                {
+                  id: 'package-plan',
+                  eyebrow: 'Yayın Paketi',
+                  question: 'İlanınız için yayın paketini seçin',
+                  hint: 'Standart yayın ücretsizdir; dilerseniz Süper İlan dopingi ekleyerek öne çıkabilirsiniz.',
+                  isComplete: true,
+                  disableAutoAdvance: true,
+                  render: () => (
+                    <ListingPackageSelectionStep
+                      value={packageSelection}
+                      onChange={setPackageSelection}
+                      disabled={disabled || isBusy}
+                      error={resolveFieldError(fieldErrors, 'packageSelection')}
+                      variant={packageVariantForCategory(categoryId)}
+                      categoryFreeAvailable={categoryFreeAvailable}
+                      themeColor={categoryThemeColor}
+                    />
+                  ),
+                },
+                {
+                  id: 'contact-consents',
+                  eyebrow: 'İletişim ve Onaylar',
+                  question: 'İletişim bilgilerinizi ve yayın onaylarını tamamlayın',
+                  hint: 'Telefon, e-posta ve yasal onayları tamamladıktan sonra ilanınızı yayına alabilirsiniz.',
+                  isComplete: Boolean(
+                    contactPhone?.trim() &&
+                      contactEmail?.trim() &&
+                      validatePublishConsents(publishConsents),
+                  ),
+                  disableAutoAdvance: true,
+                  render: () => (
+                    <div className="space-y-4">
+                      <PublishConsentFields
+                        value={publishConsents}
+                        onChange={setPublishConsents}
+                        disabled={disabled || isBusy}
+                        variant={categoryId === CATEGORY_IDS.isBul ? 'career' : 'default'}
+                        themeColor={categoryThemeColor}
+                        error={resolveFieldError(fieldErrors, 'publishConsents')}
+                        contactPhone={contactPhone}
+                        onPhoneChange={(phone) => {
+                          setContactPhone(phone);
+                          setFieldErrors((prev) => {
+                            if (!prev.contactPhone) return prev;
+                            const next = { ...prev };
+                            delete next.contactPhone;
+                            return next;
+                          });
+                          setPublishErrors((prev) =>
+                            prev.filter((m) => !m.toLowerCase().includes('telefon')),
+                          );
+                        }}
+                        contactEmail={contactEmail}
+                        onEmailChange={(email) => {
+                          setContactEmail(email);
+                          setFieldErrors((prev) => {
+                            if (!prev.contactEmail) return prev;
+                            const next = { ...prev };
+                            delete next.contactEmail;
+                            return next;
+                          });
+                          setPublishErrors((prev) =>
+                            prev.filter(
+                              (m) =>
+                                !m.toLowerCase().includes('posta') &&
+                                !m.toLowerCase().includes('mail'),
+                            ),
+                          );
+                        }}
+                        phoneError={resolveFieldError(fieldErrors, 'contactPhone')}
+                        emailError={resolveFieldError(fieldErrors, 'contactEmail')}
+                        userId={userId}
+                        onPhoneSaved={(phone) => {
+                          setContactPhone(phone);
+                        }}
+                      />
+                      {publishErrors.length > 0 && (
+                        <div
+                          role="alert"
+                          className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive"
+                        >
+                          <ul className="space-y-1">
+                            {publishErrors.map((message) => (
+                              <li key={message}>{message}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  ),
+                },
+              ]}
+            />
+          ) : null}
+
+          {isPackageStep && !isPackageAndPublishCombined && (
             <ListingPackageSelectionStep
               value={packageSelection}
               onChange={setPackageSelection}
@@ -3339,7 +3445,7 @@ export function CategoryListingForm({
             />
           )}
 
-          {isPublishStep && (
+          {isPublishStep && !isPackageAndPublishCombined && (
             <div className="space-y-6">
               {/* Yayın Onayları & KVKK / Açık Rıza İzinleri */}
               <div className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-xs dark:border-border dark:bg-card">
