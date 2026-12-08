@@ -270,7 +270,13 @@ export function DynamicField({
             {field.required && <span className="ml-1 text-destructive">*</span>}
           </Label>
           {field.type === 'multi-enum' && field.key !== 'sectors' && field.key !== 'preferredSectors' && Array.isArray(value) && value.length > 0 && (
-            <Badge variant="secondary" className="px-2 py-0.5 text-[11px] font-medium bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/20">
+            <Badge
+              variant="secondary"
+              className={cn(
+                'px-2 py-0.5 text-[11px] font-medium border',
+                getMultiEnumAccent(context?.themeColor).badge,
+              )}
+            >
               {value.length} seçili
             </Badge>
           )}
@@ -294,6 +300,51 @@ export function DynamicField({
       />
     </div>
   );
+}
+
+function getMultiEnumAccent(themeColor?: string): {
+  badge: string;
+  chip: string;
+  checkbox: string;
+} {
+  switch (themeColor) {
+    case 'blue':
+    case 'sky':
+      return {
+        badge: 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/20',
+        chip: 'border-blue-500/60 bg-blue-500/8 font-medium text-foreground dark:border-blue-500/50 dark:bg-blue-500/15',
+        checkbox: 'data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600 dark:data-[state=checked]:bg-blue-500',
+      };
+    case 'indigo':
+    case 'violet':
+    case 'purple':
+      return {
+        badge: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/20',
+        chip: 'border-indigo-500/60 bg-indigo-500/8 font-medium text-foreground dark:border-indigo-500/50 dark:bg-indigo-500/15',
+        checkbox: 'data-[state=checked]:bg-indigo-600 data-[state=checked]:border-indigo-600 dark:data-[state=checked]:bg-indigo-500',
+      };
+    case 'emerald':
+    case 'teal':
+    case 'green':
+      return {
+        badge: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20',
+        chip: 'border-emerald-500/60 bg-emerald-500/8 font-medium text-foreground dark:border-emerald-500/50 dark:bg-emerald-500/15',
+        checkbox: 'data-[state=checked]:bg-emerald-600 data-[state=checked]:border-emerald-600 dark:data-[state=checked]:bg-emerald-500',
+      };
+    case 'rose':
+    case 'pink':
+      return {
+        badge: 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/20',
+        chip: 'border-rose-500/60 bg-rose-500/8 font-medium text-foreground dark:border-rose-500/50 dark:bg-rose-500/15',
+        checkbox: 'data-[state=checked]:bg-rose-600 data-[state=checked]:border-rose-600 dark:data-[state=checked]:bg-rose-500',
+      };
+    default:
+      return {
+        badge: 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/20',
+        chip: 'border-amber-500/60 bg-amber-500/8 font-medium text-foreground dark:border-amber-500/50 dark:bg-amber-500/10',
+        checkbox: 'data-[state=checked]:bg-amber-600 data-[state=checked]:border-amber-600 dark:data-[state=checked]:bg-amber-500',
+      };
+  }
 }
 
 function FieldControl({
@@ -773,9 +824,11 @@ function FieldControl({
         onChange(next);
       }
 
+      const multiAccent = getMultiEnumAccent(context?.themeColor);
+
       return (
         <>
-          <div className="grid gap-1.5 grid-cols-2 sm:grid-cols-3">
+          <div className="flex flex-wrap gap-1.5">
             {options.map((option) => {
               const checked = selected.includes(option);
               return (
@@ -783,10 +836,10 @@ function FieldControl({
                   key={option}
                   htmlFor={`${id}-${option}`}
                   className={cn(
-                    'flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[11.5px] transition-all select-none',
+                    'inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11.5px] transition-all select-none',
                     checked
-                      ? 'border-amber-500/60 bg-amber-500/8 font-medium text-foreground dark:border-amber-500/50 dark:bg-amber-500/10'
-                      : 'border-border/80 text-muted-foreground hover:border-border hover:bg-muted/30 hover:text-foreground',
+                      ? multiAccent.chip
+                      : 'border-border/80 bg-white dark:bg-zinc-900/60 text-muted-foreground hover:border-border hover:bg-muted/30 hover:text-foreground',
                     disabled && 'cursor-not-allowed opacity-60',
                   )}
                 >
@@ -795,9 +848,9 @@ function FieldControl({
                     checked={checked}
                     onCheckedChange={(next) => toggleOption(option, next === true)}
                     disabled={disabled}
-                    className="shrink-0 data-[state=checked]:bg-amber-600 data-[state=checked]:border-amber-600 dark:data-[state=checked]:bg-amber-500"
+                    className={cn('shrink-0', multiAccent.checkbox)}
                   />
-                  <span className="leading-snug truncate" title={option}>{option}</span>
+                  <span className="leading-snug whitespace-nowrap">{option}</span>
                 </label>
               );
             })}

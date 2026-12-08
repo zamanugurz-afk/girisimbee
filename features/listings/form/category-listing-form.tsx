@@ -3715,12 +3715,29 @@ export function CategoryListingForm({
 
                   {/* SAĞ SÜTUN: İş Modeli ve Ürün Değer Önerisi */}
                   <div className="space-y-3 w-full min-w-0">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+                    <p className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
                       İş Modeli ve Ürün Değer Önerisi
                     </p>
 
-                    {(['businessModel', 'targetCustomer', 'problem', 'solution', 'differentiation'] as const).map(
-                      (key) => {
+                    {(['businessModel', 'targetCustomer'] as const).map((key) => {
+                      const field = fieldByKey.get(key);
+                      if (!field) return null;
+                      return (
+                        <div key={key} className="min-w-0">
+                          <DynamicField
+                            field={field}
+                            value={mergedCustomFields[key]}
+                            onChange={(val) => handleCustomFieldChange(key, val)}
+                            error={resolveFieldError(fieldErrors, key)}
+                            disabled={disabled || isBusy}
+                            context={dynamicFieldContext}
+                          />
+                        </div>
+                      );
+                    })}
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+                      {(['problem', 'solution'] as const).map((key) => {
                         const field = fieldByKey.get(key);
                         if (!field) return null;
                         return (
@@ -3735,8 +3752,21 @@ export function CategoryListingForm({
                             />
                           </div>
                         );
-                      },
-                    )}
+                      })}
+                    </div>
+
+                    {fieldByKey.get('differentiation') ? (
+                      <div className="min-w-0">
+                        <DynamicField
+                          field={fieldByKey.get('differentiation')!}
+                          value={mergedCustomFields.differentiation}
+                          onChange={(val) => handleCustomFieldChange('differentiation', val)}
+                          error={resolveFieldError(fieldErrors, 'differentiation')}
+                          disabled={disabled || isBusy}
+                          context={dynamicFieldContext}
+                        />
+                      </div>
+                    ) : null}
                   </div>
                 </div>
               ) : isFormStep && stepIndex === 0 && (categoryId === CATEGORY_IDS.isletmeDevri || categoryId === CATEGORY_IDS.bayilikAl || categoryId === CATEGORY_IDS.ortakBul) ? (
