@@ -3600,27 +3600,19 @@ export function CategoryListingForm({
                     )}
                   />
 
-                  {/* SOL SÜTUN: Girişim Kimliği ve Konum */}
+                  {/* SOL SÜTUN: Girişim Kimliği ve Konum (4 Eşit Satır) */}
                   <div className="space-y-5 w-full min-w-0">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
-                      Girişim Kimliği ve Konum
-                    </p>
-
-                    <CoreListingFields
-                      values={core}
-                      onChange={handleCoreChange}
-                      include={['title']}
-                      labels={coreFieldLabels}
-                      fieldUi={coreFieldUi}
-                      errors={{
-                        title: resolveFieldError(fieldErrors, 'title'),
-                      }}
-                      disabled={disabled || isBusy}
-                      themeColor={categoryThemeColor}
-                    />
-
-                    <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2 min-h-[20px]">
                       <div className="flex items-center gap-2">
+                        <span className={cn('h-1.5 w-1.5 rounded-full shrink-0', theme.progressActiveDot)} aria-hidden />
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-300">
+                          Girişim Kimliği ve Konum
+                        </p>
+                      </div>
+                      <label
+                        htmlFor="seeking-distinct-product-name"
+                        className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200 cursor-pointer select-none"
+                      >
                         <Checkbox
                           id="seeking-distinct-product-name"
                           checked={showDistinctProductName}
@@ -3631,22 +3623,36 @@ export function CategoryListingForm({
                           }}
                           disabled={disabled || isBusy}
                         />
-                        <Label
-                          htmlFor="seeking-distinct-product-name"
-                          className="text-xs font-normal leading-4 cursor-pointer"
-                        >
-                          Ürün veya marka adı girişim adından farklı
-                        </Label>
+                        <span>Marka adı farklı</span>
+                      </label>
+                    </div>
+
+                    <div className={cn('grid grid-cols-1 gap-3.5 items-start', showDistinctProductName && 'sm:grid-cols-2')}>
+                      <div className="min-w-0">
+                        <CoreListingFields
+                          values={core}
+                          onChange={handleCoreChange}
+                          include={['title']}
+                          labels={coreFieldLabels}
+                          fieldUi={coreFieldUi}
+                          errors={{
+                            title: resolveFieldError(fieldErrors, 'title'),
+                          }}
+                          disabled={disabled || isBusy}
+                          themeColor={categoryThemeColor}
+                        />
                       </div>
                       {showDistinctProductName && fieldByKey.get('productName') ? (
-                        <DynamicField
-                          field={fieldByKey.get('productName')!}
-                          value={mergedCustomFields.productName}
-                          onChange={(val) => handleCustomFieldChange('productName', val)}
-                          error={resolveFieldError(fieldErrors, 'productName')}
-                          disabled={disabled || isBusy}
-                          context={dynamicFieldContext}
-                        />
+                        <div className="min-w-0">
+                          <DynamicField
+                            field={fieldByKey.get('productName')!}
+                            value={mergedCustomFields.productName}
+                            onChange={(val) => handleCustomFieldChange('productName', val)}
+                            error={resolveFieldError(fieldErrors, 'productName')}
+                            disabled={disabled || isBusy}
+                            context={dynamicFieldContext}
+                          />
+                        </div>
                       ) : null}
                     </div>
 
@@ -3715,11 +3721,14 @@ export function CategoryListingForm({
                     />
                   </div>
 
-                  {/* SAĞ SÜTUN: İş Modeli ve Ürün Değer Önerisi */}
+                  {/* SAĞ SÜTUN: İş Modeli ve Ürün Değer Önerisi (4 Eşit Satır) */}
                   <div className="space-y-5 w-full min-w-0">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
-                      İş Modeli ve Ürün Değer Önerisi
-                    </p>
+                    <div className="flex items-center gap-2 min-h-[20px]">
+                      <span className={cn('h-1.5 w-1.5 rounded-full shrink-0', theme.progressActiveDot)} aria-hidden />
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-300">
+                        İş Modeli ve Ürün Değer Önerisi
+                      </p>
+                    </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
                       {(['businessModel', 'targetCustomer'] as const).map((key) => {
@@ -4287,37 +4296,28 @@ export function CategoryListingForm({
                   const orderedKeys = restCustomKeys.filter((key) => fieldByKey.has(key));
                   if (orderedKeys.length === 0) return null;
 
-                  const isWideChoiceField = (key: string): boolean => {
+                  // Yalnızca gerçek uzun/yüksek özel bileşenler tam genişlikte altta yer alır
+                  const isTallFullWidthWidget = (key: string): boolean => {
                     const f = fieldByKey.get(key);
                     if (!f) return false;
                     return (
-                      f.type === 'multi-enum' ||
                       f.type === 'textarea' ||
-                      f.type === 'boolean' ||
-                      key === 'businessAddress' ||
-                      key === 'neighborOffer' ||
-                      key === 'useOfFundsDetail' ||
-                      key === 'investmentThesis' ||
+                      key === 'servicesList' ||
+                      key === 'serviceDistricts' ||
+                      key === 'capabilities' ||
+                      key === 'availableCities' ||
                       key === 'relevantExperience' ||
                       key === 'requiredResponsibilities'
                     );
                   };
 
-                  const compactKeys = orderedKeys.filter((k) => !isWideChoiceField(k));
-                  const choiceKeys = orderedKeys.filter((k) => isWideChoiceField(k));
+                  const standardKeys = orderedKeys.filter((k) => !isTallFullWidthWidget(k));
+                  const tallKeys = orderedKeys.filter((k) => isTallFullWidthWidget(k));
 
-                  // Sol ve sağ sütunu dengeli böl (orta dikey ayrım çizgili nizami 2 sütun)
-                  let leftKeys: string[] = [];
-                  let rightKeys: string[] = [];
-
-                  if (compactKeys.length > 0 && choiceKeys.length > 0) {
-                    leftKeys = compactKeys;
-                    rightKeys = choiceKeys;
-                  } else {
-                    const mid = Math.ceil(orderedKeys.length / 2);
-                    leftKeys = orderedKeys.slice(0, mid);
-                    rightKeys = orderedKeys.slice(mid);
-                  }
+                  // Sol ve sağ sütunları her zaman birebir 50/50 satır sayısında eşitle
+                  const mid = Math.ceil(standardKeys.length / 2);
+                  const leftKeys = standardKeys.slice(0, mid);
+                  const rightKeys = standardKeys.slice(mid);
 
                   const renderCustomKey = (key: string) => {
                     const field = fieldByKey.get(key);
@@ -4369,21 +4369,30 @@ export function CategoryListingForm({
                     );
                   };
 
-                  if (rightKeys.length === 0) {
-                    return <div className="space-y-3">{leftKeys.map(renderCustomKey)}</div>;
-                  }
-
                   return (
-                    <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 items-start">
-                      <div
-                        aria-hidden="true"
-                        className={cn(
-                          'hidden md:block absolute left-1/2 top-0 bottom-0 -ml-px w-px pointer-events-none',
-                          theme.dividerColor,
-                        )}
-                      />
-                      <div className="space-y-3 w-full min-w-0">{leftKeys.map(renderCustomKey)}</div>
-                      <div className="space-y-3 w-full min-w-0">{rightKeys.map(renderCustomKey)}</div>
+                    <div className="space-y-5">
+                      {standardKeys.length > 0 && (
+                        rightKeys.length === 0 ? (
+                          <div className="space-y-5">{leftKeys.map(renderCustomKey)}</div>
+                        ) : (
+                          <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5 items-start">
+                            <div
+                              aria-hidden="true"
+                              className={cn(
+                                'hidden md:block absolute left-1/2 top-0 bottom-0 -ml-px w-px pointer-events-none',
+                                theme.dividerColor,
+                              )}
+                            />
+                            <div className="space-y-5 w-full min-w-0">{leftKeys.map(renderCustomKey)}</div>
+                            <div className="space-y-5 w-full min-w-0">{rightKeys.map(renderCustomKey)}</div>
+                          </div>
+                        )
+                      )}
+                      {tallKeys.length > 0 && (
+                        <div className="space-y-5">
+                          {tallKeys.map(renderCustomKey)}
+                        </div>
+                      )}
                     </div>
                   );
                 })()

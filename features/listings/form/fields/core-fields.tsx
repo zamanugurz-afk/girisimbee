@@ -94,8 +94,15 @@ export function CoreListingFields({
       {show('title') && (() => {
         const ui = uiFor('title');
         return (
-          <div className="space-y-2">
-            <FieldLabelWithTooltip htmlFor="core-title" label={labelFor('title', 'Başlık')} required />
+          <div className="space-y-1.5 sm:space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <FieldLabelWithTooltip htmlFor="core-title" label={labelFor('title', 'Başlık')} required />
+              {typeof ui.maxLength === 'number' && (
+                <span className="text-[11px] font-medium text-muted-foreground tabular-nums">
+                  {values.title.length}/{ui.maxLength}
+                </span>
+              )}
+            </div>
             <Input
               id="core-title"
               lang="tr"
@@ -117,12 +124,12 @@ export function CoreListingFields({
               maxLength={ui.maxLength}
               className={formControlErrorClass(errors?.title)}
             />
-            <FormFieldFooter
-              helperText={ui.helperText}
-              error={errors?.title}
-              currentLength={values.title.length}
-              maxLength={ui.maxLength}
-            />
+            {(ui.helperText || errors?.title) && (
+              <FormFieldFooter
+                helperText={ui.helperText}
+                error={errors?.title}
+              />
+            )}
           </div>
         );
       })()}
