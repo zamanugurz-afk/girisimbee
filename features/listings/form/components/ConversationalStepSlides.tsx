@@ -276,6 +276,14 @@ export function ConversationalStepSlides({
                   type="button"
                   disabled={isLocked}
                   onClick={() => goTo(idx)}
+                  style={
+                    !isActive && s.isComplete
+                      ? {
+                          backgroundColor: `${accentHex}0D`,
+                          borderColor: `${accentHex}38`,
+                        }
+                      : undefined
+                  }
                   className={cn(
                     'flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 font-display text-[12.5px] font-medium tracking-[-0.01em] transition-all border whitespace-nowrap lg:w-full lg:flex-1 text-left',
                     isLocked ? 'cursor-not-allowed opacity-55' : 'cursor-pointer',
@@ -287,7 +295,7 @@ export function ConversationalStepSlides({
                           'shadow-2xs',
                         )
                       : s.isComplete
-                        ? 'bg-emerald-50/70 text-emerald-900 border-emerald-200/80 hover:bg-emerald-50 dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-800/60'
+                        ? 'text-[#0F172A] dark:text-zinc-100 hover:brightness-[0.98]'
                         : 'bg-slate-50/60 text-[#0F172A] border-slate-200/90 hover:bg-white hover:border-slate-300 dark:bg-zinc-950/50 dark:text-zinc-200 dark:border-zinc-800',
                   )}
                 >
@@ -298,7 +306,7 @@ export function ConversationalStepSlides({
                         isActive
                           ? theme?.stepperActiveNumberBg ?? 'bg-blue-600 text-white'
                           : s.isComplete
-                            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                            ? theme?.stepBadgeBg ?? 'bg-blue-500/15 text-blue-700 dark:text-blue-300'
                             : 'bg-white border border-slate-200/80 dark:bg-zinc-800 dark:border-zinc-700 text-slate-500',
                       )}
                     >
@@ -414,7 +422,13 @@ export function ConversationalStepSlides({
                         {currentSlide.question}
                       </h3>
                       {currentSlide.isComplete && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 px-2.5 py-0.5 text-[10.5px] font-bold shrink-0 mt-0.5">
+                        <span
+                          className={cn(
+                            'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10.5px] font-bold shrink-0 mt-0.5',
+                            theme?.stepCounterBadge ?? 'bg-blue-500/10 text-blue-700 dark:text-blue-300',
+                            theme?.cardBorder ?? 'border-blue-300/80 dark:border-blue-700/70',
+                          )}
+                        >
                           <Check className="h-3 w-3 stroke-[2.5]" />
                           Dolduruldu
                         </span>
