@@ -277,8 +277,8 @@ export function ConversationalStepSlides({
               >
                 {/* 1. SOL SAF GÖRSEL ALANI (İçeriği Öne Çıkaran Dengeli Oran) */}
                 {currentSlide.imageUrl && (
-                  <div className="w-full sm:w-60 md:w-64 shrink-0 p-3.5 sm:p-4 bg-white dark:bg-zinc-900">
-                    <div className="relative h-36 sm:h-full w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-zinc-800 ring-1 ring-slate-900/[0.04] dark:ring-white/[0.06]">
+                  <div className="w-full sm:w-60 md:w-64 shrink-0 p-3.5 sm:p-4 bg-white dark:bg-zinc-900 flex items-center">
+                    <div className="relative h-36 sm:h-[290px] w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-zinc-800 ring-1 ring-slate-900/[0.04] dark:ring-white/[0.06]">
                       <img
                         src={currentSlide.imageUrl}
                         alt={currentSlide.eyebrow}
