@@ -151,9 +151,9 @@ export function toCreateCompanyPayload(
   };
 }
 
-/* ── Tek tip porselen giriş kontrolü (12px / h-9, birebir hizalı) ── */
+/* ── Göz yormayan yumuşak porselen giriş kontrolleri (12px / h-9) ── */
 const inputBase =
-  'w-full h-9 rounded-lg border border-slate-200/90 bg-white px-3 text-xs text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/15 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 disabled:bg-slate-50/80 disabled:text-slate-400 disabled:cursor-not-allowed dark:disabled:bg-zinc-900/50';
+  'w-full h-9 rounded-lg border border-slate-200/85 bg-slate-50/60 px-3 text-xs text-slate-800 placeholder:text-slate-400/90 transition-all hover:border-slate-300/90 hover:bg-white focus:bg-white focus:outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/10 dark:border-zinc-700/80 dark:bg-zinc-900/70 dark:text-zinc-100 dark:focus:bg-zinc-900 disabled:bg-slate-100/70 disabled:text-slate-400 disabled:cursor-not-allowed dark:disabled:bg-zinc-900/40';
 
 const selectBase = cn(inputBase, 'appearance-none pr-8 cursor-pointer');
 
@@ -180,31 +180,22 @@ function SelectWrap({
 function Field({
   label,
   required,
-  meta,
   error,
   className,
   children,
 }: {
   label: string;
   required?: boolean;
-  meta?: string;
   error?: string;
   className?: string;
   children: React.ReactNode;
 }) {
   return (
     <div className={cn('min-w-0 space-y-1', className)}>
-      <div className="flex items-baseline justify-between gap-2">
-        <label className="truncate text-[11.5px] font-semibold text-slate-700 dark:text-zinc-200">
-          {label}
-          {required && <span className="ml-0.5 text-rose-500">*</span>}
-        </label>
-        {meta && (
-          <span className="shrink-0 text-[10.5px] font-normal text-slate-400 dark:text-zinc-500">
-            {meta}
-          </span>
-        )}
-      </div>
+      <label className="block truncate text-[11.5px] font-medium text-slate-600 dark:text-zinc-300">
+        {label}
+        {required && <span className="ml-0.5 text-rose-500">*</span>}
+      </label>
       {children}
       {error && <p className="text-[10.5px] font-medium leading-tight text-rose-600">{error}</p>}
     </div>
@@ -214,40 +205,30 @@ function Field({
 function SectionBand({
   icon: Icon,
   title,
-  note,
   children,
 }: {
   icon: React.ComponentType<{ className?: string }>;
   title: string;
-  note?: string;
   children: React.ReactNode;
 }) {
   return (
     <section className="py-3.5 first:pt-0 last:pb-0">
-      <div className="mb-2.5 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-            <Icon className="h-3 w-3" />
-          </span>
-          <h3 className="font-display text-[11px] font-extrabold uppercase tracking-[0.08em] text-slate-800 dark:text-zinc-100">
-            {title}
-          </h3>
-        </div>
-        {note && (
-          <span className="hidden sm:inline text-[11px] text-slate-400 dark:text-zinc-500 truncate">
-            {note}
-          </span>
-        )}
+      <div className="mb-2.5 flex items-center gap-2">
+        <Icon className="h-3.5 w-3.5 shrink-0 text-emerald-600/80 dark:text-emerald-400" />
+        <h3 className="font-display text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500 dark:text-zinc-400">
+          {title}
+        </h3>
       </div>
-      <div className="grid grid-cols-1 gap-x-3.5 gap-y-2.5 sm:grid-cols-12">{children}</div>
+      {/* Sıkı 3 sütunlu dikey ızgara — tüm satırlarda 0px dikey hizalama */}
+      <div className="grid grid-cols-1 gap-x-4 gap-y-2.5 sm:grid-cols-3">{children}</div>
     </section>
   );
 }
 
 const SIDE_STEPS = [
   { title: 'Şirket Kimliği ve Vergi', desc: 'Unvan, tür, sektör, VKN' },
-  { title: 'Merkez Adres ve İletişim', desc: 'İl, ilçe, telefon, e-posta' },
-  { title: 'Yetkili ve Tanıtım', desc: 'Yetkili kişi, özet ve onay' },
+  { title: 'Merkez Adres ve İletişim', desc: 'İl, ilçe, adres, telefon' },
+  { title: 'Yetkili ve Kurumsal Özet', desc: 'Yetkili kişi, tanıtım, onay' },
 ];
 
 export function CorporateCompanyProfileForm({
@@ -323,15 +304,15 @@ export function CorporateCompanyProfileForm({
       noValidate
       className="grid w-full grid-cols-1 gap-5 lg:grid-cols-12 lg:h-full lg:min-h-0 lg:flex-1"
     >
-      {/* SOL: İlerleme ve bilgilendirme rayı */}
+      {/* SOL: Sakin ilerleme ve bilgilendirme rayı */}
       <aside className="hidden lg:flex lg:col-span-3 lg:min-h-0">
-        <div className="flex h-full w-full flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="flex h-full w-full flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900">
           <div className="min-h-0">
             <div className="mb-3.5 flex items-center justify-between px-1">
-              <p className="font-display text-[11px] font-extrabold uppercase tracking-[0.1em] text-slate-500 dark:text-zinc-400">
+              <p className="font-display text-[11px] font-bold uppercase tracking-[0.08em] text-slate-400 dark:text-zinc-500">
                 Şirket Profili
               </p>
-              <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+              <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
                 {completed} / {SIDE_STEPS.length}
               </span>
             </div>
@@ -348,7 +329,7 @@ export function CorporateCompanyProfileForm({
                       done
                         ? 'bg-emerald-50/70 dark:bg-emerald-950/25'
                         : isNext
-                          ? 'border-l-2 border-emerald-500 bg-slate-50/80 dark:bg-zinc-800/60'
+                          ? 'bg-slate-50 ring-1 ring-emerald-500/25 dark:bg-zinc-800/70'
                           : '',
                     )}
                   >
@@ -356,25 +337,25 @@ export function CorporateCompanyProfileForm({
                       className={cn(
                         'font-display flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold',
                         done
-                          ? 'bg-emerald-500 text-white'
+                          ? 'bg-emerald-600 text-white'
                           : isNext
-                            ? 'bg-white text-emerald-700 shadow-2xs ring-1 ring-emerald-200 dark:bg-zinc-900 dark:text-emerald-400 dark:ring-emerald-900'
+                            ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
                             : 'bg-slate-100 text-slate-400 dark:bg-zinc-800 dark:text-zinc-500',
                       )}
                     >
                       {done ? <BadgeCheck className="h-3.5 w-3.5" /> : `0${idx + 1}`}
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-semibold text-slate-800 dark:text-zinc-200">{s.title}</p>
-                      <p className="truncate text-[11px] text-slate-500 dark:text-zinc-400">{s.desc}</p>
+                      <p className="truncate text-xs font-semibold text-slate-700 dark:text-zinc-200">{s.title}</p>
+                      <p className="truncate text-[11px] text-slate-400 dark:text-zinc-500">{s.desc}</p>
                     </div>
                   </li>
                 );
               })}
             </ol>
 
-            <div className="mt-4 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-zinc-800 dark:bg-zinc-800/40">
-              <p className="text-xs font-semibold text-slate-800 dark:text-zinc-200">Neden gerekli?</p>
+            <div className="mt-5 rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 dark:border-zinc-800 dark:bg-zinc-800/40">
+              <p className="text-[11.5px] font-semibold text-slate-700 dark:text-zinc-200">Neden gerekli?</p>
               <p className="mt-1 text-[11px] leading-relaxed text-slate-500 dark:text-zinc-400">
                 {categoryLabel} ilanları yalnızca kayıtlı bir şirket adına yayınlanır. Bir kez tanımladığınızda tüm
                 ilanlarınızda doğrulanmış iş yeri rozetiyle kullanılır.
@@ -385,23 +366,25 @@ export function CorporateCompanyProfileForm({
           <div className="mt-4 flex items-center gap-2.5 border-t border-slate-100 px-1 pt-3.5 dark:border-zinc-800">
             <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
             <div className="min-w-0">
-              <p className="truncate text-xs font-semibold text-slate-900 dark:text-zinc-100">KVKK Uyumlu ve Güvenli</p>
-              <p className="truncate text-[11px] text-slate-500 dark:text-zinc-400">
-                VKN ve MERSİS herkese açık gösterilmez.
+              <p className="truncate text-[11.5px] font-semibold text-slate-800 dark:text-zinc-100">
+                KVKK Uyumlu ve Güvenli
+              </p>
+              <p className="truncate text-[11px] text-slate-400 dark:text-zinc-500">
+                Vergi ve MERSİS bilgileri herkese açık gösterilmez.
               </p>
             </div>
           </div>
         </div>
       </aside>
 
-      {/* SAĞ: Tek sayfa derli toplu profesyonel form kartı */}
+      {/* SAĞ: Tek sayfa, sıkı 3 sütun hizalı sakin form kartı */}
       <div className="col-span-1 flex min-h-0 flex-col lg:col-span-9">
-        <div className="flex h-full min-h-0 flex-col justify-between rounded-2xl border border-slate-200/90 bg-white px-5 py-4 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 sm:px-6 sm:py-5">
+        <div className="flex h-full min-h-0 flex-col justify-between rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 sm:px-6 sm:py-5">
           {/* Üst Başlık */}
-          <div className="mb-3.5 flex shrink-0 items-center justify-between gap-3 border-b border-slate-100 pb-3 dark:border-zinc-800">
+          <div className="mb-3 flex shrink-0 items-center justify-between gap-3 border-b border-slate-100 pb-3 dark:border-zinc-800">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                <Building2 className="h-4.5 w-4.5" />
+              <div className="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                <Building2 className="h-4 w-4" />
               </div>
               <div className="min-w-0">
                 <h2 className="font-display text-sm font-bold text-slate-900 dark:text-white truncate">
@@ -412,20 +395,17 @@ export function CorporateCompanyProfileForm({
                 </p>
               </div>
             </div>
-            <span className="shrink-0 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+            <span className="shrink-0 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
               {completed} / {SIDE_STEPS.length} Tamamlandı
             </span>
           </div>
 
-          {/* Gövde — Tek ekranda hizalı 3 kompakt bölüm */}
+          {/* Gövde — 3 sütunda 0px dikey hizalı, sade ve ferah akış */}
           <div className="min-h-0 flex-1 divide-y divide-slate-100 dark:divide-zinc-800 lg:overflow-y-auto pr-0.5">
             {/* BÖLÜM 1: ŞİRKET KİMLİĞİ VE VERGİ */}
-            <SectionBand
-              icon={Building2}
-              title="Şirket Kimliği ve Vergi Bilgileri"
-              note="Vergi ve MERSİS bilgileri yalnızca doğrulama amaçlıdır"
-            >
-              <Field label="Ticari Unvan" required error={errors.name} className="sm:col-span-5">
+            <SectionBand icon={Building2} title="Şirket Kimliği ve Vergi Bilgileri">
+              {/* Satır 1: 2 + 1 */}
+              <Field label="Ticari Unvan" required error={errors.name} className="sm:col-span-2">
                 <input
                   className={cn(inputBase, errors.name && 'border-rose-400')}
                   value={values.name}
@@ -433,15 +413,7 @@ export function CorporateCompanyProfileForm({
                   placeholder="Örn: Nova Gıda Sanayi ve Ticaret A.Ş."
                 />
               </Field>
-              <Field label="Marka / Tabela Adı" meta="İsteğe bağlı" className="sm:col-span-3">
-                <input
-                  className={inputBase}
-                  value={values.brandName}
-                  onChange={(e) => set('brandName', e.target.value)}
-                  placeholder="Örn: Nova Kafe"
-                />
-              </Field>
-              <Field label="Şirket Türü" required error={errors.legalType} className="sm:col-span-4">
+              <Field label="Şirket Türü" required error={errors.legalType}>
                 <SelectWrap>
                   <select
                     className={cn(selectBase, errors.legalType && 'border-rose-400')}
@@ -458,7 +430,8 @@ export function CorporateCompanyProfileForm({
                 </SelectWrap>
               </Field>
 
-              <Field label="Faaliyet Sektörü" required error={errors.industry} className="sm:col-span-4">
+              {/* Satır 2: 1 + 1 + 1 (3. sütun içinde Kuruluş + Çalışan eşit ikiye bölünür) */}
+              <Field label="Faaliyet Sektörü" required error={errors.industry}>
                 <SelectWrap>
                   <select
                     className={cn(selectBase, errors.industry && 'border-rose-400')}
@@ -474,12 +447,48 @@ export function CorporateCompanyProfileForm({
                   </select>
                 </SelectWrap>
               </Field>
+              <Field label="Marka / Tabela Adı">
+                <input
+                  className={inputBase}
+                  value={values.brandName}
+                  onChange={(e) => set('brandName', e.target.value)}
+                  placeholder="İsteğe bağlı — Örn: Nova Kafe"
+                />
+              </Field>
+              <div className="grid grid-cols-2 gap-2.5 min-w-0">
+                <Field label="Kuruluş Yılı" error={errors.foundedYear}>
+                  <input
+                    className={cn(inputBase, errors.foundedYear && 'border-rose-400')}
+                    inputMode="numeric"
+                    maxLength={4}
+                    value={values.foundedYear}
+                    onChange={(e) => set('foundedYear', digitsOnly(e.target.value))}
+                    placeholder="2018"
+                  />
+                </Field>
+                <Field label="Çalışan">
+                  <SelectWrap>
+                    <select
+                      className={selectBase}
+                      value={values.employeeCount}
+                      onChange={(e) => set('employeeCount', e.target.value)}
+                    >
+                      <option value="">Seçin</option>
+                      {EMPLOYEE_SIZES.map((s) => (
+                        <option key={s} value={s}>
+                          {s} kişi
+                        </option>
+                      ))}
+                    </select>
+                  </SelectWrap>
+                </Field>
+              </div>
+
+              {/* Satır 3: 1 + 1 + 1 */}
               <Field
                 label={isSahis ? 'TC Kimlik No' : 'Vergi Kimlik No'}
                 required
-                meta={isSahis ? '11 hane' : '10 hane'}
                 error={errors.taxNumber}
-                className="sm:col-span-3"
               >
                 <input
                   className={cn(inputBase, errors.taxNumber && 'border-rose-400')}
@@ -490,71 +499,30 @@ export function CorporateCompanyProfileForm({
                   placeholder={isSahis ? '11 haneli TCKN' : '10 haneli VKN'}
                 />
               </Field>
-              <Field label="Vergi Dairesi" required error={errors.taxOffice} className="sm:col-span-3">
+              <Field label="Vergi Dairesi" required error={errors.taxOffice}>
                 <input
                   className={cn(inputBase, errors.taxOffice && 'border-rose-400')}
                   value={values.taxOffice}
                   onChange={(e) => set('taxOffice', e.target.value)}
-                  placeholder="Örn: Kadıköy V.D."
+                  placeholder="Örn: Kadıköy Vergi Dairesi"
                 />
               </Field>
-              <Field label="Kuruluş Yılı" error={errors.foundedYear} className="sm:col-span-2">
-                <input
-                  className={cn(inputBase, errors.foundedYear && 'border-rose-400')}
-                  inputMode="numeric"
-                  maxLength={4}
-                  value={values.foundedYear}
-                  onChange={(e) => set('foundedYear', digitsOnly(e.target.value))}
-                  placeholder="2018"
-                />
-              </Field>
-
-              <Field label="MERSİS No" meta="16 hane · İsteğe bağlı" error={errors.mersisNumber} className="sm:col-span-4">
+              <Field label="MERSİS No" error={errors.mersisNumber}>
                 <input
                   className={cn(inputBase, errors.mersisNumber && 'border-rose-400')}
                   inputMode="numeric"
                   maxLength={16}
                   value={values.mersisNumber}
                   onChange={(e) => set('mersisNumber', digitsOnly(e.target.value))}
-                  placeholder="0000000000000000"
+                  placeholder="16 haneli (isteğe bağlı)"
                 />
-              </Field>
-              <Field label="Çalışan Sayısı" className="sm:col-span-3">
-                <SelectWrap>
-                  <select
-                    className={selectBase}
-                    value={values.employeeCount}
-                    onChange={(e) => set('employeeCount', e.target.value)}
-                  >
-                    <option value="">Seçin</option>
-                    {EMPLOYEE_SIZES.map((s) => (
-                      <option key={s} value={s}>
-                        {s} kişi
-                      </option>
-                    ))}
-                  </select>
-                </SelectWrap>
-              </Field>
-              <Field label="Web Sitesi" error={errors.website} className="sm:col-span-5">
-                <div className="relative">
-                  <Globe className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-                  <input
-                    className={cn(inputBase, 'pl-8', errors.website && 'border-rose-400')}
-                    value={values.website}
-                    onChange={(e) => set('website', e.target.value)}
-                    placeholder="www.sirketiniz.com"
-                  />
-                </div>
               </Field>
             </SectionBand>
 
             {/* BÖLÜM 2: MERKEZ ADRES VE İLETİŞİM */}
-            <SectionBand
-              icon={MapPin}
-              title="Merkez Adres ve İletişim"
-              note="81 il ve tüm ilçeler senkronize"
-            >
-              <Field label="İl" required error={errors.city} className="sm:col-span-3">
+            <SectionBand icon={MapPin} title="Merkez Adres ve İletişim">
+              {/* Satır 4: 1 + 1 + 1 */}
+              <Field label="İl" required error={errors.city}>
                 <SelectWrap>
                   <select
                     className={cn(selectBase, errors.city && 'border-rose-400')}
@@ -570,7 +538,7 @@ export function CorporateCompanyProfileForm({
                   </select>
                 </SelectWrap>
               </Field>
-              <Field label="İlçe" required error={errors.district} className="sm:col-span-3">
+              <Field label="İlçe" required error={errors.district}>
                 <SelectWrap disabled={!values.city}>
                   <select
                     className={cn(selectBase, errors.district && 'border-rose-400')}
@@ -587,7 +555,7 @@ export function CorporateCompanyProfileForm({
                   </select>
                 </SelectWrap>
               </Field>
-              <Field label="Kurumsal Telefon" required error={errors.phone} className="sm:col-span-3">
+              <Field label="Kurumsal Telefon" required error={errors.phone}>
                 <div className="relative">
                   <Phone className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
                   <input
@@ -599,7 +567,17 @@ export function CorporateCompanyProfileForm({
                   />
                 </div>
               </Field>
-              <Field label="Kurumsal E-posta" required error={errors.email} className="sm:col-span-3">
+
+              {/* Satır 5: 2 + 1 */}
+              <Field label="Açık Adres" required error={errors.address} className="sm:col-span-2">
+                <input
+                  className={cn(inputBase, errors.address && 'border-rose-400')}
+                  value={values.address}
+                  onChange={(e) => set('address', e.target.value)}
+                  placeholder="Mahalle, cadde/sokak, bina ve kapı no"
+                />
+              </Field>
+              <Field label="Kurumsal E-posta" required error={errors.email}>
                 <input
                   className={cn(inputBase, errors.email && 'border-rose-400')}
                   type="email"
@@ -608,32 +586,12 @@ export function CorporateCompanyProfileForm({
                   placeholder="info@sirketiniz.com"
                 />
               </Field>
-
-              <Field label="Açık Adres" required error={errors.address} className="sm:col-span-8">
-                <input
-                  className={cn(inputBase, errors.address && 'border-rose-400')}
-                  value={values.address}
-                  onChange={(e) => set('address', e.target.value)}
-                  placeholder="Mahalle, cadde/sokak, bina ve kapı no"
-                />
-              </Field>
-              <Field label="LinkedIn" meta="İsteğe bağlı" className="sm:col-span-4">
-                <input
-                  className={inputBase}
-                  value={values.linkedInUrl}
-                  onChange={(e) => set('linkedInUrl', e.target.value)}
-                  placeholder="linkedin.com/company/..."
-                />
-              </Field>
             </SectionBand>
 
-            {/* BÖLÜM 3: YETKİLİ VE TANITIM */}
-            <SectionBand
-              icon={UserRound}
-              title="Yetkili Kişi ve Şirket Özeti"
-              note="Profil sayfanızda görünen özet ve yetki beyanı"
-            >
-              <Field label="Yetkili Ad Soyad" required error={errors.authorizedName} className="sm:col-span-3">
+            {/* BÖLÜM 3: YETKİLİ VE KURUMSAL ÖZET */}
+            <SectionBand icon={UserRound} title="Yetkili Kişi ve Kurumsal Özet">
+              {/* Satır 6: 1 + 1 + 1 */}
+              <Field label="Yetkili Ad Soyad" required error={errors.authorizedName}>
                 <input
                   className={cn(inputBase, errors.authorizedName && 'border-rose-400')}
                   value={values.authorizedName}
@@ -641,7 +599,7 @@ export function CorporateCompanyProfileForm({
                   placeholder="Örn: Ayşe Yılmaz"
                 />
               </Field>
-              <Field label="Yetkili Unvanı" className="sm:col-span-3">
+              <Field label="Yetkili Unvanı">
                 <input
                   className={inputBase}
                   value={values.authorizedTitle}
@@ -649,27 +607,45 @@ export function CorporateCompanyProfileForm({
                   placeholder="Örn: Genel Müdür"
                 />
               </Field>
-              <Field
-                label="Şirket Tanıtımı"
-                meta={`${values.description.length}/600`}
-                className="sm:col-span-6"
-              >
+              <Field label="Web Sitesi" error={errors.website}>
+                <div className="relative">
+                  <Globe className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                  <input
+                    className={cn(inputBase, 'pl-8', errors.website && 'border-rose-400')}
+                    value={values.website}
+                    onChange={(e) => set('website', e.target.value)}
+                    placeholder="www.sirketiniz.com"
+                  />
+                </div>
+              </Field>
+
+              {/* Satır 7: 2 + 1 */}
+              <Field label="Şirket Tanıtımı" className="sm:col-span-2">
                 <input
                   className={inputBase}
                   maxLength={600}
                   value={values.description}
                   onChange={(e) => set('description', e.target.value)}
-                  placeholder="Faaliyet alanınız, şube veya marka yapınız hakkında kısa özet..."
+                  placeholder="Faaliyet alanınız, şube veya marka yapınız hakkında kısa özet (isteğe bağlı)"
+                />
+              </Field>
+              <Field label="LinkedIn">
+                <input
+                  className={inputBase}
+                  value={values.linkedInUrl}
+                  onChange={(e) => set('linkedInUrl', e.target.value)}
+                  placeholder="linkedin.com/company/..."
                 />
               </Field>
 
-              <div className="sm:col-span-12 pt-0.5">
+              {/* Onay Kutusu — Tam Genişlik */}
+              <div className="sm:col-span-3 pt-0.5">
                 <label
                   className={cn(
-                    'flex cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2 transition-colors',
+                    'flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 transition-colors',
                     errors.consent
                       ? 'border-rose-300 bg-rose-50/40 dark:border-rose-900/60 dark:bg-rose-950/20'
-                      : 'border-slate-200/80 bg-slate-50/70 hover:border-emerald-300/70 dark:border-zinc-800 dark:bg-zinc-800/40',
+                      : 'border-slate-200/75 bg-slate-50/60 hover:border-emerald-300/70 dark:border-zinc-800 dark:bg-zinc-800/40',
                   )}
                 >
                   <input
@@ -689,11 +665,11 @@ export function CorporateCompanyProfileForm({
           </div>
 
           {/* Alt Eylem Çubuğu */}
-          <div className="mt-3.5 flex shrink-0 flex-col-reverse gap-2.5 border-t border-slate-100 pt-3.5 dark:border-zinc-800 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-3 flex shrink-0 flex-col-reverse gap-2.5 border-t border-slate-100 pt-3 dark:border-zinc-800 sm:flex-row sm:items-center sm:justify-between">
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 transition-colors hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition-colors hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Farklı Kategori Seç
@@ -701,7 +677,7 @@ export function CorporateCompanyProfileForm({
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-emerald-700 disabled:opacity-60"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-5 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-emerald-700 disabled:opacity-60"
             >
               {submitting ? (
                 <>
