@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { Building2, ChevronLeft, ChevronRight, Cloud, Shield, Sparkles, User } from 'lucide-react';
+import { Building2, CheckCircle2, ChevronLeft, ChevronRight, Cloud, Layers, MapPin, Rocket, Shield, Sparkles, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useActiveCompany } from '@/features/companies';
 import { cn } from '@/lib/utils';
@@ -3590,183 +3590,336 @@ export function CategoryListingForm({
               ) : null}
 
               {isSeekingIdentityStep ? (
-                <div className="relative grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5 items-start">
-                  {/* Orta İnce Dikey Ayrım Çizgisi */}
-                  <div
-                    aria-hidden="true"
-                    className={cn(
-                      'hidden md:block absolute left-1/2 top-0 bottom-0 -ml-px w-px pointer-events-none',
-                      theme.dividerColor,
-                    )}
-                  />
+                (() => {
+                  const card1Done = Boolean(core.title?.trim() && String(mergedCustomFields.sector ?? '').trim());
+                  const card2Done = Boolean(core.city?.trim() && String(mergedCustomFields.productStatus ?? '').trim());
+                  const card3Done = Boolean(
+                    Array.isArray(mergedCustomFields.businessModel) &&
+                      mergedCustomFields.businessModel.length > 0 &&
+                      Array.isArray(mergedCustomFields.targetCustomer) &&
+                      mergedCustomFields.targetCustomer.length > 0,
+                  );
+                  const card4Done = Boolean(
+                    String(mergedCustomFields.problem ?? '').trim() &&
+                      String(mergedCustomFields.solution ?? '').trim() &&
+                      String(mergedCustomFields.differentiation ?? '').trim(),
+                  );
 
-                  {/* SOL SÜTUN: Girişim Kimliği ve Konum (4 Eşit Satır) */}
-                  <div className="space-y-5 w-full min-w-0">
-                    <div className="flex items-center justify-between gap-2 min-h-[20px]">
-                      <div className="flex items-center gap-2">
-                        <span className={cn('h-1.5 w-1.5 rounded-full shrink-0', theme.progressActiveDot)} aria-hidden />
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-300">
-                          Girişim Kimliği ve Konum
-                        </p>
-                      </div>
-                      <label
-                        htmlFor="seeking-distinct-product-name"
-                        className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200 cursor-pointer select-none"
+                  return (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+                      {/* KART 01: Girişim Kimliği */}
+                      <div
+                        className={cn(
+                          'rounded-2xl border bg-white dark:bg-zinc-900/95 p-4 sm:p-5 shadow-2xs transition-all duration-200 flex flex-col justify-between gap-3.5 focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-500/10',
+                          card1Done
+                            ? 'border-blue-400/75 ring-1 ring-blue-500/15 bg-gradient-to-b from-blue-50/25 to-white dark:from-blue-950/15 dark:to-zinc-900'
+                            : 'border-slate-200/85 dark:border-zinc-800 hover:border-blue-300/70',
+                        )}
                       >
-                        <Checkbox
-                          id="seeking-distinct-product-name"
-                          checked={showDistinctProductName}
-                          onCheckedChange={(checked) => {
-                            const next = checked === true;
-                            setShowDistinctProductName(next);
-                            if (!next) setCustomField('productName', '');
-                          }}
-                          disabled={disabled || isBusy}
-                        />
-                        <span>Marka adı farklı</span>
-                      </label>
-                    </div>
+                        <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-zinc-800/80">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="h-9 w-9 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200/60 dark:border-blue-800/50 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                              <Rocket className="h-4.5 w-4.5" />
+                            </div>
+                            <div className="min-w-0">
+                              <p className="text-xs font-bold text-slate-900 dark:text-white leading-tight truncate">
+                                Girişim Kimliği
+                              </p>
+                              <p className="text-[10.5px] text-slate-500 dark:text-zinc-400 truncate mt-0.5">
+                                Ad, ana sektör ve kuruluş yılı
+                              </p>
+                            </div>
+                          </div>
 
-                    <div className={cn('grid grid-cols-1 gap-3.5 items-start', showDistinctProductName && 'sm:grid-cols-2')}>
-                      <div className="min-w-0">
-                        <CoreListingFields
-                          values={core}
-                          onChange={handleCoreChange}
-                          include={['title']}
-                          labels={coreFieldLabels}
-                          fieldUi={coreFieldUi}
-                          errors={{
-                            title: resolveFieldError(fieldErrors, 'title'),
-                          }}
-                          disabled={disabled || isBusy}
-                          themeColor={categoryThemeColor}
-                        />
+                          <div className="flex items-center gap-2 shrink-0">
+                            <label
+                              htmlFor="seeking-distinct-product-name"
+                              className="inline-flex items-center gap-1 text-[10.5px] font-medium text-slate-500 hover:text-slate-800 dark:text-zinc-400 cursor-pointer select-none"
+                            >
+                              <Checkbox
+                                id="seeking-distinct-product-name"
+                                checked={showDistinctProductName}
+                                onCheckedChange={(checked) => {
+                                  const next = checked === true;
+                                  setShowDistinctProductName(next);
+                                  if (!next) setCustomField('productName', '');
+                                }}
+                                disabled={disabled || isBusy}
+                              />
+                              <span>Marka farklı</span>
+                            </label>
+                            {card1Done ? (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 text-[10px] font-bold">
+                                <CheckCircle2 className="h-3 w-3" />
+                                Tamam
+                              </span>
+                            ) : (
+                              <span className="rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 px-2 py-0.5 text-[10px] font-bold tabular-nums">
+                                01
+                              </span>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="space-y-3.5 flex-1">
+                          <div className={cn('grid grid-cols-1 gap-3 items-start', showDistinctProductName && 'sm:grid-cols-2')}>
+                            <div className="min-w-0">
+                              <CoreListingFields
+                                values={core}
+                                onChange={handleCoreChange}
+                                include={['title']}
+                                labels={coreFieldLabels}
+                                fieldUi={coreFieldUi}
+                                errors={{
+                                  title: resolveFieldError(fieldErrors, 'title'),
+                                }}
+                                disabled={disabled || isBusy}
+                                themeColor={categoryThemeColor}
+                              />
+                            </div>
+                            {showDistinctProductName && fieldByKey.get('productName') ? (
+                              <div className="min-w-0">
+                                <DynamicField
+                                  field={fieldByKey.get('productName')!}
+                                  value={mergedCustomFields.productName}
+                                  onChange={(val) => handleCustomFieldChange('productName', val)}
+                                  error={resolveFieldError(fieldErrors, 'productName')}
+                                  disabled={disabled || isBusy}
+                                  context={dynamicFieldContext}
+                                />
+                              </div>
+                            ) : null}
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+                            {fieldByKey.get('sector') ? (
+                              <div className="min-w-0">
+                                <DynamicField
+                                  field={fieldByKey.get('sector')!}
+                                  value={mergedCustomFields.sector}
+                                  onChange={(val) => handleCustomFieldChange('sector', val)}
+                                  error={resolveFieldError(fieldErrors, 'sector')}
+                                  disabled={disabled || isBusy}
+                                  context={dynamicFieldContext}
+                                />
+                              </div>
+                            ) : null}
+                            {fieldByKey.get('foundedYear') ? (
+                              <div className="min-w-0">
+                                <DynamicField
+                                  field={fieldByKey.get('foundedYear')!}
+                                  value={mergedCustomFields.foundedYear}
+                                  onChange={(val) => handleCustomFieldChange('foundedYear', val)}
+                                  error={resolveFieldError(fieldErrors, 'foundedYear')}
+                                  disabled={disabled || isBusy}
+                                  context={dynamicFieldContext}
+                                />
+                              </div>
+                            ) : null}
+                          </div>
+                        </div>
                       </div>
-                      {showDistinctProductName && fieldByKey.get('productName') ? (
-                        <div className="min-w-0">
-                          <DynamicField
-                            field={fieldByKey.get('productName')!}
-                            value={mergedCustomFields.productName}
-                            onChange={(val) => handleCustomFieldChange('productName', val)}
-                            error={resolveFieldError(fieldErrors, 'productName')}
+
+                      {/* KART 02: Konum ve Ürün Durumu */}
+                      <div
+                        className={cn(
+                          'rounded-2xl border bg-white dark:bg-zinc-900/95 p-4 sm:p-5 shadow-2xs transition-all duration-200 flex flex-col justify-between gap-3.5 focus-within:border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-500/10',
+                          card2Done
+                            ? 'border-indigo-400/75 ring-1 ring-indigo-500/15 bg-gradient-to-b from-indigo-50/25 to-white dark:from-indigo-950/15 dark:to-zinc-900'
+                            : 'border-slate-200/85 dark:border-zinc-800 hover:border-indigo-300/70',
+                        )}
+                      >
+                        <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-zinc-800/80">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="h-9 w-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/60 dark:border-indigo-800/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                              <MapPin className="h-4.5 w-4.5" />
+                            </div>
+                            <div className="min-w-0">
+                              <p className="text-xs font-bold text-slate-900 dark:text-white leading-tight truncate">
+                                Konum ve Ürün Durumu
+                              </p>
+                              <p className="text-[10.5px] text-slate-500 dark:text-zinc-400 truncate mt-0.5">
+                                Merkez şehir, ilçe ve ürün aşaması
+                              </p>
+                            </div>
+                          </div>
+                          {card2Done ? (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 text-[10px] font-bold shrink-0">
+                              <CheckCircle2 className="h-3 w-3" />
+                              Tamam
+                            </span>
+                          ) : (
+                            <span className="rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 px-2 py-0.5 text-[10px] font-bold tabular-nums shrink-0">
+                              02
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="space-y-3.5 flex-1">
+                          {fieldByKey.get('productStatus') ? (
+                            <div className="min-w-0">
+                              <DynamicField
+                                field={fieldByKey.get('productStatus')!}
+                                value={mergedCustomFields.productStatus}
+                                onChange={(val) => handleCustomFieldChange('productStatus', val)}
+                                error={resolveFieldError(fieldErrors, 'productStatus')}
+                                disabled={disabled || isBusy}
+                                context={dynamicFieldContext}
+                              />
+                            </div>
+                          ) : null}
+
+                          <CoreListingFields
+                            values={core}
+                            onChange={(next) => {
+                              const cityChanged = next.city !== core.city;
+                              handleCoreChange(next);
+                              if (cityChanged) {
+                                setCustomField('district', '');
+                                setCustomField('districtOther', '');
+                              }
+                            }}
+                            include={['city']}
+                            extendedCities={usesExtendedCities}
+                            cityRequired
+                            labels={coreFieldLabels}
+                            fieldUi={coreFieldUi}
+                            errors={{
+                              city: resolveFieldError(fieldErrors, 'city'),
+                            }}
                             disabled={disabled || isBusy}
-                            context={dynamicFieldContext}
+                            themeColor={categoryThemeColor}
                           />
                         </div>
-                      ) : null}
-                    </div>
-
-                    {fieldByKey.get('sector') || fieldByKey.get('foundedYear') ? (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
-                        {fieldByKey.get('sector') ? (
-                          <div className="min-w-0">
-                            <DynamicField
-                              field={fieldByKey.get('sector')!}
-                              value={mergedCustomFields.sector}
-                              onChange={(val) => handleCustomFieldChange('sector', val)}
-                              error={resolveFieldError(fieldErrors, 'sector')}
-                              disabled={disabled || isBusy}
-                              context={dynamicFieldContext}
-                            />
-                          </div>
-                        ) : null}
-                        {fieldByKey.get('foundedYear') ? (
-                          <div className="min-w-0">
-                            <DynamicField
-                              field={fieldByKey.get('foundedYear')!}
-                              value={mergedCustomFields.foundedYear}
-                              onChange={(val) => handleCustomFieldChange('foundedYear', val)}
-                              error={resolveFieldError(fieldErrors, 'foundedYear')}
-                              disabled={disabled || isBusy}
-                              context={dynamicFieldContext}
-                            />
-                          </div>
-                        ) : null}
                       </div>
-                    ) : null}
 
-                    {fieldByKey.get('productStatus') ? (
-                      <div className="min-w-0">
-                        <DynamicField
-                          field={fieldByKey.get('productStatus')!}
-                          value={mergedCustomFields.productStatus}
-                          onChange={(val) => handleCustomFieldChange('productStatus', val)}
-                          error={resolveFieldError(fieldErrors, 'productStatus')}
-                          disabled={disabled || isBusy}
-                          context={dynamicFieldContext}
-                        />
-                      </div>
-                    ) : null}
-
-                    <CoreListingFields
-                      values={core}
-                      onChange={(next) => {
-                        const cityChanged = next.city !== core.city;
-                        handleCoreChange(next);
-                        if (cityChanged) {
-                          setCustomField('district', '');
-                          setCustomField('districtOther', '');
-                        }
-                      }}
-                      include={['city']}
-                      extendedCities={usesExtendedCities}
-                      cityRequired
-                      labels={coreFieldLabels}
-                      fieldUi={coreFieldUi}
-                      errors={{
-                        city: resolveFieldError(fieldErrors, 'city'),
-                      }}
-                      disabled={disabled || isBusy}
-                      themeColor={categoryThemeColor}
-                    />
-                  </div>
-
-                  {/* SAĞ SÜTUN: İş Modeli ve Ürün Değer Önerisi (4 Eşit Satır) */}
-                  <div className="space-y-5 w-full min-w-0">
-                    <div className="flex items-center gap-2 min-h-[20px]">
-                      <span className={cn('h-1.5 w-1.5 rounded-full shrink-0', theme.progressActiveDot)} aria-hidden />
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-300">
-                        İş Modeli ve Ürün Değer Önerisi
-                      </p>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
-                      {(['businessModel', 'targetCustomer'] as const).map((key) => {
-                        const field = fieldByKey.get(key);
-                        if (!field) return null;
-                        return (
-                          <div key={key} className="min-w-0">
-                            <DynamicField
-                              field={field}
-                              value={mergedCustomFields[key]}
-                              onChange={(val) => handleCustomFieldChange(key, val)}
-                              error={resolveFieldError(fieldErrors, key)}
-                              disabled={disabled || isBusy}
-                              context={dynamicFieldContext}
-                            />
+                      {/* KART 03: İş Modeli ve Hedef Müşteri */}
+                      <div
+                        className={cn(
+                          'rounded-2xl border bg-white dark:bg-zinc-900/95 p-4 sm:p-5 shadow-2xs transition-all duration-200 flex flex-col justify-between gap-3.5 focus-within:border-sky-400 focus-within:ring-2 focus-within:ring-sky-500/10',
+                          card3Done
+                            ? 'border-sky-400/75 ring-1 ring-sky-500/15 bg-gradient-to-b from-sky-50/25 to-white dark:from-sky-950/15 dark:to-zinc-900'
+                            : 'border-slate-200/85 dark:border-zinc-800 hover:border-sky-300/70',
+                        )}
+                      >
+                        <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-zinc-800/80">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="h-9 w-9 rounded-xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200/60 dark:border-sky-800/50 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                              <Layers className="h-4.5 w-4.5" />
+                            </div>
+                            <div className="min-w-0">
+                              <p className="text-xs font-bold text-slate-900 dark:text-white leading-tight truncate">
+                                İş Modeli ve Müşteri
+                              </p>
+                              <p className="text-[10.5px] text-slate-500 dark:text-zinc-400 truncate mt-0.5">
+                                Gelir modeli ve hedef kitle seçimi
+                              </p>
+                            </div>
                           </div>
-                        );
-                      })}
-                    </div>
-
-                    {(['problem', 'solution', 'differentiation'] as const).map((key) => {
-                      const field = fieldByKey.get(key);
-                      if (!field) return null;
-                      return (
-                        <div key={key} className="min-w-0">
-                          <DynamicField
-                            field={field}
-                            value={mergedCustomFields[key]}
-                            onChange={(val) => handleCustomFieldChange(key, val)}
-                            error={resolveFieldError(fieldErrors, key)}
-                            disabled={disabled || isBusy}
-                            context={dynamicFieldContext}
-                          />
+                          {card3Done ? (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 text-[10px] font-bold shrink-0">
+                              <CheckCircle2 className="h-3 w-3" />
+                              Tamam
+                            </span>
+                          ) : (
+                            <span className="rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 px-2 py-0.5 text-[10px] font-bold tabular-nums shrink-0">
+                              03
+                            </span>
+                          )}
                         </div>
-                      );
-                    })}
-                  </div>
-                </div>
+
+                        <div className="space-y-3.5 flex-1">
+                          {(['businessModel', 'targetCustomer'] as const).map((key) => {
+                            const field = fieldByKey.get(key);
+                            if (!field) return null;
+                            return (
+                              <div key={key} className="min-w-0">
+                                <DynamicField
+                                  field={field}
+                                  value={mergedCustomFields[key]}
+                                  onChange={(val) => handleCustomFieldChange(key, val)}
+                                  error={resolveFieldError(fieldErrors, key)}
+                                  disabled={disabled || isBusy}
+                                  context={dynamicFieldContext}
+                                />
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* KART 04: Değer Önerisi */}
+                      <div
+                        className={cn(
+                          'rounded-2xl border bg-white dark:bg-zinc-900/95 p-4 sm:p-5 shadow-2xs transition-all duration-200 flex flex-col justify-between gap-3.5 focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-500/10',
+                          card4Done
+                            ? 'border-emerald-400/75 ring-1 ring-emerald-500/15 bg-gradient-to-b from-emerald-50/25 to-white dark:from-emerald-950/15 dark:to-zinc-900'
+                            : 'border-slate-200/85 dark:border-zinc-800 hover:border-emerald-300/70',
+                        )}
+                      >
+                        <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-zinc-800/80">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="h-9 w-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/60 dark:border-emerald-800/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                              <Sparkles className="h-4.5 w-4.5" />
+                            </div>
+                            <div className="min-w-0">
+                              <p className="text-xs font-bold text-slate-900 dark:text-white leading-tight truncate">
+                                Değer Önerisi
+                              </p>
+                              <p className="text-[10.5px] text-slate-500 dark:text-zinc-400 truncate mt-0.5">
+                                Problem, çözüm ve rekabet farkı
+                              </p>
+                            </div>
+                          </div>
+                          {card4Done ? (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 text-[10px] font-bold shrink-0">
+                              <CheckCircle2 className="h-3 w-3" />
+                              Tamam
+                            </span>
+                          ) : (
+                            <span className="rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 px-2 py-0.5 text-[10px] font-bold tabular-nums shrink-0">
+                              04
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="space-y-3.5 flex-1">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+                            {(['problem', 'solution'] as const).map((key) => {
+                              const field = fieldByKey.get(key);
+                              if (!field) return null;
+                              return (
+                                <div key={key} className="min-w-0">
+                                  <DynamicField
+                                    field={field}
+                                    value={mergedCustomFields[key]}
+                                    onChange={(val) => handleCustomFieldChange(key, val)}
+                                    error={resolveFieldError(fieldErrors, key)}
+                                    disabled={disabled || isBusy}
+                                    context={dynamicFieldContext}
+                                  />
+                                </div>
+                              );
+                            })}
+                          </div>
+
+                          {fieldByKey.get('differentiation') ? (
+                            <div className="min-w-0">
+                              <DynamicField
+                                field={fieldByKey.get('differentiation')!}
+                                value={mergedCustomFields.differentiation}
+                                onChange={(val) => handleCustomFieldChange('differentiation', val)}
+                                error={resolveFieldError(fieldErrors, 'differentiation')}
+                                disabled={disabled || isBusy}
+                                context={dynamicFieldContext}
+                              />
+                            </div>
+                          ) : null}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()
               ) : isFormStep && stepIndex === 0 && (categoryId === CATEGORY_IDS.isletmeDevri || categoryId === CATEGORY_IDS.bayilikAl || categoryId === CATEGORY_IDS.ortakBul) ? (
                 <div className="space-y-4">
                   {userCompanies.length > 0 && (fieldByKey.get('businessName') || fieldByKey.get('companyName')) && (
