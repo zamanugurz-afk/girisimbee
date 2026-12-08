@@ -167,20 +167,20 @@ export function MultiComboboxField({
         </PopoverContent>
       </Popover>
 
-      {/* Selected tags/chips below the combobox for easy overview and removal */}
+      {/* Selected tags/chips below the combobox — eşit genişlikli nizamlı 2 sütunlu grid */}
       {selectedValues.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 pt-0.5">
+        <div className="grid grid-cols-2 gap-2 pt-1">
           {selectedValues.slice(0, maxDisplayChips).map((val) => (
             <span
               key={val}
-              className="inline-flex items-center gap-1.5 rounded-md border border-blue-500/20 bg-blue-50/80 px-2.5 py-1 text-xs font-medium text-blue-900 dark:bg-blue-950/40 dark:border-blue-800/40 dark:text-blue-200 shadow-sm animate-in fade-in-50"
+              className="flex items-center justify-between gap-1.5 min-w-0 rounded-lg border border-blue-500/20 bg-blue-50/75 px-2.5 py-1.5 text-xs font-medium text-blue-900 dark:bg-blue-950/40 dark:border-blue-800/40 dark:text-blue-200 shadow-2xs animate-in fade-in-50"
             >
-              <span>{val}</span>
+              <span className="truncate">{val}</span>
               {!disabled && (
                 <button
                   type="button"
                   onClick={(e) => removeOption(e, val)}
-                  className="rounded p-0.5 text-blue-700 hover:bg-blue-200/60 hover:text-blue-950 dark:text-blue-300 dark:hover:text-blue-100 transition-colors"
+                  className="shrink-0 rounded p-0.5 text-blue-600/80 hover:bg-blue-200/60 hover:text-blue-950 dark:text-blue-300 dark:hover:text-blue-100 transition-colors cursor-pointer"
                   aria-label={`${val} kaldır`}
                 >
                   <X className="h-3 w-3" />
@@ -189,7 +189,7 @@ export function MultiComboboxField({
             </span>
           ))}
           {selectedValues.length > maxDisplayChips && (
-            <Badge variant="outline" className="text-xs font-medium text-muted-foreground">
+            <Badge variant="outline" className="justify-center py-1.5 text-xs font-medium text-muted-foreground">
               +{selectedValues.length - maxDisplayChips} daha
             </Badge>
           )}
