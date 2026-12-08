@@ -3,9 +3,11 @@ import { withAuth, parseJsonBody } from '@/lib/api/with-auth';
 import { apiError, ok } from '@/lib/api/response';
 import { checkRateLimit } from '@/lib/api/rate-limit';
 import { moderateImageDataUrl } from '@/lib/openai/image-moderation';
+import { recordProhibitedImageViolation } from '@/features/trust-safety/services/automated-moderation.service';
 
 const bodySchema = z.object({
   image: z.string().min(32).max(900_000),
+  sourceType: z.enum(['listing', 'market']).optional(),
 });
 
 export const POST = withAuth(async (ctx, request) => {
@@ -26,10 +28,24 @@ export const POST = withAuth(async (ctx, request) => {
 
   const verdict = await moderateImageDataUrl(parsed.data.image);
   if (!verdict.allowed) {
+    const violation = recordProhibitedImageViolation({
+      actor: {
+        userId: String(ctx.userId),
+      },
+      sourceType: parsed.data.sourceType ?? 'listing',
+      reason: verdict.reason,
+    });
+
     return apiError(
-      verdict.reason ?? 'Bu görsel uygun değil. Lütfen başka bir görsel yükleyin.',
+      violation.isNowBanned
+        ? 'Tekrarlanan uygunsuz görsel yüklemesi nedeniyle hesabınız kalıcı olarak engellendi.'
+        : (verdict.reason ?? 'Çıplaklık veya uygunsuz içerikli görsel yüklenemez. Uyarı profilinize iletildi.'),
       422,
-      { code: 'UNSAFE_IMAGE' },
+      {
+        code: violation.isNowBanned ? 'ACCOUNT_BANNED' : 'UNSAFE_IMAGE',
+        strikeCount: violation.strikeCount,
+        banned: violation.isNowBanned,
+      },
     );
   }
   return ok({ allowed: true });

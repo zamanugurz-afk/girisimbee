@@ -2,10 +2,12 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import {
   scanContentForProhibitedMaterial,
   evaluateAndProcessSubmission,
+  recordProhibitedImageViolation,
   isIdentityBanned,
   getModerationMessagesForUser,
   resetAutomatedModerationStateForTests,
 } from '@/features/trust-safety/services/automated-moderation.service';
+import { detectExtremeSkinExposure } from '@/features/listings/lib/image-safety';
 
 describe('Otomatik Güvenlik Filtresi, Uyarı Mesajı ve Tekrarında Kalıcı Ban', () => {
   beforeEach(() => {
@@ -104,5 +106,54 @@ describe('Otomatik Güvenlik Filtresi, Uyarı Mesajı ve Tekrarında Kalıcı Ba
 
     // Farklı temiz kullanıcı etkilenmez
     expect(isIdentityBanned({ email: 'temiz@ornek.com', phone: '05329998877' }).banned).toBe(false);
+  });
+
+  it('görsel çıplaklık piksel ön taraması bariz ten yoğunluğunu yakalar, normal ürün görselini geçirir', () => {
+    const w = 64;
+    const h = 64;
+
+    // Bariz yoğun ten rengi tamponu (R=210, G=150, B=115)
+    const skinBuf = new Uint8ClampedArray(w * h * 4);
+    for (let i = 0; i < w * h; i++) {
+      skinBuf[i * 4] = 210;
+      skinBuf[i * 4 + 1] = 150;
+      skinBuf[i * 4 + 2] = 115;
+      skinBuf[i * 4 + 3] = 255;
+    }
+    expect(detectExtremeSkinExposure(skinBuf, w, h)).toBe(true);
+
+    // Normal beyaz/gri/mavi ofis veya ürün görseli (R=235, G=240, B=248)
+    const cleanBuf = new Uint8ClampedArray(w * h * 4);
+    for (let i = 0; i < w * h; i++) {
+      cleanBuf[i * 4] = 235;
+      cleanBuf[i * 4 + 1] = 240;
+      cleanBuf[i * 4 + 2] = 248;
+      cleanBuf[i * 4 + 3] = 255;
+    }
+    expect(detectExtremeSkinExposure(cleanBuf, w, h)).toBe(false);
+  });
+
+  it('uygunsuz görsel yüklemesinde 1. ihlalde uyarı, 2. ihlalde kalıcı ban uygular', () => {
+    const actor = { userId: 'u-img-1', email: 'gorsel@ornek.com', phone: '0533 777 88 99' };
+
+    const first = recordProhibitedImageViolation({
+      actor,
+      sourceType: 'listing',
+      fileName: 'photo1.jpg',
+    });
+    expect(first.passed).toBe(false);
+    expect(first.decision).toBe('rejected_warning');
+    expect(first.isNowBanned).toBe(false);
+
+    const second = recordProhibitedImageViolation({
+      actor,
+      sourceType: 'market',
+      fileName: 'photo2.jpg',
+    });
+    expect(second.passed).toBe(false);
+    expect(second.decision).toBe('rejected_banned');
+    expect(second.isNowBanned).toBe(true);
+    expect(isIdentityBanned({ email: 'gorsel@ornek.com' }).banned).toBe(true);
+    expect(isIdentityBanned({ phone: '05337778899' }).banned).toBe(true);
   });
 });

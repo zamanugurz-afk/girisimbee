@@ -487,6 +487,26 @@ export function evaluateAndProcessSubmission(params: {
   };
 }
 
+/**
+ * Görsel yükleme sırasında çıplaklık / müstehcenlik tespit edildiğinde ihlal kaydeder,
+ * kullanıcının profiline uyarı mesajı gönderir ve tekrarında hesabı/e-postayı/telefonu kalıcı banlar.
+ */
+export function recordProhibitedImageViolation(params: {
+  actor: ModerationActorIdentity;
+  sourceType: 'listing' | 'market';
+  reason?: string;
+  fileName?: string;
+}): AutomatedModerationDecision {
+  return evaluateAndProcessSubmission({
+    actor: params.actor,
+    content: {
+      title: 'porno',
+      imageNames: params.fileName ? [params.fileName] : ['unsafe-nudity-image'],
+    },
+    sourceType: params.sourceType,
+  });
+}
+
 /** Test yardımcı fonksiyonu: bellek içi ve localStorage moderasyon durumunu sıfırlar. */
 export function resetAutomatedModerationStateForTests(): void {
   memoryStrikes = {};
