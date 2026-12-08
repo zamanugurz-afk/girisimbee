@@ -650,6 +650,8 @@ function FieldControl({
       const supportsStringNotSpecified =
         !disabled &&
         (new Set([
+          'productName',
+          'brandName',
           'valuation',
           'pitchDeckUrl',
           'demoUrl',
