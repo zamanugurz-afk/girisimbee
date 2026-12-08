@@ -201,7 +201,7 @@ export function PartnershipProfilePreview({
 
       <div className="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)] 2xl:grid-cols-[320px_minmax(0,1fr)] gap-5">
         {/* SOL SÜTUN - AYRIK KARTLAR */}
-        <aside className="space-y-3.5 sm:space-y-4 pb-4 border-b-2 border-amber-300/85 dark:border-amber-700/70 lg:pb-0 lg:border-b-0 lg:border-r-2 lg:pr-5">
+        <aside className="space-y-3.5 sm:space-y-4 pb-4 border-b-2 border-amber-300 dark:border-amber-700/70 lg:pb-0 lg:border-b-0 lg:border-r-2 lg:pr-5">
           {/* 1. KART: Başlık, Görsel & Konum */}
           <div
             className={cn(

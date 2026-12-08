@@ -989,8 +989,8 @@ export function CareerProfilePreview({
         <aside className={cn(
           "space-y-3 sm:space-y-3.5 pb-4 border-b-2 lg:pb-0 lg:border-b-0 lg:border-r-2 lg:pr-5",
           isHire
-            ? "border-emerald-300/85 dark:border-emerald-700/70"
-            : "border-sky-300/85 dark:border-sky-700/70",
+            ? "border-emerald-300 dark:border-emerald-700/70"
+            : "border-sky-300 dark:border-sky-700/70",
           !isCompact && "sm:space-y-4"
         )}>
           <div className={cn("rounded-2xl border bg-white dark:bg-card", isCompact ? "p-3.5 sm:p-4" : "p-4 sm:p-5", theme.cardBorder, theme.cardGlow)}>

@@ -27,17 +27,17 @@ function resolveCategoryFramePalette(listing: ListingDetail): CategoryFramePalet
 
   if (listing.careerCard?.variant === 'seeker' || catId === 'find-job' || catId === 'is-bul') {
     return {
-      outerBorder: 'border-sky-400/85 dark:border-sky-600/75',
+      outerBorder: 'border-sky-400/80 dark:border-sky-600/75',
       outerShadow: 'shadow-[0_12px_36px_-12px_rgba(14,165,233,0.18)]',
-      dividerBorder: 'border-sky-300/85 dark:border-sky-700/70',
+      dividerBorder: 'border-sky-300 dark:border-sky-700/70',
     };
   }
 
   if (listing.careerCard?.variant === 'hire' || catId === 'hire' || catId === 'ise-al') {
     return {
-      outerBorder: 'border-emerald-400/85 dark:border-emerald-600/75',
+      outerBorder: 'border-emerald-400/80 dark:border-emerald-600/75',
       outerShadow: 'shadow-[0_12px_36px_-12px_rgba(16,185,129,0.18)]',
-      dividerBorder: 'border-emerald-300/85 dark:border-emerald-700/70',
+      dividerBorder: 'border-emerald-300 dark:border-emerald-700/70',
     };
   }
 
@@ -48,48 +48,48 @@ function resolveCategoryFramePalette(listing: ListingDetail): CategoryFramePalet
     catId === 'yatirim-bul'
   ) {
     return {
-      outerBorder: 'border-emerald-400/85 dark:border-emerald-600/75',
+      outerBorder: 'border-emerald-400/80 dark:border-emerald-600/75',
       outerShadow: 'shadow-[0_12px_36px_-12px_rgba(5,150,105,0.18)]',
-      dividerBorder: 'border-emerald-300/85 dark:border-emerald-700/70',
+      dividerBorder: 'border-emerald-300 dark:border-emerald-700/70',
     };
   }
 
   if (listing.partnershipCard || catId === 'find-partner' || catId === 'business-transfer') {
     return {
-      outerBorder: 'border-amber-400/85 dark:border-amber-600/75',
+      outerBorder: 'border-amber-400/80 dark:border-amber-600/75',
       outerShadow: 'shadow-[0_12px_36px_-12px_rgba(245,158,11,0.18)]',
-      dividerBorder: 'border-amber-300/85 dark:border-amber-700/70',
+      dividerBorder: 'border-amber-300 dark:border-amber-700/70',
     };
   }
 
   if (listing.franchiseCard || catId === 'franchise') {
     return {
-      outerBorder: 'border-rose-400/85 dark:border-rose-600/75',
+      outerBorder: 'border-rose-400/80 dark:border-rose-600/75',
       outerShadow: 'shadow-[0_12px_36px_-12px_rgba(244,63,94,0.18)]',
-      dividerBorder: 'border-rose-300/85 dark:border-rose-700/70',
+      dividerBorder: 'border-rose-300 dark:border-rose-700/70',
     };
   }
 
   if (listing.serviceCard || catId === 'services' || listing.investorCard || catId === 'invest') {
     return {
-      outerBorder: 'border-indigo-400/85 dark:border-indigo-600/75',
+      outerBorder: 'border-indigo-400/80 dark:border-indigo-600/75',
       outerShadow: 'shadow-[0_12px_36px_-12px_rgba(99,102,241,0.18)]',
-      dividerBorder: 'border-indigo-300/85 dark:border-indigo-700/70',
+      dividerBorder: 'border-indigo-300 dark:border-indigo-700/70',
     };
   }
 
   if (catId === 'digital-ai') {
     return {
-      outerBorder: 'border-purple-400/85 dark:border-purple-600/75',
+      outerBorder: 'border-purple-400/80 dark:border-purple-600/75',
       outerShadow: 'shadow-[0_12px_36px_-12px_rgba(139,92,246,0.18)]',
-      dividerBorder: 'border-purple-300/85 dark:border-purple-700/70',
+      dividerBorder: 'border-purple-300 dark:border-purple-700/70',
     };
   }
 
   return {
-    outerBorder: 'border-amber-400/85 dark:border-amber-600/75',
+    outerBorder: 'border-amber-400/80 dark:border-amber-600/75',
     outerShadow: 'shadow-[0_12px_36px_-12px_rgba(245,158,11,0.16)]',
-    dividerBorder: 'border-amber-300/85 dark:border-amber-700/70',
+    dividerBorder: 'border-amber-300 dark:border-amber-700/70',
   };
 }
 

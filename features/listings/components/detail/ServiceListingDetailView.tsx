@@ -69,7 +69,7 @@ export function ServiceListingDetailView({ listing }: ServiceListingDetailViewPr
         {/* ========================================================================= */}
         {/* SOL SÜTUN / ESNAF BİLGİ KARTI VE HIZLI İLETİŞİM                          */}
         {/* ========================================================================= */}
-        <aside className="space-y-4 pb-4 border-b-2 border-indigo-300/85 dark:border-indigo-700/70 lg:pb-0 lg:border-b-0 lg:border-r-2 lg:pr-5">
+        <aside className="space-y-4 pb-4 border-b-2 border-indigo-300 dark:border-indigo-700/70 lg:pb-0 lg:border-b-0 lg:border-r-2 lg:pr-5">
           
           {/* 1. Usta ve İşletme Profil Kartı */}
           <div className="rounded-2xl border border-indigo-100 bg-white p-4 sm:p-5 shadow-sm dark:border-indigo-950/60 dark:bg-card">
