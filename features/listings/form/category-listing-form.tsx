@@ -1598,8 +1598,14 @@ export function CategoryListingForm({
     !isPreviewStep &&
     !isKvkkStep;
   const isPackageAndPublishCombined = isPackageStep && isPublishStep;
+  const isStandalonePackageStep = isPackageStep && !isPublishStep;
+  const isStandalonePublishStep = isPublishStep && !isPackageStep;
   const usesConversationalLayout =
-    isSeekingIdentityStep || isUniversalConversationalStep || isPackageAndPublishCombined;
+    isSeekingIdentityStep ||
+    isUniversalConversationalStep ||
+    isPackageAndPublishCombined ||
+    isStandalonePackageStep ||
+    isStandalonePublishStep;
   const isSeekingIdentityAllComplete =
     Boolean(core.title?.trim() && core.title.trim().length >= 3) &&
     Boolean(String(mergedCustomFields.productName ?? '').trim().length >= 2) &&
@@ -3433,103 +3439,145 @@ export function CategoryListingForm({
             />
           ) : null}
 
-          {isPackageStep && !isPackageAndPublishCombined && (
-            <ListingPackageSelectionStep
-              value={packageSelection}
-              onChange={setPackageSelection}
+          {isStandalonePackageStep && (
+            <ConversationalStepSlides
+              key={`${categoryId}-package-only`}
               disabled={disabled || isBusy}
-              error={resolveFieldError(fieldErrors, 'packageSelection')}
-              variant={packageVariantForCategory(categoryId)}
-              categoryFreeAvailable={categoryFreeAvailable}
-              themeColor={categoryThemeColor}
+              onCompleteStep={goNext}
+              stepTitle={currentStep.title}
+              stepDescription={currentStep.description}
+              theme={theme}
+              slides={[
+                {
+                  id: 'package-plan',
+                  eyebrow: 'Yayın Paketi',
+                  question: 'İlanınız için yayın paketini seçin',
+                  hint: 'Standart yayın ücretsizdir; dilerseniz Süper İlan dopingi ekleyerek öne çıkabilirsiniz.',
+                  isComplete: true,
+                  disableAutoAdvance: true,
+                  render: () => (
+                    <ListingPackageSelectionStep
+                      value={packageSelection}
+                      onChange={setPackageSelection}
+                      disabled={disabled || isBusy}
+                      error={resolveFieldError(fieldErrors, 'packageSelection')}
+                      variant={packageVariantForCategory(categoryId)}
+                      categoryFreeAvailable={categoryFreeAvailable}
+                      themeColor={categoryThemeColor}
+                    />
+                  ),
+                },
+              ]}
             />
           )}
 
-          {isPublishStep && !isPackageAndPublishCombined && (
-            <div className="space-y-6">
-              {/* Yayın Onayları & KVKK / Açık Rıza İzinleri */}
-              <div className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-xs dark:border-border dark:bg-card">
-                <PublishConsentFields
-                  value={publishConsents}
-                  onChange={setPublishConsents}
-                  disabled={disabled || isBusy}
-                  variant={categoryId === CATEGORY_IDS.isBul ? 'career' : 'default'}
-                  themeColor={categoryThemeColor}
-                  error={resolveFieldError(fieldErrors, 'publishConsents')}
-                  contactPhone={contactPhone}
-                  onPhoneChange={(phone) => {
-                    setContactPhone(phone);
-                    setFieldErrors((prev) => {
-                      if (!prev.contactPhone) return prev;
-                      const next = { ...prev };
-                      delete next.contactPhone;
-                      return next;
-                    });
-                    setPublishErrors((prev) => prev.filter((m) => !m.toLowerCase().includes('telefon')));
-                  }}
-                  contactEmail={contactEmail}
-                  onEmailChange={(email) => {
-                    setContactEmail(email);
-                    setFieldErrors((prev) => {
-                      if (!prev.contactEmail) return prev;
-                      const next = { ...prev };
-                      delete next.contactEmail;
-                      return next;
-                    });
-                    setPublishErrors((prev) => prev.filter((m) => !m.toLowerCase().includes('posta') && !m.toLowerCase().includes('mail')));
-                  }}
-                  phoneError={resolveFieldError(fieldErrors, 'contactPhone')}
-                  emailError={resolveFieldError(fieldErrors, 'contactEmail')}
-                  userId={userId}
-                  onPhoneSaved={(phone) => {
-                    setContactPhone(phone);
-                  }}
-                />
-              </div>
-              {publishErrors.length > 0 && (
-                <div
-                  role="alert"
-                  className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive"
-                >
-                  <ul className="space-y-1">
-                    {publishErrors.map((message) => (
-                      <li key={message}>{message}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {(() => {
-                const acceptedAnalysis =
-                  categoryId === CATEGORY_IDS.yatirimBul
-                    ? acceptedInvestmentAiAnalysisOrNull(
-                        mergedCustomFields.investmentAiAnalysis,
-                      )
-                    : categoryId === CATEGORY_IDS.yatirimYap
-                      ? acceptedInvestorAiAnalysisOrNull(
-                          mergedCustomFields.investorAiAnalysis,
-                        )
-                    : acceptedCareerAiAnalysisOrNull(mergedCustomFields.careerAiAnalysis);
-                if (
-                  (categoryId !== CATEGORY_IDS.isBul
-                    && categoryId !== CATEGORY_IDS.yatirimBul
-                    && categoryId !== CATEGORY_IDS.yatirimYap)
-                  || !acceptedAnalysis
-                  || acceptedAnalysis.profileGaps.length === 0
-                ) {
-                  return null;
-                }
-                return (
-                <div className="rounded-lg border border-border/70 bg-muted/20 px-4 py-3 text-sm text-muted-foreground">
-                  <p className="font-medium text-foreground">AI kalite notları (yayını engellemez)</p>
-                  <ul className="mt-1 list-disc space-y-0.5 pl-4">
-                    {acceptedAnalysis.profileGaps.map((gap) => (
-                      <li key={gap}>{gap}</li>
-                    ))}
-                  </ul>
-                </div>
-                );
-              })()}
-            </div>
+          {isStandalonePublishStep && (
+            <ConversationalStepSlides
+              key={`${categoryId}-publish-only`}
+              disabled={disabled || isBusy}
+              onCompleteStep={() => {}}
+              stepTitle={currentStep.title}
+              stepDescription={currentStep.description}
+              theme={theme}
+              slides={[
+                {
+                  id: 'publish-contact',
+                  eyebrow: 'İletişim Bilgileri',
+                  question: 'İletişim telefonunuz ve e-posta adresiniz nedir?',
+                  hint: 'İlgilenen tarafların ve sistemin size ulaşabilmesi için zorunludur.',
+                  autoAdvanceTrigger: 'text',
+                  completionFingerprint: `${contactPhone ?? ''}|${contactEmail ?? ''}`,
+                  isComplete: Boolean(
+                    contactPhone &&
+                      contactPhone.replace(/\D/g, '').length >= 10 &&
+                      contactEmail &&
+                      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail.trim()),
+                  ),
+                  render: () => (
+                    <PublishConsentFields
+                      section="contact"
+                      value={publishConsents}
+                      onChange={setPublishConsents}
+                      disabled={disabled || isBusy}
+                      variant={categoryId === CATEGORY_IDS.isBul ? 'career' : 'default'}
+                      themeColor={categoryThemeColor}
+                      contactPhone={contactPhone}
+                      onPhoneChange={(phone) => {
+                        setContactPhone(phone);
+                        setFieldErrors((prev) => {
+                          if (!prev.contactPhone) return prev;
+                          const next = { ...prev };
+                          delete next.contactPhone;
+                          return next;
+                        });
+                        setPublishErrors((prev) =>
+                          prev.filter((m) => !m.toLowerCase().includes('telefon')),
+                        );
+                      }}
+                      contactEmail={contactEmail}
+                      onEmailChange={(email) => {
+                        setContactEmail(email);
+                        setFieldErrors((prev) => {
+                          if (!prev.contactEmail) return prev;
+                          const next = { ...prev };
+                          delete next.contactEmail;
+                          return next;
+                        });
+                        setPublishErrors((prev) =>
+                          prev.filter(
+                            (m) =>
+                              !m.toLowerCase().includes('posta') &&
+                              !m.toLowerCase().includes('mail'),
+                          ),
+                        );
+                      }}
+                      phoneError={resolveFieldError(fieldErrors, 'contactPhone')}
+                      emailError={resolveFieldError(fieldErrors, 'contactEmail')}
+                      userId={userId}
+                      onPhoneSaved={(phone) => {
+                        setContactPhone(phone);
+                      }}
+                    />
+                  ),
+                },
+                {
+                  id: 'publish-consents',
+                  eyebrow: 'Yayın Onayları',
+                  question: 'Yasal izinleri ve yayın onaylarını tamamlayın',
+                  hint: 'Onayları işaretledikten sonra alttaki Yayınla butonuyla ilanınızı hemen yayına alabilirsiniz.',
+                  isComplete: validatePublishConsents(publishConsents),
+                  disableAutoAdvance: true,
+                  render: () => (
+                    <div className="space-y-4">
+                      <PublishConsentFields
+                        section="consents"
+                        value={publishConsents}
+                        onChange={setPublishConsents}
+                        disabled={disabled || isBusy}
+                        variant={categoryId === CATEGORY_IDS.isBul ? 'career' : 'default'}
+                        themeColor={categoryThemeColor}
+                        error={resolveFieldError(fieldErrors, 'publishConsents')}
+                        contactPhone={contactPhone}
+                        contactEmail={contactEmail}
+                        userId={userId}
+                      />
+                      {publishErrors.length > 0 && (
+                        <div
+                          role="alert"
+                          className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive"
+                        >
+                          <ul className="space-y-1">
+                            {publishErrors.map((message) => (
+                              <li key={message}>{message}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  ),
+                },
+              ]}
+            />
           )}
 
           {isFormStep && !isFounderPartnershipTypeStep && (
@@ -4070,15 +4118,10 @@ export function CategoryListingForm({
                           {bp.customKeys.length > 0 && (
                             <div
                               className={cn(
-                                'gap-3.5',
+                                'gap-3.5 items-start',
                                 bp.customKeys.length >= 2 &&
                                   !bp.customKeys.some((k) => fieldByKey.get(k)?.type === 'textarea')
-                                  ? cn(
-                                      'grid grid-cols-1 sm:grid-cols-2',
-                                      bp.customKeys.some((k) => fieldByKey.get(k)?.type === 'multi-enum')
-                                        ? 'items-start'
-                                        : 'items-end',
-                                    )
+                                  ? 'grid grid-cols-1 sm:grid-cols-2'
                                   : 'space-y-3.5',
                               )}
                             >

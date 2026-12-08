@@ -45,6 +45,8 @@ export interface PublishConsentFieldsProps {
   variant?: 'default' | 'career';
   /** Category dynamic theme color (amber, emerald, sky, blue, purple, teal, rose). */
   themeColor?: string;
+  /** Render only contact inputs, only legal consents, or both (default: 'all'). */
+  section?: 'all' | 'contact' | 'consents';
 }
 
 const CONSENT_THEME_CLASSES: Record<
@@ -159,15 +161,18 @@ export function PublishConsentFields({
   emailError,
   variant = 'default',
   themeColor = 'emerald',
+  section = 'all',
 }: PublishConsentFieldsProps) {
   const [showManualEdit, setShowManualEdit] = useState(false);
   const currentTheme = CONSENT_THEME_CLASSES[themeColor] || CONSENT_THEME_CLASSES.emerald;
+  const showContactSection = section === 'all' || section === 'contact';
+  const showConsentsSection = section === 'all' || section === 'consents';
 
   const effectivePhone = contactPhone !== undefined ? (contactPhone || '') : (phoneHint || '');
   const hasValidPhone = Boolean(effectivePhone && effectivePhone.replace(/\D/g, '').length >= 10);
   const hasValidEmail = Boolean(contactEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail.trim()));
   const isComplete = hasValidPhone && hasValidEmail && !phoneError && !emailError;
-  const shouldShowInputs = !isComplete || showManualEdit;
+  const shouldShowInputs = section === 'contact' || !isComplete || showManualEdit;
 
   function toggle(key: PublishConsentKey, checked: boolean) {
     onChange({ ...value, [key]: checked });
@@ -180,8 +185,8 @@ export function PublishConsentFields({
 
   return (
     <div className="space-y-4">
-      {/* 1. İlan İletişim & Şirket Bilgileri (Yalnızca Eksik Olduğunda veya Düzenle Denildiğinde Görünür) */}
-      {!shouldShowInputs ? (
+      {/* 1. İlan İletişim & Şirket Bilgileri */}
+      {showContactSection && (!shouldShowInputs ? (
         <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-900/50 border border-slate-200/80 dark:border-zinc-800 text-xs">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
@@ -304,9 +309,11 @@ export function PublishConsentFields({
             </div>
           </div>
         </div>
-      )}
+      ))}
 
       {/* 2. Yasal İzinler ve Rıza Beyanları Header */}
+      {showConsentsSection && (
+        <>
       <div className="flex items-center gap-2.5 pb-2 border-b border-border/60 pt-2">
         <div className={cn('flex h-8 w-8 items-center justify-center rounded-xl', currentTheme.headerIcon)}>
           <ShieldCheck className="h-4 w-4 stroke-[2.5]" />
@@ -372,6 +379,8 @@ export function PublishConsentFields({
         helperText="Tüm onay kutuları tamamlanmadan yayınlama adımına geçilemez."
         error={error}
       />
+        </>
+      )}
     </div>
   );
 }

@@ -121,16 +121,24 @@ const STEP_PUBLISH: ListingFormStepDef = {
   publish: true,
 };
 
-export const STEP_PACKAGE_AND_PERMISSIONS: ListingFormStepDef = {
+export const STEP_PACKAGE_CLEAN: ListingFormStepDef = {
   id: 'package',
-  title: 'Paket ve İzinler',
-  description: 'Paket, iletişim ve onaylar',
+  title: 'Paket Seçimi',
+  description: 'Yayın ve öne çıkarma planı',
   package: true,
+};
+
+export const STEP_PERMISSIONS_AND_PUBLISH: ListingFormStepDef = {
+  id: 'publish',
+  title: 'İzinler ve Yayınla',
+  description: 'İletişim bilgileri ve onaylar',
   kvkk: true,
   publish: true,
 };
 
-export const STEP_PREVIEW_AND_PUBLISH: ListingFormStepDef = STEP_PACKAGE_AND_PERMISSIONS;
+export const STEP_PACKAGE_AND_PERMISSIONS: ListingFormStepDef = STEP_PERMISSIONS_AND_PUBLISH;
+
+export const STEP_PREVIEW_AND_PUBLISH: ListingFormStepDef = STEP_PERMISSIONS_AND_PUBLISH;
 
 export const STEP_CAREER_PREVIEW_AND_PUBLISH: ListingFormStepDef = {
   id: 'package',
@@ -151,19 +159,21 @@ export const STEP_CAREER_PREVIEW_AND_PUBLISH: ListingFormStepDef = {
   publish: true,
 };
 
-/** Terminal flow with 4-step consolidation (isBul, iseAl, ortakBul) */
+/** Terminal flow with separate Paket Seçimi and İzinler ve Yayınla steps */
 function withConsolidatedPublishFlow(...steps: ListingFormStepDef[]): ListingFormStepDef[] {
   return [
     ...steps,
-    STEP_PACKAGE_AND_PERMISSIONS,
+    STEP_PACKAGE_CLEAN,
+    STEP_PERMISSIONS_AND_PUBLISH,
   ];
 }
 
-/** Terminal flow shared by all categories: paket seçimi + yasal izinler + yayınlama */
+/** Terminal flow shared by all categories: Paket Seçimi -> İzinler ve Yayınla */
 function withPublishFlow(...steps: ListingFormStepDef[]): ListingFormStepDef[] {
   return [
     ...steps,
-    STEP_PACKAGE_AND_PERMISSIONS,
+    STEP_PACKAGE_CLEAN,
+    STEP_PERMISSIONS_AND_PUBLISH,
   ];
 }
 
@@ -338,14 +348,8 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
         'availability',
       ],
     },
-    {
-      id: 'package',
-      title: 'Paket ve İzinler',
-      description: 'Paket, iletişim ve onaylar',
-      package: true,
-      kvkk: true,
-      publish: true,
-    },
+    STEP_PACKAGE_CLEAN,
+    STEP_PERMISSIONS_AND_PUBLISH,
   ],
   [CATEGORY_IDS.iseAl]: [
     {
@@ -385,14 +389,8 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
         'availability',
       ],
     },
-    {
-      id: 'package',
-      title: 'Paket ve İzinler',
-      description: 'Paket, iletişim ve onaylar',
-      package: true,
-      kvkk: true,
-      publish: true,
-    },
+    STEP_PACKAGE_CLEAN,
+    STEP_PERMISSIONS_AND_PUBLISH,
   ],
   [CATEGORY_IDS.bayilikAl]: withConsolidatedPublishFlow(
     {

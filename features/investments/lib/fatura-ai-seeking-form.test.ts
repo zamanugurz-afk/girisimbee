@@ -64,12 +64,13 @@ function visibleOn(stepId: string): string[] {
 }
 
 describe('GC-CBA9994B Fatura AI seeking form walkthrough', () => {
-  it('uses the consolidated 4-step architecture (identity+product, funding+traction, summary+images, package)', () => {
+  it('uses the 5-step architecture (identity, funding, summary, package, publish)', () => {
     expect(getListingFormSteps(CATEGORY_IDS.yatirimBul).map((step) => step.id)).toEqual([
       'identity',
       'funding',
       'summary',
       'package',
+      'publish',
     ]);
     expect(stepCustomKeys('identity')).not.toContain('stage');
     expect(stepCustomKeys('identity')).toEqual(
