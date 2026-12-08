@@ -261,9 +261,15 @@ export function DynamicField({
     );
   }
 
+  const supportsNotSpecified =
+    (field.type === 'number' || field.type === 'currency' || field.type === 'percentage') &&
+    field.key !== 'foundedYear' &&
+    field.key !== 'establishmentYear';
+  const isNotSpecified = supportsNotSpecified && value === 'Belirtilmedi';
+
   return (
     <div className="space-y-1.5 sm:space-y-2">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <Label htmlFor={id} className="text-xs sm:text-[13px] font-semibold text-foreground leading-snug">
             {field.label}
@@ -281,6 +287,20 @@ export function DynamicField({
             </Badge>
           )}
         </div>
+        {supportsNotSpecified && !disabled && (
+          <button
+            type="button"
+            onClick={() => onChange(isNotSpecified ? undefined : 'Belirtilmedi')}
+            className={cn(
+              'shrink-0 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition-colors cursor-pointer',
+              isNotSpecified
+                ? 'border-blue-300/90 bg-blue-500/10 text-blue-700 dark:border-blue-700/70 dark:bg-blue-500/20 dark:text-blue-300'
+                : 'border-slate-200/90 bg-slate-50/80 text-slate-500 hover:border-slate-300 hover:text-slate-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400',
+            )}
+          >
+            {isNotSpecified ? '✓ Belirtilmedi' : 'Belirtilmedi'}
+          </button>
+        )}
         {showCvBadge && (
           <span className="inline-flex items-center gap-1 rounded-md bg-sky-50 px-2 py-0.5 text-[11px] font-medium text-sky-700 dark:bg-sky-950/40 dark:text-sky-300">
             ✨ CV&apos;den aktarıldı
@@ -660,6 +680,27 @@ function FieldControl({
 
     case 'number':
     case 'percentage':
+      if (value === 'Belirtilmedi') {
+        return (
+          <>
+            <Input
+              id={id}
+              type="text"
+              readOnly
+              value="Belirtilmedi"
+              onClick={() => {
+                if (!disabled) onChange(undefined);
+              }}
+              disabled={disabled}
+              className={cn(
+                'cursor-pointer bg-slate-50/80 text-slate-500 dark:bg-zinc-900/60 dark:text-zinc-400',
+                formControlErrorClass(error),
+              )}
+            />
+            <FormFieldFooter helperText={ui.helperText} error={error} />
+          </>
+        );
+      }
       return (
         <>
           <Input
@@ -673,7 +714,7 @@ function FieldControl({
             step={field.type === 'percentage' ? 0.1 : 'any'}
             placeholder={
               ui.placeholder
-              ?? (field.type === 'percentage' ? '0-100' : `${field.label} girin`)
+              ?? (field.type === 'percentage' ? 'Örn: 15 (%)' : 'Manuel değer girin')
             }
             className={formControlErrorClass(error)}
           />
@@ -682,6 +723,27 @@ function FieldControl({
       );
 
     case 'currency':
+      if (value === 'Belirtilmedi') {
+        return (
+          <>
+            <Input
+              id={id}
+              type="text"
+              readOnly
+              value="Belirtilmedi"
+              onClick={() => {
+                if (!disabled) onChange(undefined);
+              }}
+              disabled={disabled}
+              className={cn(
+                'cursor-pointer bg-slate-50/80 text-slate-500 dark:bg-zinc-900/60 dark:text-zinc-400',
+                formControlErrorClass(error),
+              )}
+            />
+            <FormFieldFooter helperText={ui.helperText} error={error} />
+          </>
+        );
+      }
       return (
         <CurrencyInput
           id={id}
@@ -689,7 +751,7 @@ function FieldControl({
           onChange={onChange}
           disabled={disabled}
           error={error}
-          placeholder={ui.placeholder ?? '0 TL'}
+          placeholder={ui.placeholder ?? 'Manuel tutar girin (₺)'}
           min={field.min}
           max={field.max}
         />

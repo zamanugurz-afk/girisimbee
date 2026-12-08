@@ -149,14 +149,18 @@ function fieldToZod(field: ListingFieldDefinition): z.ZodTypeAny {
       break;
     }
     case 'number':
-    case 'currency':
-      schema = z.coerce.number();
-      if (field.min !== undefined) schema = (schema as z.ZodNumber).min(field.min);
-      if (field.max !== undefined) schema = (schema as z.ZodNumber).max(field.max);
+    case 'currency': {
+      let numSchema = z.coerce.number();
+      if (field.min !== undefined) numSchema = numSchema.min(field.min);
+      if (field.max !== undefined) numSchema = numSchema.max(field.max);
+      schema = z.union([z.literal('Belirtilmedi'), numSchema]);
       break;
-    case 'percentage':
-      schema = z.coerce.number().min(field.min ?? 0).max(field.max ?? 100);
+    }
+    case 'percentage': {
+      const pctSchema = z.coerce.number().min(field.min ?? 0).max(field.max ?? 100);
+      schema = z.union([z.literal('Belirtilmedi'), pctSchema]);
       break;
+    }
     case 'boolean':
       schema = z.boolean();
       break;
@@ -481,7 +485,7 @@ export function getDynamicFieldDefaults(fieldSchema: ListingFieldSchema): Record
       case 'number':
       case 'currency':
       case 'percentage':
-        defaults[field.key] = field.min ?? undefined;
+        defaults[field.key] = undefined;
         break;
       case 'enum':
         defaults[field.key] = field.required ? '' : undefined;
