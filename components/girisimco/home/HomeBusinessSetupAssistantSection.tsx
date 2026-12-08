@@ -1583,41 +1583,124 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
           <div className="lg:col-span-3 flex flex-col justify-between space-y-3.5 border-t lg:border-t-0 lg:border-l border-slate-200/70 dark:border-zinc-800/80 pt-4 lg:pt-0 lg:pl-5">
             <div className="space-y-3 flex-1 flex flex-col justify-center">
               
-              {/* 1. YAPAY ZEKA FİZİBİLİTE PUANI (Lokasyon Radarı ile 100% Uyumlu) */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-amber-500/15 via-amber-500/5 to-slate-50 dark:to-zinc-900 border border-amber-500/30 space-y-2.5 overflow-hidden">
-                <div className="flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
-                  <span className="text-xs font-bold text-amber-900 dark:text-amber-300">
-                    AI Fizibilite ve Bütçe Skoru
-                  </span>
-                </div>
+              {/* 1. YAPAY ZEKA FİZİBİLİTE PUANI (Adım 1–6: Aşamalı İlerleme · Adım 7: Gerçek Hesaplanan Skor) */}
+              {(() => {
+                const isFinalStep = activeStep === 7;
+                const rev = calculationResult.revenueProjection;
+                const stepCompletionPct = Math.round((activeStep / 7) * 100);
 
-                <div className="flex items-center justify-between gap-1.5 min-w-0">
-                  <div className="flex items-baseline gap-1 shrink-0">
-                    <span className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                      9.1
-                    </span>
-                    <span className="text-xs text-muted-foreground font-semibold">/ 10</span>
-                  </div>
-                  <span className="text-[10.5px] font-bold px-2 py-1 rounded-full bg-amber-500/20 border border-amber-500/35 text-amber-900 dark:text-amber-200 text-center leading-tight">
-                    Yüksek Yatırım Verimliliği
-                  </span>
-                </div>
+                // Adım 7'de kullanıcının gerçek verilerine göre dinamik fizibilite skoru ve sermaye yeterliliği hesapla
+                let dynamicScore = 4.2;
+                if (rev.isProfitable) {
+                  if (rev.paybackMonths <= 10) dynamicScore = 9.3;
+                  else if (rev.paybackMonths <= 15) dynamicScore = 8.7;
+                  else if (rev.paybackMonths <= 22) dynamicScore = 7.9;
+                  else if (rev.paybackMonths <= 32) dynamicScore = 6.9;
+                  else dynamicScore = 5.8;
+                }
+                const mandatoryCovered =
+                  mandatoryEquipments.length === 0 ||
+                  mandatoryEquipments.every((eq) => eq.selected);
+                const workingCapBonus = workingCapitalMonths >= 3 ? 0.3 : workingCapitalMonths >= 2 ? 0.1 : -0.3;
+                const finalScore = Math.min(9.8, Math.max(3.2, Number((dynamicScore + workingCapBonus).toFixed(1))));
 
-                {/* Sermaye Yeterliliği Çubuğu */}
-                <div className="space-y-1 pt-1.5 border-t border-amber-500/20 text-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-slate-700 dark:text-zinc-300">Sermaye Yeterlilik Endeksi</span>
-                    <span className="font-bold text-slate-900 dark:text-white">%94</span>
+                const capitalAdequacyPct = Math.min(
+                  98,
+                  Math.max(
+                    45,
+                    Math.round(
+                      (mandatoryCovered ? 45 : 25) +
+                        Math.min(35, workingCapitalMonths * 11) +
+                        (rev.isProfitable ? 18 : 4),
+                    ),
+                  ),
+                );
+
+                const scoreBadgeLabel =
+                  finalScore >= 8.4
+                    ? 'Yüksek Yatırım Verimliliği'
+                    : finalScore >= 7.0
+                      ? 'Dengeli Yatırım Profili'
+                      : finalScore >= 5.5
+                        ? 'Dikkatli Planlama Gerekir'
+                        : 'Revizyon Önerilir';
+
+                return (
+                  <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-amber-500/15 via-amber-500/5 to-slate-50 dark:to-zinc-900 border border-amber-500/30 space-y-2.5 overflow-hidden">
+                    <div className="flex items-center justify-between gap-1.5">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
+                        <span className="text-xs font-bold text-amber-900 dark:text-amber-300 truncate">
+                          AI Fizibilite ve Bütçe Skoru
+                        </span>
+                      </div>
+                      {!isFinalStep && (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-200 shrink-0">
+                          Taslak
+                        </span>
+                      )}
+                    </div>
+
+                    {isFinalStep ? (
+                      <>
+                        <div className="flex items-center justify-between gap-1.5 min-w-0">
+                          <div className="flex items-baseline gap-1 shrink-0">
+                            <span className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                              {finalScore.toFixed(1)}
+                            </span>
+                            <span className="text-xs text-muted-foreground font-semibold">/ 10</span>
+                          </div>
+                          <span className="text-[10.5px] font-bold px-2 py-1 rounded-full bg-amber-500/20 border border-amber-500/35 text-amber-900 dark:text-amber-200 text-center leading-tight">
+                            {scoreBadgeLabel}
+                          </span>
+                        </div>
+
+                        <div className="space-y-1 pt-1.5 border-t border-amber-500/20 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="font-semibold text-slate-700 dark:text-zinc-300">Sermaye Yeterlilik Endeksi</span>
+                            <span className="font-bold text-slate-900 dark:text-white">%{capitalAdequacyPct}</span>
+                          </div>
+                          <div className="h-1.5 w-full bg-slate-200/80 dark:bg-zinc-800 rounded-full overflow-hidden">
+                            <div
+                              className={cn(
+                                'h-full rounded-full transition-all duration-300',
+                                capitalAdequacyPct >= 75 ? 'bg-emerald-500' : 'bg-amber-500',
+                              )}
+                              style={{ width: `${capitalAdequacyPct}%` }}
+                            />
+                          </div>
+                          <p className="text-[10.5px] font-medium text-muted-foreground leading-snug pt-0.5">
+                            {rev.isProfitable
+                              ? `${selectedCity} / ${selectedDistrict} verilerine göre ${rev.paybackMonths} ayda geri dönüş öngörülür.`
+                              : 'Mevcut hacim sabit gideri karşılamıyor; ciro veya gider kalemlerini optimize edin.'}
+                          </p>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-extrabold text-slate-800 dark:text-zinc-100">
+                            Adım {activeStep} / 7 Tamamlanıyor
+                          </span>
+                          <span className="text-[11px] font-bold text-amber-700 dark:text-amber-300">
+                            %{stepCompletionPct}
+                          </span>
+                        </div>
+                        <div className="h-1.5 w-full bg-slate-200/80 dark:bg-zinc-800 rounded-full overflow-hidden">
+                          <div
+                            className="h-full rounded-full bg-amber-500 transition-all duration-300"
+                            style={{ width: `${stepCompletionPct}%` }}
+                          />
+                        </div>
+                        <p className="text-[10.5px] font-medium text-muted-foreground leading-snug">
+                          7 adım tamamlandığında kira, ekipman, ekip ve gelir verilerinize göre gerçek fizibilite skoru
+                          hesaplanır.
+                        </p>
+                      </>
+                    )}
                   </div>
-                  <div className="h-1.5 w-full bg-slate-200/80 dark:bg-zinc-800 rounded-full overflow-hidden">
-                    <div className="h-full rounded-full bg-emerald-500 w-[94%]" />
-                  </div>
-                  <p className="text-[10.5px] font-medium text-muted-foreground leading-snug pt-0.5">
-                    Mevzuat donanımları ve işletme fonu eksiksiz karşılandı.
-                  </p>
-                </div>
-              </div>
+                );
+              })()}
 
               {/* 2. 2026 MEVZUAT & SERMAYE ŞARTI KARTI */}
               <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
@@ -1645,38 +1728,62 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                 </div>
               </div>
 
-              {/* 3. CANLI BÜTÇE ÖZETİ KARTI */}
+              {/* 3. CANLI BÜTÇE ÖZETİ KARTI (Adım 1–6: Taslak · Adım 7: Final Özet) */}
               <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 uppercase tracking-wider">
                     Finansal Özet
                   </span>
-                  <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400">
-                    Canlı
+                  <span
+                    className={cn(
+                      'text-[10px] font-bold px-2 py-0.5 rounded-md',
+                      activeStep === 7
+                        ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                        : 'bg-amber-500/10 text-amber-700 dark:text-amber-300',
+                    )}
+                  >
+                    {activeStep === 7 ? 'Final Özet' : 'Taslak'}
                   </span>
                 </div>
 
                 <div className="space-y-1.5 text-xs">
                   <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800">
-                    <span className="text-muted-foreground">İlk Kurulum Yatırımı:</span>
+                    <span className="text-muted-foreground">
+                      {activeStep === 7 ? 'İlk Kurulum Yatırımı:' : 'Taslak Kurulum Bütçesi:'}
+                    </span>
                     <span className="font-black text-slate-900 dark:text-zinc-100">
                       {formatCurrency(calculationResult.totalInitialInvestment)}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-zinc-800">
-                    <span className="text-muted-foreground">Aylık Sabit Gider:</span>
+                    <span className="text-muted-foreground">
+                      {activeStep === 7 ? 'Aylık Sabit Gider:' : 'Taslak Aylık Gider:'}
+                    </span>
                     <span className="font-bold text-rose-600 dark:text-rose-400">
                       {formatCurrency(calculationResult.monthlyOperatingCost)} / Ay
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between py-1">
-                    <span className="text-muted-foreground">Tahmini Amortisman:</span>
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                      {calculationResult.revenueProjection.isProfitable
-                        ? `${calculationResult.revenueProjection.paybackMonths} Ay`
-                        : 'Hesaplanıyor'}
+                    <span className="text-muted-foreground">
+                      {activeStep === 7 ? 'Tahmini Amortisman:' : 'Öngörülen Geri Dönüş:'}
+                    </span>
+                    <span
+                      className={cn(
+                        'font-bold',
+                        activeStep === 7
+                          ? calculationResult.revenueProjection.isProfitable
+                            ? 'text-emerald-600 dark:text-emerald-400'
+                            : 'text-rose-600 dark:text-rose-400'
+                          : 'text-slate-500 dark:text-zinc-400 text-[11px]',
+                      )}
+                    >
+                      {activeStep === 7
+                        ? calculationResult.revenueProjection.isProfitable
+                          ? `${calculationResult.revenueProjection.paybackMonths} Ay`
+                          : 'Revizyon Gerekir'
+                        : 'Adım 7\'de hesaplanır'}
                     </span>
                   </div>
                 </div>
