@@ -35,6 +35,7 @@ import {
 import { sortSectorsPopularThenAz, sortCitiesForPicker } from '@/features/listings/lib/picker-sort';
 import { LISTING_CITY_OPTIONS } from '@/features/shared/constants/turkish-cities';
 import { MultiComboboxField } from '@/features/listings/form/fields/multi-combobox-field';
+import { SingleComboboxField } from '@/features/listings/form/fields/single-combobox-field';
 import {
   formatLiveSentenceCaseTr,
   formatLiveTitleCaseTr,
@@ -945,34 +946,21 @@ function FieldControl({
       }
       return (
         <>
-          <Select
+          <SingleComboboxField
+            id={id}
             value={value ? String(value) : ''}
-            onValueChange={onChange}
+            onChange={onChange}
+            options={options}
+            formatLabel={field.key === 'experienceLevel' ? getExperienceLevelLabel : undefined}
             disabled={disabled}
-          >
-            <SelectTrigger
-              id={id}
-              className={cn(
-                'w-full min-w-0 gap-2 text-left [&>span]:min-w-0 [&>span]:truncate [&>span]:block',
-                formControlErrorClass(error),
-              )}
-            >
-              <SelectValue
-                placeholder={
-                  ui.placeholder ??
-                  (field.label.length > 22 ? 'Seçim yapın' : `${field.label} seçin`)
-                }
-                className="truncate"
-              />
-            </SelectTrigger>
-            <SelectContent themeColor={context?.themeColor}>
-              {options.map((opt) => (
-                <SelectItem key={opt} value={opt}>
-                  {field.key === 'experienceLevel' ? getExperienceLevelLabel(opt) : opt}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+            error={error}
+            placeholder={
+              ui.placeholder ??
+              (field.label.length > 22 ? 'Seçim yapın' : `${field.label} seçin`)
+            }
+            searchPlaceholder={`${field.label} ara veya yazın…`}
+            themeColor={context?.themeColor}
+          />
           <FormFieldFooter helperText={ui.helperText} error={error} />
         </>
       );

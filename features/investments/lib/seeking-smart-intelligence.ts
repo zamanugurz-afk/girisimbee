@@ -34,11 +34,11 @@ const INVESTOR_SECTOR_KEYWORDS: Record<string, string[]> = {
     'makine ogrenmesi', 'machine learning', 'derin ogrenme', 'goruntu isleme', 'sesli asistan',
   ],
   'SaaS / Yazılım': [
-    'saas', 'erp', 'crm', 'bulut', 'cloud', 'e-fatura', 'efatura', 'abonelik yazilim',
+    'web', 'web uygulamalari', 'saas', 'erp', 'crm', 'bulut', 'cloud', 'e-fatura', 'efatura', 'abonelik yazilim',
     'b2b yazilim', 'panel', 'is akisi', 'otomasyonla erp', 'kurumsal yazilim', 'yonetim yazilimi',
   ],
   'Bilişim / Yazılım': [
-    'yazilim', 'bilisim', 'programlama', 'kod', 'api', 'web platform', 'sistem', 'dijital platform',
+    'web', 'website', 'web sitesi', 'yazilim', 'bilisim', 'programlama', 'kod', 'api', 'web platform', 'sistem', 'dijital platform', 'w',
   ],
   'Fintech': [
     'fintech', 'odeme', 'pos', 'cuzdan', 'kredi', 'finans', 'muhasebe', 'fatura',
@@ -559,4 +559,84 @@ export function isNonPhysicalProductContext(input: {
   }
 
   return false;
+}
+
+const ALL_SEMANTIC_OPTION_KEYWORDS: Record<string, string[]> = {
+  ...INVESTOR_SECTOR_KEYWORDS,
+  ...BUSINESS_MODEL_KEYWORDS,
+  ...TARGET_CUSTOMER_KEYWORDS,
+  ...USE_OF_FUNDS_KEYWORDS,
+};
+
+/**
+ * Interactive Turkish + semantic dropdown search ranker.
+ * When the user types inside any combobox (even a single letter like "w" for "web"),
+ * surfaces the closest matching options by prefix, word-prefix, substring, and semantic synonym.
+ */
+export function filterAndRankOptionsByQuery(
+  options: readonly string[],
+  rawQuery: string,
+  formatLabel?: (opt: string) => string,
+): string[] {
+  const normQuery = normalizeForIntentMatching(rawQuery);
+  if (!normQuery) return [...options];
+
+  const scored: Array<{ opt: string; score: number; index: number }> = [];
+
+  options.forEach((opt, index) => {
+    const label = formatLabel ? formatLabel(opt) : opt;
+    const normLabel = normalizeForIntentMatching(label);
+    const words = normLabel.split(' ').filter(Boolean);
+    let score = 0;
+
+    // 1. Direct option label matches
+    if (normLabel === normQuery) {
+      score += 300;
+    } else if (normLabel.startsWith(normQuery)) {
+      score += 220;
+    } else if (words.some((w) => w.startsWith(normQuery))) {
+      score += 170;
+    } else if (normLabel.includes(normQuery)) {
+      score += 110;
+    }
+
+    // 2. Semantic synonym / domain keyword matches (e.g. "w" / "web" -> Bilişim / Yazılım, SaaS)
+    const keywords = ALL_SEMANTIC_OPTION_KEYWORDS[opt];
+    if (keywords && keywords.length > 0) {
+      let bestKwScore = 0;
+      for (const kw of keywords) {
+        const normKw = normalizeForIntentMatching(kw);
+        if (!normKw) continue;
+        if (normKw === normQuery) {
+          bestKwScore = Math.max(bestKwScore, 160);
+        } else if (normKw.startsWith(normQuery)) {
+          bestKwScore = Math.max(bestKwScore, 130);
+        } else if (normKw.split(' ').some((w) => w.startsWith(normQuery))) {
+          bestKwScore = Math.max(bestKwScore, 105);
+        } else if (normQuery.length >= 2 && normKw.includes(normQuery)) {
+          bestKwScore = Math.max(bestKwScore, 80);
+        }
+      }
+      score += bestKwScore;
+    }
+
+    // 3. Multi-word query token overlap
+    const queryTokens = normQuery.split(' ').filter((t) => t.length >= 2);
+    if (queryTokens.length > 1) {
+      let tokenHits = 0;
+      for (const qt of queryTokens) {
+        if (normLabel.includes(qt)) tokenHits += 1;
+      }
+      if (tokenHits > 0) {
+        score += tokenHits * 45;
+      }
+    }
+
+    if (score > 0) {
+      scored.push({ opt, score, index });
+    }
+  });
+
+  scored.sort((a, b) => b.score - a.score || a.index - b.index);
+  return scored.map((item) => item.opt);
 }

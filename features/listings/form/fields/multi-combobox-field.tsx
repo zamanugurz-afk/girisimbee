@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/command';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { formControlErrorClass } from '@/features/listings/form/field-error-styles';
+import { filterAndRankOptionsByQuery } from '@/features/investments/lib/seeking-smart-intelligence';
 import { cn } from '@/lib/utils';
 
 export interface MultiComboboxFieldProps {
@@ -49,6 +50,12 @@ export function MultiComboboxField({
   recommendedOptions,
 }: MultiComboboxFieldProps) {
   const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+
+  const filteredOptions = useMemo(
+    () => filterAndRankOptionsByQuery(options, query),
+    [options, query],
+  );
 
   const selectedValues = useMemo(() => {
     if (Array.isArray(value)) return value.map(String).filter(Boolean);
@@ -86,7 +93,13 @@ export function MultiComboboxField({
 
   return (
     <div className="w-full space-y-2">
-      <Popover open={open} onOpenChange={setOpen}>
+      <Popover
+        open={open}
+        onOpenChange={(nextOpen) => {
+          setOpen(nextOpen);
+          if (!nextOpen) setQuery('');
+        }}
+      >
         <PopoverTrigger asChild>
           <Button
             id={id}
@@ -111,12 +124,19 @@ export function MultiComboboxField({
           className="w-[var(--radix-popover-trigger-width)] min-w-[300px] max-w-[500px] p-0 rounded-xl shadow-lg border border-border/80 bg-popover text-popover-foreground backdrop-blur-md dark:border-border dark:bg-card"
           align="start"
         >
-          <Command themeColor={themeColor}>
-            <CommandInput placeholder={searchPlaceholder} className="text-sm font-normal" />
+          <Command themeColor={themeColor} shouldFilter={false}>
+            <CommandInput
+              value={query}
+              onValueChange={setQuery}
+              placeholder={searchPlaceholder}
+              className="text-sm font-normal"
+            />
             <CommandList className="max-h-[300px] overflow-y-auto p-1.5 scrollbar-thin">
-              <CommandEmpty className="py-6 text-center text-sm text-muted-foreground">
-                {emptyText}
-              </CommandEmpty>
+              {filteredOptions.length === 0 ? (
+                <CommandEmpty className="py-6 text-center text-sm text-muted-foreground">
+                  {emptyText}
+                </CommandEmpty>
+              ) : null}
 
               {selectedValues.length > 0 && (
                 <div className="flex items-center justify-between px-3 py-2 border-b border-border/50 text-xs text-muted-foreground bg-muted/20 rounded-md mb-1">
@@ -134,7 +154,7 @@ export function MultiComboboxField({
               )}
 
               <CommandGroup>
-                {options.map((option) => {
+                {filteredOptions.map((option) => {
                   const isSelected = selectedValues.includes(option);
                   const isRecommended = Boolean(recommendedOptions?.has(option));
                   return (

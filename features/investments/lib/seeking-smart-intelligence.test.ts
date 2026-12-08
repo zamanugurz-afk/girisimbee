@@ -12,6 +12,7 @@ import {
   computeSeekingSmartCascade,
   estimateValuationFromOffer,
   isNonPhysicalProductContext,
+  filterAndRankOptionsByQuery,
 } from '@/features/investments/lib/seeking-smart-intelligence';
 import { isSeekingCustomFieldVisible } from '@/features/investments/lib/seeking-form-visibility';
 import {
@@ -141,5 +142,20 @@ describe('seeking-smart-intelligence', () => {
       'İşletmelerin referans sorununa çözüm. İkinci cümle!',
     );
     expect(formatLiveSentenceCaseTr('https://rota360.com/demo')).toBe('https://rota360.com/demo');
+  });
+
+  it('surfaces closest semantic and prefix options when typing in dropdowns (e.g. "w" / "web" -> yazılım/SaaS)', () => {
+    const wMatches = filterAndRankOptionsByQuery(INVESTOR_SECTOR_OPTIONS, 'w');
+    expect(wMatches.slice(0, 2)).toContain('Bilişim / Yazılım');
+    expect(wMatches.slice(0, 2)).toContain('SaaS / Yazılım');
+
+    const webMatches = filterAndRankOptionsByQuery(INVESTOR_SECTOR_OPTIONS, 'web');
+    expect(webMatches[0]).toBe('Bilişim / Yazılım');
+
+    const aiMatches = filterAndRankOptionsByQuery(INVESTOR_SECTOR_OPTIONS, 'ai');
+    expect(aiMatches[0]).toBe('Yapay zeka');
+
+    const saglikMatches = filterAndRankOptionsByQuery(INVESTOR_SECTOR_OPTIONS, 'saglik');
+    expect(saglikMatches[0]).toBe('Sağlık teknolojisi');
   });
 });
