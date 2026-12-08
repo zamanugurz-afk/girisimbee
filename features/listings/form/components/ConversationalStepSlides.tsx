@@ -420,7 +420,7 @@ export function ConversationalStepSlides({
             </AnimatePresence>
           </div>
 
-          {/* Sağ Kategori Rengine Uyumlu Yuvarlak İleri Ok Butonu (Manuel adımlarda yanıp söner) */}
+          {/* Sağ Kategori Rengine Uyumlu Yuvarlak İleri Ok Butonu (Manuel adımlarda yavaşça yanıp söner) */}
           <button
             type="button"
             onClick={goNextSlide}
@@ -430,6 +430,7 @@ export function ConversationalStepSlides({
               shouldPulseNextArrow
                 ? {
                     boxShadow: `0 0 0 4px ${accentHex}2E, 0 6px 18px ${accentHex}40`,
+                    animation: 'pulse 3.8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
                   }
                 : undefined
             }
@@ -439,7 +440,7 @@ export function ConversationalStepSlides({
                 ? 'bg-slate-50 dark:bg-zinc-900 border-slate-200/70 dark:border-zinc-800 text-slate-300 dark:text-zinc-700 cursor-not-allowed'
                 : shouldPulseNextArrow
                   ? cn(
-                      'cursor-pointer active:scale-95 animate-pulse',
+                      'cursor-pointer active:scale-95',
                       theme?.ctaButtonBg ?? 'bg-blue-600 text-white border-blue-600',
                       'border-transparent',
                     )
