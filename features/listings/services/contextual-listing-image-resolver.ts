@@ -195,24 +195,30 @@ export function resolveContextualListingImage(context: ListingContentContext): s
     return explicit;
   }
 
-  // 2. Aggregate all textual tokens
-  const fullText = [
-    context.title || '',
-    context.description || '',
-    context.categorySlug || '',
-    context.categoryName || '',
-    context.industry || '',
-    context.sector || '',
-    JSON.stringify(context.customFields || {}),
-  ]
-    .join(' ')
-    .toLowerCase()
-    .replace(/ğ/g, 'g')
-    .replace(/ü/g, 'u')
-    .replace(/ş/g, 's')
-    .replace(/ı/g, 'i')
-    .replace(/ö/g, 'o')
-    .replace(/ç/g, 'c');
+  // 2. Aggregate all textual tokens (Turkish-safe normalization without combining dot artifacts)
+  const normalizeTr = (raw: string) =>
+    raw
+      .toLocaleLowerCase('tr-TR')
+      .replace(/\u0307/g, '')
+      .replace(/ğ/g, 'g')
+      .replace(/ü/g, 'u')
+      .replace(/ş/g, 's')
+      .replace(/ı/g, 'i')
+      .replace(/ö/g, 'o')
+      .replace(/ç/g, 'c');
+
+  const sectorText = normalizeTr(`${context.sector || ''} ${context.industry || ''}`);
+  const fullText = normalizeTr(
+    [
+      context.title || '',
+      context.description || '',
+      context.categorySlug || '',
+      context.categoryName || '',
+      context.industry || '',
+      context.sector || '',
+      JSON.stringify(context.customFields || {}),
+    ].join(' '),
+  );
 
   const seedKey = `${context.title || ''}-${context.categorySlug || ''}`;
   const hash = simpleHash(seedKey || 'girisimbee-default');
@@ -263,6 +269,17 @@ export function resolveContextualListingImage(context: ListingContentContext): s
   }
 
   if (
+    sectorText.includes('saas') ||
+    sectorText.includes('yazilim') ||
+    sectorText.includes('bilisim') ||
+    fullText.includes('saas') ||
+    fullText.includes('erp') ||
+    fullText.includes('programlama')
+  ) {
+    return pick(IMAGE_CATALOG.b2b_saas);
+  }
+
+  if (
     fullText.includes('ekspertiz') ||
     /\boto\b/.test(fullText) ||
     fullText.includes('oto servis') ||
@@ -290,7 +307,14 @@ export function resolveContextualListingImage(context: ListingContentContext): s
     return pick(IMAGE_CATALOG.beauty_aesthetic_wellness);
   }
 
-  if (fullText.includes('lojistik') || fullText.includes('kargo') || fullText.includes('rota') || fullText.includes('depo') || fullText.includes('tasimacilik') || fullText.includes('ihracat')) {
+  if (
+    fullText.includes('lojistik') ||
+    fullText.includes('kargo') ||
+    fullText.includes('rota optimizasyon') ||
+    fullText.includes('depo') ||
+    fullText.includes('tasimacilik') ||
+    fullText.includes('ihracat')
+  ) {
     return pick(IMAGE_CATALOG.logistics_cargo);
   }
 
