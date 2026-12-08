@@ -2837,11 +2837,11 @@ export function CategoryListingForm({
 
   return (
     <>
-      <div className="gc-listing-form grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch lg:h-full lg:flex-1 lg:min-h-0">
-        {/* LEFT COLUMN: Stepper Navigation (3 cols on desktop - full height) */}
-        <div className="hidden lg:flex lg:col-span-3 lg:h-full lg:min-h-0">
-          <div className={cn('w-full h-full rounded-2xl border bg-white p-5 lg:p-6 dark:bg-zinc-900 flex flex-col justify-between shadow-xs transition-all duration-200', theme.cardBorder, theme.cardGlow)}>
-            <div className="flex-1 flex flex-col min-h-0">
+      <div className="gc-listing-form grid grid-cols-1 gap-6 lg:grid-cols-12 items-start w-full">
+        {/* LEFT COLUMN: Stepper Navigation (3 cols on desktop - sticky, zero inner scrollbar) */}
+        <div className="hidden lg:flex lg:col-span-3 lg:sticky lg:top-[calc(var(--gc-header-height,3.75rem)+0.75rem)]">
+          <div className={cn('w-full rounded-2xl border bg-white p-5 lg:p-6 dark:bg-zinc-900 flex flex-col justify-between shadow-xs transition-all duration-200', theme.cardBorder, theme.cardGlow)}>
+            <div className="flex flex-col">
               <div className="flex items-center justify-between gap-2 mb-4 px-1 shrink-0">
                 <div className="flex items-center gap-2 min-w-0">
                   <span
@@ -2872,7 +2872,7 @@ export function CategoryListingForm({
                   {stepIndex + 1} / {steps.length}
                 </span>
               </div>
-              <nav className="space-y-2 overflow-y-auto pr-1 flex-1">
+              <nav className="space-y-2">
                 {steps.map((step, idx) => {
                   const isCurrent = idx === stepIndex;
                   const isPast = idx < stepIndex;
@@ -2933,9 +2933,9 @@ export function CategoryListingForm({
           </div>
         </div>
 
-        {/* MAIN COLUMN: Active Step Form (9 cols on desktop - full height) */}
-        <div className="col-span-1 lg:col-span-9 lg:h-full lg:min-h-0 flex flex-col">
-          <div className={cn('w-full h-full rounded-2xl border bg-white p-5 sm:p-7 dark:bg-zinc-900 transition-all duration-200 shadow-xs flex flex-col justify-between min-h-0', theme.cardBorder, theme.cardGlow)}>
+        {/* MAIN COLUMN: Active Step Form (9 cols on desktop - bar kullanmadan tek sayfada tam görünüm) */}
+        <div className="col-span-1 lg:col-span-9 flex flex-col">
+          <div className={cn('w-full rounded-2xl border bg-white p-5 sm:p-6 dark:bg-zinc-900 transition-all duration-200 shadow-xs flex flex-col justify-between', theme.cardBorder, theme.cardGlow)}>
             {/* Top Step Header */}
             <div className="border-b border-border/60 pb-3 mb-3 lg:hidden shrink-0">
               <FormStepIndicator steps={steps} currentIndex={stepIndex} />
@@ -3003,8 +3003,8 @@ export function CategoryListingForm({
               </div>
             </div>
 
-            {/* Scrollable Form Body */}
-            <div className="flex-1 min-h-0 lg:overflow-y-auto pr-1 sm:pr-2 space-y-4">
+            {/* Form Body (İç kaydırma çubuğu olmadan tam görünüm) */}
+            <div className="space-y-4">
 
 
           {isPreviewStep && careerPreviewData && (

@@ -775,12 +775,7 @@ function FieldControl({
 
       return (
         <>
-          <div
-            className={cn(
-              'grid gap-2 sm:grid-cols-2 lg:grid-cols-3',
-              isCompact && 'max-h-[280px] overflow-y-auto pr-1 py-0.5 scrollbar-thin',
-            )}
-          >
+          <div className="grid gap-1.5 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {options.map((option) => {
               const checked = selected.includes(option);
               return (
@@ -788,7 +783,7 @@ function FieldControl({
                   key={option}
                   htmlFor={`${id}-${option}`}
                   className={cn(
-                    'flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2.5 text-sm transition-all select-none',
+                    'flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-2 text-xs transition-all select-none',
                     checked
                       ? 'border-amber-500/60 bg-amber-500/8 font-medium text-foreground dark:border-amber-500/50 dark:bg-amber-500/10'
                       : 'border-border/80 text-muted-foreground hover:border-border hover:bg-muted/30 hover:text-foreground',
@@ -800,9 +795,9 @@ function FieldControl({
                     checked={checked}
                     onCheckedChange={(next) => toggleOption(option, next === true)}
                     disabled={disabled}
-                    className="mt-0.5 shrink-0 data-[state=checked]:bg-amber-600 data-[state=checked]:border-amber-600 dark:data-[state=checked]:bg-amber-500"
+                    className="shrink-0 data-[state=checked]:bg-amber-600 data-[state=checked]:border-amber-600 dark:data-[state=checked]:bg-amber-500"
                   />
-                  <span className="leading-snug">{option}</span>
+                  <span className="leading-snug truncate" title={option}>{option}</span>
                 </label>
               );
             })}

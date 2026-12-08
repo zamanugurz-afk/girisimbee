@@ -593,7 +593,11 @@ function CreateListingContent() {
     } else if (listing.status === 'published') {
       toast.success('İlanınız yayınlandı');
     } else {
-      toast.success('İlanınız admin onayına gönderildi');
+      toast.success(
+        categoryId === CATEGORY_IDS.hizmetler
+          ? 'İlanınız yayınlandı ve Benim Referansım kartvizitiniz oluşturuldu'
+          : 'İlanınız başarıyla yayınlandı',
+      );
     }
 
     const returnToParam = searchParams.get('returnTo');
@@ -630,8 +634,8 @@ function CreateListingContent() {
   return (
     <main
       className={cn(
-        'relative mx-auto bg-[#FAFBFC] px-4 pb-4 pt-[calc(var(--gc-header-height,3.75rem)+0.5rem)] sm:pt-[calc(var(--gc-header-height,3.75rem)+0.75rem)] dark:bg-background sm:px-6 lg:px-8',
-        'w-full max-w-[1440px] lg:h-[calc(100vh-var(--gc-header-height,3.75rem))] lg:max-h-[calc(100vh-var(--gc-header-height,3.75rem))] lg:flex lg:flex-col lg:overflow-hidden',
+        'relative mx-auto bg-[#FAFBFC] px-4 pb-8 pt-[calc(var(--gc-header-height,3.75rem)+0.5rem)] sm:pt-[calc(var(--gc-header-height,3.75rem)+0.75rem)] dark:bg-background sm:px-6 lg:px-8',
+        'w-full max-w-[1440px] min-h-[calc(100vh-var(--gc-header-height,3.75rem))] flex flex-col',
       )}
     >
       {!categoryId ? (
