@@ -12,6 +12,11 @@ import {
   calibrateRevenueModelForLocation,
   type RevenueScenarioKey,
 } from '../lib/regional-economic-index';
+import {
+  getCompanyEntityConfig,
+  resolveEffectiveStatutoryCapital,
+  type CompanyEntityType,
+} from '@/features/common/company-entity-type';
 
 export interface SetupCalculationParams {
   template: BusinessTemplate;
@@ -37,6 +42,7 @@ export interface SetupCalculationParams {
   customDailyVolume?: number | null;
   customAvgTicketPrice?: number | null;
   revenueScenario?: RevenueScenarioKey;
+  companyType?: CompanyEntityType;
 }
 
 export function calculateStaffEmployerCost(netSalary: number): StaffCostDetail {
@@ -80,7 +86,9 @@ export function calculateBusinessSetupBudget(params: SetupCalculationParams): Bu
     customDailyVolume,
     customAvgTicketPrice,
     revenueScenario = 'realistic',
+    companyType = 'limited',
   } = params;
+  const entityCfg = getCompanyEntityConfig(companyType);
 
   // 1. Ekipman / Demirbaş Maliyeti
   const equipmentTotal = (equipments || []).reduce((sum, eq) => {
@@ -111,11 +119,12 @@ export function calculateBusinessSetupBudget(params: SetupCalculationParams): Bu
     ? (customSoftwareInitialCost != null && customSoftwareInitialCost >= 0 ? customSoftwareInitialCost : (template.softwareLicenseCost?.annual || 0))
     : 0;
 
-  // 6. Resmi Ruhsat ve Harçlar
-  const legalFeesTotal = legalFees.reduce((sum, fee) => {
+  // 6. Resmi Ruhsat ve Harçlar (Şirket türüne göre tescil/noter katsayısı uygulanır)
+  const rawLegalFeesTotal = legalFees.reduce((sum, fee) => {
     if (!fee.selected) return sum;
     return sum + fee.cost;
   }, 0);
+  const legalFeesTotal = Math.round(rawLegalFeesTotal * entityCfg.legalFeeMultiplier);
 
   // 7. Aylık Personel Gideri (Detaylı SGK İşveren Dağılımı)
   const staffCostDetails: { role: string; count: number; detail: StaffCostDetail }[] = [];
@@ -131,7 +140,10 @@ export function calculateBusinessSetupBudget(params: SetupCalculationParams): Bu
 
   // 8. Aylık Sabit İşletme Giderleri
   const monthlyUtilities = customUtilities != null ? customUtilities : (template.monthlyUtilitiesEstimate || 5000);
-  const monthlyAccounting = customAccounting != null ? customAccounting : (template.monthlyAccountingFee ?? 2500);
+  const monthlyAccounting =
+    customAccounting != null
+      ? customAccounting
+      : Math.round((template.monthlyAccountingFee ?? 2500) * entityCfg.accountingMultiplier);
   const monthlySoftware = includeSoftwareLicense
     ? (customSoftwareMonthlyCost != null && customSoftwareMonthlyCost >= 0 ? customSoftwareMonthlyCost : (template.softwareLicenseCost?.monthlyMaintenance || 0))
     : 0;
@@ -259,7 +271,7 @@ export function calculateBusinessSetupBudget(params: SetupCalculationParams): Bu
     softwareLicenseInitial,
     legalFeesTotal,
     workingCapitalReserve,
-    statutoryCapital: template.statutoryCapital || 0,
+    statutoryCapital: resolveEffectiveStatutoryCapital(template.statutoryCapital || 0, companyType),
 
     monthlyOperatingCost,
     monthlyRent,

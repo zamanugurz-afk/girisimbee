@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, useCallback, useMemo, type ReactNode } from 'react';
 import { mapBusinessSectorToTariffProfession } from '@/features/common/cockpit-sector-sync';
 import { getAllDistrictsForCity } from '@/features/shared/constants/turkey-geo-centers';
+import type { CompanyEntityType } from '@/features/common/company-entity-type';
 
 export interface UnifiedCockpitContextValue {
   selectedCity: string;
@@ -17,6 +18,8 @@ export interface UnifiedCockpitContextValue {
   setSelectedCategoryGroup: (category: string) => void;
   selectedProfessionId?: string;
   setSelectedProfessionId?: (professionId: string) => void;
+  selectedCompanyType: CompanyEntityType;
+  setSelectedCompanyType: (companyType: CompanyEntityType) => void;
   isInsideProvider: boolean;
   setSynchronizedSelection: (selection: {
     city?: string;
@@ -37,6 +40,7 @@ export function UnifiedCockpitProvider({ children }: { children: ReactNode }) {
   const [locationSelectionVersion, setLocationSelectionVersion] = useState<number>(0);
   const [selectedCategoryGroup, setSelectedCategoryGroup] = useState<string>('Tümü');
   const [selectedProfessionId, setSelectedProfessionId] = useState<string>('tesisatci');
+  const [selectedCompanyType, setSelectedCompanyType] = useState<CompanyEntityType>('limited');
 
   const setSelectedCity = useCallback((city: string) => {
     setSelectedCityState(city);
@@ -105,6 +109,8 @@ export function UnifiedCockpitProvider({ children }: { children: ReactNode }) {
       setSelectedCategoryGroup,
       selectedProfessionId,
       setSelectedProfessionId,
+      selectedCompanyType,
+      setSelectedCompanyType,
       isInsideProvider: true,
       setSynchronizedSelection,
     }),
@@ -119,6 +125,7 @@ export function UnifiedCockpitProvider({ children }: { children: ReactNode }) {
       locationSelectionVersion,
       selectedCategoryGroup,
       selectedProfessionId,
+      selectedCompanyType,
       setSynchronizedSelection,
     ],
   );
@@ -147,6 +154,8 @@ export function useUnifiedCockpit(): UnifiedCockpitContextValue {
       setSelectedCategoryGroup: () => {},
       selectedProfessionId: 'tesisatci',
       setSelectedProfessionId: () => {},
+      selectedCompanyType: 'limited',
+      setSelectedCompanyType: () => {},
       isInsideProvider: false,
       setSynchronizedSelection: () => {},
     };

@@ -67,6 +67,10 @@ import {
   REVENUE_SCENARIOS,
   type RevenueScenarioKey,
 } from '@/features/business-setup/lib/regional-economic-index';
+import {
+  COMPANY_ENTITY_OPTIONS,
+  getCompanyEntityConfig,
+} from '@/features/common/company-entity-type';
 import type {
   SetupEquipment,
   SetupStaffRole,
@@ -96,6 +100,8 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
     sectorSelectionVersion,
     selectedCategoryGroup,
     setSelectedCategoryGroup,
+    selectedCompanyType,
+    setSelectedCompanyType,
   } = useUnifiedCockpit();
 
   const [sectorSearchQuery, setSectorSearchQuery] = useState<string>('');
@@ -244,6 +250,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
       customDailyVolume,
       customAvgTicketPrice,
       revenueScenario,
+      companyType: selectedCompanyType,
     });
   }, [
     activeTemplate,
@@ -267,6 +274,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
     customDailyVolume,
     customAvgTicketPrice,
     revenueScenario,
+    selectedCompanyType,
   ]);
 
   // Sektör Filtreleme
@@ -479,6 +487,33 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                       </option>
                     ))}
                   </select>
+                </div>
+
+                {/* Şirket Türü (Şahıs / Limited / Anonim) */}
+                <div className="pt-1.5 space-y-1">
+                  <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block">
+                    Şirket Türü
+                  </label>
+                  <div className="grid grid-cols-3 gap-1 rounded-xl bg-slate-100/90 dark:bg-zinc-800/70 p-0.5 border border-slate-200/80 dark:border-zinc-700/70">
+                    {COMPANY_ENTITY_OPTIONS.map((opt) => {
+                      const active = selectedCompanyType === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => setSelectedCompanyType(opt.id)}
+                          className={cn(
+                            'h-7 rounded-lg text-[11px] font-bold transition-all cursor-pointer',
+                            active
+                              ? 'bg-sky-600 text-white shadow-2xs'
+                              : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white',
+                          )}
+                        >
+                          {opt.shortLabel}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
 
@@ -1717,13 +1752,15 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                 </div>
 
                 <p className="text-[10.5px] text-muted-foreground leading-tight">
-                  {activeTemplate.legalBasis}
+                  {activeTemplate.legalBasis} · {getCompanyEntityConfig(selectedCompanyType).label}
                 </p>
 
                 <div className="pt-1.5 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-2 text-xs">
                   <span className="text-muted-foreground font-medium truncate">Asgari Sermaye:</span>
                   <span className="font-black text-blue-900 dark:text-blue-300 whitespace-nowrap tabular-nums text-right shrink-0">
-                    {formatCurrency(activeTemplate.statutoryCapital)}
+                    {calculationResult.statutoryCapital > 0
+                      ? formatCurrency(calculationResult.statutoryCapital)
+                      : 'Sermaye Şartı Yok'}
                   </span>
                 </div>
               </div>
