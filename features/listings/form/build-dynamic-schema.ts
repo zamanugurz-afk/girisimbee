@@ -287,10 +287,10 @@ export function buildDynamicFieldsSchema(fieldSchema: ListingFieldSchema): z.Zod
   );
 }
 
-/** Accept http(s) URLs and data URLs (mock/local uploads). */
+/** Accept http(s) URLs, relative /images/... paths, and data URLs (mock/local uploads). */
 export const listingImageUrlSchema = z.string().refine(
   (value) => {
-    if (value.startsWith('data:image/')) return true;
+    if (value.startsWith('data:image/') || value.startsWith('/')) return true;
     try {
       const parsed = new URL(value);
       return parsed.protocol === 'http:' || parsed.protocol === 'https:';
