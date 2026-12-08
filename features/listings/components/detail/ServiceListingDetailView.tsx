@@ -62,14 +62,14 @@ export function ServiceListingDetailView({ listing }: ServiceListingDetailViewPr
   };
 
   return (
-    <div className="w-full flex-1 min-h-0 flex flex-col">
+    <div className="w-full">
       {/* 2 SÜTUNLU RESPONSIVE IZGARA (SOL: ESNAF KARTI, SAĞ: 01/02/03 AŞAMALI İÇERİK) */}
-      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[300px_minmax(0,1fr)] xl:grid-cols-[330px_minmax(0,1fr)] gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-[300px_minmax(0,1fr)] xl:grid-cols-[330px_minmax(0,1fr)] gap-5">
         
         {/* ========================================================================= */}
         {/* SOL SÜTUN / ESNAF BİLGİ KARTI VE HIZLI İLETİŞİM                          */}
         {/* ========================================================================= */}
-        <aside className="space-y-4 pb-4 border-b-2 border-indigo-300/85 dark:border-indigo-700/70 lg:pb-0 lg:border-b-0 lg:border-r-2 lg:pr-5 lg:h-full lg:overflow-y-auto [scrollbar-width:thin]">
+        <aside className="space-y-4 pb-4 border-b-2 border-indigo-300/85 dark:border-indigo-700/70 lg:pb-0 lg:border-b-0 lg:border-r-2 lg:pr-5">
           
           {/* 1. Usta ve İşletme Profil Kartı */}
           <div className="rounded-2xl border border-indigo-100 bg-white p-4 sm:p-5 shadow-sm dark:border-indigo-950/60 dark:bg-card">
@@ -188,7 +188,7 @@ export function ServiceListingDetailView({ listing }: ServiceListingDetailViewPr
         {/* ========================================================================= */}
         {/* SAĞ SÜTUN / 01, 02, 03 AŞAMALI HİZMET VE UZMANLIK DETAYLARI               */}
         {/* ========================================================================= */}
-        <div className="space-y-4 lg:h-full lg:overflow-y-auto lg:pr-1 [scrollbar-width:thin]">
+        <div className="space-y-4">
           
           {/* İlan Başlığı ve Üst Bilgi Kartı */}
           <div className="rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-card">

@@ -1,5 +1,6 @@
 'use client';
 
+import { AutoFitListingFrame } from '@/components/girisimco/listing/auto-fit-listing-frame';
 import { ListingDetailActions } from '@/components/girisimco/listing/listing-detail-actions';
 import { ListingDetailGallery } from '@/components/girisimco/listing/listing-detail-gallery';
 import { ListingDetailMeta } from '@/components/girisimco/listing/listing-detail-meta';
@@ -121,53 +122,53 @@ export function ListingDetailView({ listing }: ListingDetailViewProps) {
     <main className="relative min-h-screen bg-gradient-to-b from-muted/30 via-background to-background dark:from-background dark:via-background pt-[calc(var(--gc-header-height,3.75rem)+0.75rem)] pb-4">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/[0.07] via-transparent to-transparent" />
 
-      <div className="relative mx-auto max-w-7xl 2xl:max-w-[1380px] px-3 sm:px-5 lg:px-6">
+      <div className="relative mx-auto max-w-[1360px] px-3 sm:px-5 lg:px-6">
         <div
           className={cn(
             'rounded-3xl border-2 bg-white/95 dark:bg-card/95 p-4 sm:p-5 lg:p-6 transition-colors',
-            'lg:h-[calc(100vh-var(--gc-header-height,3.75rem)-1.75rem)] lg:max-h-[860px] lg:min-h-[620px] lg:overflow-hidden flex flex-col',
+            'lg:h-[min(780px,calc(100vh-var(--gc-header-height,3.75rem)-1.75rem))] lg:min-h-[580px] lg:overflow-hidden flex flex-col',
             framePalette.outerBorder,
             framePalette.outerShadow,
           )}
         >
-          {isUnifiedCardListing ? (
-            <div className="flex-1 min-h-0 flex flex-col">
+          <AutoFitListingFrame>
+            {isUnifiedCardListing ? (
               <ListingMainContent listing={listing} />
-            </div>
-          ) : (
-            <div className="flex-1 min-h-0 flex flex-col gap-4 lg:overflow-hidden">
-              {!isLoading && isOwner && listing.listingId ? (
-                <div id="owner-actions-panel" className="shrink-0">
-                  <ListingOwnerActionsBar
-                    listingId={listing.listingId}
-                    slug={listing.slug}
-                    title={listing.title}
-                    views={listing.stats?.views}
-                    favorites={listing.stats?.favorites}
-                    applications={listing.stats?.inquiries}
-                  />
-                </div>
-              ) : null}
+            ) : (
+              <div className="flex flex-col gap-4">
+                {!isLoading && isOwner && listing.listingId ? (
+                  <div id="owner-actions-panel">
+                    <ListingOwnerActionsBar
+                      listingId={listing.listingId}
+                      slug={listing.slug}
+                      title={listing.title}
+                      views={listing.stats?.views}
+                      favorites={listing.stats?.favorites}
+                      applications={listing.stats?.inquiries}
+                    />
+                  </div>
+                ) : null}
 
-              <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[340px_minmax(0,1fr)] xl:grid-cols-[360px_minmax(0,1fr)] gap-5">
-                <aside
-                  className={cn(
-                    'space-y-4 pb-4 border-b-2 lg:pb-0 lg:border-b-0 lg:border-r-2 lg:pr-5 lg:h-full lg:overflow-y-auto [scrollbar-width:thin]',
-                    framePalette.dividerBorder,
-                  )}
-                >
-                  <ListingDetailGallery listing={listing} />
-                  <ListingDetailMeta listing={listing} />
-                  <ListingSidebar listing={listing} />
-                </aside>
+                <div className="grid grid-cols-1 lg:grid-cols-[340px_minmax(0,1fr)] xl:grid-cols-[360px_minmax(0,1fr)] gap-5">
+                  <aside
+                    className={cn(
+                      'space-y-4 pb-4 border-b-2 lg:pb-0 lg:border-b-0 lg:border-r-2 lg:pr-5',
+                      framePalette.dividerBorder,
+                    )}
+                  >
+                    <ListingDetailGallery listing={listing} />
+                    <ListingDetailMeta listing={listing} />
+                    <ListingSidebar listing={listing} />
+                  </aside>
 
-                <div className="min-w-0 space-y-4 lg:h-full lg:overflow-y-auto lg:pr-1 [scrollbar-width:thin]">
-                  <ListingDetailActions listing={listing} className="hidden lg:flex" />
-                  <ListingMainContent listing={listing} />
+                  <div className="min-w-0 space-y-4">
+                    <ListingDetailActions listing={listing} className="hidden lg:flex" />
+                    <ListingMainContent listing={listing} />
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            )}
+          </AutoFitListingFrame>
         </div>
       </div>
 
