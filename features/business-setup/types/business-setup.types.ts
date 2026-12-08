@@ -114,6 +114,9 @@ export interface RevenueProjectionResult {
   priceLabel: string;
   currentVolume: number; // Günlük işlem adedi veya Aylık üye/mükellef sayısı
   monthlyVolume: number; // Aylık toplam adet
+  minVolume: number;
+  maxVolume: number;
+  stepVolume: number;
   avgTicketPrice: number;
   grossMarginPercent: number;
   monthlyGrossRevenue: number;
@@ -122,6 +125,9 @@ export interface RevenueProjectionResult {
   monthlyNetProfit: number;
   paybackMonths: number;
   isProfitable: boolean;
+  regionalTierLabel: string;
+  regionalVolumeIndexPercent: number;
+  regionalPriceIndexPercent: number;
 }
 
 export interface BusinessSetupCalculationResult {

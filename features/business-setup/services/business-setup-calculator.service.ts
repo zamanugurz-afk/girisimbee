@@ -8,6 +8,10 @@ import type {
   RevenueProjectionResult,
 } from '../types/business-setup.types';
 import { getDistrictRentalRate, calculateMonthlyRent, calculateLeaseInitialCost } from '../data/district-rental-rates';
+import {
+  calibrateRevenueModelForLocation,
+  type RevenueScenarioKey,
+} from '../lib/regional-economic-index';
 
 export interface SetupCalculationParams {
   template: BusinessTemplate;
@@ -32,6 +36,7 @@ export interface SetupCalculationParams {
   customAccounting?: number | null;
   customDailyVolume?: number | null;
   customAvgTicketPrice?: number | null;
+  revenueScenario?: RevenueScenarioKey;
 }
 
 export function calculateStaffEmployerCost(netSalary: number): StaffCostDetail {
@@ -74,6 +79,7 @@ export function calculateBusinessSetupBudget(params: SetupCalculationParams): Bu
     customAccounting,
     customDailyVolume,
     customAvgTicketPrice,
+    revenueScenario = 'realistic',
   } = params;
 
   // 1. Ekipman / Demirbaş Maliyeti
@@ -170,12 +176,29 @@ export function calculateBusinessSetupBudget(params: SetupCalculationParams): Bu
   };
 
   const periodType = revModel.periodType || 'daily';
-  const currentVolume = customDailyVolume != null && customDailyVolume > 0 ? customDailyVolume : revModel.defaultVolume;
-  const avgTicketPrice = customAvgTicketPrice != null && customAvgTicketPrice > 0 ? customAvgTicketPrice : revModel.avgTicketPrice;
+  const regional = calibrateRevenueModelForLocation({
+    city,
+    district,
+    scenario: revenueScenario,
+    defaultVolume: revModel.defaultVolume,
+    minVolume: revModel.minVolume,
+    maxVolume: revModel.maxVolume,
+    stepVolume: revModel.stepVolume,
+    avgTicketPrice: revModel.avgTicketPrice,
+  });
+
+  const currentVolume =
+    customDailyVolume != null && customDailyVolume > 0
+      ? customDailyVolume
+      : regional.calibratedDefaultVolume;
+  const avgTicketPrice =
+    customAvgTicketPrice != null && customAvgTicketPrice > 0
+      ? customAvgTicketPrice
+      : regional.calibratedAvgTicketPrice;
   const grossMarginPercent = revModel.grossMarginPercent || 35;
 
-  // Dinamik Başabaş Hesaplama (Aylık vs Günlük modele duyarlı)
-  const unitPrice = template.breakEvenMetric?.unitPrice || avgTicketPrice || 1000;
+  // Dinamik Başabaş Hesaplama (Bölgesel sepet fiyatına ve aylık/günlük modele duyarlı)
+  const unitPrice = avgTicketPrice || template.breakEvenMetric?.unitPrice || 1000;
   const marginRatio = grossMarginPercent / 100;
   const grossProfitPerUnit = Math.max(1, unitPrice * marginRatio);
   const daysPerMonth = revModel.daysPerMonth || 26;
@@ -211,6 +234,9 @@ export function calculateBusinessSetupBudget(params: SetupCalculationParams): Bu
     priceLabel: revModel.priceLabel,
     currentVolume,
     monthlyVolume,
+    minVolume: regional.calibratedMinVolume,
+    maxVolume: regional.calibratedMaxVolume,
+    stepVolume: regional.calibratedStepVolume,
     avgTicketPrice,
     grossMarginPercent,
     monthlyGrossRevenue,
@@ -219,6 +245,9 @@ export function calculateBusinessSetupBudget(params: SetupCalculationParams): Bu
     monthlyNetProfit,
     paybackMonths,
     isProfitable,
+    regionalTierLabel: regional.calibration.tierLabel,
+    regionalVolumeIndexPercent: regional.calibration.volumeIndexPercent,
+    regionalPriceIndexPercent: regional.calibration.priceIndexPercent,
   };
 
   return {

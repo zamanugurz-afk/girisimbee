@@ -63,6 +63,10 @@ import { getAllDistrictsForCity } from '@/features/shared/constants/turkey-geo-c
 import {
   calculateBusinessSetupBudget,
 } from '@/features/business-setup/services/business-setup-calculator.service';
+import {
+  REVENUE_SCENARIOS,
+  type RevenueScenarioKey,
+} from '@/features/business-setup/lib/regional-economic-index';
 import type {
   SetupEquipment,
   SetupStaffRole,
@@ -142,7 +146,8 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
   // 6. Güvence Fonu (İşletme Sermayesi Ayı)
   const [workingCapitalMonths, setWorkingCapitalMonths] = useState<number>(3);
 
-  // 7. Gelir Modeli İnteraktif Değerleri (Adım 7)
+  // 7. Gelir Modeli İnteraktif Değerleri (Adım 7 — İl/İlçe Ekonomik Endeks + 3 Senaryo)
+  const [revenueScenario, setRevenueScenario] = useState<RevenueScenarioKey>('realistic');
   const [customDailyVolume, setCustomDailyVolume] = useState<number | null>(null);
   const [customAvgTicketPrice, setCustomAvgTicketPrice] = useState<number | null>(null);
 
@@ -183,7 +188,14 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
     setIncludeSoftwareLicense(true);
     setCustomDailyVolume(null);
     setCustomAvgTicketPrice(null);
+    setRevenueScenario('realistic');
   }, [activeTemplate]);
+
+  // İl veya ilçe değiştiğinde bölgesel ekonomik kalibrasyonun yeni ilçeye anında yansıması için manuel geçersiz kılmayı sıfırla
+  useEffect(() => {
+    setCustomDailyVolume(null);
+    setCustomAvgTicketPrice(null);
+  }, [selectedCity, selectedDistrict]);
 
   // m² değiştiğinde yangın tüpü, klima, çalışma ve müşteri masaları, raflar ve tüm demirbaşları m²'ye göre otomatik ölçekle
   useEffect(() => {
@@ -231,6 +243,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
       workingCapitalMonths,
       customDailyVolume,
       customAvgTicketPrice,
+      revenueScenario,
     });
   }, [
     activeTemplate,
@@ -253,6 +266,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
     workingCapitalMonths,
     customDailyVolume,
     customAvgTicketPrice,
+    revenueScenario,
   ]);
 
   // Sektör Filtreleme
@@ -1322,6 +1336,40 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                       </span>
                     </div>
 
+                    {/* Bölgesel Ekonomik Kalibrasyon ve 3 Senaryo Seçici */}
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1.5 border-t border-emerald-200/50 dark:border-emerald-900/40">
+                      <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-emerald-900/90 dark:text-emerald-300 min-w-0">
+                        <MapPin className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span className="truncate">
+                          {selectedCity} / {selectedDistrict} ({calculationResult.revenueProjection.regionalTierLabel} · Talep %{calculationResult.revenueProjection.regionalVolumeIndexPercent} · Fiyat %{calculationResult.revenueProjection.regionalPriceIndexPercent})
+                        </span>
+                      </div>
+
+                      <div className="inline-flex items-center rounded-lg bg-white/80 dark:bg-zinc-900/70 p-0.5 border border-emerald-200/70 dark:border-emerald-900/50 shrink-0">
+                        {REVENUE_SCENARIOS.map((sc) => {
+                          const active = revenueScenario === sc.key && customDailyVolume === null;
+                          return (
+                            <button
+                              key={sc.key}
+                              type="button"
+                              onClick={() => {
+                                setRevenueScenario(sc.key);
+                                setCustomDailyVolume(null);
+                              }}
+                              className={cn(
+                                'px-2 py-0.5 rounded-md text-[10px] font-bold transition-all cursor-pointer whitespace-nowrap',
+                                active
+                                  ? 'bg-emerald-600 text-white shadow-2xs'
+                                  : 'text-slate-600 dark:text-zinc-400 hover:text-emerald-700 dark:hover:text-emerald-300',
+                              )}
+                            >
+                              {sc.shortLabel}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
                     {/* 1. Hacim / Üye / Müşteri Slider'ı */}
                     <div className="space-y-1.5 pt-1">
                       <div className="flex items-center justify-between text-xs">
@@ -1335,9 +1383,9 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
 
                       <input
                         type="range"
-                        min={activeTemplate.revenueModel?.minVolume || 1}
-                        max={activeTemplate.revenueModel?.maxVolume || 100}
-                        step={activeTemplate.revenueModel?.stepVolume || 1}
+                        min={calculationResult.revenueProjection.minVolume}
+                        max={calculationResult.revenueProjection.maxVolume}
+                        step={calculationResult.revenueProjection.stepVolume}
                         value={calculationResult.revenueProjection.currentVolume}
                         onChange={(e) => setCustomDailyVolume(Number(e.target.value))}
                         className="w-full h-2 bg-emerald-200 dark:bg-emerald-950 rounded-lg appearance-none cursor-pointer accent-emerald-600"
