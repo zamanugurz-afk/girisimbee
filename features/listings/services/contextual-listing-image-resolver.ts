@@ -207,34 +207,108 @@ export function resolveContextualListingImage(context: ListingContentContext): s
       .replace(/ö/g, 'o')
       .replace(/ç/g, 'c');
 
-  const sectorText = normalizeTr(`${context.sector || ''} ${context.industry || ''}`);
-  const fullText = normalizeTr(
+  const cf = context.customFields || {};
+  const extractCfText = (keys: string[]) =>
+    keys
+      .map((k) => {
+        const val = cf[k];
+        if (Array.isArray(val)) return val.join(' ');
+        if (typeof val === 'string' || typeof val === 'number') return String(val);
+        return '';
+      })
+      .filter(Boolean)
+      .join(' ');
+
+  const sectorText = normalizeTr(
     [
-      context.title || '',
-      context.description || '',
-      context.categorySlug || '',
-      context.categoryName || '',
-      context.industry || '',
       context.sector || '',
-      JSON.stringify(context.customFields || {}),
+      context.industry || '',
+      extractCfText(['sector', 'primarySector', 'serviceCategory', 'businessType']),
     ].join(' '),
   );
+
+  const titleAndCoreText = normalizeTr(
+    [
+      context.title || '',
+      extractCfText(['productName', 'businessName', 'problem', 'solution', 'differentiation', 'businessModel']),
+      context.description || '',
+    ].join(' '),
+  );
+
+  const fullText = `${sectorText} ${titleAndCoreText}`.trim();
+  const hasWord = (text: string, word: string) => new RegExp(`\\b${word}\\b`, 'i').test(text);
 
   const seedKey = `${context.title || ''}-${context.categorySlug || ''}`;
   const hash = simpleHash(seedKey || 'girisimbee-default');
 
   const pick = (pool: string[]): string => pool[hash % pool.length];
 
-  // 3. High-precision semantic keyword rules
-  if (fullText.includes('gunes') || fullText.includes('ges') || fullText.includes('solar') || fullText.includes('karbon') || fullText.includes('ruzgar') || fullText.includes('temiz enerji') || fullText.includes('iklim')) {
+  // 3. PRIORITY 1: Explicit user-selected sector / industry ALWAYS wins over accidental body words
+  if (sectorText.includes('yapay zeka') || hasWord(sectorText, 'ai')) {
+    return pick(IMAGE_CATALOG.ai_ml_llm);
+  }
+  if (sectorText.includes('siber') || sectorText.includes('guvenlik')) {
+    return pick(IMAGE_CATALOG.cybersecurity);
+  }
+  if (sectorText.includes('fintech') || sectorText.includes('finans') || sectorText.includes('bankacilik')) {
+    return pick(IMAGE_CATALOG.fintech_payments);
+  }
+  if (sectorText.includes('saas') || sectorText.includes('yazilim') || sectorText.includes('bilisim')) {
+    return pick(IMAGE_CATALOG.b2b_saas);
+  }
+  if (sectorText.includes('mobil')) {
+    return pick(IMAGE_CATALOG.mobile_app);
+  }
+  if (sectorText.includes('temiz enerji') || sectorText.includes('iklim') || sectorText.includes('enerji')) {
+    return pick(IMAGE_CATALOG.solar_cleantech);
+  }
+  if (sectorText.includes('saglik') || sectorText.includes('medikal')) {
+    return pick(IMAGE_CATALOG.medical_healthtech);
+  }
+  if (sectorText.includes('egitim')) {
+    return pick(IMAGE_CATALOG.education_kindergarten);
+  }
+  if (sectorText.includes('lojistik') || sectorText.includes('kargo')) {
+    return pick(IMAGE_CATALOG.logistics_cargo);
+  }
+  if (sectorText.includes('gida') || sectorText.includes('yeme') || sectorText.includes('restoran') || sectorText.includes('kafe')) {
+    return pick(IMAGE_CATALOG.artisan_cafe);
+  }
+  if (sectorText.includes('uretim') || sectorText.includes('sanayi')) {
+    return pick(IMAGE_CATALOG.industrial_3d_hardware);
+  }
+  if (sectorText.includes('medya') || sectorText.includes('icerik')) {
+    return pick(IMAGE_CATALOG.video_content_social);
+  }
+
+  // 4. PRIORITY 2: High-precision semantic keyword rules (word-bounded for short tokens!)
+  if (
+    fullText.includes('gunes enerji') ||
+    fullText.includes('gunes panel') ||
+    hasWord(fullText, 'ges') ||
+    hasWord(fullText, 'solar') ||
+    fullText.includes('karbon') ||
+    fullText.includes('ruzgar enerji') ||
+    fullText.includes('temiz enerji') ||
+    fullText.includes('iklim')
+  ) {
     return pick(IMAGE_CATALOG.solar_cleantech);
   }
 
-  if (fullText.includes('biyometrik') || fullText.includes('kimlik') || fullText.includes('siber') || fullText.includes('pentest') || fullText.includes('guvenlik')) {
+  if (fullText.includes('biyometrik') || fullText.includes('siber') || fullText.includes('pentest') || fullText.includes('siber guvenlik')) {
     return pick(IMAGE_CATALOG.cybersecurity);
   }
 
-  if (fullText.includes('odeme') || fullText.includes('pos') || fullText.includes('fintech') || fullText.includes('bankacilik') || fullText.includes('kredi') || fullText.includes('fatura') || fullText.includes('muhasebe')) {
+  if (
+    fullText.includes('odeme') ||
+    hasWord(fullText, 'pos') ||
+    fullText.includes('fintech') ||
+    fullText.includes('bankacilik') ||
+    fullText.includes('kredi') ||
+    fullText.includes('e-fatura') ||
+    fullText.includes('efatura') ||
+    fullText.includes('muhasebe')
+  ) {
     return pick(IMAGE_CATALOG.fintech_payments);
   }
 
@@ -242,7 +316,7 @@ export function resolveContextualListingImage(context: ListingContentContext): s
     return pick(IMAGE_CATALOG.medical_healthtech);
   }
 
-  if (fullText.includes('hukuk') || fullText.includes('avukat') || fullText.includes('sozlesme') || fullText.includes('legal') || fullText.includes('kvkk') || fullText.includes('safe')) {
+  if (fullText.includes('hukuk') || fullText.includes('avukat') || fullText.includes('sozlesme') || hasWord(fullText, 'legal') || hasWord(fullText, 'kvkk')) {
     return pick(IMAGE_CATALOG.legal_corporate);
   }
 
@@ -250,7 +324,7 @@ export function resolveContextualListingImage(context: ListingContentContext): s
     return pick(IMAGE_CATALOG.accounting_finance);
   }
 
-  if (fullText.includes('kahve') || fullText.includes('kruvasan') || fullText.includes('kafe') || fullText.includes('barista') || fullText.includes('roast')) {
+  if (fullText.includes('kahve') || fullText.includes('kruvasan') || hasWord(fullText, 'kafe') || fullText.includes('barista') || hasWord(fullText, 'roast')) {
     return pick(IMAGE_CATALOG.artisan_cafe);
   }
 
@@ -260,8 +334,9 @@ export function resolveContextualListingImage(context: ListingContentContext): s
 
   if (
     fullText.includes('yapay zeka') ||
-    fullText.includes('llm') ||
-    fullText.includes('nlp') ||
+    hasWord(fullText, 'ai') ||
+    hasWord(fullText, 'llm') ||
+    hasWord(fullText, 'nlp') ||
     fullText.includes('machine learning') ||
     fullText.includes('deep learning')
   ) {
@@ -269,11 +344,9 @@ export function resolveContextualListingImage(context: ListingContentContext): s
   }
 
   if (
-    sectorText.includes('saas') ||
-    sectorText.includes('yazilim') ||
-    sectorText.includes('bilisim') ||
     fullText.includes('saas') ||
-    fullText.includes('erp') ||
+    hasWord(fullText, 'erp') ||
+    hasWord(fullText, 'crm') ||
     fullText.includes('programlama')
   ) {
     return pick(IMAGE_CATALOG.b2b_saas);
@@ -281,17 +354,16 @@ export function resolveContextualListingImage(context: ListingContentContext): s
 
   if (
     fullText.includes('ekspertiz') ||
-    /\boto\b/.test(fullText) ||
+    hasWord(fullText, 'oto') ||
     fullText.includes('oto servis') ||
     fullText.includes('oto tamir') ||
     fullText.includes('otomotiv') ||
-    fullText.includes('arac bakim') ||
-    fullText.includes('teshis')
+    fullText.includes('arac bakim')
   ) {
     return pick(IMAGE_CATALOG.automotive_expert);
   }
 
-  if (fullText.includes('ems') || fullText.includes('fitness') || fullText.includes('spor') || fullText.includes('antrenor') || fullText.includes('gym')) {
+  if (hasWord(fullText, 'ems') || fullText.includes('fitness') || hasWord(fullText, 'spor') || fullText.includes('antrenor') || hasWord(fullText, 'gym')) {
     return pick(IMAGE_CATALOG.fitness_ems);
   }
 
@@ -303,7 +375,7 @@ export function resolveContextualListingImage(context: ListingContentContext): s
     return pick(IMAGE_CATALOG.ecommerce_cosmetics);
   }
 
-  if (fullText.includes('estetik') || fullText.includes('guzellik') || fullText.includes('lazer') || fullText.includes('wellness') || fullText.includes('spa')) {
+  if (fullText.includes('estetik') || fullText.includes('guzellik') || fullText.includes('lazer') || fullText.includes('wellness') || hasWord(fullText, 'spa')) {
     return pick(IMAGE_CATALOG.beauty_aesthetic_wellness);
   }
 
@@ -311,34 +383,30 @@ export function resolveContextualListingImage(context: ListingContentContext): s
     fullText.includes('lojistik') ||
     fullText.includes('kargo') ||
     fullText.includes('rota optimizasyon') ||
-    fullText.includes('depo') ||
+    hasWord(fullText, 'depo') ||
     fullText.includes('tasimacilik') ||
     fullText.includes('ihracat')
   ) {
     return pick(IMAGE_CATALOG.logistics_cargo);
   }
 
-  if (fullText.includes('3d') || fullText.includes('imalat') || fullText.includes('prototip') || fullText.includes('uretim') || fullText.includes('sanayi')) {
+  if (hasWord(fullText, '3d') || fullText.includes('imalat') || fullText.includes('prototip') || fullText.includes('uretim') || fullText.includes('sanayi')) {
     return pick(IMAGE_CATALOG.industrial_3d_hardware);
   }
 
-  if (fullText.includes('llm') || fullText.includes('yapay zeka') || fullText.includes('nlp') || fullText.includes('machine learning') || fullText.includes('deep learning')) {
-    return pick(IMAGE_CATALOG.ai_ml_llm);
-  }
-
-  if (fullText.includes('cloud') || fullText.includes('devops') || fullText.includes('kubernetes') || fullText.includes('aws') || fullText.includes('terraform') || fullText.includes('docker')) {
+  if (fullText.includes('cloud') || fullText.includes('devops') || fullText.includes('kubernetes') || hasWord(fullText, 'aws') || fullText.includes('terraform') || fullText.includes('docker')) {
     return pick(IMAGE_CATALOG.cloud_devops);
   }
 
-  if (fullText.includes('mobil') || fullText.includes('flutter') || fullText.includes('ios') || fullText.includes('swift') || fullText.includes('android')) {
+  if (fullText.includes('mobil') || fullText.includes('flutter') || hasWord(fullText, 'ios') || fullText.includes('swift') || fullText.includes('android')) {
     return pick(IMAGE_CATALOG.mobile_app);
   }
 
-  if (fullText.includes('ui') || fullText.includes('ux') || fullText.includes('figma') || fullText.includes('tasarim') || fullText.includes('designer') || fullText.includes('logo') || fullText.includes('marka')) {
+  if (hasWord(fullText, 'ui') || hasWord(fullText, 'ux') || fullText.includes('figma') || fullText.includes('tasarim') || fullText.includes('designer') || hasWord(fullText, 'logo')) {
     return pick(IMAGE_CATALOG.ui_ux_design);
   }
 
-  if (fullText.includes('pazarlama') || fullText.includes('growth') || fullText.includes('meta ads') || fullText.includes('reklam') || fullText.includes('roas') || fullText.includes('seo')) {
+  if (fullText.includes('pazarlama') || fullText.includes('growth') || fullText.includes('meta ads') || fullText.includes('reklam') || hasWord(fullText, 'roas') || hasWord(fullText, 'seo')) {
     return pick(IMAGE_CATALOG.growth_marketing);
   }
 
@@ -346,15 +414,15 @@ export function resolveContextualListingImage(context: ListingContentContext): s
     return pick(IMAGE_CATALOG.video_content_social);
   }
 
-  if (fullText.includes('developer') || fullText.includes('full-stack') || fullText.includes('frontend') || fullText.includes('backend') || fullText.includes('yazilim') || fullText.includes('react') || fullText.includes('node')) {
+  if (fullText.includes('developer') || fullText.includes('full-stack') || fullText.includes('frontend') || fullText.includes('backend') || fullText.includes('yazilim') || hasWord(fullText, 'react') || hasWord(fullText, 'node')) {
     return pick(IMAGE_CATALOG.developer_tools_coding);
   }
 
-  if (fullText.includes('yatirim') || fullText.includes('melek') || fullText.includes('venture') || fullText.includes('seed') || fullText.includes('fon')) {
+  if (fullText.includes('yatirim') || fullText.includes('melek') || fullText.includes('venture') || hasWord(fullText, 'seed') || hasWord(fullText, 'fon')) {
     return pick(IMAGE_CATALOG.venture_capital);
   }
 
-  if (fullText.includes('saas') || fullText.includes('b2b') || fullText.includes('crm') || fullText.includes('platform')) {
+  if (hasWord(fullText, 'b2b') || fullText.includes('platform')) {
     return pick(IMAGE_CATALOG.b2b_saas);
   }
 

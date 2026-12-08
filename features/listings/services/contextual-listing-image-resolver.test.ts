@@ -153,4 +153,18 @@ describe('Intelligent Contextual Listing Image Resolver', () => {
       expect(url).toContain('fit=crop');
     }
   });
+
+  it('never matches solar panels from JSON key "images" or "bölgesi" on AI/SaaS listings', () => {
+    const result = resolveContextualListingImage({
+      title: 'İşletme Referans AI Modeliyle Referans Sistemi',
+      description: 'Marmara bölgesi ve Türkiye geneli işletmeler için yapay zeka destekli referans sistemi',
+      sector: 'Yapay zeka',
+      customFields: {
+        images: [{ url: 'placeholder' }],
+        sector: 'Yapay zeka',
+      },
+    });
+    // Must be AI pool, never solar_cleantech
+    expect(result).toMatch(/photo-1620712943543|photo-1618005182384|photo-1526374965328/);
+  });
 });
