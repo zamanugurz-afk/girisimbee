@@ -17,6 +17,8 @@ export interface ConversationalSlideItem {
   autoAdvanceTrigger?: 'select' | 'text';
   /** Görsel yükleme gibi çoklu işlem yapılan slaytlarda otomatik atlamayı kapat */
   disableAutoAdvance?: boolean;
+  /** Son yayın onayı gibi ileri adımı olmayan slaytlarda sağdaki > okunu gizle */
+  hideNextArrow?: boolean;
   /** Değer değiştikçe yazma zamanlayıcısını sıfırlamak için opsiyonel imza */
   completionFingerprint?: string;
   summaryValue?: string;
@@ -420,7 +422,10 @@ export function ConversationalStepSlides({
             </AnimatePresence>
           </div>
 
-          {/* Sağ Kategori Rengine Uyumlu Yuvarlak İleri Ok Butonu (Manuel adımlarda yavaşça yanıp söner) */}
+          {/* Sağ Kategori Rengine Uyumlu Yuvarlak İleri Ok Butonu (Son yayın onayı adımında gizli) */}
+          {currentSlide.hideNextArrow ? (
+            <div className="w-11 shrink-0" aria-hidden="true" />
+          ) : (
           <button
             type="button"
             onClick={goNextSlide}
@@ -453,6 +458,7 @@ export function ConversationalStepSlides({
           >
             <ChevronRight className="h-5 w-5" />
           </button>
+          )}
         </div>
       </div>
     </div>

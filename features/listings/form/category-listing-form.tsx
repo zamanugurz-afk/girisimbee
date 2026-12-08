@@ -3384,6 +3384,7 @@ export function CategoryListingForm({
                       validatePublishConsents(publishConsents),
                   ),
                   disableAutoAdvance: true,
+                  hideNextArrow: true,
                   render: () => (
                     <div className="space-y-4">
                       <PublishConsentFields
@@ -3558,6 +3559,7 @@ export function CategoryListingForm({
                   hint: 'Onayları işaretledikten sonra alttaki Yayınla butonuyla ilanınızı hemen yayına alabilirsiniz.',
                   isComplete: validatePublishConsents(publishConsents),
                   disableAutoAdvance: true,
+                  hideNextArrow: true,
                   render: () => (
                     <div className="space-y-4">
                       <PublishConsentFields
