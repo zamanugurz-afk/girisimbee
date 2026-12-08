@@ -38,6 +38,11 @@ import {
   getProfessionPopularityScore,
   type ProfessionItem,
 } from '@/features/merchant-referral/data/merchant-referral-catalog';
+import {
+  getMergedReferansMerchantCards,
+  HIZMET_KARTVIZIT_STORAGE_KEY,
+  HIZMET_KARTVIZIT_SYNC_EVENT,
+} from '@/features/merchant-referral/services/hizmet-listing-kartvizit-sync.service';
 import { ClassicBusinessCard } from '@/features/merchant-referral/components/ClassicBusinessCard';
 import { LeaveCardModal } from '@/features/merchant-referral/components/LeaveCardModal';
 import { LeaveCardToMerchantModal } from '@/features/merchant-referral/components/LeaveCardToMerchantModal';
@@ -140,8 +145,36 @@ export function HomeReferansimRadarSection({
   onDistrictChange,
   onProfessionChange,
 }: HomeReferansimRadarSectionProps) {
-  // 1. TÜM KARTVİZİTLER
-  const [allCards, setAllCards] = useState<MerchantCard[]>(INITIAL_MERCHANT_CARDS);
+  // 1. TÜM KARTVİZİTLER (Ustalar ve Hizmetler ilanları otomatik dahil edilir)
+  const [allCards, setAllCards] = useState<MerchantCard[]>(() => getMergedReferansMerchantCards());
+
+  // Yeni yayınlanan Ustalar ve Hizmetler ilanlarını canlı olarak Benim Referansım'a ekle
+  useEffect(() => {
+    const refreshSyncedCards = () => {
+      setAllCards((prev) => {
+        const merged = getMergedReferansMerchantCards();
+        const existingManual = prev.filter(
+          (c) => !merged.some((m) => m.id === c.id),
+        );
+        return [...existingManual, ...merged];
+      });
+    };
+
+    refreshSyncedCards();
+
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === HIZMET_KARTVIZIT_STORAGE_KEY) {
+        refreshSyncedCards();
+      }
+    };
+
+    window.addEventListener(HIZMET_KARTVIZIT_SYNC_EVENT, refreshSyncedCards);
+    window.addEventListener('storage', handleStorage);
+    return () => {
+      window.removeEventListener(HIZMET_KARTVIZIT_SYNC_EVENT, refreshSyncedCards);
+      window.removeEventListener('storage', handleStorage);
+    };
+  }, []);
 
   // 2. TÜM ŞEHİRLER (İl ve ilçe seçimi her zaman tüm iller, sonra ilin tüm ilçeleri)
   const availableCities = useMemo(() => {

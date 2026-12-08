@@ -217,10 +217,18 @@ export const CORE_FIELD_LABELS_BY_CATEGORY: Partial<
 };
 
 export const CUSTOM_FIELD_UI: Record<string, FieldUiMeta> = {
-  // Esnaf ve Usta
+  // Esnaf ve Usta (Benim Referansım Kartvizit Entegre)
   craftsmanTitle: {
     placeholder: 'Örn: Mehmet Usta Tesisat ve Elektrik Hizmetleri',
     maxLength: 150,
+  },
+  ownerFullName: {
+    placeholder: 'Örn: Mehmet Yılmaz (Usta / Yetkili Ad Soyad)',
+    maxLength: 100,
+  },
+  primaryDistrict: {
+    placeholder: 'Örn: Kadıköy, Çankaya, Konak',
+    maxLength: 80,
   },
   serviceCategory: {
     placeholder: 'Hizmet alanı seçin',
@@ -236,6 +244,22 @@ export const CUSTOM_FIELD_UI: Record<string, FieldUiMeta> = {
   },
   pricingType: {
     placeholder: 'Fiyatlandırma modeli seçin',
+  },
+  businessAddress: {
+    placeholder: 'Örn: Caferağa Mah. Sakız Sk. No:11, Kadıköy / İstanbul',
+    maxLength: 240,
+  },
+  contactEmail: {
+    placeholder: 'Örn: iletisim@mehmettesisat.com',
+    maxLength: 120,
+  },
+  websiteUrl: {
+    placeholder: 'Örn: www.mehmettesisat.com veya @mehmetusta',
+    maxLength: 200,
+  },
+  neighborOffer: {
+    placeholder: 'Örn: Referansla gelen müşterilere %10 özel indirim',
+    maxLength: 180,
   },
 
   // Kariyer ve Aday

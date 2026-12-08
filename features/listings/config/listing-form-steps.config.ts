@@ -586,21 +586,24 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
   [CATEGORY_IDS.hizmetler]: withConsolidatedPublishFlow(
     {
       id: 'basics',
-      title: 'Usta ve Hizmet Bilgileri',
-      description: 'Hizmet alanı, unvan, deneyim ve fiyatlandırma bilgileri',
+      title: 'Usta ve Kartvizit Bilgileri',
+      description: 'Hizmet alanı, işletme unvanı, usta adı ve deneyim (yayınlandığında Benim Referansım kartviziti otomatik oluşturulur)',
       coreFields: ['title'],
       customFieldKeys: [
         'serviceCategory',
         'craftsmanTitle',
+        'ownerFullName',
         'experienceYears',
         'pricingType',
       ],
     },
     {
       id: 'scope',
-      title: 'Hizmet Kapsamı ve Çalışma Saatleri',
-      description: 'Verilen hizmet kalemleri, gidilen ilçeler ve acil servis durumu',
+      title: 'Konum, Hizmet Kapsamı ve Saatler',
+      description: 'Harita merkez il/ilçe, verilen hizmet kalemleri, gidilen bölgeler ve çalışma saatleri',
+      coreFields: ['city'],
       customFieldKeys: [
+        'primaryDistrict',
         'servicesList',
         'serviceDistricts',
         'workingHours',
@@ -609,9 +612,17 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     },
     {
       id: 'details',
-      title: 'Detaylı Açıklama ve Referanslar',
-      description: 'Hizmet detayları ve referans fotoğraf yüklemeleri',
+      title: 'Kartvizit İletişim, Detaylar ve Referanslar',
+      description: 'Kartvizitte görünecek iletişim, adres, komşu jesti, detaylı tanıtım ve referans fotoğrafları',
       coreFields: ['longDescription'],
+      customFieldKeys: [
+        'contactPhone',
+        'contactEmail',
+        'websiteUrl',
+        'businessAddress',
+        'whatsappAvailable',
+        'neighborOffer',
+      ],
       meta: ['images'],
     },
   ),

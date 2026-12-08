@@ -1494,7 +1494,7 @@ export const HIZMET_EXPERIENCE_OPTIONS = [
   '20+ Yıl Mesleki Deneyim',
 ] as const;
 
-/** Ustalar ve Hizmetler — Usta ve Hizmet Profili */
+/** Ustalar ve Hizmetler — Usta, Hizmet ve Benim Referansım Kartvizit Profili */
 export const HIZMET_FIELD_SCHEMA: ListingFieldSchema = {
   fields: [
     {
@@ -1507,6 +1507,18 @@ export const HIZMET_FIELD_SCHEMA: ListingFieldSchema = {
     {
       key: 'craftsmanTitle',
       label: 'Usta veya İşletme Unvanı',
+      type: 'string',
+      required: true,
+    },
+    {
+      key: 'ownerFullName',
+      label: 'Usta / Yetkili Ad Soyad (Kartvizit)',
+      type: 'string',
+      required: true,
+    },
+    {
+      key: 'primaryDistrict',
+      label: 'Merkez İlçe (Kartvizit Harita Konumu)',
       type: 'string',
       required: true,
     },
@@ -1548,6 +1560,42 @@ export const HIZMET_FIELD_SCHEMA: ListingFieldSchema = {
       type: 'enum',
       required: false,
       options: [...HIZMET_PRICING_OPTIONS],
+    },
+    {
+      key: 'contactPhone',
+      label: 'Kartvizit İletişim Telefonu',
+      type: 'string',
+      required: true,
+    },
+    {
+      key: 'contactEmail',
+      label: 'Kurumsal / Usta E-Posta (Opsiyonel)',
+      type: 'string',
+      required: false,
+    },
+    {
+      key: 'websiteUrl',
+      label: 'Web Sitesi veya Sosyal Medya (Opsiyonel)',
+      type: 'string',
+      required: false,
+    },
+    {
+      key: 'businessAddress',
+      label: 'İşyeri / Atölye Adresi (Kartvizit)',
+      type: 'string',
+      required: false,
+    },
+    {
+      key: 'whatsappAvailable',
+      label: 'WhatsApp ile Ulaşılabilir',
+      type: 'boolean',
+      required: false,
+    },
+    {
+      key: 'neighborOffer',
+      label: 'Komşu Esnaf ve Referans Jesti (Opsiyonel)',
+      type: 'string',
+      required: false,
     },
   ],
 };

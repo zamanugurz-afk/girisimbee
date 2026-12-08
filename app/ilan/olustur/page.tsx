@@ -40,6 +40,7 @@ import {
 } from '@/features/listings/lib/listing-content-policy';
 import { registerListingTextFingerprint } from '@/features/listings/lib/listing-duplicate-registry';
 import { enqueueSuspiciousContent } from '@/features/admin/content-policy/mock/suspicious-content.mock';
+import { syncHizmetListingToReferansim } from '@/features/merchant-referral/services/hizmet-listing-kartvizit-sync.service';
 import {
   CreateListingCategoryPicker,
   CreateListingSelectedCategoryBar,
@@ -385,6 +386,25 @@ function CreateListingContent() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ publishConsents: values.publishConsents }),
       }).catch(() => undefined);
+    }
+
+    // Ustalar ve Hizmetler Otomatik Benim Referansım Kartvizit Senkronizasyonu
+    if (categoryId === CATEGORY_IDS.hizmetler && listing?.id) {
+      try {
+        syncHizmetListingToReferansim({
+          listingId: String(listing.id),
+          title: values.core.title,
+          shortDescription: values.core.shortDescription,
+          longDescription: values.core.longDescription,
+          city: values.core.city ?? null,
+          district: typeof values.customFields?.primaryDistrict === 'string'
+            ? values.customFields.primaryDistrict
+            : null,
+          customFields: values.customFields,
+        });
+      } catch (e) {
+        console.warn('Auto-sync hizmet kartvizit error:', e);
+      }
     }
 
     // Two-Way Sync: Update central career profile
