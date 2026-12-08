@@ -275,10 +275,10 @@ export function ConversationalStepSlides({
                   currentSlide.isComplete && 'border-amber-400/80 dark:border-amber-500/60',
                 )}
               >
-                {/* 1. SOL SAF GÖRSEL ALANI (TrendIdeaCard Birebir Çerçeveli) */}
+                {/* 1. SOL SAF GÖRSEL ALANI (İçeriği Öne Çıkaran Kompakt Oran) */}
                 {currentSlide.imageUrl && (
-                  <div className="sm:w-[39%] shrink-0 p-3.5 sm:p-4 bg-white dark:bg-zinc-900">
-                    <div className="relative h-44 sm:h-full w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-zinc-800 ring-1 ring-slate-900/[0.04] dark:ring-white/[0.06]">
+                  <div className="sm:w-[27%] sm:max-w-[235px] shrink-0 p-3.5 sm:p-4 bg-white dark:bg-zinc-900">
+                    <div className="relative h-36 sm:h-full w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-zinc-800 ring-1 ring-slate-900/[0.04] dark:ring-white/[0.06]">
                       <img
                         src={currentSlide.imageUrl}
                         alt={currentSlide.eyebrow}
@@ -308,27 +308,24 @@ export function ConversationalStepSlides({
                 >
                   {/* Üst Başlık ve İpucu */}
                   <div className="space-y-1.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11.5px] font-semibold tracking-[0.04em] text-amber-700/90 dark:text-amber-400/90">
-                        {currentSlide.eyebrow}
-                      </span>
+                    <div className="flex items-start justify-between gap-3">
+                      <h3
+                        className={cn(
+                          'font-display text-lg sm:text-[21px] font-semibold tracking-[-0.02em] leading-[1.28] transition-colors [text-wrap:balance]',
+                          currentSlide.isComplete
+                            ? 'text-amber-700 dark:text-amber-400'
+                            : 'text-[#0F172A] dark:text-zinc-100',
+                        )}
+                      >
+                        {currentSlide.question}
+                      </h3>
                       {currentSlide.isComplete && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 px-2.5 py-0.5 text-[10.5px] font-bold shrink-0">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 px-2.5 py-0.5 text-[10.5px] font-bold shrink-0 mt-0.5">
                           <Check className="h-3 w-3 stroke-[2.5]" />
                           Dolduruldu
                         </span>
                       )}
                     </div>
-                    <h3
-                      className={cn(
-                        'font-display text-lg sm:text-[21px] font-semibold tracking-[-0.02em] leading-[1.28] transition-colors [text-wrap:balance]',
-                        currentSlide.isComplete
-                          ? 'text-amber-700 dark:text-amber-400'
-                          : 'text-[#0F172A] dark:text-zinc-100',
-                      )}
-                    >
-                      {currentSlide.question}
-                    </h3>
                     {currentSlide.hint && (
                       <p className="text-[13px] leading-[1.55] text-slate-600 dark:text-zinc-400">
                         {currentSlide.hint}

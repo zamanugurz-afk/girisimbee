@@ -4512,14 +4512,7 @@ export function CategoryListingForm({
         </div>
 
             {/* Middle Card Footer */}
-            <div className={cn('shrink-0 pt-5 mt-auto border-t flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between', theme.footerBorder)}>
-              <div className="flex items-center gap-2.5 text-xs text-slate-500 max-w-sm">
-                <Shield className="h-4 w-4 text-blue-600 shrink-0" />
-                <span className="text-xs leading-tight">
-                  Bilgileriniz KVKK&apos;ya uygun olarak korunur. Kişisel verileriniz güvenle işlenir ve saklanır.
-                </span>
-              </div>
-
+            <div className={cn('shrink-0 pt-5 mt-auto border-t flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end', theme.footerBorder)}>
               <div className="flex items-center gap-2.5">
                 {!isFirstStep && (
                   <Button
