@@ -795,66 +795,26 @@ function FieldControl({
       let options = field.options ?? [];
       if (field.key === 'sectors' || field.key === 'preferredSectors') {
         options = sortSectorsPopularThenAz(options);
-        return (
-          <>
-            <MultiComboboxField
-              id={id}
-              label={field.label}
-              value={value}
-              onChange={onChange}
-              options={options}
-              disabled={disabled}
-              error={error}
-              placeholder={ui.placeholder ?? `${field.label} seçin`}
-              searchPlaceholder="Sektör ara…"
-              themeColor={context?.themeColor}
-            />
-            <FormFieldFooter helperText={ui.helperText} error={error} />
-          </>
-        );
       }
-
-      const selected = Array.isArray(value) ? value.map(String) : [];
-      const isCompact = options.length > 12;
-
-      function toggleOption(option: string, checked: boolean) {
-        const next = checked
-          ? [...selected, option]
-          : selected.filter((item) => item !== option);
-        onChange(next);
-      }
-
-      const multiAccent = getMultiEnumAccent(context?.themeColor);
 
       return (
         <>
-          <div className="flex flex-wrap gap-1.5">
-            {options.map((option) => {
-              const checked = selected.includes(option);
-              return (
-                <label
-                  key={option}
-                  htmlFor={`${id}-${option}`}
-                  className={cn(
-                    'inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11.5px] transition-all select-none',
-                    checked
-                      ? multiAccent.chip
-                      : 'border-border/80 bg-white dark:bg-zinc-900/60 text-muted-foreground hover:border-border hover:bg-muted/30 hover:text-foreground',
-                    disabled && 'cursor-not-allowed opacity-60',
-                  )}
-                >
-                  <Checkbox
-                    id={`${id}-${option}`}
-                    checked={checked}
-                    onCheckedChange={(next) => toggleOption(option, next === true)}
-                    disabled={disabled}
-                    className={cn('shrink-0', multiAccent.checkbox)}
-                  />
-                  <span className="leading-snug whitespace-nowrap">{option}</span>
-                </label>
-              );
-            })}
-          </div>
+          <MultiComboboxField
+            id={id}
+            label={field.label}
+            value={value}
+            onChange={onChange}
+            options={options}
+            disabled={disabled}
+            error={error}
+            placeholder={ui.placeholder ?? `${field.label} seçin`}
+            searchPlaceholder={
+              field.key === 'sectors' || field.key === 'preferredSectors'
+                ? 'Sektör ara…'
+                : `${field.label} ara…`
+            }
+            themeColor={context?.themeColor}
+          />
           <FormFieldFooter helperText={ui.helperText} error={error} />
         </>
       );

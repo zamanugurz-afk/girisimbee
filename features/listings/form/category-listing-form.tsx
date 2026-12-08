@@ -3650,43 +3650,32 @@ export function CategoryListingForm({
                       ) : null}
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
-                      {fieldByKey.get('sector') ? (
-                        <div className="min-w-0">
-                          <DynamicField
-                            field={fieldByKey.get('sector')!}
-                            value={mergedCustomFields.sector}
-                            onChange={(val) => handleCustomFieldChange('sector', val)}
-                            error={resolveFieldError(fieldErrors, 'sector')}
-                            disabled={disabled || isBusy}
-                            context={dynamicFieldContext}
-                          />
-                        </div>
-                      ) : null}
-                      {fieldByKey.get('foundedYear') ? (
-                        <div className="min-w-0">
-                          <DynamicField
-                            field={fieldByKey.get('foundedYear')!}
-                            value={mergedCustomFields.foundedYear}
-                            onChange={(val) => handleCustomFieldChange('foundedYear', val)}
-                            error={resolveFieldError(fieldErrors, 'foundedYear')}
-                            disabled={disabled || isBusy}
-                            context={dynamicFieldContext}
-                          />
-                        </div>
-                      ) : null}
-                    </div>
-
-                    {fieldByKey.get('productStatus') ? (
-                      <div className="min-w-0">
-                        <DynamicField
-                          field={fieldByKey.get('productStatus')!}
-                          value={mergedCustomFields.productStatus}
-                          onChange={(val) => handleCustomFieldChange('productStatus', val)}
-                          error={resolveFieldError(fieldErrors, 'productStatus')}
-                          disabled={disabled || isBusy}
-                          context={dynamicFieldContext}
-                        />
+                    {fieldByKey.get('sector') || fieldByKey.get('foundedYear') ? (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+                        {fieldByKey.get('sector') ? (
+                          <div className="min-w-0">
+                            <DynamicField
+                              field={fieldByKey.get('sector')!}
+                              value={mergedCustomFields.sector}
+                              onChange={(val) => handleCustomFieldChange('sector', val)}
+                              error={resolveFieldError(fieldErrors, 'sector')}
+                              disabled={disabled || isBusy}
+                              context={dynamicFieldContext}
+                            />
+                          </div>
+                        ) : null}
+                        {fieldByKey.get('foundedYear') ? (
+                          <div className="min-w-0">
+                            <DynamicField
+                              field={fieldByKey.get('foundedYear')!}
+                              value={mergedCustomFields.foundedYear}
+                              onChange={(val) => handleCustomFieldChange('foundedYear', val)}
+                              error={resolveFieldError(fieldErrors, 'foundedYear')}
+                              disabled={disabled || isBusy}
+                              context={dynamicFieldContext}
+                            />
+                          </div>
+                        ) : null}
                       </div>
                     ) : null}
 
@@ -3719,22 +3708,43 @@ export function CategoryListingForm({
                       İş Modeli ve Ürün Değer Önerisi
                     </p>
 
-                    {(['businessModel', 'targetCustomer'] as const).map((key) => {
-                      const field = fieldByKey.get(key);
-                      if (!field) return null;
-                      return (
-                        <div key={key} className="min-w-0">
-                          <DynamicField
-                            field={field}
-                            value={mergedCustomFields[key]}
-                            onChange={(val) => handleCustomFieldChange(key, val)}
-                            error={resolveFieldError(fieldErrors, key)}
-                            disabled={disabled || isBusy}
-                            context={dynamicFieldContext}
-                          />
-                        </div>
-                      );
-                    })}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+                      {(['businessModel', 'targetCustomer'] as const).map((key) => {
+                        const field = fieldByKey.get(key);
+                        if (!field) return null;
+                        return (
+                          <div key={key} className="min-w-0">
+                            <DynamicField
+                              field={field}
+                              value={mergedCustomFields[key]}
+                              onChange={(val) => handleCustomFieldChange(key, val)}
+                              error={resolveFieldError(fieldErrors, key)}
+                              disabled={disabled || isBusy}
+                              context={dynamicFieldContext}
+                            />
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+                      {(['productStatus', 'differentiation'] as const).map((key) => {
+                        const field = fieldByKey.get(key);
+                        if (!field) return null;
+                        return (
+                          <div key={key} className="min-w-0">
+                            <DynamicField
+                              field={field}
+                              value={mergedCustomFields[key]}
+                              onChange={(val) => handleCustomFieldChange(key, val)}
+                              error={resolveFieldError(fieldErrors, key)}
+                              disabled={disabled || isBusy}
+                              context={dynamicFieldContext}
+                            />
+                          </div>
+                        );
+                      })}
+                    </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
                       {(['problem', 'solution'] as const).map((key) => {
@@ -3754,19 +3764,6 @@ export function CategoryListingForm({
                         );
                       })}
                     </div>
-
-                    {fieldByKey.get('differentiation') ? (
-                      <div className="min-w-0">
-                        <DynamicField
-                          field={fieldByKey.get('differentiation')!}
-                          value={mergedCustomFields.differentiation}
-                          onChange={(val) => handleCustomFieldChange('differentiation', val)}
-                          error={resolveFieldError(fieldErrors, 'differentiation')}
-                          disabled={disabled || isBusy}
-                          context={dynamicFieldContext}
-                        />
-                      </div>
-                    ) : null}
                   </div>
                 </div>
               ) : isFormStep && stepIndex === 0 && (categoryId === CATEGORY_IDS.isletmeDevri || categoryId === CATEGORY_IDS.bayilikAl || categoryId === CATEGORY_IDS.ortakBul) ? (
