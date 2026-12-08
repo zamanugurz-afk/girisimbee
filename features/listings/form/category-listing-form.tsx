@@ -107,6 +107,7 @@ import {
   materializeSeekingInvestmentFields,
   seekingFieldChangeExtras,
 } from '@/features/investments/lib/seeking-form-visibility';
+import { isNonPhysicalProductContext } from '@/features/investments/lib/seeking-smart-intelligence';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { InvestorAiAnalyzePanel } from '@/features/investors/components/InvestorAiAnalyzePanel';
@@ -3923,7 +3924,7 @@ export function CategoryListingForm({
                             const cityChanged = next.city !== core.city;
                             handleCoreChange(next);
                             if (cityChanged) {
-                              setCustomField('district', '');
+                              setCustomField('district', next.city === 'Belirtilmedi' ? 'Belirtilmedi' : '');
                               setCustomField('districtOther', '');
                             }
                           }}
@@ -3931,6 +3932,12 @@ export function CategoryListingForm({
                           extendedCities={usesExtendedCities}
                           cityRequired
                           districtRequired
+                          allowLocationNotSpecified={isNonPhysicalProductContext({
+                            categoryId,
+                            sector: customFields.sector,
+                            businessModel: customFields.businessModel,
+                            title: core.title,
+                          })}
                           labels={coreFieldLabels}
                           fieldUi={coreFieldUi}
                           errors={{
@@ -4123,7 +4130,7 @@ export function CategoryListingForm({
                                 const cityChanged = next.city !== core.city;
                                 handleCoreChange(next);
                                 if (cityChanged) {
-                                  setCustomField('district', '');
+                                  setCustomField('district', next.city === 'Belirtilmedi' ? 'Belirtilmedi' : '');
                                   setCustomField('districtOther', '');
                                 }
                               }}
@@ -4131,6 +4138,12 @@ export function CategoryListingForm({
                               extendedCities={usesExtendedCities && bp.coreKeys.includes('city')}
                               cityRequired={bp.coreKeys.includes('city')}
                               districtRequired={bp.coreKeys.includes('city')}
+                              allowLocationNotSpecified={isNonPhysicalProductContext({
+                                categoryId,
+                                sector: customFields.sector,
+                                businessModel: customFields.businessModel,
+                                title: core.title,
+                              })}
                               labels={coreFieldLabels}
                               fieldUi={coreFieldUi}
                               errors={{

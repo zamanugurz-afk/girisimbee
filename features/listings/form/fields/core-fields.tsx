@@ -41,6 +41,8 @@ export interface CoreFieldsProps {
   cityRequired?: boolean;
   /** Show a required asterisk on district when the category validates it. */
   districtRequired?: boolean;
+  /** Allow marking city & district as "Belirtilmedi" for non-physical / digital products. */
+  allowLocationNotSpecified?: boolean;
   /** Category theme color for select highlights */
   themeColor?: 'emerald' | 'sky' | 'amber' | 'blue' | 'purple' | 'teal' | 'rose' | 'slate' | 'default' | string;
 }
@@ -68,6 +70,7 @@ export function CoreListingFields({
   fieldUi,
   cityRequired,
   districtRequired,
+  allowLocationNotSpecified,
   themeColor,
 }: CoreFieldsProps) {
   const fields = include ?? ALL_CORE_FIELDS;
@@ -222,42 +225,97 @@ export function CoreListingFields({
       })()}
 
       {(show('city') || show('district') || show('remotePolicy')) && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 items-start">
+        <div className="space-y-3">
+          {allowLocationNotSpecified && show('city') && !disabled ? (() => {
+            const isLocNotSpecified = values.city === 'Belirtilmedi';
+            return (
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-900/50 px-3 py-2">
+                <span className="text-[11.5px] text-slate-600 dark:text-zinc-400">
+                  Fiziki şube / ofis gerektirmeyen dijital ürün ise konum belirtmeyebilirsiniz.
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (isLocNotSpecified) {
+                      onChange({ ...values, city: null, district: null });
+                    } else {
+                      onChange({ ...values, city: 'Belirtilmedi', district: 'Belirtilmedi' });
+                    }
+                  }}
+                  className={
+                    isLocNotSpecified
+                      ? 'shrink-0 inline-flex items-center gap-1 rounded-lg border border-blue-300/90 bg-blue-500/10 px-2.5 py-1 text-[11px] font-semibold text-blue-700 dark:border-blue-700/70 dark:bg-blue-500/20 dark:text-blue-300 transition-colors cursor-pointer'
+                      : 'shrink-0 inline-flex items-center gap-1 rounded-lg border border-slate-200/90 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:border-slate-300 hover:text-slate-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 transition-colors cursor-pointer'
+                  }
+                >
+                  {isLocNotSpecified ? '✓ Belirtilmedi' : 'Belirtilmedi'}
+                </button>
+              </div>
+            );
+          })() : null}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 items-start">
           {show('city') && (() => {
             const ui = uiFor('city');
+            const isLocNotSpecified = values.city === 'Belirtilmedi';
             return (
               <div className="space-y-2 w-full min-w-0">
-                <FieldLabelWithTooltip htmlFor="core-city" label="İl" required={cityRequired} />
-                <CitySelect
-                  id="core-city"
-                  value={values.city ?? null}
-                  onChange={(city) => {
-                    onChange({ ...values, city, district: null });
-                  }}
-                  disabled={disabled}
-                  error={errors?.city}
-                  placeholder={ui.placeholder ?? 'İl seçin'}
-                  extended={extendedCities}
-                  themeColor={themeColor}
-                />
+                <FieldLabelWithTooltip htmlFor="core-city" label="İl" required={cityRequired && !isLocNotSpecified} />
+                {isLocNotSpecified ? (
+                  <Input
+                    id="core-city"
+                    readOnly
+                    value="Belirtilmedi"
+                    onClick={() => {
+                      if (!disabled) onChange({ ...values, city: null, district: null });
+                    }}
+                    className="cursor-pointer bg-slate-50/80 text-slate-500 dark:bg-zinc-900/60 dark:text-zinc-400"
+                  />
+                ) : (
+                  <CitySelect
+                    id="core-city"
+                    value={values.city ?? null}
+                    onChange={(city) => {
+                      onChange({ ...values, city, district: null });
+                    }}
+                    disabled={disabled}
+                    error={errors?.city}
+                    placeholder={ui.placeholder ?? 'İl seçin'}
+                    extended={extendedCities}
+                    themeColor={themeColor}
+                  />
+                )}
                 <FormFieldFooter helperText={ui.helperText} error={errors?.city} />
               </div>
             );
           })()}
           {show('district') && (() => {
+            const isLocNotSpecified = values.city === 'Belirtilmedi';
             return (
               <div className="space-y-2 w-full min-w-0">
-                <FieldLabelWithTooltip htmlFor="core-district" label="İlçe" required={districtRequired} />
-                <DistrictSelect
-                  id="core-district"
-                  city={values.city ?? ''}
-                  value={values.district ?? null}
-                  onChange={(district) => set('district', district)}
-                  disabled={disabled || !values.city}
-                  error={errors?.district}
-                  placeholder="İlçe seçin"
-                  themeColor={themeColor}
-                />
+                <FieldLabelWithTooltip htmlFor="core-district" label="İlçe" required={districtRequired && !isLocNotSpecified} />
+                {isLocNotSpecified ? (
+                  <Input
+                    id="core-district"
+                    readOnly
+                    value="Belirtilmedi"
+                    onClick={() => {
+                      if (!disabled) onChange({ ...values, city: null, district: null });
+                    }}
+                    className="cursor-pointer bg-slate-50/80 text-slate-500 dark:bg-zinc-900/60 dark:text-zinc-400"
+                  />
+                ) : (
+                  <DistrictSelect
+                    id="core-district"
+                    city={values.city ?? ''}
+                    value={values.district ?? null}
+                    onChange={(district) => set('district', district)}
+                    disabled={disabled || !values.city}
+                    error={errors?.district}
+                    placeholder="İlçe seçin"
+                    themeColor={themeColor}
+                  />
+                )}
                 <FormFieldFooter error={errors?.district} />
               </div>
             );
@@ -292,6 +350,7 @@ export function CoreListingFields({
               </div>
             );
           })()}
+          </div>
         </div>
       )}
     </div>

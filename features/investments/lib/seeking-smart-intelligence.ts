@@ -500,3 +500,63 @@ export function estimateValuationFromOffer(
 
   return formatTurkishAmount(implied);
 }
+
+const NON_PHYSICAL_SECTORS = new Set([
+  'Bilişim / Yazılım',
+  'SaaS / Yazılım',
+  'Yapay zeka',
+  'Fintech',
+  'E-ticaret / Pazaryeri',
+  'Mobil uygulama',
+  'Eğitim teknolojisi',
+  'Oyun',
+  'Siber güvenlik',
+  'İnsan kaynakları teknolojisi',
+  'Medya ve içerik',
+]);
+
+const NON_PHYSICAL_MODELS = new Set([
+  'SaaS',
+  'Abonelik',
+  'Freemium',
+  'Lisans',
+  'Reklam',
+]);
+
+/**
+ * Determines whether the listing represents a non-physical / digital / online product
+ * where physical city & district can optionally be marked as "Belirtilmedi".
+ */
+export function isNonPhysicalProductContext(input: {
+  categoryId?: string | null;
+  sector?: unknown;
+  businessModel?: unknown;
+  title?: unknown;
+}): boolean {
+  const catId = String(input.categoryId ?? '').toLowerCase();
+  if (catId.includes('dijital') || catId.includes('digital') || catId === 'c1000001-0001-4000-8000-000000000008') {
+    return true;
+  }
+
+  const sector = asText(input.sector);
+  if (sector && NON_PHYSICAL_SECTORS.has(sector)) {
+    return true;
+  }
+
+  const models = asList(input.businessModel);
+  if (models.some((m) => NON_PHYSICAL_MODELS.has(m))) {
+    return true;
+  }
+
+  const normTitle = normalizeForIntentMatching(asText(input.title));
+  if (
+    normTitle &&
+    /(yapay zeka|\bai\b|saas|yazilim|mobil uygulama|oyun|fintech|e ticaret|eticaret|bulut|cloud|erp|crm|platform|dijital|otomasyon)/.test(
+      normTitle,
+    )
+  ) {
+    return true;
+  }
+
+  return false;
+}
