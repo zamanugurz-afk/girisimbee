@@ -64,59 +64,51 @@ function visibleOn(stepId: string): string[] {
 }
 
 describe('GC-CBA9994B Fatura AI seeking form walkthrough', () => {
-  it('keeps the 10-step architecture and isolates stage / product / traction', () => {
+  it('uses the consolidated 4-step architecture (identity+product, funding+traction, summary+images, package)', () => {
     expect(getListingFormSteps(CATEGORY_IDS.yatirimBul).map((step) => step.id)).toEqual([
       'identity',
-      'product-market',
-      'traction',
       'funding',
       'summary',
-      'images',
       'package',
     ]);
     expect(stepCustomKeys('identity')).not.toContain('stage');
-    expect(stepCustomKeys('identity')).not.toContain('productStatus');
-    expect(stepCustomKeys('product-market')).toEqual([
-      'problem',
-      'solution',
-      'differentiation',
-      'productStatus',
-    ]);
-    expect(stepCustomKeys('traction')).toEqual(
-      expect.arrayContaining(['revenueStatus', 'tractionStatus']),
+    expect(stepCustomKeys('identity')).toEqual(
+      expect.arrayContaining(['sector', 'foundedYear', 'productStatus', 'problem', 'solution', 'differentiation']),
+    );
+    expect(stepCustomKeys('funding')).toEqual(
+      expect.arrayContaining(['stage', 'revenueStatus', 'tractionStatus', 'investmentAmount', 'useOfFunds']),
     );
     expect(stepCustomKeys('funding')[0]).toBe('stage');
   });
 
-  it('asks Fatura AI only the identity facts that differ from the startup name', () => {
+  it('asks Fatura AI only the identity+product facts that differ from the startup name', () => {
     expect(hasDistinctProductName(FATURA_AI.title, FATURA_AI.customFields.productName)).toBe(false);
     expect(visibleOn('identity')).toEqual([
       'sector',
+      'foundedYear',
+      'productStatus',
       'businessModel',
       'targetCustomer',
-      'foundedYear',
+      'problem',
+      'solution',
+      'differentiation',
     ]);
   });
 
-  it('hides ARR, MRR, GMV, totalCustomers and users on the Fatura AI traction step', () => {
-    expect(visibleOn('traction')).toEqual([
-      'revenueStatus',
-      'tractionStatus',
-      'activeCustomers',
-    ]);
-    expect(visibleOn('traction')).not.toEqual(
-      expect.arrayContaining(['mrr', 'monthlyRevenue', 'arr', 'gmv', 'users', 'totalCustomers']),
-    );
-  });
-
-  it('asks stage once on funding and does not show investmentStage or a custom amount', () => {
+  it('hides ARR, MRR, GMV, totalCustomers and users on the consolidated funding/traction step', () => {
     expect(visibleOn('funding')).toEqual([
       'stage',
       'investmentAmount',
       'equityOffered',
       'valuation',
+      'revenueStatus',
+      'tractionStatus',
+      'activeCustomers',
       'useOfFunds',
     ]);
+    expect(visibleOn('funding')).not.toEqual(
+      expect.arrayContaining(['mrr', 'monthlyRevenue', 'arr', 'gmv', 'users', 'totalCustomers']),
+    );
     expect(visibleOn('funding')).not.toContain('useOfFundsDetail');
     expect(visibleOn('funding')).not.toContain('investmentAmountCustom');
     expect(visibleOn('funding')).not.toContain('investmentStage');

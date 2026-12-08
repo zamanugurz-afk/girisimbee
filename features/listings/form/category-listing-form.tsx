@@ -3635,7 +3635,9 @@ export function CategoryListingForm({
                     />
                   ) : null}
                 </div>
-              ) : isFormStep && stepIndex === 0 && (categoryId === CATEGORY_IDS.isletmeDevri || categoryId === CATEGORY_IDS.bayilikAl || categoryId === CATEGORY_IDS.ortakBul) ? (
+              ) : null}
+
+              {isFormStep && stepIndex === 0 && (categoryId === CATEGORY_IDS.isletmeDevri || categoryId === CATEGORY_IDS.bayilikAl || categoryId === CATEGORY_IDS.ortakBul) ? (
                 <div className="space-y-4">
                   {userCompanies.length > 0 && (fieldByKey.get('businessName') || fieldByKey.get('companyName')) && (
                     <div className="flex items-center justify-between text-xs px-3 py-2 bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-800/40 rounded-lg">

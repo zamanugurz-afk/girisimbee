@@ -169,36 +169,34 @@ function withPublishFlow(...steps: ListingFormStepDef[]): ListingFormStepDef[] {
 
 /** Category-specific wizard steps keyed by category ID */
 export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
-  [CATEGORY_IDS.yatirimBul]: withPublishFlow(
+  [CATEGORY_IDS.yatirimBul]: withConsolidatedPublishFlow(
     {
       id: 'identity',
-      title: 'Girişim kimliği',
-      description: 'Bu girişim kim? Ad, sektör, model, müşteri ve konum.',
+      title: 'Girişim Kimliği ve Ürün',
+      description: 'Girişim adı, sektör, iş modeli, problem, çözüm ve konum bilgileri',
       coreFields: ['title', 'city'],
       customFieldKeys: [
         'productName',
         'sector',
         'foundedYear',
+        'productStatus',
         'businessModel',
         'targetCustomer',
-      ],
-    },
-    {
-      id: 'product-market',
-      title: 'Ürün',
-      description: 'Ne problemi nasıl çözüyorsunuz? Ürün şu anda hangi durumda?',
-      customFieldKeys: [
         'problem',
         'solution',
         'differentiation',
-        'productStatus',
       ],
     },
     {
-      id: 'traction',
-      title: 'Bugünkü durum',
-      description: 'Finansal büyüklükler, gelir, büyüme ve ekip.',
+      id: 'funding',
+      title: 'Durum ve Yatırım Hedefi',
+      description: 'Aşama, aranan yatırım, hisse, mevcut gelir/büyüme ve fon kullanımı',
       customFieldKeys: [
+        'stage',
+        'investmentAmount',
+        'investmentAmountCustom',
+        'equityOffered',
+        'valuation',
         'revenueStatus',
         'tractionStatus',
         'monthlyRevenue',
@@ -207,26 +205,14 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
         'users',
         'growthRate',
         'gmv',
-      ],
-    },
-    {
-      id: 'funding',
-      title: 'Yatırım hedefi',
-      description: 'Ne kadar arıyorsunuz, ne teklif ediyorsunuz, fonu nerede kullanacaksınız?',
-      customFieldKeys: [
-        'stage',
-        'investmentAmount',
-        'investmentAmountCustom',
-        'equityOffered',
-        'valuation',
         'useOfFunds',
         'useOfFundsDetail',
       ],
     },
     {
       id: 'summary',
-      title: 'Özet ve Hikaye',
-      description: 'Yatırımcının okuyacağı detaylı açıklama. İsteğe bağlı AI metin asistanı.',
+      title: 'Özet, Hikaye ve Görseller',
+      description: 'Yatırımcının okuyacağı detaylı açıklama, sunum bağlantıları ve görseller',
       coreFields: ['longDescription'],
       customFieldKeys: [
         'pitchDeckUrl',
@@ -235,57 +221,51 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
         'exitStrategy',
         'competitiveAdvantage',
       ],
+      meta: ['images'],
     },
-    STEP_IMAGES,
   ),
-  [CATEGORY_IDS.yatirimYap]: withPublishFlow(
+  [CATEGORY_IDS.yatirimYap]: withConsolidatedPublishFlow(
     {
       id: 'identity',
-      title: 'Yatırımcı kimliği',
-      description: 'Profil başlığı, yatırımcı tipi ve coğrafya',
+      title: 'Yatırımcı Kimliği ve Kriterler',
+      description: 'Profil başlığı, yatırımcı tipi, hedef coğrafya, sektör ve ürün kriterleri',
       coreFields: ['title'],
-      customFieldKeys: ['investorType', 'preferredGeographies'],
-    },
-    {
-      id: 'criteria',
-      title: 'Yatırım kriterleri',
-      description: 'Sektör, ürün, iş modeli, müşteri ve traction beklentisi',
       customFieldKeys: [
+        'investorType',
+        'revenueExpectation',
+        'tractionExpectation',
+        'preferredGeographies',
         'sectors',
         'preferredProductStatuses',
         'preferredBusinessModels',
         'preferredTargetCustomers',
-        'revenueExpectation',
-        'tractionExpectation',
       ],
     },
     {
       id: 'ticket',
-      title: 'Bilet ve aşama',
-      description: 'Yatırım bileti ve tercih ettiğiniz girişim aşamaları — birden fazla seçebilirsiniz',
+      title: 'Bilet, Aşama ve Yatırım Tezi',
+      description: 'Yatırım bileti, aşama tercihleri, hisse yaklaşımı ve yatırım tezi',
       customFieldKeys: [
         'investmentAmount',
         'investmentAmountCustom',
         'ticketMin',
         'ticketMax',
-        'preferredStages',
-      ],
-    },
-    {
-      id: 'thesis',
-      title: 'Tez ve özet',
-      description: 'Hisse / değerleme yaklaşımı, kısa tez ve yatırımcı özeti. AI isteğe bağlıdır.',
-      customFieldKeys: [
         'equityPreference',
         'valuationApproach',
+        'preferredStages',
         'preferredUseOfFunds',
         'investmentThesis',
         'mustHaveSignals',
         'dealBreakers',
       ],
-      coreFields: ['shortDescription', 'longDescription'],
     },
-    STEP_IMAGES,
+    {
+      id: 'thesis',
+      title: 'Özet ve Görseller',
+      description: 'Yatırımcı özeti, detaylı tanıtım ve görseller',
+      coreFields: ['shortDescription', 'longDescription'],
+      meta: ['images'],
+    },
   ),
   [CATEGORY_IDS.ortakBul]: withConsolidatedPublishFlow(
     {
@@ -336,23 +316,18 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     },
     {
       id: 'education',
-      title: 'Eğitim ve Gelişim',
-      description: 'Eğitim geçmişi, yabancı dil ve sertifikalar',
+      title: 'Eğitim, Dil ve Uzmanlıklar',
+      description: 'Eğitim geçmişi, yabancı dil, sertifikalar, mesleki yetkinlikler ve araçlar',
       careerEducationEditor: true,
-      customFieldKeys: [],
-    },
-    {
-      id: 'skills',
-      title: 'Uzmanlıkların',
-      description: 'Mesleki yetkinlikler ve teknik araçlar',
       careerSkillsEditor: true,
       customFieldKeys: [],
     },
     {
       id: 'preferences',
-      title: 'Çalışma Tercihleri',
-      description: 'Çalışma modeli, şehir, maaş ve başlangıç zamanı',
+      title: 'Tercihler ve Kariyer Özeti',
+      description: 'Çalışma modeli, şehir, maaş beklentisi, başlangıç zamanı ve kendinizi tanıtan özet',
       careerPreferenceEditor: true,
+      coreFields: ['longDescription'],
       customFieldKeys: [
         'workType',
         'workplacePreference',
@@ -362,13 +337,6 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
         'salaryExpectation',
         'availability',
       ],
-    },
-    {
-      id: 'summary',
-      title: 'Kariyer Özeti',
-      description: 'Profil özeti ve kontrolü',
-      coreFields: ['longDescription'],
-      customFieldKeys: [],
     },
     {
       id: 'package',
@@ -395,23 +363,18 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     },
     {
       id: 'profile',
-      title: 'Pozisyon ve Yetkinlikler',
-      description: 'İş tanımı, aranan sorumluluklar ve yetkinlikler',
+      title: 'Pozisyon, Yetkinlik ve Eğitim',
+      description: 'İş tanımı, aranan sorumluluklar, yetkinlikler, eğitim seviyesi ve diller',
       hireRoleNeedsEditor: true,
       careerSkillsEditor: true,
-      customFieldKeys: [],
-    },
-    {
-      id: 'education',
-      title: 'Eğitim ve Gelişim',
-      description: 'Aranan eğitim seviyesi, yabancı dil ve sertifikalar',
       careerEducationEditor: true,
       customFieldKeys: [],
     },
     {
       id: 'offer',
-      title: 'İlan Tercihleri',
-      description: 'Lokasyon, çalışma modeli ve ücret aralığı',
+      title: 'Tercihler ve İlan Detayları',
+      description: 'Lokasyon, çalışma modeli, ücret aralığı ve iş ilanı genel açıklaması',
+      coreFields: ['longDescription'],
       customFieldKeys: [
         'workType',
         'workplacePreference',
@@ -421,13 +384,6 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
         'salaryRange',
         'availability',
       ],
-    },
-    {
-      id: 'description',
-      title: 'İlan Detayları',
-      description: 'İş ilanı genel açıklaması ve ek bilgiler',
-      coreFields: ['longDescription'],
-      customFieldKeys: [],
     },
     {
       id: 'package',
@@ -490,28 +446,28 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
       meta: ['images'],
     },
   ),
-  [CATEGORY_IDS.genelIlan]: withPublishFlow(
-    STEP_BASICS,
-    STEP_DETAILS_WITH_CITY,
-    {
-      id: 'general-details',
-      title: 'İlan Detayları',
-      description: 'Tür, durum, fiyat ve sektör bilgileri',
-      customFieldKeys: 'all',
-    },
-    STEP_IMAGES,
-  ),
-  [CATEGORY_IDS.dijitalAi]: withPublishFlow(
+  [CATEGORY_IDS.genelIlan]: withConsolidatedPublishFlow(
     {
       id: 'basics',
-      title: 'Ürün özeti',
-      description: 'Çözümünüzün adı ve kısa tanıtımı — kartlarda bu metin görünür',
-      coreFields: ['title', 'shortDescription'],
+      title: 'İlan Bilgileri ve Detaylar',
+      description: 'Başlık, kısa özet, şehir, tür, durum, fiyat ve sektör bilgileri',
+      coreFields: ['title', 'shortDescription', 'city'],
+      customFieldKeys: 'all',
     },
     {
-      id: 'digital-ai-identity',
-      title: 'Çözüm kimliği',
-      description: 'Tür, teslim modeli, hedef kitle, fiyat ve demo bağlantısı',
+      id: 'details',
+      title: 'Açıklama ve Görseller',
+      description: 'Detaylı açıklama ve isteğe bağlı ilan görselleri',
+      coreFields: ['longDescription'],
+      meta: ['images'],
+    },
+  ),
+  [CATEGORY_IDS.dijitalAi]: withConsolidatedPublishFlow(
+    {
+      id: 'basics',
+      title: 'Ürün Özeti ve Kimliği',
+      description: 'Çözüm adı, kısa tanıtım, tür, teslim modeli, hedef kitle, fiyat ve demo bağlantısı',
+      coreFields: ['title', 'shortDescription'],
       customFieldKeys: [
         'solutionType',
         'deliveryModel',
@@ -522,19 +478,17 @@ export const LISTING_FORM_STEPS: Record<string, ListingFormStepDef[]> = {
     },
     {
       id: 'digital-ai-capabilities',
-      title: 'Yetenekler',
-      description:
-        'Örnekteki gibi: her yetenek ikon + başlık + açıklama kartıdır. En az birini seçin',
-      customFieldKeys: ['capabilities'],
+      title: 'Yetenekler ve Diller',
+      description: 'Çözüm yetenekleri (en az birini seçin) ve desteklenen diller',
+      customFieldKeys: ['capabilities', 'supportedLanguages'],
     },
     {
       id: 'digital-ai-scope',
-      title: 'Kapsam ve dil',
-      description: 'Detaylı açıklama, şehir ve desteklenen diller',
+      title: 'Kapsam, Konum ve Görseller',
+      description: 'Detaylı açıklama, şehir ve çözüm görselleri',
       coreFields: ['longDescription', 'city'],
-      customFieldKeys: ['supportedLanguages'],
+      meta: ['images'],
     },
-    STEP_IMAGES,
   ),
   [CATEGORY_IDS.isletmeDevri]: withConsolidatedPublishFlow(
     {
