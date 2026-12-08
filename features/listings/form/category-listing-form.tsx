@@ -1579,6 +1579,7 @@ export function CategoryListingForm({
     Boolean(String(mergedCustomFields.foundedYear ?? '').trim().length >= 4) &&
     Boolean(String(mergedCustomFields.productStatus ?? '').trim()) &&
     Boolean(core.city?.trim()) &&
+    Boolean(core.district?.trim()) &&
     Boolean(Array.isArray(mergedCustomFields.businessModel) && mergedCustomFields.businessModel.length > 0) &&
     Boolean(Array.isArray(mergedCustomFields.targetCustomer) && mergedCustomFields.targetCustomer.length > 0) &&
     Boolean(String(mergedCustomFields.problem ?? '').trim()) &&
@@ -3708,8 +3709,8 @@ export function CategoryListingForm({
                       hint: 'Merkez lokasyonunuz yatırımcı eşleşmelerinde kullanılır.',
                       imageUrl: '/images/listing-slides/location-city.jpg',
                       autoAdvanceTrigger: 'select',
-                      completionFingerprint: String(core.city ?? ''),
-                      isComplete: Boolean(core.city?.trim()),
+                      completionFingerprint: `${String(core.city ?? '')}|${String(core.district ?? '')}`,
+                      isComplete: Boolean(core.city?.trim() && core.district?.trim()),
                       render: () => (
                         <CoreListingFields
                           values={core}
@@ -3724,6 +3725,7 @@ export function CategoryListingForm({
                           include={['city']}
                           extendedCities={usesExtendedCities}
                           cityRequired
+                          districtRequired
                           labels={coreFieldLabels}
                           fieldUi={coreFieldUi}
                           errors={{

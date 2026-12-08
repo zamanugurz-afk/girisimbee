@@ -38,6 +38,8 @@ export interface CoreFieldsProps {
   fieldUi?: Partial<Record<keyof CoreListingFieldsInput, { helperText?: string; placeholder?: string }>>;
   /** Show a required asterisk on city when the category validates it. */
   cityRequired?: boolean;
+  /** Show a required asterisk on district when the category validates it. */
+  districtRequired?: boolean;
   /** Category theme color for select highlights */
   themeColor?: 'emerald' | 'sky' | 'amber' | 'blue' | 'purple' | 'teal' | 'rose' | 'slate' | 'default' | string;
 }
@@ -64,6 +66,7 @@ export function CoreListingFields({
   labels,
   fieldUi,
   cityRequired,
+  districtRequired,
   themeColor,
 }: CoreFieldsProps) {
   const fields = include ?? ALL_CORE_FIELDS;
@@ -243,7 +246,7 @@ export function CoreListingFields({
           {show('district') && (() => {
             return (
               <div className="space-y-2 w-full min-w-0">
-                <FieldLabelWithTooltip htmlFor="core-district" label="İlçe" />
+                <FieldLabelWithTooltip htmlFor="core-district" label="İlçe" required={districtRequired} />
                 <DistrictSelect
                   id="core-district"
                   city={values.city ?? ''}
