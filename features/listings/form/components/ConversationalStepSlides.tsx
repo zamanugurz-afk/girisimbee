@@ -2,7 +2,7 @@
 
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, ChevronLeft, ChevronRight, User } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export interface ConversationalSlideItem {
@@ -174,15 +174,22 @@ export function ConversationalStepSlides({
     <div className="flex flex-col justify-between min-h-[515px] py-1 gap-5">
       {/* Ana 2 Parçalı Yatay Sahne: Sol Dikey Soru Listesi + Sağ Görsel Slayt Kartı */}
       <div className="flex-1 flex flex-col lg:flex-row items-stretch gap-5 lg:gap-6">
-        {/* SOL DİKEY SORU LİSTESİ (Resmin Solunda Yukarıdan Aşağı) */}
-        <div className="w-full lg:w-[236px] shrink-0 rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-slate-50/60 dark:bg-zinc-900/50 p-3.5 flex flex-col justify-between gap-3">
+        {/* SOL DİKEY SORU LİSTESİ (TrendIdeaCatalogView Birebir Sol Kart Mimarisi) */}
+        <div
+          className={cn(
+            'w-full lg:w-[242px] shrink-0 flex flex-col overflow-hidden rounded-2xl',
+            'bg-white dark:bg-zinc-900',
+            'border border-slate-200/95 dark:border-zinc-800',
+            'ring-1 ring-slate-900/[0.03] dark:ring-white/[0.04]',
+            'shadow-[0_1px_2px_rgba(15,23,42,0.05),0_8px_20px_-6px_rgba(15,23,42,0.09),0_18px_34px_-16px_rgba(15,23,42,0.08)]',
+            'dark:shadow-[0_2px_6px_rgba(0,0,0,0.35),0_14px_28px_-10px_rgba(0,0,0,0.5)]',
+          )}
+        >
           {stepTitle ? (
-            <div className="flex items-center gap-2.5 pb-3 border-b border-slate-200/70 dark:border-zinc-800">
-              <div className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-xl', stepIconBadgeClass)}>
-                <User className="h-4 w-4" />
-              </div>
-              <div className="min-w-0">
-                <h2 className="font-sans text-[13px] font-bold text-slate-900 dark:text-white leading-snug truncate">
+            <>
+              {/* Üst Başlık Bloğu */}
+              <div className="px-4 pt-3.5 pb-3 bg-gradient-to-b from-amber-50/40 via-white to-white dark:from-amber-500/[0.06] dark:via-zinc-900 dark:to-zinc-900">
+                <h2 className="font-display text-[15px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#0F172A] dark:text-zinc-100 truncate">
                   {stepTitle}
                 </h2>
                 {stepDescription && (
@@ -191,10 +198,13 @@ export function ConversationalStepSlides({
                   </p>
                 )}
               </div>
-            </div>
+
+              {/* Girişimbee Ayrım Çizgisi */}
+              <div className="h-px mx-3.5 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0" aria-hidden="true" />
+            </>
           ) : null}
 
-          <div className="flex-1 flex flex-row lg:flex-col gap-1.5 overflow-x-auto lg:overflow-x-visible no-scrollbar">
+          <div className="p-3.5 flex-1 flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible no-scrollbar">
             {slides.map((s, idx) => {
               const isActive = idx === safeIndex;
               return (
@@ -203,23 +213,23 @@ export function ConversationalStepSlides({
                   type="button"
                   onClick={() => goTo(idx)}
                   className={cn(
-                    'flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-all cursor-pointer border whitespace-nowrap lg:w-full lg:flex-1 text-left',
+                    'flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 font-display text-[12.5px] font-medium tracking-[-0.01em] transition-all cursor-pointer border whitespace-nowrap lg:w-full lg:flex-1 text-left',
                     isActive
-                      ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white shadow-xs'
+                      ? 'bg-amber-50/95 text-amber-950 border-amber-300/90 ring-1 ring-amber-400/20 shadow-2xs dark:bg-amber-500/15 dark:text-amber-200 dark:border-amber-500/40 font-semibold'
                       : s.isComplete
-                        ? 'bg-emerald-50/90 text-emerald-800 border-emerald-200/80 hover:bg-emerald-100/70 dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-800/60'
-                        : 'bg-white text-slate-600 border-slate-200/80 hover:border-amber-300 hover:text-slate-900 dark:bg-zinc-900 dark:text-zinc-400 dark:border-zinc-800',
+                        ? 'bg-emerald-50/70 text-emerald-900 border-emerald-200/80 hover:bg-emerald-50 dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-800/60'
+                        : 'bg-slate-50/60 text-[#0F172A] border-slate-200/90 hover:bg-white hover:border-amber-300/80 dark:bg-zinc-950/50 dark:text-zinc-200 dark:border-zinc-800',
                   )}
                 >
-                  <div className="flex items-center gap-2 min-w-0">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     <span
                       className={cn(
-                        'inline-flex h-5 w-5 items-center justify-center rounded-md text-[10px] font-bold shrink-0 tabular-nums',
+                        'inline-flex h-5 w-5 items-center justify-center rounded-md text-[10.5px] font-bold shrink-0 tabular-nums',
                         isActive
-                          ? 'bg-white/15 text-white dark:bg-slate-900/15 dark:text-slate-900'
+                          ? 'bg-amber-500 text-white'
                           : s.isComplete
                             ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                            : 'bg-slate-100 dark:bg-zinc-800 text-slate-500',
+                            : 'bg-white border border-slate-200/80 dark:bg-zinc-800 dark:border-zinc-700 text-slate-500',
                       )}
                     >
                       {s.isComplete && !isActive ? (
