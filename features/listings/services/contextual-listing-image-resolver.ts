@@ -184,9 +184,14 @@ export interface ListingContentContext {
  * Otherwise, the content text is evaluated to select the most fitting unique visual.
  */
 export function resolveContextualListingImage(context: ListingContentContext): string {
-  // 1. User Uploaded Photo takes precedence
+  // 1. User Uploaded Photo or AI-chosen explicit cover takes precedence
   const explicit = (context.imageUrl || context.coverUrl || '').trim();
-  if (explicit && explicit.startsWith('http')) {
+  if (
+    explicit &&
+    (explicit.startsWith('http') ||
+      explicit.startsWith('/') ||
+      explicit.startsWith('data:image/'))
+  ) {
     return explicit;
   }
 
@@ -247,7 +252,25 @@ export function resolveContextualListingImage(context: ListingContentContext): s
     return pick(IMAGE_CATALOG.gourmet_food_burger);
   }
 
-  if (fullText.includes('ekspertiz') || fullText.includes('oto') || fullText.includes('otomotiv') || fullText.includes('arac') || fullText.includes('teshis')) {
+  if (
+    fullText.includes('yapay zeka') ||
+    fullText.includes('llm') ||
+    fullText.includes('nlp') ||
+    fullText.includes('machine learning') ||
+    fullText.includes('deep learning')
+  ) {
+    return pick(IMAGE_CATALOG.ai_ml_llm);
+  }
+
+  if (
+    fullText.includes('ekspertiz') ||
+    /\boto\b/.test(fullText) ||
+    fullText.includes('oto servis') ||
+    fullText.includes('oto tamir') ||
+    fullText.includes('otomotiv') ||
+    fullText.includes('arac bakim') ||
+    fullText.includes('teshis')
+  ) {
     return pick(IMAGE_CATALOG.automotive_expert);
   }
 
