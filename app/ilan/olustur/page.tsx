@@ -634,8 +634,8 @@ function CreateListingContent() {
   return (
     <main
       className={cn(
-        'relative mx-auto bg-[#FAFBFC] px-4 py-6 sm:py-8 dark:bg-background sm:px-6 lg:px-8',
-        'w-full max-w-[1440px] min-h-[calc(100vh-var(--gc-header-height,3.75rem))] flex flex-col justify-center',
+        'relative mx-auto bg-[#FAFBFC] px-4 pt-[calc(var(--gc-header-height,3.75rem)+1.75rem)] pb-10 dark:bg-background sm:px-6 lg:px-8',
+        'w-full max-w-[1440px] min-h-screen flex flex-col justify-center',
       )}
     >
       {!categoryId ? (
