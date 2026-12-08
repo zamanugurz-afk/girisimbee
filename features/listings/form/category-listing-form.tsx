@@ -3601,7 +3601,7 @@ export function CategoryListingForm({
                   />
 
                   {/* Sütun Üst Başlıkları (Birebir Eşit Hizada) */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 pb-3 mb-4 border-b border-slate-100 dark:border-zinc-800/70">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 pb-2 mb-3">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
                       Girişim Kimliği ve Konum
                     </p>
@@ -3611,7 +3611,7 @@ export function CategoryListingForm({
                   </div>
 
                   {/* SATIR 1: Başlık ↔ İş Modeli ve Hedef Müşteri */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 items-start pb-4 mb-4 border-b border-slate-100/90 dark:border-zinc-800/60">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 items-start mb-4">
                     <div className="space-y-2.5 w-full min-w-0">
                       <CoreListingFields
                         values={core}
@@ -3679,7 +3679,7 @@ export function CategoryListingForm({
                   </div>
 
                   {/* SATIR 2: Ana Sektör & Kuruluş Yılı ↔ Çözülen Problem */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 items-start pb-4 mb-4 border-b border-slate-100/90 dark:border-zinc-800/60">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 items-start mb-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start w-full min-w-0">
                       {fieldByKey.get('sector') ? (
                         <div className="min-w-0">
@@ -3722,7 +3722,7 @@ export function CategoryListingForm({
                   </div>
 
                   {/* SATIR 3: Ürün Durumu ↔ Çözüm */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 items-start pb-4 mb-4 border-b border-slate-100/90 dark:border-zinc-800/60">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 items-start mb-4">
                     <div className="w-full min-w-0">
                       {fieldByKey.get('productStatus') ? (
                         <DynamicField
@@ -4425,7 +4425,7 @@ export function CategoryListingForm({
                             key={`${lKey ?? 'empty-l'}-${rKey ?? 'empty-r'}`}
                             className={cn(
                               'grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 items-start',
-                              !isLastRow && 'pb-4 mb-4 border-b border-slate-100/90 dark:border-zinc-800/60',
+                              !isLastRow && 'mb-4',
                             )}
                           >
                             <div className="w-full min-w-0">{lKey ? renderCustomKey(lKey) : null}</div>
