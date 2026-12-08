@@ -143,7 +143,7 @@ export function FranchiseProfilePreview({
 
       <div className="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)] 2xl:grid-cols-[320px_minmax(0,1fr)] gap-5">
         {/* SOL SÜTUN - AYRIK KARTLAR */}
-        <aside className="space-y-3.5 sm:space-y-4 pb-4 border-b-2 border-rose-300 dark:border-rose-700/70 lg:pb-0 lg:border-b-0 lg:border-r-2 lg:pr-5">
+        <aside className="space-y-3.5 sm:space-y-4 pb-4 border-b border-rose-200/90 dark:border-rose-800/50 lg:pb-0 lg:border-b-0 lg:border-r lg:pr-5">
           {/* 1. KART: Marka Adı, Logo & Konum */}
           <div
             className={cn(
