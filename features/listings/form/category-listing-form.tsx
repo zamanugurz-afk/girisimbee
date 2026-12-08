@@ -3602,7 +3602,7 @@ export function CategoryListingForm({
                           />
                           {fieldByKey.get('productName') ? (
                             <DynamicField
-                              field={fieldByKey.get('productName')!}
+                              field={{ ...fieldByKey.get('productName')!, required: true }}
                               value={mergedCustomFields.productName}
                               onChange={(val) => handleCustomFieldChange('productName', val)}
                               error={resolveFieldError(fieldErrors, 'productName')}
@@ -3617,17 +3617,20 @@ export function CategoryListingForm({
                       id: 'sector',
                       eyebrow: 'Ana Sektör',
                       question: 'Hangi ana sektörde faaliyet gösteriyorsunuz?',
-                      hint: 'Ana sektörünüzü seçin ve varsa kuruluş yılınızı ekleyin.',
+                      hint: 'Ana sektörünüzü seçin ve kuruluş yılınızı girin.',
                       imageUrl: '/images/listing-slides/sector-industry.jpg',
-                      autoAdvanceTrigger: 'select',
+                      autoAdvanceTrigger: 'text',
                       completionFingerprint: `${String(mergedCustomFields.sector ?? '')}|${String(mergedCustomFields.foundedYear ?? '')}`,
-                      isComplete: Boolean(String(mergedCustomFields.sector ?? '').trim()),
+                      isComplete: Boolean(
+                        String(mergedCustomFields.sector ?? '').trim() &&
+                          String(mergedCustomFields.foundedYear ?? '').trim().length >= 4,
+                      ),
                       render: () => (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
                           {fieldByKey.get('sector') ? (
                             <div className="min-w-0">
                               <DynamicField
-                                field={fieldByKey.get('sector')!}
+                                field={{ ...fieldByKey.get('sector')!, required: true }}
                                 value={mergedCustomFields.sector}
                                 onChange={(val) => handleCustomFieldChange('sector', val)}
                                 error={resolveFieldError(fieldErrors, 'sector')}
@@ -3639,7 +3642,7 @@ export function CategoryListingForm({
                           {fieldByKey.get('foundedYear') ? (
                             <div className="min-w-0">
                               <DynamicField
-                                field={fieldByKey.get('foundedYear')!}
+                                field={{ ...fieldByKey.get('foundedYear')!, required: true }}
                                 value={mergedCustomFields.foundedYear}
                                 onChange={(val) => handleCustomFieldChange('foundedYear', val)}
                                 error={resolveFieldError(fieldErrors, 'foundedYear')}
@@ -3663,7 +3666,7 @@ export function CategoryListingForm({
                       render: () =>
                         fieldByKey.get('productStatus') ? (
                           <DynamicField
-                            field={fieldByKey.get('productStatus')!}
+                            field={{ ...fieldByKey.get('productStatus')!, required: true }}
                             value={mergedCustomFields.productStatus}
                             onChange={(val) => handleCustomFieldChange('productStatus', val)}
                             error={resolveFieldError(fieldErrors, 'productStatus')}
@@ -3727,7 +3730,7 @@ export function CategoryListingForm({
                             return (
                               <div key={key} className="min-w-0">
                                 <DynamicField
-                                  field={field}
+                                  field={{ ...field, required: true }}
                                   value={mergedCustomFields[key]}
                                   onChange={(val) => handleCustomFieldChange(key, val)}
                                   error={resolveFieldError(fieldErrors, key)}
@@ -3762,7 +3765,7 @@ export function CategoryListingForm({
                               return (
                                 <div key={key} className="min-w-0">
                                   <DynamicField
-                                    field={field}
+                                    field={{ ...field, required: true }}
                                     value={mergedCustomFields[key]}
                                     onChange={(val) => handleCustomFieldChange(key, val)}
                                     error={resolveFieldError(fieldErrors, key)}
@@ -3775,7 +3778,7 @@ export function CategoryListingForm({
                           </div>
                           {fieldByKey.get('differentiation') ? (
                             <DynamicField
-                              field={fieldByKey.get('differentiation')!}
+                              field={{ ...fieldByKey.get('differentiation')!, required: true }}
                               value={mergedCustomFields.differentiation}
                               onChange={(val) => handleCustomFieldChange('differentiation', val)}
                               error={resolveFieldError(fieldErrors, 'differentiation')}

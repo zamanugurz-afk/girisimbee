@@ -42,6 +42,8 @@ export function ConversationalStepSlides({
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const hasInteractedRef = useRef(false);
+  const initialFingerprintRef = useRef<string>('');
+  const lastSlideIdRef = useRef<string>('');
   const autoAdvanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const slideContentRef = useRef<HTMLDivElement | null>(null);
 
@@ -49,6 +51,11 @@ export function ConversationalStepSlides({
   const currentSlide = slides[safeIndex];
   const isFirst = safeIndex === 0;
   const isLast = safeIndex === slides.length - 1;
+
+  // İlk tamamlanmamış slayt indeksini bul (zorunlu adımları atlamayı engellemek için)
+  const firstIncompleteIndex = slides.findIndex((s) => !s.isComplete);
+  const maxReachableIndex =
+    firstIncompleteIndex === -1 ? slides.length - 1 : firstIncompleteIndex;
 
   const clearAutoAdvanceTimer = useCallback(() => {
     if (autoAdvanceTimerRef.current) {
@@ -60,16 +67,17 @@ export function ConversationalStepSlides({
   const goTo = useCallback(
     (nextIdx: number) => {
       clearAutoAdvanceTimer();
-      const clamped = Math.max(0, Math.min(slides.length - 1, nextIdx));
+      const clamped = Math.max(0, Math.min(maxReachableIndex, nextIdx));
       if (clamped === safeIndex) return;
       hasInteractedRef.current = false;
       setDirection(clamped > safeIndex ? 1 : -1);
       setActiveIndex(clamped);
     },
-    [clearAutoAdvanceTimer, safeIndex, slides.length],
+    [clearAutoAdvanceTimer, maxReachableIndex, safeIndex],
   );
 
   const goNextSlide = useCallback(() => {
+    if (!currentSlide?.isComplete) return;
     clearAutoAdvanceTimer();
     hasInteractedRef.current = false;
     if (isLast) {
@@ -78,7 +86,7 @@ export function ConversationalStepSlides({
       setDirection(1);
       setActiveIndex((prev) => Math.min(slides.length - 1, prev + 1));
     }
-  }, [clearAutoAdvanceTimer, isLast, onCompleteStep, slides.length]);
+  }, [clearAutoAdvanceTimer, currentSlide?.isComplete, isLast, onCompleteStep, slides.length]);
 
   const goPrevSlide = useCallback(() => {
     clearAutoAdvanceTimer();
@@ -101,15 +109,23 @@ export function ConversationalStepSlides({
   const currentTrigger = currentSlide?.autoAdvanceTrigger ?? 'select';
   const currentFingerprint = currentSlide?.completionFingerprint ?? '';
 
+  if (lastSlideIdRef.current !== currentSlideId) {
+    lastSlideIdRef.current = currentSlideId;
+    initialFingerprintRef.current = currentFingerprint;
+  }
+
   useEffect(() => {
     clearAutoAdvanceTimer();
-    if (disabled || !currentSlideId || !currentIsComplete || !hasInteractedRef.current) {
+    if (disabled || !currentSlideId || !currentIsComplete) {
+      return;
+    }
+    const valueChangedOnThisSlide = currentFingerprint !== initialFingerprintRef.current;
+    if (!valueChangedOnThisSlide && !hasInteractedRef.current) {
       return;
     }
 
-    const delayMs = currentTrigger === 'text' ? 1600 : 520;
+    const delayMs = currentTrigger === 'text' ? 950 : 420;
     autoAdvanceTimerRef.current = setTimeout(() => {
-      // Kullanıcı başka bir açılır menüde veya metin alanında aktif değilse ya da bekleme süresi dolduysa geç
       goNextSlide();
     }, delayMs);
 
@@ -214,13 +230,16 @@ export function ConversationalStepSlides({
           <div className="p-3.5 flex-1 flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible no-scrollbar">
             {slides.map((s, idx) => {
               const isActive = idx === safeIndex;
+              const isLocked = idx > maxReachableIndex;
               return (
                 <button
                   key={s.id}
                   type="button"
+                  disabled={isLocked}
                   onClick={() => goTo(idx)}
                   className={cn(
-                    'flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 font-display text-[12.5px] font-medium tracking-[-0.01em] transition-all cursor-pointer border whitespace-nowrap lg:w-full lg:flex-1 text-left',
+                    'flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 font-display text-[12.5px] font-medium tracking-[-0.01em] transition-all border whitespace-nowrap lg:w-full lg:flex-1 text-left',
+                    isLocked ? 'cursor-not-allowed opacity-55' : 'cursor-pointer',
                     isActive
                       ? cn(
                           theme?.stepperActiveBg ?? 'bg-blue-500/10 dark:bg-blue-500/20',
@@ -382,13 +401,17 @@ export function ConversationalStepSlides({
           <button
             type="button"
             onClick={goNextSlide}
-            disabled={disabled}
+            disabled={disabled || !currentIsComplete}
             aria-label={isLast ? 'Sonraki adıma geç' : 'Sonraki soru'}
             className={cn(
-              'h-11 w-11 rounded-full border flex items-center justify-center shrink-0 transition-all duration-200 cursor-pointer active:scale-95 shadow-sm hover:shadow-md',
-              theme?.stepBadgeBg ?? 'bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-300',
-              theme?.cardBorder ?? 'border-blue-300/80 dark:border-blue-800/80',
-              disabled && 'opacity-50 cursor-not-allowed',
+              'h-11 w-11 rounded-full border flex items-center justify-center shrink-0 transition-all duration-200',
+              disabled || !currentIsComplete
+                ? 'bg-slate-50 dark:bg-zinc-900 border-slate-200/70 dark:border-zinc-800 text-slate-300 dark:text-zinc-700 cursor-not-allowed'
+                : cn(
+                    'cursor-pointer active:scale-95 shadow-sm hover:shadow-md',
+                    theme?.stepBadgeBg ?? 'bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-300',
+                    theme?.cardBorder ?? 'border-blue-300/80 dark:border-blue-800/80',
+                  ),
             )}
           >
             <ChevronRight className="h-5 w-5" />
