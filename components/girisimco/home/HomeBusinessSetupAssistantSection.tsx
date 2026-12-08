@@ -452,10 +452,9 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
           {/* ===================================================================== */}
           {/* A. SOL SÜTUN: ÇERÇEVELİ LOKASYON, ŞİRKET TÜRÜ VE 7 ADIMLI STEPPER      */}
           {/* ===================================================================== */}
-          <div className="lg:col-span-3 flex flex-col justify-between gap-2.5 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-4 lg:pb-0 lg:pr-5 min-h-0">
-            <div className="space-y-2.5 min-h-0">
+          <div className="lg:col-span-3 flex flex-col gap-3 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-4 lg:pb-0 lg:pr-5 min-h-0">
               {/* 1. Lokasyon ve Şirket Türü Kartı (Lokasyon Radarı Çerçeve Standardı) */}
-              <div className="p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs space-y-2">
+              <div className="p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs space-y-2 shrink-0">
                 <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block">
                   Kurulum Lokasyonu (81 İl)
                 </label>
@@ -498,17 +497,17 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
               </div>
 
               {/* 2. 7 Adımlı Dikey Stepper Kartı */}
-              <div className="p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs space-y-1.5">
-                <div className="flex items-center justify-between px-0.5 pb-1 border-b border-slate-100 dark:border-zinc-800">
-                  <span className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground">
+              <div className="flex-1 min-h-0 flex flex-col p-3.5 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs">
+                <div className="flex items-center justify-between px-0.5 pb-2 mb-2 border-b border-slate-100 dark:border-zinc-800 shrink-0">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                     Planlama Adımları
                   </span>
-                  <span className="text-[10.5px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full tabular-nums">
+                  <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-full tabular-nums">
                     {activeStep} / 7
                   </span>
                 </div>
 
-                <div className="space-y-1">
+                <div className="flex-1 flex flex-col justify-between gap-1.5 min-h-0">
                   {STEPS.map((step) => {
                     const isActive = activeStep === step.id;
                     const isCompleted = activeStep > step.id;
@@ -519,7 +518,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                         type="button"
                         onClick={() => setActiveStep(step.id)}
                         className={cn(
-                          'w-full flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-left transition-all text-xs font-medium border cursor-pointer',
+                          'w-full flex-1 flex items-center gap-3 px-2.5 py-2 rounded-xl text-left transition-all text-xs font-medium border cursor-pointer',
                           isActive
                             ? 'bg-amber-500/12 border-amber-500/50 text-slate-900 dark:text-white shadow-2xs font-bold'
                             : isCompleted
@@ -529,7 +528,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                       >
                         <div
                           className={cn(
-                            'w-6 h-6 rounded-lg flex items-center justify-center text-[11px] shrink-0 font-bold',
+                            'w-7 h-7 rounded-lg flex items-center justify-center text-xs shrink-0 font-bold',
                             isActive
                               ? 'bg-amber-500 text-white shadow-2xs shadow-amber-500/30'
                               : isCompleted
@@ -541,13 +540,13 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                         </div>
 
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-xs font-bold leading-tight">{step.label}</p>
-                          <p className="truncate text-[10px] text-muted-foreground leading-tight mt-0.5">{step.sub}</p>
+                          <p className="truncate text-[13px] font-bold leading-tight">{step.label}</p>
+                          <p className="truncate text-[11px] text-muted-foreground leading-tight mt-0.5">{step.sub}</p>
                         </div>
 
                         <ChevronRight
                           className={cn(
-                            'w-3.5 h-3.5 text-muted-foreground shrink-0 transition-transform',
+                            'w-4 h-4 text-muted-foreground shrink-0 transition-transform',
                             isActive && 'text-amber-600 translate-x-0.5'
                           )}
                         />
@@ -556,7 +555,6 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                   })}
                 </div>
               </div>
-            </div>
 
             {/* 3. Tek Parça Seçili Sektör ve 2026 Mevzuat Alt Kartı (Taşma Olmadan) */}
             <div className="p-2.5 rounded-2xl bg-slate-50/90 dark:bg-zinc-800/50 border border-slate-200/85 dark:border-zinc-700/60 shadow-2xs space-y-2 shrink-0">

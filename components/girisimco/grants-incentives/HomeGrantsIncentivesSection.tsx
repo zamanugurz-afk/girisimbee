@@ -294,10 +294,9 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
           {/* ========================================================================= */}
           {/* A. SOL SÜTUN: LOKASYON & 5 ADIMLI DİKEY STEPPER (col-span-3)             */}
           {/* ========================================================================= */}
-          <div className="lg:col-span-3 flex flex-col justify-between space-y-4 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-5 lg:pb-0 lg:pr-5">
-            <div className="space-y-4">
+          <div className="lg:col-span-3 flex flex-col gap-3 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-5 lg:pb-0 lg:pr-5 min-h-0">
               {/* 1. Kurulum Lokasyonu ve Şirket Türü Kartı */}
-              <div className="p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs space-y-2">
+              <div className="p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs space-y-2 shrink-0">
                 <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block">
                   Kurulum Lokasyonu (81 İl)
                 </label>
@@ -349,17 +348,17 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
               </div>
 
               {/* 2. Dikey 5 Adımlı Teşvik Stepper */}
-              <div className="p-3 rounded-2xl border border-slate-200/85 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/90 shadow-2xs space-y-1.5">
-                <div className="flex items-center justify-between pb-1 border-b border-slate-100 dark:border-zinc-800/80">
+              <div className="flex-1 min-h-0 flex flex-col p-3.5 rounded-2xl border border-slate-200/85 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/90 shadow-2xs">
+                <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100 dark:border-zinc-800/80 shrink-0">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                     Teşvik ve Hibe Adımları
                   </span>
-                  <span className="text-[10.5px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-2.5 py-0.5 rounded-full tabular-nums">
                     {currentStepId} / 5
                   </span>
                 </div>
 
-                <div className="space-y-1">
+                <div className="flex-1 flex flex-col justify-between gap-1.5 min-h-0">
                   {GRANT_STEPS.map((step) => {
                     const isActive = currentStepId === step.id;
                     const isCompleted = currentStepId > step.id;
@@ -370,7 +369,7 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
                         type="button"
                         onClick={() => setCurrentStepId(step.id)}
                         className={cn(
-                          'w-full text-left px-2 py-1.5 rounded-xl text-xs transition-all flex items-start gap-2 cursor-pointer select-none border',
+                          'w-full flex-1 text-left px-2.5 py-2 rounded-xl text-xs transition-all flex items-center gap-3 cursor-pointer select-none border',
                           isActive
                             ? 'bg-emerald-500/15 text-emerald-950 dark:text-emerald-200 border-emerald-500/40 shadow-2xs'
                             : isCompleted
@@ -380,20 +379,20 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
                       >
                         <span
                           className={cn(
-                            'w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 transition-colors',
+                            'w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 transition-colors',
                             isActive
                               ? 'bg-emerald-600 text-white shadow-xs'
                               : isCompleted
                                 ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400'
-                                : 'bg-slate-200 dark:bg-zinc-700 text-slate-600 dark:text-zinc-400',
+                                : 'bg-slate-100 dark:bg-zinc-700 text-slate-600 dark:text-zinc-400',
                           )}
                         >
                           {isCompleted ? '✓' : step.id}
                         </span>
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                           <span
                             className={cn(
-                              'font-bold block truncate',
+                              'text-[13px] font-bold block truncate leading-tight',
                               isActive
                                 ? 'text-emerald-950 dark:text-emerald-200'
                                 : 'text-slate-800 dark:text-zinc-200',
@@ -401,7 +400,7 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
                           >
                             {step.title}
                           </span>
-                          <span className="text-[10px] text-muted-foreground block truncate">
+                          <span className="text-[11px] text-muted-foreground block truncate mt-0.5">
                             {step.subtitle}
                           </span>
                         </div>
@@ -410,10 +409,9 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
                   })}
                 </div>
               </div>
-            </div>
 
             {/* Sol Alt Seçili Sektör & NACE Özet Rozeti */}
-            <div className="p-3 rounded-2xl bg-slate-100/90 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 space-y-1">
+            <div className="p-3 rounded-2xl bg-slate-100/90 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 space-y-1 shrink-0">
               <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-zinc-100">
                 <span>{currentProfile.emoji}</span>
                 <span className="truncate">{currentProfile.sectorName}</span>

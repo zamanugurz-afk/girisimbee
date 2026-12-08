@@ -345,10 +345,9 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
           {/* ========================================================================= */}
           {/* A. SOL SÜTUN: LOKASYON SEÇİMİ & 6 ADIMLI STEPPER (lg:col-span-3)          */}
           {/* ========================================================================= */}
-          <div className="lg:col-span-3 flex flex-col justify-between space-y-4 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-5 lg:pb-0 lg:pr-5">
-            <div>
+          <div className="lg:col-span-3 flex flex-col gap-3 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-5 lg:pb-0 lg:pr-5 min-h-0">
               {/* 1. Lokasyon ve Şirket Türü Kartı */}
-              <div className="mb-3 p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs space-y-2">
+              <div className="p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs space-y-2 shrink-0">
                 <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block">
                   Kurulum Lokasyonu (81 İl)
                 </label>
@@ -391,17 +390,17 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
               </div>
 
               {/* 2. 6 Adımlı Dikey Stepper Menüsü */}
-              <div className="p-3 rounded-2xl border border-slate-200/85 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/90 shadow-2xs space-y-1.5">
-                <div className="flex items-center justify-between pb-1 border-b border-slate-100 dark:border-zinc-800/80">
+              <div className="flex-1 min-h-0 flex flex-col p-3.5 rounded-2xl border border-slate-200/85 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/90 shadow-2xs">
+                <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100 dark:border-zinc-800/80 shrink-0">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                     Resmi Başvuru Adımları
                   </span>
-                  <span className="text-[10.5px] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-500/10 px-2.5 py-0.5 rounded-full tabular-nums">
                     {activeStep} / 6
                   </span>
                 </div>
 
-                <div className="space-y-1">
+                <div className="flex-1 flex flex-col justify-between gap-1.5 min-h-0">
                   {LEGAL_STEPS.map((step) => {
                     const isActive = activeStep === step.id;
                     const isCompleted = activeStep > step.id;
@@ -412,21 +411,21 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
                         type="button"
                         onClick={() => setActiveStep(step.id)}
                         className={cn(
-                          'w-full text-left px-2 py-1.5 rounded-xl transition-all duration-200 flex items-center justify-between gap-2 cursor-pointer',
+                          'w-full flex-1 text-left px-2.5 py-2 rounded-xl transition-all duration-200 flex items-center justify-between gap-2.5 cursor-pointer',
                           isActive
                             ? 'bg-indigo-500/10 dark:bg-indigo-500/15 border border-indigo-500/40 shadow-2xs'
                             : 'hover:bg-slate-50 dark:hover:bg-zinc-800/50 border border-transparent',
                         )}
                       >
-                        <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="flex items-center gap-3 min-w-0">
                           <span
                             className={cn(
-                              'w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 transition-colors',
+                              'w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 transition-colors',
                               isActive
                                 ? 'bg-indigo-600 text-white shadow-xs'
                                 : isCompleted
                                   ? 'bg-emerald-500/20 text-emerald-600 font-black'
-                                  : 'bg-slate-200 dark:bg-zinc-800 text-muted-foreground',
+                                  : 'bg-slate-100 dark:bg-zinc-800 text-muted-foreground',
                             )}
                           >
                             {isCompleted ? '✓' : step.id}
@@ -434,7 +433,7 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
                           <div className="min-w-0">
                             <h4
                               className={cn(
-                                'text-xs font-bold truncate leading-tight',
+                                'text-[13px] font-bold truncate leading-tight',
                                 isActive
                                   ? 'text-indigo-600 dark:text-indigo-400'
                                   : 'text-slate-800 dark:text-zinc-200',
@@ -442,7 +441,7 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
                             >
                               {step.title}
                             </h4>
-                            <p className="text-[10.5px] text-muted-foreground truncate">
+                            <p className="text-[11px] text-muted-foreground truncate mt-0.5">
                               {step.subtitle}
                             </p>
                           </div>
@@ -450,7 +449,7 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
 
                         <ChevronRight
                           className={cn(
-                            'w-3.5 h-3.5 shrink-0 transition-transform',
+                            'w-4 h-4 shrink-0 transition-transform',
                             isActive ? 'text-indigo-600 translate-x-0.5' : 'text-slate-300 dark:text-zinc-700',
                           )}
                         />
@@ -459,10 +458,9 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
                   })}
                 </div>
               </div>
-            </div>
 
             {/* Sol Alt Özet Sektör Rozeti */}
-            <div className="p-3 rounded-2xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200/80 dark:border-zinc-700/80 space-y-1">
+            <div className="p-3 rounded-2xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200/80 dark:border-zinc-700/80 space-y-1 shrink-0">
               <div className="flex items-center gap-2">
                 <span className="text-xl shrink-0">{currentRoadmap.emoji}</span>
                 <div className="min-w-0">
