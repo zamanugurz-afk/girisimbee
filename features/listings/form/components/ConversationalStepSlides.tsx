@@ -203,7 +203,11 @@ export function ConversationalStepSlides({
               </div>
 
               {/* Girişimbee Ayrım Çizgisi */}
-              <div className="h-px mx-3.5 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0" aria-hidden="true" />
+              <div
+                className="h-px mx-3.5 shrink-0"
+                style={{ backgroundColor: `${accentHex}33` }}
+                aria-hidden="true"
+              />
             </>
           ) : null}
 
@@ -254,9 +258,10 @@ export function ConversationalStepSlides({
           </div>
         </div>
 
-        {/* GİRİŞİMBEE AYRIM ÇİZGİSİ (Sol Soru Listesi ile Sağ Odak Sahnesi Arasında) */}
+        {/* GİRİŞİMBEE AYRIM ÇİZGİSİ (Sol Soru Listesi ile Sağ Odak Sahnesi Arasında — Kart Rengine Uyumlu) */}
         <div
-          className="h-px w-full lg:h-auto lg:w-px lg:my-2 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0"
+          className="h-px w-full lg:h-auto lg:w-px lg:my-2 shrink-0"
+          style={{ backgroundColor: `${accentHex}40` }}
           aria-hidden="true"
         />
 
@@ -315,10 +320,11 @@ export function ConversationalStepSlides({
                   </div>
                 )}
 
-                {/* GİRİŞİMBEE AYRIM ÇİZGİSİ (Görsel ile Metin Arasında) */}
+                {/* GİRİŞİMBEE AYRIM ÇİZGİSİ (Görsel ile Metin Arasında — Kart Rengine Uyumlu) */}
                 {currentSlide.imageUrl && (
                   <div
-                    className="h-px mx-4 sm:mx-0 sm:h-auto sm:w-px sm:my-5 bg-slate-200/90 dark:bg-zinc-700/80 shrink-0"
+                    className="h-px mx-4 sm:mx-0 sm:h-auto sm:w-px sm:my-5 shrink-0"
+                    style={{ backgroundColor: `${accentHex}33` }}
                     aria-hidden="true"
                   />
                 )}

@@ -4509,7 +4509,12 @@ export function CategoryListingForm({
         </div>
 
             {/* Middle Card Footer */}
-            <div className={cn('shrink-0 pt-5 mt-auto border-t flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end', theme.footerBorder)}>
+            <div
+              className={cn(
+                'shrink-0 mt-auto flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end',
+                isSeekingIdentityStep ? 'pt-2' : cn('pt-5 border-t', theme.footerBorder),
+              )}
+            >
               <div className="flex items-center gap-2.5">
                 {!isFirstStep && (
                   <Button
