@@ -858,13 +858,13 @@ export function CareerProfilePreview({
   const theme = useMemo(() => {
     if (isHire) {
       return {
-        cardBorder: 'border-emerald-300/80 dark:border-emerald-800/80',
-        cardGlow: 'shadow-[0_4px_24px_-4px_rgba(16,185,129,0.12)]',
-        headerText: 'text-emerald-600 dark:text-emerald-400',
-        iconBg: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400',
-        badgeBg: 'border-emerald-100 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-400',
-        numNode: 'bg-emerald-600 text-xs font-bold text-white shadow-sm',
-        ctaBtn: 'bg-emerald-600 hover:bg-emerald-700 text-white',
+        cardBorder: 'border-teal-300/80 dark:border-teal-800/80',
+        cardGlow: 'shadow-[0_4px_24px_-4px_rgba(13,148,136,0.12)]',
+        headerText: 'text-teal-600 dark:text-teal-400',
+        iconBg: 'bg-teal-100 text-teal-600 dark:bg-teal-950 dark:text-teal-400',
+        badgeBg: 'border-teal-100 bg-teal-50 text-teal-700 dark:border-teal-900 dark:bg-teal-950 dark:text-teal-400',
+        numNode: 'bg-teal-600 text-xs font-bold text-white shadow-sm',
+        ctaBtn: 'bg-teal-600 hover:bg-teal-700 text-white',
       };
     }
     return {
@@ -986,7 +986,7 @@ export function CareerProfilePreview({
         <aside className={cn(
           "space-y-2.5 pb-4 border-b lg:pb-0 lg:border-b-0 lg:border-r lg:pr-5",
           isHire
-            ? "border-emerald-200/90 dark:border-emerald-800/50"
+            ? "border-teal-200/90 dark:border-teal-800/50"
             : "border-sky-200/90 dark:border-sky-800/50",
         )}>
           <div className={cn("rounded-2xl border bg-white dark:bg-card p-3.5", theme.cardBorder, theme.cardGlow)}>
@@ -994,7 +994,7 @@ export function CareerProfilePreview({
               <span className={cn(
                 "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wide uppercase border",
                 isHire
-                  ? "bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800"
+                  ? "bg-teal-50 text-teal-700 border-teal-200/80 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800"
                   : "bg-blue-50 text-blue-700 border-blue-200/80 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800"
               )}>
                 <ShieldCheck className="h-3 w-3 stroke-[2.5]" />
@@ -1192,7 +1192,7 @@ export function CareerProfilePreview({
                 <Button
                   type="button"
                   onClick={handleViewApplication}
-                  className="w-full h-11 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-[13px] font-bold px-4 shadow-sm flex items-center justify-center gap-2"
+                  className="w-full h-11 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-[13px] font-bold px-4 shadow-sm flex items-center justify-center gap-2"
                 >
                   <MessageSquare className="h-4 w-4" />
                   <span>BAŞVURUYU GÖR</span>
@@ -1202,8 +1202,8 @@ export function CareerProfilePreview({
                   type="button"
                   onClick={handleOpenJobApplicationModal}
                   className={cn(
-                    'w-full h-11 rounded-xl px-4 text-xs sm:text-[13px] font-bold tracking-wide flex items-center justify-center gap-2 shadow-sm transition-all duration-500 bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-500/20',
-                    isPulsing && 'animate-pulse-gentle ring-2 ring-offset-1 ring-emerald-500/50 shadow-md',
+                    'w-full h-11 rounded-xl px-4 text-xs sm:text-[13px] font-bold tracking-wide flex items-center justify-center gap-2 shadow-sm transition-all duration-500 bg-teal-600 hover:bg-teal-700 text-white shadow-teal-500/20',
+                    isPulsing && 'animate-pulse-gentle ring-2 ring-offset-1 ring-teal-500/50 shadow-md',
                   )}
                 >
                   <Send className="h-4 w-4 shrink-0" />

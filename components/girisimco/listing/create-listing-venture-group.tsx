@@ -16,7 +16,7 @@ type VentureCategoryKey = 'partnership' | 'business_transfer';
 
 const MAIN_CATEGORY_VISUALS = {
   partnership: {
-    color: '#6366F1',
+    color: '#F59E0B',
     Icon: Handshake,
   },
   franchise: {
@@ -24,7 +24,7 @@ const MAIN_CATEGORY_VISUALS = {
     Icon: Store,
   },
   business_transfer: {
-    color: GC_CATEGORY_COLORS['isletme-devri'] ?? '#D97706',
+    color: '#7C3AED',
     Icon: Building2,
   },
 } as const;
@@ -32,19 +32,19 @@ const MAIN_CATEGORY_VISUALS = {
 /** Preserved in repository for future modular re-activation */
 export const SUB_OPTION_VISUALS: Record<string, { color: string; Icon: any }> = {
   'ortak-ariyorum': {
-    color: GC_CATEGORY_COLORS['ortak-bul'],
+    color: '#F59E0B',
     Icon: Handshake,
   },
   'ortak-olmak': {
-    color: GC_CATEGORY_COLORS['ortak-bul'],
+    color: '#D97706',
     Icon: Users,
   },
   'isletme-devret': {
-    color: GC_CATEGORY_COLORS['isletme-devri'] ?? '#D97706',
+    color: '#7C3AED',
     Icon: Building2,
   },
   'isletme-devral': {
-    color: GC_CATEGORY_COLORS['isletme-devri'] ?? '#D97706',
+    color: '#9333EA',
     Icon: ArrowRightLeft,
   },
 };

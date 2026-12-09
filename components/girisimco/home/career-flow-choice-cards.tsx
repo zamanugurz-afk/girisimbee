@@ -20,7 +20,7 @@ const FLOW_VISUAL = {
     Icon: UserRoundSearch,
   },
   hire: {
-    color: '#10B981',
+    color: '#0D9488',
     Icon: Briefcase,
   },
 } as const;

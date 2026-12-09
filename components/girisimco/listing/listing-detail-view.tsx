@@ -36,9 +36,9 @@ function resolveCategoryFramePalette(listing: ListingDetail): CategoryFramePalet
 
   if (listing.careerCard?.variant === 'hire' || catId === 'hire' || catId === 'ise-al') {
     return {
-      outerBorder: 'border-emerald-300/70 dark:border-emerald-700/60',
-      outerShadow: 'shadow-[0_12px_36px_-12px_rgba(16,185,129,0.14)]',
-      dividerBorder: 'border-emerald-200/90 dark:border-emerald-800/50',
+      outerBorder: 'border-teal-300/70 dark:border-teal-700/60',
+      outerShadow: 'shadow-[0_12px_36px_-12px_rgba(13,148,136,0.14)]',
+      dividerBorder: 'border-teal-200/90 dark:border-teal-800/50',
     };
   }
 
@@ -55,7 +55,15 @@ function resolveCategoryFramePalette(listing: ListingDetail): CategoryFramePalet
     };
   }
 
-  if (listing.partnershipCard || catId === 'find-partner' || catId === 'business-transfer') {
+  if (catId === 'business-transfer' || catId === 'isletme-devri') {
+    return {
+      outerBorder: 'border-violet-300/70 dark:border-violet-700/60',
+      outerShadow: 'shadow-[0_12px_36px_-12px_rgba(124,58,237,0.14)]',
+      dividerBorder: 'border-violet-200/90 dark:border-violet-800/50',
+    };
+  }
+
+  if (listing.partnershipCard || catId === 'find-partner') {
     return {
       outerBorder: 'border-amber-300/70 dark:border-amber-700/60',
       outerShadow: 'shadow-[0_12px_36px_-12px_rgba(245,158,11,0.14)]',

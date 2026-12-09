@@ -26,13 +26,13 @@ export const gcColors = {
 
 /** Marketplace category accent palette */
 export const gcCategoryColors = {
-  'yatirim-bul': '#60A5FA',
+  'yatirim-bul': '#059669',
   'yatirim-yap': '#6C63FF',
-  'is-bul': '#5B5CF6',
-  'ise-al': '#22C55E',
+  'is-bul': '#0EA5E9',
+  'ise-al': '#0D9488',
   'ortak-bul': '#F59E0B',
   franchise: '#EC4899',
-  'isletme-devri': '#D97706',
+  'isletme-devri': '#7C3AED',
   hizmetler: '#6366F1',
   'hizmet-ver': '#6366F1',
   ilan: '#0EA5E9',

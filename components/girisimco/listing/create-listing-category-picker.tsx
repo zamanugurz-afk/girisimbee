@@ -180,15 +180,15 @@ export function CreateListingCategoryPicker({
               Icon: Rocket,
             },
             career: {
-              color: GC_CATEGORY_COLORS['ise-al'],
+              color: '#0284C7',
               Icon: Briefcase,
             },
             venture: {
-              color: GC_CATEGORY_COLORS['ortak-bul'],
+              color: '#F59E0B',
               Icon: Handshake,
             },
             franchise: {
-              color: GC_CATEGORY_COLORS.franchise,
+              color: '#EC4899',
               Icon: Store,
             },
             services: {
