@@ -4414,6 +4414,11 @@ export function CategoryListingForm({
                         isComplete: true,
                         render: () => (
                           <div className="space-y-4">
+                            {resolveFieldError(fieldErrors, 'professionalSkills') ? (
+                              <div className="rounded-xl border border-destructive/30 bg-destructive/5 px-3.5 py-2.5 text-xs font-medium text-destructive">
+                                Önceki slaytta en az bir <strong>Mesleki Yetkinlik</strong> seçmeniz gerekiyor. Sol menüden &quot;Mesleki ve Teknik Yetkinlikler&quot; adımına dönüp seçim yapabilirsiniz.
+                              </div>
+                            ) : null}
                             <CareerSkillsEditor
                               section="tools"
                               value={{

@@ -117,10 +117,43 @@ export function CareerSkillsEditor({
     () => uniqKeepOrder([...catalog.technicalSkills, MANUAL_OPTION]),
     [catalog.technicalSkills],
   );
-  const toolOptions = useMemo(
-    () => uniqKeepOrder([...catalog.tools, MANUAL_OPTION]),
-    [catalog.tools],
-  );
+  const toolOptions = useMemo(() => {
+    const raw = uniqKeepOrder([...catalog.tools, MANUAL_OPTION]);
+    const isTechSector = /bilişim|yazılım|teknoloji|software|it\b|veri|yapay zeka/i.test(
+      `${sector ?? ''} ${role ?? ''} ${roleOther ?? ''}`,
+    );
+    if (isTechSector) return raw;
+
+    // For non-tech sectors (banking, finance, sales, ops, hospitality), prioritize universal business tools
+    // and push developer-only IDEs/DevOps tools to the bottom
+    const universalFirst = [
+      'Excel',
+      'Outlook',
+      'Word',
+      'PowerPoint',
+      'Microsoft Office',
+      'Power BI',
+      'SAP',
+      'Logo',
+      'CRM',
+      'ERP',
+      'Canva',
+      'Google Workspace',
+    ];
+    const devOnlyRe =
+      /(android studio|apache airflow|docker|kubernetes|terraform|jenkins|ansible|pytorch|tensorflow|xcode|intellij|vscode|git\b|github|gitlab|graphql|redis|kafka)/i;
+
+    const top: string[] = [];
+    const mid: string[] = [];
+    const bottom: string[] = [];
+    for (const item of raw) {
+      if (item === MANUAL_OPTION) continue;
+      if (devOnlyRe.test(item)) bottom.push(item);
+      else if (universalFirst.some((u) => item.toLowerCase().includes(u.toLowerCase()))) top.push(item);
+      else mid.push(item);
+    }
+    return uniqKeepOrder([...top, ...mid, ...bottom, MANUAL_OPTION]);
+  }, [catalog.tools, sector, role, roleOther]);
 
   const selectedProfessional = parseSelectedList(value.professionalSkills);
   const selectedTechnical = parseSelectedList(value.technicalSkills);
@@ -146,7 +179,7 @@ export function CareerSkillsEditor({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
           <div className="space-y-1.5 min-w-0">
             <Label htmlFor="career-professional-skills" className="text-sm font-semibold text-foreground">
-              {isHire ? 'Aranan mesleki yetkinlikler' : 'Mesleki yetkinlikler'}
+              {isHire ? 'Aranan mesleki yetkinlikler' : 'Mesleki yetkinlikler'} <span className="text-destructive">*</span>
             </Label>
             <MultiComboboxField
               id="career-professional-skills"
