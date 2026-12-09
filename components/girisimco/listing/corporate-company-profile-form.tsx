@@ -252,7 +252,7 @@ export function CorporateCompanyProfileForm({
     city: '',
     district: '',
     authorizedName: defaultName ? formatLiveTitleCaseTr(defaultName) : '',
-    phone: defaultPhone ?? '',
+    phone: defaultPhone ? digitsOnly(defaultPhone).slice(0, 11) : '',
     consent: false,
   });
   const [errors, setErrors] = useState<Errors>({});
@@ -262,7 +262,7 @@ export function CorporateCompanyProfileForm({
     setValues((prev) => ({
       ...prev,
       authorizedName: prev.authorizedName || (defaultName ? formatLiveTitleCaseTr(defaultName) : ''),
-      phone: prev.phone || (defaultPhone ?? ''),
+      phone: prev.phone || (defaultPhone ? digitsOnly(defaultPhone).slice(0, 11) : ''),
     }));
   }, [defaultName, defaultPhone]);
 
@@ -483,10 +483,11 @@ export function CorporateCompanyProfileForm({
                 <Phone className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input
                   className={cn(inputBase, 'pl-9', errors.phone && 'border-rose-400')}
-                  inputMode="tel"
+                  inputMode="numeric"
+                  maxLength={11}
                   value={values.phone}
-                  onChange={(e) => set('phone', e.target.value)}
-                  placeholder="0212 000 00 00"
+                  onChange={(e) => set('phone', digitsOnly(e.target.value).slice(0, 11))}
+                  placeholder="02120000000"
                 />
               </div>
             </Field>

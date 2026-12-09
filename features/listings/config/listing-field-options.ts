@@ -121,8 +121,11 @@ export const SALARY_RANGES = [
   '200.000 TL ve üzeri',
 ] as const;
 
-/** Same bands as job-seeker salaryExpectation so the two cards can match later. */
-export const HIRING_SALARY_RANGES = SALARY_RANGES;
+/** Same bands as job-seeker salaryExpectation plus explicit Belirtilmedi option. */
+export const HIRING_SALARY_RANGES = [
+  'Belirtilmedi',
+  ...SALARY_RANGES,
+] as const;
 
 /** Investment usage areas — multi-select for seeking investment. */
 export const USE_OF_FUNDS_OPTIONS = [

@@ -41,8 +41,8 @@ export interface PublishConsentFieldsProps {
   onEmailChange?: (email: string) => void;
   phoneError?: string;
   emailError?: string;
-  /** Career (İş Arıyorum): explain contact-request gating without widening consent scope. */
-  variant?: 'default' | 'career';
+  /** Career (İş Arıyorum) / Employer (İşe Alıyorum): tailor consent copy to the user's legal role. */
+  variant?: 'default' | 'career' | 'employer';
   /** Category dynamic theme color (amber, emerald, sky, blue, purple, teal, rose). */
   themeColor?: string;
   /** Render only contact inputs, only legal consents, or both (default: 'all'). */
@@ -115,7 +115,8 @@ const CONSENT_DOC_CONFIG: Record<
   {
     docRoute: string;
     docLabel: string;
-    plainDescription: (variant: 'default' | 'career') => string;
+    labelOverride?: (variant: 'default' | 'career' | 'employer') => string | null;
+    plainDescription: (variant: 'default' | 'career' | 'employer') => string;
   }
 > = {
   clarificationText: {
@@ -126,22 +127,34 @@ const CONSENT_DOC_CONFIG: Record<
   phoneDisplay: {
     docRoute: LEGAL_ROUTES.explicitConsent,
     docLabel: '(Açık Rıza Metni)',
+    labelOverride: (variant) =>
+      variant === 'employer' ? 'Kurumsal iletişim ve telefon açık rızası' : null,
     plainDescription: (variant) =>
       variant === 'career'
         ? 'Doğrulanmış telefon numaramın iletişim talebi sürecinde kullanılmasına açık rıza veriyorum. Telefon numaram herkese açık gösterilmez, yalnızca onaylanan taleplerde paylaşılır.'
-        : 'Doğrulanmış telefon numaramın bu ilanda iletişim amacıyla kullanılmasına ve iletişime geçilmesine açık rıza veriyorum.',
+        : variant === 'employer'
+          ? 'Doğrulanmış kurumsal telefon numaramın bu iş ilanı kapsamındaki aday başvuruları ve iletişim süreçlerinde kullanılmasına açık rıza veriyorum.'
+          : 'Doğrulanmış telefon numaramın bu ilanda iletişim amacıyla kullanılmasına ve iletişime geçilmesine açık rıza veriyorum.',
   },
   thirdPartyHrSharing: {
     docRoute: LEGAL_ROUTES.explicitConsent,
     docLabel: '(Açık Rıza Metni)',
-    plainDescription: () =>
-      'Profilimin ve iletişim bilgilerimin iş fırsatlarının değerlendirilmesi kapsamında yetkili kurumsal işverenler ile paylaşılmasına açık rıza veriyorum.',
+    labelOverride: (variant) =>
+      variant === 'employer' ? 'Aday verileri gizliliği ve KVKK taahhüdü' : null,
+    plainDescription: (variant) =>
+      variant === 'employer'
+        ? 'Başvuran adayların özgeçmiş ve iletişim bilgilerini yalnızca bu işe alım süreci kapsamında, KVKK hükümlerine uygun biçimde değerlendireceğimi ve üçüncü kişilerle paylaşmayacağımı taahhüt ediyorum.'
+        : 'Profilimin ve iletişim bilgilerimin iş fırsatlarının değerlendirilmesi kapsamında yetkili kurumsal işverenler ile paylaşılmasına açık rıza veriyorum.',
   },
   explicitConsent: {
     docRoute: LEGAL_ROUTES.terms,
     docLabel: '(Kullanıcı Sözleşmesi)',
-    plainDescription: () =>
-      'İlanımın yayınlanmasını onaylıyor, verilerimin belirtilen amaçlarla işlenmesine açık rıza veriyor ve kullanıcı sözleşmesini kabul ediyorum.',
+    labelOverride: (variant) =>
+      variant === 'employer' ? 'İş ilanı yayınlama ve kullanıcı sözleşmesi onayı' : null,
+    plainDescription: (variant) =>
+      variant === 'employer'
+        ? 'İlanın şirketim adına gerçeğe ve eşit işe alım mevzuatına uygun olduğunu beyan ediyor, yayınlanmasını ve kullanıcı sözleşmesini onaylıyorum.'
+        : 'İlanımın yayınlanmasını onaylıyor, verilerimin belirtilen amaçlarla işlenmesine açık rıza veriyor ve kullanıcı sözleşmesini kabul ediyorum.',
   },
 };
 
@@ -363,7 +376,7 @@ export function PublishConsentFields({
               <div className="flex flex-col justify-between min-w-0 flex-1 h-full gap-2">
                 <div className="space-y-1">
                   <p className="font-display text-[13px] font-semibold tracking-[-0.01em] leading-snug text-[#0F172A] dark:text-zinc-100">
-                    {item.label}
+                    {docConfig.labelOverride?.(variant) ?? item.label}
                   </p>
                   <p className="text-[12px] leading-[1.5] text-slate-600 dark:text-zinc-400">
                     {docConfig.plainDescription(variant)}

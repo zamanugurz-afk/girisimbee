@@ -1144,7 +1144,13 @@ export function CareerProfilePreview({
               <div className={cn("rounded-2xl border bg-white p-3.5 sm:p-4 dark:bg-card space-y-2.5", theme.cardBorder, theme.cardGlow)}>
                 <div className={cn("flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider", theme.headerText)}>
                   <Phone className="h-4 w-4" />
-                  <span>{isOwnApplication ? 'İLETİŞİM BİLGİLERİNİZ' : 'ADAY İLETİŞİM BİLGİLERİ'}</span>
+                  <span>
+                    {isOwnApplication
+                      ? 'İLETİŞİM BİLGİLERİNİZ'
+                      : isHire
+                        ? 'İŞVEREN İLETİŞİM BİLGİLERİ'
+                        : 'ADAY İLETİŞİM BİLGİLERİ'}
+                  </span>
                 </div>
                 <div className="space-y-2">
                   {(contactPhone || data.contactPhone) ? (
@@ -1369,22 +1375,22 @@ export function CareerProfilePreview({
                     return (
                       <div
                         key={idx}
-                        className="rounded-2xl border border-emerald-100/90 dark:border-border bg-white dark:bg-card/50 overflow-hidden shadow-2xs flex items-stretch hover:border-emerald-200 transition-colors"
+                        className="rounded-2xl border border-teal-100/90 dark:border-border bg-white dark:bg-card/50 overflow-hidden shadow-2xs flex items-stretch hover:border-teal-200 transition-colors"
                       >
                         {/* Sol Renkli Numara Bloğu */}
-                        <div className="w-14 sm:w-16 bg-[#059669] text-white flex flex-col items-center justify-between py-4 px-2 shrink-0">
-                          <span className="text-xl sm:text-2xl font-extrabold tracking-tight">{numStr}</span>
-                          <Target className="h-5 w-5 stroke-[2]" />
+                        <div className="w-12 sm:w-14 bg-[#0D9488] text-white flex flex-col items-center justify-between py-3 px-2 shrink-0">
+                          <span className="text-lg sm:text-xl font-extrabold tracking-tight">{numStr}</span>
+                          <Target className="h-4 w-4 stroke-[2]" />
                         </div>
                         {/* Sağ İçerik */}
-                        <div className="p-4 sm:p-4.5 flex-1 min-w-0 flex flex-col justify-center space-y-2">
+                        <div className="p-3 flex-1 min-w-0 flex flex-col justify-center space-y-1.5">
                           <div className="flex items-start justify-between gap-2">
-                            <div>
-                              <h4 className="text-sm sm:text-[15px] font-bold text-slate-900 dark:text-foreground leading-snug">
+                            <div className="min-w-0">
+                              <h4 className="text-sm font-bold text-slate-900 dark:text-foreground leading-snug">
                                 {section.title}
                               </h4>
                               {section.subtitle ? (
-                                <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">
+                                <p className="text-xs font-semibold text-teal-600 dark:text-teal-400 mt-0.5">
                                   {section.subtitle}
                                 </p>
                               ) : null}
@@ -1395,10 +1401,10 @@ export function CareerProfilePreview({
                           </div>
 
                           {section.duties && section.duties.length > 0 ? (
-                            <div className="space-y-1.5 pt-1.5 border-t border-slate-100 dark:border-border/60">
+                            <div className="space-y-1 pt-1 border-t border-slate-100 dark:border-border/60">
                               {section.duties.map((duty, dIdx) => (
                                 <div key={dIdx} className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
-                                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
+                                  <span className="h-1.5 w-1.5 rounded-full bg-teal-500 shrink-0" />
                                   <span className="leading-snug">{duty}</span>
                                 </div>
                               ))}

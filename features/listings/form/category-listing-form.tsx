@@ -462,37 +462,38 @@ export function CategoryListingForm({
   const [core, setCore] = useState<CoreListingFieldsInput>(defaults.core);
   const [customFields, setCustomFields] = useState<Record<string, unknown>>(defaults.customFields);
 
-  // Auto-fill active company info if fields are empty
+  // Auto-fill active company info if fields are empty (works immediately even before switchToCompany settles)
   useEffect(() => {
-    if (activeCompany) {
-      const compMeta = (activeCompany.metadata ?? {}) as Record<string, unknown>;
+    const effectiveCompany = activeCompany ?? userCompanies[0] ?? null;
+    if (effectiveCompany) {
+      const compMeta = (effectiveCompany.metadata ?? {}) as Record<string, unknown>;
       const compDistrict = typeof compMeta.district === 'string' ? compMeta.district.trim() : '';
-      const compPhone = typeof compMeta.phone === 'string' ? compMeta.phone.trim() : '';
+      const compPhone = typeof compMeta.phone === 'string' ? compMeta.phone.replace(/\D/g, '').trim() : '';
       const primarySectorField = fieldByKey.get('primarySector');
       const allowedSectors = Array.isArray(primarySectorField?.options) ? primarySectorField.options : null;
       const validIndustry =
-        activeCompany.industry && (!allowedSectors || allowedSectors.includes(activeCompany.industry))
-          ? activeCompany.industry
+        effectiveCompany.industry && (!allowedSectors || allowedSectors.includes(effectiveCompany.industry))
+          ? effectiveCompany.industry
           : null;
 
       if (fieldByKey.has('companyName')) {
         setCustomFields((prev) => {
+          const patch: Record<string, unknown> = {};
           if (!prev.companyName) {
-            return {
-              ...prev,
-              companyName: activeCompany.name,
-              companyId: activeCompany.id,
-              companySlug: activeCompany.slug,
-              ...(validIndustry && !prev.primarySector ? { primarySector: validIndustry } : {}),
-              ...(activeCompany.city && fieldByKey.has('preferredCity') && !prev.preferredCity
-                ? { preferredCity: activeCompany.city }
-                : {}),
-              ...(compDistrict && fieldByKey.has('preferredDistrict') && !prev.preferredDistrict
-                ? { preferredDistrict: compDistrict }
-                : {}),
-            };
+            patch.companyName = effectiveCompany.name;
+            patch.companyId = effectiveCompany.id;
+            patch.companySlug = effectiveCompany.slug;
           }
-          return prev;
+          if (validIndustry && !prev.primarySector) {
+            patch.primarySector = validIndustry;
+          }
+          if (effectiveCompany.city && fieldByKey.has('preferredCity') && !prev.preferredCity) {
+            patch.preferredCity = effectiveCompany.city;
+          }
+          if (compDistrict && fieldByKey.has('preferredDistrict') && !prev.preferredDistrict) {
+            patch.preferredDistrict = compDistrict;
+          }
+          return Object.keys(patch).length > 0 ? { ...prev, ...patch } : prev;
         });
       }
       if (compPhone) {
@@ -503,16 +504,16 @@ export function CategoryListingForm({
           if (!prev.businessName) {
             return {
               ...prev,
-              businessName: activeCompany.name,
-              companyId: activeCompany.id,
-              companySlug: activeCompany.slug,
+              businessName: effectiveCompany.name,
+              companyId: effectiveCompany.id,
+              companySlug: effectiveCompany.slug,
             };
           }
           return prev;
         });
       }
     }
-  }, [activeCompany, fieldByKey]);
+  }, [activeCompany, userCompanies, fieldByKey]);
 
   const mutateCustomFields = useCallback(
     (
@@ -3501,7 +3502,7 @@ export function CategoryListingForm({
                         value={publishConsents}
                         onChange={setPublishConsents}
                         disabled={disabled || isBusy}
-                        variant={categoryId === CATEGORY_IDS.isBul ? 'career' : 'default'}
+                        variant={categoryId === CATEGORY_IDS.isBul ? 'career' : categoryId === CATEGORY_IDS.iseAl ? 'employer' : 'default'}
                         themeColor={categoryThemeColor}
                         error={resolveFieldError(fieldErrors, 'publishConsents')}
                         contactPhone={contactPhone}
@@ -3621,7 +3622,7 @@ export function CategoryListingForm({
                       value={publishConsents}
                       onChange={setPublishConsents}
                       disabled={disabled || isBusy}
-                      variant={categoryId === CATEGORY_IDS.isBul ? 'career' : 'default'}
+                      variant={categoryId === CATEGORY_IDS.isBul ? 'career' : categoryId === CATEGORY_IDS.iseAl ? 'employer' : 'default'}
                       themeColor={categoryThemeColor}
                       contactPhone={contactPhone}
                       onPhoneChange={(phone) => {
@@ -3677,7 +3678,7 @@ export function CategoryListingForm({
                         value={publishConsents}
                         onChange={setPublishConsents}
                         disabled={disabled || isBusy}
-                        variant={categoryId === CATEGORY_IDS.isBul ? 'career' : 'default'}
+                        variant={categoryId === CATEGORY_IDS.isBul ? 'career' : categoryId === CATEGORY_IDS.iseAl ? 'employer' : 'default'}
                         themeColor={categoryThemeColor}
                         error={resolveFieldError(fieldErrors, 'publishConsents')}
                         contactPhone={contactPhone}
@@ -5620,7 +5621,7 @@ export function CategoryListingForm({
                     value={publishConsents}
                     onChange={setPublishConsents}
                     disabled={disabled || isBusy}
-                    variant={categoryId === CATEGORY_IDS.isBul ? 'career' : 'default'}
+                    variant={categoryId === CATEGORY_IDS.isBul ? 'career' : categoryId === CATEGORY_IDS.iseAl ? 'employer' : 'default'}
                     themeColor={categoryThemeColor}
                     error={resolveFieldError(fieldErrors, 'publishConsents')}
                     contactPhone={contactPhone}
