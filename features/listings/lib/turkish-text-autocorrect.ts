@@ -312,7 +312,226 @@ export function normalizeTurkishTypography(input: string): string {
     .trim();
 }
 
-/** Apply common typo map with word boundaries (case-aware). */
+/**
+ * Core Turkish business & listing vocabulary for safe fuzzy spell-correction
+ * (e.g. "Oyin" → "Oyun", "Pletförmü" → "Platformu", "Oritik" → "Ortak", "Ariyoriz" → "Arıyoruz").
+ */
+const TURKISH_BUSINESS_DICTIONARY: readonly string[] = [
+  'oyun', 'oyunu', 'oyunları', 'platform', 'platformu', 'platformumuz',
+  'ortak', 'ortağı', 'ortaklık', 'ortaklığı', 'ortakları', 'ortağımız',
+  'arıyorum', 'arıyoruz', 'arıyor', 'arayan', 'aranıyor',
+  'yatırım', 'yatırımı', 'yatırımımız', 'yatırımcı', 'yatırımcılar', 'yatırımcısı',
+  'girişim', 'girişimi', 'girişimimiz', 'girişimimize', 'girişimci', 'girişimcilik',
+  'proje', 'projesi', 'projemiz', 'projemize', 'projeler',
+  'ürün', 'ürünü', 'ürünümüz', 'ürünler', 'ürünlerimiz',
+  'hizmet', 'hizmeti', 'hizmetimiz', 'hizmetler', 'hizmetlerimiz',
+  'şirket', 'şirketi', 'şirketimiz', 'şirketler',
+  'işletme', 'işletmesi', 'işletmemiz', 'işletmeler',
+  'firma', 'firması', 'firmamız', 'firmalar',
+  'kafe', 'kafesi', 'kafemiz', 'restoran', 'restoranı', 'restoranımız',
+  'mağaza', 'mağazası', 'mağazamız', 'dükkan', 'dükkanı', 'dükkanımız',
+  'fabrika', 'fabrikası', 'fabrikamız', 'tesis', 'tesisi', 'tesisimiz',
+  'atölye', 'atölyesi', 'çiftlik', 'çiftliği', 'çiftliğimiz',
+  'koyun', 'mantar', 'istiridye', 'tarım', 'hayvancılık', 'gıda', 'içecek',
+  'sağlık', 'eğitim', 'yazılım', 'bilişim', 'teknoloji', 'teknolojisi', 'teknolojileri',
+  'uygulama', 'uygulaması', 'uygulamamız', 'sistem', 'sistemi', 'sistemimiz',
+  'çözüm', 'çözümü', 'çözümleri', 'çözümümüz', 'müşteri', 'müşteriler', 'müşterimiz',
+  'satış', 'satışı', 'pazarlama', 'lojistik', 'üretim', 'üretimi', 'ihracat', 'ithalat',
+  'bayilik', 'bayiliği', 'bayisi', 'şube', 'şubesi', 'şubemiz',
+  'devren', 'satılık', 'kiralık', 'bulunan', 'kurulu', 'hazır', 'aktif',
+  'büyüyen', 'kârlı', 'yüksek', 'düşük', 'uygun', 'özel', 'yeni', 'modern',
+  'dijital', 'mobil', 'yapay', 'zeka', 'uzaktan', 'otomasyon', 'yönetim', 'yönetimi',
+  'analiz', 'analizi', 'finans', 'ödeme', 'sigorta', 'emlak', 'gayrimenkul',
+  'turizm', 'otel', 'enerji', 'güneş', 'elektrik', 'inşaat', 'tekstil', 'mobilya',
+  'kozmetik', 'güzellik', 'klinik', 'eczane', 'spor', 'medya', 'reklam', 'tasarım',
+  'danışmanlık', 'hukuk', 'muhasebe', 'mühendislik', 'mimarlık',
+  'kurucu', 'ekip', 'ekibimiz', 'yönetici', 'geliştirici', 'tasarımcı', 'uzman',
+  'destek', 'danışman', 'sermaye', 'finansman', 'bütçe', 'gelir', 'ciro', 'hisse',
+  'değerleme', 'hedef', 'büyüme', 'pazar', 'sektör', 'sektörü', 'sektöründe',
+  'bölge', 'şehir', 'ilçe', 'merkez', 'merkezde', 'için', 'olarak',
+  'veriyoruz', 'veriyorum', 'ediyoruz', 'ediyorum', 'yapıyoruz', 'yapıyorum',
+  'istiyoruz', 'istiyorum', 'kuruyoruz', 'kuruyorum', 'geliştiriyoruz', 'büyütüyoruz',
+  'üretiyoruz', 'satıyoruz', 'sağlıyoruz', 'sunuyoruz', 'açıyoruz', 'açıyorum',
+  'devrediyorum', 'devrediyoruz', 'devralıyorum', 'devralıyoruz',
+  'alıyorum', 'alıyoruz', 'satıyorum', 'kiralıyorum', 'kiralıyoruz',
+  'çalışan', 'çalışıyoruz', 'deneyimli', 'tecrübeli', 'profesyonel', 'güvenilir',
+  'yenilikçi', 'ölçeklenebilir', 'sürdürülebilir', 'uluslararası', 'yerli',
+  'marka', 'markası', 'markamız', 'ekosistem', 'altyapı', 'bulut', 'güvenlik',
+  'siber', 'robotik', 'akıllı', 'otonom', 'elektrikli', 'istasyon', 'depo',
+  'kargo', 'teslimat', 'hızlı', 'kolay', 'ekonomik', 'kaliteli', 'doğal', 'organik',
+  'butik', 'kahve', 'fırın', 'pastane', 'lokanta', 'kebap', 'döner', 'mutfak',
+  'paket', 'servis', 'toptan', 'perakende', 'tedarik', 'dağıtım', 'imalat',
+  'stüdyo', 'stüdyosu', 'ajans', 'ajansı', 'ofis', 'ofisi', 'plaza',
+  'cadde', 'caddesi', 'sokak', 'mahalle', 'mahallesi', 'anadolu', 'avrupa', 'yakası',
+  'türkiye', 'istanbul', 'ankara', 'izmir', 'bursa', 'antalya', 'adana', 'konya',
+  'gaziantep', 'kocaeli', 'mersin', 'kayseri', 'eskişehir', 'trabzon', 'samsun',
+  'denizli', 'muğla', 'bodrum', 'kadıköy', 'beşiktaş', 'şişli', 'ataşehir',
+  'üsküdar', 'bakırköy', 'beyoğlu', 'sarıyer', 'maltepe', 'kartal', 'pendik',
+  'ümraniye', 'çankaya', 'bornova', 'karşıyaka', 'konak', 'nilüfer', 'düzce',
+];
+
+const DO_NOT_FUZZY_ALTER = new Set([
+  'alan', 'alanı', 'okul', 'olur', 'oldu', 'olan', 'olması', 'olmadan',
+  'yola', 'yolu', 'yıllık', 'kara', 'kuru', 'kura', 'kurum', 'kural',
+  'gelir', 'gider', 'verim', 'veri', 'varım', 'varmı', 'mal', 'hal',
+  'yol', 'yıl', 'gün', 'ay', 'ev', 'iş', 'et', 'süt', 'su', 'çay',
+  'yaz', 'kış', 'son', 'ilk', 'tek', 'çok', 'az', 'en', 'da', 'de',
+  've', 'ile', 'bu', 'şu', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı',
+  'yedi', 'sekiz', 'dokuz', 'on', 'yüz', 'bin', 'milyon', 'milyar',
+  'moda', 'modada', 'uzak', 'uzaklarda', 'ücret', 'ücretsiz', 'üyelik',
+  'giriş', 'çıkış', 'daha', 'ucuz', 'pahalı', 'politikası', 'bizi', 'bizim',
+  'sizin', 'onun', 'kendi', 'fark', 'farkı', 'farklı', 'yetiştiriciliği',
+  'strateji', 'stratejik', 'kontrol', 'konstrüksiyon', 'blockchain', 'belirtilmedi',
+  'tabanlı', 'kafemiz', 'kafemizde', 'firma', 'firmamız', 'firmamızda', 'ekstra',
+]);
+
+function foldTr(word: string): string {
+  return word
+    .toLocaleLowerCase('tr-TR')
+    .replace(/ı/g, 'i')
+    .replace(/ğ/g, 'g')
+    .replace(/ü/g, 'u')
+    .replace(/ş/g, 's')
+    .replace(/ö/g, 'o')
+    .replace(/ç/g, 'c')
+    .replace(/â/g, 'a');
+}
+
+function consonantSkeleton(folded: string): string {
+  return folded.replace(/[aeiou]/g, '');
+}
+
+/** True when a word mixes Turkish back vowels (a,ı,o,u) with front vowels (e,i,ö,ü). */
+function violatesTurkishVowelHarmony(lowerTr: string): boolean {
+  const hasBack = /[aıou]/.test(lowerTr);
+  const hasFront = /[eiöü]/.test(lowerTr);
+  return hasBack && hasFront;
+}
+
+/** Damerau-Levenshtein distance (supports adjacent transpositions as cost 1). */
+function damerauLevenshtein(a: string, b: string): number {
+  const m = a.length;
+  const n = b.length;
+  if (m === 0) return n;
+  if (n === 0) return m;
+  const dp: number[][] = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + cost,
+      );
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        dp[i][j] = Math.min(dp[i][j], dp[i - 2][j - 2] + 1);
+      }
+    }
+  }
+  return dp[m][n];
+}
+
+interface DictEntry {
+  word: string;
+  folded: string;
+  skeleton: string;
+}
+
+const EXACT_DICT_SET = new Set<string>(TURKISH_BUSINESS_DICTIONARY);
+const DICT_BY_FIRST_LETTER = new Map<string, DictEntry[]>();
+
+for (const word of TURKISH_BUSINESS_DICTIONARY) {
+  const folded = foldTr(word);
+  const first = folded[0];
+  if (!first) continue;
+  const list = DICT_BY_FIRST_LETTER.get(first) ?? [];
+  list.push({ word, folded, skeleton: consonantSkeleton(folded) });
+  DICT_BY_FIRST_LETTER.set(first, list);
+}
+
+/**
+ * Safely fuzzy-corrects a single misspelled Turkish business word when it is
+ * unambiguously close to a core Turkish listing word (e.g. "Oyin" → "Oyun",
+ * "Pletförmü" → "Platformu", "Oritik" → "Ortak", "Ariyoriz" → "Arıyoruz").
+ */
+export function fuzzyCorrectTurkishWord(rawWord: string): string {
+  if (!rawWord || rawWord.length < 4) return rawWord;
+  // Skip words containing digits, apostrophes, hyphens, or symbols
+  if (!/^[a-zA-ZçğıöşüÇĞİÖŞÜâîûÂÎÛ]+$/.test(rawWord)) return rawWord;
+
+  const lowerTr = rawWord.toLocaleLowerCase('tr-TR');
+  if (
+    EXACT_DICT_SET.has(lowerTr) ||
+    DO_NOT_FUZZY_ALTER.has(lowerTr) ||
+    KNOWN_ACRONYMS_AND_TERMS[lowerTr] ||
+    KNOWN_ACRONYMS_AND_TERMS[rawWord.toLowerCase()]
+  ) {
+    return rawWord;
+  }
+
+  const folded = foldTr(lowerTr);
+  const candidates = DICT_BY_FIRST_LETTER.get(folded[0] ?? '');
+  if (!candidates?.length) return rawWord;
+
+  // If the folded form matches a dictionary word exactly (only diacritics differed), return it directly
+  const exactFolded = candidates.find((c) => c.folded === folded);
+  if (exactFolded) {
+    return matchCase(rawWord, exactFolded.word);
+  }
+
+  const skeleton = consonantSkeleton(folded);
+  const harmonyBroken = violatesTurkishVowelHarmony(lowerTr);
+
+  let bestWord: string | null = null;
+  let bestScore = Infinity;
+  let tie = false;
+
+  for (const cand of candidates) {
+    // Turkish is agglutinative: if the user's word starts with a valid root word
+    // (e.g. "yatırımımızı" starts with "yatırımımız", "merkezi" starts with "merkez"),
+    // it is a valid inflected suffix — never truncate it back to the shorter root!
+    if (folded.startsWith(cand.folded) && cand.folded.length >= 4) continue;
+
+    const lenDiff = Math.abs(cand.folded.length - folded.length);
+    if (lenDiff > 2) continue;
+
+    const sameSkeleton = skeleton.length >= 2 && cand.skeleton === skeleton;
+    const dist = damerauLevenshtein(folded, cand.folded);
+
+    // Case A: Exact consonant skeleton match (vowel swap/insertion typos like Oyin→Oyun, Pletförmü→Platformu, Oritik→Ortak, Ariyoriz→Arıyoruz)
+    const eligibleBySkeleton =
+      sameSkeleton &&
+      ((dist === 1 && (harmonyBroken || folded.length >= 6)) ||
+        (dist === 2 && harmonyBroken && folded.length >= 5));
+
+    // Case B: 1-edit typo on longer words (missing/transposed letter like Yatirmci→Yatırımcı, Teknolji→Teknoloji)
+    const eligibleBySingleTypo =
+      !sameSkeleton && dist === 1 && lenDiff <= 1 && folded.length >= 6;
+
+    if (!eligibleBySkeleton && !eligibleBySingleTypo) continue;
+
+    // Prefer exact skeleton matches & smaller edit distances
+    const score = dist * 10 + (sameSkeleton ? 0 : 3) + lenDiff;
+    if (score < bestScore) {
+      bestScore = score;
+      bestWord = cand.word;
+      tie = false;
+    } else if (score === bestScore) {
+      tie = true;
+    }
+  }
+
+  if (bestWord && !tie) {
+    return matchCase(rawWord, bestWord);
+  }
+
+  return rawWord;
+}
+
+/** Apply common typo map + safe fuzzy Turkish dictionary correction with word boundaries (case-aware). */
 export function applyCommonTurkishTypos(input: string): string {
   let result = input;
   const entries = Object.entries(COMMON_TYPO_MAP).sort((a, b) => b[0].length - a[0].length);
@@ -324,6 +543,14 @@ export function applyCommonTurkishTypos(input: string): string {
       return `${prefix}${corrected}`;
     });
   }
+
+  // Fuzzy pass for misspelled Turkish listing words not explicitly listed in COMMON_TYPO_MAP
+  // Uses Unicode letter boundaries (not ASCII \b) so words starting/ending in ü,ö,ş,ç,ğ,ı match cleanly.
+  result = result.replace(
+    /(^|[^\p{L}\p{N}])([a-zA-ZçğıöşüÇĞİÖŞÜâîûÂÎÛ]{4,})(?=[^\p{L}\p{N}]|$)/gu,
+    (_full, prefix: string, token: string) => `${prefix}${fuzzyCorrectTurkishWord(token)}`,
+  );
+
   return result;
 }
 

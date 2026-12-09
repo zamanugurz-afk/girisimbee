@@ -49,4 +49,25 @@ describe('turkish-text-autocorrect', () => {
       isMeaningfulTextCorrection('yatirim ariyoruz', 'Yatırım arıyoruz.'),
     ).toBe(true);
   });
+
+  it('fuzzy-corrects heavily misspelled Turkish listing titles like Oyin Pletförmü Oritik Ariyoriz', () => {
+    expect(autoCorrectTurkishText('Oyin Pletförmü Oritik Ariyoriz', 'title')).toBe(
+      'Oyun Platformu Ortak Arıyoruz',
+    );
+    expect(autoCorrectTurkishText('Teknolji Girisimimiz Icin Yatirmci Ariyoriz', 'title')).toBe(
+      'Teknoloji Girişimimiz için Yatırımcı Arıyoruz',
+    );
+  });
+
+  it('does not corrupt valid Turkish business titles during fuzzy correction', () => {
+    const valid = [
+      'İstiridye Mantar Yetiştiriciliği Tesisi',
+      'Koyun Çiftliği için Yatırım Ortağı',
+      'Uzaktan Eğitim Firmamız için Yatırımcı',
+      'Kadıköy Moda Caddesi Butik Kafe',
+    ];
+    for (const title of valid) {
+      expect(autoCorrectTurkishText(title, 'title')).toBe(title);
+    }
+  });
 });
