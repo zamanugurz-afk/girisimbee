@@ -103,7 +103,7 @@ export async function sweepDueAutoPublishListingsForUser(
             type: 'system',
             title: 'İlanınız Kategori Uyumsuzluğu Nedeniyle Yayınlanmadı',
             body: `"${listing.title}" ilanınız "${finalFit.detectedCategoryLabel}" kategorisine uygun göründüğü için yayına alınmadı.`,
-            actionUrl: finalFit.suggestedCreateUrl ?? `/ilan/${listing.id}`,
+            actionUrl: `/dashboard/ilanlarim/${listing.id}/durum`,
             entityType: 'listing',
             entityId: listing.id,
           })

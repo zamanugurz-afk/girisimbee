@@ -137,7 +137,7 @@ export async function POST(
           type: 'system',
           title: 'İlanınız Güvenlik Kontrolünden Geçemedi',
           body: `"${listing.title}" ilanınız güvenlik kurallarına uymadığı için yayına alınmadı. ${moderation.reason ?? ''}`,
-          actionUrl: `/ilan/${listing.id}`,
+          actionUrl: `/dashboard/ilanlarim/${listing.id}/durum`,
           entityType: 'listing',
           entityId: listing.id,
           metadata: { reason: moderation.reason, state: 'safety_rejected' },
@@ -186,7 +186,7 @@ export async function POST(
           type: 'system',
           title: 'İlanınız Kategori Uyumsuzluğu Nedeniyle Yayınlanmadı',
           body: `"${listing.title}" ilanınız "${fit.selectedCategoryLabel}" kategorisi yerine "${fit.detectedCategoryLabel}" kategorisine uygun göründüğü için yayına alınmadı. İlanınızı düzenleyebilir veya önerilen kategoride oluşturabilirsiniz.`,
-          actionUrl: fit.suggestedCreateUrl ?? `/ilan/${listing.id}`,
+          actionUrl: `/dashboard/ilanlarim/${listing.id}/durum`,
           entityType: 'listing',
           entityId: listing.id,
           metadata: {
@@ -308,7 +308,7 @@ export async function POST(
         type: 'system',
         title: 'İlanınız Kategori Uyumsuzluğu Nedeniyle Yayınlanmadı',
         body: `"${listing.title}" ilanınız "${finalFit.detectedCategoryLabel}" kategorisine uygun göründüğü için yayına alınmadı.`,
-        actionUrl: finalFit.suggestedCreateUrl ?? `/ilan/${listing.id}`,
+        actionUrl: `/dashboard/ilanlarim/${listing.id}/durum`,
         entityType: 'listing',
         entityId: listing.id,
       });
