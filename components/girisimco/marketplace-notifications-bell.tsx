@@ -87,7 +87,7 @@ export function MarketplaceNotificationsBell({ className }: { className?: string
     }
   }, [user?.id]);
 
-  // Defer network work until the popover opens — keeps nav clicks snappy.
+  // Load notifications on mount and periodically sweep due 2-3 minute auto-publish listings
   useEffect(() => {
     if (!user?.id) {
       setNotifications([]);
@@ -95,7 +95,30 @@ export function MarketplaceNotificationsBell({ className }: { className?: string
       return;
     }
     setOpenPayments(listOpenPendingPackagePayments(user.id));
-  }, [user?.id]);
+
+    let cancelled = false;
+    const syncAndRefresh = async () => {
+      if (cancelled || document.visibilityState === 'hidden') return;
+      try {
+        await fetch('/api/listings/finalize-due', { method: 'POST' });
+      } catch {
+        // non-blocking
+      }
+      if (!cancelled) {
+        void refresh();
+      }
+    };
+
+    void syncAndRefresh();
+    const interval = window.setInterval(() => {
+      void syncAndRefresh();
+    }, 30_000);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(interval);
+    };
+  }, [user?.id, refresh]);
 
   useEffect(() => {
     const onPaymentsChanged = () => {
