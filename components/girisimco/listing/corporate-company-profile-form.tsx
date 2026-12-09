@@ -16,7 +16,13 @@ import {
   getAllDistrictsForCity,
 } from '@/features/shared/constants/turkey-geo-centers';
 import { JOB_SECTOR_OPTIONS } from '@/features/listings/config/listing-field-options';
+import { CATEGORY_IDS } from '@/features/listings/config/listing-type-config';
+import { getListingCategoryTheme } from '@/features/listings/config/listing-form-theme.config';
 import { SingleComboboxField } from '@/features/listings/form/fields/single-combobox-field';
+import {
+  ConversationalStepSlides,
+  type ConversationalSlideItem,
+} from '@/features/listings/form/components/ConversationalStepSlides';
 import {
   formatLiveTitleCaseTr,
   getMeaninglessTextError,
@@ -171,47 +177,6 @@ export function toCreateCompanyPayload(
 
 type CorporateThemeColor = 'teal' | 'rose' | 'emerald';
 
-const THEME_STYLES: Record<
-  CorporateThemeColor,
-  {
-    cardBorder: string;
-    iconBg: string;
-    focus: string;
-    consentHover: string;
-    checkboxAccent: string;
-    submitBtn: string;
-    shieldText: string;
-  }
-> = {
-  teal: {
-    cardBorder: 'border-teal-300/70 dark:border-teal-800/70',
-    iconBg: 'bg-teal-500/10 text-teal-600 dark:text-teal-400',
-    focus: 'focus:border-teal-500/70 focus:ring-teal-500/15',
-    consentHover: 'hover:border-teal-300/80',
-    checkboxAccent: 'accent-teal-600',
-    submitBtn: 'bg-teal-600 hover:bg-teal-700 text-white',
-    shieldText: 'text-teal-600/80',
-  },
-  rose: {
-    cardBorder: 'border-rose-300/70 dark:border-rose-800/70',
-    iconBg: 'bg-rose-500/10 text-rose-600 dark:text-rose-400',
-    focus: 'focus:border-rose-500/70 focus:ring-rose-500/15',
-    consentHover: 'hover:border-rose-300/80',
-    checkboxAccent: 'accent-rose-600',
-    submitBtn: 'bg-rose-600 hover:bg-rose-700 text-white',
-    shieldText: 'text-rose-600/80',
-  },
-  emerald: {
-    cardBorder: 'border-emerald-300/70 dark:border-emerald-800/70',
-    iconBg: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
-    focus: 'focus:border-emerald-500/70 focus:ring-emerald-500/15',
-    consentHover: 'hover:border-emerald-300/80',
-    checkboxAccent: 'accent-emerald-600',
-    submitBtn: 'bg-emerald-600 hover:bg-emerald-700 text-white',
-    shieldText: 'text-emerald-600/80',
-  },
-};
-
 function Field({
   label,
   required,
@@ -254,10 +219,28 @@ export function CorporateCompanyProfileForm({
   onSubmit: (payload: Omit<CreateCompanyInput, 'ownerId' | 'slug'>) => Promise<void>;
   onBack: () => void;
 }) {
-  const styles = THEME_STYLES[themeColor];
+  const wizardTheme = useMemo(
+    () =>
+      getListingCategoryTheme(
+        themeColor === 'rose'
+          ? CATEGORY_IDS.bayilikAl
+          : themeColor === 'emerald'
+            ? CATEGORY_IDS.yatirimBul
+            : CATEGORY_IDS.iseAl,
+      ),
+    [themeColor],
+  );
+
+  const focusClass =
+    themeColor === 'rose'
+      ? 'focus:border-rose-500/70 focus:ring-rose-500/15'
+      : themeColor === 'emerald'
+        ? 'focus:border-emerald-500/70 focus:ring-emerald-500/15'
+        : 'focus:border-teal-500/70 focus:ring-teal-500/15';
+
   const inputBase = cn(
     'w-full h-10 rounded-xl border border-slate-200/90 bg-white px-3.5 text-sm text-slate-800 placeholder:text-slate-400/90 transition-all hover:border-slate-300 focus:outline-none focus:ring-2 dark:border-zinc-700/80 dark:bg-zinc-900 dark:text-zinc-100 disabled:bg-slate-100/70 disabled:text-slate-400 disabled:cursor-not-allowed dark:disabled:bg-zinc-900/40',
-    styles.focus,
+    focusClass,
   );
 
   const [values, setValues] = useState<CorporateCompanyProfileValues>({
@@ -275,7 +258,6 @@ export function CorporateCompanyProfileForm({
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
 
-  // Üyelikten gelen ad soyad ve telefon sonradan yüklenirse boş alanları otomatik doldur
   useEffect(() => {
     setValues((prev) => ({
       ...prev,
@@ -287,6 +269,7 @@ export function CorporateCompanyProfileForm({
   const districts = useMemo(() => getAllDistrictsForCity(values.city), [values.city]);
   const rankedSectors = useMemo(() => rankCompanySectorsByName(values.name), [values.name]);
   const isSahis = values.legalType === 'Şahıs Şirketi';
+  const expectedTaxLen = isSahis ? 11 : 10;
 
   const set = <K extends keyof CorporateCompanyProfileValues>(key: K, val: CorporateCompanyProfileValues[K]) => {
     setValues((prev) => {
@@ -302,8 +285,7 @@ export function CorporateCompanyProfileForm({
     if (errors[key]) setErrors((prev) => ({ ...prev, [key]: undefined }));
   };
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  async function submitCompanyProfile() {
     const nextErrors = validateCorporateCompanyProfile(values);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
@@ -318,42 +300,50 @@ export function CorporateCompanyProfileForm({
     }
   }
 
-  const liveNameError = errors.name ?? (values.name.trim().length >= 3 ? getMeaninglessTextError(values.name) ?? undefined : undefined);
+  const liveNameError =
+    errors.name ?? (values.name.trim().length >= 3 ? getMeaninglessTextError(values.name) ?? undefined : undefined);
   const liveTaxOfficeError =
-    errors.taxOffice ?? (values.taxOffice.trim().length >= 3 ? getMeaninglessTextError(values.taxOffice) ?? undefined : undefined);
+    errors.taxOffice ??
+    (values.taxOffice.trim().length >= 3 ? getMeaninglessTextError(values.taxOffice) ?? undefined : undefined);
   const liveAuthNameError =
     errors.authorizedName ??
     (values.authorizedName.trim().length >= 3 ? getMeaninglessTextError(values.authorizedName) ?? undefined : undefined);
 
-  return (
-    <div className="gc-listing-form flex w-full flex-1 flex-col items-center justify-center py-2">
-      <form
-        onSubmit={handleSubmit}
-        noValidate
-        className={cn(
-          'w-full max-w-[780px] rounded-2xl border bg-white px-6 py-5 shadow-sm dark:bg-zinc-900 sm:px-7 sm:py-6',
-          styles.cardBorder,
-        )}
-      >
-        {/* Başlık */}
-        <div className="mb-5 flex items-center gap-3.5 border-b border-slate-100 pb-4 dark:border-zinc-800">
-          <div className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl', styles.iconBg)}>
-            <Building2 className="h-5 w-5" />
-          </div>
-          <div className="min-w-0">
-            <h2 className="font-display text-base font-bold leading-snug text-slate-900 dark:text-white">
-              Kurumsal Kimlik Tanımla
-            </h2>
-            <p className="mt-0.5 text-xs leading-normal text-slate-500 dark:text-zinc-400">
-              {categoryLabel} ilanı vermek için temel şirket bilgilerinizi bir kez girmeniz yeterlidir; bir sonraki adıma otomatik aktarılır.
-            </p>
-          </div>
-        </div>
+  const isSlide1Complete = Boolean(
+    values.name.trim().length >= 3 &&
+      !getMeaninglessTextError(values.name) &&
+      values.legalType &&
+      values.industry,
+  );
+  const isSlide2Complete = Boolean(
+    digitsOnly(values.taxNumber).length === expectedTaxLen &&
+      values.taxOffice.trim().length >= 2 &&
+      !getMeaninglessTextError(values.taxOffice),
+  );
+  const isSlide3Complete = Boolean(values.city && values.district);
+  const isSlide4Complete = Boolean(
+    values.authorizedName.trim().split(/\s+/).length >= 2 &&
+      !getMeaninglessTextError(values.authorizedName) &&
+      digitsOnly(values.phone).length >= 10 &&
+      digitsOnly(values.phone).length <= 12 &&
+      values.consent,
+  );
+  const allComplete = isSlide1Complete && isSlide2Complete && isSlide3Complete && isSlide4Complete;
 
-        {/* 5 Satır · 2 Sütunlu Sade Izgara */}
-        <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">
-          {/* Satır 1: Ticari Unvan (Tam Genişlik) */}
-          <Field label="Şirket / Ticari Unvanı" required error={liveNameError} className="sm:col-span-2">
+  const slides: ConversationalSlideItem[] = [
+    {
+      id: 'corp-identity',
+      eyebrow: 'Şirket ve Sektör',
+      question: 'Şirketinizin ticari unvanı, türü ve faaliyet sektörü nedir?',
+      hint: 'Unvanınıza göre şirket türü otomatik algılanır, ilgili sektörler listenin üstüne çıkar.',
+      incompleteMessage: 'Devam etmek için Ticari Unvan (en az 3 karakter), Şirket Türü ve Faaliyet Sektörü alanlarını doldurun.',
+      imageUrl: '/images/listing-slides/title-brand.jpg',
+      autoAdvanceTrigger: 'text',
+      completionFingerprint: `${values.name}|${values.legalType}|${values.industry}`,
+      isComplete: isSlide1Complete,
+      render: () => (
+        <div className="space-y-3.5">
+          <Field label="Şirket / Ticari Unvanı" required error={liveNameError}>
             <input
               className={cn(inputBase, liveNameError && 'border-rose-400')}
               value={values.name}
@@ -361,39 +351,56 @@ export function CorporateCompanyProfileForm({
               placeholder="Örn: Nova Gıda Sanayi ve Ticaret A.Ş."
             />
           </Field>
-
-          {/* Satır 2: Şirket Türü + Faaliyet Sektörü (Arama Destekli Combobox) */}
-          <Field label="Şirket Türü" required error={errors.legalType}>
-            <SingleComboboxField
-              id="corp-legal-type"
-              value={values.legalType}
-              onChange={(val) => set('legalType', val)}
-              options={[...COMPANY_LEGAL_TYPES]}
-              placeholder="Şirket türü seçin"
-              searchPlaceholder="Şirket türü ara…"
-              error={errors.legalType}
-              themeColor={themeColor}
-            />
-          </Field>
-          <Field label="Faaliyet Sektörü" required error={errors.industry}>
-            <SingleComboboxField
-              id="corp-industry"
-              value={values.industry}
-              onChange={(val) => set('industry', val)}
-              options={rankedSectors}
-              placeholder="Sektör seçin"
-              searchPlaceholder="Sektör ara…"
-              error={errors.industry}
-              themeColor={themeColor}
-            />
-          </Field>
-
-          {/* Satır 3: Vergi Kimlik No (veya TCKN) + Vergi Dairesi */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
+            <Field label="Şirket Türü" required error={errors.legalType}>
+              <SingleComboboxField
+                id="corp-legal-type"
+                value={values.legalType}
+                onChange={(val) => set('legalType', val)}
+                options={[...COMPANY_LEGAL_TYPES]}
+                placeholder="Şirket türü seçin"
+                searchPlaceholder="Şirket türü ara…"
+                error={errors.legalType}
+                themeColor={themeColor}
+              />
+            </Field>
+            <Field label="Faaliyet Sektörü" required error={errors.industry}>
+              <SingleComboboxField
+                id="corp-industry"
+                value={values.industry}
+                onChange={(val) => set('industry', val)}
+                options={rankedSectors}
+                placeholder="Sektör seçin"
+                searchPlaceholder="Sektör ara…"
+                error={errors.industry}
+                themeColor={themeColor}
+              />
+            </Field>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: 'corp-tax',
+      eyebrow: 'Vergi Bilgileri',
+      question: isSahis
+        ? 'TC Kimlik numaranız ve bağlı olduğunuz vergi dairesi nedir?'
+        : 'Şirketinizin vergi kimlik numarası ve vergi dairesi nedir?',
+      hint: 'Vergi bilgileriniz yalnızca kurumsal doğrulama içindir; herkese açık gösterilmez.',
+      incompleteMessage: isSahis
+        ? 'Devam etmek için 11 haneli TC Kimlik No ve Vergi Dairesi alanlarını doldurun.'
+        : 'Devam etmek için 10 haneli Vergi Kimlik No ve Vergi Dairesi alanlarını doldurun.',
+      imageUrl: '/images/listing-slides/funding-capital.jpg',
+      autoAdvanceTrigger: 'text',
+      completionFingerprint: `${values.taxNumber}|${values.taxOffice}`,
+      isComplete: isSlide2Complete,
+      render: () => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
           <Field label={isSahis ? 'TC Kimlik No' : 'Vergi Kimlik No'} required error={errors.taxNumber}>
             <input
               className={cn(inputBase, errors.taxNumber && 'border-rose-400')}
               inputMode="numeric"
-              maxLength={isSahis ? 11 : 10}
+              maxLength={expectedTaxLen}
               value={values.taxNumber}
               onChange={(e) => set('taxNumber', digitsOnly(e.target.value))}
               placeholder={isSahis ? '11 haneli TCKN' : '10 haneli VKN'}
@@ -407,8 +414,21 @@ export function CorporateCompanyProfileForm({
               placeholder={values.district ? `Örn: ${values.district} Vergi Dairesi` : 'Örn: Kadıköy Vergi Dairesi'}
             />
           </Field>
-
-          {/* Satır 4: Merkez İl + İlçe (Arama Destekli Combobox) */}
+        </div>
+      ),
+    },
+    {
+      id: 'corp-location',
+      eyebrow: 'Merkez Konum',
+      question: 'Şirketinizin merkezi hangi il ve ilçede bulunuyor?',
+      hint: 'Seçtiğiniz konum bir sonraki ilan adımına otomatik olarak aktarılır.',
+      incompleteMessage: 'Devam etmek için Merkez İl ve İlçe seçin.',
+      imageUrl: '/images/listing-slides/location-city.jpg',
+      autoAdvanceTrigger: 'select',
+      completionFingerprint: `${values.city}|${values.district}`,
+      isComplete: isSlide3Complete,
+      render: () => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
           <Field label="Merkez İl" required error={errors.city}>
             <SingleComboboxField
               id="corp-city"
@@ -434,42 +454,55 @@ export function CorporateCompanyProfileForm({
               themeColor={themeColor}
             />
           </Field>
-
-          {/* Satır 5: Yetkili Ad Soyad + Kurumsal Telefon */}
-          <Field label="Yetkili Ad Soyad" required error={liveAuthNameError}>
-            <input
-              className={cn(inputBase, liveAuthNameError && 'border-rose-400')}
-              value={values.authorizedName}
-              onChange={(e) => set('authorizedName', formatLiveTitleCaseTr(e.target.value))}
-              placeholder="Örn: Ayşe Yılmaz"
-            />
-          </Field>
-          <Field label="Kurumsal Telefon" required error={errors.phone}>
-            <div className="relative">
-              <Phone className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        </div>
+      ),
+    },
+    {
+      id: 'corp-authorized',
+      eyebrow: 'Yetkili ve Onay',
+      question: 'Yetkili kişi bilgilerini ve beyan onayını tamamlayın',
+      hint: 'Bilgileriniz kaydedildikten sonra doğrudan iş ilanı oluşturma adımına geçeceksiniz.',
+      incompleteMessage: 'Devam etmek için Yetkili Ad Soyad, Kurumsal Telefon ve yetki beyanı onayını tamamlayın.',
+      imageUrl: '/images/listing-slides/summary-media.jpg',
+      disableAutoAdvance: true,
+      hideNextArrow: true,
+      isComplete: isSlide4Complete,
+      render: () => (
+        <div className="space-y-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
+            <Field label="Yetkili Ad Soyad" required error={liveAuthNameError}>
               <input
-                className={cn(inputBase, 'pl-9', errors.phone && 'border-rose-400')}
-                inputMode="tel"
-                value={values.phone}
-                onChange={(e) => set('phone', e.target.value)}
-                placeholder="0212 000 00 00"
+                className={cn(inputBase, liveAuthNameError && 'border-rose-400')}
+                value={values.authorizedName}
+                onChange={(e) => set('authorizedName', formatLiveTitleCaseTr(e.target.value))}
+                placeholder="Örn: Ayşe Yılmaz"
               />
-            </div>
-          </Field>
-
-          {/* Tek Satırlık Yetki ve KVKK Beyanı */}
-          <div className="sm:col-span-2 pt-1">
+            </Field>
+            <Field label="Kurumsal Telefon" required error={errors.phone}>
+              <div className="relative">
+                <Phone className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  className={cn(inputBase, 'pl-9', errors.phone && 'border-rose-400')}
+                  inputMode="tel"
+                  value={values.phone}
+                  onChange={(e) => set('phone', e.target.value)}
+                  placeholder="0212 000 00 00"
+                />
+              </div>
+            </Field>
+          </div>
+          <div>
             <label
               className={cn(
                 'flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-2.5 transition-colors',
                 errors.consent
                   ? 'border-rose-300 bg-rose-50/40 dark:border-rose-900/60 dark:bg-rose-950/20'
-                  : cn('border-slate-200/80 bg-slate-50/60 dark:border-zinc-800 dark:bg-zinc-800/40', styles.consentHover),
+                  : 'border-slate-200/80 bg-slate-50/60 hover:border-teal-300/80 dark:border-zinc-800 dark:bg-zinc-800/40',
               )}
             >
               <input
                 type="checkbox"
-                className={cn('h-4 w-4 shrink-0', styles.checkboxAccent)}
+                className="h-4 w-4 shrink-0 accent-teal-600"
                 checked={values.consent}
                 onChange={(e) => set('consent', e.target.checked)}
               />
@@ -480,9 +513,63 @@ export function CorporateCompanyProfileForm({
             {errors.consent && <p className="mt-1 text-[11px] font-medium text-rose-600">{errors.consent}</p>}
           </div>
         </div>
+      ),
+    },
+  ];
+
+  return (
+    <div className="gc-listing-form w-full space-y-3">
+      {/* Üst Kategori ve Adım Şeridi (Girişim Yatırımı ve İş Arıyorum ile Birebir Aynı Yapı) */}
+      <div
+        className={cn(
+          'flex items-center justify-between gap-3 rounded-2xl border bg-white/95 px-4 py-2.5 shadow-2xs dark:bg-zinc-900',
+          wizardTheme.cardBorder,
+        )}
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <span className={cn('inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider', wizardTheme.categoryLabelText)}>
+            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: wizardTheme.colorHex }} />
+            {wizardTheme.name}
+          </span>
+          <span
+            className={cn(
+              'inline-flex items-center gap-2 rounded-xl border px-3 py-1 text-xs font-semibold',
+              wizardTheme.stepperActiveBorder,
+              wizardTheme.stepperActiveBg,
+              wizardTheme.stepperActiveText,
+            )}
+          >
+            <Building2 className="h-3.5 w-3.5" />
+            <span>00 Kurumsal Kimlik</span>
+          </span>
+          <span className="hidden sm:inline text-xs text-slate-400">
+            → {categoryLabel} İlan Adımları
+          </span>
+        </div>
+        <span className={cn('rounded-full px-2.5 py-0.5 text-[11px] font-bold', wizardTheme.stepCounterBadge)}>
+          Ön Adım
+        </span>
+      </div>
+
+      {/* Ana Slaytlı Sihirbaz Kartı */}
+      <div
+        className={cn(
+          'rounded-2xl border bg-white px-5 py-5 dark:bg-zinc-900 sm:px-6',
+          wizardTheme.cardBorder,
+          wizardTheme.cardGlow,
+        )}
+      >
+        <ConversationalStepSlides
+          slides={slides}
+          onCompleteStep={() => void submitCompanyProfile()}
+          stepTitle="Kurumsal Kimlik"
+          stepDescription="Temel şirket bilgilerinizi bir kez tanımlayın."
+          theme={wizardTheme}
+          disabled={submitting}
+        />
 
         {/* Alt Eylem Çubuğu */}
-        <div className="mt-6 flex flex-col-reverse gap-3 border-t border-slate-100 pt-4 dark:border-zinc-800 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-4 flex flex-col-reverse gap-3 border-t border-slate-100 pt-4 dark:border-zinc-800 sm:flex-row sm:items-center sm:justify-between">
           <button
             type="button"
             onClick={onBack}
@@ -491,35 +578,34 @@ export function CorporateCompanyProfileForm({
             <ArrowLeft className="h-3.5 w-3.5" />
             Farklı Kategori Seç
           </button>
-          <button
-            type="submit"
-            disabled={submitting}
-            className={cn(
-              'inline-flex h-10 items-center justify-center gap-1.5 rounded-xl px-5 text-sm font-semibold shadow-2xs transition-colors disabled:opacity-60',
-              styles.submitBtn,
-            )}
-          >
-            {submitting ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" /> Oluşturuluyor...
-              </>
-            ) : (
-              <>
-                Şirketi Tanımla ve İlana Devam Et <ArrowRight className="h-4 w-4" />
-              </>
-            )}
-          </button>
-        </div>
-      </form>
 
-      {/* Kart altı sakin güven notu */}
-      <p className="mt-3.5 flex items-center gap-1.5 text-xs text-slate-400 dark:text-zinc-500">
-        <ShieldCheck className={cn('h-4 w-4 shrink-0', styles.shieldText)} />
-        <span>
-          Vergi bilgileriniz herkese açık gösterilmez; logo, web sitesi ve diğer detayları dilediğiniz zaman Şirket
-          Profilim sayfasından ekleyebilirsiniz.
-        </span>
-      </p>
+          <div className="flex items-center gap-3">
+            <span className="hidden md:inline-flex items-center gap-1.5 text-[11px] text-slate-400">
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0" style={{ color: wizardTheme.colorHex }} />
+              Vergi bilgileriniz herkese açık gösterilmez.
+            </span>
+            <button
+              type="button"
+              onClick={() => void submitCompanyProfile()}
+              disabled={submitting || !allComplete}
+              className={cn(
+                'inline-flex h-10 items-center justify-center gap-1.5 rounded-xl px-5 text-sm font-semibold shadow-2xs transition-colors disabled:opacity-45 disabled:cursor-not-allowed',
+                wizardTheme.ctaButtonBg,
+              )}
+            >
+              {submitting ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" /> Oluşturuluyor...
+                </>
+              ) : (
+                <>
+                  Şirketi Tanımla ve İlana Devam Et <ArrowRight className="h-4 w-4" />
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
