@@ -55,6 +55,7 @@ import { rankOptionsBySmartIntent } from '@/features/listings/lib/smart-field-ma
 import {
   rankSeekingFieldOptions,
   estimateValuationFromOffer,
+  isNonPhysicalProductContext,
 } from '@/features/investments/lib/seeking-smart-intelligence';
 
 /** Free-text name fields — Title Case on blur (İlk Harf Büyük). */
@@ -647,9 +648,19 @@ function FieldControl({
         );
       }
 
+      const isTraditionalBusinessForValueProp =
+        (field.key === 'problem' || field.key === 'solution' || field.key === 'differentiation') &&
+        !isNonPhysicalProductContext({
+          categoryId: context?.categoryId,
+          sector: context?.values?.sector,
+          businessModel: context?.values?.businessModel,
+          title: context?.coreTitle ?? context?.values?.title,
+        });
+
       const supportsStringNotSpecified =
         !disabled &&
-        (new Set([
+        (isTraditionalBusinessForValueProp ||
+          new Set([
           'productName',
           'brandName',
           'valuation',
