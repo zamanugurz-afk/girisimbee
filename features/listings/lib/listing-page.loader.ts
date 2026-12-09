@@ -224,16 +224,25 @@ export const loadListingPagePayload = cache(
               const releaseContainer = getServerContainer(releaseClient);
               const nowIso = new Date().toISOString();
               const nextMeta = { ...autoMod, state: 'published' as const, publishedAt: nowIso };
-              await releaseClient
-                .from('marketplace_listings')
-                .update({
+              if (resolvePersistenceDriver() === 'memory') {
+                await activeContainer.listingRepository.update(listing.id, {
                   status: 'published',
-                  published_at: listing.publishedAt ?? nowIso,
-                  rejected_reason: null,
-                  custom_fields: { ...(listing.customFields ?? {}), _autoModeration: nextMeta },
-                  updated_at: nowIso,
-                })
-                .eq('id', listing.id);
+                  publishedAt: listing.publishedAt ?? nowIso,
+                  rejectedReason: null,
+                  customFields: { ...(listing.customFields ?? {}), _autoModeration: nextMeta },
+                } as any);
+              } else {
+                await releaseClient
+                  .from('marketplace_listings')
+                  .update({
+                    status: 'published',
+                    published_at: listing.publishedAt ?? nowIso,
+                    rejected_reason: null,
+                    custom_fields: { ...(listing.customFields ?? {}), _autoModeration: nextMeta },
+                    updated_at: nowIso,
+                  })
+                  .eq('id', listing.id);
+              }
               listing.status = 'published';
               listing.publishedAt = nowIso;
               listing.customFields = { ...(listing.customFields ?? {}), _autoModeration: nextMeta };

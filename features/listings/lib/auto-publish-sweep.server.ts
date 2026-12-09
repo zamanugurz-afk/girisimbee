@@ -2,6 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
 import { createServiceRoleClient, hasRealServiceRoleKey } from '@/lib/supabase/service';
 import { getServerContainer } from '@/lib/persistence/container';
+import { resolvePersistenceDriver } from '@/lib/persistence/types';
 import { ids, type ListingId, type UserId } from '@/lib/domain/ids';
 import { analyzeListingCategoryFit } from '@/features/listings/lib/listing-category-fit';
 import {
@@ -72,18 +73,29 @@ export async function sweepDueAutoPublishListingsForUser(
         matchedSignals: finalFit.matchedSignals,
       };
 
-      const { error } = await dbClient
-        .from('marketplace_listings')
-        .update({
+      let updateFailed = false;
+      if (resolvePersistenceDriver() === 'memory') {
+        await container.listingRepository.update(listing.id as ListingId, {
           status: 'rejected',
-          published_at: null,
-          rejected_reason: finalFit.reason ?? 'Kategori uyumsuzluğu tespit edildi.',
-          custom_fields: { ...cf, _autoModeration: rejectedMeta },
-          updated_at: nowIso,
-        })
-        .eq('id', listing.id as ListingId);
+          publishedAt: null,
+          rejectedReason: finalFit.reason ?? 'Kategori uyumsuzluğu tespit edildi.',
+          customFields: { ...cf, _autoModeration: rejectedMeta },
+        } as any);
+      } else {
+        const { error } = await dbClient
+          .from('marketplace_listings')
+          .update({
+            status: 'rejected',
+            published_at: null,
+            rejected_reason: finalFit.reason ?? 'Kategori uyumsuzluğu tespit edildi.',
+            custom_fields: { ...cf, _autoModeration: rejectedMeta },
+            updated_at: nowIso,
+          })
+          .eq('id', listing.id as ListingId);
+        updateFailed = Boolean(error);
+      }
 
-      if (!error) {
+      if (!updateFailed) {
         rejectedIds.push(listing.id);
         await container.notificationService
           .send({
@@ -107,18 +119,29 @@ export async function sweepDueAutoPublishListingsForUser(
       checkedAt: nowIso,
     };
 
-    const { error } = await dbClient
-      .from('marketplace_listings')
-      .update({
+    let pubUpdateFailed = false;
+    if (resolvePersistenceDriver() === 'memory') {
+      await container.listingRepository.update(listing.id as ListingId, {
         status: 'published',
-        published_at: listing.publishedAt ?? nowIso,
-        rejected_reason: null,
-        custom_fields: { ...cf, _autoModeration: publishedMeta },
-        updated_at: nowIso,
-      })
-      .eq('id', listing.id as ListingId);
+        publishedAt: listing.publishedAt ?? nowIso,
+        rejectedReason: null,
+        customFields: { ...cf, _autoModeration: publishedMeta },
+      } as any);
+    } else {
+      const { error } = await dbClient
+        .from('marketplace_listings')
+        .update({
+          status: 'published',
+          published_at: listing.publishedAt ?? nowIso,
+          rejected_reason: null,
+          custom_fields: { ...cf, _autoModeration: publishedMeta },
+          updated_at: nowIso,
+        })
+        .eq('id', listing.id as ListingId);
+      pubUpdateFailed = Boolean(error);
+    }
 
-    if (!error) {
+    if (!pubUpdateFailed) {
       publishedIds.push(listing.id);
       await container.notificationService
         .send({

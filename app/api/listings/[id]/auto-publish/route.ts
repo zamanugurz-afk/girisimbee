@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { createServiceRoleClient, hasRealServiceRoleKey } from '@/lib/supabase/service';
 import { getServerContainer } from '@/lib/persistence/container';
+import { resolvePersistenceDriver } from '@/lib/persistence/types';
 import { ids, type ListingId, type UserId } from '@/lib/domain/ids';
 import { analyzeListingCategoryFit } from '@/features/listings/lib/listing-category-fit';
 import { scanContentForProhibitedMaterial } from '@/features/trust-safety/services/automated-moderation.service';
@@ -58,6 +59,16 @@ export async function POST(
     nextCustomFields: Record<string, unknown>,
     rejectedReason?: string | null,
   ) {
+    if (resolvePersistenceDriver() === 'memory') {
+      await container.listingRepository.update(listingId, {
+        status: nextStatus,
+        publishedAt: nextStatus === 'published' ? (listing.publishedAt ?? nowIso) : null,
+        rejectedReason: nextStatus === 'rejected' ? (rejectedReason ?? 'Otomatik kontrolde reddedildi.') : null,
+        customFields: nextCustomFields,
+      } as any);
+      return;
+    }
+
     const patch: Record<string, unknown> = {
       status: nextStatus,
       custom_fields: nextCustomFields,

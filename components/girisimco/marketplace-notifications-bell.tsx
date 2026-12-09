@@ -72,16 +72,17 @@ export function MarketplaceNotificationsBell({ className }: { className?: string
 
     setLoading(true);
     try {
-      const { getClientContainer } = await import('@/lib/persistence/container');
-      const { notificationService } = getClientContainer();
-      const result = await notificationService.list(ids.user(user.id) as UserId, undefined, {
-        page: 1,
-        limit: 20,
-      });
-      setNotifications(result.data.filter((n) => n.status !== 'deleted'));
+      const res = await fetch('/api/account/notifications', { cache: 'no-store' });
+      if (res.ok) {
+        const json = (await res.json()) as {
+          data?: { notifications?: Notification[] };
+          notifications?: Notification[];
+        };
+        const list = json.data?.notifications ?? json.notifications ?? [];
+        setNotifications(list.filter((n) => n.status !== 'deleted'));
+      }
     } catch (err) {
       console.warn('[MarketplaceNotificationsBell] list failed', err);
-      setNotifications([]);
     } finally {
       setLoading(false);
     }
@@ -99,11 +100,6 @@ export function MarketplaceNotificationsBell({ className }: { className?: string
     let cancelled = false;
     const syncAndRefresh = async () => {
       if (cancelled || document.visibilityState === 'hidden') return;
-      try {
-        await fetch('/api/listings/finalize-due', { method: 'POST' });
-      } catch {
-        // non-blocking
-      }
       if (!cancelled) {
         void refresh();
       }
@@ -140,9 +136,11 @@ export function MarketplaceNotificationsBell({ className }: { className?: string
   async function markAllRead() {
     if (!user?.id) return;
     try {
-      const { getClientContainer } = await import('@/lib/persistence/container');
-      const { notificationService } = getClientContainer();
-      await notificationService.markAllAsRead(ids.user(user.id) as UserId);
+      await fetch('/api/account/notifications', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ markAll: true }),
+      });
       await refresh();
     } catch (err) {
       console.warn('[MarketplaceNotificationsBell] markAllRead failed', err);
@@ -152,9 +150,11 @@ export function MarketplaceNotificationsBell({ className }: { className?: string
   async function markOneRead(id: string) {
     if (!user?.id) return;
     try {
-      const { getClientContainer } = await import('@/lib/persistence/container');
-      const { notificationService } = getClientContainer();
-      await notificationService.markAsRead(id as NotificationId, ids.user(user.id) as UserId);
+      await fetch('/api/account/notifications', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id }),
+      });
       await refresh();
     } catch (err) {
       console.warn('[MarketplaceNotificationsBell] markAsRead failed', err);
