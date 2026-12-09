@@ -622,9 +622,7 @@ function CreateListingContent() {
           // non-blocking
         }
       }
-      toast.success(
-        'İlanınız alındı ve kalite kontrolüne gönderildi. Onaylandığında bildirim ile bilgilendirileceksiniz.',
-      );
+      toast.success('İlanınız alındı, kontrol ediliyor.');
     }
 
     const returnToParam = searchParams.get('returnTo');
