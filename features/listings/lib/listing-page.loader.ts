@@ -66,6 +66,7 @@ async function resolveListingRow(
   idOrSlug: string,
   container: ReturnType<typeof getServerContainer>,
   viewerUserId: string | null = null,
+  hasAuthCookie = false,
 ): Promise<ResolvedListingResult> {
   const raw = decodeURIComponent(idOrSlug.trim());
   const isUuid = uuidSchema.safeParse(raw).success;
@@ -93,11 +94,17 @@ async function resolveListingRow(
       ? adminContainer.listingRepository.findById(raw as ListingId)
       : adminContainer.listingRepository.findBySlug(raw);
     const adminListing = await withTimeout(adminFind, 5000, null);
+    const createdRecently =
+      adminListing?.createdAt &&
+      Date.now() - Date.parse(adminListing.createdAt) < 5 * 60 * 1000;
     if (
       adminListing &&
       !adminListing.deletedAt &&
       (adminListing.status === 'published' ||
-        (viewerUserId && String(adminListing.ownerId) === viewerUserId))
+        (viewerUserId && String(adminListing.ownerId) === viewerUserId) ||
+        (hasAuthCookie &&
+          (adminListing.status === 'pending_review' || adminListing.status === 'rejected') &&
+          createdRecently))
     ) {
       return { listing: adminListing, activeContainer: adminContainer };
     }
@@ -166,10 +173,20 @@ export const loadListingPagePayload = cache(
             .getAll()
             .some((c) => c.name.includes('auth-token') || c.name.startsWith('sb-'));
           if (hasAuthCookie) {
+            // Fast local session fallback (~1ms) so slow auth RTT never causes false 404 for owners
+            const sessionRes = await withTimeout(
+              supabase.auth.getSession().catch(() => ({ data: { session: null } })),
+              1500,
+              { data: { session: null } },
+            );
+            viewerUserId = sessionRes.data.session?.user?.id ?? null;
+
             const {
               data: { user: authUser },
-            } = await withTimeout(supabase.auth.getUser(), 2000, { data: { user: null }, error: null });
-            viewerUserId = authUser?.id ?? null;
+            } = await withTimeout(supabase.auth.getUser(), 4500, { data: { user: null }, error: null });
+            if (authUser?.id) {
+              viewerUserId = authUser.id;
+            }
           }
         } catch {
           viewerUserId = null;
@@ -177,14 +194,19 @@ export const loadListingPagePayload = cache(
 
         // Check guest cache if user is not authenticated
         const cacheKey = raw.toLowerCase();
-        if (!viewerUserId) {
+        if (!viewerUserId && !hasAuthCookie) {
           const cached = guestPayloadCache.get(cacheKey);
           if (cached && Date.now() - cached.cachedAt < PAYLOAD_CACHE_TTL_MS) {
             return cached.payload;
           }
         }
 
-        const { listing, activeContainer } = await resolveListingRow(raw, container, viewerUserId);
+        const { listing, activeContainer } = await resolveListingRow(
+          raw,
+          container,
+          viewerUserId,
+          hasAuthCookie,
+        );
         if (!listing || listing.deletedAt) return null;
 
         // Auto-release scheduled pending_review listings once their 2-3 minute verification window has elapsed

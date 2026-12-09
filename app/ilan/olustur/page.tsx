@@ -603,43 +603,27 @@ function CreateListingContent() {
       toast.error(
         'İlanınız güvenlik kontrolünden geçemediği için yayına alınmadı. Detaylar bildirimlerinize gönderildi.',
       );
-    } else if (autoModerationState === 'scheduled') {
-      toast.success(
-        'İlanınız otomatik kontrole alındı. Herhangi bir sorun bulunmazsa 2-3 dakika içinde otomatik olarak yayına alınacaktır.',
-      );
-    } else if (isPremiumEnabled() && placements.length > 0 && simulationReady && ownerId) {
-      try {
-        const pending = createPendingPackagePayment({
-          userId: ownerId,
-          listingId: listing.id,
-          listingTitle: values.core?.title,
-          packages: placements,
-        });
-        const succeeded =
-          updatePendingPackagePayment(pending.id, 'succeeded') ?? {
-            ...pending,
-            status: 'succeeded' as const,
-          };
-        void notifyPackageActivated(ownerId, succeeded).catch(() => undefined);
-        toast.success(
-          listing.status === 'published'
-            ? 'İlanınız yayınlandı. Seçtiğiniz paketler kaydedildi (ödeme simülasyonu).'
-            : 'İlanınız incelemeye gönderildi. Seçtiğiniz paketler kaydedildi (ödeme simülasyonu).',
-        );
-      } catch {
-        toast.success(
-          listing.status === 'published'
-            ? 'İlanınız yayınlandı. Paket kaydı tamamlanamadı — daha sonra tekrar deneyebilirsiniz.'
-            : 'İlanınız incelemeye gönderildi. Paket kaydı tamamlanamadı — daha sonra tekrar deneyebilirsiniz.',
-        );
-      }
-    } else if (listing.status === 'published') {
-      toast.success('İlanınız yayınlandı');
     } else {
+      if (isPremiumEnabled() && placements.length > 0 && simulationReady && ownerId) {
+        try {
+          const pending = createPendingPackagePayment({
+            userId: ownerId,
+            listingId: listing.id,
+            listingTitle: values.core?.title,
+            packages: placements,
+          });
+          const succeeded =
+            updatePendingPackagePayment(pending.id, 'succeeded') ?? {
+              ...pending,
+              status: 'succeeded' as const,
+            };
+          void notifyPackageActivated(ownerId, succeeded).catch(() => undefined);
+        } catch {
+          // non-blocking
+        }
+      }
       toast.success(
-        categoryId === CATEGORY_IDS.hizmetler
-          ? 'İlanınız yayınlandı ve Benim Referansım kartvizitiniz oluşturuldu'
-          : 'İlanınız başarıyla yayınlandı',
+        'İlanınız alındı ve kalite kontrolüne gönderildi. Onaylandığında bildirim ile bilgilendirileceksiniz.',
       );
     }
 
@@ -652,9 +636,10 @@ function CreateListingContent() {
       ? getModuleListingDetailPath(categoryId, targetIdentifier)
       : `/kategori/${categoryId === CATEGORY_IDS.isBul ? 'is-ariyorum' : 'ilanlar'}`);
 
-    console.log('[CreateListingPage] Successfully published, navigating to:', redirectPath);
+    console.log('[CreateListingPage] Successfully submitted for verification, navigating to:', redirectPath);
 
     if (typeof window !== 'undefined') {
+      await new Promise((resolve) => window.setTimeout(resolve, 900));
       window.location.replace(redirectPath);
     } else {
       router.replace(redirectPath);
