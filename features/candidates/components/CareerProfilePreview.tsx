@@ -211,7 +211,12 @@ function formatLocationCityDistrict(
   let cleanCity = (city || fallback || '').trim();
   cleanCity = cleanCity.replace(/İstanbul\s+(Anadolu|Avrupa)\s+Yakası/gi, 'İstanbul');
   cleanCity = cleanCity.replace(/(Anadolu|Avrupa)\s+Yakası/gi, 'İstanbul');
-  cleanCity = cleanCity.replace(/\s+/g, ' ').trim();
+  cleanCity = cleanCity
+    .split(/\s*,\s*/)
+    .map((part) => part.replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+    .filter((part, idx, arr) => arr.findIndex((p) => p.toLocaleLowerCase('tr-TR') === part.toLocaleLowerCase('tr-TR')) === idx)
+    .join(', ');
 
   let cleanDistrict = (district || '').trim();
   cleanDistrict = cleanDistrict.replace(/İstanbul\s+(Anadolu|Avrupa)\s+Yakası/gi, '');
@@ -418,13 +423,13 @@ export function SkillChips({
             <div
               key={`${val}-${idx}`}
               className={cn(
-                "flex items-center justify-between w-full p-2.5 rounded-xl border bg-white dark:bg-card/50 shadow-2xs transition-colors group",
+                "flex items-center justify-between w-full px-2.5 py-1.5 rounded-xl border bg-white dark:bg-card/50 shadow-2xs transition-colors group",
                 borderColor
               )}
             >
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className={cn('h-6 w-6 rounded-lg flex items-center justify-center shrink-0 shadow-2xs', iconBg)}>
-                  <Icon className="h-3.5 w-3.5 stroke-[2.2]" />
+              <div className="flex items-center gap-2 min-w-0">
+                <div className={cn('h-5 w-5 rounded-md flex items-center justify-center shrink-0 shadow-2xs', iconBg)}>
+                  <Icon className="h-3 w-3 stroke-[2.2]" />
                 </div>
                 <span className="text-xs font-bold text-slate-800 dark:text-foreground truncate leading-tight">
                   {val}
@@ -979,13 +984,12 @@ export function CareerProfilePreview({
         isCompact ? "gap-3.5 sm:gap-4" : "gap-5"
       )}>
         <aside className={cn(
-          "space-y-3 sm:space-y-3.5 pb-4 border-b lg:pb-0 lg:border-b-0 lg:border-r lg:pr-5",
+          "space-y-2.5 pb-4 border-b lg:pb-0 lg:border-b-0 lg:border-r lg:pr-5",
           isHire
             ? "border-emerald-200/90 dark:border-emerald-800/50"
             : "border-sky-200/90 dark:border-sky-800/50",
-          !isCompact && "sm:space-y-4"
         )}>
-          <div className={cn("rounded-2xl border bg-white dark:bg-card", isCompact ? "p-3.5 sm:p-4" : "p-4 sm:p-5", theme.cardBorder, theme.cardGlow)}>
+          <div className={cn("rounded-2xl border bg-white dark:bg-card p-3.5", theme.cardBorder, theme.cardGlow)}>
             <div className="flex items-center gap-1.5 mb-2">
               <span className={cn(
                 "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wide uppercase border",
@@ -1016,7 +1020,7 @@ export function CareerProfilePreview({
           </div>
 
           {hasEducation ? (
-            <div className={cn("rounded-2xl border bg-white dark:bg-card space-y-2.5", isCompact ? "p-3 sm:p-3.5" : "p-4 sm:p-5", theme.cardBorder, theme.cardGlow)}>
+            <div className={cn("rounded-2xl border bg-white dark:bg-card space-y-2 p-3.5", theme.cardBorder, theme.cardGlow)}>
               <div className={cn("flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider", theme.headerText)}>
                 <GraduationCap className="h-4 w-4" />
                 <span>{isHire ? 'ARANAN EĞİTİM' : 'EĞİTİM'}</span>
@@ -1053,7 +1057,7 @@ export function CareerProfilePreview({
           ) : null}
 
           {hasCertificatesOrLanguages ? (
-            <div className={cn("rounded-2xl border bg-white dark:bg-card space-y-2.5", isCompact ? "p-3 sm:p-3.5" : "p-4 sm:p-5", theme.cardBorder, theme.cardGlow)}>
+            <div className={cn("rounded-2xl border bg-white dark:bg-card space-y-2 p-3.5", theme.cardBorder, theme.cardGlow)}>
               <div className={cn("flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider", theme.headerText)}>
                 <Award className="h-4 w-4" />
                 <span>{isHire ? 'ARANAN DİL ve SERTİFİKA' : 'SERTİFİKA / DİL'}</span>
@@ -1107,22 +1111,22 @@ export function CareerProfilePreview({
           ) : null}
 
           {workPreferenceFacts.length > 0 ? (
-            <div className={cn("rounded-2xl border bg-white dark:bg-card space-y-2.5", isCompact ? "p-3 sm:p-3.5" : "p-4 sm:p-5", theme.cardBorder, theme.cardGlow)}>
+            <div className={cn("rounded-2xl border bg-white dark:bg-card space-y-2 p-3.5", theme.cardBorder, theme.cardGlow)}>
               <div className={cn("flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider", theme.headerText)}>
                 <Briefcase className="h-4 w-4" />
                 <span>{isHire ? 'ÇALIŞMA ŞARTLARI' : 'ÇALIŞMA TERCİHLERİ'}</span>
               </div>
-              <div className="space-y-2">
+              <div className="grid grid-cols-2 gap-x-2.5 gap-y-2">
                 {workPreferenceFacts.map((fact, idx) => {
                   const IconComponent = fact.icon;
                   return (
-                    <div key={idx} className="flex items-start gap-2.5">
+                    <div key={idx} className="flex items-start gap-1.5 min-w-0">
                       <IconComponent className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400 dark:text-muted-foreground" />
                       <div className="min-w-0 flex-1">
-                        <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400 dark:text-muted-foreground">
+                        <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400 dark:text-muted-foreground truncate">
                           {fact.label}
                         </p>
-                        <p className="truncate text-xs sm:text-[13px] font-semibold text-slate-800 dark:text-foreground mt-0.5">
+                        <p className="truncate text-xs font-semibold text-slate-800 dark:text-foreground mt-0.5">
                           {fact.value}
                         </p>
                       </div>
@@ -1279,12 +1283,12 @@ export function CareerProfilePreview({
           )}
         </aside>
 
-        <main className="space-y-4">
+        <main className="space-y-3">
           {/* 1. ÜST ÖZET & VURGU KARTI */}
           {summary ? (
             <div
               className={cn(
-                'rounded-2xl border bg-white dark:bg-card p-4 sm:p-5 shadow-xs flex items-center gap-4',
+                'rounded-2xl border bg-white dark:bg-card p-3.5 sm:p-4 shadow-xs flex items-center gap-3.5',
                 isHire
                   ? 'border-emerald-100 dark:border-emerald-950/60'
                   : 'border-blue-100 dark:border-blue-950/60',
@@ -1309,7 +1313,7 @@ export function CareerProfilePreview({
           {/* 2. ORTA BÖLÜM: DENEYİMLER / NİTELİKLER & UZMANLIK ALANLARI */}
           <div
             className={cn(
-              'rounded-2xl border bg-white dark:bg-card p-5 sm:p-6 shadow-xs space-y-4 sm:space-y-5',
+              'rounded-2xl border bg-white dark:bg-card p-4 shadow-xs space-y-3',
               isHire
                 ? 'border-emerald-100/90 dark:border-border'
                 : 'border-blue-100/90 dark:border-border',
@@ -1510,10 +1514,10 @@ export function CareerProfilePreview({
                     </span>
                   </div>
 
-                  <div className="space-y-2 pt-1">
+                  <div className="space-y-1.5 pt-0.5">
                     <SkillChips
                       values={isHire ? displaySkills : allSkills}
-                      limit={8}
+                      limit={6}
                       layout="column"
                       variant={isHire ? 'hire' : 'seeker'}
                     />
