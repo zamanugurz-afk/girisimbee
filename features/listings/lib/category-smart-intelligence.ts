@@ -470,7 +470,10 @@ export function reconcileCategoryFieldConsistency(
   if (categoryId === CATEGORY_IDS.isBul || categoryId === CATEGORY_IDS.iseAl) {
     if (changedKey === 'workplacePreference') {
       const wp = normTr(values.workplacePreference);
-      if (hasWordMatch(wp, ['uzaktan', 'remote']) && !values.preferredCity) {
+      const hasCity = Array.isArray(values.preferredCity)
+        ? values.preferredCity.length > 0
+        : Boolean(String(values.preferredCity ?? '').trim());
+      if (hasWordMatch(wp, ['uzaktan', 'remote']) && !hasCity) {
         patch.preferredCity = 'Belirtilmedi';
       }
     }

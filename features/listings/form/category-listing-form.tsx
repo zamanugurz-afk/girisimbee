@@ -2464,6 +2464,8 @@ export function CategoryListingForm({
       return true;
     }
 
+    let stepCustomFieldsForValidation = mergedCustomFields;
+
     if (isCareerPreferenceStep) {
       const effectiveFields = { ...mergedCustomFields };
       const prefPatch: Record<string, unknown> = {};
@@ -2483,9 +2485,25 @@ export function CategoryListingForm({
         effectiveFields.preferredRoles = [role];
         prefPatch.preferredRoles = [role];
       }
+      const hasPrefCity = Boolean(
+        Array.isArray(effectiveFields.preferredCity)
+          ? effectiveFields.preferredCity.length > 0
+          : String(effectiveFields.preferredCity ?? '').trim(),
+      );
+      if (!hasPrefCity) {
+        const isRemotePref = /uzaktan|remote/i.test(String(effectiveFields.workplacePreference ?? ''));
+        const fallbackCity = isRemotePref
+          ? 'Belirtilmedi'
+          : String(effectiveFields.residenceCity ?? '').trim();
+        if (fallbackCity) {
+          effectiveFields.preferredCity = fallbackCity;
+          prefPatch.preferredCity = fallbackCity;
+        }
+      }
       if (Object.keys(prefPatch).length > 0) {
         mutateCustomFields((prev) => ({ ...prev, ...prefPatch }), 'validateStep:careerPrefAutofill');
       }
+      stepCustomFieldsForValidation = effectiveFields;
       const preferenceErrors = validateCareerPreferencesStep(effectiveFields);
       if (Object.keys(preferenceErrors).length > 0) {
         setFieldErrors(preferenceErrors);
@@ -2572,14 +2590,14 @@ export function CategoryListingForm({
         stepValidationInput(currentStep, visibleStepCustomKeys),
         {
           core: formValues.core,
-          customFields: mergedCustomFields,
+          customFields: stepCustomFieldsForValidation,
           tags: formValues.tags,
           images: formValues.images,
         },
         'full',
       );
 
-      const otherDetailErrors = collectOtherDetailErrors(mergedCustomFields, stepCustomKeys);
+      const otherDetailErrors = collectOtherDetailErrors(stepCustomFieldsForValidation, stepCustomKeys);
       if (Object.keys(otherDetailErrors).length > 0) {
         setFieldErrors(otherDetailErrors);
         scheduleScrollToFirstError(otherDetailErrors);
@@ -4506,12 +4524,15 @@ export function CategoryListingForm({
                           ? 'Çalışma şekli ve pozisyon lokasyonu nedir?'
                           : 'Tercih ettiğiniz çalışma şekli ve şehir neresi?',
                         hint: 'Pozisyonunuza göre uzaktan, hibrit veya iş yeri seçenekleri önceliklendirilir.',
+                        incompleteMessage: 'Devam etmek için Çalışma Tercihi, Çalışma Modeli ve Tercih Edilen İl alanlarını seçin.',
                         imageUrl: '/images/listing-slides/location-city.jpg',
                         autoAdvanceTrigger: 'select',
                         completionFingerprint: `${String(mergedCustomFields.workType ?? '')}|${String(mergedCustomFields.workplacePreference ?? '')}|${String(mergedCustomFields.preferredCity ?? '')}`,
                         isComplete: Boolean(
                           String(mergedCustomFields.workType ?? '').trim() &&
-                            String(mergedCustomFields.workplacePreference ?? '').trim(),
+                            String(mergedCustomFields.workplacePreference ?? '').trim() &&
+                            (/uzaktan|remote/i.test(String(mergedCustomFields.workplacePreference ?? '')) ||
+                              String(mergedCustomFields.preferredCity ?? '').trim()),
                         ),
                         render: () => (
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
