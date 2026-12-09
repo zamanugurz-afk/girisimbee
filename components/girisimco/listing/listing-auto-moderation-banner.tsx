@@ -46,9 +46,11 @@ export function ListingAutoModerationBanner({
         const data = (await res.json()) as { state?: string; status?: string };
         if (data.status === 'published' || data.state === 'published') {
           toast.success('İlanınız yayına alındı.');
+          window.dispatchEvent(new CustomEvent('Girisimbee:notifications-changed'));
           router.refresh();
         } else if (data.status === 'rejected' || data.state === 'category_mismatch') {
           toast.error('İlanınız kategori uyumsuzluğu nedeniyle yayına alınmadı. Detaylar bildirimlerinize gönderildi.');
+          window.dispatchEvent(new CustomEvent('Girisimbee:notifications-changed'));
           router.refresh();
         }
       } catch {

@@ -121,9 +121,17 @@ export function MarketplaceNotificationsBell({ className }: { className?: string
       if (!user?.id) return;
       setOpenPayments(listOpenPendingPackagePayments(user.id));
     };
+    const onNotificationsChanged = () => {
+      if (!user?.id) return;
+      void refresh();
+    };
     window.addEventListener('Girisimbee:pending-payments-changed', onPaymentsChanged);
-    return () => window.removeEventListener('Girisimbee:pending-payments-changed', onPaymentsChanged);
-  }, [user?.id]);
+    window.addEventListener('Girisimbee:notifications-changed', onNotificationsChanged);
+    return () => {
+      window.removeEventListener('Girisimbee:pending-payments-changed', onPaymentsChanged);
+      window.removeEventListener('Girisimbee:notifications-changed', onNotificationsChanged);
+    };
+  }, [user?.id, refresh]);
 
   useEffect(() => {
     if (open) void refresh();
