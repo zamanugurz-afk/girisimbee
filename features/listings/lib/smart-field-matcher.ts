@@ -266,7 +266,7 @@ export function normalizeForIntentMatching(text: string): string {
     .trim();
 }
 
-/** Calculate match score between input text and an option */
+/** Calculate match score between input text and an option (Turkish prefix & word-boundary safe) */
 export function calculateMatchScore(
   inputText: string,
   option: string,
@@ -279,46 +279,50 @@ export function calculateMatchScore(
 
   if (!normInput || !normOption) return 0;
 
+  const inputWords = normInput.split(' ').filter((w) => w.length >= 2);
+  const optionWords = normOption.split(' ').filter((w) => w.length >= 3);
+  const hasPhrase = (haystack: string, phrase: string) =>
+    new RegExp(`(?:^|\\s)${phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:$|\\s)`).test(haystack);
+
   let score = 0;
 
-  // 1. Direct contains match in option text
-  if (normInput.includes(normOption)) {
+  // 1. Exact phrase match with word boundaries (prevents "koyun" from matching "oyun"!)
+  if (hasPhrase(normInput, normOption)) {
     score += 120;
-  } else if (normOption.includes(normInput)) {
+  } else if (hasPhrase(normOption, normInput)) {
     score += 100;
   }
 
-  // 2. Word-level overlap with option text
-  const inputWords = normInput.split(' ').filter((w) => w.length >= 3);
-  const optionWords = normOption.split(' ').filter((w) => w.length >= 3);
-
+  // 2. Word-level exact or Turkish stem-prefix overlap (never middle-of-word substring!)
   for (const iw of inputWords) {
+    if (iw.length < 3) continue;
     for (const ow of optionWords) {
       if (iw === ow) {
-        score += 40;
-      } else if (ow.includes(iw) || iw.includes(ow)) {
-        score += 20;
+        score += 45;
+      } else if (
+        (ow.length >= 4 && iw.startsWith(ow)) ||
+        (iw.length >= 4 && ow.startsWith(iw))
+      ) {
+        score += 25;
       }
     }
   }
 
-  // 3. Synonym ve domain keywords match
+  // 3. Synonym ve domain keywords match (word-boundary or Turkish prefix only!)
   if (customKeywords && customKeywords.length > 0) {
     for (const kw of customKeywords) {
       const normKw = normalizeForIntentMatching(kw);
       if (!normKw) continue;
 
-      if (normInput.includes(normKw)) {
-        // Multi-word phrase matches get higher score
-        score += normKw.includes(' ') ? 80 : 50;
-      } else {
-        // Word token overlap with keyword
-        const kwWords = normKw.split(' ').filter((w) => w.length >= 3);
-        for (const iw of inputWords) {
-          if (kwWords.includes(iw)) {
-            score += 35;
-          }
+      if (normKw.includes(' ')) {
+        if (hasPhrase(normInput, normKw)) {
+          score += 85;
         }
+      } else if (hasPhrase(normInput, normKw)) {
+        score += 65;
+      } else if (normKw.length >= 4 && inputWords.some((iw) => iw.startsWith(normKw))) {
+        // Turkish suffix handling: "ciftligim" startsWith "ciftli", "koyunculuk" startsWith "koyun"
+        score += 55;
       }
     }
   }

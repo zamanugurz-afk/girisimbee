@@ -158,4 +158,12 @@ describe('seeking-smart-intelligence', () => {
     const saglikMatches = filterAndRankOptionsByQuery(INVESTOR_SECTOR_OPTIONS, 'saglik');
     expect(saglikMatches[0]).toBe('Sağlık teknolojisi');
   });
+
+  it('matches "Koyun Çiftliğim için Ortak Arıyorum" to Tarım teknolojisi and NEVER Oyun', () => {
+    const res = rankSeekingFieldOptions('sector', INVESTOR_SECTOR_OPTIONS, {
+      title: 'Koyun Çiftliğim için Ortak Arıyorum',
+    });
+    expect(res.rankedOptions[0]).toBe('Tarım teknolojisi');
+    expect(res.recommendedSet.has('Oyun')).toBe(false);
+  });
 });

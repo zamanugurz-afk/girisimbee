@@ -54,14 +54,17 @@ const INVESTOR_SECTOR_KEYWORDS: Record<string, string[]> = {
   ],
   'Üretim ve Sanayi': [
     'uretim', 'sanayi', 'fabrika', 'cnc', '3d yazici', 'donanim', 'hardware',
-    'robot', 'endustri', 'imalat', 'iot', 'makine',
+    'robot', 'endustri', 'imalat', 'iot', 'makine', 'atolye', 'tekstil',
+    'konfeksiyon', 'mobilya', 'marangoz', 'metal', 'plastik', 'ambalaj', 'matbaa', 'tesis',
   ],
   'Gıda teknolojisi': [
     'gida', 'foodtech', 'yemek', 'restoran', 'kafe', 'mutfak', 'bulut mutfak',
-    'organik', 'icecek', 'kahve', 'paket servis', 'beslenme',
+    'organik', 'icecek', 'kahve', 'paket servis', 'beslenme', 'mandira', 'peynir',
+    'sut urun', 'kasap', 'firin', 'pastane', 'kahvalti', 'lokanta', 'doner', 'tatli',
   ],
   'Perakende': [
     'perakende', 'magaza', 'market', 'sube', 'butik', 'zincir', 'satis noktasi', 'kiosk',
+    'dukkan', 'toptan', 'giyim', 'ayakkabi', 'kozmetik', 'kirtasiye', 'petshop',
   ],
   'Lojistik': [
     'lojistik', 'kargo', 'teslimat', 'filo', 'depo', 'soguk zincir', 'nakliye',
@@ -91,7 +94,10 @@ const INVESTOR_SECTOR_KEYWORDS: Record<string, string[]> = {
     'iklim', 'karbon', 'surdurulebilir', 'geri donusum', 'atik', 'yesil donusum', 'esg',
   ],
   'Tarım teknolojisi': [
-    'tarim', 'agritech', 'sera', 'ciftci', 'sulama', 'gubre', 'hayvancilik', 'hasat', 'topraksiz',
+    'tarim', 'agritech', 'sera', 'ciftci', 'ciftli', 'ciftlik', 'sulama', 'gubre',
+    'hayvan', 'hayvancilik', 'besici', 'koyun', 'kuzu', 'keci', 'inek', 'sigir',
+    'buyukbas', 'kucukbas', 'mandira', 'sut', 'tavuk', 'kumes', 'yumurta',
+    'aricilik', 'bal', 'zeytin', 'bagcilik', 'meyve', 'sebze', 'hasat', 'topraksiz', 'tarla', 'mera',
   ],
   'İnsan kaynakları teknolojisi': [
     'insan kaynaklari', 'hrtech', 'ise alim', 'kariyer', 'cv', 'bordro', 'yetenek', 'performans',
