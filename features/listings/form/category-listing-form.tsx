@@ -4860,11 +4860,12 @@ export function CategoryListingForm({
                               extendedCities={usesExtendedCities && bp.coreKeys.includes('city')}
                               cityRequired={bp.coreKeys.includes('city')}
                               districtRequired={bp.coreKeys.includes('city')}
-                              allowLocationNotSpecified={isNonPhysicalProductContext({
+                              allowLocationNotSpecified={isNonPhysicalCategoryContext({
                                 categoryId,
                                 sector: customFields.sector,
                                 businessModel: customFields.businessModel,
                                 title: core.title,
+                                values: mergedCustomFields,
                               })}
                               labels={coreFieldLabels}
                               fieldUi={coreFieldUi}
