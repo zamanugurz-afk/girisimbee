@@ -682,6 +682,9 @@ function CreateListingContent() {
           <CorporateCompanyProfileForm
             categoryLabel={categoryId === CATEGORY_IDS.bayilikAl ? 'Franchise ve Bayilik' : 'İşe Alım ve İşveren'}
             defaultEmail={user?.email}
+            defaultName={user?.displayName}
+            defaultPhone={(user as { phone?: string | null } | null)?.phone}
+            themeColor={categoryId === CATEGORY_IDS.bayilikAl ? 'rose' : 'teal'}
             onSubmit={handleCompanyProfileCreate}
             onBack={resetCategorySelection}
           />
@@ -689,17 +692,17 @@ function CreateListingContent() {
       ) : isReady && formListingType && categoryId ? (
         <div className="w-full flex flex-col">
           {userCompanies.length > 0 && (
-            <div className="mb-2 shrink-0 rounded-xl border border-emerald-500/20 bg-emerald-50/50 dark:bg-emerald-950/20 px-3.5 py-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
+            <div className="mb-2 shrink-0 rounded-xl border border-teal-500/20 bg-teal-50/50 dark:bg-teal-950/20 px-3.5 py-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
               <div className="flex items-center gap-2.5 text-xs">
-                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shrink-0">
+                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20 shrink-0">
                   <Building2 className="w-3.5 h-3.5" />
                 </span>
                 <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">İlan Yayıncısı:</span>
                 <span className="text-xs font-bold text-slate-900 dark:text-white">
-                  🏢 {activeCompany?.name || userCompanies[0].name}
+                  {activeCompany?.name || userCompanies[0].name}
                 </span>
               </div>
-              <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-md self-start sm:self-center">
+              <span className="text-[10px] font-semibold text-teal-700 dark:text-teal-300 bg-teal-500/15 px-2 py-0.5 rounded-md self-start sm:self-center">
                 Doğrulanmış İş Yeri Profili
               </span>
             </div>

@@ -465,6 +465,16 @@ export function CategoryListingForm({
   // Auto-fill active company info if fields are empty
   useEffect(() => {
     if (activeCompany) {
+      const compMeta = (activeCompany.metadata ?? {}) as Record<string, unknown>;
+      const compDistrict = typeof compMeta.district === 'string' ? compMeta.district.trim() : '';
+      const compPhone = typeof compMeta.phone === 'string' ? compMeta.phone.trim() : '';
+      const primarySectorField = fieldByKey.get('primarySector');
+      const allowedSectors = Array.isArray(primarySectorField?.options) ? primarySectorField.options : null;
+      const validIndustry =
+        activeCompany.industry && (!allowedSectors || allowedSectors.includes(activeCompany.industry))
+          ? activeCompany.industry
+          : null;
+
       if (fieldByKey.has('companyName')) {
         setCustomFields((prev) => {
           if (!prev.companyName) {
@@ -473,11 +483,20 @@ export function CategoryListingForm({
               companyName: activeCompany.name,
               companyId: activeCompany.id,
               companySlug: activeCompany.slug,
-              ...(activeCompany.industry && !prev.primarySector ? { primarySector: activeCompany.industry } : {}),
+              ...(validIndustry && !prev.primarySector ? { primarySector: validIndustry } : {}),
+              ...(activeCompany.city && fieldByKey.has('preferredCity') && !prev.preferredCity
+                ? { preferredCity: activeCompany.city }
+                : {}),
+              ...(compDistrict && fieldByKey.has('preferredDistrict') && !prev.preferredDistrict
+                ? { preferredDistrict: compDistrict }
+                : {}),
             };
           }
           return prev;
         });
+      }
+      if (compPhone) {
+        setContactPhone((prev) => prev || compPhone);
       }
       if (fieldByKey.has('businessName')) {
         setCustomFields((prev) => {
@@ -4137,6 +4156,7 @@ export function CategoryListingForm({
                           eyebrow: 'Şirket ve Sektör',
                           question: 'Şirketinizin adı ve faaliyet gösterdiği sektör nedir?',
                           hint: 'Sektör seçiminiz bir sonraki adımdaki pozisyon listesini otomatik önceliklendirir.',
+                          incompleteMessage: 'Devam etmek için Firma / Şirket Adı ve Faaliyet Sektörü alanlarını doldurun.',
                           imageUrl: '/images/listing-slides/title-brand.jpg',
                           autoAdvanceTrigger: 'text',
                           completionFingerprint: `${String(mergedCustomFields.companyName ?? '')}|${String(mergedCustomFields.primarySector ?? '')}`,
@@ -4171,6 +4191,7 @@ export function CategoryListingForm({
                           eyebrow: 'Pozisyon ve Seviye',
                           question: 'Hangi pozisyon ve deneyim seviyesinde aday arıyorsunuz?',
                           hint: 'Seçtiğiniz sektöre uygun pozisyonlar üst sırada listelenir.',
+                          incompleteMessage: 'Devam etmek için Açık Pozisyon ve Aranan Seviye alanlarını seçin.',
                           imageUrl: '/images/listing-slides/career-talent.jpg',
                           autoAdvanceTrigger: 'select',
                           completionFingerprint: `${String(mergedCustomFields.desiredRole ?? '')}|${String(mergedCustomFields.experienceLevel ?? '')}`,
@@ -4365,6 +4386,46 @@ export function CategoryListingForm({
                       ),
                     });
                   } else if (currentStep.id === 'education' || currentStep.id === 'profile') {
+                    if (isHire) {
+                      careerSlides.push({
+                        id: 'hire-role-needs-slide',
+                        eyebrow: 'Görev ve Beklentiler',
+                        question: 'Pozisyonun temel sorumlulukları ve başarı beklentisi nelerdir?',
+                        hint: 'Seçtiğiniz açık pozisyona ve seviyeye en uygun sorumluluklar otomatik önceliklendirilir.',
+                        incompleteMessage: 'Devam etmek için en az bir Aranan Temel Sorumluluk seçin.',
+                        imageUrl: '/images/listing-slides/value-proposition.jpg',
+                        autoAdvanceTrigger: 'select',
+                        completionFingerprint: `${String(mergedCustomFields.requiredResponsibilities ?? '')}|${String(mergedCustomFields.requiredAchievements ?? '')}`,
+                        isComplete: Boolean(
+                          String(mergedCustomFields.requiredResponsibilities ?? '').trim() ||
+                            String(mergedCustomFields.requiredResponsibilitiesOther ?? '').trim(),
+                        ),
+                        render: () => (
+                          <HireRoleNeedsEditor
+                            value={{
+                              requiredResponsibilities: String(mergedCustomFields.requiredResponsibilities ?? ''),
+                              requiredResponsibilitiesOther: String(mergedCustomFields.requiredResponsibilitiesOther ?? ''),
+                              requiredAchievements: String(mergedCustomFields.requiredAchievements ?? ''),
+                              requiredAchievementsOther: String(mergedCustomFields.requiredAchievementsOther ?? ''),
+                            }}
+                            onChange={(patch) => {
+                              for (const [k, v] of Object.entries(patch)) {
+                                setCustomField(k, v);
+                              }
+                            }}
+                            disabled={disabled || isBusy}
+                            sector={careerSector}
+                            role={careerRole}
+                            experienceLevel={String(mergedCustomFields.experienceLevel ?? '')}
+                            themeColor="teal"
+                            errors={{
+                              requiredResponsibilities: resolveFieldError(fieldErrors, 'requiredResponsibilities'),
+                              requiredAchievements: resolveFieldError(fieldErrors, 'requiredAchievements'),
+                            }}
+                          />
+                        ),
+                      });
+                    }
                     careerSlides.push(
                       {
                         id: 'career-education-slide',
@@ -4564,11 +4625,17 @@ export function CategoryListingForm({
                         question: isHire
                           ? 'Sunulan maaş aralığı ve başlangıç zamanı nedir?'
                           : 'Maaş beklentiniz ve işe başlangıç durumunuz nedir?',
-                        hint: 'İsterseniz maaş alanı için Belirtilmedi seçeneğini kullanabilirsiniz.',
+                        hint: 'İsterseniz maaş alanı için Görüşmede belirlenecek / Belirtmek istemiyorum seçeneğini kullanabilirsiniz.',
+                        incompleteMessage: isHire
+                          ? 'Devam etmek için Maaş Aralığı ve İşe Başlama alanlarını seçin.'
+                          : 'Devam etmek için İşe Başlama Uygunluğu alanını seçin.',
                         imageUrl: '/images/listing-slides/funding-capital.jpg',
                         autoAdvanceTrigger: 'select',
                         completionFingerprint: `${String(mergedCustomFields[salaryKey] ?? '')}|${String(mergedCustomFields.availability ?? '')}`,
-                        isComplete: Boolean(String(mergedCustomFields.availability ?? '').trim()),
+                        isComplete: Boolean(
+                          String(mergedCustomFields.availability ?? '').trim() &&
+                            (!isHire || String(mergedCustomFields[salaryKey] ?? '').trim()),
+                        ),
                         render: () => (
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
                             {([salaryKey, 'availability'] as const).map((k) => {
