@@ -547,68 +547,163 @@ export function computeSeekingSmartCascade(
   if (!val) return extras;
 
   const isEmpty = (k: string) => !asText(currentValues[k]);
+  const curProduct = asText(currentValues.productStatus);
+  const curStage = asText(currentValues.stage);
+  const curRevenue = asText(currentValues.revenueStatus);
+  const curTraction = asText(currentValues.tractionStatus);
+
+  const COMMERCIAL_STAGES = new Set(['Gelir elde ediliyor', 'Büyüme aşaması', 'Ölçeklenme aşaması']);
+  const EARLY_PRODUCTS = new Set(['Fikir', 'Prototip']);
 
   if (changedKey === 'stage') {
     if (val === 'Fikir aşaması') {
-      if (isEmpty('productStatus')) extras.productStatus = 'Fikir';
-      if (isEmpty('revenueStatus')) extras.revenueStatus = 'Gelir yok';
-      if (isEmpty('tractionStatus')) extras.tractionStatus = 'Müşteri yok';
+      if (!curProduct || curProduct === 'Canlı ürün' || curProduct === 'Ticari olarak aktif' || curProduct === 'Ölçekleniyor') {
+        extras.productStatus = 'Fikir';
+      }
+      if (!curRevenue || curRevenue !== 'Gelir yok') {
+        extras.revenueStatus = 'Gelir yok';
+      }
+      if (!curTraction || (curTraction !== 'Müşteri yok' && curTraction !== 'Pilot')) {
+        extras.tractionStatus = 'Müşteri yok';
+      }
     } else if (val === 'MVP aşaması') {
-      if (isEmpty('productStatus')) extras.productStatus = 'MVP';
+      if (!curProduct || curProduct === 'Fikir' || curProduct === 'Ölçekleniyor') {
+        extras.productStatus = 'MVP';
+      }
+      if (curRevenue === 'Büyüyen gelir') {
+        extras.revenueStatus = 'İlk gelir';
+      }
+      if (curTraction === 'Ölçeklenen müşteri tabanı') {
+        extras.tractionStatus = 'Pilot';
+      }
     } else if (val === 'İlk müşteriler') {
-      if (isEmpty('productStatus')) extras.productStatus = 'Beta';
-      if (isEmpty('tractionStatus')) extras.tractionStatus = 'İlk müşteriler';
+      if (!curProduct || curProduct === 'Fikir') {
+        extras.productStatus = 'Beta';
+      }
+      if (!curTraction || curTraction === 'Müşteri yok') {
+        extras.tractionStatus = 'İlk müşteriler';
+      }
     } else if (val === 'Gelir elde ediliyor') {
-      if (isEmpty('productStatus')) extras.productStatus = 'Canlı ürün';
-      if (isEmpty('revenueStatus')) extras.revenueStatus = 'Düzenli gelir';
+      if (!curProduct || EARLY_PRODUCTS.has(curProduct)) {
+        extras.productStatus = 'Canlı ürün';
+      }
+      if (!curRevenue || curRevenue === 'Gelir yok') {
+        extras.revenueStatus = 'Düzenli gelir';
+      }
+      if (!curTraction || curTraction === 'Müşteri yok') {
+        extras.tractionStatus = 'Aktif müşteri tabanı';
+      }
     } else if (val === 'Büyüme aşaması') {
-      if (isEmpty('productStatus')) extras.productStatus = 'Ticari olarak aktif';
-      if (isEmpty('revenueStatus')) extras.revenueStatus = 'Büyüyen gelir';
-      if (isEmpty('tractionStatus')) extras.tractionStatus = 'Aktif müşteri tabanı';
+      if (!curProduct || EARLY_PRODUCTS.has(curProduct) || curProduct === 'MVP') {
+        extras.productStatus = 'Ticari olarak aktif';
+      }
+      if (!curRevenue || curRevenue === 'Gelir yok') {
+        extras.revenueStatus = 'Büyüyen gelir';
+      }
+      if (!curTraction || curTraction === 'Müşteri yok' || curTraction === 'Pilot') {
+        extras.tractionStatus = 'Aktif müşteri tabanı';
+      }
     } else if (val === 'Ölçeklenme aşaması') {
-      if (isEmpty('productStatus')) extras.productStatus = 'Ölçekleniyor';
-      if (isEmpty('revenueStatus')) extras.revenueStatus = 'Büyüyen gelir';
-      if (isEmpty('tractionStatus')) extras.tractionStatus = 'Ölçeklenen müşteri tabanı';
+      if (!curProduct || (curProduct !== 'Ticari olarak aktif' && curProduct !== 'Ölçekleniyor')) {
+        extras.productStatus = 'Ölçekleniyor';
+      }
+      if (!curRevenue || curRevenue === 'Gelir yok' || curRevenue === 'İlk gelir') {
+        extras.revenueStatus = 'Büyüyen gelir';
+      }
+      if (!curTraction || curTraction === 'Müşteri yok' || curTraction === 'Pilot' || curTraction === 'İlk müşteriler') {
+        extras.tractionStatus = 'Ölçeklenen müşteri tabanı';
+      }
     }
   }
 
   if (changedKey === 'productStatus') {
     if (val === 'Fikir') {
-      if (isEmpty('stage')) extras.stage = 'Fikir aşaması';
-      if (isEmpty('revenueStatus')) extras.revenueStatus = 'Gelir yok';
-      if (isEmpty('tractionStatus')) extras.tractionStatus = 'Müşteri yok';
-    } else if (val === 'MVP') {
-      if (isEmpty('stage')) extras.stage = 'MVP aşaması';
+      if (!curStage || COMMERCIAL_STAGES.has(curStage) || curStage === 'İlk müşteriler') {
+        extras.stage = 'Fikir aşaması';
+      }
+      if (!curRevenue || curRevenue !== 'Gelir yok') {
+        extras.revenueStatus = 'Gelir yok';
+      }
+      if (!curTraction || (curTraction !== 'Müşteri yok' && curTraction !== 'Pilot')) {
+        extras.tractionStatus = 'Müşteri yok';
+      }
+    } else if (val === 'Prototip' || val === 'MVP') {
+      if (!curStage || curStage === 'Fikir aşaması' || curStage === 'Ölçeklenme aşaması') {
+        extras.stage = 'MVP aşaması';
+      }
+    } else if (val === 'Beta') {
+      if (!curStage || curStage === 'Fikir aşaması') {
+        extras.stage = 'İlk müşteriler';
+      }
+    } else if (val === 'Canlı ürün' || val === 'Ticari olarak aktif') {
+      if (!curStage || curStage === 'Fikir aşaması') {
+        extras.stage = 'Gelir elde ediliyor';
+        if (!curRevenue || curRevenue === 'Gelir yok') {
+          extras.revenueStatus = 'İlk gelir';
+        }
+        if (!curTraction || curTraction === 'Müşteri yok') {
+          extras.tractionStatus = 'İlk müşteriler';
+        }
+      }
     } else if (val === 'Ölçekleniyor') {
-      if (isEmpty('stage')) extras.stage = 'Ölçeklenme aşaması';
+      if (!curStage || curStage === 'Fikir aşaması' || curStage === 'MVP aşaması') {
+        extras.stage = 'Ölçeklenme aşaması';
+      }
+      if (!curRevenue || curRevenue === 'Gelir yok') {
+        extras.revenueStatus = 'Büyüyen gelir';
+      }
+      if (!curTraction || curTraction === 'Müşteri yok' || curTraction === 'Pilot') {
+        extras.tractionStatus = 'Ölçeklenen müşteri tabanı';
+      }
     }
   }
 
   // Logical consistency: revenue implies paying customers (cannot stay "Müşteri yok")
   if (changedKey === 'revenueStatus') {
-    const currentTraction = asText(currentValues.tractionStatus);
-    if (val === 'İlk gelir') {
-      if (!currentTraction || currentTraction === 'Müşteri yok') {
+    if (val === 'Gelir yok') {
+      if (COMMERCIAL_STAGES.has(curStage)) {
+        extras.stage = curTraction === 'Müşteri yok' ? 'MVP aşaması' : 'İlk müşteriler';
+      }
+    } else if (val === 'İlk gelir') {
+      if (!curTraction || curTraction === 'Müşteri yok') {
         extras.tractionStatus = 'İlk müşteriler';
       }
+      if (curStage === 'Fikir aşaması') {
+        extras.stage = 'Gelir elde ediliyor';
+      }
     } else if (val === 'Düzenli gelir') {
-      if (!currentTraction || currentTraction === 'Müşteri yok' || currentTraction === 'Pilot') {
+      if (!curTraction || curTraction === 'Müşteri yok' || curTraction === 'Pilot') {
         extras.tractionStatus = 'Aktif müşteri tabanı';
+      }
+      if (curStage === 'Fikir aşaması' || curStage === 'MVP aşaması') {
+        extras.stage = 'Gelir elde ediliyor';
       }
     } else if (val === 'Büyüyen gelir') {
-      if (!currentTraction || currentTraction === 'Müşteri yok' || currentTraction === 'Pilot') {
+      if (!curTraction || curTraction === 'Müşteri yok' || curTraction === 'Pilot') {
         extras.tractionStatus = 'Aktif müşteri tabanı';
+      }
+      if (curStage === 'Fikir aşaması' || curStage === 'MVP aşaması') {
+        extras.stage = 'Büyüme aşaması';
       }
     }
   }
 
-  if (changedKey === 'tractionStatus' && val === 'Müşteri yok') {
-    const currentRev = asText(currentValues.revenueStatus);
-    if (currentRev && currentRev !== 'Gelir yok') {
-      extras.revenueStatus = 'Gelir yok';
+  if (changedKey === 'tractionStatus') {
+    if (val === 'Müşteri yok') {
+      if (curRevenue && curRevenue !== 'Gelir yok') {
+        extras.revenueStatus = 'Gelir yok';
+      }
+      if (COMMERCIAL_STAGES.has(curStage) || curStage === 'İlk müşteriler') {
+        extras.stage = curProduct === 'Fikir' ? 'Fikir aşaması' : 'MVP aşaması';
+      }
+    } else if (val === 'Aktif müşteri tabanı' || val === 'Ölçeklenen müşteri tabanı') {
+      if (curStage === 'Fikir aşaması') {
+        extras.stage = 'İlk müşteriler';
+      }
     }
   }
 
+  void isEmpty;
   return extras;
 }
 

@@ -250,4 +250,24 @@ describe('seeking-smart-intelligence', () => {
     expect(draft.longDescription).toContain("500.000 TL'ye kadar");
     expect(draft.longDescription).toContain('Ürün geliştirme');
   });
+
+  it('overwrites contradictory revenueStatus and tractionStatus when switching stage between Fikir and Gelir elde ediliyor', () => {
+    const afterRevenueStage = computeSeekingSmartCascade('stage', 'Gelir elde ediliyor', {
+      productStatus: 'Fikir',
+      revenueStatus: 'Gelir yok',
+      tractionStatus: 'Müşteri yok',
+    });
+    expect(afterRevenueStage.productStatus).toBe('Canlı ürün');
+    expect(afterRevenueStage.revenueStatus).toBe('Düzenli gelir');
+    expect(afterRevenueStage.tractionStatus).toBe('Aktif müşteri tabanı');
+
+    const backToIdea = computeSeekingSmartCascade('stage', 'Fikir aşaması', {
+      productStatus: 'Canlı ürün',
+      revenueStatus: 'Düzenli gelir',
+      tractionStatus: 'Aktif müşteri tabanı',
+    });
+    expect(backToIdea.productStatus).toBe('Fikir');
+    expect(backToIdea.revenueStatus).toBe('Gelir yok');
+    expect(backToIdea.tractionStatus).toBe('Müşteri yok');
+  });
 });
