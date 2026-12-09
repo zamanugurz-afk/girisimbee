@@ -196,4 +196,12 @@ describe('listing-content-quality', () => {
     // Pure digits in a prose title are still rejected
     expect(getMeaninglessTextError('123456')).not.toBeNull();
   });
+
+  it('allows Turkish certification acronyms (SMMM, SPK, SPL, SEGEM, YMM) and catalog fields while still blocking ALL-CAPS keyboard smash', () => {
+    expect(getMeaninglessTextError('SMMM Stajyerlik / Ruhsatı, SEGEM Ruhsatı, SPK Lisansı / SPL Seviye 1-2-3')).toBeNull();
+    expect(getMeaninglessTextError('SMMM Stajyerlik / Ruhsatı', { fieldKey: 'certificates' })).toBeNull();
+    expect(getMeaninglessTextError('YMM ve TFRS/IFRS Denetim Uzmanı')).toBeNull();
+    expect(getMeaninglessTextError('ASDF')).not.toBeNull();
+    expect(getMeaninglessTextError('AAAA')).not.toBeNull();
+  });
 });

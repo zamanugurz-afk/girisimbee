@@ -230,7 +230,18 @@ const SHORT_ACRONYM_WHITELIST = new Set([
   'govtech', 'regtech', 'logitech', 'cybertech', 'devops', 'mlops', 'nocode',
   'lowcode', 'wordpress', 'shopify', 'linkedin', 'instagram', 'youtube',
   'openai', 'chatgpt', 'whatsapp', 'blockchain', 'smartwatch', 'smartphone',
-  'lightweight', 'matchmaking', 'fullstack', 'wordpress', 'crowdfunding',
+  'lightweight', 'matchmaking', 'fullstack', 'crowdfunding',
+  'smmm', 'ymm', 'spl', 'segem', 'ccna', 'ccnp', 'cissp', 'cisa', 'cism', 'ceh',
+  'cfa', 'cpa', 'acca', 'ifrs', 'tfrs', 'wfm', 'itil', 'togaf', 'myk', 'src',
+  'adr', 'brc', 'plc', 'scada', 'knx', 'sap', 'abap', 'spss', 'dgs', 'ales',
+  'yds', 'kpss', 'meb', 'osym', 'iskur', 'ohsas', 'gdpr', 'siem', 'vpn', 'dns',
+  'tcp', 'udp', 'bgp', 'ospf', 'vlan', 'sdn', 'tdd', 'bdd', 'ddd', 'cqrs',
+  'orm', 'jwt', 'saml', 'ldap', 'rbac', 'wcag', 'pwa', 'spa', 'ssr', 'ssg',
+  'cdn', 'waf', 'ddos', 'mttr', 'sla', 'slo', 'nps', 'csat', 'fcr', 'aht',
+  'ivr', 'pbx', 'voip', 'acd', 'cti', 'bpo', 'rpa', 'ocr', 'rag', 'mcp',
+  'gpu', 'fpga', 'pcb', 'smt', 'emc', 'esd', 'fmea', 'ppap', 'apqp', 'spc',
+  'msa', 'tpm', 'oee', 'jit', 'mrp', 'wms', 'tms', 'fcl', 'lcl', 'cif',
+  'fob', 'exw', 'ddp', 'gtip', 'atr', 'aeo', 'yys',
 ]);
 
 /** Valid 4-consonant clusters that occur in Turkish loanwords and tech compounds. */
@@ -286,6 +297,12 @@ function isGibberishToken(rawToken: string): boolean {
   // 2. Repeated character smash inside a word (4+ identical letters like "aaaa", "keeeeefe")
   if (/(.)\1{3,}/u.test(lowerTr)) {
     return true;
+  }
+
+  // Allow legitimate 2-6 letter ALL-CAPS acronyms (e.g. SMMM, SPK, SPL, YMM, TFRS, IFRS, HVAC, WFM, MYK, SRC)
+  // after ruling out keyboard sequences (ASDF, ZXCV) and 4+ repeated characters (AAAA).
+  if (/^[A-ZÇĞİÖŞÜ]{2,6}$/u.test(cleaned)) {
+    return false;
   }
 
   // 3. Repeated 2-char or 3-char nonsense mash (e.g. "asdasdasd", "dfdfdf", "jkjkjk")
@@ -360,7 +377,7 @@ export function detectGibberishWords(text: string): string[] {
 }
 
 const NON_PROSE_FIELD_KEY_RE =
-  /(url|website|email|mail|phone|tel|link|year|date|count|size|amount|price|budget|rent|revenue|mrr|arr|gmv|valuation|equity|share|rate|margin|fee|salary|percent|pct|period|duration|users|customers|branches|area|meter|sqm|age|tax|vkn|tckn|iban|zip|postal|code|number)$/i;
+  /(url|website|email|mail|phone|tel|link|year|date|count|size|amount|price|budget|rent|revenue|mrr|arr|gmv|valuation|equity|share|rate|margin|fee|salary|percent|pct|period|duration|users|customers|branches|area|meter|sqm|age|tax|vkn|tckn|iban|zip|postal|code|number|certificates?|certifications?|educationField|educationLevel|tools|skills|languages|desiredRole|primarySector|preferredCity|preferredDistrict|residenceCity|residenceDistrict|workType|workplacePreference|experienceLevel|availability)$/i;
 
 const NUMERIC_METRIC_VALUE_RE =
   /^[%₺$€+\-.,/\s\d]+(?:tl|usd|eur|bin|milyon|milyar|ay|yıl|yil|kişi|kisi|şube|sube|m2|m²|%)?$/i;
