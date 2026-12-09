@@ -48,6 +48,7 @@ export function ConversationalStepSlides({
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [hasOpenDropdown, setHasOpenDropdown] = useState(false);
+  const [isTextInputFocused, setIsTextInputFocused] = useState(false);
   const [slideNotice, setSlideNotice] = useState<string | null>(null);
   const initialFingerprintRef = useRef<string>('');
   const lastSlideIdRef = useRef<string>('');
@@ -175,7 +176,48 @@ export function ConversationalStepSlides({
     };
   }, []);
 
-  // Yatırımcı özetine kadar olan adımlarda tüm zorunlu alanlar dolunca (ve combobox kapalıyken) otomatik geç
+  // Metin/sayı hücresinin içindeyken (focus) otomatik geçişi başlatma; hücreden çıkınca (blur) 3 sn sayacı başlasın
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    const isTextCell = (el: Element | null): boolean => {
+      if (!el || !stage.contains(el)) return false;
+      const tag = el.tagName.toLowerCase();
+      if (tag === 'textarea') return true;
+      if (el.getAttribute('contenteditable') === 'true') return true;
+      if (tag === 'input') {
+        const type = (el.getAttribute('type') || 'text').toLowerCase();
+        return !['checkbox', 'radio', 'button', 'submit', 'reset', 'file', 'range', 'color'].includes(type);
+      }
+      return false;
+    };
+
+    const syncFocusState = () => {
+      setIsTextInputFocused(isTextCell(document.activeElement));
+    };
+
+    const handleFocusIn = (e: FocusEvent) => {
+      if (isTextCell(e.target as Element | null)) {
+        setIsTextInputFocused(true);
+      }
+    };
+
+    const handleFocusOut = () => {
+      requestAnimationFrame(syncFocusState);
+    };
+
+    syncFocusState();
+    stage.addEventListener('focusin', handleFocusIn);
+    stage.addEventListener('focusout', handleFocusOut);
+
+    return () => {
+      stage.removeEventListener('focusin', handleFocusIn);
+      stage.removeEventListener('focusout', handleFocusOut);
+    };
+  }, [currentSlideId]);
+
+  // Yatırımcı özetine kadar olan adımlarda tüm zorunlu alanlar dolunca (hücreden çıkılıp combobox kapalıyken) 3 sn sonra otomatik geç
   useEffect(() => {
     clearAutoAdvanceTimer();
     if (
@@ -183,6 +225,7 @@ export function ConversationalStepSlides({
       !currentSlideId ||
       !currentIsComplete ||
       hasOpenDropdown ||
+      isTextInputFocused ||
       currentDisableAutoAdvance
     ) {
       return;
@@ -191,7 +234,7 @@ export function ConversationalStepSlides({
       return;
     }
 
-    // Otomatik geçişlerde kullanıcının düzeltme yapabilmesi için 3 saniye bekle (her değişiklikte sıfırlanır)
+    // Hücreden çıktıktan sonra kullanıcının düzeltme yapabilmesi için 3 saniye bekle (her değişiklikte sıfırlanır)
     const delayMs = 3000;
     autoAdvanceTimerRef.current = setTimeout(() => {
       goNextSlideRef.current();
@@ -207,6 +250,7 @@ export function ConversationalStepSlides({
     currentTrigger,
     disabled,
     hasOpenDropdown,
+    isTextInputFocused,
   ]);
 
   // Enter tuşu ile tek satır inputlardan hızlı geçiş
