@@ -13,9 +13,9 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-sans)', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        display: ['var(--font-display)', 'var(--font-sans)', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
+        sans: ['var(--font-sans, "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif)'],
+        display: ['var(--font-display, var(--font-sans, "Plus Jakarta Sans", "Inter", system-ui, sans-serif))'],
+        mono: ['var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace)'],
       },
       fontSize: {
         'gc-xs': ['0.75rem', { lineHeight: '1.125rem' }],

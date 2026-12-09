@@ -13,13 +13,15 @@ const sans = Inter({
   variable: '--font-sans',
   display: 'swap',
   weight: ['400', '500', '600', '700', '800'],
+  fallback: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
 });
 const display = Plus_Jakarta_Sans({
   subsets: ['latin', 'latin-ext'],
   variable: '--font-display',
   display: 'swap',
   weight: ['600', '700', '800'],
-  preload: false,
+  preload: true,
+  fallback: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
 });
 const mono = JetBrains_Mono({
   subsets: ['latin'],
@@ -27,6 +29,7 @@ const mono = JetBrains_Mono({
   display: 'swap',
   weight: ['400', '600'],
   preload: false,
+  fallback: ['ui-monospace', 'SFMono-Regular', 'Consolas', 'monospace'],
 });
 
 const maintenance = isMaintenanceMode();
@@ -86,8 +89,8 @@ export default function RootLayout({
   const body = <AppProviders initialUser={null}>{children}</AppProviders>;
 
   return (
-    <html lang="tr" suppressHydrationWarning>
-      <body className={`${sans.variable} ${display.variable} ${mono.variable} font-sans antialiased`}>
+    <html lang="tr" className={`${sans.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
+      <body className="font-sans antialiased">
         {process.env.NAV_PROFILE === '1' ? (
           <NavProfileRoot>{body}</NavProfileRoot>
         ) : (
