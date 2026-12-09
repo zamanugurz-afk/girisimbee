@@ -5,6 +5,8 @@ import { AccountNotifications } from '@/features/account/components/AccountNotif
 import { loadAccountNotificationsPage } from '@/features/account/lib/load-account-notifications-page';
 import { DashboardPageHeader } from '@/features/dashboard/panel';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata = {
   title: 'Bildirimlerim — Kullanıcı Paneli — Girisimbee',
 };

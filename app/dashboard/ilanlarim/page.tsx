@@ -5,6 +5,8 @@ import { AccountMyListings } from '@/features/account/components/AccountMyListin
 import { loadAccountListingsPage } from '@/features/account/lib/load-account-listings-page';
 import { DashboardPageHeader } from '@/features/dashboard/panel';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata = {
   title: 'İlanlarım — Kullanıcı Paneli — Girisimbee',
 };
