@@ -365,3 +365,116 @@ export function buildGenericStepSlides(params: {
 
   return groups;
 }
+
+/**
+ * Curated topic-aware slide grouping for Ortaklık Step 2 (Ortaklık Tipi / Yetkinlik ve Değer)
+ */
+export function buildFounderPartnershipSlides(params: {
+  visibleCustomKeys: string[];
+  fieldByKey: Map<string, DynamicFieldDef>;
+  intent?: 'seeking' | 'joining';
+}): SlideGroupBlueprint[] {
+  const { visibleCustomKeys, fieldByKey, intent = 'seeking' } = params;
+  const isJoining = intent === 'joining';
+  const set = new Set(visibleCustomKeys);
+  const pick = (keys: string[]) => keys.filter((k) => set.has(k) && fieldByKey.has(k));
+
+  const groups: SlideGroupBlueprint[] = [];
+
+  // Slide 1: Ortaklık Modelleri ve Rolleri
+  const models = pick(['partnershipTypes', 'partnershipTypesOther', 'partnershipType']);
+  if (models.length > 0) {
+    groups.push({
+      id: 'partnership-models',
+      eyebrow: 'Ortaklık Modelleri',
+      question: isJoining
+        ? 'Katkı sağlayacağınız ortaklık modelleri ve rolleri nelerdir?'
+        : 'Aradığınız ortaklık modelleri ve türleri nelerdir?',
+      hint: isJoining
+        ? 'Girişime hangi ortaklık ve liderlik modelleriyle dahil olmak istediğinizi seçin.'
+        : 'Girişiminize en uygun kurucu ortak, teknik lider, büyüme veya işletme ortaklığı modellerini seçin.',
+      imageUrl: SLIDE_VISUALS.businessModel,
+      coreKeys: [],
+      customKeys: models,
+      autoAdvanceTrigger: 'select',
+    });
+  }
+
+  // Slide 2: Girişim Aşaması, Taahhüt ve Hisse
+  const terms = pick(['projectStage', 'commitment', 'equityOffered', 'experience']);
+  if (terms.length > 0) {
+    groups.push({
+      id: 'partnership-terms',
+      eyebrow: 'Aşama ve Çalışma Modeli',
+      question: isJoining
+        ? 'Deneyim seviyeniz, taahhüdünüz ve beklentileriniz nelerdir?'
+        : 'Girişimin aşaması, aranan taahhüt ve hisse teklifiniz nedir?',
+      hint: 'Ortaklık şartlarını ve beklenen zaman ayrımını netleştirin.',
+      imageUrl: SLIDE_VISUALS.productStage,
+      coreKeys: [],
+      customKeys: terms,
+      autoAdvanceTrigger: 'select',
+    });
+  }
+
+  // Slide 3: Mesleki ve Yönetsel Yetkinlikler
+  const prof = pick(['professionalSkills', 'professionalSkillsOther']);
+  if (prof.length > 0) {
+    groups.push({
+      id: 'partnership-professional-skills',
+      eyebrow: 'Mesleki Yetkinlikler',
+      question: isJoining
+        ? 'Hangi mesleki ve yönetsel alanlarda tecrübeniz var?'
+        : 'Aradığınız ortağın hangi mesleki yetkinliklere sahip olmasını istersiniz?',
+      hint: 'İsteğe bağlı — satış, büyüme, operasyon, finans veya yönetim yetkinliklerini belirleyin.',
+      imageUrl: SLIDE_VISUALS.valueProposition,
+      coreKeys: [],
+      customKeys: prof,
+      autoAdvanceTrigger: 'select',
+    });
+  }
+
+  // Slide 4: Teknik Uzmanlıklar, Araçlar ve Ekipmanlar
+  const tech = pick([
+    'technicalSkills',
+    'technicalSkillsOther',
+    'tools',
+    'toolsOther',
+    'expertise',
+    'expertiseOther',
+    'offeredSkills',
+    'offeredSkillsOther',
+  ]);
+  if (tech.length > 0) {
+    groups.push({
+      id: 'partnership-technical-tools',
+      eyebrow: 'Teknik ve Araç Yetkinlikleri',
+      question: isJoining
+        ? 'Hangi teknik uzmanlıklara ve araç yetkinliklerine sahipsiniz?'
+        : 'Aradığınız ortağın hangi teknik uzmanlık ve araçlara hakim olmasını istersiniz?',
+      hint: 'İsteğe bağlı — yazılım dilleri, cloud sistemleri, sektörel araçlar veya uzmanlıkları seçin.',
+      imageUrl: SLIDE_VISUALS.servicesDigital,
+      coreKeys: [],
+      customKeys: tech,
+      autoAdvanceTrigger: 'select',
+    });
+  }
+
+  // Fallback for any other custom keys
+  const used = new Set([...models, ...terms, ...prof, ...tech]);
+  const leftover = visibleCustomKeys.filter((k) => !used.has(k) && fieldByKey.has(k));
+  if (leftover.length > 0) {
+    groups.push({
+      id: 'partnership-additional',
+      eyebrow: 'Ek Kriterler',
+      question: 'Ortaklık ile ilgili ek kriterlerinizi belirleyin',
+      hint: 'Diğer ortaklık detaylarını girin.',
+      imageUrl: SLIDE_VISUALS.productStage,
+      coreKeys: [],
+      customKeys: leftover,
+      autoAdvanceTrigger: 'select',
+    });
+  }
+
+  return groups;
+}

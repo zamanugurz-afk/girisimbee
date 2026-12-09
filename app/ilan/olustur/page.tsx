@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Users } from 'lucide-react';
 import { toast } from 'sonner';
@@ -680,13 +680,16 @@ function CreateListingContent() {
     createCopy?.title
     ?? CREATE_LISTING_TYPE_CONFIGS.find((c) => c.categoryId === categoryId)?.name
     ?? '';
-  const formListingType =
-    listingType && categoryId === CATEGORY_IDS.ortakBul
-      ? {
-          ...listingType,
-          fieldSchema: getPartnerFormSchema(partnershipIntent ?? 'seeking'),
-        }
-      : listingType;
+  const formListingType = useMemo(() => {
+    if (!listingType) return null;
+    if (categoryId === CATEGORY_IDS.ortakBul) {
+      return {
+        ...listingType,
+        fieldSchema: getPartnerFormSchema(partnershipIntent ?? 'seeking'),
+      };
+    }
+    return listingType;
+  }, [listingType, categoryId, partnershipIntent]);
 
   return (
     <main

@@ -635,8 +635,23 @@ export function getListingFormSteps(
         },
       );
     }
-    const basicCustomKeys = ['sector', 'projectStage', 'partnershipType', 'commitment', 'equityOffered'].filter((k) => keys.includes(k));
-    const partnerCustomKeys = ['expertise', 'expertiseOther'].filter((k) => keys.includes(k));
+    const basicCustomKeys = ['sector', 'sectorOther'].filter((k) => keys.includes(k));
+    const partnerCustomKeys = [
+      'projectStage',
+      'partnershipType',
+      'commitment',
+      'equityOffered',
+      'partnershipTypes',
+      'partnershipTypesOther',
+      'professionalSkills',
+      'professionalSkillsOther',
+      'technicalSkills',
+      'technicalSkillsOther',
+      'tools',
+      'toolsOther',
+      'expertise',
+      'expertiseOther',
+    ].filter((k) => keys.includes(k));
     return withConsolidatedPublishFlow(
       {
         id: 'basics',

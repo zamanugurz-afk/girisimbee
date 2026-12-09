@@ -5,6 +5,7 @@ import {
   ALL_PARTNERSHIP_TYPES,
   STARTUP_STAGES,
 } from '@/features/listings/config/listing-field-options';
+import { getCanonicalCatalog } from '@/features/shared/services/set-matching.service';
 import type { ListingFieldSchema } from '@/features/listings/types/listing-type.types';
 import type { PartnershipIntent } from '@/features/founders/partnership-intent';
 
@@ -62,6 +63,7 @@ const SEEKING_FIELDS: ListingFieldSchema['fields'] = [
     label: 'Mesleki ve Yönetsel Yetkinlikler',
     type: 'multi-enum',
     required: false,
+    options: [...getCanonicalCatalog('professional-skills')],
   },
   {
     key: 'professionalSkillsOther',
@@ -74,6 +76,7 @@ const SEEKING_FIELDS: ListingFieldSchema['fields'] = [
     label: 'Teknik ve Sektörel Uzmanlıklar',
     type: 'multi-enum',
     required: false,
+    options: [...getCanonicalCatalog('technical-skills')],
   },
   {
     key: 'technicalSkillsOther',
@@ -86,6 +89,7 @@ const SEEKING_FIELDS: ListingFieldSchema['fields'] = [
     label: 'Kullanılan / Aranan Araçlar, Teknolojiler ve Ekipmanlar',
     type: 'multi-enum',
     required: false,
+    options: [...getCanonicalCatalog('tools')],
   },
   {
     key: 'toolsOther',
@@ -190,6 +194,7 @@ const JOINING_FIELDS: ListingFieldSchema['fields'] = [
     label: 'Sunduğum mesleki ve yönetsel yetkinlikler',
     type: 'multi-enum',
     required: false,
+    options: [...getCanonicalCatalog('professional-skills')],
   },
   {
     key: 'professionalSkillsOther',
@@ -202,6 +207,7 @@ const JOINING_FIELDS: ListingFieldSchema['fields'] = [
     label: 'Sunduğum teknik ve sektörel uzmanlıklar',
     type: 'multi-enum',
     required: false,
+    options: [...getCanonicalCatalog('technical-skills')],
   },
   {
     key: 'technicalSkillsOther',
@@ -214,6 +220,7 @@ const JOINING_FIELDS: ListingFieldSchema['fields'] = [
     label: 'Kullandığım araçlar, teknolojiler ve ekipmanlar',
     type: 'multi-enum',
     required: false,
+    options: [...getCanonicalCatalog('tools')],
   },
   {
     key: 'toolsOther',
@@ -251,8 +258,11 @@ const JOINING_FIELDS: ListingFieldSchema['fields'] = [
   { key: 'contactName', label: 'İletişim Kişisi / Ad Soyad', type: 'string', required: false, max: 100 },
 ];
 
+const SEEKING_SCHEMA: ListingFieldSchema = { fields: SEEKING_FIELDS };
+const JOINING_SCHEMA: ListingFieldSchema = { fields: JOINING_FIELDS };
+
 export function getPartnerFormSchema(intent: PartnershipIntent): ListingFieldSchema {
-  return { fields: intent === 'joining' ? JOINING_FIELDS : SEEKING_FIELDS };
+  return intent === 'joining' ? JOINING_SCHEMA : SEEKING_SCHEMA;
 }
 
 export function getPartnerFormFieldKeys(intent: PartnershipIntent): string[] {

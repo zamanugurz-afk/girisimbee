@@ -24,7 +24,8 @@ import { CATEGORY_IDS, LISTING_TYPE_IDS } from '@/features/listings/config/listi
 import type { PartnershipIntent } from '@/features/founders/partnership-intent';
 import { partnerCoreFieldLabels, partnerCoreFieldUi } from '@/features/founders/partnership-form';
 import { buildBusinessTransferSummaryDraft } from '@/features/listings/lib/business-transfer-summary';
-import { JOB_SECTOR_OPTIONS } from '@/features/listings/config/listing-field-options';
+import { JOB_SECTOR_OPTIONS, ALL_PARTNERSHIP_TYPES } from '@/features/listings/config/listing-field-options';
+import { getCanonicalCatalog } from '@/features/shared/services/set-matching.service';
 import {
   pruneUnsupportedSectors,
   getPrimarySectorForBusinessType,
@@ -51,6 +52,7 @@ import {
   buildGenericStepSlides,
   buildSeekingFundingSlides,
   buildSeekingSummarySlides,
+  buildFounderPartnershipSlides,
   type SlideGroupBlueprint,
 } from '@/features/listings/form/lib/conversational-slide-blueprint';
 import { CvUploadCard } from '@/features/listings/form/fields/cv-upload-card';
@@ -99,7 +101,6 @@ import { buildInvestmentSummaryDraft } from '@/features/investments/lib/investme
 import { buildFounderSummaryDraft } from '@/features/listings/lib/founder-summary';
 import { buildServiceSummaryDraft } from '@/features/listings/lib/service-summary';
 import { getMeaninglessTextError } from '@/features/listings/lib/listing-content-quality';
-import { FounderPartnershipTypeStep } from '@/features/founders/components/founder-partnership-type-step';
 import { polishInvestmentText } from '@/features/investments/lib/investment-text';
 import {
   displaySeekingMetricValue,
@@ -431,10 +432,34 @@ export function CategoryListingForm({
     () => new Map(listingType.fieldSchema.fields.map((field) => [field.key, field.label])),
     [listingType.fieldSchema],
   );
-  const fieldByKey = useMemo(
-    () => new Map(listingType.fieldSchema.fields.map((f) => [f.key, f])),
-    [listingType.fieldSchema],
-  );
+  const fieldByKey = useMemo(() => {
+    const map = new Map(listingType.fieldSchema.fields.map((f) => [f.key, f]));
+    if (categoryId === CATEGORY_IDS.ortakBul) {
+      const pTypesField = map.get('partnershipTypes');
+      if (pTypesField && (!pTypesField.options || pTypesField.options.length === 0)) {
+        map.set('partnershipTypes', { ...pTypesField, options: [...ALL_PARTNERSHIP_TYPES] });
+      }
+      const profField = map.get('professionalSkills');
+      if (profField && (!profField.options || profField.options.length === 0)) {
+        map.set('professionalSkills', {
+          ...profField,
+          options: getCanonicalCatalog('professional-skills'),
+        });
+      }
+      const techField = map.get('technicalSkills');
+      if (techField && (!techField.options || techField.options.length === 0)) {
+        map.set('technicalSkills', {
+          ...techField,
+          options: getCanonicalCatalog('technical-skills'),
+        });
+      }
+      const toolsField = map.get('tools');
+      if (toolsField && (!toolsField.options || toolsField.options.length === 0)) {
+        map.set('tools', { ...toolsField, options: getCanonicalCatalog('tools') });
+      }
+    }
+    return map;
+  }, [listingType.fieldSchema, categoryId]);
   const theme = useMemo(() => getListingCategoryTheme(categoryId), [categoryId]);
 
   const defaults = useMemo(() => {
@@ -1760,22 +1785,24 @@ export function CategoryListingForm({
   ]);
 
   useEffect(() => {
-    console.log(`[CV-TRACE ${nextCvTraceSeq()}] [CV-SCHEMA-EFFECT]`, {
-      effect: 'schemaEffect',
-      dependencies: ['listingType.fieldSchema', 'isCvApplied', 'restoredDraft'],
-      customFieldsBefore: {
-        fullName: customFields.fullName,
-        desiredRole: customFields.desiredRole,
-        primarySector: customFields.primarySector,
-      },
-      isCvApplied,
-      restoredDraft,
-    });
     mutateCustomFields((prev) => {
       const merged = mergeCustomFieldDefaults(listingType.fieldSchema, prev);
-      return merged;
+      let changed = false;
+      const prevKeys = Object.keys(prev);
+      const mergedKeys = Object.keys(merged);
+      if (prevKeys.length !== mergedKeys.length) {
+        changed = true;
+      } else {
+        for (const k of mergedKeys) {
+          if (prev[k] !== merged[k]) {
+            changed = true;
+            break;
+          }
+        }
+      }
+      return changed ? merged : prev;
     }, 'schemaEffect:useEffect');
-  }, [listingType.fieldSchema, isCvApplied, restoredDraft, mutateCustomFields, customFields]);
+  }, [listingType.fieldSchema, isCvApplied, restoredDraft, mutateCustomFields]);
 
   useEffect(() => {
     const demo = new URLSearchParams(window.location.search).get('demo') === '1';
@@ -3375,86 +3402,6 @@ export function CategoryListingForm({
             />
           )}
 
-          {isFounderPartnershipTypeStep && (
-            <FounderPartnershipTypeStep
-              intent={partnershipIntent}
-              partnershipTypes={
-                Array.isArray(mergedCustomFields.partnershipTypes)
-                  ? mergedCustomFields.partnershipTypes.map(String)
-                  : []
-              }
-              partnershipTypesOther={String(
-                mergedCustomFields.partnershipTypesOther ?? mergedCustomFields.partnershipTypeOther ?? '',
-              )}
-              professionalSkills={mergedCustomFields.professionalSkills as string | string[]}
-              professionalSkillsOther={String(mergedCustomFields.professionalSkillsOther ?? '')}
-              technicalSkills={mergedCustomFields.technicalSkills as string | string[]}
-              technicalSkillsOther={String(mergedCustomFields.technicalSkillsOther ?? '')}
-              tools={mergedCustomFields.tools as string | string[]}
-              toolsOther={String(mergedCustomFields.toolsOther ?? '')}
-              expertise={
-                Array.isArray(mergedCustomFields.expertise)
-                  ? mergedCustomFields.expertise.map(String)
-                  : typeof mergedCustomFields.expertise === 'string' && mergedCustomFields.expertise.trim()
-                    ? [mergedCustomFields.expertise]
-                    : []
-              }
-              expertiseOther={String(mergedCustomFields.expertiseOther ?? '')}
-              sector={
-                String(
-                  mergedCustomFields.sector
-                  || (Array.isArray(mergedCustomFields.sectors) ? mergedCustomFields.sectors[0] : mergedCustomFields.sectors)
-                  || mergedCustomFields.primarySector
-                  || ''
-                )
-              }
-              stage={String(mergedCustomFields.projectStage || mergedCustomFields.partnershipStage || '')}
-              targetPartnerType={String(mergedCustomFields.partnershipType || mergedCustomFields.targetPartnerType || '')}
-              title={core.title}
-              shortDescription={core.shortDescription}
-              onChange={(patch) => {
-                mutateCustomFields((prev) => {
-                  const next = { ...prev };
-                  for (const [key, val] of Object.entries(patch)) {
-                    const field = fieldByKey.get(key);
-                    if (field?.type === 'multi-enum') {
-                      if (Array.isArray(val)) {
-                        next[key] = val.map(String).filter(Boolean);
-                      } else if (typeof val === 'string') {
-                        const trimmed = val.trim();
-                        next[key] = trimmed ? trimmed.split(',').map((s) => s.trim()).filter(Boolean) : [];
-                      } else {
-                        next[key] = [];
-                      }
-                    } else {
-                      next[key] = val;
-                    }
-                  }
-                  return next;
-                }, 'FounderPartnershipTypeStep:onChange');
-                setFieldErrors((prev) => {
-                  const next = { ...prev };
-                  for (const key of Object.keys(patch)) {
-                    delete next[key];
-                    delete next[`customFields.${key}`];
-                  }
-                  return next;
-                });
-              }}
-              disabled={disabled || isBusy}
-              errors={{
-                partnershipTypes:
-                  resolveFieldError(fieldErrors, 'partnershipTypes')
-                  || resolveFieldError(fieldErrors, 'partnershipType'),
-                expertise: resolveFieldError(fieldErrors, 'expertise'),
-                professionalSkills: resolveFieldError(fieldErrors, 'professionalSkills'),
-                technicalSkills: resolveFieldError(fieldErrors, 'technicalSkills'),
-                tools: resolveFieldError(fieldErrors, 'tools'),
-              }}
-              themeColor={categoryThemeColor}
-            />
-          )}
-
           {isPackageAndPublishCombined ? (
             <ConversationalStepSlides
               key={`${categoryId}-package-publish`}
@@ -3704,7 +3651,7 @@ export function CategoryListingForm({
             />
           )}
 
-          {isFormStep && !isFounderPartnershipTypeStep && (
+          {isFormStep && (
             <>
               {leadCustomKeys.map((key) => {
                 const field = fieldByKey.get(key);
@@ -4728,14 +4675,20 @@ export function CategoryListingForm({
                           fieldByKey,
                           Boolean(currentStep.meta?.includes('images')),
                         )
-                      : buildGenericStepSlides({
-                          stepId: currentStep.id,
-                          stepTitle: currentStep.title,
-                          coreFields: currentStep.coreFields ?? [],
-                          customKeys: visibleStepCustomKeys,
-                          fieldByKey,
-                          hasImages: Boolean(currentStep.meta?.includes('images')),
-                        });
+                      : isFounderPartnershipTypeStep
+                        ? buildFounderPartnershipSlides({
+                            visibleCustomKeys: visibleStepCustomKeys,
+                            fieldByKey,
+                            intent: partnershipIntent,
+                          })
+                        : buildGenericStepSlides({
+                            stepId: currentStep.id,
+                            stepTitle: currentStep.title,
+                            coreFields: currentStep.coreFields ?? [],
+                            customKeys: visibleStepCustomKeys,
+                            fieldByKey,
+                            hasImages: Boolean(currentStep.meta?.includes('images')),
+                          });
 
                   const isValFilled = (v: unknown, key?: string) => {
                     if (Array.isArray(v)) return v.length > 0;
@@ -4894,11 +4847,25 @@ export function CategoryListingForm({
                               {bp.customKeys.map((key) => {
                                 const field = fieldByKey.get(key);
                                 if (!field) return null;
-                                const isReq = Boolean(field.required || !OPTIONAL_KEYS.has(key));
+                                const isOtherKey = key.endsWith('Other');
+                                const baseKey = isOtherKey ? key.replace(/Other$/, '') : null;
+                                if (isOtherKey && baseKey && fieldByKey.has(baseKey)) {
+                                  const baseVal = mergedCustomFields[baseKey];
+                                  const isOtherSelected = Array.isArray(baseVal)
+                                    ? baseVal.some((v) => typeof v === 'string' && (v.includes('Diğer') || v.includes('Kendim')))
+                                    : typeof baseVal === 'string' && (baseVal.includes('Diğer') || baseVal.includes('Kendim'));
+                                  if (!isOtherSelected) return null;
+                                }
+                                const isReq = Boolean(
+                                  field.required &&
+                                    !OPTIONAL_KEYS.has(key) &&
+                                    !key.endsWith('Other') &&
+                                    !key.endsWith('Custom'),
+                                );
                                 return (
                                   <div key={key} className="min-w-0">
                                     <DynamicField
-                                      field={isReq ? { ...field, required: true } : field}
+                                      field={isReq ? { ...field, required: true } : { ...field, required: false }}
                                       value={mergedCustomFields[key]}
                                       onChange={(val) => handleCustomFieldChange(key, val)}
                                       error={resolveFieldError(fieldErrors, key)}
