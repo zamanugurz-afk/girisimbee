@@ -108,7 +108,10 @@ import {
   materializeSeekingInvestmentFields,
   seekingFieldChangeExtras,
 } from '@/features/investments/lib/seeking-form-visibility';
-import { isNonPhysicalProductContext } from '@/features/investments/lib/seeking-smart-intelligence';
+import {
+  isNonPhysicalCategoryContext,
+  reconcileCategoryFieldConsistency,
+} from '@/features/listings/lib/category-smart-intelligence';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { InvestorAiAnalyzePanel } from '@/features/investors/components/InvestorAiAnalyzePanel';
@@ -1955,6 +1958,14 @@ export function CategoryListingForm({
           [key]: value,
         });
         for (const [extraKey, extraValue] of Object.entries(extras)) {
+          setCustomField(extraKey, extraValue);
+        }
+      } else {
+        const reconciled = reconcileCategoryFieldConsistency(categoryId, key, {
+          ...customFields,
+          [key]: value,
+        });
+        for (const [extraKey, extraValue] of Object.entries(reconciled)) {
           setCustomField(extraKey, extraValue);
         }
       }
@@ -3949,11 +3960,12 @@ export function CategoryListingForm({
                           extendedCities={usesExtendedCities}
                           cityRequired
                           districtRequired
-                          allowLocationNotSpecified={isNonPhysicalProductContext({
+                          allowLocationNotSpecified={isNonPhysicalCategoryContext({
                             categoryId,
                             sector: customFields.sector,
                             businessModel: customFields.businessModel,
                             title: core.title,
+                            values: customFields,
                           })}
                           labels={coreFieldLabels}
                           fieldUi={coreFieldUi}

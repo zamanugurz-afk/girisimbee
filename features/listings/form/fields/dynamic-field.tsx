@@ -54,10 +54,13 @@ import { SmartCustomSelector } from '@/features/shared/components/smart-custom-s
 import { getDistrictsForCity, getDistrictsForCities } from '@/features/shared/constants/turkish-districts';
 import { rankOptionsBySmartIntent } from '@/features/listings/lib/smart-field-matcher';
 import {
-  rankSeekingFieldOptions,
   estimateValuationFromOffer,
-  isNonPhysicalProductContext,
 } from '@/features/investments/lib/seeking-smart-intelligence';
+import {
+  estimateBusinessPaybackHint,
+  isNonPhysicalCategoryContext,
+  rankCategoryFieldOptions,
+} from '@/features/listings/lib/category-smart-intelligence';
 
 /** Free-text name fields — Title Case on blur (İlk Harf Büyük). */
 const TITLE_CASE_FIELD_KEYS = new Set([
@@ -656,11 +659,12 @@ function FieldControl({
 
       const isTraditionalBusinessForValueProp =
         (field.key === 'problem' || field.key === 'solution' || field.key === 'differentiation') &&
-        !isNonPhysicalProductContext({
+        !isNonPhysicalCategoryContext({
           categoryId: context?.categoryId,
           sector: context?.values?.sector,
           businessModel: context?.values?.businessModel,
           title: context?.coreTitle ?? context?.values?.title,
+          values: context?.values,
         });
 
       const supportsStringNotSpecified =
@@ -693,6 +697,13 @@ function FieldControl({
           'exitStrategy',
           'competitiveAdvantage',
           'financialProjectionsSummary',
+          'workingHours',
+          'guaranteeRequirement',
+          'introductionVideoUrl',
+          'presentationPdfUrl',
+          'sampleContractUrl',
+          'businessAddress',
+          'neighborOffer',
         ]).has(field.key) ||
           /\((varsa|opsiyonel)\)/i.test(field.label));
       const isStringNotSpecified = supportsStringNotSpecified && displayValue === 'Belirtilmedi';
@@ -772,6 +783,26 @@ function FieldControl({
                   className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200/80 bg-blue-50/80 px-2.5 py-1 text-[11px] font-semibold text-blue-700 hover:bg-blue-100/80 dark:border-blue-800/60 dark:bg-blue-950/40 dark:text-blue-300 transition-colors cursor-pointer"
                 >
                   <span>✨ Tahmini Değerleme: {suggestedVal}</span>
+                  <span className="underline">Uygula</span>
+                </button>
+              </div>
+            );
+          })() : null}
+          {field.key === 'returnPeriod' && !disabled ? (() => {
+            const payback = estimateBusinessPaybackHint(
+              context?.values?.totalInvestment ?? context?.values?.transferPrice,
+              context?.values?.monthlyRevenue,
+              context?.values?.profitMargin,
+            );
+            if (!payback || stringValue === payback) return null;
+            return (
+              <div className="pt-1 flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => onChange(payback)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200/80 bg-blue-50/80 px-2.5 py-1 text-[11px] font-semibold text-blue-700 hover:bg-blue-100/80 dark:border-blue-800/60 dark:bg-blue-950/40 dark:text-blue-300 transition-colors cursor-pointer"
+                >
+                  <span>Tahmini Geri Dönüş: {payback}</span>
                   <span className="underline">Uygula</span>
                 </button>
               </div>
@@ -928,16 +959,17 @@ function FieldControl({
     case 'enum': {
       let options = field.options ?? [];
       const titleContext = String(context?.coreTitle ?? context?.values?.title ?? '');
-      const seekingRank = rankSeekingFieldOptions(field.key, options, {
+      const categoryRank = rankCategoryFieldOptions(field.key, options, {
+        categoryId: context?.categoryId,
         title: titleContext,
         values: context?.values,
       });
       const smartRank = rankOptionsBySmartIntent(options, titleContext, field.key);
       const recommendedSet = new Set<string>();
 
-      if (seekingRank.recommendedSet.size > 0 || seekingRank.rankedOptions.length !== options.length) {
-        options = seekingRank.rankedOptions;
-        seekingRank.recommendedSet.forEach((opt) => recommendedSet.add(opt));
+      if (categoryRank.recommendedSet.size > 0 || categoryRank.rankedOptions.length !== options.length) {
+        options = categoryRank.rankedOptions;
+        categoryRank.recommendedSet.forEach((opt) => recommendedSet.add(opt));
       } else if (smartRank.bestMatch) {
         options = smartRank.rankedOptions;
         options.forEach((opt) => {
@@ -993,12 +1025,13 @@ function FieldControl({
     case 'multi-enum': {
       let options = field.options ?? [];
       const titleContext = String(context?.coreTitle ?? context?.values?.title ?? '');
-      const seekingRank = rankSeekingFieldOptions(field.key, options, {
+      const categoryRank = rankCategoryFieldOptions(field.key, options, {
+        categoryId: context?.categoryId,
         title: titleContext,
         values: context?.values,
       });
-      if (seekingRank.recommendedSet.size > 0) {
-        options = seekingRank.rankedOptions;
+      if (categoryRank.recommendedSet.size > 0) {
+        options = categoryRank.rankedOptions;
       } else if (field.key === 'sectors' || field.key === 'preferredSectors') {
         options = sortSectorsPopularThenAz(options);
       }
@@ -1011,7 +1044,7 @@ function FieldControl({
             value={value}
             onChange={onChange}
             options={options}
-            recommendedOptions={seekingRank.recommendedSet}
+            recommendedOptions={categoryRank.recommendedSet}
             disabled={disabled}
             error={error}
             placeholder={

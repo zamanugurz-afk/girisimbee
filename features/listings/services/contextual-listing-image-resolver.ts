@@ -71,6 +71,18 @@ const IMAGE_CATALOG = {
     'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80', // Modern Real Estate Architecture
     'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80', // Luxury Residential Property
   ],
+  butcher_market_food: [
+    'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80', // Fresh Grocery & Butcher Market
+    'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=800&q=80', // Artisan Butcher & Culinary Display
+  ],
+  renovation_craftsman: [
+    'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80', // Home Renovation & Craftsman Service
+    'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80', // Skilled Trade Tools & Workshop
+  ],
+  hospitality_hotel: [
+    'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80', // Boutique Hotel Resort
+    'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80', // Modern Hotel Lobby & Suite
+  ],
 
   // --- GREEN ENERGY, IOT ve INDUSTRY ---
   solar_cleantech: [
@@ -242,14 +254,39 @@ export function resolveContextualListingImage(context: ListingContentContext): s
     [
       context.sector || '',
       context.industry || '',
-      extractCfText(['sector', 'primarySector', 'serviceCategory', 'businessType']),
+      extractCfText([
+        'sector',
+        'sectors',
+        'primarySector',
+        'preferredSectors',
+        'serviceCategory',
+        'businessType',
+        'preferredBusinessTypes',
+        'franchiseModel',
+        'businessCategory',
+        'solutionType',
+        'desiredRole',
+        'positionTitle',
+        'craftsmanTitle',
+      ]),
     ].join(' '),
   );
 
   const titleAndCoreText = normalizeTr(
     [
       context.title || '',
-      extractCfText(['productName', 'businessName', 'brandName', 'problem', 'solution', 'differentiation']),
+      extractCfText([
+        'productName',
+        'businessName',
+        'brandName',
+        'companyName',
+        'problem',
+        'solution',
+        'differentiation',
+        'servicesList',
+        'expertise',
+        'offeredSkills',
+      ]),
       context.description || '',
     ].join(' '),
   );
@@ -299,6 +336,32 @@ export function resolveContextualListingImage(context: ListingContentContext): s
   }
   if (fullText.includes('emlak') || fullText.includes('gayrimenkul') || fullText.includes('proptech') || fullText.includes('konut') || fullText.includes('villa')) {
     return pick(IMAGE_CATALOG.realestate_proptech);
+  }
+  if (
+    fullText.includes('kasap') ||
+    fullText.includes('sarkuteri') ||
+    fullText.includes('manav') ||
+    fullText.includes('supermarket') ||
+    hasWord(fullText, 'market') ||
+    fullText.includes('bakkal')
+  ) {
+    return pick(IMAGE_CATALOG.butcher_market_food);
+  }
+  if (
+    fullText.includes('tadilat') ||
+    fullText.includes('boya badana') ||
+    fullText.includes('su tesisat') ||
+    fullText.includes('elektrik tesisat') ||
+    fullText.includes('kombi tamir') ||
+    fullText.includes('kombi bakim') ||
+    fullText.includes('klima montaj') ||
+    fullText.includes('fayans') ||
+    fullText.includes('parke')
+  ) {
+    return pick(IMAGE_CATALOG.renovation_craftsman);
+  }
+  if (fullText.includes('otel') || fullText.includes('pansiyon') || fullText.includes('konaklama') || fullText.includes('turizm')) {
+    return pick(IMAGE_CATALOG.hospitality_hotel);
   }
 
   // 4. PRIORITY 2: Explicit user-selected sector / industry
@@ -446,6 +509,8 @@ export function resolveContextualListingImage(context: ListingContentContext): s
   if (
     fullText.includes('lojistik') ||
     fullText.includes('kargo') ||
+    fullText.includes('nakliyat') ||
+    fullText.includes('evden eve') ||
     fullText.includes('rota optimizasyon') ||
     hasWord(fullText, 'depo') ||
     fullText.includes('tasimacilik') ||

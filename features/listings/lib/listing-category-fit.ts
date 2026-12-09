@@ -200,6 +200,20 @@ const CATEGORY_RULES: readonly CategorySignalRule[] = [
     ],
     supportPhrases: ['usta', 'tamir bakim', 'servis hizmeti', 'saatlik ucret'],
   },
+  {
+    categoryId: CATEGORY_IDS.dijitalAi,
+    label: 'Dijital ve Yapay Zekâ',
+    createUrl: `/ilan/olustur?category=${CATEGORY_IDS.dijitalAi}`,
+    strongPhrases: [
+      'hazir saas urunu',
+      'yapay zeka otomasyon araci',
+      'ai chatbot cozumumuz',
+      'api entegrasyon platformu',
+      'dijital urun satisi',
+      'yazilim lisansi satisi',
+    ],
+    supportPhrases: ['saas', 'yapay zeka', 'otomasyon', 'api', 'chatbot'],
+  },
 ];
 
 const RULE_BY_CATEGORY = new Map(CATEGORY_RULES.map((r) => [r.categoryId, r]));

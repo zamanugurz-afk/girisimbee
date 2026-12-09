@@ -520,25 +520,27 @@ export function PartnershipProfilePreview({
                         Gelir Modeli ve Finansal Performans
                       </h4>
                       <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 mt-0.5">
-                        {p.monthlyRevenue ? `Aylık Ciro / Gelir: ${toDisplay(p.monthlyRevenue)} ₺` : 'Kârlı ve Sürdürülebilir Yapı'}
+                        {p.monthlyRevenue && toDisplay(p.monthlyRevenue).toLowerCase() !== 'belirtilmedi'
+                          ? `Aylık Ciro / Gelir: ${toDisplay(p.monthlyRevenue)}${/[₺tl]/i.test(toDisplay(p.monthlyRevenue)) ? '' : ' ₺'}`
+                          : 'Kârlı ve Sürdürülebilir Yapı'}
                       </p>
                     </div>
                     <div className="space-y-1.5 pt-0.5 text-xs sm:text-[12.5px] text-slate-600 dark:text-slate-300">
                       <div className="flex items-start gap-2">
                         <CheckCircle2 className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5 stroke-[2]" />
                         <span>
-                          {p.equityOffered
-                            ? `Sunulan Ortaklık Hissesi: %${toDisplay(p.equityOffered)}`
-                            : p.transferPrice
-                              ? `Talep Edilen Devir Bedeli: ${toDisplay(p.transferPrice)} ₺`
+                          {p.equityOffered && toDisplay(p.equityOffered).toLowerCase() !== 'belirtilmedi'
+                            ? `Sunulan Ortaklık Hissesi: %${toDisplay(p.equityOffered).replace(/%/g, '')}`
+                            : p.transferPrice && toDisplay(p.transferPrice).toLowerCase() !== 'belirtilmedi'
+                              ? `Talep Edilen Devir Bedeli: ${toDisplay(p.transferPrice)}${/[₺tl]/i.test(toDisplay(p.transferPrice)) ? '' : ' ₺'}`
                               : 'Esnek ve şeffaf sermaye / hisse paylaşımı.'}
                         </span>
                       </div>
                       <div className="flex items-start gap-2">
                         <CheckCircle2 className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5 stroke-[2]" />
                         <span>
-                          {p.investmentAmount
-                            ? `Hedeflenen Yatırım / Sermaye: ${toDisplay(p.investmentAmount)} ₺`
+                          {p.investmentAmount && toDisplay(p.investmentAmount).toLowerCase() !== 'belirtilmedi'
+                            ? `Hedeflenen Yatırım / Sermaye: ${toDisplay(p.investmentAmount)}${/[₺tl]/i.test(toDisplay(p.investmentAmount)) ? '' : ' ₺'}`
                             : 'Düzenli nakit akışı ve büyüme potansiyeline sahip iş modeli.'}
                         </span>
                       </div>

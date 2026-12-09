@@ -77,40 +77,45 @@ export function ListingLiveCardPreview({
 
   // 4. Resolve Location
   const city = (core.city as string) || (customFields.city as string) || 'İstanbul';
-  const district = (core.district as string) || (customFields.district as string) || 'Maltepe';
-  const locationText = district ? `${city} / ${district}` : city;
+  const rawDistrict = (core.district as string) || (customFields.district as string) || '';
+  const district = rawDistrict.toLowerCase() === 'belirtilmedi' ? '' : rawDistrict;
+  const cleanCity = String(city || '').toLowerCase() === 'belirtilmedi' ? '' : city;
+  const locationText = cleanCity ? (district ? `${cleanCity} / ${district}` : cleanCity) : 'Türkiye Geneli';
+
+  const isCleanMetric = (val: unknown) => {
+    const s = String(val ?? '').trim();
+    return Boolean(s && s.toLowerCase() !== 'belirtilmedi');
+  };
 
   // 5. Resolve Salary / Equity / Price
   let priceText: string | null = null;
-  if (customFields.salaryRange) {
-    priceText = `${customFields.salaryRange} TL`;
-  } else if (customFields.salaryExpectation) {
-    priceText = `${customFields.salaryExpectation} TL`;
+  if (isCleanMetric(customFields.salaryRange)) {
+    const s = String(customFields.salaryRange).trim();
+    priceText = /[₺tl]/i.test(s) ? s : `${s} TL`;
+  } else if (isCleanMetric(customFields.salaryExpectation)) {
+    const s = String(customFields.salaryExpectation).trim();
+    priceText = /[₺tl]/i.test(s) ? s : `${s} TL`;
   } else if (customFields.minSalary || customFields.maxSalary) {
     const min = customFields.minSalary ? `${Number(customFields.minSalary).toLocaleString('tr-TR')}` : '';
     const max = customFields.maxSalary ? `${Number(customFields.maxSalary).toLocaleString('tr-TR')}` : '';
     priceText = min && max ? `${min} - ${max} TL` : `${min || max} TL`;
-  } else if (customFields.equityOffered) {
-    priceText = `%${customFields.equityOffered} Hisse`;
-  } else if (core.price) {
+  } else if (isCleanMetric(customFields.equityOffered)) {
+    priceText = `%${String(customFields.equityOffered).replace(/%/g, '').trim()} Hisse`;
+  } else if (core.price && Number.isFinite(Number(core.price))) {
     priceText = `${Number(core.price).toLocaleString('tr-TR')} TL`;
-  } else if (isJobSeeker) {
-    priceText = '25.000 - 35.000 TL';
   }
 
   // 6. Resolve Work Mode / Tags
-  const workType = (customFields.workPreference as string) || (customFields.workType as string) || 'Tam Zamanlı';
-  const workModel = (customFields.workModel as string) || (customFields.remotePolicy as string) || 'Hibrit';
-  const availability = (customFields.availability as string) || (customFields.startDate as string) || 'Hemen';
-  const metaLine = `${workType} · ${workModel} · ${availability}`;
+  const workType = (customFields.workPreference as string) || (customFields.workType as string) || '';
+  const workModel = (customFields.workModel as string) || (customFields.remotePolicy as string) || '';
+  const availability = (customFields.availability as string) || (customFields.startDate as string) || '';
+  const metaLine = [workType, workModel, availability].filter((v) => isCleanMetric(v)).join(' · ');
 
   // 7. Resolve Chips
   const chips: string[] = [];
-  if (customFields.careerLevel) {
+  if (isCleanMetric(customFields.careerLevel)) {
     const levelStr = String(customFields.careerLevel);
     chips.push(levelStr.includes('yıl') || levelStr.includes('+') ? levelStr : `${levelStr} Seviye`);
-  } else if (isJobSeeker) {
-    chips.push('10+ Yıl Deneyim');
   }
 
   if (customFields.primarySector || customFields.sector) {

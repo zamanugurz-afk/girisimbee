@@ -182,4 +182,30 @@ describe('Intelligent Contextual Listing Image Resolver', () => {
     });
     expect(sheep).toMatch(/photo-1484557985045|photo-1500595046743/);
   });
+
+  it('resolves butcher/market, renovation/craftsman, boutique hotel and moving services across all categories', () => {
+    const butcher = resolveContextualListingImage({
+      title: 'Beyoğlu Merkezde Kasap ve Şarküteri',
+      categorySlug: 'isletme-devret',
+    });
+    expect(butcher).toMatch(/photo-1542838132|photo-1607623814075/);
+
+    const craft = resolveContextualListingImage({
+      title: 'Kadıköy Su Tesisat ve Kombi Bakım Ustası',
+      categorySlug: 'hizmetler',
+    });
+    expect(craft).toMatch(/photo-1581578731548|photo-1504148455328/);
+
+    const hotel = resolveContextualListingImage({
+      title: 'Bodrum Butik Otel İşletme Ortağı',
+      categorySlug: 'ortaklik',
+    });
+    expect(hotel).toMatch(/photo-1566073771259|photo-1582719478250/);
+
+    const moving = resolveContextualListingImage({
+      title: 'İstanbul Evden Eve Nakliyat Hizmeti',
+      categorySlug: 'hizmetler',
+    });
+    expect(moving).toMatch(/photo-1586528116311|photo-1519003722824|photo-1616401784845/);
+  });
 });
