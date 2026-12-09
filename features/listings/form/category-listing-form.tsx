@@ -4748,7 +4748,7 @@ export function CategoryListingForm({
 
                   const slides: ConversationalSlideItem[] = blueprints.map((bp) => {
                     const requiredCustomKeys = bp.customKeys.filter(
-                      (k) => fieldByKey.get(k)?.required || !OPTIONAL_KEYS.has(k),
+                      (k) => Boolean(fieldByKey.get(k)?.required) && !OPTIONAL_KEYS.has(k),
                     );
                     const coreComplete = bp.coreKeys.every((ck) => {
                       if (ck === 'title')
@@ -4769,16 +4769,50 @@ export function CategoryListingForm({
                             core.longDescription.trim().length >= 30 &&
                             !getMeaninglessTextError(core.longDescription),
                         );
-                      if (ck === 'city') return Boolean(core.city?.trim() && core.district?.trim());
+                      if (ck === 'city') {
+                        return Boolean(
+                          core.city?.trim() &&
+                            (core.city === 'Belirtilmedi' || core.district?.trim()),
+                        );
+                      }
                       if (ck === 'remotePolicy') return Boolean(core.remotePolicy);
                       return true;
                     });
                     const customComplete = requiredCustomKeys.every((k) =>
                       isValFilled(mergedCustomFields[k], k),
                     );
+                    const optionalTextValid = bp.customKeys.every((k) => {
+                      if (requiredCustomKeys.includes(k)) return true;
+                      const v = mergedCustomFields[k];
+                      if (typeof v !== 'string' || v.trim().length < 3) return true;
+                      if (/(url|website|email|mail|phone|tel|link)/i.test(k)) return true;
+                      return !getMeaninglessTextError(v, { fieldKey: k, allowNumeric: true });
+                    });
                     const onlyOptional =
                       bp.includeImages ||
                       (bp.coreKeys.length === 0 && requiredCustomKeys.length === 0);
+
+                    const missingLabels: string[] = [];
+                    for (const ck of bp.coreKeys) {
+                      if (ck === 'title' && !(core.title?.trim() && core.title.trim().length >= 3 && !getMeaninglessTextError(core.title))) {
+                        missingLabels.push('Başlık');
+                      } else if (ck === 'shortDescription' && !(core.shortDescription?.trim() && core.shortDescription.trim().length >= 3 && !getMeaninglessTextError(core.shortDescription))) {
+                        missingLabels.push('Kısa Özet');
+                      } else if (ck === 'longDescription' && !(core.longDescription?.trim() && core.longDescription.trim().length >= 30 && !getMeaninglessTextError(core.longDescription))) {
+                        missingLabels.push('Detaylı Açıklama (en az 30 karakter)');
+                      } else if (ck === 'city' && !(core.city?.trim() && (core.city === 'Belirtilmedi' || core.district?.trim()))) {
+                        missingLabels.push('İl ve İlçe');
+                      }
+                    }
+                    for (const rk of requiredCustomKeys) {
+                      if (!isValFilled(mergedCustomFields[rk], rk)) {
+                        missingLabels.push(fieldByKey.get(rk)?.label ?? rk);
+                      }
+                    }
+                    const slideIncompleteMessage =
+                      missingLabels.length > 0
+                        ? `Devam etmek için şu alanları eksiksiz ve anlaşılır doldurun: ${missingLabels.join(', ')}.`
+                        : 'Devam etmek için bu sayfadaki hatalı veya anlamsız metinleri düzeltin.';
 
                     const fingerprint = [
                       ...bp.coreKeys.map((ck) =>
@@ -4797,6 +4831,7 @@ export function CategoryListingForm({
                       eyebrow: bp.eyebrow,
                       question: bp.question,
                       hint: bp.hint,
+                      incompleteMessage: slideIncompleteMessage,
                       imageUrl: bp.imageUrl,
                       autoAdvanceTrigger: bp.autoAdvanceTrigger,
                       disableAutoAdvance: Boolean(
@@ -4807,7 +4842,7 @@ export function CategoryListingForm({
                           onlyOptional,
                       ),
                       completionFingerprint: fingerprint,
-                      isComplete: bp.includeImages ? true : coreComplete && customComplete,
+                      isComplete: bp.includeImages ? true : coreComplete && customComplete && optionalTextValid,
                       render: () => (
                         <div className="space-y-3.5">
                           {bp.coreKeys.length > 0 && (

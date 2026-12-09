@@ -797,7 +797,18 @@ function buildPartnershipCard(
   const professionalSkills = readList(cf.professionalSkills);
   const technicalSkills = readList(cf.technicalSkills ?? cf.expertise ?? cf.requiredSkills);
   const tools = readList(cf.tools);
-  const isTransfer = Boolean(cf.businessType || cf.transferScope || cf.monthlyRevenue);
+  const isTransfer = Boolean(
+    cf.businessType ||
+      cf.transferScope ||
+      cf.transferPrice ||
+      cf.monthlyRevenue ||
+      cf.monthlyRent ||
+      cf.operationalStatus ||
+      cf.budgetMax ||
+      cf.preferredBusinessTypes,
+  );
+  const preferredBusinessTypes = readList(cf.preferredBusinessTypes);
+  const preferredSectors = readList(cf.preferredSectors);
 
   return {
     intent: isTransfer ? 'transfer' : ((cf.partnershipIntent as 'seeking' | 'joining') ?? 'seeking'),
@@ -806,8 +817,8 @@ function buildPartnershipCard(
     businessName: (cf.businessName ?? null) as string | null,
     businessType: (cf.businessType ?? null) as string | null,
     businessTypeOther: (cf.businessTypeOther ?? null) as string | null,
-    sector: (cf.sector ?? cf.primarySector ?? null) as string | null,
-    stage: (cf.projectStage ?? cf.startupStage ?? cf.stage ?? null) as string | null,
+    sector: (cf.sector ?? cf.primarySector ?? preferredSectors[0] ?? null) as string | null,
+    stage: (cf.operationalStatus ?? cf.projectStage ?? cf.startupStage ?? cf.stage ?? null) as string | null,
     partnershipType: (cf.partnershipType ?? null) as string | null,
     partnershipTypes: partnershipTypes.length > 0 ? partnershipTypes : undefined,
     partnershipTypesOther: (cf.partnershipTypesOther ?? cf.partnershipTypeOther ?? null) as string | null,
@@ -820,8 +831,19 @@ function buildPartnershipCard(
     commitment: (cf.commitment ?? null) as string | null,
     equityOffered: (cf.equityOffered ?? null) as number | string | null,
     monthlyRevenue: (cf.monthlyRevenue ?? null) as string | null,
+    monthlyRent: (cf.monthlyRent ?? null) as string | null,
+    profitMargin: (cf.profitMargin ?? null) as string | null,
+    businessAge: (cf.businessAge ?? null) as string | null,
+    employeeCount: (cf.employeeCount ?? null) as string | null,
+    operationalStatus: (cf.operationalStatus ?? cf.preferredStatus ?? null) as string | null,
+    reasonForTransfer: (cf.reasonForTransfer ?? null) as string | null,
+    budgetMax: (cf.budgetMax ?? null) as string | null,
+    monthlyRentMax: (cf.monthlyRentMax ?? null) as string | null,
+    relevantExperience: (cf.relevantExperience ?? null) as string | null,
+    preferredBusinessTypes: preferredBusinessTypes.length > 0 ? preferredBusinessTypes : undefined,
+    preferredSectors: preferredSectors.length > 0 ? preferredSectors : undefined,
     investmentAmount: (cf.investmentAmount ?? cf.investmentAmountCustom ?? null) as string | null,
-    transferPrice: (cf.transferPrice ?? cf.investmentAmount ?? null) as string | null,
+    transferPrice: (cf.transferPrice ?? cf.budgetMax ?? cf.investmentAmount ?? null) as string | null,
     transferScope: (cf.transferScope ?? null) as string | null,
     city: city ?? null,
     district: (cf.district ?? cf.residenceDistrict ?? null) as string | null,

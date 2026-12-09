@@ -140,11 +140,17 @@ const CONSENT_DOC_CONFIG: Record<
     docRoute: LEGAL_ROUTES.explicitConsent,
     docLabel: '(Açık Rıza Metni)',
     labelOverride: (variant) =>
-      variant === 'employer' ? 'Aday verileri gizliliği ve KVKK taahhüdü' : null,
+      variant === 'employer'
+        ? 'Aday verileri gizliliği ve KVKK taahhüdü'
+        : variant === 'default'
+          ? 'Yatırımcı ve iş ortaklarıyla paylaşım açık rızası'
+          : null,
     plainDescription: (variant) =>
       variant === 'employer'
         ? 'Başvuran adayların özgeçmiş ve iletişim bilgilerini yalnızca bu işe alım süreci kapsamında, KVKK hükümlerine uygun biçimde değerlendireceğimi ve üçüncü kişilerle paylaşmayacağımı taahhüt ediyorum.'
-        : 'Profilimin ve iletişim bilgilerimin iş fırsatlarının değerlendirilmesi kapsamında yetkili kurumsal işverenler ile paylaşılmasına açık rıza veriyorum.',
+        : variant === 'career'
+          ? 'Profilimin ve iletişim bilgilerimin iş fırsatlarının değerlendirilmesi kapsamında yetkili kurumsal işverenler ile paylaşılmasına açık rıza veriyorum.'
+          : 'İlan ve iletişim bilgilerimin ilgili fırsatların değerlendirilmesi kapsamında doğrulanmış platform üyeleri ve kurumsal paydaşlarla paylaşılmasına açık rıza veriyorum.',
   },
   explicitConsent: {
     docRoute: LEGAL_ROUTES.terms,

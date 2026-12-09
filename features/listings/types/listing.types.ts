@@ -236,6 +236,17 @@ export interface PartnershipCardData {
   commitment?: string | null;
   equityOffered?: number | string | null;
   monthlyRevenue?: string | null;
+  monthlyRent?: string | null;
+  profitMargin?: string | null;
+  businessAge?: string | null;
+  employeeCount?: string | null;
+  operationalStatus?: string | null;
+  reasonForTransfer?: string | null;
+  budgetMax?: string | null;
+  monthlyRentMax?: string | null;
+  relevantExperience?: string | null;
+  preferredBusinessTypes?: string[];
+  preferredSectors?: string[];
   investmentAmount?: string | null;
   transferPrice?: string | null;
   transferScope?: string | null;

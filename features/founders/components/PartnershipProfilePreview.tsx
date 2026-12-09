@@ -40,14 +40,33 @@ interface PartnershipProfilePreviewProps {
   className?: string;
 }
 
-const theme = {
+const AMBER_THEME = {
   cardBorder: 'border-amber-200/90 dark:border-amber-800/40',
   cardGlow: 'shadow-[0_2px_12px_-4px_rgba(245,158,11,0.12)]',
   headerText: 'text-amber-700 dark:text-amber-400',
   iconBg: 'bg-amber-500/10 text-amber-700 dark:text-amber-300',
   numNode: 'bg-amber-500/10 text-amber-700 dark:bg-amber-950/50 dark:text-amber-400 font-bold',
   ctaBtn: 'bg-amber-600 hover:bg-amber-700 text-white shadow-sm font-bold',
+  divider: 'border-amber-200/90 dark:border-amber-800/50',
 };
+
+const VIOLET_THEME = {
+  cardBorder: 'border-violet-200/90 dark:border-violet-800/40',
+  cardGlow: 'shadow-[0_2px_12px_-4px_rgba(124,58,237,0.12)]',
+  headerText: 'text-violet-700 dark:text-violet-400',
+  iconBg: 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
+  numNode: 'bg-violet-500/10 text-violet-700 dark:bg-violet-950/50 dark:text-violet-400 font-bold',
+  ctaBtn: 'bg-violet-600 hover:bg-violet-700 text-white shadow-sm font-bold',
+  divider: 'border-violet-200/90 dark:border-violet-800/50',
+};
+
+function formatMoneyTry(val: unknown): string {
+  const s = toDisplay(val);
+  if (!s) return '';
+  if (s.toLocaleLowerCase('tr-TR') === 'belirtilmedi') return 'Belirtilmedi';
+  if (/(₺|tl|usd|eur|\$|€)/i.test(s)) return s;
+  return `${s} TL`;
+}
 
 function toDisplay(val: unknown, fallback = ''): string {
   if (val === null || val === undefined) return fallback;
@@ -106,7 +125,8 @@ export function PartnershipProfilePreview({
 
   const isTransfer =
     p.intent === 'transfer' ||
-    Boolean(p.businessType || p.transferPrice || p.transferScope || p.monthlyRevenue);
+    Boolean(p.businessType || p.transferPrice || p.transferScope || p.monthlyRevenue || p.monthlyRent || p.operationalStatus || p.budgetMax);
+  const theme = isTransfer ? VIOLET_THEME : AMBER_THEME;
 
   const displayTitle = toDisplay(
     p.title || p.companyName || p.businessName,
@@ -175,33 +195,29 @@ export function PartnershipProfilePreview({
   const whatsappNumber = cleanPhoneForWhatsapp(p.contactWhatsapp || p.contactPhone);
 
   const problemText = toDisplay(
-    p.problem,
-    isTransfer
-      ? 'Yüksek yaya trafiğine ve oturmuş müşteri tabanına sahip lokasyon.'
-      : 'Sektörel verimsizlikleri ortadan kaldıran yenilikçi çözüm modeli.',
+    p.problem || p.reasonForTransfer,
+    isTransfer ? toDisplay(p.operationalStatus, 'Belirtilmedi') : 'Belirtilmedi',
   );
   const solutionText = toDisplay(
-    p.solution,
-    isTransfer
-      ? 'Eksiksiz ruhsat, kurumsal altyapı ve hazır personel kadrosu.'
-      : 'Doğrulanmış ürün mimarisi ve ölçeklenebilir teknoloji altyapısı.',
+    p.solution || p.transferScope,
+    isTransfer ? toDisplay(p.businessType, 'Belirtilmedi') : 'Belirtilmedi',
   );
 
   const businessModelText = toDisplay(
     p.businessModel,
-    isTransfer ? toDisplay(p.businessType, 'Fiziksel / Perakende') : 'B2B SaaS / Pazaryeri',
+    isTransfer ? toDisplay(p.businessType, 'Belirtilmedi') : 'Belirtilmedi',
   );
   const targetCustomerText = toDisplay(p.targetCustomer);
 
   return (
-    <div className={cn('w-full space-y-4', className)}>
+    <div className={cn('w-full space-y-3', className)}>
       <div className="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)] 2xl:grid-cols-[320px_minmax(0,1fr)] gap-5">
         {/* SOL SÜTUN - AYRIK KARTLAR */}
-        <aside className="space-y-3.5 sm:space-y-4 pb-4 border-b border-amber-200/90 dark:border-amber-800/50 lg:pb-0 lg:border-b-0 lg:border-r lg:pr-5">
+        <aside className={cn('space-y-2.5 pb-4 border-b lg:pb-0 lg:border-b-0 lg:border-r lg:pr-5', theme.divider)}>
           {/* 1. KART: Başlık, Görsel & Konum */}
           <div
             className={cn(
-              'rounded-2xl border bg-white dark:bg-card p-4 sm:p-5',
+              'rounded-2xl border bg-white dark:bg-card p-3.5',
               theme.cardBorder,
               theme.cardGlow,
             )}
@@ -234,7 +250,7 @@ export function PartnershipProfilePreview({
           {/* 2. KART: Girişim / İşletme Aşaması */}
           <div
             className={cn(
-              'rounded-2xl border bg-white dark:bg-card p-4 sm:p-5 space-y-2.5',
+              'rounded-2xl border bg-white dark:bg-card p-3.5 space-y-2',
               theme.cardBorder,
               theme.cardGlow,
             )}
@@ -250,51 +266,55 @@ export function PartnershipProfilePreview({
             </div>
             <div className="space-y-0.5">
               <p className="text-xs sm:text-[13px] font-bold text-slate-800 dark:text-foreground">
-                {toDisplay(p.stage, isTransfer ? 'Faal ve Cirolu İşletme' : 'MVP - Gelir Üreten')}
+                {toDisplay(p.operationalStatus || p.stage, 'Belirtilmedi')}
               </p>
-              <p className="text-[11px] text-slate-500 dark:text-muted-foreground">
-                {p.commitment
-                  ? `Çalışma Modeli: ${toDisplay(p.commitment)}`
-                  : isTransfer
-                    ? 'Hazır Kurulu Düzen'
-                    : 'Büyüme Odaklı'}
-              </p>
-            </div>
-          </div>
-
-          {/* 3. KART: İş Modeli / Hedef Kitle */}
-          <div
-            className={cn(
-              'rounded-2xl border bg-white dark:bg-card p-4 sm:p-5 space-y-2.5',
-              theme.cardBorder,
-              theme.cardGlow,
-            )}
-          >
-            <div
-              className={cn(
-                'flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider',
-                theme.headerText,
-              )}
-            >
-              <Target className="h-4 w-4" />
-              <span>İŞ MODELİ / HEDEF</span>
-            </div>
-            <div className="space-y-1">
-              <p className="text-xs sm:text-[13px] font-bold text-slate-800 dark:text-foreground">
-                {businessModelText}
-              </p>
-              {targetCustomerText ? (
+              {p.commitment ? (
                 <p className="text-[11px] text-slate-500 dark:text-muted-foreground">
-                  Hedef Kitle: {targetCustomerText}
+                  Çalışma Modeli: {toDisplay(p.commitment)}
+                </p>
+              ) : p.businessAge ? (
+                <p className="text-[11px] text-slate-500 dark:text-muted-foreground">
+                  İşletme Yaşı: {toDisplay(p.businessAge)}
                 </p>
               ) : null}
             </div>
           </div>
 
+          {/* 3. KART: İş Modeli / Hedef Kitle */}
+          {businessModelText !== 'Belirtilmedi' || targetCustomerText ? (
+            <div
+              className={cn(
+                'rounded-2xl border bg-white dark:bg-card p-3.5 space-y-2',
+                theme.cardBorder,
+                theme.cardGlow,
+              )}
+            >
+              <div
+                className={cn(
+                  'flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider',
+                  theme.headerText,
+                )}
+              >
+                <Target className="h-4 w-4" />
+                <span>{isTransfer ? 'İŞLETME TÜRÜ' : 'İŞ MODELİ / HEDEF'}</span>
+              </div>
+              <div className="space-y-1">
+                <p className="text-xs sm:text-[13px] font-bold text-slate-800 dark:text-foreground">
+                  {businessModelText}
+                </p>
+                {targetCustomerText ? (
+                  <p className="text-[11px] text-slate-500 dark:text-muted-foreground">
+                    Hedef Kitle: {targetCustomerText}
+                  </p>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
+
           {/* 4. KART: Ortaklık / Devir Şartları */}
           <div
             className={cn(
-              'rounded-2xl border bg-white dark:bg-card p-4 sm:p-5 space-y-2.5',
+              'rounded-2xl border bg-white dark:bg-card p-3.5 space-y-2',
               theme.cardBorder,
               theme.cardGlow,
             )}
@@ -308,45 +328,87 @@ export function PartnershipProfilePreview({
               <Briefcase className="h-4 w-4" />
               <span>{isTransfer ? 'DEVİR ŞARTLARI' : 'ORTAKLIK ŞARTLARI'}</span>
             </div>
-            <div className="space-y-2">
+            <div className="grid grid-cols-2 gap-x-2.5 gap-y-2">
               {isTransfer ? (
                 <>
                   {p.transferPrice ? (
-                    <div className="flex items-start gap-2.5">
+                    <div className="flex items-start gap-1.5 min-w-0">
                       <CreditCard className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
                       <div className="min-w-0 flex-1">
-                        <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                        <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400 truncate">
                           Devir Bedeli
                         </p>
-                        <p className="text-xs sm:text-[13px] font-semibold text-slate-800 dark:text-foreground">
-                          {toDisplay(p.transferPrice)} ₺
+                        <p className="text-xs font-semibold text-slate-800 dark:text-foreground truncate">
+                          {formatMoneyTry(p.transferPrice)}
                         </p>
                       </div>
                     </div>
                   ) : null}
 
                   {p.monthlyRevenue ? (
-                    <div className="flex items-start gap-2.5">
+                    <div className="flex items-start gap-1.5 min-w-0">
                       <BarChart3 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
                       <div className="min-w-0 flex-1">
-                        <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
-                          Aylık Ortalama Ciro
+                        <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400 truncate">
+                          Aylık Ciro
                         </p>
-                        <p className="text-xs sm:text-[13px] font-semibold text-slate-800 dark:text-foreground">
-                          {toDisplay(p.monthlyRevenue)} ₺
+                        <p className="text-xs font-semibold text-slate-800 dark:text-foreground truncate">
+                          {formatMoneyTry(p.monthlyRevenue)}
+                        </p>
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {p.monthlyRent ? (
+                    <div className="flex items-start gap-1.5 min-w-0">
+                      <Building2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400 truncate">
+                          Aylık Kira
+                        </p>
+                        <p className="text-xs font-semibold text-slate-800 dark:text-foreground truncate">
+                          {formatMoneyTry(p.monthlyRent)}
+                        </p>
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {p.profitMargin ? (
+                    <div className="flex items-start gap-1.5 min-w-0">
+                      <Percent className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400 truncate">
+                          Kâr Marjı
+                        </p>
+                        <p className="text-xs font-semibold text-slate-800 dark:text-foreground truncate">
+                          {toDisplay(p.profitMargin)}
+                        </p>
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {p.employeeCount ? (
+                    <div className="flex items-start gap-1.5 min-w-0">
+                      <Users className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400 truncate">
+                          Çalışan
+                        </p>
+                        <p className="text-xs font-semibold text-slate-800 dark:text-foreground truncate">
+                          {toDisplay(p.employeeCount)}
                         </p>
                       </div>
                     </div>
                   ) : null}
 
                   {p.transferScope ? (
-                    <div className="flex items-start gap-2.5">
+                    <div className="flex items-start gap-1.5 min-w-0 col-span-2">
                       <Layers className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
                       <div className="min-w-0 flex-1">
-                        <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                        <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400 truncate">
                           Devir Kapsamı
                         </p>
-                        <p className="text-xs sm:text-[13px] font-semibold text-slate-800 dark:text-foreground">
+                        <p className="text-xs font-semibold text-slate-800 dark:text-foreground truncate">
                           {toDisplay(p.transferScope)}
                         </p>
                       </div>

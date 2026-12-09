@@ -178,6 +178,33 @@ export function rankCategoryFieldOptions(
       }
     }
 
+    if (fieldKey === 'sector' || fieldKey === 'primarySector') {
+      if (hasWordMatch(hay, ['yazilim', 'saas', 'uygulama', 'yapay zeka', 'ai', 'mobil', 'web', 'teknoloji', 'cto'])) {
+        return rankByKeywordMatchers(options, ['bilisim', 'yazilim', 'teknoloji', 'e-ticaret']);
+      }
+      if (hasWordMatch(hay, ['kafe', 'kahve', 'restoran', 'lokanta', 'kebap', 'doner', 'pastane', 'firin', 'gida'])) {
+        return rankByKeywordMatchers(options, ['yeme', 'restoran', 'gida', 'kafe']);
+      }
+      if (hasWordMatch(hay, ['tarim', 'ciftlik', 'hayvancilik', 'koyun', 'mantar', 'sera'])) {
+        return rankByKeywordMatchers(options, ['tarim', 'gida', 'uretim']);
+      }
+      if (hasWordMatch(hay, ['eczane', 'klinik', 'saglik', 'medikal', 'dis', 'estetik'])) {
+        return rankByKeywordMatchers(options, ['saglik', 'medikal', 'guzellik']);
+      }
+      if (hasWordMatch(hay, ['insaat', 'emlak', 'gayrimenkul', 'mimarlik'])) {
+        return rankByKeywordMatchers(options, ['insaat', 'gayrimenkul']);
+      }
+      if (hasWordMatch(hay, ['lojistik', 'nakliyat', 'kargo', 'depo'])) {
+        return rankByKeywordMatchers(options, ['lojistik', 'tasimacilik']);
+      }
+      if (hasWordMatch(hay, ['market', 'magaza', 'perakende', 'tekstil', 'giyim'])) {
+        return rankByKeywordMatchers(options, ['perakende', 'magazacilik', 'tekstil']);
+      }
+      if (hasWordMatch(hay, ['otel', 'turizm', 'pansiyon'])) {
+        return rankByKeywordMatchers(options, ['turizm', 'otelcilik']);
+      }
+    }
+
     if (fieldKey === 'projectStage') {
       if (hasWordMatch(hay, ['fikir', 'yeni', 'plan'])) {
         return rankByKeywordMatchers(options, ['fikir', 'prototip', 'mvp']);
@@ -455,6 +482,26 @@ export function reconcileCategoryFieldConsistency(
 
   const patch: Record<string, unknown> = {};
 
+  if (categoryId === CATEGORY_IDS.ortakBul) {
+    if (changedKey === 'projectStage') {
+      const st = normTr(values.projectStage);
+      if (hasWordMatch(st, ['fikir'])) {
+        const rev = normTr(values.monthlyRevenue).trim();
+        if (rev && !/^0(?:\s*tl)?$/i.test(rev) && !rev.includes('yok') && !rev.includes('belirtilmedi')) {
+          patch.monthlyRevenue = '';
+        }
+      }
+    }
+    if (changedKey === 'partnershipType' || changedKey === 'partnershipTypes') {
+      const pType = normTr(Array.isArray(values.partnershipTypes) ? values.partnershipTypes.join(' ') : values.partnershipType);
+      if (hasWordMatch(pType, ['sermayesiz', 'emek']) && !hasWordMatch(pType, ['sermaye ortagi', 'finans'])) {
+        if (String(values.investmentAmount ?? '').trim()) {
+          patch.investmentAmount = '';
+        }
+      }
+    }
+  }
+
   if (categoryId === CATEGORY_IDS.isletmeDevri) {
     if (changedKey === 'operationalStatus') {
       const op = normTr(values.operationalStatus);
@@ -462,6 +509,10 @@ export function reconcileCategoryFieldConsistency(
         const rev = normTr(values.monthlyRevenue).trim();
         if (rev && !/^0(?:\s*tl)?$/i.test(rev) && !rev.includes('yok') && !rev.includes('belirtilmedi')) {
           patch.monthlyRevenue = '';
+        }
+        const margin = normTr(values.profitMargin).trim();
+        if (margin && !margin.includes('yok') && !margin.includes('belirtilmedi')) {
+          patch.profitMargin = '';
         }
       }
     }
