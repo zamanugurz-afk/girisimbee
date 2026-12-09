@@ -2498,6 +2498,9 @@ export function CategoryListingForm({
         toast.error('Telefon ekleyin — Google ile kayıt olsanız bile yayın için zorunlu.');
         return false;
       }
+      if (userId && contactPhone.trim()) {
+        void syncMarketplaceProfilePhone(userId as UserId, contactPhone.trim()).catch(() => undefined);
+      }
       setFieldErrors({});
       return true;
     }

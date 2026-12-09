@@ -69,5 +69,14 @@ export async function syncMarketplaceProfilePhone(
     /* account profiles row may lag behind marketplace */
   }
 
+  if (typeof window !== 'undefined') {
+    try {
+      const supabase = getSupabaseBrowserClient();
+      await supabase.auth.updateUser({ data: { phone: normalized } });
+    } catch {
+      /* best-effort auth metadata sync */
+    }
+  }
+
   return normalized;
 }
