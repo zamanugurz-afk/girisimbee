@@ -4,6 +4,8 @@ import {
   BUSINESS_MODEL_OPTIONS,
   TARGET_CUSTOMER_OPTIONS,
   PRODUCT_STATUS_OPTIONS,
+  REVENUE_STATUS_OPTIONS,
+  TRACTION_STATUS_OPTIONS,
   SEEKING_INVESTMENT_AMOUNT_RANGES,
   USE_OF_FUNDS_OPTIONS,
 } from '@/features/listings/config/listing-field-options';
@@ -188,5 +190,23 @@ describe('seeking-smart-intelligence', () => {
     expect(customerRes.rankedOptions.slice(0, 3)).toContain('Toptancılar ve Distribütörler');
     expect(customerRes.rankedOptions.slice(0, 3)).toContain('Market ve Perakende Zincirleri');
     expect(customerRes.rankedOptions.slice(0, 3)).toContain('Restoran, Otel ve Kafe (HORECA)');
+  });
+
+  it('prevents logical contradiction: İlk gelir removes Müşteri yok and auto-updates tractionStatus', () => {
+    const tractionOpts = rankSeekingFieldOptions('tractionStatus', TRACTION_STATUS_OPTIONS, {
+      values: { revenueStatus: 'İlk gelir' },
+    });
+    expect(tractionOpts.rankedOptions).not.toContain('Müşteri yok');
+    expect(tractionOpts.rankedOptions[0]).toBe('İlk müşteriler');
+
+    const cascade = computeSeekingSmartCascade('revenueStatus', 'İlk gelir', {
+      tractionStatus: 'Müşteri yok',
+    });
+    expect(cascade.tractionStatus).toBe('İlk müşteriler');
+
+    const revOpts = rankSeekingFieldOptions('revenueStatus', REVENUE_STATUS_OPTIONS, {
+      values: { stage: 'Büyüme aşaması' },
+    });
+    expect(revOpts.rankedOptions).not.toContain('Gelir yok');
   });
 });

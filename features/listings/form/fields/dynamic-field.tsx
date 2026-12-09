@@ -929,7 +929,7 @@ function FieldControl({
       const smartRank = rankOptionsBySmartIntent(options, titleContext, field.key);
       const recommendedSet = new Set<string>();
 
-      if (seekingRank.recommendedSet.size > 0) {
+      if (seekingRank.recommendedSet.size > 0 || seekingRank.rankedOptions.length !== options.length) {
         options = seekingRank.rankedOptions;
         seekingRank.recommendedSet.forEach((opt) => recommendedSet.add(opt));
       } else if (smartRank.bestMatch) {

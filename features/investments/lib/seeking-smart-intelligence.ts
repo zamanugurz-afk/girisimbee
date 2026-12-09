@@ -405,8 +405,17 @@ export function rankSeekingFieldOptions(
       return rankWithPriorityAndKeywords(options, [], signalText, INVESTOR_SECTOR_KEYWORDS);
 
     case 'productStatus': {
+      const revenue = asText(vals.revenueStatus);
+      const isCommercialStage =
+        stage === 'Gelir elde ediliyor' ||
+        stage === 'Büyüme aşaması' ||
+        stage === 'Ölçeklenme aşaması' ||
+        (revenue && revenue !== 'Gelir yok');
+      const filtered = isCommercialStage
+        ? options.filter((opt) => opt !== 'Fikir')
+        : options;
       const priority = stage ? (STAGE_TO_PRODUCT_STATUS[stage] ?? []) : [];
-      return rankWithPriorityAndKeywords(options, priority, signalText);
+      return rankWithPriorityAndKeywords(filtered, priority, signalText);
     }
 
     case 'stage': {
@@ -441,21 +450,53 @@ export function rankSeekingFieldOptions(
     }
 
     case 'revenueStatus': {
+      const traction = asText(vals.tractionStatus);
+      const isCommercialStage =
+        stage === 'Gelir elde ediliyor' ||
+        stage === 'Büyüme aşaması' ||
+        stage === 'Ölçeklenme aşaması';
+      const filtered = isCommercialStage
+        ? options.filter((opt) => opt !== 'Gelir yok')
+        : traction === 'Müşteri yok'
+          ? options.filter((opt) => opt === 'Gelir yok')
+          : options;
       const priority = stage
         ? (STAGE_TO_REVENUE[stage] ?? [])
         : productStatus === 'Fikir'
           ? ['Gelir yok']
           : [];
-      return rankWithPriorityAndKeywords(options, priority, '');
+      return rankWithPriorityAndKeywords(filtered, priority, '');
     }
 
     case 'tractionStatus': {
-      const priority = stage
+      const revenue = asText(vals.revenueStatus);
+      const hasRevenue = Boolean(revenue && revenue !== 'Gelir yok');
+      const isCommercialStage =
+        stage === 'Gelir elde ediliyor' ||
+        stage === 'Büyüme aşaması' ||
+        stage === 'Ölçeklenme aşaması';
+      const filtered =
+        hasRevenue || isCommercialStage
+          ? options.filter((opt) => opt !== 'Müşteri yok')
+          : options;
+
+      const revenuePriority =
+        revenue === 'İlk gelir'
+          ? ['İlk müşteriler', 'Pilot', 'Aktif müşteri tabanı']
+          : revenue === 'Düzenli gelir'
+            ? ['Aktif müşteri tabanı', 'İlk müşteriler', 'Ölçeklenen müşteri tabanı']
+            : revenue === 'Büyüyen gelir'
+              ? ['Ölçeklenen müşteri tabanı', 'Aktif müşteri tabanı']
+              : [];
+
+      const stagePriority = stage
         ? (STAGE_TO_TRACTION[stage] ?? [])
         : productStatus === 'Fikir'
           ? ['Müşteri yok', 'Pilot']
           : [];
-      return rankWithPriorityAndKeywords(options, priority, '');
+
+      const priority = revenuePriority.length > 0 ? revenuePriority : stagePriority;
+      return rankWithPriorityAndKeywords(filtered, priority, '');
     }
 
     case 'useOfFunds': {
@@ -540,6 +581,31 @@ export function computeSeekingSmartCascade(
       if (isEmpty('stage')) extras.stage = 'MVP aşaması';
     } else if (val === 'Ölçekleniyor') {
       if (isEmpty('stage')) extras.stage = 'Ölçeklenme aşaması';
+    }
+  }
+
+  // Logical consistency: revenue implies paying customers (cannot stay "Müşteri yok")
+  if (changedKey === 'revenueStatus') {
+    const currentTraction = asText(currentValues.tractionStatus);
+    if (val === 'İlk gelir') {
+      if (!currentTraction || currentTraction === 'Müşteri yok') {
+        extras.tractionStatus = 'İlk müşteriler';
+      }
+    } else if (val === 'Düzenli gelir') {
+      if (!currentTraction || currentTraction === 'Müşteri yok' || currentTraction === 'Pilot') {
+        extras.tractionStatus = 'Aktif müşteri tabanı';
+      }
+    } else if (val === 'Büyüyen gelir') {
+      if (!currentTraction || currentTraction === 'Müşteri yok' || currentTraction === 'Pilot') {
+        extras.tractionStatus = 'Aktif müşteri tabanı';
+      }
+    }
+  }
+
+  if (changedKey === 'tractionStatus' && val === 'Müşteri yok') {
+    const currentRev = asText(currentValues.revenueStatus);
+    if (currentRev && currentRev !== 'Gelir yok') {
+      extras.revenueStatus = 'Gelir yok';
     }
   }
 
