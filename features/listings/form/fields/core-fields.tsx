@@ -107,11 +107,6 @@ export function CoreListingFields({
           <div className="space-y-1.5 sm:space-y-2">
             <div className="flex items-center justify-between gap-2">
               <FieldLabelWithTooltip htmlFor="core-title" label={labelFor('title', 'Başlık')} required />
-              {typeof ui.maxLength === 'number' && (
-                <span className="text-[11px] font-medium text-muted-foreground tabular-nums">
-                  {values.title.length}/{ui.maxLength}
-                </span>
-              )}
             </div>
             <Input
               id="core-title"

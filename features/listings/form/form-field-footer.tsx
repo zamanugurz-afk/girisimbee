@@ -15,7 +15,7 @@ export function FormFieldFooter({
   maxLength,
   className,
 }: FormFieldFooterProps) {
-  const showCounter = maxLength !== undefined && currentLength !== undefined;
+  const showCounter = false;
 
   if (!helperText && !error && !showCounter) return null;
 
