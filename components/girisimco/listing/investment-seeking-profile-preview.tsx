@@ -84,41 +84,45 @@ export function InvestmentSeekingProfilePreview({
     return () => clearTimeout(timer);
   }, []);
 
-  // Temel Kimlik Değerleri
+  // Temel Kimlik Değerleri (yalnızca kullanıcının gerçek verileri — uydurma varsayılan yok)
   const startupName =
     investment?.startupName ||
     toDisplay(cf.businessName) ||
     listing.title ||
-    'Girişim';
+    'İlan';
   const sector =
     investment?.sector ||
     toDisplay(cf.sector) ||
-    toDisplay(listing.industry) ||
-    'Teknoloji ve SaaS';
+    toDisplay(listing.investment?.industry) ||
+    listing.category.label ||
+    'Belirtilmedi';
   const stage =
     investment?.stage ||
     toDisplay(cf.stage) ||
     toDisplay(cf.investmentStage) ||
-    'Erken Aşama (Seed)';
+    toDisplay(listing.investment?.stage) ||
+    'Belirtilmedi';
   const productStatus =
     investment?.productStatus ||
     toDisplay(cf.productStatus) ||
-    'Canlı Ürün / Pazarda Aktif';
+    'Belirtilmedi';
   const location =
     investment?.city ||
-    [listing.city, listing.district].filter(Boolean).join(', ') ||
-    'İstanbul';
+    listing.location ||
+    'Belirtilmedi';
 
   // Finansal Değerler
   const fundingAmount =
     investment?.fundingAmount ||
     toDisplay(cf.investmentAmount) ||
-    '2.500.000 TL';
+    toDisplay(listing.investment?.requested) ||
+    'Görüşülecek';
   const equityOffered =
     investment?.equityOffered ||
     toDisplay(cf.equityOffered) ||
     toDisplay(cf.shareOffered) ||
-    '%10';
+    toDisplay(listing.investment?.equity) ||
+    'Belirtilmedi';
   const valuation =
     investment?.valuation ||
     toDisplay(cf.valuation);
@@ -126,12 +130,10 @@ export function InvestmentSeekingProfilePreview({
   // Problem & Çözüm
   const problem =
     investment?.problem ||
-    toDisplay(cf.problem) ||
-    'Sektördeki geleneksel operasyonel süreçlerin yarattığı yüksek maliyet ve verimsizlik.';
+    toDisplay(cf.problem);
   const solution =
     investment?.solution ||
-    toDisplay(cf.solution) ||
-    'Yapay zekâ ve otomasyon destekli yeni nesil ölçeklenebilir dijital altyapı.';
+    toDisplay(cf.solution);
   const differentiation =
     investment?.differentiation ||
     toDisplay(cf.differentiation);
@@ -150,14 +152,18 @@ export function InvestmentSeekingProfilePreview({
     toDisplay(cf.monthlyGrowth);
 
   // Fon Kullanımı
-  const useOfFunds = investment?.useOfFunds || toDisplay(cf.useOfFunds);
+  const useOfFunds = investment?.useOfFunds || toDisplay(cf.useOfFunds) || toDisplay(listing.investment?.useOfFunds);
   const useOfFundsDetail = investment?.useOfFundsDetail || toDisplay(cf.useOfFundsDetail);
 
-  // Ekip
+  // Ekip (yalnızca girildiyse göster)
+  const rawFounders = toDisplay(cf.founderCount);
+  const rawTeamSize = toDisplay(cf.teamSize);
   const teamLabel =
     investment?.team ||
-    toDisplay(cf.teamSize) ||
-    [toDisplay(cf.founderCount, '2 Kurucu'), toDisplay(cf.teamSize, '5 Kişilik Ekip')]
+    [
+      rawFounders ? `${rawFounders} Kurucu` : '',
+      rawTeamSize ? `${rawTeamSize} Kişilik Ekip` : '',
+    ]
       .filter(Boolean)
       .join(' · ');
 
@@ -166,7 +172,7 @@ export function InvestmentSeekingProfilePreview({
     investment?.summary ||
     listing.longDescription ||
     listing.shortDescription ||
-    `${startupName}, ${location} merkezli, ${sector} alanında yenilikçi çözümler sunan erken aşama bir girişimdir. Hedeflenen tohum yatırımla ürün geliştirme ve pazar genişlemesi amaçlanmaktadır.`;
+    `${startupName} — ${sector} alanında yatırım arayışı.`;
 
   const handleContactClick = () => {
     setIsPulsing(false);
@@ -377,14 +383,24 @@ export function InvestmentSeekingProfilePreview({
                       </p>
                     </div>
                     <ul className="space-y-1 text-[11.5px] sm:text-xs text-slate-600 dark:text-slate-300">
-                      <li className="flex items-start gap-1.5">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>{problem}</span>
-                      </li>
-                      <li className="flex items-start gap-1.5">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>{solution}</span>
-                      </li>
+                      {problem && problem !== 'Belirtilmedi' ? (
+                        <li className="flex items-start gap-1.5">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                          <span>{problem}</span>
+                        </li>
+                      ) : null}
+                      {solution && solution !== 'Belirtilmedi' ? (
+                        <li className="flex items-start gap-1.5">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                          <span>{solution}</span>
+                        </li>
+                      ) : null}
+                      {(!problem || problem === 'Belirtilmedi') && (!solution || solution === 'Belirtilmedi') ? (
+                        <li className="flex items-start gap-1.5">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                          <span>{listing.shortDescription || `${sector} alanında ${stage} yatırım fırsatı.`}</span>
+                        </li>
+                      ) : null}
                     </ul>
                   </div>
                 </div>
@@ -436,11 +452,17 @@ export function InvestmentSeekingProfilePreview({
                   <div className="p-3.5 sm:p-4 flex-1 min-w-0 space-y-1.5">
                     <div>
                       <h4 className="font-bold text-slate-900 dark:text-foreground text-xs sm:text-[13.5px]">
-                        Fon Kullanım Planı ve Kurucu Ekip
+                        {teamLabel ? 'Fon Kullanım Planı ve Kurucu Ekip' : 'Fon Kullanım Planı'}
                       </h4>
-                      <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
-                        {teamLabel}
-                      </p>
+                      {teamLabel ? (
+                        <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                          {teamLabel}
+                        </p>
+                      ) : (
+                        <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                          {sector} · {stage}
+                        </p>
+                      )}
                     </div>
                     <ul className="space-y-1 text-[11.5px] sm:text-xs text-slate-600 dark:text-slate-300">
                       <li className="flex items-start gap-1.5">
