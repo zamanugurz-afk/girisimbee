@@ -68,7 +68,14 @@ function CreateListingContent() {
   const searchParams = useSearchParams();
   const { isAuthenticated, actorId, createListing, publishListing } = useListingEngine();
   const { user, isLoading: authLoading } = useAuth();
-  const { userCompanies, activeCompany, refreshCompanies, switchToCompany } = useActiveCompany();
+  const {
+    userCompanies,
+    activeCompany,
+    isLoading: companiesLoading,
+    registerCreatedCompany,
+    refreshCompanies,
+    switchToCompany,
+  } = useActiveCompany();
   const [sessionReady, setSessionReady] = useState(false);
   const [guestBrowseCategories, setGuestBrowseCategories] = useState(false);
 
@@ -198,15 +205,36 @@ function CreateListingContent() {
   async function handleCompanyProfileCreate(payload: Omit<CreateCompanyInput, 'ownerId' | 'slug'>) {
     if (!user) return;
     try {
-      const compService = getCompanyService();
-      const comp = await compService.create({
-        ...payload,
-        ownerId: user.id as any,
-        slug: suggestCompanySlug(payload.name),
-      });
-      await refreshCompanies();
+      const slug = suggestCompanySlug(payload.name);
+      let comp: any = null;
+
+      try {
+        const res = await fetch('/api/companies/mine', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...payload, slug }),
+        });
+        if (res.ok) {
+          const json = (await res.json()) as { data?: { company?: any }; company?: any };
+          comp = json.data?.company ?? json.company ?? null;
+        }
+      } catch {
+        // fall back to local service below
+      }
+
+      if (!comp) {
+        const compService = getCompanyService();
+        comp = await compService.create({
+          ...payload,
+          ownerId: user.id as any,
+          slug,
+        });
+      }
+
+      registerCreatedCompany(comp);
+      void refreshCompanies();
       switchToCompany(comp.id);
-      toast.success(`🏢 ${comp.name} kurumsal profili oluşturuldu!`);
+      toast.success(`${comp.name} kurumsal profili oluşturuldu!`);
     } catch (err: any) {
       toast.error(err?.message || 'Şirket oluşturulamadı.');
     }
@@ -677,7 +705,11 @@ function CreateListingContent() {
       ) : null}
 
       {/* Kurumsal Zorunlu Kategori ve Şirket Yokluğu Kontrolü */}
-      {isCorporateOnlyCategory && userCompanies.length === 0 ? (
+      {isCorporateOnlyCategory && companiesLoading ? (
+        <div className="mx-auto w-full max-w-[1320px] rounded-2xl border border-slate-200/80 bg-white p-12 text-center text-sm text-slate-500 dark:border-border dark:bg-card">
+          Kurumsal profiliniz kontrol ediliyor…
+        </div>
+      ) : isCorporateOnlyCategory && userCompanies.length === 0 ? (
         <div className="w-full flex flex-col">
           <CorporateCompanyProfileForm
             categoryLabel={categoryId === CATEGORY_IDS.bayilikAl ? 'Franchise ve Bayilik' : 'İşe Alım ve İşveren'}

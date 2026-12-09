@@ -14,13 +14,35 @@ interface ActiveCompanyContextValue {
   isLoading: boolean;
   switchToCompany: (companyId: string) => void;
   switchToPersonal: () => void;
+  registerCreatedCompany: (company: Company) => void;
   refreshCompanies: () => Promise<void>;
 }
 
 const ActiveCompanyContext = createContext<ActiveCompanyContextValue | null>(null);
 
 const STORAGE_KEY = 'girisimbee_active_company_id';
-const SEEDED_KEY = 'girisimbee_companies_seeded';
+const COMPANIES_CACHE_PREFIX = 'girisimbee_user_companies_';
+
+function readCachedCompanies(userId: string): Company[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = localStorage.getItem(`${COMPANIES_CACHE_PREFIX}${userId}`);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as Company[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeCachedCompanies(userId: string, list: Company[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(`${COMPANIES_CACHE_PREFIX}${userId}`, JSON.stringify(list));
+  } catch {
+    // ignore quota errors
+  }
+}
 
 export function ActiveCompanyProvider({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
@@ -41,20 +63,24 @@ export function ActiveCompanyProvider({ children }: { children: React.ReactNode 
       setIsLoading(true);
       let list: Company[] = [];
 
-      // 1. Fetch from authoritative /api/companies/mine (handles session, RLS, and auto-recovers from published job listings)
+      // 1. Fetch from authoritative /api/companies/mine (unwraps both { data: { companies } } and { companies })
       try {
-        const res = await fetch('/api/companies/mine');
+        const res = await fetch('/api/companies/mine', { cache: 'no-store' });
         if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data.companies) && data.companies.length > 0) {
-            list = data.companies;
+          const json = (await res.json()) as {
+            data?: { companies?: Company[] };
+            companies?: Company[];
+          };
+          const apiList = json.data?.companies ?? json.companies ?? [];
+          if (Array.isArray(apiList) && apiList.length > 0) {
+            list = apiList;
           }
         }
       } catch (err) {
         console.warn('Failed to fetch from /api/companies/mine, falling back to local service:', err);
       }
 
-      // 2. Fallback to client service if needed (dynamic import keeps container out of root layout bundle)
+      // 2. Fallback to client service if needed
       if (list.length === 0) {
         try {
           const { getCompanyService } = await import('@/lib/persistence/container');
@@ -65,12 +91,24 @@ export function ActiveCompanyProvider({ children }: { children: React.ReactNode 
         }
       }
 
+      // 3. Fallback to persistent per-user localStorage cache (survives F5 & dev restarts in memory mode)
+      if (list.length === 0) {
+        list = readCachedCompanies(user.id);
+      } else {
+        writeCachedCompanies(user.id, list);
+      }
+
       setUserCompanies(list);
 
-      // Check stored preference
+      // Check stored preference (auto-select first company if user already has one)
       const storedId = typeof window !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null;
       if (storedId && list.some((c) => c.id === storedId)) {
         setActiveCompanyId(storedId);
+      } else if (list.length > 0) {
+        setActiveCompanyId(list[0].id);
+        if (typeof window !== 'undefined') {
+          localStorage.setItem(STORAGE_KEY, list[0].id);
+        }
       } else {
         setActiveCompanyId(null);
       }
@@ -109,6 +147,21 @@ export function ActiveCompanyProvider({ children }: { children: React.ReactNode 
     toast.info('👤 Kişisel Profil Moduna Geçildi');
   }, []);
 
+  const registerCreatedCompany = useCallback(
+    (company: Company) => {
+      setUserCompanies((prev) => {
+        const next = [company, ...prev.filter((c) => c.id !== company.id)];
+        if (user?.id) writeCachedCompanies(user.id, next);
+        return next;
+      });
+      setActiveCompanyId(company.id);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem(STORAGE_KEY, company.id);
+      }
+    },
+    [user?.id],
+  );
+
   const activeCompany = useMemo(() => {
     if (!activeCompanyId) return null;
     return userCompanies.find((c) => c.id === activeCompanyId) || null;
@@ -123,9 +176,10 @@ export function ActiveCompanyProvider({ children }: { children: React.ReactNode 
       isLoading,
       switchToCompany,
       switchToPersonal,
+      registerCreatedCompany,
       refreshCompanies: loadUserCompanies,
     }),
-    [userCompanies, activeCompanyId, activeCompany, isLoading, switchToCompany, switchToPersonal, loadUserCompanies]
+    [userCompanies, activeCompanyId, activeCompany, isLoading, switchToCompany, switchToPersonal, registerCreatedCompany, loadUserCompanies]
   );
 
   return <ActiveCompanyContext.Provider value={value}>{children}</ActiveCompanyContext.Provider>;

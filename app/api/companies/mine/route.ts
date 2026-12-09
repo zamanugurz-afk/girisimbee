@@ -1,9 +1,15 @@
 import { withAuth, parseJsonBody } from '@/lib/api/with-auth';
 import { ok, created } from '@/lib/api/response';
 import { createClient } from '@/lib/supabase/server';
+import { resolvePersistenceDriver } from '@/lib/persistence/types';
 import { suggestCompanySlug } from '@/features/companies/validation/company-editor.schema';
 
 export const GET = withAuth(async (ctx) => {
+  if (resolvePersistenceDriver() === 'memory') {
+    const companies = await ctx.container.companyService.listForUser(ctx.userId);
+    return ok({ companies });
+  }
+
   const supabase = createClient();
 
   // 1. Check existing companies
@@ -132,8 +138,32 @@ export const POST = withAuth(async (ctx, request) => {
     throw new Error('Şirket adı zorunludur.');
   }
 
-  const supabase = createClient();
   const slug = (body.slug ? String(body.slug) : suggestCompanySlug(name)).toLowerCase().trim();
+
+  if (resolvePersistenceDriver() === 'memory') {
+    const comp = await ctx.container.companyService.create({
+      ownerId: ctx.userId,
+      name,
+      slug,
+      logoUrl: body.logoUrl || null,
+      coverUrl: body.coverUrl || null,
+      description: body.description || `${name} kurumsal iş yeri profili.`,
+      industry: body.industry || null,
+      employeeCount: body.employeeCount || null,
+      foundedYear: body.foundedYear ? Number(body.foundedYear) : null,
+      website: body.website || null,
+      linkedInUrl: body.linkedInUrl || null,
+      twitterUrl: body.twitterUrl || null,
+      city: body.city || null,
+      location: body.location || null,
+      country: body.country || 'TR',
+      contactEmail: body.contactEmail || ctx.user?.email || null,
+      metadata: body.metadata && typeof body.metadata === 'object' ? body.metadata : undefined,
+    });
+    return created({ company: comp });
+  }
+
+  const supabase = createClient();
 
   const { count } = await supabase
     .from('marketplace_companies')
