@@ -238,7 +238,7 @@ export function CoreListingFields({
             const isLocNotSpecified = values.city === 'Belirtilmedi';
             return (
               <div className="space-y-2 w-full min-w-0">
-                <div className="flex items-center justify-between gap-2">
+                <div className="min-h-[26px] flex items-center justify-between gap-2">
                   <FieldLabelWithTooltip htmlFor="core-city" label="İl" required={cityRequired && !isLocNotSpecified} />
                   {allowLocationNotSpecified && !disabled ? (
                     <button
@@ -252,8 +252,8 @@ export function CoreListingFields({
                       }}
                       className={
                         isLocNotSpecified
-                          ? 'inline-flex items-center gap-1 rounded-lg border border-blue-300/90 bg-blue-500/10 px-2 py-0.5 text-[11px] font-semibold text-blue-700 dark:border-blue-700/70 dark:bg-blue-500/20 dark:text-blue-300 transition-colors cursor-pointer'
-                          : 'inline-flex items-center gap-1 rounded-lg border border-slate-200/90 bg-slate-50/90 px-2 py-0.5 text-[11px] font-semibold text-slate-500 hover:border-slate-300 hover:text-slate-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 transition-colors cursor-pointer'
+                          ? 'inline-flex items-center gap-1 rounded-lg border border-blue-300/90 bg-blue-500/10 px-2 py-0.5 text-[11px] font-semibold leading-tight text-blue-700 dark:border-blue-700/70 dark:bg-blue-500/20 dark:text-blue-300 transition-colors cursor-pointer'
+                          : 'inline-flex items-center gap-1 rounded-lg border border-slate-200/90 bg-slate-50/90 px-2 py-0.5 text-[11px] font-semibold leading-tight text-slate-500 hover:border-slate-300 hover:text-slate-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 transition-colors cursor-pointer'
                       }
                     >
                       {isLocNotSpecified ? '✓ Belirtilmedi' : 'Belirtilmedi'}
@@ -292,7 +292,9 @@ export function CoreListingFields({
             const isLocNotSpecified = values.city === 'Belirtilmedi';
             return (
               <div className="space-y-2 w-full min-w-0">
-                <FieldLabelWithTooltip htmlFor="core-district" label="İlçe" required={districtRequired && !isLocNotSpecified} />
+                <div className="min-h-[26px] flex items-center justify-between gap-2">
+                  <FieldLabelWithTooltip htmlFor="core-district" label="İlçe" required={districtRequired && !isLocNotSpecified} />
+                </div>
                 {isLocNotSpecified ? (
                   <Input
                     id="core-district"
@@ -323,7 +325,9 @@ export function CoreListingFields({
             const ui = uiFor('remotePolicy');
             return (
               <div className="space-y-2 w-full min-w-0">
-                <FieldLabelWithTooltip htmlFor="core-remote" label="Çalışma Modeli" />
+                <div className="min-h-[26px] flex items-center justify-between gap-2">
+                  <FieldLabelWithTooltip htmlFor="core-remote" label="Çalışma Modeli" />
+                </div>
                 <Select
                   value={values.remotePolicy ?? ''}
                   onValueChange={(v) =>
