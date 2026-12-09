@@ -448,9 +448,13 @@ export function aggregateToListingDetail(
     categorySlug === 'dijital-ai' ? resolveDigitalAiCapabilities(cf.capabilities) : [];
 
   const equityRaw = readCf(cf, 'equityOffered');
-  const equityDisplay = equityRaw != null && equityRaw !== ''
-    ? `${toDisplayValue(equityRaw)}%`
-    : '';
+  const equityClean =
+    equityRaw != null &&
+    String(equityRaw).trim().toLowerCase() !== 'belirtilmedi' &&
+    String(equityRaw).trim() !== ''
+      ? String(equityRaw).trim().replace(/^%+|%+$/g, '')
+      : null;
+  const equityDisplay = equityClean ? `%${equityClean}` : '';
 
   const uploadedGallery = images
     .slice()

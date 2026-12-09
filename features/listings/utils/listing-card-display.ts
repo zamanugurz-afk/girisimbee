@@ -324,7 +324,7 @@ function formatPartnershipCardDetail(listing: Listing): string | undefined {
     firstDisplay(cf.commitment),
   ].filter(Boolean);
   const equity = firstDisplay(cf.equityOffered, listing.partnerDetails?.equityOffered);
-  if (equity) parts.push(`%${equity.replace(/%/g, '')} hisse`);
+  if (equity && equity.toLowerCase() !== 'belirtilmedi') parts.push(`%${equity.replace(/%/g, '')} hisse`);
   return parts.slice(0, 4).join(' · ') || undefined;
 }
 
@@ -339,7 +339,8 @@ function formatListingPrice(listing: Listing, group: ListingCardGroup): string |
       || custom
       || toDisplayValue(cf.ticketSizeMin);
     if (amount) {
-      const equity = toDisplayValue(cf.equityOffered) || toDisplayValue(cf.shareOffered);
+      const equityRaw = toDisplayValue(cf.equityOffered) || toDisplayValue(cf.shareOffered);
+      const equity = equityRaw && equityRaw.toLowerCase() !== 'belirtilmedi' ? equityRaw : null;
       return equity ? `${amount} · %${equity.replace(/%/g, '')} Hisse` : amount;
     }
     if (listing.investmentDetails?.amountSought) {
@@ -395,7 +396,8 @@ function formatInvestmentSeekingCardDetail(listing: Listing): string | undefined
   const cf = listing.customFields || {};
   const stage = toDisplayValue(cf.stage);
   const sector = toDisplayValue(cf.sector);
-  const equity = toDisplayValue(cf.equityOffered) || toDisplayValue(cf.shareOffered);
+  const equityRaw = toDisplayValue(cf.equityOffered) || toDisplayValue(cf.shareOffered);
+  const equity = equityRaw && equityRaw.toLowerCase() !== 'belirtilmedi' ? equityRaw : null;
   const parts: string[] = [];
   if (sector) parts.push(sector);
   if (stage) parts.push(stage);

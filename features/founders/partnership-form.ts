@@ -86,7 +86,7 @@ const SEEKING_FIELDS: ListingFieldSchema['fields'] = [
   },
   {
     key: 'tools',
-    label: 'Kullanılan / Aranan Araçlar, Teknolojiler ve Ekipmanlar',
+    label: 'Kullanılan Araç ve Teknolojiler',
     type: 'multi-enum',
     required: false,
     options: [...getCanonicalCatalog('tools')],

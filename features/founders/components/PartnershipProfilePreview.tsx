@@ -133,8 +133,11 @@ export function PartnershipProfilePreview({
     isTransfer ? 'İşletme Devri' : 'Girişim Ortaklığı',
   );
   const displaySector = toDisplay(p.sector, 'Genel Sektör');
-  const displayLocation =
-    [toDisplay(p.city), toDisplay(p.district)].filter(Boolean).join(' - ') || 'Türkiye Geneli';
+  const cleanCity = p.city && p.city !== 'Belirtilmedi' ? p.city : null;
+  const cleanDistrict = p.district && p.district !== 'Belirtilmedi' ? p.district : null;
+  const displayLocation = cleanCity
+    ? (cleanDistrict ? `${cleanCity} / ${cleanDistrict}` : cleanCity)
+    : 'Türkiye Geneli (Konum Bağımsız)';
 
   const allPartnershipTypes = [
     ...safeList(p.partnershipTypes || (p as Record<string, unknown>).partnershipType),
@@ -194,14 +197,27 @@ export function PartnershipProfilePreview({
 
   const whatsappNumber = cleanPhoneForWhatsapp(p.contactWhatsapp || p.contactPhone);
 
-  const problemText = toDisplay(
-    p.problem || p.reasonForTransfer,
-    isTransfer ? toDisplay(p.operationalStatus, 'Belirtilmedi') : 'Belirtilmedi',
-  );
-  const solutionText = toDisplay(
-    p.solution || p.transferScope,
-    isTransfer ? toDisplay(p.businessType, 'Belirtilmedi') : 'Belirtilmedi',
-  );
+  const problemText =
+    p.problem ||
+    p.reasonForTransfer ||
+    (isTransfer
+      ? p.operationalStatus
+        ? `Faaliyet durumu: ${p.operationalStatus}`
+        : 'Aktif müşteri kitlesi ve düzenli nakit akışına sahip faal işletme.'
+      : p.projectStage
+        ? `${p.projectStage} aşamasında büyüyen ve ölçeklenen girişim.`
+        : 'Pazarda doğrulanmış ihtiyaç ve güçlü büyüme potansiyeli.');
+
+  const solutionText =
+    p.solution ||
+    p.transferScope ||
+    (isTransfer
+      ? p.businessType
+        ? `İşletme türü: ${p.businessType}`
+        : 'Tüm demirbaşlar, tedarikçi bağlantıları ve müşteri portföyüyle devir.'
+      : allPartnershipTypes.length > 0
+        ? `Aranan roller: ${allPartnershipTypes.slice(0, 2).join(', ')}`
+        : 'Yetkin kurucu ortak ve stratejik ekip katkısıyla ölçeklenme hedeflenmektedir.');
 
   const businessModelText = toDisplay(
     p.businessModel,
@@ -425,7 +441,11 @@ export function PartnershipProfilePreview({
                           Sunulan Hisse Oranı
                         </p>
                         <p className="text-xs sm:text-[13px] font-semibold text-slate-800 dark:text-foreground">
-                          %{toDisplay(p.equityOffered)}
+                          {(() => {
+                            const raw = String(p.equityOffered ?? '').trim();
+                            if (!raw || raw.toLowerCase() === 'belirtilmedi') return 'Görüşmede Belirlenecek';
+                            return raw.startsWith('%') ? raw : `%${raw}`;
+                          })()}
                         </p>
                       </div>
                     </div>
@@ -708,7 +728,7 @@ export function PartnershipProfilePreview({
                     Hukuki Güvence
                   </h5>
                   <p className="text-[11px] text-slate-500 dark:text-muted-foreground leading-tight mt-0.5">
-                    Resmi ortaklık ve devir protokolü
+                    {isTransfer ? 'Resmi işletme devir protokolü' : 'Resmi kurucu ortaklık sözleşmesi'}
                   </p>
                 </div>
               </div>
@@ -720,10 +740,10 @@ export function PartnershipProfilePreview({
                 </div>
                 <div className="min-w-0">
                   <h5 className="text-xs sm:text-[13px] font-bold text-slate-900 dark:text-foreground truncate">
-                    Eksiksiz Devir
+                    {isTransfer ? 'Eksiksiz Devir' : 'Güvenli Ortaklık'}
                   </h5>
                   <p className="text-[11px] text-slate-500 dark:text-muted-foreground leading-tight mt-0.5">
-                    Müşteri portföyü ve altyapı teslimi
+                    {isTransfer ? 'Müşteri portföyü ve altyapı teslimi' : 'Şeffaf rol dağılımı ve pay güvencesi'}
                   </p>
                 </div>
               </div>
@@ -735,10 +755,10 @@ export function PartnershipProfilePreview({
                 </div>
                 <div className="min-w-0">
                   <h5 className="text-xs sm:text-[13px] font-bold text-slate-900 dark:text-foreground truncate">
-                    Sürekli Destek
+                    {isTransfer ? 'Sürekli Destek' : 'Büyüme Odağı'}
                   </h5>
                   <p className="text-[11px] text-slate-500 dark:text-muted-foreground leading-tight mt-0.5">
-                    Geçiş sürecinde aktif mentörlük ve operasyon
+                    {isTransfer ? 'Geçiş sürecinde aktif mentörlük ve operasyon' : 'Sinerji ile hızlı pazar ve ciro artışı'}
                   </p>
                 </div>
               </div>

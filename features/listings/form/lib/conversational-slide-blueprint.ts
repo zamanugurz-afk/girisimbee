@@ -417,16 +417,21 @@ export function buildFounderPartnershipSlides(params: {
     });
   }
 
-  // Slide 3: Mesleki ve Yönetsel Yetkinlikler
-  const prof = pick(['professionalSkills', 'professionalSkillsOther']);
+  // Slide 3: Mesleki ve Yönetsel Yetkinlikler & Uzmanlık Alanları
+  const prof = pick([
+    'professionalSkills',
+    'professionalSkillsOther',
+    'expertise',
+    'expertiseOther',
+  ]);
   if (prof.length > 0) {
     groups.push({
       id: 'partnership-professional-skills',
-      eyebrow: 'Mesleki Yetkinlikler',
+      eyebrow: 'Mesleki ve Alan Uzmanlıkları',
       question: isJoining
-        ? 'Hangi mesleki ve yönetsel alanlarda tecrübeniz var?'
-        : 'Aradığınız ortağın hangi mesleki yetkinliklere sahip olmasını istersiniz?',
-      hint: 'İsteğe bağlı — satış, büyüme, operasyon, finans veya yönetim yetkinliklerini belirleyin.',
+        ? 'Hangi mesleki ve sektörel alanlarda tecrübeniz var?'
+        : 'Aradığınız ortağın hangi mesleki yetkinlik ve uzmanlıklara sahip olmasını istersiniz?',
+      hint: 'İsteğe bağlı — satış, büyüme, operasyon, finans veya sektörel uzmanlıkları belirleyin.',
       imageUrl: SLIDE_VISUALS.valueProposition,
       coreKeys: [],
       customKeys: prof,
@@ -434,14 +439,12 @@ export function buildFounderPartnershipSlides(params: {
     });
   }
 
-  // Slide 4: Teknik Uzmanlıklar, Araçlar ve Ekipmanlar
+  // Slide 4: Teknik Uzmanlıklar ve Araçlar (2 dengeli sütun)
   const tech = pick([
     'technicalSkills',
     'technicalSkillsOther',
     'tools',
     'toolsOther',
-    'expertise',
-    'expertiseOther',
     'offeredSkills',
     'offeredSkillsOther',
   ]);
@@ -452,7 +455,7 @@ export function buildFounderPartnershipSlides(params: {
       question: isJoining
         ? 'Hangi teknik uzmanlıklara ve araç yetkinliklerine sahipsiniz?'
         : 'Aradığınız ortağın hangi teknik uzmanlık ve araçlara hakim olmasını istersiniz?',
-      hint: 'İsteğe bağlı — yazılım dilleri, cloud sistemleri, sektörel araçlar veya uzmanlıkları seçin.',
+      hint: 'İsteğe bağlı — yazılım dilleri, cloud sistemleri, sektörel araç ve ekipmanları seçin.',
       imageUrl: SLIDE_VISUALS.servicesDigital,
       coreKeys: [],
       customKeys: tech,

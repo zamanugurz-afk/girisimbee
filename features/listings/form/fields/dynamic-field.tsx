@@ -281,23 +281,12 @@ export function DynamicField({
 
   return (
     <div className="space-y-1.5 sm:space-y-2">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-2 min-h-[22px] sm:min-h-[24px]">
         <div className="flex items-center gap-2 min-w-0">
           <Label htmlFor={id} className="text-xs sm:text-[13px] font-semibold text-foreground leading-snug">
             {field.label}
             {field.required && <span className="text-destructive whitespace-nowrap">{'\u00A0'}*</span>}
           </Label>
-          {field.type === 'multi-enum' && field.key !== 'sectors' && field.key !== 'preferredSectors' && Array.isArray(value) && value.length > 0 && (
-            <Badge
-              variant="secondary"
-              className={cn(
-                'px-2 py-0.5 text-[11px] font-medium border',
-                getMultiEnumAccent(context?.themeColor).badge,
-              )}
-            >
-              {value.length} seçili
-            </Badge>
-          )}
         </div>
         {showCvBadge && (
           <span className="inline-flex items-center gap-1 rounded-md bg-sky-50 px-2 py-0.5 text-[11px] font-medium text-sky-700 dark:bg-sky-950/40 dark:text-sky-300">
