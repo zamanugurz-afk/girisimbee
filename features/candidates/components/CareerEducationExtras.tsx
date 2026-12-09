@@ -3,7 +3,9 @@
 import { useEffect, useMemo } from 'react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { CareerMultiSelect } from '@/features/candidates/components/CareerMultiSelect';
+import { SingleComboboxField } from '@/features/listings/form/fields/single-combobox-field';
+import { MultiComboboxField } from '@/features/listings/form/fields/multi-combobox-field';
+import { FormFieldFooter } from '@/features/listings/form/form-field-footer';
 import {
   EDUCATION_FIELD_OPTIONS,
   getAllTaxonomyCertificates,
@@ -15,10 +17,11 @@ import {
   sortEducationLevelsByRelevance,
   suggestCertificates,
 } from '@/features/candidates/taxonomy/career-taxonomy';
-import { CAREER_EDUCATION_LEVELS } from '@/features/listings/config/listing-field-options';
 import { CareerManualAssist } from '@/features/candidates/components/CareerManualAssist';
-import { suggestTitleCaseTr } from '@/features/candidates/lib/career-text-quality';
-import { SetMatchingPicker } from '@/features/shared/components/set-matching-picker';
+import {
+  formatLiveTitleCaseTr,
+  getMeaninglessTextError,
+} from '@/features/listings/lib/listing-content-quality';
 
 export function CareerEducationExtras({
   educationLevel,
@@ -60,6 +63,7 @@ export function CareerEducationExtras({
   experienceLevel?: string | null;
 }) {
   const isHire = audience === 'hire';
+  const themeColor = isHire ? 'emerald' : 'sky';
   const showEducationField = needsEducationField(educationLevel);
   const fieldIsManual =
     educationField === MANUAL_OPTION || educationField === 'Diğer / Kendim gireceğim';
@@ -74,88 +78,166 @@ export function CareerEducationExtras({
     [sector, role, roleOther],
   );
 
-  // Auto-match education level from sector ve role if currently empty
+  // Auto-match education level from sector and role if currently empty
   useEffect(() => {
     if (!educationLevel && suggestedEducationLevel) {
       onChange({ educationLevel: suggestedEducationLevel });
     }
   }, [educationLevel, suggestedEducationLevel, onChange]);
 
-  const certificateOptions = useMemo(
-    () =>
-      suggestCertificates({
-        audience: isHire ? 'hire' : 'seeker',
-        sector,
-        role,
-        roleOther,
-        experienceLevel,
-        educationLevel: educationLevel || suggestedEducationLevel,
-        educationField: fieldIsManual ? educationFieldOther : educationField,
-        certificates,
-      }),
-    [isHire, sector, role, roleOther, experienceLevel, educationLevel, suggestedEducationLevel, educationField, educationFieldOther, fieldIsManual, certificates],
+  const educationFieldCatalog = useMemo(() => {
+    const base = [...EDUCATION_FIELD_OPTIONS];
+    if (!base.includes(MANUAL_OPTION)) base.push(MANUAL_OPTION);
+    return base;
+  }, []);
+
+  const certificateOptions = useMemo(() => {
+    const suggested = suggestCertificates({
+      audience: isHire ? 'hire' : 'seeker',
+      sector,
+      role,
+      roleOther,
+      experienceLevel,
+      educationLevel: educationLevel || suggestedEducationLevel,
+      educationField: fieldIsManual ? educationFieldOther : educationField,
+      certificates,
+    });
+    const all = getAllTaxonomyCertificates();
+    const seen = new Set<string>();
+    const merged: string[] = [];
+    for (const item of [...suggested, ...all, MANUAL_OPTION]) {
+      if (!item || seen.has(item)) continue;
+      seen.add(item);
+      merged.push(item);
+    }
+    return merged;
+  }, [
+    isHire,
+    sector,
+    role,
+    roleOther,
+    experienceLevel,
+    educationLevel,
+    suggestedEducationLevel,
+    educationField,
+    educationFieldOther,
+    fieldIsManual,
+    certificates,
+  ]);
+
+  const selectedCertificates = parseSelectedList(certificates);
+  const wantsManualCert = selectedCertificates.some(
+    (item) => item === MANUAL_OPTION || item === 'Diğer / Kendim gireceğim',
   );
 
   return (
-    <div className="space-y-5">
-      <SetMatchingPicker
-        id="educationLevel"
-        label={isHire ? 'Aranan eğitim seviyesi' : 'Eğitim seviyesi'}
-        catalog={sortedEducationCatalog}
-        suggestedItems={[suggestedEducationLevel]}
-        mode="single"
-        themeColor={isHire ? 'emerald' : 'sky'}
-        badgeColor={isHire ? 'emerald' : 'sky'}
-        value={educationLevel || suggestedEducationLevel}
-        onChange={(nextLevel) => {
-          onChange({
-            educationLevel: nextLevel,
-            ...(needsEducationField(nextLevel)
-              ? {}
-              : { educationField: '', educationFieldOther: '' }),
-          });
-        }}
-        disabled={disabled}
-        error={errors?.educationLevel}
-        searchPlaceholder="Eğitim seviyesi seçin..."
-      />
+    <div className="space-y-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
+        <div className="space-y-1.5 min-w-0">
+          <Label htmlFor="career-education-level" className="text-sm font-semibold text-foreground">
+            {isHire ? 'Aranan eğitim seviyesi' : 'Eğitim seviyesi'}
+          </Label>
+          <SingleComboboxField
+            id="career-education-level"
+            value={educationLevel || suggestedEducationLevel || ''}
+            onChange={(nextLevel) => {
+              onChange({
+                educationLevel: nextLevel,
+                ...(needsEducationField(nextLevel)
+                  ? {}
+                  : { educationField: '', educationFieldOther: '' }),
+              });
+            }}
+            options={sortedEducationCatalog}
+            disabled={disabled}
+            error={errors?.educationLevel}
+            placeholder="Eğitim seviyesi seçin"
+            searchPlaceholder="Eğitim seviyesi ara…"
+            themeColor={themeColor}
+          />
+          {errors?.educationLevel ? <FormFieldFooter error={errors.educationLevel} /> : null}
+        </div>
 
-      {showEducationField ? (
-        <SetMatchingPicker
-          id="educationField"
-          label={isHire ? 'Tercih edilen bölüm / alan' : 'Bölüm / alan'}
-          domain="education-fields"
-          mode="single"
-          themeColor={isHire ? 'emerald' : 'sky'}
-          badgeColor={isHire ? 'emerald' : 'sky'}
-          value={fieldIsManual ? educationFieldOther : educationField}
-          onChange={(val) =>
-            onChange({
-              educationField: val,
-              educationFieldOther: '',
-            })
-          }
+        {showEducationField ? (
+          <div className="space-y-1.5 min-w-0">
+            <Label htmlFor="career-education-field" className="text-sm font-semibold text-foreground">
+              {isHire ? 'Tercih edilen bölüm / alan' : 'Bölüm / alan'}
+            </Label>
+            <SingleComboboxField
+              id="career-education-field"
+              value={educationField || ''}
+              onChange={(val) =>
+                onChange({
+                  educationField: val,
+                  ...(val === MANUAL_OPTION ? {} : { educationFieldOther: '' }),
+                })
+              }
+              options={educationFieldCatalog}
+              disabled={disabled}
+              error={errors?.educationField}
+              placeholder="Bölüm veya alan seçin"
+              searchPlaceholder="Bölüm ara…"
+              themeColor={themeColor}
+            />
+            {errors?.educationField ? <FormFieldFooter error={errors.educationField} /> : null}
+            {fieldIsManual && (
+              <div className="pt-1.5">
+                <Input
+                  lang="tr"
+                  spellCheck
+                  value={educationFieldOther ?? ''}
+                  onChange={(e) =>
+                    onChange({ educationFieldOther: formatLiveTitleCaseTr(e.target.value) })
+                  }
+                  disabled={disabled}
+                  placeholder="Bölümünüzü yazın (örn: İşletme)…"
+                />
+                {getMeaninglessTextError(educationFieldOther ?? '') ? (
+                  <FormFieldFooter error={getMeaninglessTextError(educationFieldOther ?? '') ?? undefined} />
+                ) : null}
+              </div>
+            )}
+          </div>
+        ) : null}
+      </div>
+
+      <div className="space-y-1.5 min-w-0">
+        <Label htmlFor="career-certificates" className="text-sm font-semibold text-foreground">
+          {isHire ? 'Aranan sertifikalar' : 'Sertifikalar'}
+        </Label>
+        <MultiComboboxField
+          id="career-certificates"
+          label={isHire ? 'Aranan sertifikalar' : 'Sertifikalar'}
+          value={selectedCertificates}
+          onChange={(next) => onChange({ certificates: joinSelectedList(next) })}
+          options={certificateOptions}
           disabled={disabled}
-          error={errors?.educationField}
-          searchPlaceholder="Bölüm seçin veya kendiniz yazın (örn: Bilgisayar Mühendisliği)..."
+          error={errors?.certificates}
+          placeholder="Sertifika seçin (opsiyonel)"
+          searchPlaceholder="Sertifika ara…"
+          themeColor={themeColor}
         />
-      ) : null}
+        {errors?.certificates ? <FormFieldFooter error={errors.certificates} /> : null}
+        {wantsManualCert && (
+          <div className="pt-1.5">
+            <Input
+              lang="tr"
+              spellCheck
+              value={certificatesOther ?? ''}
+              onChange={(e) =>
+                onChange({ certificatesOther: formatLiveTitleCaseTr(e.target.value) })
+              }
+              disabled={disabled}
+              placeholder="Listede olmayan sertifikayı yazın (örn: SEGEM, PMP, AWS)…"
+            />
+            {getMeaninglessTextError(certificatesOther ?? '') ? (
+              <FormFieldFooter error={getMeaninglessTextError(certificatesOther ?? '') ?? undefined} />
+            ) : null}
+          </div>
+        )}
+      </div>
 
-      <CareerMultiSelect
-        label={isHire ? 'Aranan sertifikalar' : 'Sertifikalar'}
-        domain="certificates"
-        themeColor={isHire ? 'emerald' : 'sky'}
-        catalog={getAllTaxonomyCertificates()}
-        options={certificateOptions}
-        value={parseSelectedList(certificates)}
-        onChange={(next) => onChange({ certificates: joinSelectedList(next) })}
-        manualValue={certificatesOther ?? ''}
-        onManualChange={(next) => onChange({ certificatesOther: next })}
-        manualPlaceholder="Listede olmayan sertifikayı yazın (örn: SEGEM, PMP, AWS)..."
-        disabled={disabled}
-        error={errors?.certificates}
-      />
-      {!isHire && parseSelectedList(certificates).some((item) => item === MANUAL_OPTION) ? (
+      {!isHire && wantsManualCert ? (
         <CareerManualAssist
           kind="certificate"
           text={certificatesOther ?? ''}

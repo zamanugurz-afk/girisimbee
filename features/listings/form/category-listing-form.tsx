@@ -1598,6 +1598,13 @@ export function CategoryListingForm({
   );
   const isSeekingIdentityStep =
     categoryId === CATEGORY_IDS.yatirimBul && currentStep.id === 'identity';
+  const isCareerConversationalStep =
+    (categoryId === CATEGORY_IDS.isBul || categoryId === CATEGORY_IDS.iseAl) &&
+    isFormStep &&
+    !isPackageStep &&
+    !isPublishStep &&
+    !isPreviewStep &&
+    !isKvkkStep;
   const hasSpecialCareerEditor = Boolean(
     currentStep.cv ||
       currentStep.experienceEditor ||
@@ -1609,6 +1616,7 @@ export function CategoryListingForm({
   const isUniversalConversationalStep =
     isFormStep &&
     !isSeekingIdentityStep &&
+    !isCareerConversationalStep &&
     !hasSpecialCareerEditor &&
     !isPackageStep &&
     !isPublishStep &&
@@ -1627,6 +1635,7 @@ export function CategoryListingForm({
   const isStandalonePublishStep = isPublishStep && !isPackageStep;
   const usesConversationalLayout =
     isSeekingIdentityStep ||
+    isCareerConversationalStep ||
     isUniversalConversationalStep ||
     isPackageAndPublishCombined ||
     isStandalonePackageStep ||
@@ -3111,7 +3120,7 @@ export function CategoryListingForm({
             />
           )}
 
-          {isHireRoleNeedsStep && (
+          {!isCareerConversationalStep && isHireRoleNeedsStep && (
             <HireRoleNeedsEditor
               value={{
                 requiredResponsibilities: String(
@@ -3156,7 +3165,7 @@ export function CategoryListingForm({
             />
           )}
 
-          {isExperienceStep && (
+          {!isCareerConversationalStep && isExperienceStep && (
             <CareerExperienceEditor
               value={parseCareerExperiences(mergedCustomFields.experiences)}
               onChange={(next) => setCustomField('experiences', next)}
@@ -3166,7 +3175,7 @@ export function CategoryListingForm({
             />
           )}
 
-          {isCareerSkillsStep && (
+          {!isCareerConversationalStep && isCareerSkillsStep && (
             <CareerSkillsEditor
               value={{
                 professionalSkills: String(mergedCustomFields.professionalSkills ?? ''),
@@ -3219,7 +3228,7 @@ export function CategoryListingForm({
             />
           )}
 
-          {isCareerEducationStep && (
+          {!isCareerConversationalStep && isCareerEducationStep && (
             <div className="space-y-5">
               <CareerEducationExtras
                 educationLevel={String(mergedCustomFields.educationLevel ?? '')}
@@ -3268,7 +3277,7 @@ export function CategoryListingForm({
             </div>
           )}
 
-          {isCareerPreferenceStep && (
+          {!isCareerConversationalStep && isCareerPreferenceStep && (
             <CareerPreferenceEditor
               experiences={parseCareerExperiences(mergedCustomFields.experiences)}
               primarySector={String(mergedCustomFields.primarySector ?? '')}
@@ -4063,6 +4072,524 @@ export function CategoryListingForm({
                     },
                   ]}
                 />
+              ) : isCareerConversationalStep ? (
+                (() => {
+                  const isHire = categoryId === CATEGORY_IDS.iseAl;
+                  const careerSector = String(
+                    mergedCustomFields.primarySector ??
+                      parseCareerExperiences(mergedCustomFields.experiences)[0]?.sector ??
+                      '',
+                  );
+                  const careerRole = isManualCareerOption(mergedCustomFields.desiredRole)
+                    ? String(mergedCustomFields.desiredRoleOther ?? '')
+                    : String(mergedCustomFields.desiredRole ?? '');
+                  const careerSlides: ConversationalSlideItem[] = [];
+
+                  if (currentStep.id === 'basics') {
+                    if (isHire) {
+                      careerSlides.push(
+                        {
+                          id: 'hire-company-sector',
+                          eyebrow: 'Şirket ve Sektör',
+                          question: 'Şirketinizin adı ve faaliyet gösterdiği sektör nedir?',
+                          hint: 'Sektör seçiminiz bir sonraki adımdaki pozisyon listesini otomatik önceliklendirir.',
+                          imageUrl: '/images/listing-slides/title-brand.jpg',
+                          autoAdvanceTrigger: 'text',
+                          completionFingerprint: `${String(mergedCustomFields.companyName ?? '')}|${String(mergedCustomFields.primarySector ?? '')}`,
+                          isComplete: Boolean(
+                            String(mergedCustomFields.companyName ?? '').trim().length >= 2 &&
+                              !getMeaninglessTextError(String(mergedCustomFields.companyName ?? '')) &&
+                              String(mergedCustomFields.primarySector ?? '').trim(),
+                          ),
+                          render: () => (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
+                              {(['companyName', 'primarySector', 'sectorOther'] as const).map((k) => {
+                                const f = fieldByKey.get(k);
+                                if (!f) return null;
+                                return (
+                                  <div key={k} className="min-w-0">
+                                    <DynamicField
+                                      field={f}
+                                      value={mergedCustomFields[k]}
+                                      onChange={(val) => handleCustomFieldChange(k, val)}
+                                      error={resolveFieldError(fieldErrors, k)}
+                                      disabled={disabled || isBusy}
+                                      context={dynamicFieldContext}
+                                    />
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          ),
+                        },
+                        {
+                          id: 'hire-role-level',
+                          eyebrow: 'Pozisyon ve Seviye',
+                          question: 'Hangi pozisyon ve deneyim seviyesinde aday arıyorsunuz?',
+                          hint: 'Seçtiğiniz sektöre uygun pozisyonlar üst sırada listelenir.',
+                          imageUrl: '/images/listing-slides/career-talent.jpg',
+                          autoAdvanceTrigger: 'select',
+                          completionFingerprint: `${String(mergedCustomFields.desiredRole ?? '')}|${String(mergedCustomFields.experienceLevel ?? '')}`,
+                          isComplete: Boolean(
+                            String(mergedCustomFields.desiredRole ?? '').trim() &&
+                              String(mergedCustomFields.experienceLevel ?? '').trim(),
+                          ),
+                          render: () => (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
+                              {(['desiredRole', 'experienceLevel', 'desiredRoleOther'] as const).map((k) => {
+                                const f = fieldByKey.get(k);
+                                if (!f) return null;
+                                return (
+                                  <div key={k} className="min-w-0">
+                                    <DynamicField
+                                      field={f}
+                                      value={mergedCustomFields[k]}
+                                      onChange={(val) => handleCustomFieldChange(k, val)}
+                                      error={resolveFieldError(fieldErrors, k)}
+                                      disabled={disabled || isBusy}
+                                      context={dynamicFieldContext}
+                                    />
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          ),
+                        },
+                      );
+                    } else {
+                      careerSlides.push(
+                        {
+                          id: 'seeker-name-sector',
+                          eyebrow: 'Kimlik ve Sektör',
+                          question: 'Adınız soyadınız ve uzmanlık sektörünüz nedir?',
+                          hint: 'Sektör seçiminiz pozisyon, eğitim ve yetkinlik listelerini otomatik akıllandırır.',
+                          imageUrl: '/images/listing-slides/career-talent.jpg',
+                          autoAdvanceTrigger: 'text',
+                          completionFingerprint: `${String(mergedCustomFields.fullName ?? '')}|${String(mergedCustomFields.primarySector ?? '')}`,
+                          isComplete: Boolean(
+                            String(mergedCustomFields.fullName ?? '').trim().length >= 3 &&
+                              !getMeaninglessTextError(String(mergedCustomFields.fullName ?? '')) &&
+                              String(mergedCustomFields.primarySector ?? '').trim(),
+                          ),
+                          render: () => (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
+                              {(['fullName', 'primarySector', 'sectorOther'] as const).map((k) => {
+                                const f = fieldByKey.get(k);
+                                if (!f) return null;
+                                return (
+                                  <div key={k} className="min-w-0">
+                                    <DynamicField
+                                      field={f}
+                                      value={mergedCustomFields[k]}
+                                      onChange={(val) => handleCustomFieldChange(k, val)}
+                                      error={resolveFieldError(fieldErrors, k)}
+                                      disabled={disabled || isBusy}
+                                      context={dynamicFieldContext}
+                                      isCvFilled={isCvApplied}
+                                    />
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          ),
+                        },
+                        {
+                          id: 'seeker-role-level',
+                          eyebrow: 'Pozisyon ve Seviye',
+                          question: 'Hangi pozisyonda ve kariyer seviyesinde iş arıyorsunuz?',
+                          hint: 'Sektörünüze en uygun pozisyonlar listenin en üstünde sıralanır.',
+                          imageUrl: '/images/listing-slides/sector-industry.jpg',
+                          autoAdvanceTrigger: 'select',
+                          completionFingerprint: `${String(mergedCustomFields.desiredRole ?? '')}|${String(mergedCustomFields.experienceLevel ?? '')}`,
+                          isComplete: Boolean(
+                            String(mergedCustomFields.desiredRole ?? '').trim() &&
+                              String(mergedCustomFields.experienceLevel ?? '').trim(),
+                          ),
+                          render: () => (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
+                              {(['desiredRole', 'experienceLevel', 'desiredRoleOther'] as const).map((k) => {
+                                const f = fieldByKey.get(k);
+                                if (!f) return null;
+                                return (
+                                  <div key={k} className="min-w-0">
+                                    <DynamicField
+                                      field={f}
+                                      value={mergedCustomFields[k]}
+                                      onChange={(val) => handleCustomFieldChange(k, val)}
+                                      error={resolveFieldError(fieldErrors, k)}
+                                      disabled={disabled || isBusy}
+                                      context={dynamicFieldContext}
+                                      isCvFilled={isCvApplied}
+                                    />
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          ),
+                        },
+                        {
+                          id: 'seeker-location',
+                          eyebrow: 'Konum',
+                          question: 'Hangi il ve ilçede yaşıyorsunuz?',
+                          hint: 'Bölgenizdeki işverenlerle doğru eşleşmeniz için kullanılır.',
+                          imageUrl: '/images/listing-slides/location-city.jpg',
+                          autoAdvanceTrigger: 'select',
+                          completionFingerprint: `${String(mergedCustomFields.residenceCity ?? '')}|${String(mergedCustomFields.residenceDistrict ?? '')}`,
+                          isComplete: Boolean(
+                            String(mergedCustomFields.residenceCity ?? '').trim() &&
+                              String(mergedCustomFields.residenceDistrict ?? '').trim(),
+                          ),
+                          render: () => (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
+                              {(['residenceCity', 'residenceDistrict'] as const).map((k) => {
+                                const f = fieldByKey.get(k);
+                                if (!f) return null;
+                                return (
+                                  <div key={k} className="min-w-0">
+                                    <DynamicField
+                                      field={f}
+                                      value={mergedCustomFields[k]}
+                                      onChange={(val) => handleCustomFieldChange(k, val)}
+                                      error={resolveFieldError(fieldErrors, k)}
+                                      disabled={disabled || isBusy}
+                                      context={dynamicFieldContext}
+                                      isCvFilled={isCvApplied}
+                                    />
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          ),
+                        },
+                        {
+                          id: 'seeker-demographics',
+                          eyebrow: 'Kişisel Bilgiler',
+                          question: 'Cinsiyet ve doğum tarihi bilginiz nedir?',
+                          hint: 'Bilgiler tamamlandığında bir sonraki adıma otomatik geçilir.',
+                          imageUrl: '/images/listing-slides/product-stage.jpg',
+                          autoAdvanceTrigger: 'select',
+                          completionFingerprint: `${String(mergedCustomFields.profileGender ?? '')}|${String(mergedCustomFields.birthDate ?? '')}`,
+                          isComplete: Boolean(
+                            String(mergedCustomFields.profileGender ?? '').trim() &&
+                              String(mergedCustomFields.birthDate ?? '').trim().length >= 8,
+                          ),
+                          render: () => (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
+                              {(['profileGender', 'birthDate'] as const).map((k) => {
+                                const f = fieldByKey.get(k);
+                                if (!f) return null;
+                                return (
+                                  <div key={k} className="min-w-0">
+                                    <DynamicField
+                                      field={f}
+                                      value={mergedCustomFields[k]}
+                                      onChange={(val) => handleCustomFieldChange(k, val)}
+                                      error={resolveFieldError(fieldErrors, k)}
+                                      disabled={disabled || isBusy}
+                                      context={dynamicFieldContext}
+                                      isCvFilled={isCvApplied}
+                                    />
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          ),
+                        },
+                      );
+                    }
+                  } else if (currentStep.id === 'experiences') {
+                    careerSlides.push({
+                      id: 'seeker-experiences',
+                      eyebrow: 'Deneyimlerin',
+                      question: 'İş deneyimlerinizi ekleyin veya düzenleyin',
+                      hint: 'Birden fazla deneyim ekleyebilirsiniz; hazır olduğunuzda Devam Et ile ilerleyin.',
+                      disableAutoAdvance: true,
+                      isComplete: true,
+                      render: () => (
+                        <CareerExperienceEditor
+                          value={parseCareerExperiences(mergedCustomFields.experiences)}
+                          onChange={(next) => setCustomField('experiences', next)}
+                          error={resolveFieldError(fieldErrors, 'experiences')}
+                          disabled={disabled || isBusy}
+                          experienceLevel={String(mergedCustomFields.experienceLevel ?? '')}
+                          themeColor={categoryThemeColor}
+                        />
+                      ),
+                    });
+                  } else if (currentStep.id === 'education' || currentStep.id === 'profile') {
+                    careerSlides.push(
+                      {
+                        id: 'career-education-slide',
+                        eyebrow: 'Eğitim ve Sertifikalar',
+                        question: isHire
+                          ? 'Aranan eğitim seviyesi ve sertifikalar nelerdir?'
+                          : 'Eğitim bilgileriniz ve sertifikalarınız nelerdir?',
+                        hint: 'Sektör ve pozisyonunuza göre en ilgili bölüm ve sertifikalar üste çıkar.',
+                        imageUrl: '/images/listing-slides/sector-industry.jpg',
+                        autoAdvanceTrigger: 'select',
+                        completionFingerprint: `${String(mergedCustomFields.educationLevel ?? '')}|${String(mergedCustomFields.educationField ?? '')}|${String(mergedCustomFields.certificates ?? '')}`,
+                        isComplete: Boolean(String(mergedCustomFields.educationLevel ?? '').trim()),
+                        render: () => (
+                          <CareerEducationExtras
+                            educationLevel={String(mergedCustomFields.educationLevel ?? '')}
+                            educationField={String(mergedCustomFields.educationField ?? '')}
+                            educationFieldOther={String(mergedCustomFields.educationFieldOther ?? '')}
+                            certificates={String(mergedCustomFields.certificates ?? '')}
+                            certificatesOther={String(mergedCustomFields.certificatesOther ?? '')}
+                            onChange={(patch) => {
+                              for (const [k, v] of Object.entries(patch)) {
+                                setCustomField(k, v);
+                              }
+                            }}
+                            disabled={disabled || isBusy}
+                            audience={isHire ? 'hire' : 'seeker'}
+                            sector={careerSector}
+                            role={careerRole}
+                            roleOther={String(mergedCustomFields.desiredRoleOther ?? '')}
+                            experienceLevel={String(mergedCustomFields.experienceLevel ?? '')}
+                            errors={{
+                              educationLevel: resolveFieldError(fieldErrors, 'educationLevel'),
+                              educationField: resolveFieldError(fieldErrors, 'educationField'),
+                              certificates: resolveFieldError(fieldErrors, 'certificates'),
+                            }}
+                          />
+                        ),
+                      },
+                      {
+                        id: 'career-skills-slide',
+                        eyebrow: 'Mesleki ve Teknik Yetkinlikler',
+                        question: isHire
+                          ? 'Adayda aradığınız mesleki ve teknik yetkinlikler neler?'
+                          : 'Mesleki ve teknik yetkinliklerinizi seçin',
+                        hint: 'İlk listede yaptığınız seçimler teknik yetkinlik listesini anlık olarak önceliklendirir.',
+                        imageUrl: '/images/listing-slides/services-digital.jpg',
+                        autoAdvanceTrigger: 'select',
+                        completionFingerprint: `${String(mergedCustomFields.professionalSkills ?? '')}|${String(mergedCustomFields.technicalSkills ?? '')}`,
+                        isComplete: Boolean(
+                          String(mergedCustomFields.professionalSkills ?? '').trim() &&
+                            String(mergedCustomFields.technicalSkills ?? '').trim(),
+                        ),
+                        render: () => (
+                          <CareerSkillsEditor
+                            section="skills"
+                            value={{
+                              professionalSkills: String(mergedCustomFields.professionalSkills ?? ''),
+                              professionalSkillsOther: String(mergedCustomFields.professionalSkillsOther ?? ''),
+                              technicalSkills: String(mergedCustomFields.technicalSkills ?? ''),
+                              technicalSkillsOther: String(mergedCustomFields.technicalSkillsOther ?? ''),
+                              leadershipExperience: String(mergedCustomFields.leadershipExperience ?? ''),
+                              tools: String(mergedCustomFields.tools ?? ''),
+                              toolsOther: String(mergedCustomFields.toolsOther ?? ''),
+                            }}
+                            onChange={(patch) => {
+                              for (const [k, v] of Object.entries(patch)) {
+                                setCustomField(k, v);
+                              }
+                            }}
+                            disabled={disabled || isBusy}
+                            audience={isHire ? 'hire' : 'seeker'}
+                            sector={careerSector}
+                            role={careerRole}
+                            roleOther={String(mergedCustomFields.desiredRoleOther ?? '')}
+                            experienceLevel={String(mergedCustomFields.experienceLevel ?? '')}
+                            experiences={
+                              !isHire ? parseCareerExperiences(mergedCustomFields.experiences) : undefined
+                            }
+                            errors={{
+                              professionalSkills: resolveFieldError(fieldErrors, 'professionalSkills'),
+                              technicalSkills: resolveFieldError(fieldErrors, 'technicalSkills'),
+                            }}
+                          />
+                        ),
+                      },
+                      {
+                        id: 'career-tools-languages-slide',
+                        eyebrow: 'Araçlar ve Yabancı Diller',
+                        question: isHire
+                          ? 'Kullanılacak araçlar ve yabancı dil beklentisi nedir?'
+                          : 'Kullandığınız araçlar ve bildiğiniz yabancı diller nelerdir?',
+                        hint: 'Seçtiğiniz yetkinliklere uygun programlar listenin başında yer alır.',
+                        imageUrl: '/images/listing-slides/business-model.jpg',
+                        disableAutoAdvance: true,
+                        isComplete: true,
+                        render: () => (
+                          <div className="space-y-4">
+                            <CareerSkillsEditor
+                              section="tools"
+                              value={{
+                                professionalSkills: String(mergedCustomFields.professionalSkills ?? ''),
+                                professionalSkillsOther: String(mergedCustomFields.professionalSkillsOther ?? ''),
+                                technicalSkills: String(mergedCustomFields.technicalSkills ?? ''),
+                                technicalSkillsOther: String(mergedCustomFields.technicalSkillsOther ?? ''),
+                                leadershipExperience: String(mergedCustomFields.leadershipExperience ?? ''),
+                                tools: String(mergedCustomFields.tools ?? ''),
+                                toolsOther: String(mergedCustomFields.toolsOther ?? ''),
+                              }}
+                              onChange={(patch) => {
+                                for (const [k, v] of Object.entries(patch)) {
+                                  setCustomField(k, v);
+                                }
+                              }}
+                              disabled={disabled || isBusy}
+                              audience={isHire ? 'hire' : 'seeker'}
+                              sector={careerSector}
+                              role={careerRole}
+                              roleOther={String(mergedCustomFields.desiredRoleOther ?? '')}
+                              experienceLevel={String(mergedCustomFields.experienceLevel ?? '')}
+                              experiences={
+                                !isHire ? parseCareerExperiences(mergedCustomFields.experiences) : undefined
+                              }
+                              errors={{
+                                tools: resolveFieldError(fieldErrors, 'tools'),
+                              }}
+                            />
+                            <CareerLanguagesEditor
+                              value={parseCareerLanguages(
+                                mergedCustomFields.languageEntries ?? mergedCustomFields.languages,
+                              )}
+                              onChange={(next) => {
+                                setCustomField('languageEntries', next);
+                                setCustomField('languages', serializeCareerLanguages(next));
+                              }}
+                              disabled={disabled || isBusy}
+                              audience={isHire ? 'hire' : 'seeker'}
+                              themeColor={categoryThemeColor}
+                              error={resolveFieldError(fieldErrors, 'languages')}
+                            />
+                          </div>
+                        ),
+                      },
+                    );
+                  } else if (currentStep.id === 'preferences' || currentStep.id === 'offer') {
+                    const salaryKey = isHire ? 'salaryRange' : 'salaryExpectation';
+                    careerSlides.push(
+                      {
+                        id: 'career-work-location',
+                        eyebrow: 'Çalışma Tercihleri',
+                        question: isHire
+                          ? 'Çalışma şekli ve pozisyon lokasyonu nedir?'
+                          : 'Tercih ettiğiniz çalışma şekli ve şehir neresi?',
+                        hint: 'Pozisyonunuza göre uzaktan, hibrit veya iş yeri seçenekleri önceliklendirilir.',
+                        imageUrl: '/images/listing-slides/location-city.jpg',
+                        autoAdvanceTrigger: 'select',
+                        completionFingerprint: `${String(mergedCustomFields.workType ?? '')}|${String(mergedCustomFields.workplacePreference ?? '')}|${String(mergedCustomFields.preferredCity ?? '')}`,
+                        isComplete: Boolean(
+                          String(mergedCustomFields.workType ?? '').trim() &&
+                            String(mergedCustomFields.workplacePreference ?? '').trim(),
+                        ),
+                        render: () => (
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
+                            {(['workType', 'workplacePreference', 'preferredCity', 'preferredDistrict'] as const).map(
+                              (k) => {
+                                const f = fieldByKey.get(k);
+                                if (!f) return null;
+                                return (
+                                  <div key={k} className="min-w-0">
+                                    <DynamicField
+                                      field={f}
+                                      value={mergedCustomFields[k]}
+                                      onChange={(val) => handleCustomFieldChange(k, val)}
+                                      error={resolveFieldError(fieldErrors, k)}
+                                      disabled={disabled || isBusy}
+                                      context={dynamicFieldContext}
+                                    />
+                                  </div>
+                                );
+                              },
+                            )}
+                          </div>
+                        ),
+                      },
+                      {
+                        id: 'career-salary-availability',
+                        eyebrow: 'Ücret ve Başlangıç',
+                        question: isHire
+                          ? 'Sunulan maaş aralığı ve başlangıç zamanı nedir?'
+                          : 'Maaş beklentiniz ve işe başlangıç durumunuz nedir?',
+                        hint: 'İsterseniz maaş alanı için Belirtilmedi seçeneğini kullanabilirsiniz.',
+                        imageUrl: '/images/listing-slides/funding-capital.jpg',
+                        autoAdvanceTrigger: 'select',
+                        completionFingerprint: `${String(mergedCustomFields[salaryKey] ?? '')}|${String(mergedCustomFields.availability ?? '')}`,
+                        isComplete: Boolean(String(mergedCustomFields.availability ?? '').trim()),
+                        render: () => (
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
+                            {([salaryKey, 'availability'] as const).map((k) => {
+                              const f = fieldByKey.get(k);
+                              if (!f) return null;
+                              return (
+                                <div key={k} className="min-w-0">
+                                  <DynamicField
+                                    field={f}
+                                    value={mergedCustomFields[k]}
+                                    onChange={(val) => handleCustomFieldChange(k, val)}
+                                    error={resolveFieldError(fieldErrors, k)}
+                                    disabled={disabled || isBusy}
+                                    context={dynamicFieldContext}
+                                  />
+                                </div>
+                              );
+                            })}
+                          </div>
+                        ),
+                      },
+                      {
+                        id: 'career-summary-slide',
+                        eyebrow: isHire ? 'Pozisyon Özeti' : 'Kariyer Özeti',
+                        question: isHire
+                          ? 'Pozisyon ve şirket beklentilerini özetleyin'
+                          : 'Kendinizi ve kariyer hedefinizi kısaca özetleyin',
+                        hint: 'Bu adımdan sonra manuel olarak Devam Et ile ilerleyebilirsiniz.',
+                        imageUrl: '/images/listing-slides/summary-media.jpg',
+                        disableAutoAdvance: true,
+                        isComplete: Boolean(
+                          core.longDescription?.trim() &&
+                            core.longDescription.trim().length >= 20 &&
+                            !getMeaninglessTextError(core.longDescription),
+                        ),
+                        render: () => (
+                          <CoreListingFields
+                            values={core}
+                            onChange={handleCoreChange}
+                            include={['longDescription']}
+                            labels={coreFieldLabels}
+                            fieldUi={coreFieldUi}
+                            errors={{
+                              longDescription: resolveFieldError(fieldErrors, 'longDescription'),
+                            }}
+                            disabled={disabled || isBusy}
+                            themeColor={categoryThemeColor}
+                          />
+                        ),
+                      },
+                    );
+                  }
+
+                  return (
+                    <ConversationalStepSlides
+                      stepKey={`${categoryId}-${currentStep.id}`}
+                      stepTitle={currentStep.title}
+                      stepDescription={currentStep.description}
+                      theme={theme}
+                      slides={careerSlides}
+                      onCompleteStep={() => void goNext()}
+                      onPrevStep={stepIndex > 0 ? goBack : undefined}
+                      stepFooter={
+                        stepIndex > 0 ? (
+                          <Button
+                            type="button"
+                            variant="outline"
+                            onClick={goBack}
+                            disabled={isBusy}
+                            className="h-10 px-4 rounded-xl text-sm font-semibold"
+                          >
+                            <ChevronLeft className="h-4 w-4 mr-1" />
+                            Geri
+                          </Button>
+                        ) : undefined
+                      }
+                    />
+                  );
+                })()
               ) : isUniversalConversationalStep ? (
                 (() => {
                   const OPTIONAL_KEYS = new Set([

@@ -10,8 +10,10 @@ import {
   createEmptyCareerExperience,
   type CareerExperience,
 } from '@/features/candidates/config/career-profile-fields';
-import { CareerMultiSelect } from '@/features/candidates/components/CareerMultiSelect';
+import { SingleComboboxField } from '@/features/listings/form/fields/single-combobox-field';
+import { MultiComboboxField } from '@/features/listings/form/fields/multi-combobox-field';
 import { CareerManualAssist } from '@/features/candidates/components/CareerManualAssist';
+import { formatLiveTitleCaseTr } from '@/features/listings/lib/listing-content-quality';
 import { rankCareerOptionsByLevel } from '@/features/candidates/ai/rank-options-by-level';
 import {
   MONTH_OPTIONS,
@@ -370,20 +372,22 @@ export function CareerExperienceEditor({
               </div>
 
               {/* Company & Position Row */}
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-3.5 sm:grid-cols-2 items-start">
                 <div className="space-y-1.5">
-                  <Label htmlFor={`company-${row.id}`} className="text-xs font-semibold">
+                  <Label htmlFor={`company-${row.id}`} className="text-sm font-semibold text-foreground">
                     Şirket / Kurum Adı *
                   </Label>
                   <div className="relative">
-                    <Building2 className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                    <Building2 className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                     <Input
                       id={`company-${row.id}`}
-                      className="pl-9 h-10 text-sm"
+                      lang="tr"
+                      spellCheck
+                      className="pl-9 text-sm"
                       value={row.company ?? ''}
                       disabled={disabled}
                       placeholder="Örn: Angel City İnşaat"
-                      onChange={(e) => updateRow(row.id, { company: e.target.value })}
+                      onChange={(e) => updateRow(row.id, { company: formatLiveTitleCaseTr(e.target.value) })}
                       onBlur={() => {
                         if (row.company?.trim()) {
                           updateRow(row.id, { company: suggestTitleCaseTr(row.company) });
@@ -394,17 +398,17 @@ export function CareerExperienceEditor({
                 </div>
 
                 <div className="space-y-1.5">
-                  <SetMatchingPicker
+                  <Label htmlFor={`sector-${row.id}`} className="text-sm font-semibold text-foreground">
+                    Sektör *
+                  </Label>
+                  <SingleComboboxField
                     id={`sector-${row.id}`}
-                    label="Sektör *"
-                    domain="sectors"
-                    catalog={sortSectorsPopularThenAz(JOB_SECTOR_OPTIONS)}
-                    mode="single"
-                    themeColor={themeColor}
-                    badgeColor={themeColor}
-                    value={row.sector}
+                    value={row.sector ?? ''}
+                    options={sortSectorsPopularThenAz(JOB_SECTOR_OPTIONS)}
                     disabled={disabled}
-                    searchPlaceholder="Sektör seçin veya arayın..."
+                    placeholder="Sektör seçin"
+                    searchPlaceholder="Sektör ara veya yazın…"
+                    themeColor={themeColor}
                     onChange={(val) =>
                       updateRow(row.id, {
                         sector: val,
@@ -419,18 +423,19 @@ export function CareerExperienceEditor({
               </div>
 
               {/* Position & Type */}
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-3.5 sm:grid-cols-2 items-start">
                 <div className="space-y-1.5">
-                  <SetMatchingPicker
+                  <Label htmlFor={`role-${row.id}`} className="text-sm font-semibold text-foreground">
+                    Pozisyon / Görev *
+                  </Label>
+                  <SingleComboboxField
                     id={`role-${row.id}`}
-                    label="Pozisyon / Görev *"
-                    mode="single"
-                    catalog={positions.length > 0 ? positions : getAllTaxonomyPositions()}
-                    themeColor={themeColor}
-                    badgeColor={themeColor}
-                    value={roleIsManual ? row.roleOther : row.role}
+                    value={roleIsManual ? MANUAL_OPTION : (row.role ?? '')}
+                    options={positions.length > 0 ? positions : getAllTaxonomyPositions()}
                     disabled={disabled}
-                    searchPlaceholder={row.sector ? 'Pozisyon seçin veya yazın...' : 'Tüm Pozisyonlar / Seçin veya yazın...'}
+                    placeholder="Pozisyon seçin"
+                    searchPlaceholder={row.sector ? 'Pozisyon ara veya yazın…' : 'Tüm pozisyonlarda ara…'}
+                    themeColor={themeColor}
                     onChange={(val) =>
                       updateRow(row.id, {
                         role: val,
@@ -478,7 +483,7 @@ export function CareerExperienceEditor({
 
                 {/* Dates */}
                 <div className="space-y-1.5">
-                  <Label className="text-xs font-semibold">Çalışma Dönemi *</Label>
+                  <Label className="text-sm font-semibold text-foreground">Çalışma Dönemi *</Label>
                   <div className="grid grid-cols-2 gap-2">
                     <div className="space-y-1">
                       <span className="text-[11px] text-muted-foreground">Başlangıç</span>
@@ -579,17 +584,34 @@ export function CareerExperienceEditor({
               </div>
 
               {/* Responsibilities */}
-              <CareerMultiSelect
-                label="Temel Sorumluluklar ve Görevler"
-                catalog={[...responsibilities, ...skillCatalog]}
-                options={responsibilities}
-                value={row.selectedResponsibilities ?? []}
-                onChange={(next) => updateRow(row.id, { selectedResponsibilities: next })}
-                manualValue={row.responsibilitiesOther}
-                onManualChange={(next) => updateRow(row.id, { responsibilitiesOther: next })}
-                manualPlaceholder="Kendi sorumluluk açıklamanızı yazın veya listeden seçin..."
-                disabled={disabled}
-              />
+              <div className="space-y-1.5">
+                <Label htmlFor={`resp-${row.id}`} className="text-sm font-semibold text-foreground">
+                  Temel Sorumluluklar ve Görevler
+                </Label>
+                <MultiComboboxField
+                  id={`resp-${row.id}`}
+                  label="Temel Sorumluluklar ve Görevler"
+                  options={[...responsibilities, MANUAL_OPTION]}
+                  value={row.selectedResponsibilities ?? []}
+                  onChange={(next) => updateRow(row.id, { selectedResponsibilities: next })}
+                  disabled={disabled}
+                  placeholder="Sorumluluk ve görev seçin"
+                  searchPlaceholder="Sorumluluk ara…"
+                  themeColor={themeColor}
+                />
+                {wantsManualResp && (
+                  <div className="pt-1.5">
+                    <Input
+                      lang="tr"
+                      spellCheck
+                      value={row.responsibilitiesOther ?? ''}
+                      onChange={(e) => updateRow(row.id, { responsibilitiesOther: e.target.value })}
+                      disabled={disabled}
+                      placeholder="Kendi sorumluluk açıklamanızı yazın…"
+                    />
+                  </div>
+                )}
+              </div>
               {wantsManualResp ? (
                 <CareerManualAssist
                   kind="responsibility"
