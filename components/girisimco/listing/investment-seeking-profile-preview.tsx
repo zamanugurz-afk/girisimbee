@@ -177,17 +177,17 @@ export function InvestmentSeekingProfilePreview({
     <div className={cn('w-full space-y-4', className)}>
       <div className="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)] 2xl:grid-cols-[320px_minmax(0,1fr)] gap-5">
         {/* SOL SÜTUN - AYRIK 300PX STICKY ASIDE */}
-        <aside className="space-y-3.5 sm:space-y-4 pb-4 border-b border-emerald-200/90 dark:border-emerald-800/50 lg:pb-0 lg:border-b-0 lg:border-r lg:pr-5">
+        <aside className="space-y-3 pb-4 border-b border-emerald-200/90 dark:border-emerald-800/50 lg:pb-0 lg:border-b-0 lg:border-r lg:pr-5">
           {/* 1. KART: Başlık, Görsel & Konum */}
           <div
             className={cn(
-              'rounded-2xl border bg-white dark:bg-card p-4 sm:p-5',
+              'rounded-2xl border bg-white dark:bg-card p-3.5 sm:p-4',
               theme.cardBorder,
               theme.cardGlow,
             )}
           >
             {coverUrl ? (
-              <div className="relative w-full h-32 rounded-xl overflow-hidden mb-3.5 border border-slate-200/80 dark:border-border bg-slate-100 dark:bg-muted">
+              <div className="relative w-full h-28 rounded-xl overflow-hidden mb-3 border border-slate-200/80 dark:border-border bg-slate-100 dark:bg-muted">
                 <Image
                   src={coverUrl}
                   alt={startupName}
@@ -235,7 +235,7 @@ export function InvestmentSeekingProfilePreview({
           {/* 2. KART: Yatırım Şartları */}
           <div
             className={cn(
-              'rounded-2xl border bg-white dark:bg-card p-4 sm:p-5 space-y-3',
+              'rounded-2xl border bg-white dark:bg-card p-3.5 sm:p-4 space-y-2.5',
               theme.cardBorder,
               theme.cardGlow,
             )}
@@ -288,7 +288,7 @@ export function InvestmentSeekingProfilePreview({
           {/* 3. KART: Aşama & Ekip */}
           <div
             className={cn(
-              'rounded-2xl border bg-white dark:bg-card p-4 sm:p-5 space-y-2.5 text-xs',
+              'rounded-2xl border bg-white dark:bg-card p-3.5 sm:p-4 space-y-2 text-xs',
               theme.cardBorder,
               theme.cardGlow,
             )}
@@ -318,37 +318,19 @@ export function InvestmentSeekingProfilePreview({
             ) : null}
           </div>
 
-          {/* 4. KART: İletişim & Aksiyon */}
-          <div
+          {/* 4. İletişim Aksiyon Butonu */}
+          <Button
+            type="button"
+            onClick={handleContactClick}
             className={cn(
-              'rounded-2xl border bg-white dark:bg-card p-4 sm:p-5 space-y-3',
-              theme.cardBorder,
-              theme.cardGlow,
+              'w-full h-10 rounded-xl px-4 text-xs font-bold tracking-wide flex items-center justify-center gap-2 transition-all',
+              theme.ctaBtn,
+              isPulsing ? 'animate-pulse ring-2 ring-emerald-500/40' : '',
             )}
           >
-            <Button
-              type="button"
-              onClick={handleContactClick}
-              className={cn(
-                'w-full py-2.5 text-xs font-bold rounded-xl transition-all',
-                theme.ctaBtn,
-                isPulsing ? 'animate-pulse ring-2 ring-emerald-500/40' : '',
-              )}
-            >
-              <Rocket className="h-4 w-4 mr-1.5 shrink-0" />
-              Yatırım Teklifi / İletişim Gönder
-            </Button>
-
-            <div className="rounded-xl border border-emerald-100 dark:border-emerald-900/40 bg-emerald-50/50 dark:bg-emerald-950/20 p-2.5 text-[11px] text-slate-600 dark:text-zinc-400 space-y-1">
-              <div className="flex items-center gap-1 font-semibold text-emerald-800 dark:text-emerald-300">
-                <Lock className="h-3 w-3 shrink-0" />
-                <span>Güvenli İletişim Protokolü</span>
-              </div>
-              <p className="leading-relaxed">
-                İletişim talebiniz girişim kurucu ekibine iletilir; onaylandığında güvenli mesajlaşma ve sunum kanalı açılır.
-              </p>
-            </div>
-          </div>
+            <Rocket className="h-3.5 w-3.5 shrink-0" />
+            <span>YATIRIM TEKLİFİ / İLETİŞİM GÖNDER</span>
+          </Button>
         </aside>
 
         {/* SAĞ SÜTUN - 01/02/03 YENİ NESİL PREMIUM GÖVDE */}
