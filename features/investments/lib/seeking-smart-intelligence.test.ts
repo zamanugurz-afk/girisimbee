@@ -17,6 +17,8 @@ import {
   filterAndRankOptionsByQuery,
 } from '@/features/investments/lib/seeking-smart-intelligence';
 import { isSeekingCustomFieldVisible } from '@/features/investments/lib/seeking-form-visibility';
+import { buildInvestmentContext, listEnteredMetrics } from '@/features/investments/lib/investment-context';
+import { buildInvestmentSummaryDraft } from '@/features/investments/lib/investment-summary';
 import {
   formatLiveSentenceCaseTr,
   formatLiveTitleCaseTr,
@@ -208,5 +210,44 @@ describe('seeking-smart-intelligence', () => {
       values: { stage: 'Büyüme aşaması' },
     });
     expect(revOpts.rankedOptions).not.toContain('Gelir yok');
+  });
+
+  it('never leaks "Belirtilmedi%" or "Belirtilmedi" metrics into summary, highlights, or entered metrics', () => {
+    const ctx = buildInvestmentContext({
+      title: 'Uzaktan Eğitim Firmamız için Yatırımcı',
+      city: 'İstanbul Anadolu Yakası',
+      customFields: {
+        productName: 'Belirtilmedi',
+        sector: 'Eğitim teknolojisi',
+        stage: 'Fikir aşaması',
+        productStatus: 'Fikir',
+        businessModel: ['Abonelik'],
+        targetCustomer: ['B2B'],
+        problem: 'Uzaktan eğitimin daha ucuz olması',
+        solution: 'Üyelik olmadan giriş',
+        differentiation: 'Ücret politikası',
+        revenueStatus: 'İlk gelir',
+        tractionStatus: 'İlk müşteriler',
+        investmentAmount: "500.000 TL'ye kadar",
+        equityOffered: 'Belirtilmedi',
+        valuation: 'Belirtilmedi',
+        mrr: 'Belirtilmedi',
+        growthRate: 'Belirtilmedi',
+        useOfFunds: ['Ürün geliştirme'],
+      },
+    });
+
+    expect(ctx.productName).toBe('');
+    expect(ctx.investmentOffer.equityOffered).toBe('');
+    expect(ctx.investmentOffer.valuation).toBe('');
+    expect(listEnteredMetrics(ctx)).toHaveLength(0);
+
+    const draft = buildInvestmentSummaryDraft(ctx);
+    expect(draft.longDescription).not.toContain('Belirtilmedi');
+    expect(draft.shortDescription).not.toContain('Belirtilmedi');
+    expect(draft.highlights.join(' ')).not.toContain('Belirtilmedi');
+    expect(draft.longDescription).toContain('Eğitim teknolojisi');
+    expect(draft.longDescription).toContain("500.000 TL'ye kadar");
+    expect(draft.longDescription).toContain('Ürün geliştirme');
   });
 });

@@ -138,18 +138,28 @@ export function InvestmentSeekingProfilePreview({
     investment?.differentiation ||
     toDisplay(cf.differentiation);
 
-  // Çekiş / Büyüme Metrikleri
+  // Çekiş / Büyüme Metrikleri (Belirtilmedi değerlerini filtrele)
+  const cleanMetric = (v: unknown) => {
+    const t = toDisplay(v);
+    return t && t.toLocaleLowerCase('tr-TR') !== 'belirtilmedi' ? t : '';
+  };
   const mrr =
-    toDisplay(cf.mrr) ||
-    toDisplay(cf.currentMRR) ||
-    toDisplay(cf.monthlyRevenue);
+    cleanMetric(cf.mrr) ||
+    cleanMetric(cf.currentMRR) ||
+    cleanMetric(cf.monthlyRevenue);
   const customerCount =
-    toDisplay(cf.activeCustomers) ||
-    toDisplay(cf.customerCount) ||
-    toDisplay(cf.totalCustomers);
+    cleanMetric(cf.activeCustomers) ||
+    cleanMetric(cf.customerCount) ||
+    cleanMetric(cf.totalCustomers);
   const growthRate =
-    toDisplay(cf.growthRate) ||
-    toDisplay(cf.monthlyGrowth);
+    cleanMetric(cf.growthRate) ||
+    cleanMetric(cf.monthlyGrowth);
+  const businessModelLabel =
+    investment?.businessModel ||
+    toDisplay(cf.businessModel);
+  const targetCustomerLabel =
+    investment?.targetCustomer ||
+    toDisplay(cf.targetCustomer);
 
   // Fon Kullanımı
   const useOfFunds = investment?.useOfFunds || toDisplay(cf.useOfFunds) || toDisplay(listing.investment?.useOfFunds);
@@ -291,7 +301,7 @@ export function InvestmentSeekingProfilePreview({
             </div>
           </div>
 
-          {/* 3. KART: Aşama & Ekip */}
+          {/* 3. KART: Girişim Durumu / Aşama & Ekip */}
           <div
             className={cn(
               'rounded-2xl border bg-white dark:bg-card p-3.5 sm:p-4 space-y-2 text-xs',
@@ -302,7 +312,7 @@ export function InvestmentSeekingProfilePreview({
             <div className="flex items-center gap-2 pb-1.5 border-b border-slate-100 dark:border-border">
               <Rocket className="h-4 w-4 text-emerald-600" />
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-foreground">
-                Aşama ve Ekip
+                {teamLabel ? 'Aşama ve Ekip' : 'Girişim Durumu'}
               </h3>
             </div>
 
@@ -316,10 +326,22 @@ export function InvestmentSeekingProfilePreview({
               <span className="font-semibold text-right truncate max-w-[150px]">{productStatus}</span>
             </div>
 
+            {businessModelLabel ? (
+              <div className="flex items-center justify-between text-slate-700 dark:text-slate-300">
+                <span className="text-slate-500 dark:text-muted-foreground">İş Modeli:</span>
+                <span className="font-semibold text-right truncate max-w-[150px]">{businessModelLabel}</span>
+              </div>
+            ) : null}
+
             {teamLabel ? (
               <div className="flex items-center justify-between text-slate-700 dark:text-slate-300">
                 <span className="text-slate-500 dark:text-muted-foreground">Ekip:</span>
                 <span className="font-semibold text-right">{teamLabel}</span>
+              </div>
+            ) : targetCustomerLabel ? (
+              <div className="flex items-center justify-between text-slate-700 dark:text-slate-300">
+                <span className="text-slate-500 dark:text-muted-foreground">Hedef:</span>
+                <span className="font-semibold text-right truncate max-w-[150px]">{targetCustomerLabel}</span>
               </div>
             ) : null}
           </div>
@@ -427,8 +449,11 @@ export function InvestmentSeekingProfilePreview({
                       <li className="flex items-start gap-1.5">
                         <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
                         <span>
-                          {valuation ? `Değerleme: ${valuation} · ` : ''}
-                          Ürün durumu: {productStatus}.
+                          {valuation && valuation.toLocaleLowerCase('tr-TR') !== 'belirtilmedi'
+                            ? `Değerleme: ${valuation} · `
+                            : ''}
+                          Ürün durumu: {productStatus}
+                          {businessModelLabel ? ` · İş modeli: ${businessModelLabel}` : ''}.
                         </span>
                       </li>
                       <li className="flex items-start gap-1.5">
@@ -436,7 +461,11 @@ export function InvestmentSeekingProfilePreview({
                         <span>
                           {mrr
                             ? `Aylık Gelir (MRR): ${mrr}`
-                            : differentiation || 'Ölçeklenebilir gelir modeli ve güçlü büyüme potansiyeli.'}
+                            : differentiation && differentiation.toLocaleLowerCase('tr-TR') !== 'belirtilmedi'
+                              ? differentiation
+                              : targetCustomerLabel
+                                ? `Hedef müşteri segmenti: ${targetCustomerLabel}.`
+                                : 'Ölçeklenebilir gelir modeli ve büyüme potansiyeli.'}
                         </span>
                       </li>
                     </ul>
@@ -487,17 +516,36 @@ export function InvestmentSeekingProfilePreview({
                   <span>FON ALANLARI VE GÜÇLÜ YÖNLER</span>
                 </div>
                 <div className="space-y-2">
-                  {Array.from(
-                    new Set([
-                      ...(useOfFunds ? useOfFunds.split(',').map((s) => s.trim()).filter(Boolean) : []),
-                      ...(investment?.highlights ?? []),
-                      ...(investment?.tractionMetrics?.map((m) => `${m.label}: ${m.value}`) ?? []),
-                      sector,
-                      stage,
-                    ]),
-                  )
-                    .slice(0, 6)
-                    .map((item) => (
+                  {(() => {
+                    const useItems = useOfFunds
+                      ? useOfFunds.split(',').map((s) => s.trim()).filter(Boolean)
+                      : [];
+                    const cleanHighlights = (investment?.highlights ?? []).filter((hl) => {
+                      const low = hl.toLocaleLowerCase('tr-TR');
+                      if (low.includes('belirtilmedi')) return false;
+                      if (low.startsWith('kullanım:') && useItems.length > 0) return false;
+                      return true;
+                    });
+                    const cleanMetrics = (investment?.tractionMetrics ?? [])
+                      .filter((m) => m.value && m.value.toLocaleLowerCase('tr-TR') !== 'belirtilmedi')
+                      .map((m) => `${m.label}: ${m.value}`);
+                    const rawList = [
+                      ...useItems,
+                      ...cleanHighlights,
+                      ...cleanMetrics,
+                      businessModelLabel ? `İş modeli: ${businessModelLabel}` : '',
+                      targetCustomerLabel ? `Hedef: ${targetCustomerLabel}` : '',
+                      sector !== 'Belirtilmedi' ? sector : '',
+                      stage !== 'Belirtilmedi' ? stage : '',
+                    ].filter(Boolean);
+                    const seen = new Set<string>();
+                    const unique = rawList.filter((item) => {
+                      const key = item.toLocaleLowerCase('tr-TR');
+                      if (seen.has(key)) return false;
+                      seen.add(key);
+                      return true;
+                    });
+                    return unique.slice(0, 6).map((item) => (
                       <div
                         key={item}
                         className="flex items-center justify-between gap-2 rounded-xl border border-emerald-100/90 dark:border-emerald-900/40 bg-white dark:bg-card px-3 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200"
@@ -508,7 +556,8 @@ export function InvestmentSeekingProfilePreview({
                         </span>
                         <ChevronRight className="h-3.5 w-3.5 text-slate-300 shrink-0" />
                       </div>
-                    ))}
+                    ));
+                  })()}
                 </div>
               </div>
             </div>

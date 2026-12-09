@@ -64,6 +64,16 @@ export type InvestmentContextInput = {
   customFields?: Record<string, unknown> | null;
 };
 
+function isNotSpecifiedMarker(text: string): boolean {
+  const norm = text.trim().toLocaleLowerCase('tr-TR').replace(/%/g, '').trim();
+  return !norm || norm === 'belirtilmedi' || norm === 'belirtmek istemiyorum';
+}
+
+function asEnteredValue(value: unknown): string {
+  const text = asTrimmedString(value);
+  return isNotSpecifiedMarker(text) ? '' : text;
+}
+
 function formatFundingDisplay(amountRange: string, amountCustom: string): string {
   if (isCustomInvestmentAmount(amountRange) && amountCustom) return amountCustom;
   if (amountRange && amountRange !== CUSTOM_INVESTMENT_AMOUNT_OPTION) return amountRange;
@@ -71,7 +81,7 @@ function formatFundingDisplay(amountRange: string, amountCustom: string): string
 }
 
 function formatEquity(value: unknown): string {
-  const text = asTrimmedString(value);
+  const text = asEnteredValue(value);
   if (!text) return '';
   if (text.endsWith('%')) return text;
   if (text.startsWith('%')) return `${text.slice(1)}%`;
@@ -105,30 +115,30 @@ export function buildInvestmentContext(input: InvestmentContextInput): Investmen
   const amountRange = asTrimmedString(cf.investmentAmount);
   const amountCustom = asTrimmedString(cf.investmentAmountCustom);
   const traction: InvestmentTractionMetrics = {
-    monthlyRevenue: asTrimmedString(cf.monthlyRevenue) || asTrimmedString(cf.currentMRR),
-    mrr: asTrimmedString(cf.mrr) || asTrimmedString(cf.currentMRR),
-    arr: asTrimmedString(cf.arr),
-    activeCustomers: asTrimmedString(cf.activeCustomers) || asTrimmedString(cf.customerCount),
-    totalCustomers: asTrimmedString(cf.totalCustomers),
-    users: asTrimmedString(cf.users),
-    growthRate: asTrimmedString(cf.growthRate),
-    gmv: asTrimmedString(cf.gmv),
+    monthlyRevenue: asEnteredValue(cf.monthlyRevenue) || asEnteredValue(cf.currentMRR),
+    mrr: asEnteredValue(cf.mrr) || asEnteredValue(cf.currentMRR),
+    arr: asEnteredValue(cf.arr),
+    activeCustomers: asEnteredValue(cf.activeCustomers) || asEnteredValue(cf.customerCount),
+    totalCustomers: asEnteredValue(cf.totalCustomers),
+    users: asEnteredValue(cf.users),
+    growthRate: asEnteredValue(cf.growthRate),
+    gmv: asEnteredValue(cf.gmv),
   };
 
   const base: Omit<InvestmentContext, 'investmentThesisSignals'> = {
-    startupName: asTrimmedString(cf.businessName) || asTrimmedString(input.title),
-    productName: asTrimmedString(cf.productName),
+    startupName: asEnteredValue(cf.businessName) || asEnteredValue(input.title),
+    productName: asEnteredValue(cf.productName),
     sector,
     category: sector,
-    stage: asTrimmedString(cf.stage) || asTrimmedString(cf.investmentStage),
-    productStatus: asTrimmedString(cf.productStatus),
-    revenueStatus: asTrimmedString(cf.revenueStatus),
-    tractionStatus: asTrimmedString(cf.tractionStatus),
+    stage: asEnteredValue(cf.stage) || asEnteredValue(cf.investmentStage),
+    productStatus: asEnteredValue(cf.productStatus),
+    revenueStatus: asEnteredValue(cf.revenueStatus),
+    tractionStatus: asEnteredValue(cf.tractionStatus),
     businessModel: asStringList(cf.businessModel),
     targetCustomer: asStringList(cf.targetCustomer),
-    problem: asTrimmedString(cf.problem),
-    solution: asTrimmedString(cf.solution),
-    differentiation: asTrimmedString(cf.differentiation),
+    problem: asEnteredValue(cf.problem),
+    solution: asEnteredValue(cf.solution),
+    differentiation: asEnteredValue(cf.differentiation),
     traction,
     fundingNeed: {
       amountRange,
@@ -137,14 +147,14 @@ export function buildInvestmentContext(input: InvestmentContextInput): Investmen
     },
     investmentOffer: {
       equityOffered: formatEquity(cf.equityOffered || cf.shareOffered),
-      valuation: asTrimmedString(cf.valuation),
+      valuation: asEnteredValue(cf.valuation),
     },
     useOfFunds: asStringList(cf.useOfFunds),
-    useOfFundsDetail: asTrimmedString(cf.useOfFundsDetail),
-    geography: asTrimmedString(input.city),
+    useOfFundsDetail: asEnteredValue(cf.useOfFundsDetail),
+    geography: asEnteredValue(input.city),
     team: {
-      founderCount: asTrimmedString(cf.founderCount),
-      teamSize: asTrimmedString(cf.teamSize),
+      founderCount: asEnteredValue(cf.founderCount),
+      teamSize: asEnteredValue(cf.teamSize),
       founderExpertise: asStringList(cf.founderExpertise),
     },
   };
