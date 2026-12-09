@@ -21,6 +21,8 @@ export interface ConversationalSlideItem {
   hideNextArrow?: boolean;
   /** Değer değiştikçe yazma zamanlayıcısını sıfırlamak için opsiyonel imza */
   completionFingerprint?: string;
+  /** Slayt tamamlanmadan ileri basılırsa aynı sayfada gösterilecek uyarı mesajı */
+  incompleteMessage?: string;
   summaryValue?: string;
   render: () => React.ReactNode;
 }
@@ -46,6 +48,7 @@ export function ConversationalStepSlides({
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [hasOpenDropdown, setHasOpenDropdown] = useState(false);
+  const [slideNotice, setSlideNotice] = useState<string | null>(null);
   const initialFingerprintRef = useRef<string>('');
   const lastSlideIdRef = useRef<string>('');
   const autoAdvanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -78,19 +81,47 @@ export function ConversationalStepSlides({
     }
   }, []);
 
+  useEffect(() => {
+    if (currentIsComplete || slideNotice) {
+      setSlideNotice(null);
+    }
+    // Clear inline notice whenever the user updates the slide's inputs or completes it
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentIsComplete, currentFingerprint, currentSlideId]);
+
   const goTo = useCallback(
     (nextIdx: number) => {
       clearAutoAdvanceTimer();
+      if (nextIdx > maxReachableIndex) {
+        const blockingSlide = slides[maxReachableIndex];
+        setSlideNotice(
+          blockingSlide?.incompleteMessage ??
+            'İlerlemek için bu sayfadaki zorunlu alanları eksiksiz doldurun.',
+        );
+        if (maxReachableIndex !== safeIndex) {
+          setDirection(maxReachableIndex > safeIndex ? 1 : -1);
+          setActiveIndex(maxReachableIndex);
+        }
+        return;
+      }
       const clamped = Math.max(0, Math.min(maxReachableIndex, nextIdx));
       if (clamped === safeIndex) return;
+      setSlideNotice(null);
       setDirection(clamped > safeIndex ? 1 : -1);
       setActiveIndex(clamped);
     },
-    [clearAutoAdvanceTimer, maxReachableIndex, safeIndex],
+    [clearAutoAdvanceTimer, maxReachableIndex, safeIndex, slides],
   );
 
   const goNextSlide = useCallback(() => {
-    if (!currentSlide?.isComplete) return;
+    if (!currentSlide?.isComplete) {
+      setSlideNotice(
+        currentSlide?.incompleteMessage ??
+          'Devam etmek için bu sayfadaki zorunlu alanları eksiksiz doldurun.',
+      );
+      return;
+    }
+    setSlideNotice(null);
     clearAutoAdvanceTimer();
     if (isLast) {
       onCompleteStep();
@@ -98,7 +129,7 @@ export function ConversationalStepSlides({
       setDirection(1);
       setActiveIndex((prev) => Math.min(slides.length - 1, prev + 1));
     }
-  }, [clearAutoAdvanceTimer, currentSlide?.isComplete, isLast, onCompleteStep, slides.length]);
+  }, [clearAutoAdvanceTimer, currentSlide?.incompleteMessage, currentSlide?.isComplete, isLast, onCompleteStep, slides.length]);
 
   const goPrevSlide = useCallback(() => {
     clearAutoAdvanceTimer();
@@ -403,6 +434,14 @@ export function ConversationalStepSlides({
                   {/* Form Alanları */}
                   <div className="space-y-3">
                     {currentSlide.render()}
+                    {slideNotice && !currentIsComplete ? (
+                      <div
+                        role="alert"
+                        className="rounded-xl border border-destructive/35 bg-destructive/5 px-3.5 py-2.5 text-xs sm:text-[13px] font-medium text-destructive"
+                      >
+                        {slideNotice}
+                      </div>
+                    ) : null}
                   </div>
                 </div>
               </motion.div>
@@ -416,7 +455,7 @@ export function ConversationalStepSlides({
           <button
             type="button"
             onClick={goNextSlide}
-            disabled={disabled || !currentIsComplete}
+            disabled={disabled}
             aria-label={isLast ? 'Sonraki adıma geç' : 'Sonraki soru'}
             style={
               shouldPulseNextArrow

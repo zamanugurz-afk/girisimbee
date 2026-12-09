@@ -2465,7 +2465,28 @@ export function CategoryListingForm({
     }
 
     if (isCareerPreferenceStep) {
-      const preferenceErrors = validateCareerPreferencesStep(mergedCustomFields);
+      const effectiveFields = { ...mergedCustomFields };
+      const prefPatch: Record<string, unknown> = {};
+      const hasPrefSectors =
+        Array.isArray(effectiveFields.preferredSectors) &&
+        effectiveFields.preferredSectors.filter((v) => String(v ?? '').trim()).length > 0;
+      if (!hasPrefSectors && String(effectiveFields.primarySector ?? '').trim()) {
+        const primary = String(effectiveFields.primarySector).trim();
+        effectiveFields.preferredSectors = [primary];
+        prefPatch.preferredSectors = [primary];
+      }
+      const hasPrefRoles =
+        Array.isArray(effectiveFields.preferredRoles) &&
+        effectiveFields.preferredRoles.filter((v) => String(v ?? '').trim()).length > 0;
+      if (!hasPrefRoles && String(effectiveFields.desiredRole ?? '').trim()) {
+        const role = String(effectiveFields.desiredRole).trim();
+        effectiveFields.preferredRoles = [role];
+        prefPatch.preferredRoles = [role];
+      }
+      if (Object.keys(prefPatch).length > 0) {
+        mutateCustomFields((prev) => ({ ...prev, ...prefPatch }), 'validateStep:careerPrefAutofill');
+      }
+      const preferenceErrors = validateCareerPreferencesStep(effectiveFields);
       if (Object.keys(preferenceErrors).length > 0) {
         setFieldErrors(preferenceErrors);
         toast.error(Object.values(preferenceErrors)[0] ?? 'Kariyer tercihlerini kontrol edin.');
@@ -2695,11 +2716,15 @@ export function CategoryListingForm({
             }
           }
           // Pre-fill preferredSectors from primarySector if empty
-          if (!next.preferredSectors && next.primarySector) {
+          const hasExistingPrefSectors =
+            Array.isArray(next.preferredSectors) && next.preferredSectors.length > 0;
+          if (!hasExistingPrefSectors && next.primarySector) {
             next.preferredSectors = [next.primarySector];
           }
           // Pre-fill preferredRoles from desiredRole if empty
-          if (!next.preferredRoles && next.desiredRole) {
+          const hasExistingPrefRoles =
+            Array.isArray(next.preferredRoles) && next.preferredRoles.length > 0;
+          if (!hasExistingPrefRoles && next.desiredRole) {
             next.preferredRoles = [next.desiredRole];
           }
           // Pre-fill educationLevel from sector ve role if empty
@@ -4163,6 +4188,7 @@ export function CategoryListingForm({
                           eyebrow: 'Kimlik ve Sektör',
                           question: 'Adınız soyadınız ve uzmanlık sektörünüz nedir?',
                           hint: 'Sektör seçiminiz pozisyon, eğitim ve yetkinlik listelerini otomatik akıllandırır.',
+                          incompleteMessage: 'Devam etmek için Ad Soyad (en az 3 karakter) ve Uzmanlık Sektörü alanlarını doldurun.',
                           imageUrl: '/images/listing-slides/career-talent.jpg',
                           autoAdvanceTrigger: 'text',
                           completionFingerprint: `${String(mergedCustomFields.fullName ?? '')}|${String(mergedCustomFields.primarySector ?? '')}`,
@@ -4198,6 +4224,7 @@ export function CategoryListingForm({
                           eyebrow: 'Pozisyon ve Seviye',
                           question: 'Hangi pozisyonda ve kariyer seviyesinde iş arıyorsunuz?',
                           hint: 'Sektörünüze en uygun pozisyonlar listenin en üstünde sıralanır.',
+                          incompleteMessage: 'Devam etmek için Aranan Pozisyon ve Kariyer Seviyesi seçin.',
                           imageUrl: '/images/listing-slides/sector-industry.jpg',
                           autoAdvanceTrigger: 'select',
                           completionFingerprint: `${String(mergedCustomFields.desiredRole ?? '')}|${String(mergedCustomFields.experienceLevel ?? '')}`,
@@ -4232,6 +4259,7 @@ export function CategoryListingForm({
                           eyebrow: 'Konum',
                           question: 'Hangi il ve ilçede yaşıyorsunuz?',
                           hint: 'Bölgenizdeki işverenlerle doğru eşleşmeniz için kullanılır.',
+                          incompleteMessage: 'Devam etmek için Yaşadığınız İl ve İlçe bilgisini seçin.',
                           imageUrl: '/images/listing-slides/location-city.jpg',
                           autoAdvanceTrigger: 'select',
                           completionFingerprint: `${String(mergedCustomFields.residenceCity ?? '')}|${String(mergedCustomFields.residenceDistrict ?? '')}`,
@@ -4266,6 +4294,7 @@ export function CategoryListingForm({
                           eyebrow: 'Kişisel Bilgiler',
                           question: 'Cinsiyet ve doğum tarihi bilginiz nedir?',
                           hint: 'Bilgiler tamamlandığında bir sonraki adıma otomatik geçilir.',
+                          incompleteMessage: 'Devam etmek için Cinsiyet ve Doğum Tarihi alanlarını doldurun.',
                           imageUrl: '/images/listing-slides/product-stage.jpg',
                           autoAdvanceTrigger: 'select',
                           completionFingerprint: `${String(mergedCustomFields.profileGender ?? '')}|${String(mergedCustomFields.birthDate ?? '')}`,
@@ -4325,6 +4354,7 @@ export function CategoryListingForm({
                           ? 'Aranan eğitim seviyesi ve sertifikalar nelerdir?'
                           : 'Eğitim bilgileriniz ve sertifikalarınız nelerdir?',
                         hint: 'Sektör ve pozisyonunuza göre en ilgili bölüm ve sertifikalar üste çıkar.',
+                        incompleteMessage: 'Devam etmek için Eğitim Seviyesi seçin.',
                         imageUrl: '/images/listing-slides/sector-industry.jpg',
                         autoAdvanceTrigger: 'select',
                         completionFingerprint: `${String(mergedCustomFields.educationLevel ?? '')}|${String(mergedCustomFields.educationField ?? '')}|${String(mergedCustomFields.certificates ?? '')}`,
@@ -4362,6 +4392,7 @@ export function CategoryListingForm({
                           ? 'Adayda aradığınız mesleki ve teknik yetkinlikler neler?'
                           : 'Mesleki ve teknik yetkinliklerinizi seçin',
                         hint: 'İlk listede yaptığınız seçimler teknik yetkinlik listesini anlık olarak önceliklendirir.',
+                        incompleteMessage: 'Devam etmek için en az bir Mesleki Yetkinlik ve bir Teknik Yetkinlik seçin.',
                         imageUrl: '/images/listing-slides/services-digital.jpg',
                         autoAdvanceTrigger: 'select',
                         completionFingerprint: `${String(mergedCustomFields.professionalSkills ?? '')}|${String(mergedCustomFields.technicalSkills ?? '')}`,
@@ -4571,27 +4602,13 @@ export function CategoryListingForm({
 
                   return (
                     <ConversationalStepSlides
-                      stepKey={`${categoryId}-${currentStep.id}`}
+                      key={`${categoryId}-${currentStep.id}`}
                       stepTitle={currentStep.title}
                       stepDescription={currentStep.description}
                       theme={theme}
                       slides={careerSlides}
                       onCompleteStep={() => void goNext()}
-                      onPrevStep={stepIndex > 0 ? goBack : undefined}
-                      stepFooter={
-                        stepIndex > 0 ? (
-                          <Button
-                            type="button"
-                            variant="outline"
-                            onClick={goBack}
-                            disabled={isBusy}
-                            className="h-10 px-4 rounded-xl text-sm font-semibold"
-                          >
-                            <ChevronLeft className="h-4 w-4 mr-1" />
-                            Geri
-                          </Button>
-                        ) : undefined
-                      }
+                      disabled={disabled || isBusy}
                     />
                   );
                 })()
