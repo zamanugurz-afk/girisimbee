@@ -160,7 +160,8 @@ export function ConversationalStepSlides({
       return;
     }
 
-    const delayMs = currentTrigger === 'text' ? 900 : 400;
+    // Otomatik geçişlerde kullanıcının düzeltme yapabilmesi için 3 saniye bekle (her değişiklikte sıfırlanır)
+    const delayMs = 3000;
     autoAdvanceTimerRef.current = setTimeout(() => {
       goNextSlideRef.current();
     }, delayMs);
