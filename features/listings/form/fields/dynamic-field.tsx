@@ -394,10 +394,15 @@ function FieldControl({
     });
   }
 
-  function applyTitleCaseIfNeeded() {
-    if (!TITLE_CASE_FIELD_KEYS.has(field.key) || !stringValue.trim()) return;
-    const next = normalizeListingTitle(stringValue);
-    if (next !== stringValue) onChange(next);
+  function applyTurkishAutocorrectOnBlur() {
+    if (!stringValue.trim() || stringValue === 'Belirtilmedi') return;
+    const isUrlOrEmail = /(url|website|email|mail|phone|tel|link)/i.test(field.key);
+    if (isUrlOrEmail) return;
+
+    const next = TITLE_CASE_FIELD_KEYS.has(field.key)
+      ? normalizeListingTitle(stringValue)
+      : normalizeListingDescription(stringValue);
+    if (next && next !== stringValue) onChange(next);
   }
 
   if (field.key === 'servicesList') {
@@ -714,7 +719,7 @@ function FieldControl({
                   onChange(rawVal);
                 }
               }}
-              onBlur={applyTitleCaseIfNeeded}
+              onBlur={applyTurkishAutocorrectOnBlur}
               disabled={disabled}
               placeholder={ui.placeholder ?? `${field.label} girin`}
               maxLength={ui.maxLength}

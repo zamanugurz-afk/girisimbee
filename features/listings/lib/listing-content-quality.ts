@@ -95,11 +95,15 @@ const WHITELIST_LOOKUP = new Map<string, string>(
  */
 export function formatLiveTitleCaseTr(raw: string): string {
   if (!raw) return raw;
-  return raw
-    .split(/(\s+)/)
-    .map((segment) => {
+  const parts = raw.split(/(\s+)/);
+  return parts
+    .map((segment, idx) => {
       if (!segment || /^\s+$/.test(segment)) return segment;
-      return segment
+      const isCompletedWord = idx < parts.length - 1;
+      const corrected = isCompletedWord
+        ? applyCommonTurkishTypos(segment)
+        : segment;
+      return corrected
         .split('-')
         .map((part) => {
           if (!part) return part;
@@ -117,6 +121,7 @@ export function formatLiveTitleCaseTr(raw: string): string {
 /**
  * Live Turkish Sentence Case formatter safe for controlled `onChange` inputs:
  * - Capitalizes the very first letter (tr-TR) and the first letter after `. `, `! `, `? `, or newline
+ * - Auto-fixes common Turkish spelling typos on completed words (after space/punctuation)
  * - Skips URLs and email addresses cleanly
  */
 export function formatLiveSentenceCaseTr(raw: string): string {
@@ -124,7 +129,16 @@ export function formatLiveSentenceCaseTr(raw: string): string {
   const trimmedStart = raw.trimStart();
   if (/^(https?:\/\/|www\.|mailto:)/i.test(trimmedStart)) return raw;
 
-  return raw.replace(/(^|[.!?]\s+|\n\s*)([a-zçğıöşü])/gu, (_, prefix: string, ch: string) => {
+  const parts = raw.split(/(\s+)/);
+  const withTyposFixed = parts
+    .map((segment, idx) => {
+      if (!segment || /^\s+$/.test(segment)) return segment;
+      const isCompletedWord = idx < parts.length - 1;
+      return isCompletedWord ? applyCommonTurkishTypos(segment) : segment;
+    })
+    .join('');
+
+  return withTyposFixed.replace(/(^|[.!?]\s+|\n\s*)([a-zçğıöşü])/gu, (_, prefix: string, ch: string) => {
     return prefix + ch.toLocaleUpperCase('tr-TR');
   });
 }
