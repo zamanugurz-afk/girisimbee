@@ -87,9 +87,96 @@ export function CareerEducationExtras({
 
   const educationFieldCatalog = useMemo(() => {
     const base = [...EDUCATION_FIELD_OPTIONS];
-    if (!base.includes(MANUAL_OPTION)) base.push(MANUAL_OPTION);
-    return base;
-  }, []);
+    const contextText = `${sector ?? ''} ${role ?? ''} ${roleOther ?? ''}`
+      .toLocaleLowerCase('tr-TR')
+      .replace(/ı/g, 'i')
+      .replace(/ğ/g, 'g')
+      .replace(/ü/g, 'u')
+      .replace(/ş/g, 's')
+      .replace(/ö/g, 'o')
+      .replace(/ç/g, 'c');
+
+    const rules: Array<{ trigger: RegExp; primary: string[]; related: string[] }> = [
+      {
+        trigger: /(bilisim|yazilim|developer|backend|frontend|fullstack|devops|veri|yapay zeka|siber|sistem|ag)/,
+        primary: ['bilgisayar', 'yazilim', 'yonetim bilisim', 'yapay zeka', 'veri'],
+        related: ['elektrik', 'elektronik', 'endustri', 'matematik', 'istatistik', 'mekatronik'],
+      },
+      {
+        trigger: /(finans|banka|muhasebe|mali|denetim|vergi|kredi|sigorta|hazine)/,
+        primary: ['bankacilik', 'finans', 'iktisat', 'ekonomi', 'maliye', 'muhasebe', 'isletme'],
+        related: ['ekonometri', 'uluslararasi ticaret', 'endustri', 'matematik', 'istatistik', 'hukuk'],
+      },
+      {
+        trigger: /(pazarlama|reklam|medya|satis|sosyal medya|marka|iletisim|halkla|e-ticaret)/,
+        primary: ['pazarlama', 'iletisim', 'reklam', 'halkla iliskiler', 'medya', 'isletme'],
+        related: ['grafik', 'gorsel', 'iktisat', 'uluslararasi ticaret', 'yonetim bilisim', 'psikoloji'],
+      },
+      {
+        trigger: /(saglik|hemsire|doktor|eczac|klinik|medikal|diyet|fizyoterap|veteriner)/,
+        primary: ['tip', 'hemsirelik', 'eczacilik', 'fizyoterapi', 'beslenme', 'diyetetik', 'dis hekim'],
+        related: ['biyomedikal', 'biyoloji', 'kimya', 'psikoloji', 'saglik yonetimi'],
+      },
+      {
+        trigger: /(hukuk|avukat|sozlesme|uyum|kvkk)/,
+        primary: ['hukuk'],
+        related: ['siyaset', 'kamu yonetimi', 'uluslararasi iliskiler', 'iktisat', 'isletme'],
+      },
+      {
+        trigger: /(insaat|mimar|santiye|yapi|emlak|gayrimenkul)/,
+        primary: ['insaat', 'mimarlik', 'ic mimar', 'sehir'],
+        related: ['harita', 'makine', 'elektrik', 'endustri', 'isletme'],
+      },
+      {
+        trigger: /(turizm|otel|gastronomi|asci|kafe|restoran|yeme|gida)/,
+        primary: ['gastronomi', 'turizm', 'otel', 'gida'],
+        related: ['isletme', 'halkla iliskiler', 'pazarlama', 'beslenme'],
+      },
+      {
+        trigger: /(lojistik|tedarik|depo|uretim|fabrika|makine|otomotiv|kalite|sanayi)/,
+        primary: ['lojistik', 'endustri', 'makine', 'mekatronik', 'otomotiv'],
+        related: ['uluslararasi ticaret', 'isletme', 'elektrik', 'kimya', 'malzeme'],
+      },
+      {
+        trigger: /(egitim|ogretmen|akademi|egitmen|ik|insan kaynaklari)/,
+        primary: ['egitim', 'ogretmen', 'psikoloji', 'rehberlik', 'insan kaynaklari'],
+        related: ['sosyoloji', 'isletme', 'iletisim', 'calisma ekonomisi'],
+      },
+      {
+        trigger: /(tasarim|grafik|ui|ux|moda|tekstil)/,
+        primary: ['grafik', 'gorsel', 'endustriyel tasarim', 'moda', 'tekstil', 'ic mimar'],
+        related: ['iletisim', 'mimarlik', 'pazarlama', 'yazilim'],
+      },
+    ];
+
+    const matchedRule = rules.find((r) => r.trigger.test(contextText));
+    const norm = (s: string) =>
+      s
+        .toLocaleLowerCase('tr-TR')
+        .replace(/ı/g, 'i')
+        .replace(/ğ/g, 'g')
+        .replace(/ü/g, 'u')
+        .replace(/ş/g, 's')
+        .replace(/ö/g, 'o')
+        .replace(/ç/g, 'c');
+
+    let sorted = base;
+    if (matchedRule) {
+      const p: string[] = [];
+      const r: string[] = [];
+      const rest: string[] = [];
+      for (const opt of base) {
+        const n = norm(opt);
+        if (matchedRule.primary.some((kw) => n.includes(kw))) p.push(opt);
+        else if (matchedRule.related.some((kw) => n.includes(kw))) r.push(opt);
+        else rest.push(opt);
+      }
+      sorted = [...p, ...r, ...rest];
+    }
+
+    if (!sorted.includes(MANUAL_OPTION)) sorted.push(MANUAL_OPTION);
+    return sorted;
+  }, [sector, role, roleOther]);
 
   const certificateOptions = useMemo(() => {
     const suggested = suggestCertificates({

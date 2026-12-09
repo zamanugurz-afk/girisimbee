@@ -326,11 +326,32 @@ export function rankCategoryFieldOptions(
     }
 
     if (fieldKey === 'workplacePreference') {
-      if (hasWordMatch(hay, ['yazilim', 'developer', 'tasarim', 'ui', 'ux', 'seo', 'dijital', 'sosyal medya', 'veri', 'ai', 'cagri merkezi'])) {
-        return rankByKeywordMatchers(options, ['uzaktan', 'remote', 'hibrit']);
+      if (
+        hasWordMatch(hay, [
+          'yazilim', 'developer', 'backend', 'frontend', 'fullstack', 'devops',
+          'tasarim', 'ui', 'ux', 'seo', 'dijital', 'sosyal medya', 'veri', 'ai',
+          'cagri merkezi', 'bilisim', 'grafik', 'pazarlama', 'yazilimci',
+        ])
+      ) {
+        return rankByKeywordMatchers(
+          options,
+          ['uzaktan', 'remote', 'hibrit', 'ofis'],
+          ['vardiyali', 'saha', 'magaza', 'sube'],
+        );
+      }
+      if (hasWordMatch(hay, ['finans', 'muhasebe', 'banka', 'hukuk', 'avukat', 'ik', 'insan kaynaklari', 'yonetici'])) {
+        return rankByKeywordMatchers(
+          options,
+          ['hibrit', 'ofis', 'uzaktan'],
+          ['vardiyali', 'saha'],
+        );
       }
       if (hasWordMatch(hay, ['garson', 'asci', 'barista', 'kasiyer', 'depo', 'sofor', 'usta', 'teknisyen', 'hemsire', 'magaza', 'saha'])) {
-        return rankByKeywordMatchers(options, ['is yerinde', 'ofis', 'saha', 'onsite'], ['uzaktan', 'remote']);
+        return rankByKeywordMatchers(
+          options,
+          ['magaza', 'sube', 'saha', 'vardiyali', 'is yerinde', 'ofis'],
+          ['uzaktan', 'remote'],
+        );
       }
     }
   }

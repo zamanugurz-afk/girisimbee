@@ -989,7 +989,7 @@ function FieldControl({
         const roleRank = rankOptionsBySmartIntent(baseOptions, titleContext, field.key);
         options = roleRank.bestMatch ? roleRank.rankedOptions : baseOptions;
       }
-      if (field.key === 'workplacePreference') {
+      if (field.key === 'workplacePreference' && recommendedSet.size === 0) {
         const rawRole = String(context?.values?.desiredRole ?? '');
         const role = isManualOtherSelection(rawRole)
           ? String(context?.values?.desiredRoleOther ?? '')

@@ -30,6 +30,48 @@ export interface SingleComboboxFieldProps {
   themeColor?: string;
 }
 
+function getThemeSelectionClasses(themeColor?: string): { selected: string; check: string } {
+  switch (themeColor) {
+    case 'sky':
+    case 'cyan':
+      return {
+        selected: 'bg-sky-50/90 text-sky-950 dark:bg-sky-950/50 dark:text-sky-200 font-medium',
+        check: 'text-sky-600 dark:text-sky-400',
+      };
+    case 'emerald':
+    case 'teal':
+    case 'green':
+      return {
+        selected: 'bg-emerald-50/90 text-emerald-950 dark:bg-emerald-950/50 dark:text-emerald-200 font-medium',
+        check: 'text-emerald-600 dark:text-emerald-400',
+      };
+    case 'amber':
+    case 'orange':
+      return {
+        selected: 'bg-amber-50/90 text-amber-950 dark:bg-amber-950/50 dark:text-amber-200 font-medium',
+        check: 'text-amber-600 dark:text-amber-400',
+      };
+    case 'rose':
+    case 'pink':
+      return {
+        selected: 'bg-rose-50/90 text-rose-950 dark:bg-rose-950/50 dark:text-rose-200 font-medium',
+        check: 'text-rose-600 dark:text-rose-400',
+      };
+    case 'purple':
+    case 'violet':
+    case 'indigo':
+      return {
+        selected: 'bg-indigo-50/90 text-indigo-950 dark:bg-indigo-950/50 dark:text-indigo-200 font-medium',
+        check: 'text-indigo-600 dark:text-indigo-400',
+      };
+    default:
+      return {
+        selected: 'bg-blue-50/90 text-blue-950 dark:bg-blue-950/50 dark:text-blue-200 font-medium',
+        check: 'text-blue-600 dark:text-blue-400',
+      };
+  }
+}
+
 export function SingleComboboxField({
   id,
   value,
@@ -117,6 +159,7 @@ export function SingleComboboxField({
                 {filteredOptions.map((opt) => {
                   const isSelected = value === opt;
                   const label = formatLabel ? formatLabel(opt) : opt;
+                  const themeCls = getThemeSelectionClasses(themeColor);
                   return (
                     <CommandItem
                       key={opt}
@@ -129,13 +172,13 @@ export function SingleComboboxField({
                       className={cn(
                         'relative flex w-full cursor-pointer select-none items-center justify-between rounded-lg py-2.5 px-3 text-sm font-normal outline-none transition-colors leading-snug gap-2 my-0.5',
                         isSelected
-                          ? 'bg-blue-50/90 text-blue-950 dark:bg-blue-950/50 dark:text-blue-200 font-medium'
+                          ? themeCls.selected
                           : 'hover:bg-slate-100/80 dark:hover:bg-muted/60 text-slate-800 dark:text-slate-200 font-normal',
                       )}
                     >
                       <span className="truncate flex-1">{label}</span>
                       {isSelected ? (
-                        <Check className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                        <Check className={cn('h-4 w-4 shrink-0', themeCls.check)} />
                       ) : null}
                     </CommandItem>
                   );

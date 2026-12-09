@@ -726,13 +726,14 @@ export function getClientContainer(): PersistenceContainer {
 }
 
 /** Server-side factory — pass Supabase server client. */
-let sharedMemoryContainer: PersistenceContainer | null = null;
+const GLOBAL_MEMORY_CONTAINER_KEY = '__girisimbeeSharedMemoryContainer';
 
 export function getSharedMemoryContainer(): PersistenceContainer {
-  if (!sharedMemoryContainer) {
-    sharedMemoryContainer = createMemoryContainer();
+  const g = globalThis as Record<string, unknown>;
+  if (!g[GLOBAL_MEMORY_CONTAINER_KEY]) {
+    g[GLOBAL_MEMORY_CONTAINER_KEY] = createMemoryContainer();
   }
-  return sharedMemoryContainer;
+  return g[GLOBAL_MEMORY_CONTAINER_KEY] as PersistenceContainer;
 }
 
 export function getServerContainer(supabase: SupabaseClient): PersistenceContainer {
