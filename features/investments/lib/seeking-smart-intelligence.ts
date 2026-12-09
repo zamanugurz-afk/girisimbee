@@ -58,9 +58,12 @@ const INVESTOR_SECTOR_KEYWORDS: Record<string, string[]> = {
     'konfeksiyon', 'mobilya', 'marangoz', 'metal', 'plastik', 'ambalaj', 'matbaa', 'tesis',
   ],
   'Gıda teknolojisi': [
-    'gida', 'foodtech', 'yemek', 'restoran', 'kafe', 'mutfak', 'bulut mutfak',
-    'organik', 'icecek', 'kahve', 'paket servis', 'beslenme', 'mandira', 'peynir',
-    'sut urun', 'kasap', 'firin', 'pastane', 'kahvalti', 'lokanta', 'doner', 'tatli',
+    'foodtech', 'gida teknolojisi', 'bulut mutfak', 'paket servis', 'beslenme teknolojisi',
+  ],
+  'Gıda ve İçecek': [
+    'gida', 'yemek', 'restoran', 'kafe', 'mutfak', 'organik', 'icecek', 'kahve',
+    'mandira', 'peynir', 'sut urun', 'kasap', 'firin', 'pastane', 'kahvalti',
+    'lokanta', 'doner', 'tatli', 'zeytinyagi', 'recel', 'bal', 'unlu mamul',
   ],
   'Perakende': [
     'perakende', 'magaza', 'market', 'sube', 'butik', 'zincir', 'satis noktasi', 'kiosk',
@@ -93,11 +96,16 @@ const INVESTOR_SECTOR_KEYWORDS: Record<string, string[]> = {
   'İklim teknolojisi': [
     'iklim', 'karbon', 'surdurulebilir', 'geri donusum', 'atik', 'yesil donusum', 'esg',
   ],
-  'Tarım teknolojisi': [
-    'tarim', 'agritech', 'sera', 'ciftci', 'ciftli', 'ciftlik', 'sulama', 'gubre',
+  'Tarım ve Hayvancılık': [
+    'tarim', 'sera', 'seracilik', 'ciftci', 'ciftli', 'ciftlik', 'sulama', 'gubre',
     'hayvan', 'hayvancilik', 'besici', 'koyun', 'kuzu', 'keci', 'inek', 'sigir',
     'buyukbas', 'kucukbas', 'mandira', 'sut', 'tavuk', 'kumes', 'yumurta',
-    'aricilik', 'bal', 'zeytin', 'bagcilik', 'meyve', 'sebze', 'hasat', 'topraksiz', 'tarla', 'mera',
+    'aricilik', 'bal', 'zeytin', 'bagcilik', 'meyve', 'sebze', 'hasat', 'tarla', 'mera',
+    'mantar', 'istiridye mantar', 'kultur mantar', 'yetistirici', 'yetistiricilik', 'fide', 'fidancilik', 'bahce',
+  ],
+  'Tarım teknolojisi': [
+    'agritech', 'tarim teknolojisi', 'akilli tarim', 'topraksiz', 'dikey tarim', 'drone tarim',
+    'tarim', 'sera', 'mantar', 'yetistirici', 'ciftli', 'ciftlik', 'hayvancilik',
   ],
   'İnsan kaynakları teknolojisi': [
     'insan kaynaklari', 'hrtech', 'ise alim', 'kariyer', 'cv', 'bordro', 'yetenek', 'performans',
@@ -108,6 +116,25 @@ const INVESTOR_SECTOR_KEYWORDS: Record<string, string[]> = {
 };
 
 const BUSINESS_MODEL_KEYWORDS: Record<string, string[]> = {
+  'Üretim ve Doğrudan Satış': [
+    'uretim', 'yetistirici', 'yetistiricilik', 'mantar', 'ciftli', 'ciftlik', 'sera',
+    'tarim', 'hayvancilik', 'mandira', 'imalat', 'atolye', 'fabrika', 'organik', 'hasat', 'koyun', 'tavuk', 'aricilik',
+  ],
+  'Toptan Satış': [
+    'toptan', 'hal', 'distribütör', 'distributor', 'bayi', 'zincir', 'mantar', 'tarim', 'sebze', 'meyve', 'uretim', 'gida',
+  ],
+  'Perakende Satış': [
+    'perakende', 'magaza', 'dukkan', 'market', 'butik', 'kafe', 'restoran', 'sube', 'manav', 'sarkuteri',
+  ],
+  'Sözleşmeli Üretim': [
+    'sozlesmeli', 'fason', 'tedarik', 'tarim', 'mantar', 'sera', 'ciftli', 'fabrika', 'tekstil',
+  ],
+  'Bayilik / Franchise': [
+    'bayilik', 'franchise', 'sube', 'zincir', 'marka',
+  ],
+  İhracat: [
+    'ihracat', 'yurt disi', 'avrupa', 'global', 'dis ticaret', 'tarim', 'gida', 'tekstil',
+  ],
   SaaS: ['saas', 'bulut', 'erp', 'crm', 'yazilim', 'panel', 'platform', 'e-fatura', 'otomasyon'],
   Abonelik: ['abonelik', 'aylik', 'yillik', 'uyelik', 'duzenli', 'subscription', 'paket'],
   Komisyon: ['komisyon', 'aracilik', 'islem basi', 'odeme', 'rezervasyon', 'fintech'],
@@ -120,7 +147,19 @@ const BUSINESS_MODEL_KEYWORDS: Record<string, string[]> = {
 };
 
 const TARGET_CUSTOMER_KEYWORDS: Record<string, string[]> = {
-  B2B: ['b2b', 'sirket', 'firma', 'isletme', 'kurum', 'erp', 'crm', 'fatura', 'toptan', 'tedarik'],
+  'Toptancılar ve Distribütörler': [
+    'toptan', 'toptanci', 'hal', 'distributor', 'mantar', 'tarim', 'sebze', 'meyve', 'ciftli', 'hayvancilik', 'uretim', 'fabrika',
+  ],
+  'Market ve Perakende Zincirleri': [
+    'market', 'zincir', 'supermarket', 'manav', 'sarkuteri', 'mantar', 'gida', 'organik', 'sut', 'peynir', 'yumurta', 'tarim',
+  ],
+  'Restoran, Otel ve Kafe (HORECA)': [
+    'restoran', 'otel', 'kafe', 'horeca', 'mutfak', 'mantar', 'et', 'sut', 'peynir', 'sebze', 'gida', 'kahve', 'ciftli',
+  ],
+  'İhracat / Yurt Dışı Alıcılar': [
+    'ihracat', 'yurt disi', 'avrupa', 'global', 'dis ticaret',
+  ],
+  B2B: ['b2b', 'sirket', 'firma', 'isletme', 'kurum', 'erp', 'crm', 'fatura', 'tedarik'],
   KOBİ: ['kobi', 'esnaf', 'kucuk isletme', 'orta olcekli', 'restoran', 'eczane', 'klinik', 'magaza'],
   Enterprise: ['enterprise', 'buyuk olcekli', 'holding', 'banka', 'fabrika', 'kurumsal', 'kamu'],
   B2C: ['b2c', 'bireysel', 'kullanici', 'oyuncu', 'ogrenci', 'hasta', 'yolcu', 'ev'],
@@ -153,9 +192,10 @@ const SECTOR_TO_MODELS: Record<string, string[]> = {
   Fintech: ['Komisyon', 'SaaS', 'Abonelik'],
   'E-ticaret / Pazaryeri': ['E-ticaret', 'Marketplace', 'Komisyon'],
   'Sağlık teknolojisi': ['SaaS', 'Abonelik', 'Hizmet', 'Lisans'],
-  'Üretim ve Sanayi': ['Hizmet', 'Lisans', 'E-ticaret'],
-  'Gıda teknolojisi': ['E-ticaret', 'Abonelik', 'Hizmet'],
-  Perakende: ['E-ticaret', 'Hizmet', 'Abonelik'],
+  'Üretim ve Sanayi': ['Üretim ve Doğrudan Satış', 'Toptan Satış', 'Sözleşmeli Üretim', 'İhracat'],
+  'Gıda teknolojisi': ['Üretim ve Doğrudan Satış', 'E-ticaret', 'Toptan Satış', 'Abonelik'],
+  'Gıda ve İçecek': ['Üretim ve Doğrudan Satış', 'Perakende Satış', 'Toptan Satış', 'Bayilik / Franchise'],
+  Perakende: ['Perakende Satış', 'E-ticaret', 'Bayilik / Franchise', 'Toptan Satış'],
   Lojistik: ['Hizmet', 'Komisyon', 'SaaS'],
   'Mobil uygulama': ['Freemium', 'Abonelik', 'Reklam'],
   'Eğitim teknolojisi': ['Abonelik', 'Freemium', 'SaaS', 'Lisans'],
@@ -164,7 +204,8 @@ const SECTOR_TO_MODELS: Record<string, string[]> = {
   'Temiz enerji': ['Hizmet', 'Lisans', 'Abonelik'],
   Proptech: ['Komisyon', 'Marketplace', 'SaaS'],
   'İklim teknolojisi': ['SaaS', 'Hizmet', 'Lisans'],
-  'Tarım teknolojisi': ['SaaS', 'Hizmet', 'E-ticaret'],
+  'Tarım ve Hayvancılık': ['Üretim ve Doğrudan Satış', 'Toptan Satış', 'Sözleşmeli Üretim', 'Perakende Satış', 'İhracat'],
+  'Tarım teknolojisi': ['Üretim ve Doğrudan Satış', 'Toptan Satış', 'Sözleşmeli Üretim', 'Hizmet'],
   'İnsan kaynakları teknolojisi': ['SaaS', 'Abonelik', 'Komisyon'],
   'Medya ve içerik': ['Reklam', 'Abonelik', 'Freemium'],
 };
@@ -176,9 +217,10 @@ const SECTOR_TO_CUSTOMERS: Record<string, string[]> = {
   Fintech: ['B2B', 'KOBİ', 'B2C'],
   'E-ticaret / Pazaryeri': ['B2C', 'Tüketici', 'B2B2C', 'Pazaryeri katılımcısı'],
   'Sağlık teknolojisi': ['B2B', 'B2C', 'B2B2C'],
-  'Üretim ve Sanayi': ['B2B', 'Enterprise', 'KOBİ'],
-  'Gıda teknolojisi': ['B2C', 'Tüketici', 'B2B'],
-  Perakende: ['B2C', 'Tüketici', 'B2B2C'],
+  'Üretim ve Sanayi': ['Toptancılar ve Distribütörler', 'B2B', 'İhracat / Yurt Dışı Alıcılar', 'KOBİ'],
+  'Gıda teknolojisi': ['Market ve Perakende Zincirleri', 'Restoran, Otel ve Kafe (HORECA)', 'Tüketici', 'Toptancılar ve Distribütörler'],
+  'Gıda ve İçecek': ['Market ve Perakende Zincirleri', 'Restoran, Otel ve Kafe (HORECA)', 'Tüketici', 'Toptancılar ve Distribütörler'],
+  Perakende: ['Tüketici', 'B2C', 'Market ve Perakende Zincirleri', 'KOBİ'],
   Lojistik: ['B2B', 'KOBİ', 'Enterprise'],
   'Mobil uygulama': ['B2C', 'Tüketici', 'B2B2C'],
   'Eğitim teknolojisi': ['B2C', 'B2B', 'Tüketici'],
@@ -187,7 +229,19 @@ const SECTOR_TO_CUSTOMERS: Record<string, string[]> = {
   'Temiz enerji': ['B2B', 'Enterprise', 'KOBİ'],
   Proptech: ['B2C', 'B2B', 'B2B2C'],
   'İklim teknolojisi': ['B2B', 'Enterprise'],
-  'Tarım teknolojisi': ['B2B', 'KOBİ'],
+  'Tarım ve Hayvancılık': [
+    'Toptancılar ve Distribütörler',
+    'Market ve Perakende Zincirleri',
+    'Restoran, Otel ve Kafe (HORECA)',
+    'Tüketici',
+    'İhracat / Yurt Dışı Alıcılar',
+  ],
+  'Tarım teknolojisi': [
+    'Toptancılar ve Distribütörler',
+    'Market ve Perakende Zincirleri',
+    'Restoran, Otel ve Kafe (HORECA)',
+    'KOBİ',
+  ],
   'İnsan kaynakları teknolojisi': ['B2B', 'Enterprise', 'KOBİ'],
   'Medya ve içerik': ['B2C', 'Tüketici', 'B2B'],
 };
@@ -410,10 +464,20 @@ export function rankSeekingFieldOptions(
       if (sector === 'Yapay zeka') fromSector.push('Yapay zeka', 'Yazılım geliştirme', 'Ar-Ge');
       else if (sector === 'SaaS / Yazılım' || sector === 'Bilişim / Yazılım' || sector === 'Mobil uygulama') {
         fromSector.push('Yazılım geliştirme', 'Ürün geliştirme');
-      } else if (sector === 'Üretim ve Sanayi' || sector === 'Temiz enerji' || sector === 'Tarım teknolojisi') {
-        fromSector.push('Üretim', 'Donanım', 'Ar-Ge');
-      } else if (sector === 'Lojistik' || sector === 'Perakende' || sector === 'Gıda teknolojisi') {
-        fromSector.push('Operasyon', 'Çalışma sermayesi');
+      } else if (
+        sector === 'Üretim ve Sanayi' ||
+        sector === 'Temiz enerji' ||
+        sector === 'Tarım ve Hayvancılık' ||
+        sector === 'Tarım teknolojisi'
+      ) {
+        fromSector.push('Üretim', 'Operasyon', 'Çalışma sermayesi', 'Donanım');
+      } else if (
+        sector === 'Lojistik' ||
+        sector === 'Perakende' ||
+        sector === 'Gıda teknolojisi' ||
+        sector === 'Gıda ve İçecek'
+      ) {
+        fromSector.push('Operasyon', 'Çalışma sermayesi', 'Üretim');
       }
       const priority = Array.from(new Set([...fromSector, ...fromStage]));
       return rankWithPriorityAndKeywords(options, priority, signalText, USE_OF_FUNDS_KEYWORDS);

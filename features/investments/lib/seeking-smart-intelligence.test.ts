@@ -159,11 +159,34 @@ describe('seeking-smart-intelligence', () => {
     expect(saglikMatches[0]).toBe('Sağlık teknolojisi');
   });
 
-  it('matches "Koyun Çiftliğim için Ortak Arıyorum" to Tarım teknolojisi and NEVER Oyun', () => {
+  it('matches "Koyun Çiftliğim için Ortak Arıyorum" to Tarım ve Hayvancılık and NEVER Oyun', () => {
     const res = rankSeekingFieldOptions('sector', INVESTOR_SECTOR_OPTIONS, {
       title: 'Koyun Çiftliğim için Ortak Arıyorum',
     });
-    expect(res.rankedOptions[0]).toBe('Tarım teknolojisi');
+    expect(res.rankedOptions[0]).toBe('Tarım ve Hayvancılık');
     expect(res.recommendedSet.has('Oyun')).toBe(false);
+  });
+
+  it('matches "Mantar Yetiştiriciliği" to real-world agricultural sector, models, and customers (never SaaS/B2B first)', () => {
+    const sectorRes = rankSeekingFieldOptions('sector', INVESTOR_SECTOR_OPTIONS, {
+      title: 'İstiridye Mantar Yetiştiriciliği Tesisi',
+    });
+    expect(sectorRes.rankedOptions[0]).toBe('Tarım ve Hayvancılık');
+
+    const modelRes = rankSeekingFieldOptions('businessModel', BUSINESS_MODEL_OPTIONS, {
+      title: 'İstiridye Mantar Yetiştiriciliği Tesisi',
+      values: { sector: 'Tarım ve Hayvancılık' },
+    });
+    expect(modelRes.rankedOptions[0]).toBe('Üretim ve Doğrudan Satış');
+    expect(modelRes.rankedOptions.slice(0, 3)).toContain('Toptan Satış');
+    expect(modelRes.recommendedSet.has('SaaS')).toBe(false);
+
+    const customerRes = rankSeekingFieldOptions('targetCustomer', TARGET_CUSTOMER_OPTIONS, {
+      title: 'İstiridye Mantar Yetiştiriciliği Tesisi',
+      values: { sector: 'Tarım ve Hayvancılık' },
+    });
+    expect(customerRes.rankedOptions.slice(0, 3)).toContain('Toptancılar ve Distribütörler');
+    expect(customerRes.rankedOptions.slice(0, 3)).toContain('Market ve Perakende Zincirleri');
+    expect(customerRes.rankedOptions.slice(0, 3)).toContain('Restoran, Otel ve Kafe (HORECA)');
   });
 });

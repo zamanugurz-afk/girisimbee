@@ -27,6 +27,7 @@ export const INVESTOR_SECTOR_OPTIONS = [
   'Sağlık teknolojisi',
   'Üretim ve Sanayi',
   'Gıda teknolojisi',
+  'Gıda ve İçecek',
   'Perakende',
   'Lojistik',
   'Mobil uygulama',
@@ -36,6 +37,7 @@ export const INVESTOR_SECTOR_OPTIONS = [
   'Temiz enerji',
   'Proptech',
   'İklim teknolojisi',
+  'Tarım ve Hayvancılık',
   'Tarım teknolojisi',
   'İnsan kaynakları teknolojisi',
   'Medya ve içerik',
@@ -167,6 +169,12 @@ export const TRACTION_STATUS_OPTIONS = [
 ] as const;
 
 export const BUSINESS_MODEL_OPTIONS = [
+  'Üretim ve Doğrudan Satış',
+  'Toptan Satış',
+  'Perakende Satış',
+  'Sözleşmeli Üretim',
+  'Bayilik / Franchise',
+  'İhracat',
   'SaaS',
   'Abonelik',
   'Komisyon',
@@ -186,6 +194,10 @@ export const TARGET_CUSTOMER_OPTIONS = [
   'Enterprise',
   'KOBİ',
   'Tüketici',
+  'Toptancılar ve Distribütörler',
+  'Market ve Perakende Zincirleri',
+  'Restoran, Otel ve Kafe (HORECA)',
+  'İhracat / Yurt Dışı Alıcılar',
   'Pazaryeri katılımcısı',
 ] as const;
 
