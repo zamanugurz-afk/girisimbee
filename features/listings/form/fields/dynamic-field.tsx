@@ -700,7 +700,7 @@ function FieldControl({
       const effectiveStringError =
         error ??
         (!isUrlOrEmailField && !isStringNotSpecified && displayValue.trim().length >= 3
-          ? (getMeaninglessTextError(displayValue) ?? undefined)
+          ? (getMeaninglessTextError(displayValue, { fieldKey: field.key, allowNumeric: true }) ?? undefined)
           : undefined);
 
       return (
@@ -1034,7 +1034,7 @@ function FieldControl({
       const effectiveTextareaError =
         error ??
         (stringValue.trim().length >= 3 && stringValue !== 'Belirtilmedi'
-          ? (getMeaninglessTextError(stringValue) ?? undefined)
+          ? (getMeaninglessTextError(stringValue, { fieldKey: field.key, allowNumeric: true }) ?? undefined)
           : undefined);
       return (
         <>

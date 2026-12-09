@@ -359,13 +359,36 @@ export function detectGibberishWords(text: string): string[] {
   return found;
 }
 
+const NON_PROSE_FIELD_KEY_RE =
+  /(url|website|email|mail|phone|tel|link|year|date|count|size|amount|price|budget|rent|revenue|mrr|arr|gmv|valuation|equity|share|rate|margin|fee|salary|percent|pct|period|duration|users|customers|branches|area|meter|sqm|age|tax|vkn|tckn|iban|zip|postal|code|number)$/i;
+
+const NUMERIC_METRIC_VALUE_RE =
+  /^[%₺$€+\-.,/\s\d]+(?:tl|usd|eur|bin|milyon|milyar|ay|yıl|yil|kişi|kisi|şube|sube|m2|m²|%)?$/i;
+
+export function isNonProseFieldKey(fieldKey?: string | null): boolean {
+  if (!fieldKey) return false;
+  return NON_PROSE_FIELD_KEY_RE.test(fieldKey.trim());
+}
+
 /**
  * Inline & validation helper: returns a clear Turkish error message if the
  * manually entered text contains gibberish, keyboard-smash, or meaningless content.
+ * Skips numeric / structured / contact fields (e.g. foundedYear "2026", valuation, phone, URL).
  */
-export function getMeaninglessTextError(text: string): string | null {
+export function getMeaninglessTextError(
+  text: string,
+  options?: { fieldKey?: string; allowNumeric?: boolean },
+): string | null {
   const trimmed = text.trim();
   if (!trimmed || trimmed === 'Belirtilmedi') return null;
+
+  if (options?.fieldKey && isNonProseFieldKey(options.fieldKey)) {
+    return null;
+  }
+
+  if (options?.allowNumeric && NUMERIC_METRIC_VALUE_RE.test(trimmed)) {
+    return null;
+  }
 
   const gibberish = detectGibberishWords(trimmed);
   if (gibberish.length > 0) {

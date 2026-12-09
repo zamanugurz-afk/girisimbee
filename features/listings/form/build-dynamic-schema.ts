@@ -734,7 +734,7 @@ export function validateListingFormStep(
         if (/(url|website|email|mail|phone|tel|link)/i.test(field.key)) continue;
         const val = payload.customFields[field.key];
         if (typeof val === 'string' && val.trim().length >= 3) {
-          const msg = getMeaninglessTextError(val);
+          const msg = getMeaninglessTextError(val, { fieldKey: field.key, allowNumeric: true });
           if (msg) fieldErrors[`customFields.${field.key}`] = msg;
         }
       }

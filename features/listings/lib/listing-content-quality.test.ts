@@ -187,4 +187,13 @@ describe('listing-content-quality', () => {
       expect(getMeaninglessTextError(text), `Unexpected error on: ${text}`).toBeNull();
     }
   });
+
+  it('never flags numeric/year/metric custom fields like foundedYear 2026 or valuation', () => {
+    expect(getMeaninglessTextError('2026', { fieldKey: 'foundedYear', allowNumeric: true })).toBeNull();
+    expect(getMeaninglessTextError('2024', { fieldKey: 'establishmentYear', allowNumeric: true })).toBeNull();
+    expect(getMeaninglessTextError('10.000.000 TL', { fieldKey: 'valuation', allowNumeric: true })).toBeNull();
+    expect(getMeaninglessTextError('15%', { fieldKey: 'equityOffered', allowNumeric: true })).toBeNull();
+    // Pure digits in a prose title are still rejected
+    expect(getMeaninglessTextError('123456')).not.toBeNull();
+  });
 });

@@ -4092,7 +4092,7 @@ export function CategoryListingForm({
                     const str = String(v ?? '').trim();
                     if (!str) return false;
                     if (key && /(url|website|email|mail|phone|tel|link)/i.test(key)) return true;
-                    return !getMeaninglessTextError(str);
+                    return !getMeaninglessTextError(str, { fieldKey: key, allowNumeric: true });
                   };
 
                   const slides: ConversationalSlideItem[] = blueprints.map((bp) => {
