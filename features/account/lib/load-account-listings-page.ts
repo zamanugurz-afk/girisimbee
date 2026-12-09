@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase/server';
-import { createServiceRoleClient } from '@/lib/supabase/service';
+import { createServiceRoleClient, hasRealServiceRoleKey } from '@/lib/supabase/service';
 import { getServerContainer } from '@/lib/persistence/container';
 import { ids } from '@/lib/domain/ids';
 import { mapListingToAccountCard } from '@/features/account/lib/map-listing-to-account-card';
@@ -25,19 +25,12 @@ export async function loadAccountListingsPage(
 ): Promise<AccountListingsPageLoadResult> {
   try {
     const ownerId = ids.user(userId);
+    const supabase = createClient();
 
     // Release any pending_review listings whose 2-3 minute window has elapsed before rendering
-    await sweepDueAutoPublishListingsForUser(ownerId).catch(() => undefined);
+    await sweepDueAutoPublishListingsForUser(ownerId, supabase).catch(() => undefined);
 
-    const supabase = createClient();
-    let privilegedClient: ReturnType<typeof createServiceRoleClient> | null = null;
-    try {
-      privilegedClient = createServiceRoleClient();
-    } catch {
-      privilegedClient = null;
-    }
-
-    const queryClient = privilegedClient ?? supabase;
+    const queryClient = hasRealServiceRoleKey() ? createServiceRoleClient() : supabase;
     const container = getServerContainer(queryClient);
 
     const page = await container.listingRepository.paginate(

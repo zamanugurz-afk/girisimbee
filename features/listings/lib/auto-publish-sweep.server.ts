@@ -1,4 +1,6 @@
-import { createServiceRoleClient } from '@/lib/supabase/service';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { createClient } from '@/lib/supabase/server';
+import { createServiceRoleClient, hasRealServiceRoleKey } from '@/lib/supabase/service';
 import { getServerContainer } from '@/lib/persistence/container';
 import { ids, type ListingId, type UserId } from '@/lib/domain/ids';
 import { analyzeListingCategoryFit } from '@/features/listings/lib/listing-category-fit';
@@ -20,18 +22,16 @@ export interface AutoPublishSweepResult {
  */
 export async function sweepDueAutoPublishListingsForUser(
   userId: UserId,
+  userSupabase?: SupabaseClient,
 ): Promise<AutoPublishSweepResult> {
   const publishedIds: string[] = [];
   const rejectedIds: string[] = [];
 
-  let adminClient: ReturnType<typeof createServiceRoleClient>;
-  try {
-    adminClient = createServiceRoleClient();
-  } catch {
-    return { publishedIds, rejectedIds };
-  }
+  const dbClient: SupabaseClient = hasRealServiceRoleKey()
+    ? createServiceRoleClient()
+    : (userSupabase ?? createClient());
 
-  const container = getServerContainer(adminClient);
+  const container = getServerContainer(dbClient);
   const pendingResult = await container.listingRepository.search(
     {
       ownerId: userId,
@@ -72,7 +72,7 @@ export async function sweepDueAutoPublishListingsForUser(
         matchedSignals: finalFit.matchedSignals,
       };
 
-      const { error } = await adminClient
+      const { error } = await dbClient
         .from('marketplace_listings')
         .update({
           status: 'rejected',
@@ -107,7 +107,7 @@ export async function sweepDueAutoPublishListingsForUser(
       checkedAt: nowIso,
     };
 
-    const { error } = await adminClient
+    const { error } = await dbClient
       .from('marketplace_listings')
       .update({
         status: 'published',

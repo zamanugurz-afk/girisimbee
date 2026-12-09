@@ -14,7 +14,7 @@ import {
   resolveContactDisclosure,
 } from '@/features/contact-requests/lib/contact-disclosure';
 import { isAdmin } from '@/features/authorization/rbac.service';
-import { createServiceRoleClient } from '@/lib/supabase/service';
+import { createServiceRoleClient, hasRealServiceRoleKey } from '@/lib/supabase/service';
 import { isUserDiscoverableListing } from '@/features/listings/config/marketplace-category-map';
 import { resolvePersistenceDriver } from '@/lib/persistence/types';
 import { readAutoModerationMeta } from '@/features/listings/lib/listing-auto-publish';
@@ -220,19 +220,25 @@ export const loadListingPagePayload = cache(
             Date.now() >= Date.parse(autoMod.autoPublishAt)
           ) {
             try {
-              const adminClient = createServiceRoleClient();
-              const adminContainer = getServerContainer(adminClient);
+              const releaseClient = hasRealServiceRoleKey() ? createServiceRoleClient() : supabase;
+              const releaseContainer = getServerContainer(releaseClient);
               const nowIso = new Date().toISOString();
               const nextMeta = { ...autoMod, state: 'published' as const, publishedAt: nowIso };
-              await adminContainer.listingRepository.update(listing.id, {
-                customFields: { ...(listing.customFields ?? {}), _autoModeration: nextMeta },
-              });
-              await adminContainer.listingRepository.transitionStatus(listing.id, 'published');
+              await releaseClient
+                .from('marketplace_listings')
+                .update({
+                  status: 'published',
+                  published_at: listing.publishedAt ?? nowIso,
+                  rejected_reason: null,
+                  custom_fields: { ...(listing.customFields ?? {}), _autoModeration: nextMeta },
+                  updated_at: nowIso,
+                })
+                .eq('id', listing.id);
               listing.status = 'published';
               listing.publishedAt = nowIso;
               listing.customFields = { ...(listing.customFields ?? {}), _autoModeration: nextMeta };
               if (listing.ownerId) {
-                void adminContainer.notificationService
+                void releaseContainer.notificationService
                   .send({
                     userId: listing.ownerId,
                     type: 'listing_published',
@@ -245,7 +251,7 @@ export const loadListingPagePayload = cache(
                   .catch(() => undefined);
               }
             } catch {
-              // keep pending_review if service-role update unavailable
+              // keep pending_review if update unavailable
             }
           }
         }

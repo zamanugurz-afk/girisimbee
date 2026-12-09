@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
-import { createServiceRoleClient } from '@/lib/supabase/service';
+import { createServiceRoleClient, hasRealServiceRoleKey } from '@/lib/supabase/service';
 import { getServerContainer } from '@/lib/persistence/container';
 import { ids, type ListingId, type UserId } from '@/lib/domain/ids';
 import { analyzeListingCategoryFit } from '@/features/listings/lib/listing-category-fit';
@@ -35,14 +35,10 @@ export async function POST(
   const listingId = ids.listing(params.id) as ListingId;
   const userId = ids.user(user.id) as UserId;
 
-  // Use service-role client after verifying ownership so pending_review/rejected updates never hit RLS friction
-  let adminClient: ReturnType<typeof createServiceRoleClient> | null = null;
-  try {
-    adminClient = createServiceRoleClient();
-  } catch {
-    adminClient = null;
-  }
-  const container = getServerContainer(adminClient ?? supabase);
+  // Only use service-role client when a real service key is configured;
+  // otherwise use the authenticated user's session client so RLS allows owner reads/updates.
+  const dbClient = hasRealServiceRoleKey() ? createServiceRoleClient() : supabase;
+  const container = getServerContainer(dbClient);
   const listing = await container.listingRepository.findById(listingId);
 
   if (!listing) {
@@ -62,29 +58,28 @@ export async function POST(
     nextCustomFields: Record<string, unknown>,
     rejectedReason?: string | null,
   ) {
-    if (adminClient) {
-      const patch: Record<string, unknown> = {
-        status: nextStatus,
-        custom_fields: nextCustomFields,
-        updated_at: nowIso,
-      };
-      if (nextStatus === 'published') {
-        patch.published_at = listing.publishedAt ?? nowIso;
-        patch.rejected_reason = null;
-      } else if (nextStatus === 'pending_review') {
-        patch.published_at = null;
-        patch.rejected_reason = null;
-      } else if (nextStatus === 'rejected') {
-        patch.published_at = null;
-        patch.rejected_reason = rejectedReason ?? 'Otomatik kontrolde reddedildi.';
-      }
-      const { error } = await adminClient
-        .from('marketplace_listings')
-        .update(patch)
-        .eq('id', listingId);
-      if (!error) return;
-      console.warn('[auto-publish] direct supabase status update failed, falling back:', error.message);
+    const patch: Record<string, unknown> = {
+      status: nextStatus,
+      custom_fields: nextCustomFields,
+      updated_at: nowIso,
+    };
+    if (nextStatus === 'published') {
+      patch.published_at = listing.publishedAt ?? nowIso;
+      patch.rejected_reason = null;
+    } else if (nextStatus === 'pending_review') {
+      patch.published_at = null;
+      patch.rejected_reason = null;
+    } else if (nextStatus === 'rejected') {
+      patch.published_at = null;
+      patch.rejected_reason = rejectedReason ?? 'Otomatik kontrolde reddedildi.';
     }
+
+    const { error } = await dbClient
+      .from('marketplace_listings')
+      .update(patch)
+      .eq('id', listingId);
+    if (!error) return;
+    console.warn('[auto-publish] direct supabase status update failed, falling back:', error.message);
 
     await container.listingRepository.update(listingId, {
       customFields: nextCustomFields,

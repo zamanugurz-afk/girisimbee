@@ -325,8 +325,13 @@ export function createMemoryContainer(): PersistenceContainer {
  * (getClientContainer never calls this).
  */
 function requireListingOwnerIdReader(): SupabaseClient {
-  const { createServiceRoleClient } =
+  const { createServiceRoleClient, hasRealServiceRoleKey } =
     require('@/lib/supabase/service') as typeof import('@/lib/supabase/service');
+  if (!hasRealServiceRoleKey()) {
+    throw new Error(
+      'SUPABASE_SERVICE_ROLE_KEY is required for server-side listing owner_id hydration (server secret only; never NEXT_PUBLIC_).',
+    );
+  }
   try {
     return createServiceRoleClient();
   } catch {
