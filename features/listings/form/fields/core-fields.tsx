@@ -19,6 +19,7 @@ import { getCoreFieldUi } from '@/features/listings/form/listing-field-metadata'
 import {
   formatLiveSentenceCaseTr,
   formatLiveTitleCaseTr,
+  getMeaninglessTextError,
   normalizeListingDescription,
   normalizeListingTitle,
 } from '@/features/listings/lib/listing-content-quality';
@@ -101,6 +102,7 @@ export function CoreListingFields({
     <div className="space-y-4">
       {show('title') && (() => {
         const ui = uiFor('title');
+        const effectiveTitleError = errors?.title ?? getMeaninglessTextError(values.title ?? '') ?? undefined;
         return (
           <div className="space-y-1.5 sm:space-y-2">
             <div className="flex items-center justify-between gap-2">
@@ -130,12 +132,12 @@ export function CoreListingFields({
               disabled={disabled}
               placeholder={ui.placeholder ?? 'Örn: İlan başlığınızı yazın'}
               maxLength={ui.maxLength}
-              className={formControlErrorClass(errors?.title)}
+              className={formControlErrorClass(effectiveTitleError)}
             />
-            {(ui.helperText || errors?.title) && (
+            {(ui.helperText || effectiveTitleError) && (
               <FormFieldFooter
                 helperText={ui.helperText}
-                error={errors?.title}
+                error={effectiveTitleError}
               />
             )}
           </div>
@@ -144,6 +146,8 @@ export function CoreListingFields({
 
       {show('shortDescription') && (() => {
         const ui = uiFor('shortDescription');
+        const effectiveShortError =
+          errors?.shortDescription ?? getMeaninglessTextError(values.shortDescription ?? '') ?? undefined;
         return (
           <div className="space-y-2">
             <FieldLabelWithTooltip
@@ -171,11 +175,11 @@ export function CoreListingFields({
               placeholder={ui.placeholder ?? 'Örn: İlanınızı özetleyen kısa bir açıklama yazın'}
               rows={3}
               maxLength={ui.maxLength}
-              className={formControlErrorClass(errors?.shortDescription)}
+              className={formControlErrorClass(effectiveShortError)}
             />
             <FormFieldFooter
               helperText={ui.helperText}
-              error={errors?.shortDescription}
+              error={effectiveShortError}
               currentLength={values.shortDescription.length}
               maxLength={ui.maxLength}
             />
@@ -186,6 +190,8 @@ export function CoreListingFields({
       {show('longDescription') && (() => {
         const ui = uiFor('longDescription');
         const length = (values.longDescription ?? '').length;
+        const effectiveLongError =
+          errors?.longDescription ?? getMeaninglessTextError(values.longDescription ?? '') ?? undefined;
         return (
           <div className="space-y-2">
             <FieldLabelWithTooltip
@@ -213,11 +219,11 @@ export function CoreListingFields({
               placeholder={ui.placeholder ?? 'Örn: İlanınızla ilgili tüm detayları buraya yazın'}
               rows={6}
               maxLength={ui.maxLength}
-              className={formControlErrorClass(errors?.longDescription)}
+              className={formControlErrorClass(effectiveLongError)}
             />
             <FormFieldFooter
               helperText={ui.helperText}
-              error={errors?.longDescription}
+              error={effectiveLongError}
               currentLength={length}
               maxLength={ui.maxLength}
             />

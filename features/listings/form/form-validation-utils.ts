@@ -39,7 +39,10 @@ import {
   contentPolicyIssuesToFieldErrors,
   validateListingContentPolicy,
 } from '@/features/listings/lib/listing-content-policy';
-import { evaluateListingContentQuality } from '@/features/listings/lib/listing-content-quality';
+import {
+  evaluateListingContentQuality,
+  getMeaninglessTextError,
+} from '@/features/listings/lib/listing-content-quality';
 import { getListingTextFingerprints } from '@/features/listings/lib/listing-duplicate-registry';
 import { materializeSeekingInvestmentFields } from '@/features/investments/lib/seeking-form-visibility';
 
@@ -712,6 +715,19 @@ export function validateListingFormBeforePublish(options: {
   });
 
   Object.assign(errors, contentPolicyIssuesToFieldErrors(quality.blocks));
+
+  // Also block gibberish / keyboard-smash in manually entered custom text fields
+  for (const field of options.typeConfig.fields) {
+    if (field.type !== 'string' && field.type !== 'text') continue;
+    if (/(url|website|email|mail|phone|tel|link)/i.test(field.key)) continue;
+    const val = options.snapshot.customFields[field.key];
+    if (typeof val === 'string' && val.trim().length >= 3) {
+      const msg = getMeaninglessTextError(val);
+      if (msg && !errors[`customFields.${field.key}`]) {
+        errors[`customFields.${field.key}`] = msg;
+      }
+    }
+  }
 
   const policyIssues = validateListingContentPolicy({
     title: quality.normalized.title || rawTitle,

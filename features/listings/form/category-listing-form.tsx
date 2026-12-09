@@ -98,6 +98,7 @@ import { buildInvestmentCardData } from '@/features/investments/lib/investment-c
 import { buildInvestmentSummaryDraft } from '@/features/investments/lib/investment-summary';
 import { buildFounderSummaryDraft } from '@/features/listings/lib/founder-summary';
 import { buildServiceSummaryDraft } from '@/features/listings/lib/service-summary';
+import { getMeaninglessTextError } from '@/features/listings/lib/listing-content-quality';
 import { FounderPartnershipTypeStep } from '@/features/founders/components/founder-partnership-type-step';
 import { polishInvestmentText } from '@/features/investments/lib/investment-text';
 import {
@@ -3831,7 +3832,9 @@ export function CategoryListingForm({
                       isComplete: Boolean(
                         core.title?.trim() &&
                           core.title.trim().length >= 3 &&
-                          String(mergedCustomFields.productName ?? '').trim().length >= 2,
+                          !getMeaninglessTextError(core.title) &&
+                          String(mergedCustomFields.productName ?? '').trim().length >= 2 &&
+                          !getMeaninglessTextError(String(mergedCustomFields.productName ?? '')),
                       ),
                       render: () => (
                         <div className="space-y-3.5">
@@ -4007,8 +4010,11 @@ export function CategoryListingForm({
                       completionFingerprint: `${String(mergedCustomFields.problem ?? '')}|${String(mergedCustomFields.solution ?? '')}|${String(mergedCustomFields.differentiation ?? '')}`,
                       isComplete: Boolean(
                         String(mergedCustomFields.problem ?? '').trim() &&
+                          !getMeaninglessTextError(String(mergedCustomFields.problem ?? '')) &&
                           String(mergedCustomFields.solution ?? '').trim() &&
-                          String(mergedCustomFields.differentiation ?? '').trim(),
+                          !getMeaninglessTextError(String(mergedCustomFields.solution ?? '')) &&
+                          String(mergedCustomFields.differentiation ?? '').trim() &&
+                          !getMeaninglessTextError(String(mergedCustomFields.differentiation ?? '')),
                       ),
                       render: () => (
                         <div className="space-y-3">
@@ -4080,10 +4086,13 @@ export function CategoryListingForm({
                           hasImages: Boolean(currentStep.meta?.includes('images')),
                         });
 
-                  const isValFilled = (v: unknown) => {
+                  const isValFilled = (v: unknown, key?: string) => {
                     if (Array.isArray(v)) return v.length > 0;
                     if (typeof v === 'boolean') return true;
-                    return String(v ?? '').trim().length > 0;
+                    const str = String(v ?? '').trim();
+                    if (!str) return false;
+                    if (key && /(url|website|email|mail|phone|tel|link)/i.test(key)) return true;
+                    return !getMeaninglessTextError(str);
                   };
 
                   const slides: ConversationalSlideItem[] = blueprints.map((bp) => {
@@ -4091,17 +4100,30 @@ export function CategoryListingForm({
                       (k) => fieldByKey.get(k)?.required || !OPTIONAL_KEYS.has(k),
                     );
                     const coreComplete = bp.coreKeys.every((ck) => {
-                      if (ck === 'title') return Boolean(core.title?.trim() && core.title.trim().length >= 3);
+                      if (ck === 'title')
+                        return Boolean(
+                          core.title?.trim() &&
+                            core.title.trim().length >= 3 &&
+                            !getMeaninglessTextError(core.title),
+                        );
                       if (ck === 'shortDescription')
-                        return Boolean(core.shortDescription?.trim() && core.shortDescription.trim().length >= 3);
+                        return Boolean(
+                          core.shortDescription?.trim() &&
+                            core.shortDescription.trim().length >= 3 &&
+                            !getMeaninglessTextError(core.shortDescription),
+                        );
                       if (ck === 'longDescription')
-                        return Boolean(core.longDescription?.trim() && core.longDescription.trim().length >= 30);
+                        return Boolean(
+                          core.longDescription?.trim() &&
+                            core.longDescription.trim().length >= 30 &&
+                            !getMeaninglessTextError(core.longDescription),
+                        );
                       if (ck === 'city') return Boolean(core.city?.trim() && core.district?.trim());
                       if (ck === 'remotePolicy') return Boolean(core.remotePolicy);
                       return true;
                     });
                     const customComplete = requiredCustomKeys.every((k) =>
-                      isValFilled(mergedCustomFields[k]),
+                      isValFilled(mergedCustomFields[k], k),
                     );
                     const onlyOptional =
                       bp.includeImages ||

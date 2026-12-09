@@ -39,6 +39,7 @@ import { SingleComboboxField } from '@/features/listings/form/fields/single-comb
 import {
   formatLiveSentenceCaseTr,
   formatLiveTitleCaseTr,
+  getMeaninglessTextError,
   normalizeListingTitle,
   normalizeListingDescription,
 } from '@/features/listings/lib/listing-content-quality';
@@ -695,6 +696,12 @@ function FieldControl({
         ]).has(field.key) ||
           /\((varsa|opsiyonel)\)/i.test(field.label));
       const isStringNotSpecified = supportsStringNotSpecified && displayValue === 'Belirtilmedi';
+      const isUrlOrEmailField = /(url|website|email|mail|phone|tel|link)/i.test(field.key);
+      const effectiveStringError =
+        error ??
+        (!isUrlOrEmailField && !isStringNotSpecified && displayValue.trim().length >= 3
+          ? (getMeaninglessTextError(displayValue) ?? undefined)
+          : undefined);
 
       return (
         <div>
@@ -710,10 +717,9 @@ function FieldControl({
               }}
               onChange={(e) => {
                 const rawVal = e.target.value;
-                const isUrlOrEmail = /(url|website|email|mail|phone|tel|link)/i.test(field.key);
                 if (TITLE_CASE_FIELD_KEYS.has(field.key)) {
                   onChange(formatLiveTitleCaseTr(rawVal));
-                } else if (!isUrlOrEmail) {
+                } else if (!isUrlOrEmailField) {
                   onChange(formatLiveSentenceCaseTr(rawVal));
                 } else {
                   onChange(rawVal);
@@ -727,7 +733,7 @@ function FieldControl({
                 supportsStringNotSpecified && 'pr-28',
                 isStringNotSpecified &&
                   'cursor-pointer bg-slate-50/80 text-slate-500 dark:bg-zinc-900/60 dark:text-zinc-400',
-                formControlErrorClass(error),
+                formControlErrorClass(effectiveStringError),
               )}
             />
             {supportsStringNotSpecified && (
@@ -747,7 +753,7 @@ function FieldControl({
           </div>
           <FormFieldFooter
             helperText={ui.helperText}
-            error={error}
+            error={effectiveStringError}
             currentLength={ui.maxLength ? stringLength : undefined}
             maxLength={ui.maxLength}
           />
@@ -1024,7 +1030,12 @@ function FieldControl({
       );
     }
 
-    default:
+    default: {
+      const effectiveTextareaError =
+        error ??
+        (stringValue.trim().length >= 3 && stringValue !== 'Belirtilmedi'
+          ? (getMeaninglessTextError(stringValue) ?? undefined)
+          : undefined);
       return (
         <>
           <Textarea
@@ -1042,15 +1053,16 @@ function FieldControl({
             disabled={disabled}
             placeholder={ui.placeholder ?? `${field.label} girin`}
             maxLength={ui.maxLength}
-            className={formControlErrorClass(error)}
+            className={formControlErrorClass(effectiveTextareaError)}
           />
           <FormFieldFooter
             helperText={ui.helperText}
-            error={error}
+            error={effectiveTextareaError}
             currentLength={ui.maxLength ? stringLength : undefined}
             maxLength={ui.maxLength}
           />
         </>
       );
+    }
   }
 }

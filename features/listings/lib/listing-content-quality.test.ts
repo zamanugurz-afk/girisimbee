@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  detectGibberishWords,
+  getMeaninglessTextError,
   isMeaninglessContent,
   normalizeListingDescription,
   normalizeListingTitle,
@@ -145,5 +147,44 @@ describe('listing-content-quality', () => {
     });
     expect(result.suggestions.some((s) => s.field === 'longDescription')).toBe(false);
     expect(result.normalized.longDescription.endsWith('.')).toBe(true);
+  });
+
+  it('detects and blocks gibberish / keyboard-smash words inside otherwise normal Turkish titles', () => {
+    const words = detectGibberishWords('Modada Bulunan Kefeczcvmiz Efdfa');
+    expect(words).toEqual(['Kefeczcvmiz', 'Efdfa']);
+
+    const err = getMeaninglessTextError('Modada Bulunan Kefeczcvmiz Efdfa');
+    expect(err).toContain('Kefeczcvmiz');
+    expect(err).toContain('Efdfa');
+
+    expect(isMeaninglessContent('Modada Bulunan Kefeczcvmiz Efdfa')).toBe(true);
+    const hard = validateListingQualityHard({ title: 'Modada Bulunan Kefeczcvmiz Efdfa' });
+    expect(hard.some((i) => i.code === 'meaningless')).toBe(true);
+  });
+
+  it('blocks repeated keyboard-mash substrings like sadsadasadsa and qweqwe', () => {
+    expect(detectGibberishWords('Bilgisayar Programlama Sadsadasadsayapay Zeka')).toContain(
+      'Sadsadasadsayapay',
+    );
+    expect(getMeaninglessTextError('Asdasd Qweqwe Girişimi')).not.toBeNull();
+    expect(getMeaninglessTextError('Sdfghjkl Projesi')).not.toBeNull();
+  });
+
+  it('allows valid Turkish business titles, cities, loanwords, acronyms and Belirtilmedi', () => {
+    const validInputs = [
+      "Moda'da Bulunan Kafemiz İçin Yatırımcı",
+      'İstiridye Mantar Yetiştiriciliği Tesisi',
+      'Rota360 AI E-Fatura SaaS Platformu',
+      "Kadıköy'de Eczane ve Sağlık Ürünleri",
+      'Düzce Organize Sanayi Çiftlik Projesi',
+      'Stratejik Kontrol ve Konstrüksiyon ERP',
+      'Blockchain ve FinTech Tabanlı B2B Ödeme',
+      'Koyun Çiftliği İçin Yatırım Ortağı',
+      'Belirtilmedi',
+    ];
+    for (const text of validInputs) {
+      expect(detectGibberishWords(text), `False positive on: ${text}`).toEqual([]);
+      expect(getMeaninglessTextError(text), `Unexpected error on: ${text}`).toBeNull();
+    }
   });
 });

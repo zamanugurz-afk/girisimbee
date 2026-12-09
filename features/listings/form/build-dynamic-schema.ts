@@ -14,7 +14,10 @@ import {
   contentPolicyIssuesToFieldErrors,
   validateListingContentPolicy,
 } from '@/features/listings/lib/listing-content-policy';
-import { evaluateListingContentQuality } from '@/features/listings/lib/listing-content-quality';
+import {
+  evaluateListingContentQuality,
+  getMeaninglessTextError,
+} from '@/features/listings/lib/listing-content-quality';
 
 const STAGE_FIELD_KEY = 'stage';
 
@@ -682,42 +685,61 @@ export function validateListingFormStep(
     listingMetaSchema.shape.images.parse(payload.images);
   }
 
-  if (mode === 'full' && step.coreFields?.length) {
-    const policyIssues = validateListingContentPolicy({
-      title: step.coreFields.includes('title') ? payload.core.title : undefined,
-      shortDescription: step.coreFields.includes('shortDescription')
-        ? payload.core.shortDescription
-        : undefined,
-      longDescription: step.coreFields.includes('longDescription')
-        ? payload.core.longDescription
-        : undefined,
-      tags: step.meta?.includes('tags') ? payload.tags : undefined,
-      imageFileNames: step.meta?.includes('images')
-        ? payload.images.map((img) => img.alt ?? '').filter(Boolean)
-        : undefined,
-    });
+  if (mode === 'full') {
+    const fieldErrors: Record<string, string> = {};
 
-    const quality = evaluateListingContentQuality({
-      title: step.coreFields.includes('title') ? payload.core.title : undefined,
-      shortDescription: step.coreFields.includes('shortDescription')
-        ? payload.core.shortDescription
-        : undefined,
-      longDescription: step.coreFields.includes('longDescription')
-        ? payload.core.longDescription
-        : undefined,
-      applyNormalization: true,
-    });
+    if (step.coreFields?.length) {
+      const policyIssues = validateListingContentPolicy({
+        title: step.coreFields.includes('title') ? payload.core.title : undefined,
+        shortDescription: step.coreFields.includes('shortDescription')
+          ? payload.core.shortDescription
+          : undefined,
+        longDescription: step.coreFields.includes('longDescription')
+          ? payload.core.longDescription
+          : undefined,
+        tags: step.meta?.includes('tags') ? payload.tags : undefined,
+        imageFileNames: step.meta?.includes('images')
+          ? payload.images.map((img) => img.alt ?? '').filter(Boolean)
+          : undefined,
+      });
 
-    const qualityOnStep = quality.blocks.filter(
-      (issue) =>
-        issue.field
-        && step.coreFields!.includes(issue.field as keyof CoreListingFieldsInput),
-    );
+      const quality = evaluateListingContentQuality({
+        title: step.coreFields.includes('title') ? payload.core.title : undefined,
+        shortDescription: step.coreFields.includes('shortDescription')
+          ? payload.core.shortDescription
+          : undefined,
+        longDescription: step.coreFields.includes('longDescription')
+          ? payload.core.longDescription
+          : undefined,
+        applyNormalization: true,
+      });
 
-    const fieldErrors = {
-      ...contentPolicyIssuesToFieldErrors(policyIssues),
-      ...contentPolicyIssuesToFieldErrors(qualityOnStep),
-    };
+      const qualityOnStep = quality.blocks.filter(
+        (issue) =>
+          issue.field
+          && step.coreFields!.includes(issue.field as keyof CoreListingFieldsInput),
+      );
+
+      Object.assign(
+        fieldErrors,
+        contentPolicyIssuesToFieldErrors(policyIssues),
+        contentPolicyIssuesToFieldErrors(qualityOnStep),
+      );
+    }
+
+    if (step.customFieldKeys?.length) {
+      for (const key of step.customFieldKeys) {
+        const field = fieldSchema.fields.find((f) => f.key === key);
+        if (!field || (field.type !== 'string' && field.type !== 'text')) continue;
+        if (/(url|website|email|mail|phone|tel|link)/i.test(field.key)) continue;
+        const val = payload.customFields[field.key];
+        if (typeof val === 'string' && val.trim().length >= 3) {
+          const msg = getMeaninglessTextError(val);
+          if (msg) fieldErrors[`customFields.${field.key}`] = msg;
+        }
+      }
+    }
+
     if (Object.keys(fieldErrors).length > 0) {
       throw new z.ZodError(
         Object.entries(fieldErrors).map(([path, message]) => ({

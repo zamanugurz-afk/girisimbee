@@ -161,12 +161,227 @@ const TITLE_SMALL_WORDS = new Set([
 
 const KEYBOARD_SEQUENCES = [
   'qwerty',
+  'qwert',
+  'wert',
+  'erty',
+  'rtyu',
+  'tyui',
+  'yuio',
+  'uiop',
+  'poiu',
+  'ytre',
+  'rewq',
   'asdfgh',
   'asdfg',
+  'asdf',
+  'sdfg',
+  'dfgh',
+  'fghj',
+  'ghjk',
+  'hjkl',
+  'lkjh',
+  'kjhg',
+  'jhgf',
+  'hgfd',
+  'gfds',
+  'fdsa',
   'zxcvbn',
+  'zxcvb',
+  'zxcv',
+  'xcvb',
+  'cvbn',
+  'vbnm',
+  'mnbv',
+  'nbvc',
+  'bvcx',
+  'vcxz',
+  'qazw',
+  'wsxe',
+  'edcr',
+  'rfvt',
   'qwertyuiop',
   'asdfghjkl',
+  'asdasd',
+  'sadsad',
+  'dsadsa',
+  'fghfgh',
+  'dfgdfg',
+  'qweqwe',
+  'rtyrty',
+  'zxcvzx',
+  'xcvxcv',
+  'jkljkl',
 ];
+
+const SHORT_ACRONYM_WHITELIST = new Set([
+  'ai', 'api', 'saas', 'b2b', 'b2c', 'c2c', 'd2c', 'p2p', 'o2o', 'g2b', 'b2g',
+  'crm', 'erp', 'iot', 'nft', 'web3', 'defi', 'mvp', 'mrr', 'arr', 'gmv',
+  'kobi', 'kdv', 'otv', 'sgk', 'vkn', 'tckn', 'kvkk', 'bddk', 'spk', 'epdk',
+  'btk', 'tse', 'iso', 'gmp', 'haccp', 'fda', 'kosgeb', 'tubitak', 'horeca',
+  'cnc', 'ges', 'ems', 'pos', 'pdf', 'url', 'sms', 'sql', 'php', 'css', 'html',
+  'http', 'https', 'grpc', 'mqtt', 'hdmi', 'rfid', 'fmcg', 'hvac', 'ctrl',
+  'sync', 'mtbf', 'aws', 'gcp', 'ui', 'ux', 'seo', 'sem', 'hr', 'ik', 'qa',
+  'pmp', 'tl', 'usd', 'eur', 'avm', 'stk', 'isg', 'kps', 'arge', 'cto', 'ceo',
+  'cfo', 'coo', 'cmo', 'cpo', 'nda', 'roi', 'kpi', 'sdk', 'vr', 'ar', 'xr',
+  'led', 'lcd', 'suv', 'lpg', 'lng', 'iban', 'swift', 'qr', 'nfc', 'gps',
+  'gis', 'cad', 'cam', 'bim', 'oem', 'odm', 'diy', 'llm', 'nlp', 'ml', 'ios',
+  'fintech', 'martech', 'edtech', 'proptech', 'agritech', 'medtech', 'biotech',
+  'cleantech', 'insurtech', 'legaltech', 'foodtech', 'healthtech', 'deeptech',
+  'govtech', 'regtech', 'logitech', 'cybertech', 'devops', 'mlops', 'nocode',
+  'lowcode', 'wordpress', 'shopify', 'linkedin', 'instagram', 'youtube',
+  'openai', 'chatgpt', 'whatsapp', 'blockchain', 'smartwatch', 'smartphone',
+  'lightweight', 'matchmaking', 'fullstack', 'wordpress', 'crowdfunding',
+]);
+
+/** Valid 4-consonant clusters that occur in Turkish loanwords and tech compounds. */
+const ALLOWED_FOUR_CONSONANT_CLUSTERS = [
+  'kstr', 'nstr', 'nskr', 'kspl', 'ckch', 'rdpr', 'ltht', 'rtph', 'tchm',
+  'ghtw', 'llst', 'ngth', 'ndst', 'rkpl', 'rtpl', 'stpl', 'ntpl', 'lkpl',
+  'rktr', 'lktr', 'ngtr', 'sttr', 'nttr', 'rstr', 'lstr', 'mphr', 'schr',
+  'ltst', 'rtst', 'ntst', 'rkst', 'lkst', 'rtsk', 'ltsk', 'ntsk', 'rçst',
+];
+
+function foldForGibberishCheck(word: string): string {
+  return word
+    .toLocaleLowerCase('tr-TR')
+    .replace(/ı/g, 'i')
+    .replace(/ğ/g, 'g')
+    .replace(/ü/g, 'u')
+    .replace(/ş/g, 's')
+    .replace(/ö/g, 'o')
+    .replace(/ç/g, 'c');
+}
+
+function isGibberishToken(rawToken: string): boolean {
+  // Strip surrounding punctuation & Turkish apostrophe suffixes (e.g. "Moda'da" -> "Moda")
+  const cleaned = rawToken
+    .replace(/^[^a-zA-ZçğıöşüÇĞİÖŞÜ0-9]+|[^a-zA-ZçğıöşüÇĞİÖŞÜ0-9]+$/g, '')
+    .split(/['’]/)[0]
+    ?.trim();
+
+  if (!cleaned || cleaned.length < 3) return false;
+  // Skip pure numbers or alphanumeric brand/product codes like "Rota360", "Web3", "B2B", "500.000"
+  if (/\d/.test(cleaned)) return false;
+  // Skip URLs/emails
+  if (/^(https?|www\.|mailto:)/i.test(rawToken) || rawToken.includes('@') || rawToken.includes('.com')) {
+    return false;
+  }
+
+  const lowerTr = cleaned.toLocaleLowerCase('tr-TR');
+  const folded = foldForGibberishCheck(cleaned);
+  if (
+    lowerTr === 'belirtilmedi' ||
+    WHITELIST_LOOKUP.has(lowerTr) ||
+    WHITELIST_LOOKUP.has(cleaned.toLowerCase()) ||
+    SHORT_ACRONYM_WHITELIST.has(folded)
+  ) {
+    return false;
+  }
+
+  // 1. Known keyboard-row mash substrings ("asdf", "zxcv", "sadsad", "qweqwe", etc.)
+  if (KEYBOARD_SEQUENCES.some((seq) => folded.includes(seq))) {
+    return true;
+  }
+
+  // 2. Repeated character smash inside a word (4+ identical letters like "aaaa", "keeeeefe")
+  if (/(.)\1{3,}/u.test(lowerTr)) {
+    return true;
+  }
+
+  // 3. Repeated 2-char or 3-char nonsense mash (e.g. "asdasdasd", "dfdfdf", "jkjkjk")
+  if (/([a-zçğıöşü]{2})\1{2,}/u.test(lowerTr) || /([a-zçğıöşü]{3})\1{2,}/u.test(lowerTr)) {
+    return true;
+  }
+
+  // 4. Hard obstruent 3-consonant cluster (no sonorant/sibilant r,l,n,m,s,ş,t,h,y):
+  //    catches "Efdfa" (fdf), "Kefeczcvmiz" (czc), "dfg", "xcv", "kfj", "bvc", etc.
+  if (/[bcçdfgğjkpqvwxz]{3,}/u.test(lowerTr)) {
+    return true;
+  }
+
+  // 5. General consonant-cluster check (vowels = a,e,ı,i,o,ö,u,ü; treat y as semi-vowel only in 4-cluster tolerance)
+  const consonantRuns = lowerTr.match(/[^aeıioöuü]+/gu) ?? [];
+  for (const run of consonantRuns) {
+    // 5+ consecutive consonants never occur in valid Turkish or business English words (e.g. "czcvm")
+    if (run.length >= 5) {
+      return true;
+    }
+    if (run.length === 4) {
+      const foldedRun = foldForGibberishCheck(run);
+      // Allow semi-vowel 'y' inside English/Turkish compounds (e.g. "hydr", "crypt") or whitelisted loanword clusters
+      if (!foldedRun.includes('y') && !ALLOWED_FOUR_CONSONANT_CLUSTERS.includes(foldedRun)) {
+        return true;
+      }
+    }
+  }
+
+  // 6. Vowel-less 4+ letter non-whitelisted words (e.g. "kldj", "trplk", "sdfg")
+  const vowelCount = (lowerTr.match(/[aeıioöuüy]/gu) ?? []).length;
+  if (lowerTr.length >= 4 && vowelCount === 0) {
+    return true;
+  }
+
+  // 7. Extremely low vowel ratio in 7+ letter words (< 18% vowels)
+  if (lowerTr.length >= 7 && vowelCount / lowerTr.length < 0.18) {
+    return true;
+  }
+
+  return false;
+}
+
+/**
+ * Returns unique gibberish / keyboard-smash words detected in free text.
+ * Example: "Modada Bulunan Kefeczcvmiz Efdfa" -> ["Kefeczcvmiz", "Efdfa"]
+ */
+export function detectGibberishWords(text: string): string[] {
+  const trimmed = text.trim();
+  if (!trimmed || trimmed === 'Belirtilmedi') return [];
+
+  const found: string[] = [];
+  const seen = new Set<string>();
+  const tokens = trimmed.split(/[\s/,;()]+/).filter(Boolean);
+
+  for (const token of tokens) {
+    // Handle hyphenated words part by part (e.g. "E-Ticaret", "Ar-Ge")
+    const subTokens = token.includes('-') ? token.split('-') : [token];
+    for (const part of subTokens) {
+      if (isGibberishToken(part)) {
+        const cleanDisplay = part.replace(/^[^a-zA-ZçğıöşüÇĞİÖŞÜ0-9]+|[^a-zA-ZçğıöşüÇĞİÖŞÜ0-9]+$/g, '');
+        const key = cleanDisplay.toLocaleLowerCase('tr-TR');
+        if (cleanDisplay && !seen.has(key)) {
+          seen.add(key);
+          found.push(cleanDisplay);
+        }
+      }
+    }
+  }
+
+  return found;
+}
+
+/**
+ * Inline & validation helper: returns a clear Turkish error message if the
+ * manually entered text contains gibberish, keyboard-smash, or meaningless content.
+ */
+export function getMeaninglessTextError(text: string): string | null {
+  const trimmed = text.trim();
+  if (!trimmed || trimmed === 'Belirtilmedi') return null;
+
+  const gibberish = detectGibberishWords(trimmed);
+  if (gibberish.length > 0) {
+    const sample = gibberish
+      .slice(0, 3)
+      .map((w) => `"${w}"`)
+      .join(', ');
+    return `Anlamsız veya hatalı yazılmış kelime tespit edildi (${sample}). Lütfen anlaşılır Türkçe metin girin.`;
+  }
+
+  if (isMeaninglessContent(trimmed)) {
+    return 'Metin anlamlı ve anlaşılır bir içerik içermelidir. Lütfen düzeltin.';
+  }
+
+  return null;
+}
 
 const MEANINGLESS_WORDS = new Set([
   'deneme',
@@ -363,6 +578,10 @@ export function isMeaninglessContent(text: string): boolean {
     return true;
   }
 
+  if (detectGibberishWords(trimmed).length > 0) {
+    return true;
+  }
+
   // Only digits
   if (/^\d+$/.test(noSpace)) return true;
   // Only same letter
@@ -473,7 +692,19 @@ export function validateListingQualityHard(input: {
       });
     }
 
-    if (isMeaninglessContent(value)) {
+    const gibberishWords = detectGibberishWords(value);
+    if (gibberishWords.length > 0) {
+      const sample = gibberishWords
+        .slice(0, 3)
+        .map((w) => `"${w}"`)
+        .join(', ');
+      pushBlock(issues, {
+        code: 'meaningless',
+        severity: 'block',
+        field: key,
+        message: `Anlamsız veya hatalı yazılmış kelime tespit edildi (${sample}). Lütfen anlaşılır Türkçe metin girin.`,
+      });
+    } else if (isMeaninglessContent(value)) {
       pushBlock(issues, {
         code: 'meaningless',
         severity: 'block',
