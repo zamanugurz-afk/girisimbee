@@ -678,7 +678,7 @@ function CreateListingContent() {
 
       {/* Kurumsal Zorunlu Kategori ve Şirket Yokluğu Kontrolü */}
       {isCorporateOnlyCategory && userCompanies.length === 0 ? (
-        <div className="flex-1 min-h-0 w-full lg:flex lg:flex-col">
+        <div className="w-full flex flex-col">
           <CorporateCompanyProfileForm
             categoryLabel={categoryId === CATEGORY_IDS.bayilikAl ? 'Franchise ve Bayilik' : 'İşe Alım ve İşveren'}
             defaultEmail={user?.email}

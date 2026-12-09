@@ -519,11 +519,11 @@ export function CorporateCompanyProfileForm({
   ];
 
   return (
-    <div className="gc-listing-form w-full space-y-3">
-      {/* Üst Kategori ve Adım Şeridi (Girişim Yatırımı ve İş Arıyorum ile Birebir Aynı Yapı) */}
+    <div className="gc-listing-form mx-auto w-full max-w-[1320px] space-y-4">
+      {/* Üst Kategori ve Adım Şeridi (Girişim Yatırımı, İş Arıyorum ve Ortak Arıyorum ile Birebir Aynı Yapı) */}
       <div
         className={cn(
-          'flex items-center justify-between gap-3 rounded-2xl border bg-white/95 px-4 py-2.5 shadow-2xs dark:bg-zinc-900',
+          'rounded-2xl border bg-white/95 dark:bg-zinc-900/95 px-4 sm:px-6 py-3 shadow-2xs flex flex-wrap items-center justify-between gap-3',
           wizardTheme.cardBorder,
         )}
       >
@@ -552,10 +552,10 @@ export function CorporateCompanyProfileForm({
         </span>
       </div>
 
-      {/* Ana Slaytlı Sihirbaz Kartı */}
+      {/* Ana Slaytlı Sihirbaz Kartı (CategoryListingForm ile Birebir Aynı Ölçü ve Hizalama) */}
       <div
         className={cn(
-          'rounded-2xl border bg-white px-5 py-5 dark:bg-zinc-900 sm:px-6',
+          'w-full min-h-[640px] rounded-2xl border bg-white p-6 sm:p-8 dark:bg-zinc-900 transition-all duration-200 shadow-xs flex flex-col justify-between',
           wizardTheme.cardBorder,
           wizardTheme.cardGlow,
         )}
