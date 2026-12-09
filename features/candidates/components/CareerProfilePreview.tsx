@@ -796,22 +796,24 @@ export function CareerProfilePreview({
       facts.push({ label: 'İşe Başlama', value: data.availability, icon: Calendar });
     }
     if (salary) {
-      facts.push({ label: 'Ücret Beklentisi', value: salary, icon: CreditCard });
+      facts.push({ label: isHire ? 'Maaş Aralığı' : 'Ücret Beklentisi', value: salary, icon: CreditCard });
     }
-    if (data.preferredCity && data.preferredCity !== data.residenceCity) {
-      const cleanPreferred = formatLocationCityDistrict(data.preferredCity, null, null);
+    if (data.preferredCity && (data.preferredCity !== data.residenceCity || data.preferredDistrict)) {
+      const cleanPreferred = formatLocationCityDistrict(data.preferredCity, data.preferredDistrict, null);
       if (cleanPreferred) {
-        facts.push({ label: 'Tercih Edilen Lokasyon', value: cleanPreferred, icon: MapPin });
+        facts.push({ label: isHire ? 'Çalışma Lokasyonu' : 'Tercih Edilen Lokasyon', value: cleanPreferred, icon: MapPin });
       }
     }
     return facts;
   }, [
+    isHire,
     levelLabel,
     data.workplacePreference,
     data.workType,
     data.availability,
     salary,
     data.preferredCity,
+    data.preferredDistrict,
     data.residenceCity,
   ]);
 
@@ -1573,7 +1575,7 @@ export function CareerProfilePreview({
                 <span>Lokasyon</span>
               </div>
               <p className="text-xs font-bold text-slate-900 dark:text-foreground truncate">
-                {formatLocationCityDistrict(data.preferredCity, data.preferredDistrict) || 'İstanbul'}
+                {formatLocationCityDistrict(data.preferredCity, data.preferredDistrict) || 'Belirtilmedi'}
               </p>
             </div>
 

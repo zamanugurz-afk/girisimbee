@@ -687,7 +687,8 @@ export function aggregateToListingDetail(
             birthDate: toDisplayValue(sourceCf.birthDate),
             gender: toDisplayValue(sourceCf.profileGender),
             displayName:
-              context?.profile?.displayName
+              toDisplayValue(sourceCf.fullName)
+              || context?.profile?.displayName
               || context?.ownerDisplayName
               || null,
             residenceCity: toDisplayValue(sourceCf.residenceCity),
@@ -932,29 +933,78 @@ function buildCareerCard(
     isCurrent: exp.isCurrent,
   }));
 
+  const mergeManualList = (baseVal: unknown, otherVal: unknown): string | null => {
+    const baseStr = toDisplayValue(baseVal) ?? '';
+    const otherStr = toDisplayValue(otherVal) ?? '';
+    const parts = baseStr
+      .split(/\s*[,;\n]\s*/)
+      .map((s) => s.trim())
+      .filter((s) => s && !/^diğer(\s*\/\s*kendim gireceğim)?$/i.test(s));
+    if (otherStr) {
+      for (const extra of otherStr.split(/\s*[,;\n]\s*/).map((s) => s.trim()).filter(Boolean)) {
+        if (!parts.some((p) => p.toLocaleLowerCase('tr-TR') === extra.toLocaleLowerCase('tr-TR'))) {
+          parts.push(extra);
+        }
+      }
+    }
+    return parts.length > 0 ? parts.join(', ') : null;
+  };
+
+  const resolveSingleWithOther = (baseVal: unknown, otherVal: unknown): string | null => {
+    const baseStr = toDisplayValue(baseVal);
+    const otherStr = toDisplayValue(otherVal);
+    if (!baseStr || /^diğer(\s*\/\s*kendim gireceğim)?$/i.test(baseStr)) {
+      return otherStr || baseStr || null;
+    }
+    return baseStr;
+  };
+
+  const resolvedProfessionalSkills = mergeManualList(cf.professionalSkills, cf.professionalSkillsOther);
+  const resolvedTechnicalSkills = mergeManualList(cf.technicalSkills, cf.technicalSkillsOther);
+  const resolvedTools = mergeManualList(cf.tools, cf.toolsOther);
+  const resolvedCertificates = mergeManualList(cf.certificates, cf.certificatesOther);
+  const resolvedEducationField = resolveSingleWithOther(cf.educationField, cf.educationFieldOther);
+  const resolvedPreferredDistrict = resolveSingleWithOther(
+    cf.preferredDistrict ?? cf.district,
+    cf.preferredDistrictOther ?? cf.districtOther,
+  );
+  const resolvedRequiredResponsibilities = mergeManualList(
+    cf.requiredResponsibilities,
+    cf.requiredResponsibilitiesOther,
+  );
+  const resolvedRequiredAchievements = mergeManualList(
+    cf.requiredAchievements,
+    cf.requiredAchievementsOther,
+  );
+
   return {
     variant,
     companyName: toDisplayValue(cf.companyName) || toDisplayValue(cf.company) || null,
     desiredRole,
+    preferredRoles: Array.isArray(cf.preferredRoles)
+      ? cf.preferredRoles.map(String)
+      : mergeManualList(cf.preferredRoles, cf.preferredRolesOther),
     experienceLevel: getExperienceLevelLabel(toDisplayValue(cf.experienceLevel)),
     primarySector: toDisplayValue(cf.primarySector),
     workType: toDisplayValue(cf.workType) || toDisplayValue(cf.employmentType),
     preferredSectors: Array.isArray(cf.preferredSectors)
       ? cf.preferredSectors.map(String)
       : toDisplayValue(cf.preferredSectors),
-    professionalSkills: toDisplayValue(cf.professionalSkills),
-    technicalSkills: toDisplayValue(cf.technicalSkills),
+    professionalSkills: resolvedProfessionalSkills,
+    technicalSkills: resolvedTechnicalSkills,
+    tools: resolvedTools,
     educationLevel: toDisplayValue(cf.educationLevel),
-    educationField: toDisplayValue(cf.educationField),
+    educationField: resolvedEducationField,
     languages: toDisplayValue(cf.languages) || toDisplayValue(cf.languageTags),
-    certificates: toDisplayValue(cf.certificates),
+    certificates: resolvedCertificates,
     preferredCity: toDisplayValue(cf.preferredCity) || toDisplayValue(personal?.city),
+    preferredDistrict: resolvedPreferredDistrict,
     workplacePreference: toDisplayValue(cf.workplacePreference),
     salaryExpectation: toDisplayValue(cf.salaryExpectation),
     salaryRange: toDisplayValue(cf.salaryRange),
     availability: toDisplayValue(cf.availability),
-    requiredResponsibilities: toDisplayValue(cf.requiredResponsibilities),
-    requiredAchievements: toDisplayValue(cf.requiredAchievements),
+    requiredResponsibilities: resolvedRequiredResponsibilities,
+    requiredAchievements: resolvedRequiredAchievements,
     longDescription: polishCareerSummary(longDescription) || null,
     coverUrl: personal?.coverUrl || null,
     experiences: variant === 'hire' ? [] : experiences,
@@ -963,8 +1013,8 @@ function buildCareerCard(
       variant === 'hire'
         ? undefined
         : pickHighlightedSkills({
-            professionalSkills: toDisplayValue(cf.professionalSkills),
-            technicalSkills: toDisplayValue(cf.technicalSkills),
+            professionalSkills: resolvedProfessionalSkills,
+            technicalSkills: resolvedTechnicalSkills,
             desiredRole,
             primarySector: toDisplayValue(cf.primarySector),
             experiences: sourceExperiences,
