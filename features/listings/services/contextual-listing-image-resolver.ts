@@ -53,6 +53,25 @@ const IMAGE_CATALOG = {
     'https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=800&q=80', // Code Security Stream
   ],
 
+  // --- AGRICULTURE, MUSHROOM, LIVESTOCK & REAL ESTATE ---
+  mushroom_farming: [
+    'https://images.unsplash.com/photo-1504545102780-2dd7ebe4c2bb?auto=format&fit=crop&w=800&q=80', // Fresh Harvested Mushrooms
+    'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=800&q=80', // Organic Farm Produce
+  ],
+  livestock_farm: [
+    'https://images.unsplash.com/photo-1484557985045-edf25e08da73?auto=format&fit=crop&w=800&q=80', // Sheep Flock on Green Pasture
+    'https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=800&q=80', // Pastoral Livestock Farm
+  ],
+  agriculture_greenhouse: [
+    'https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=800&q=80', // Modern Greenhouse Farming
+    'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80', // Golden Agricultural Fields
+    'https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80', // Fresh Organic Harvest
+  ],
+  realestate_proptech: [
+    'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80', // Modern Real Estate Architecture
+    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80', // Luxury Residential Property
+  ],
+
   // --- GREEN ENERGY, IOT ve INDUSTRY ---
   solar_cleantech: [
     'https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=800&q=80', // Solar Panels Landscape
@@ -230,12 +249,12 @@ export function resolveContextualListingImage(context: ListingContentContext): s
   const titleAndCoreText = normalizeTr(
     [
       context.title || '',
-      extractCfText(['productName', 'businessName', 'problem', 'solution', 'differentiation', 'businessModel']),
+      extractCfText(['productName', 'businessName', 'brandName', 'problem', 'solution', 'differentiation']),
       context.description || '',
     ].join(' '),
   );
 
-  const fullText = `${sectorText} ${titleAndCoreText}`.trim();
+  const fullText = `${titleAndCoreText} ${sectorText}`.trim();
   const hasWord = (text: string, word: string) => new RegExp(`\\b${word}\\b`, 'i').test(text);
 
   const seedKey = `${context.title || ''}-${context.categorySlug || ''}`;
@@ -243,7 +262,52 @@ export function resolveContextualListingImage(context: ListingContentContext): s
 
   const pick = (pool: string[]): string => pool[hash % pool.length];
 
-  // 3. PRIORITY 1: Explicit user-selected sector / industry ALWAYS wins over accidental body words
+  // 3. PRIORITY 1: Hyper-specific subject keywords in title / brand / description (always most accurate!)
+  if (fullText.includes('mantar') || fullText.includes('istiridye')) {
+    return pick(IMAGE_CATALOG.mushroom_farming);
+  }
+  if (
+    fullText.includes('koyun') ||
+    fullText.includes('kuzu') ||
+    fullText.includes('keci') ||
+    fullText.includes('inek') ||
+    fullText.includes('sigir') ||
+    fullText.includes('buyukbas') ||
+    fullText.includes('kucukbas') ||
+    fullText.includes('hayvancilik') ||
+    fullText.includes('besici') ||
+    fullText.includes('mandira') ||
+    fullText.includes('tavuk') ||
+    fullText.includes('kumes')
+  ) {
+    return pick(IMAGE_CATALOG.livestock_farm);
+  }
+  if (
+    fullText.includes('tarim') ||
+    fullText.includes('sera') ||
+    fullText.includes('ciftlik') ||
+    fullText.includes('ciftli') ||
+    fullText.includes('yetistirici') ||
+    fullText.includes('zeytin') ||
+    fullText.includes('aricilik') ||
+    fullText.includes('fide') ||
+    fullText.includes('bahce') ||
+    fullText.includes('hasat') ||
+    fullText.includes('agritech')
+  ) {
+    return pick(IMAGE_CATALOG.agriculture_greenhouse);
+  }
+  if (fullText.includes('emlak') || fullText.includes('gayrimenkul') || fullText.includes('proptech') || fullText.includes('konut') || fullText.includes('villa')) {
+    return pick(IMAGE_CATALOG.realestate_proptech);
+  }
+
+  // 4. PRIORITY 2: Explicit user-selected sector / industry
+  if (sectorText.includes('tarim') || sectorText.includes('hayvancilik')) {
+    return pick(IMAGE_CATALOG.agriculture_greenhouse);
+  }
+  if (sectorText.includes('proptech') || sectorText.includes('gayrimenkul')) {
+    return pick(IMAGE_CATALOG.realestate_proptech);
+  }
   if (sectorText.includes('yapay zeka') || hasWord(sectorText, 'ai')) {
     return pick(IMAGE_CATALOG.ai_ml_llm);
   }

@@ -167,4 +167,19 @@ describe('Intelligent Contextual Listing Image Resolver', () => {
     // Must be AI pool, never solar_cleantech
     expect(result).toMatch(/photo-1620712943543|photo-1618005182384|photo-1526374965328/);
   });
+
+  it('resolves mushroom farming and sheep farm titles to exact agriculture/livestock photos (never factory)', () => {
+    const mushroom = resolveContextualListingImage({
+      title: 'İstiridye Mantar Yetiştiriciliği Tesisi',
+      sector: 'Tarım ve Hayvancılık',
+      customFields: { businessModel: ['Üretim ve Doğrudan Satış'] },
+    });
+    expect(mushroom).toMatch(/photo-1504545102780|photo-1518977676601/);
+
+    const sheep = resolveContextualListingImage({
+      title: 'Koyun Çiftliğim için Yatırım Arıyorum',
+      sector: 'Tarım ve Hayvancılık',
+    });
+    expect(sheep).toMatch(/photo-1484557985045|photo-1500595046743/);
+  });
 });
