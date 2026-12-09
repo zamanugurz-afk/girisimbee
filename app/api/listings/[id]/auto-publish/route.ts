@@ -57,6 +57,51 @@ export async function POST(
   const nowIso = now.toISOString();
   const existingCustomFields = (listing.customFields ?? {}) as Record<string, unknown>;
 
+  async function applyListingModerationStatus(
+    nextStatus: 'pending_review' | 'rejected' | 'published',
+    nextCustomFields: Record<string, unknown>,
+    rejectedReason?: string | null,
+  ) {
+    if (adminClient) {
+      const patch: Record<string, unknown> = {
+        status: nextStatus,
+        custom_fields: nextCustomFields,
+        updated_at: nowIso,
+      };
+      if (nextStatus === 'published') {
+        patch.published_at = listing.publishedAt ?? nowIso;
+        patch.rejected_reason = null;
+      } else if (nextStatus === 'pending_review') {
+        patch.published_at = null;
+        patch.rejected_reason = null;
+      } else if (nextStatus === 'rejected') {
+        patch.published_at = null;
+        patch.rejected_reason = rejectedReason ?? 'Otomatik kontrolde reddedildi.';
+      }
+      const { error } = await adminClient
+        .from('marketplace_listings')
+        .update(patch)
+        .eq('id', listingId);
+      if (!error) return;
+      console.warn('[auto-publish] direct supabase status update failed, falling back:', error.message);
+    }
+
+    await container.listingRepository.update(listingId, {
+      customFields: nextCustomFields,
+    });
+    if (listing.status !== nextStatus) {
+      try {
+        await container.listingRepository.transitionStatus(
+          listingId,
+          nextStatus,
+          rejectedReason ?? undefined,
+        );
+      } catch (err) {
+        console.warn('[auto-publish] transitionStatus fallback skipped:', err);
+      }
+    }
+  }
+
   if (action === 'schedule') {
     const safetyScan = scanContentForProhibitedMaterial({
       title: listing.title,
@@ -74,13 +119,10 @@ export async function POST(
           'İlan içeriği güvenlik politikalarına uymadığı için yayına alınmadı.',
       };
 
-      await container.listingRepository.update(listingId, {
-        customFields: { ...existingCustomFields, _autoModeration: moderation },
-      });
-      await container.listingRepository.transitionStatus(
-        listingId,
+      await applyListingModerationStatus(
         'rejected',
-        moderation.reason ?? undefined,
+        { ...existingCustomFields, _autoModeration: moderation },
+        moderation.reason,
       );
 
       try {
@@ -126,12 +168,9 @@ export async function POST(
         matchedSignals: fit.matchedSignals,
       };
 
-      await container.listingRepository.update(listingId, {
-        customFields: { ...existingCustomFields, _autoModeration: moderation },
-      });
-      await container.listingRepository.transitionStatus(
-        listingId,
+      await applyListingModerationStatus(
         'rejected',
+        { ...existingCustomFields, _autoModeration: moderation },
         fit.reason ?? 'Kategori uyumsuzluğu tespit edildi.',
       );
 
@@ -174,10 +213,11 @@ export async function POST(
       reason: null,
     };
 
-    await container.listingRepository.update(listingId, {
-      customFields: { ...existingCustomFields, _autoModeration: moderation },
-    });
-    await container.listingRepository.transitionStatus(listingId, 'pending_review');
+    await applyListingModerationStatus(
+      'pending_review',
+      { ...existingCustomFields, _autoModeration: moderation },
+      null,
+    );
 
     try {
       await container.notificationService.send({
@@ -250,12 +290,9 @@ export async function POST(
       matchedSignals: finalFit.matchedSignals,
     };
 
-    await container.listingRepository.update(listingId, {
-      customFields: { ...existingCustomFields, _autoModeration: rejectedMeta },
-    });
-    await container.listingRepository.transitionStatus(
-      listingId,
+    await applyListingModerationStatus(
       'rejected',
+      { ...existingCustomFields, _autoModeration: rejectedMeta },
       finalFit.reason ?? 'Kategori uyumsuzluğu tespit edildi.',
     );
 
@@ -287,10 +324,11 @@ export async function POST(
     checkedAt: nowIso,
   };
 
-  await container.listingRepository.update(listingId, {
-    customFields: { ...existingCustomFields, _autoModeration: publishedMeta },
-  });
-  await container.listingRepository.transitionStatus(listingId, 'published');
+  await applyListingModerationStatus(
+    'published',
+    { ...existingCustomFields, _autoModeration: publishedMeta },
+    null,
+  );
 
   try {
     await container.notificationService.send({

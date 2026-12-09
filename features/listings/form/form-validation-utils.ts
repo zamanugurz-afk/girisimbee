@@ -717,7 +717,7 @@ export function validateListingFormBeforePublish(options: {
   Object.assign(errors, contentPolicyIssuesToFieldErrors(quality.blocks));
 
   // Also block gibberish / keyboard-smash in manually entered custom text fields
-  for (const field of options.typeConfig.fields) {
+  for (const field of options.fieldSchema?.fields ?? []) {
     if (field.type !== 'string' && field.type !== 'text') continue;
     if (/(url|website|email|mail|phone|tel|link)/i.test(field.key)) continue;
     const val = options.snapshot.customFields[field.key];
