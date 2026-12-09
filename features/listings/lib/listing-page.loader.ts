@@ -17,6 +17,7 @@ import { isAdmin } from '@/features/authorization/rbac.service';
 import { createServiceRoleClient } from '@/lib/supabase/service';
 import { isUserDiscoverableListing } from '@/features/listings/config/marketplace-category-map';
 import { resolvePersistenceDriver } from '@/lib/persistence/types';
+import { readAutoModerationMeta } from '@/features/listings/lib/listing-auto-publish';
 
 /** High-res in-memory cache for listing payloads with 60s TTL (mirrors revalidate = 60). */
 const PAYLOAD_CACHE_TTL_MS = 60 * 1000;
@@ -185,6 +186,47 @@ export const loadListingPagePayload = cache(
 
         const { listing, activeContainer } = await resolveListingRow(raw, container, viewerUserId);
         if (!listing || listing.deletedAt) return null;
+
+        // Auto-release scheduled pending_review listings once their 2-3 minute verification window has elapsed
+        if (listing.status === 'pending_review') {
+          const autoMod = readAutoModerationMeta(
+            (listing.customFields ?? {}) as Record<string, unknown>,
+          );
+          if (
+            autoMod?.state === 'scheduled' &&
+            autoMod.autoPublishAt &&
+            Date.now() >= Date.parse(autoMod.autoPublishAt)
+          ) {
+            try {
+              const adminClient = createServiceRoleClient();
+              const adminContainer = getServerContainer(adminClient);
+              const nowIso = new Date().toISOString();
+              const nextMeta = { ...autoMod, state: 'published' as const, publishedAt: nowIso };
+              await adminContainer.listingRepository.update(listing.id, {
+                customFields: { ...(listing.customFields ?? {}), _autoModeration: nextMeta },
+              });
+              await adminContainer.listingRepository.transitionStatus(listing.id, 'published');
+              listing.status = 'published';
+              listing.publishedAt = nowIso;
+              listing.customFields = { ...(listing.customFields ?? {}), _autoModeration: nextMeta };
+              if (listing.ownerId) {
+                void adminContainer.notificationService
+                  .send({
+                    userId: listing.ownerId,
+                    type: 'listing_published',
+                    title: 'İlanınız Yayına Alındı!',
+                    body: `"${listing.title}" ilanınız otomatik kontrolleri başarıyla geçerek yayına alındı.`,
+                    actionUrl: `/ilan/${listing.id}`,
+                    entityType: 'listing',
+                    entityId: listing.id,
+                  })
+                  .catch(() => undefined);
+              }
+            } catch {
+              // keep pending_review if service-role update unavailable
+            }
+          }
+        }
 
         let viewerIsAdmin = false;
         let hasAcceptedContactRequest = false;

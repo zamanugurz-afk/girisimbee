@@ -1,6 +1,7 @@
 'use client';
 
 import { AutoFitListingFrame } from '@/components/girisimco/listing/auto-fit-listing-frame';
+import { ListingAutoModerationBanner } from '@/components/girisimco/listing/listing-auto-moderation-banner';
 import { ListingDetailActions } from '@/components/girisimco/listing/listing-detail-actions';
 import { ListingDetailGallery } from '@/components/girisimco/listing/listing-detail-gallery';
 import { ListingDetailMeta } from '@/components/girisimco/listing/listing-detail-meta';
@@ -118,6 +119,7 @@ export function ListingDetailView({ listing }: ListingDetailViewProps) {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/[0.07] via-transparent to-transparent" />
 
       <div className="relative w-full mx-auto max-w-[1360px] px-3 sm:px-5 lg:px-6 lg:py-4">
+        <ListingAutoModerationBanner listing={listing} isOwner={isOwner} />
         <div
           className={cn(
             'rounded-3xl border-2 bg-white/95 dark:bg-card/95 p-4 sm:p-5 lg:p-6 transition-colors',

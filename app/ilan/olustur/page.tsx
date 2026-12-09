@@ -565,7 +565,49 @@ function CreateListingContent() {
       });
     }
 
-    if (isPremiumEnabled() && placements.length > 0 && simulationReady && ownerId) {
+    // 2-3 dakikalık otomatik kategori & kalite kontrol penceresi (ilanlar listesine düşmeden önce kontrol)
+    let autoModerationState: 'scheduled' | 'category_mismatch' | 'safety_rejected' | null = null;
+    if (listing?.id) {
+      try {
+        const modRes = await fetch(`/api/listings/${listing.id}/auto-publish`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'schedule' }),
+        });
+        if (modRes.ok) {
+          const modData = (await modRes.json()) as {
+            state?: 'scheduled' | 'category_mismatch' | 'safety_rejected';
+            moderation?: { detectedCategoryLabel?: string; reason?: string };
+          };
+          autoModerationState = modData.state ?? null;
+          if (autoModerationState === 'category_mismatch') {
+            enqueueSuspiciousContent({
+              listingId: listing.id,
+              title: String(values.core?.title ?? listing.title),
+              snippet: modData.moderation?.reason ?? String(values.core?.shortDescription ?? ''),
+              flags: ['category_mismatch'],
+              ownerLabel: user?.email ?? ownerId,
+            });
+          }
+        }
+      } catch (err) {
+        console.warn('[CreateListingPage] auto-publish schedule call failed:', err);
+      }
+    }
+
+    if (autoModerationState === 'category_mismatch') {
+      toast.error(
+        'İlanınız kategori uyumsuzluğu nedeniyle yayına alınmadı. Detaylar ve doğru kategori önerisi bildirimlerinize gönderildi.',
+      );
+    } else if (autoModerationState === 'safety_rejected') {
+      toast.error(
+        'İlanınız güvenlik kontrolünden geçemediği için yayına alınmadı. Detaylar bildirimlerinize gönderildi.',
+      );
+    } else if (autoModerationState === 'scheduled') {
+      toast.success(
+        'İlanınız otomatik kontrole alındı. Herhangi bir sorun bulunmazsa 2-3 dakika içinde otomatik olarak yayına alınacaktır.',
+      );
+    } else if (isPremiumEnabled() && placements.length > 0 && simulationReady && ownerId) {
       try {
         const pending = createPendingPackagePayment({
           userId: ownerId,
