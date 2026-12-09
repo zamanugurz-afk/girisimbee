@@ -64,23 +64,44 @@ interface ResolvedListingResult {
 async function resolveListingRow(
   idOrSlug: string,
   container: ReturnType<typeof getServerContainer>,
+  viewerUserId: string | null = null,
 ): Promise<ResolvedListingResult> {
-  const raw = idOrSlug.trim();
+  const raw = decodeURIComponent(idOrSlug.trim());
   const isUuid = uuidSchema.safeParse(raw).success;
 
-  // 1. Try primary container with timeout guard
+  // 1. Try primary container with generous timeout guard (prevents cold-start false 404s)
   let listing: Listing | null = null;
   try {
     const findPromise = isUuid
       ? container.listingRepository.findById(raw as ListingId)
       : container.listingRepository.findBySlug(raw);
-    listing = await withTimeout(findPromise, 2500, null);
+    listing = await withTimeout(findPromise, 6000, null);
   } catch {
     listing = null;
   }
 
   if (listing) {
     return { listing, activeContainer: container };
+  }
+
+  // 1b. Service-role fallback for newly published / owner-viewed listings if anon/cookie RLS lagged
+  try {
+    const adminClient = createServiceRoleClient();
+    const adminContainer = getServerContainer(adminClient);
+    const adminFind = isUuid
+      ? adminContainer.listingRepository.findById(raw as ListingId)
+      : adminContainer.listingRepository.findBySlug(raw);
+    const adminListing = await withTimeout(adminFind, 5000, null);
+    if (
+      adminListing &&
+      !adminListing.deletedAt &&
+      (adminListing.status === 'published' ||
+        (viewerUserId && String(adminListing.ownerId) === viewerUserId))
+    ) {
+      return { listing: adminListing, activeContainer: adminContainer };
+    }
+  } catch {
+    // ignore service-role unavailability in local mock mode
   }
 
   // 2. Try numeric query if applicable
@@ -162,7 +183,7 @@ export const loadListingPagePayload = cache(
           }
         }
 
-        const { listing, activeContainer } = await resolveListingRow(raw, container);
+        const { listing, activeContainer } = await resolveListingRow(raw, container, viewerUserId);
         if (!listing || listing.deletedAt) return null;
 
         let viewerIsAdmin = false;

@@ -602,17 +602,20 @@ function CreateListingContent() {
     }
 
     const returnToParam = searchParams.get('returnTo');
-    const targetSlug = listing?.slug || listing?.id;
-    const redirectPath = returnToParam || (targetSlug
-      ? getModuleListingDetailPath(categoryId, targetSlug)
+    const targetIdentifier =
+      categoryId === CATEGORY_IDS.bayilikAl
+        ? (listing?.slug || listing?.id)
+        : (listing?.id || listing?.slug);
+    const redirectPath = returnToParam || (targetIdentifier
+      ? getModuleListingDetailPath(categoryId, targetIdentifier)
       : `/kategori/${categoryId === CATEGORY_IDS.isBul ? 'is-ariyorum' : 'ilanlar'}`);
 
     console.log('[CreateListingPage] Successfully published, navigating to:', redirectPath);
 
     if (typeof window !== 'undefined') {
-      window.location.assign(redirectPath);
+      window.location.replace(redirectPath);
     } else {
-      router.push(redirectPath);
+      router.replace(redirectPath);
     }
   }
 
