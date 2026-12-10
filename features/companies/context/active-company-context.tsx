@@ -62,12 +62,24 @@ export function ActiveCompanyProvider({ children }: { children: React.ReactNode 
     }
 
     try {
-      setIsLoading(true);
       let list: Company[] = [];
+
+      // Önbellekte şirket listesi varsa önce onu göster — ekran asla boş beklemez;
+      // ağ cevabı gelince liste sessizce tazelenir.
+      const cachedCompanies = readCachedCompanies(userId);
+      if (cachedCompanies.length > 0) {
+        setUserCompanies(cachedCompanies);
+        setIsLoading(false);
+      } else {
+        setIsLoading(true);
+      }
 
       // 1. Fetch from authoritative /api/companies/mine (unwraps both { data: { companies } } and { companies })
       try {
-        const res = await fetch('/api/companies/mine', { cache: 'no-store' });
+        const res = await fetch('/api/companies/mine', {
+          cache: 'no-store',
+          signal: AbortSignal.timeout(8000),
+        });
         if (res.ok) {
           const json = (await res.json()) as {
             data?: { companies?: Company[] };
