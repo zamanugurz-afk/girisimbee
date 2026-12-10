@@ -4838,13 +4838,8 @@ export function CategoryListingForm({
 
                           {bp.customKeys.length > 0 && (
                             <div
-                              className={cn(
-                                'gap-3.5 items-start',
-                                bp.customKeys.length >= 2 &&
-                                  !bp.customKeys.some((k) => fieldByKey.get(k)?.type === 'textarea')
-                                  ? 'grid grid-cols-1 sm:grid-cols-2'
-                                  : 'space-y-3.5',
-                              )}
+                              className="space-y-3.5"
+
                             >
                               {bp.customKeys.map((key) => {
                                 const field = fieldByKey.get(key);
