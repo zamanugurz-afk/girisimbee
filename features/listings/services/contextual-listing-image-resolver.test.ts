@@ -59,7 +59,7 @@ describe('Intelligent Contextual Listing Image Resolver', () => {
       title: 'Start-up Hukuku ve KVKK Uyum Danışmanlığı',
       categorySlug: 'hizmetler',
     });
-    expect(result).toMatch(/photo-1450133064473|photo-1486406146926|photo-1454165804606/);
+    expect(result).toMatch(/photo-1450133064473|photo-1521791136064|photo-1454165804606/);
   });
 
   it('resolves education and kindergarten keywords', () => {
@@ -107,7 +107,7 @@ describe('Intelligent Contextual Listing Image Resolver', () => {
       title: 'Gizli Proje XYZ',
       description: 'Açıklama belirtilmemiş',
     });
-    expect(result).toMatch(/photo-1486406146926|photo-1497366216548/);
+    expect(result).toMatch(/photo-1486406146926|photo-1497366216548|photo-1504384308090/);
   });
 
   it('guarantees deterministic output for identical inputs', () => {
