@@ -50,6 +50,7 @@ export function ConversationalStepSlides({
   const [hasOpenDropdown, setHasOpenDropdown] = useState(false);
   const [isTextInputFocused, setIsTextInputFocused] = useState(false);
   const [slideNotice, setSlideNotice] = useState<string | null>(null);
+  const [isAutoAdvancePending, setIsAutoAdvancePending] = useState(false);
   const initialFingerprintRef = useRef<string>('');
   const lastSlideIdRef = useRef<string>('');
   const autoAdvanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -80,6 +81,7 @@ export function ConversationalStepSlides({
       clearTimeout(autoAdvanceTimerRef.current);
       autoAdvanceTimerRef.current = null;
     }
+    setIsAutoAdvancePending(false);
   }, []);
 
   useEffect(() => {
@@ -234,9 +236,11 @@ export function ConversationalStepSlides({
       return;
     }
 
-    // Hücreden çıktıktan sonra kullanıcının düzeltme yapabilmesi için 3 saniye bekle (her değişiklikte sıfırlanır)
-    const delayMs = 3000;
+    // Değişiklik yapıldıktan sonra kullanıcının düzeltme yapabilmesi için 2 saniye bekle (her değişiklikte sıfırlanır)
+    const delayMs = 2000;
+    setIsAutoAdvancePending(true);
     autoAdvanceTimerRef.current = setTimeout(() => {
+      setIsAutoAdvancePending(false);
       goNextSlideRef.current();
     }, delayMs);
 
@@ -499,10 +503,10 @@ export function ConversationalStepSlides({
           <button
             type="button"
             onClick={goNextSlide}
-            disabled={disabled}
+            disabled={disabled || !currentIsComplete || isAutoAdvancePending}
             aria-label={isLast ? 'Sonraki adıma geç' : 'Sonraki soru'}
             style={
-              shouldPulseNextArrow
+              shouldPulseNextArrow && !isAutoAdvancePending
                 ? {
                     boxShadow: `0 0 0 4px ${accentHex}2E, 0 6px 18px ${accentHex}40`,
                     animation: 'pulse 3.8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
@@ -511,7 +515,7 @@ export function ConversationalStepSlides({
             }
             className={cn(
               'h-11 w-11 rounded-full border flex items-center justify-center shrink-0 transition-all duration-200',
-              disabled || !currentIsComplete
+              disabled || !currentIsComplete || isAutoAdvancePending
                 ? 'bg-slate-50 dark:bg-zinc-900 border-slate-200/70 dark:border-zinc-800 text-slate-300 dark:text-zinc-700 cursor-not-allowed'
                 : shouldPulseNextArrow
                   ? cn(

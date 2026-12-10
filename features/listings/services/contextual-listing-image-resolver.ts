@@ -299,6 +299,21 @@ export function resolveContextualListingImage(context: ListingContentContext): s
 
   const pick = (pool: string[]): string => pool[hash % pool.length];
 
+  // Fiziki Dükkan / İşletme Devri kuralı: Yapay zeka fantezi görseli yerine temiz standart dükkan vitrini / kapak gösterilir
+  const isPhysicalStorefrontCategory =
+    context.categorySlug === 'isletme-devret' ||
+    context.categorySlug === 'isletme-devri' ||
+    context.categorySlug === 'isletmeDevri' ||
+    fullText.includes('devren') ||
+    fullText.includes('devir') ||
+    fullText.includes('fiziki dukkan') ||
+    fullText.includes('dukkan') ||
+    fullText.includes('magaza');
+
+  if (isPhysicalStorefrontCategory) {
+    return '/images/listing-slides/business-model.jpg';
+  }
+
   // 3. PRIORITY 1: Hyper-specific subject keywords in title / brand / description (always most accurate!)
   if (fullText.includes('mantar') || fullText.includes('istiridye')) {
     return pick(IMAGE_CATALOG.mushroom_farming);

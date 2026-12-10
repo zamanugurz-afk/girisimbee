@@ -279,6 +279,28 @@ export function DynamicField({
     );
   }
 
+  if (field.type === 'boolean') {
+    return (
+      <div className="flex items-center justify-between gap-3 min-h-[44px] rounded-xl border border-slate-200/90 bg-card px-3.5 py-2.5 dark:border-zinc-800">
+        <div className="space-y-0.5">
+          <Label htmlFor={id} className="text-xs sm:text-[13px] font-semibold text-foreground leading-snug cursor-pointer">
+            {field.label}
+            {field.required && <span className="text-destructive whitespace-nowrap">{'\u00A0'}*</span>}
+          </Label>
+          {ui.helperText ? (
+            <p className="text-[11px] text-muted-foreground">{ui.helperText}</p>
+          ) : null}
+        </div>
+        <Switch
+          id={id}
+          checked={Boolean(value)}
+          onCheckedChange={onChange}
+          disabled={disabled}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-1.5 sm:space-y-2">
       <div className="flex items-center justify-between gap-2 min-h-[22px] sm:min-h-[24px]">

@@ -180,9 +180,6 @@ export function AuthMenu() {
                   <p className="truncate text-xs font-black text-emerald-900 dark:text-emerald-300">
                     {activeCompany.name}
                   </p>
-                  <span className="inline-flex items-center rounded-md bg-emerald-600 px-1.5 py-0.5 text-[9px] font-bold text-white">
-                    İş Yeri Modu
-                  </span>
                 </div>
                 <p className="truncate text-[10.5px] text-emerald-700/80 dark:text-emerald-400 mt-0.5">
                   @{activeCompany.slug} · {activeCompany.industry || 'Girişim / İşletme'}

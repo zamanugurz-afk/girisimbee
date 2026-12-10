@@ -1710,7 +1710,7 @@ export function CategoryListingForm({
   });
 
   useEffect(() => {
-    if (restoredDraft || initialValues || !listingId) return;
+    if (restoredDraft || initialValues) return;
 
     const meta = peekDraftMeta();
     if (!meta) {
