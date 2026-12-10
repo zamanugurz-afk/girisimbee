@@ -100,15 +100,15 @@ export function ActiveCompanyProvider({ children }: { children: React.ReactNode 
 
       setUserCompanies(list);
 
-      // Check stored preference (auto-select first company if user already has one)
+      // Check stored preference (supports explicit personal mode: 'personal')
       const storedId = typeof window !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null;
-      if (storedId && list.some((c) => c.id === storedId)) {
+      if (storedId === 'personal') {
+        setActiveCompanyId(null);
+      } else if (storedId && list.some((c) => c.id === storedId)) {
         setActiveCompanyId(storedId);
-      } else if (list.length > 0) {
-        setActiveCompanyId(list[0].id);
-        if (typeof window !== 'undefined') {
-          localStorage.setItem(STORAGE_KEY, list[0].id);
-        }
+      } else if (!storedId) {
+        // İlk defa giren ve şirket listesi olan kullanıcı için varsayılan kişisel kalır (kullanıcı şirketi seçmedikçe zorlanmaz)
+        setActiveCompanyId(null);
       } else {
         setActiveCompanyId(null);
       }
@@ -142,7 +142,7 @@ export function ActiveCompanyProvider({ children }: { children: React.ReactNode 
   const switchToPersonal = useCallback(() => {
     setActiveCompanyId(null);
     if (typeof window !== 'undefined') {
-      localStorage.removeItem(STORAGE_KEY);
+      localStorage.setItem(STORAGE_KEY, 'personal');
     }
     toast.info('👤 Kişisel Profil Moduna Geçildi');
   }, []);

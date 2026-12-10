@@ -487,9 +487,11 @@ export function CategoryListingForm({
   const [core, setCore] = useState<CoreListingFieldsInput>(defaults.core);
   const [customFields, setCustomFields] = useState<Record<string, unknown>>(defaults.customFields);
 
-  // Auto-fill active company info if fields are empty (works immediately even before switchToCompany settles)
+  // Auto-fill active company info if fields are empty (only when activeCompany is explicitly selected, or in corporate-mandatory categories)
   useEffect(() => {
-    const effectiveCompany = activeCompany ?? userCompanies[0] ?? null;
+    const isCorporateCategory =
+      categoryId === CATEGORY_IDS.bayilikAl || categoryId === CATEGORY_IDS.iseAl;
+    const effectiveCompany = activeCompany ?? (isCorporateCategory ? userCompanies[0] : null);
     if (effectiveCompany) {
       const compMeta = (effectiveCompany.metadata ?? {}) as Record<string, unknown>;
       const compDistrict = typeof compMeta.district === 'string' ? compMeta.district.trim() : '';
@@ -538,7 +540,7 @@ export function CategoryListingForm({
         });
       }
     }
-  }, [activeCompany, userCompanies, fieldByKey]);
+  }, [activeCompany, userCompanies, fieldByKey, categoryId]);
 
   const mutateCustomFields = useCallback(
     (
