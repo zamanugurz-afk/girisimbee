@@ -303,9 +303,7 @@ export function buildGenericStepSlides(params: {
         ? `${firstField.label.slice(0, 20)}…`
         : firstField.label
       : `${stepTitle} ${groups.length + 1}`;
-    const question = secondField
-      ? `${firstField?.label ?? stepTitle} ve ${secondField.label.toLowerCase()} bilgilerini girin`
-      : `${firstField?.label ?? stepTitle} bilgisini girin`;
+    const question = `${firstField?.label ?? stepTitle} bilgilerini girin`;
     const hasText = chunk.some((k) => isTextFieldType(fieldByKey.get(k)));
 
     groups.push({
