@@ -715,3 +715,17 @@ body:has(.gc-listing-form) [data-radix-popper-content-wrapper] span {
   font-size: 0.75rem !important;
   line-height: 1.125rem !important;
 }
+
+/* İlan detay çerçevesi: ölçüm tamamlanana dek gizle ama JS/hydration gecikirse
+   animasyonla kendiliğinden görünür olsun — boş ekran asla kalmaz. */
+@media (min-width: 1024px) {
+  .autofit-pending {
+    opacity: 0;
+    animation: autofit-reveal 0.25s ease-out 1s forwards;
+  }
+  @keyframes autofit-reveal {
+    to {
+      opacity: 1;
+    }
+  }
+}

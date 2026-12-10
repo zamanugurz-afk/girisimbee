@@ -83,6 +83,10 @@ export function AutoFitListingFrame({ children, className }: AutoFitListingFrame
     computeScale();
     setMeasured(true);
 
+    // Güvenlik: ölçüm/herhangi bir sebeple hydration gecikirse içerik boş kalmasın;
+    // en geç 1.2 saniyede mutlaka görünür olsun.
+    const revealTimer = window.setTimeout(() => setMeasured(true), 1200);
+
     const ro = new ResizeObserver(scheduleCompute);
     ro.observe(viewport);
     ro.observe(content);
@@ -94,6 +98,7 @@ export function AutoFitListingFrame({ children, className }: AutoFitListingFrame
 
     return () => {
       if (rafId !== null) cancelAnimationFrame(rafId);
+      window.clearTimeout(revealTimer);
       ro.disconnect();
       mo.disconnect();
       window.removeEventListener('resize', scheduleCompute);
@@ -119,10 +124,10 @@ export function AutoFitListingFrame({ children, className }: AutoFitListingFrame
             : undefined
         }
         className={cn(
-          'w-full transition-opacity duration-150',
+          'w-full',
           // Masaüstünde ölçüm tamamlanmadan içerik gösterilmez; böylece sayfa
           // önce büyük/ölçeklenmemiş haliyle boyanıp sonra küçülmez (çift render hissi).
-          !measured && 'lg:opacity-0',
+          !measured && 'autofit-pending',
         )}
       >
         {children}
