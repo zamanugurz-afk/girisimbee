@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { PlatformHome } from '@/components/girisimco/platform-home';
 
-export const revalidate = 300;
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: "Girişimbee — Türkiye'nin Girişim, Yatırım ve İş Platformu",
