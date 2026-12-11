@@ -76,7 +76,8 @@ const IMAGE_CATALOG = {
     'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=800&q=80', // Artisan Butcher & Culinary Display
   ],
   renovation_craftsman: [
-    'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80', // Home Renovation & Craftsman Service
+    'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=800&q=80', // Plumber Repairing Sink
+    'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80', // Electrician at Work
     'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80', // Skilled Trade Tools & Workshop
   ],
   hospitality_hotel: [
@@ -314,6 +315,11 @@ const POOL_RULES: Array<{ pool: PoolKey; terms: WeightedTerm[] }> = [
       w('kombi tamir', 5), w('kombi bakim', 5), w('klima montaj', 5), w('fayans', 5),
       w('parke', 4), w('dekorasyon', 3), w('ustalik', 2), w('tesisatci', 4), w('elektrikci', 3),
       w('marangoz', 4), w('cam balkon', 4), w('celik kapi', 3), w('mutfak dolabi', 4),
+      w('su kacag', 6), w('kacak tespit', 6), w('kacak bulma', 6), w('petek temizlik', 5),
+      w('dogalgaz', 4), w('kalorifer', 4), w('sihhi tesisat', 6), w('musluk', 4),
+      w('klima servis', 5), w('klima tamir', 5), w('buzdolabi tamir', 4), w('camasir makine', 3),
+      w('beyaz esya', 4), w('kombi servis', 5), w('soba', 3), w('baca', 3),
+      w('cati aktarma', 4), w('izolasyon', 3), w('alcipan', 4), w('seramik', 3),
     ],
   },
   {

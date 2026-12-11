@@ -83,7 +83,7 @@ describe('Intelligent Contextual Listing Image Resolver', () => {
       title: 'Türkçe Büyük Dil Modeli (LLM) ve Yapay Zeka Asistanı',
       categorySlug: 'dijital-ai',
     });
-    expect(result).toMatch(/photo-1620712943543|photo-1618005182384|photo-1526374965328/);
+    expect(result).toMatch(/photo-1677442136019|photo-1526374965328|photo-1555255707/);
   });
 
   it('resolves fitness and EMS salon keywords', () => {
@@ -165,7 +165,7 @@ describe('Intelligent Contextual Listing Image Resolver', () => {
       },
     });
     // Must be AI pool, never solar_cleantech
-    expect(result).toMatch(/photo-1620712943543|photo-1618005182384|photo-1526374965328/);
+    expect(result).toMatch(/photo-1677442136019|photo-1526374965328|photo-1555255707/);
   });
 
   it('resolves mushroom farming and sheep farm titles to exact agriculture/livestock photos (never factory)', () => {
@@ -194,7 +194,7 @@ describe('Intelligent Contextual Listing Image Resolver', () => {
       title: 'Kadıköy Su Tesisat ve Kombi Bakım Ustası',
       categorySlug: 'hizmetler',
     });
-    expect(craft).toMatch(/photo-1581578731548|photo-1504148455328/);
+    expect(craft).toMatch(/photo-1585704032915|photo-1621905251189|photo-1504148455328/);
 
     const hotel = resolveContextualListingImage({
       title: 'Bodrum Butik Otel İşletme Ortağı',
