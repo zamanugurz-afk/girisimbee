@@ -97,7 +97,26 @@ export function LoginForm() {
       clearPasswordRecoveryCookie();
 
       // 1) Browser client writes sb-* via document.cookie (primary persistence).
-      const { error } = await login(values);
+      // Bozuk oturum deposu auth kuyruğunu tıkayıp girişi sonsuza asabilir — 12 sn sonra depoyu sıfırla.
+      const TIMEOUT = Symbol('login-timeout');
+      const result = await Promise.race([
+        login(values),
+        new Promise<typeof TIMEOUT>((resolve) => setTimeout(() => resolve(TIMEOUT), 12000)),
+      ]);
+      if (result === TIMEOUT) {
+        try {
+          Object.keys(localStorage)
+            .filter((k) => k.startsWith('sb-'))
+            .forEach((k) => localStorage.removeItem(k));
+        } catch {
+          // storage erişilemezse yoksay
+        }
+        toast.error(
+          'Bağlantı zaman aşımına uğradı. Tarayıcıdaki eski oturum verileri temizlendi — şimdi tekrar giriş yapın.',
+        );
+        return;
+      }
+      const { error } = result;
       if (error) {
         if (/doğrulanmamış|not confirmed/i.test(error)) {
           setUnconfirmedEmail(values.email.trim().toLowerCase());
@@ -107,8 +126,13 @@ export function LoginForm() {
       }
 
       const supabase = createClient();
-      const { data: sessionData } = await supabase.auth.getSession();
-      if (!sessionData.session) {
+      // Kilitli oturum deposu getSession'u askıda bırakabilir — 4 sn sonra kontrolü atla, giriş zaten başarılı.
+      const sessionResult = await Promise.race([
+        supabase.auth.getSession(),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), 4000)),
+      ]);
+      const sessionData = sessionResult?.data ?? null;
+      if (sessionResult && sessionData && !sessionData.session) {
         toast.error(
           'Giriş doğrulandı ama oturum çerezi yazılamadı. Tarayıcı çerezlerini açıp tekrar deneyin.',
         );
