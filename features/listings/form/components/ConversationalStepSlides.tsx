@@ -479,8 +479,8 @@ export function ConversationalStepSlides({
                     )}
                   </div>
 
-                  {/* Form Alanları */}
-                  <div className="space-y-3">
+                  {/* Form Alanları — uzun seçici listeleri slaytı taşımasın diye içeride kaydır */}
+                  <div className="space-y-3 max-h-[56vh] overflow-y-auto pr-1">
                     {currentSlide.render()}
                     {slideNotice && !currentIsComplete ? (
                       <div

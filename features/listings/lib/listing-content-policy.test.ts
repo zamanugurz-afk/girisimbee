@@ -43,6 +43,9 @@ describe('listing-content-policy', () => {
   it('detects excessive caps and spam', () => {
     expect(hasExcessiveCaps('BU TAMAMEN BUYUK HARF METNI')).toBe(true);
     expect(hasSpamRepetition('Fırsat!!!! aaaaa')).toBe(true);
+    // Meşru sayılar spam sayılmamalı: 100000 TL değerleme gibi
+    expect(hasSpamRepetition('Şirket değerlemesi 100000 TL olarak öngörülmektedir.')).toBe(false);
+    expect(hasSpamRepetition('Yıllık ciro 2500000 TL')).toBe(false);
   });
 
   it('flags competitors as suspicious', () => {

@@ -4838,13 +4838,8 @@ export function CategoryListingForm({
 
                           {bp.customKeys.length > 0 && (
                             <div
-                              className={cn(
-                                'gap-3.5 items-start',
-                                bp.customKeys.length >= 2 &&
-                                  !bp.customKeys.some((k) => fieldByKey.get(k)?.type === 'textarea')
-                                  ? 'grid grid-cols-1 sm:grid-cols-2'
-                                  : 'space-y-3.5',
-                              )}
+                              className="space-y-3.5"
+
                             >
                               {bp.customKeys.map((key) => {
                                 const field = fieldByKey.get(key);
@@ -5672,7 +5667,8 @@ export function CategoryListingForm({
               )}
             >
               <div className="flex items-center gap-2.5">
-                {!isFirstStep && (
+                {/* Slaytlı akışta Geri/Devam Et gereksiz: otomatik ilerleme + yan oklar + üst adım çubuğu yeterli */}
+                {!usesConversationalLayout && !isFirstStep && (
                   <Button
                     type="button"
                     variant="outline"
@@ -5684,7 +5680,7 @@ export function CategoryListingForm({
                     Geri
                   </Button>
                 )}
-                {!isLastStep && (
+                {!usesConversationalLayout && !isLastStep && (
                   <Button
                     type="button"
                     onClick={goNext}

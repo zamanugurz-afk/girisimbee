@@ -50,9 +50,11 @@ export function ActiveCompanyProvider({ children }: { children: React.ReactNode 
   const [activeCompanyId, setActiveCompanyId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
+  const userId = user?.id ?? null;
+
   // Load companies for the authenticated user
   const loadUserCompanies = useCallback(async () => {
-    if (!user) {
+    if (!userId) {
       setUserCompanies([]);
       setActiveCompanyId(null);
       setIsLoading(false);
@@ -60,12 +62,24 @@ export function ActiveCompanyProvider({ children }: { children: React.ReactNode 
     }
 
     try {
-      setIsLoading(true);
       let list: Company[] = [];
+
+      // Önbellekte şirket listesi varsa önce onu göster — ekran asla boş beklemez;
+      // ağ cevabı gelince liste sessizce tazelenir.
+      const cachedCompanies = readCachedCompanies(userId);
+      if (cachedCompanies.length > 0) {
+        setUserCompanies(cachedCompanies);
+        setIsLoading(false);
+      } else {
+        setIsLoading(true);
+      }
 
       // 1. Fetch from authoritative /api/companies/mine (unwraps both { data: { companies } } and { companies })
       try {
-        const res = await fetch('/api/companies/mine', { cache: 'no-store' });
+        const res = await fetch('/api/companies/mine', {
+          cache: 'no-store',
+          signal: AbortSignal.timeout(8000),
+        });
         if (res.ok) {
           const json = (await res.json()) as {
             data?: { companies?: Company[] };
@@ -85,7 +99,7 @@ export function ActiveCompanyProvider({ children }: { children: React.ReactNode 
         try {
           const { getCompanyService } = await import('@/lib/persistence/container');
           const service = getCompanyService();
-          list = await service.listForUser(user.id as UserId);
+          list = await service.listForUser(userId as UserId);
         } catch {
           // ignore
         }
@@ -93,9 +107,9 @@ export function ActiveCompanyProvider({ children }: { children: React.ReactNode 
 
       // 3. Fallback to persistent per-user localStorage cache (survives F5 & dev restarts in memory mode)
       if (list.length === 0) {
-        list = readCachedCompanies(user.id);
+        list = readCachedCompanies(userId);
       } else {
-        writeCachedCompanies(user.id, list);
+        writeCachedCompanies(userId, list);
       }
 
       setUserCompanies(list);
@@ -119,7 +133,7 @@ export function ActiveCompanyProvider({ children }: { children: React.ReactNode 
     } finally {
       setIsLoading(false);
     }
-  }, [user]);
+  }, [userId]);
 
   useEffect(() => {
     loadUserCompanies();

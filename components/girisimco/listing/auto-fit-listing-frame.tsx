@@ -22,6 +22,7 @@ export function AutoFitListingFrame({ children, className }: AutoFitListingFrame
   const contentRef = useRef<HTMLDivElement | null>(null);
   const [scale, setScale] = useState<number>(1);
   const [isDesktop, setIsDesktop] = useState<boolean>(false);
+  const [measured, setMeasured] = useState<boolean>(false);
 
   const useIsoEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
@@ -80,6 +81,11 @@ export function AutoFitListingFrame({ children, className }: AutoFitListingFrame
     };
 
     computeScale();
+    setMeasured(true);
+
+    // Güvenlik: ölçüm/herhangi bir sebeple hydration gecikirse içerik boş kalmasın;
+    // en geç 1.2 saniyede mutlaka görünür olsun.
+    const revealTimer = window.setTimeout(() => setMeasured(true), 1200);
 
     const ro = new ResizeObserver(scheduleCompute);
     ro.observe(viewport);
@@ -92,6 +98,7 @@ export function AutoFitListingFrame({ children, className }: AutoFitListingFrame
 
     return () => {
       if (rafId !== null) cancelAnimationFrame(rafId);
+      window.clearTimeout(revealTimer);
       ro.disconnect();
       mo.disconnect();
       window.removeEventListener('resize', scheduleCompute);
@@ -116,7 +123,12 @@ export function AutoFitListingFrame({ children, className }: AutoFitListingFrame
               }
             : undefined
         }
-        className="w-full"
+        className={cn(
+          'w-full',
+          // Masaüstünde ölçüm tamamlanmadan içerik gösterilmez; böylece sayfa
+          // önce büyük/ölçeklenmemiş haliyle boyanıp sonra küçülmez (çift render hissi).
+          !measured && 'autofit-pending',
+        )}
       >
         {children}
       </div>
