@@ -5667,7 +5667,8 @@ export function CategoryListingForm({
               )}
             >
               <div className="flex items-center gap-2.5">
-                {!isFirstStep && (
+                {/* Slaytlı akışta Geri/Devam Et gereksiz: otomatik ilerleme + yan oklar + üst adım çubuğu yeterli */}
+                {!usesConversationalLayout && !isFirstStep && (
                   <Button
                     type="button"
                     variant="outline"
@@ -5679,7 +5680,7 @@ export function CategoryListingForm({
                     Geri
                   </Button>
                 )}
-                {!isLastStep && (
+                {!usesConversationalLayout && !isLastStep && (
                   <Button
                     type="button"
                     onClick={goNext}
