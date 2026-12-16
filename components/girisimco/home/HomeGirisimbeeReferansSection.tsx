@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
-import { Compass, Scale, Zap, Sparkles, CheckCircle2, Loader2 } from 'lucide-react';
+import { Compass, Scale, Zap, Sparkles, CheckCircle2, Loader2, Hexagon } from 'lucide-react';
 import { useUnifiedCockpit } from '@/features/common/context/UnifiedCockpitContext';
 import { getRegulatoryBadgeText } from '@/features/common/config/market-version.config';
 import { GC_PAGE_CONTAINER_CLASS, GC_COCKPIT_CARD_HEIGHT_CLASS } from './layout-scale.config';
@@ -32,12 +32,16 @@ const HomeProfessionalTariffsSection = dynamic(
   () => import('@/components/girisimco/tariffs/HomeProfessionalTariffsSection').then((m) => m.HomeProfessionalTariffsSection),
   { ssr: false, loading: () => <ReferansTabSkeleton label="Ortalama Mesleki Ücretler yükleniyor..." /> },
 );
+const HomeIsKovaniSection = dynamic(
+  () => import('@/components/girisimco/is-kovani/HomeIsKovaniSection').then((m) => m.HomeIsKovaniSection),
+  { ssr: false, loading: () => <ReferansTabSkeleton label="İş Kovanı yükleniyor..." /> },
+);
 const HomeRequestProposalSection = dynamic(
   () => import('@/components/girisimco/proposals/HomeRequestProposalSection').then((m) => m.HomeRequestProposalSection),
   { ssr: false, loading: () => <ReferansTabSkeleton label="Teklif Al ve Karşılaştır yükleniyor..." /> },
 );
 
-export type ReferansCockpitTab = 'radar' | 'tariffs' | 'proposals';
+export type ReferansCockpitTab = 'radar' | 'kovan' | 'tariffs' | 'proposals';
 
 export interface ReferansTabConfig {
   id: ReferansCockpitTab;
@@ -64,6 +68,18 @@ const REFERANS_TABS: ReferansTabConfig[] = [
     iconBg: 'bg-amber-50 dark:bg-amber-950/60',
     iconColor: 'text-amber-600 dark:text-amber-400',
     badgeActiveStyle: 'bg-amber-500/15 text-amber-800 dark:text-amber-300',
+  },
+  {
+    id: 'kovan',
+    title: 'İş Kovanı',
+    badge: 'YENİ',
+    Icon: Hexagon,
+    activeBorder: 'border-amber-500/80 dark:border-amber-500/80',
+    activeGlow: 'shadow-[0_0_16px_rgba(245,158,11,0.22)] ring-1 ring-amber-500/30',
+    dotColor: 'bg-amber-500',
+    iconBg: 'bg-amber-50 dark:bg-amber-950/60',
+    iconColor: 'text-amber-600 dark:text-amber-400',
+    badgeActiveStyle: 'bg-amber-500 text-white',
   },
   {
     id: 'tariffs',
@@ -250,6 +266,8 @@ export function HomeGirisimbeeReferansSection({
       const hash = window.location.hash;
       if (hash === '#referans-section' || hash === '#referans-radar') {
         handleSelectTab('radar');
+      } else if (hash === '#is-kovani') {
+        handleSelectTab('kovan');
       } else if (
         hash === '#mesleki-ucretler-section' ||
         hash === '#tarife-section' ||
@@ -279,6 +297,8 @@ export function HomeGirisimbeeReferansSection({
       const href = target.getAttribute('href');
       if (href === '#referans-section' || href === '#referans-radar') {
         handleSelectTab('radar');
+      } else if (href === '#is-kovani') {
+        handleSelectTab('kovan');
       } else if (
         href === '#mesleki-ucretler-section' ||
         hashMatchesTariffs(href)
@@ -316,7 +336,7 @@ export function HomeGirisimbeeReferansSection({
             isPausedRef.current = false;
           }}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-2">
             {REFERANS_TABS.map((tab) => {
               const isActive = activeTab === tab.id;
               const isBlinking = blinkingTab === tab.id;
@@ -397,6 +417,17 @@ export function HomeGirisimbeeReferansSection({
                 onProfessionChange={handleSharedProfessionChange}
               />
             )}
+            {activeTab === 'kovan' && (
+              <HomeIsKovaniSection
+                initialCity={currentCity}
+                initialDistrict={currentDistrict}
+                initialProfessionId={currentProfessionId}
+                initialJobIds={proposalJobIds}
+                onCityChange={handleSharedCityChange}
+                onDistrictChange={handleSharedDistrictChange}
+                onProfessionChange={handleSharedProfessionChange}
+              />
+            )}
             {activeTab === 'tariffs' && (
               <HomeProfessionalTariffsSection
                 initialCity={currentCity}
@@ -435,6 +466,7 @@ export function HomeGirisimbeeReferansSection({
             <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
             <span className="truncate">
               {activeTab === 'radar' && 'Bireysel kullanıcılar için doğrudan hizmet ve teklif alma • Esnaf ve işletmeler için yerel iş paslaşma ağı'}
+              {activeTab === 'kovan' && 'Müşteriler işini kovana bırakır • Bölgedeki esnaf açık işleri haritada görür ve iletişim talebi gönderir'}
               {activeTab === 'tariffs' && '81 il ve ilçede meslek odaları, TBB, TÜRMOB ve TESK 2026 güncel hizmet ücret tarifelerini hesaplayın'}
               {activeTab === 'proposals' && 'Bölgenizdeki esnaf ve uzmanlardan fiyat teklifi alın ve karşılaştırın'}
             </span>

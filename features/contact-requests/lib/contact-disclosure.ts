@@ -2,11 +2,13 @@ import type { ModuleKey } from '@/lib/domain/modules';
 import type { ContactRequestStatus } from '@/features/contact-requests/types/contact-request.types';
 import { CATEGORY_IDS } from '@/features/listings/config/listing-type-config';
 import { categoryRegistry } from '@/features/listings/config/category-registry';
+import { IS_KOVANI_CATEGORY_ID } from '@/features/is-kovani/config/is-kovani.config';
 
-/** Canonical categories that support contact requests: İş Arıyorum and Ortaklık (seeking/joining). */
+/** Canonical categories that support contact requests: İş Arıyorum, Ortaklık and İş Kovanı. */
 export const ELIGIBLE_CONTACT_REQUEST_CATEGORY_IDS = new Set<string>([
   CATEGORY_IDS.isBul,
   CATEGORY_IDS.ortakBul,
+  IS_KOVANI_CATEGORY_ID,
 ]);
 
 /** Check whether a category string / slug / ID is eligible for contact requests. */
