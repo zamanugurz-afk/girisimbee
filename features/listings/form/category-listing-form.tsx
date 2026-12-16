@@ -1721,8 +1721,6 @@ const autosaveEnabled = !isNewListing; // enabled: true only for editing existin
       try {
         localStorage.removeItem(storageKey);
         setRestoredDraft(true);
-        setCore(defaults.core);
-        setCustomFields(defaults.customFields);
       } catch {
         // ignore
       }
@@ -2335,14 +2333,6 @@ const autosaveEnabled = !isNewListing; // enabled: true only for editing existin
 
   function goToStep(index: number, reason: string) {
     const currentStepIndex = stepIndex;
-    const isNewListing = !listingId;
-    
-    // For new listings, reset form state when changing steps to keep templates clean
-    if (isNewListing && currentStepIndex !== index) {
-      setCore(defaults.core);
-      setCustomFields(defaults.customFields);
-    }
-    
     const fromDef = steps[currentStepIndex];
     const clamped = Math.max(0, Math.min(index, steps.length - 1));
 
