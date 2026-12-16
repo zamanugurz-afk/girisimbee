@@ -723,14 +723,14 @@ export function HomeRequestProposalSection({
                                 onMouseEnter={(e) => setTitleIfTruncated(e)}
                                 className="text-[9.5px] font-semibold text-slate-600 dark:text-zinc-400 block truncate mt-0.5 tabular-nums"
                               >
-                                {formatCurrencyTRY(regionalFee)} / {unitLabel}
+                                Fiyat teklifle belirlenir
                               </span>
                             </div>
                           </div>
 
                           <div className="pt-1.5 mt-1.5 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-1">
                             <span className="text-[10.5px] font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums truncate">
-                              {formatCurrencyTRY(isSelected ? regionalFee * qty : 0)}
+                              Teklif Al
                             </span>
 
                             <div
