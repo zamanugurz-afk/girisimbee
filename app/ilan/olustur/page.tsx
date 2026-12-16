@@ -708,11 +708,7 @@ function CreateListingContent() {
       ) : null}
 
       {/* Kurumsal Zorunlu Kategori ve Şirket Yokluğu Kontrolü */}
-      {isCorporateOnlyCategory && companiesLoading ? (
-        <div className="mx-auto w-full max-w-[1320px] rounded-2xl border border-slate-200/80 bg-white p-12 text-center text-sm text-slate-500 dark:border-border dark:bg-card">
-          Kurumsal profiliniz kontrol ediliyor…
-        </div>
-      ) : isCorporateOnlyCategory && userCompanies.length === 0 ? (
+      {isCorporateOnlyCategory && userCompanies.length === 0 ? (
         <div className="w-full flex flex-col">
           <CorporateCompanyProfileForm
             categoryLabel={categoryId === CATEGORY_IDS.bayilikAl ? 'Franchise ve Bayilik' : 'İşe Alım ve İşveren'}

@@ -247,7 +247,7 @@ export const SECTOR_INCENTIVE_PROFILES: Record<string, SectorIncentiveProfile> =
   // 3. Emlak ve Gayrimenkul
   'emlak-gayrimenkul': {
     sectorId: 'emlak-gayrimenkul',
-    sectorName: 'Emlak ve Gayrimenkul Ofisi',
+    sectorName: 'Emlak Ofisi',
     emoji: '🏢',
     categoryGroup: 'Finans ve Hizmet',
     naceCode: '68.31.01',
@@ -282,7 +282,7 @@ export const SECTOR_INCENTIVE_PROFILES: Record<string, SectorIncentiveProfile> =
   // 4. Kafe ve Kahve Dükkanı
   'kafe-kahve': {
     sectorId: 'kafe-kahve',
-    sectorName: 'Kafe ve Kahve Dükkanı',
+    sectorName: 'Kafe',
     emoji: '☕',
     categoryGroup: 'Yeme - İçme',
     naceCode: '56.30.02',
@@ -363,7 +363,7 @@ export const SECTOR_INCENTIVE_PROFILES: Record<string, SectorIncentiveProfile> =
   // 6. Güzellik Salonu ve Kuaför
   'kuafor-guzellik': {
     sectorId: 'kuafor-guzellik',
-    sectorName: 'Güzellik Salonu ve Kuaför',
+    sectorName: 'Kuaför ve Güzellik',
     emoji: '💇‍♀️',
     categoryGroup: 'Kişisel Bakım ve Sağlık',
     naceCode: '96.02.01',
@@ -430,7 +430,7 @@ export const SECTOR_INCENTIVE_PROFILES: Record<string, SectorIncentiveProfile> =
   // 8. Eczane ve Medikal
   'eczane-medikal': {
     sectorId: 'eczane-medikal',
-    sectorName: 'Eczane ve Medikal Ürünler',
+    sectorName: 'Eczane',
     emoji: '💊',
     categoryGroup: 'Kişisel Bakım ve Sağlık',
     naceCode: '47.73.01',
@@ -462,7 +462,7 @@ export const SECTOR_INCENTIVE_PROFILES: Record<string, SectorIncentiveProfile> =
   // 9. Diş Polikliniği
   'dis-klinigi': {
     sectorId: 'dis-klinigi',
-    sectorName: 'Diş Polikliniği / Ağız Diş',
+    sectorName: 'Diş Kliniği',
     emoji: '🦷',
     categoryGroup: 'Kişisel Bakım ve Sağlık',
     naceCode: '86.23.01',
@@ -494,7 +494,7 @@ export const SECTOR_INCENTIVE_PROFILES: Record<string, SectorIncentiveProfile> =
   // 10. Oto Ekspertiz
   'oto-ekspertiz': {
     sectorId: 'oto-ekspertiz',
-    sectorName: 'Oto Ekspertiz İstasyonu',
+    sectorName: 'Oto Ekspertiz',
     emoji: '🔍',
     categoryGroup: 'Perakende ve Zanaat',
     naceCode: '71.20.08',
@@ -536,51 +536,51 @@ const DEFAULT_NACE_MAPPING: Record<
     isAdvanced?: boolean;
   }
 > = {
-  'muhasebe-smmm': { name: 'Mali Müşavirlik ve SMMM Bürosu', emoji: '📊', category: 'Finans ve Hizmet', nace: '69.20.01', desc: 'Mali Müşavirlik, Muhasebe ve Vergi Danışmanlığı' },
-  'hukuk-burosu': { name: 'Hukuk ve Avukatlık Bürosu', emoji: '⚖️', category: 'Finans ve Hizmet', nace: '69.10.01', desc: 'Hukuki Danışmanlık ve Avukatlık Faaliyetleri' },
+  'muhasebe-smmm': { name: 'Mali Müşavirlik (SMMM)', emoji: '📊', category: 'Finans ve Hizmet', nace: '69.20.01', desc: 'Mali Müşavirlik, Muhasebe ve Vergi Danışmanlığı' },
+  'hukuk-burosu': { name: 'Hukuk Bürosu', emoji: '⚖️', category: 'Finans ve Hizmet', nace: '69.10.01', desc: 'Hukuki Danışmanlık ve Avukatlık Faaliyetleri' },
   'donerci-kebapci': { name: 'Dönerci ve Kebapçı', emoji: '🥙', category: 'Yeme - İçme', nace: '56.10.07', desc: 'Döner, Kebap ve Sıcak Yemek Sunan Lokantalar' },
-  'cigkofte-subesi': { name: 'Çiğköfteci ve Fast Food', emoji: '🌯', category: 'Yeme - İçme', nace: '56.10.08', desc: 'Çiğköfte ve Hızlı Yiyecek Hazırlama ve Satışı' },
-  'optik-magazasi': { name: 'Optik Mağazası ve Gözlükçü', emoji: '👓', category: 'Kişisel Bakım ve Sağlık', nace: '47.78.02', desc: 'Gözlük, Lens ve Optik Ürünlerin Perakende Satışı' },
-  'pilates-yoga': { name: 'Pilates ve Reformer Stüdyosu', emoji: '🧘‍♀️', category: 'Kişisel Bakım ve Sağlık', nace: '93.13.01', desc: 'Fitness ve Spor Merkezleri Faaliyetleri' },
-  'market-bakkal': { name: 'Süpermarket ve Bakkal', emoji: '🛒', category: 'Perakende ve Zanaat', nace: '47.11.01', desc: 'Bakkal ve Marketlerde Gıda Perakende Ticareti' },
-  'butik-giyim': { name: 'Butik ve Giyim Mağazası', emoji: '👗', category: 'Perakende ve Zanaat', nace: '47.71.01', desc: 'Tekstil ve Giyim Eşyalarının Perakende Ticareti' },
-  'petshop-urunleri': { name: 'Petshop ve Veteriner Ürünleri', emoji: '🐾', category: 'Perakende ve Zanaat', nace: '47.76.02', desc: 'Evcil Hayvanlar ve Yemlerinin Perakende Satışı' },
+  'cigkofte-subesi': { name: 'Çiğköfteci', emoji: '🌯', category: 'Yeme - İçme', nace: '56.10.08', desc: 'Çiğköfte ve Hızlı Yiyecek Hazırlama ve Satışı' },
+  'optik-magazasi': { name: 'Optik ve Gözlükçü', emoji: '👓', category: 'Kişisel Bakım ve Sağlık', nace: '47.78.02', desc: 'Gözlük, Lens ve Optik Ürünlerin Perakende Satışı' },
+  'pilates-yoga': { name: 'Pilates ve Yoga Stüdyosu', emoji: '🧘‍♀️', category: 'Kişisel Bakım ve Sağlık', nace: '93.13.01', desc: 'Fitness ve Spor Merkezleri Faaliyetleri' },
+  'market-bakkal': { name: 'Market ve Bakkal', emoji: '🛒', category: 'Perakende ve Zanaat', nace: '47.11.01', desc: 'Bakkal ve Marketlerde Gıda Perakende Ticareti' },
+  'butik-giyim': { name: 'Giyim Mağazası', emoji: '👗', category: 'Perakende ve Zanaat', nace: '47.71.01', desc: 'Tekstil ve Giyim Eşyalarının Perakende Ticareti' },
+  'petshop-urunleri': { name: 'Petshop', emoji: '🐾', category: 'Perakende ve Zanaat', nace: '47.76.02', desc: 'Evcil Hayvanlar ve Yemlerinin Perakende Satışı' },
   'kirtasiye-kitap': { name: 'Kırtasiye ve Kitabevi', emoji: '📚', category: 'Perakende ve Zanaat', nace: '47.62.01', desc: 'Kitap, Kırtasiye ve Büro Malzemeleri Perakende Satışı' },
-  'cicekci-botanik': { name: 'Çiçekçi ve Botanik Tasarım', emoji: '💐', category: 'Perakende ve Zanaat', nace: '47.76.01', desc: 'Çiçek, Bitki ve Tohum Perakende Ticareti' },
-  'telefon-aksesuar': { name: 'Telefon ve Aksesuar Mağazası', emoji: '📱', category: 'Perakende ve Zanaat', nace: '47.42.01', desc: 'Telekomünikasyon Teçhizatı ve Telefon Aksesuarı Satışı' },
-  'oto-yikama': { name: 'Oto Yıkama ve Detailing', emoji: '🚗', category: 'Perakende ve Zanaat', nace: '45.20.06', desc: 'Otomobil Yıkama, Cilalama ve Benzeri Faaliyetler' },
-  'lastik-servisi': { name: 'Lastik ve Jant Servis Merkezi', emoji: '🛞', category: 'Perakende ve Zanaat', nace: '45.20.04', desc: 'Lastik Onarımı, Değişimi ve Balans Ayarı' },
-  'kuru-temizleme': { name: 'Kuru Temizleme ve Terzi', emoji: '👔', category: 'Perakende ve Zanaat', nace: '96.01.01', desc: 'Çamaşırhane ve Kuru Temizleme Hizmetleri' },
-  'kres-gunduz-bakimevi': { name: 'Kreş ve Gündüz Bakımevi / Anaokulu', emoji: '👶', category: 'Finans ve Hizmet', nace: '88.91.01', desc: 'Çocuk Gündüz Bakım ve Okul Öncesi Eğitim Faaliyetleri' },
-  'lojistik-kurye': { name: 'Kurye Dağıtım ve Şehir İçi Lojistik', emoji: '🛵', category: 'Finans ve Hizmet', nace: '53.20.09', desc: 'Kurye ve Hızlı Paket Dağıtım Faaliyetleri' },
-  'mimarlik-muhendislik': { name: 'Mimarlık ve Mühendislik Proje Ofisi', emoji: '📐', category: 'Finans ve Hizmet', nace: '71.11.01', desc: 'Mimarlık, Statik Proje ve Bina Tasarım Hizmetleri' },
-  'tatlici-pastane': { name: 'Pastane, Tatlıcı ve Butik Fırın', emoji: '🍰', category: 'Yeme - İçme', nace: '10.71.02', desc: 'Pastane Ürünleri, Tatlı ve Pasta İmalatı ve Satışı' },
-  'psikolojik-danismanlik': { name: 'Psikolojik Danışmanlık ve Terapi', emoji: '🧠', category: 'Kişisel Bakım ve Sağlık', nace: '86.90.14', desc: 'Psikolog ve Aile Danışmanlığı Faaliyetleri' },
-  'surucu-kursu': { name: 'Sürücü Kursu ve MTSK Merkezi', emoji: '🚗', category: 'Finans ve Hizmet', nace: '85.53.01', desc: 'Motorlu Taşıt Sürücüleri Kursu (MTSK) Faaliyetleri' },
-  'veteriner-klinigi': { name: 'Veteriner Kliniği ve Hayvan Hastanesi', emoji: '🩺', category: 'Kişisel Bakım ve Sağlık', nace: '75.00.02', desc: 'Evcil Hayvan Sağlığı, Teşhis ve Veterinerlik Hizmetleri', isAdvanced: true },
-  'waffle-cikolata': { name: 'Waffle ve Butik Tatlıcı', emoji: '🧇', category: 'Yeme - İçme', nace: '56.10.08', desc: 'Waffle, Krep, Çikolata ve Butik Tatlı Hazırlama ve Satışı' },
-  'bubble-tea-bar': {"name":"Bubble Tea ve Özel İçecek Barı","emoji":"🧋","category":"Yeme - İçme","nace":"56.30.02","desc":"Çay, Kahve, Meyve Suyu ve İçecek Sunan Mekanların Faaliyetleri"},
-  'butik-burger': {"name":"Butik Burger ve Sokak Lezzetleri","emoji":"🍔","category":"Yeme - İçme","nace":"56.10.08","desc":"Fast-Food, Burger ve Hızlı Yiyecek Hazırlama ve Satış Faaliyetleri"},
-  'dondurma-gelato': {"name":"Artisan Dondurmacı ve Gelato Barı","emoji":"🍨","category":"Yeme - İçme","nace":"56.10.05","desc":"Dondurma ve Diğer Soğuk Tatlıların İmalatı ve Satışı"},
-  'kahvalti-borek-salonu': {"name":"Kahvaltı ve Serpme Börek Salonu","emoji":"🍳","category":"Yeme - İçme","nace":"56.10.01","desc":"Geleneksel Kahvaltı ve Sıcak Yemek Restoran Hizmetleri"},
-  'corbaci-paca': {"name":"Tarihi Gece Çorbacısı ve Paça Salonu","emoji":"🥣","category":"Yeme - İçme","nace":"56.10.01","desc":"Geleneksel Çorba, Paça ve Gece Lokantacılığı Faaliyetleri"},
-  'guzellik-lazer-merkezi': {"name":"Güzellik ve Lazer Epilasyon Merkezi","emoji":"💄","category":"Kişisel Bakım ve Sağlık","nace":"96.02.03","desc":"Güzellik Salonlarının Faaliyetleri (Cilt bakımı, epilasyon, masaj)"},
-  'nail-art-protez-tirnak': {"name":"Nail Art ve Protez Tırnak Stüdyosu","emoji":"💅","category":"Kişisel Bakım ve Sağlık","nace":"96.02.04","desc":"Manikür, Pedikür ve Tırnak Tasarım Hizmetleri"},
-  'diyetisyen-beslenme-klinigi': {"name":"Diyetisyen ve Beslenme Danışmanlığı","emoji":"🥗","category":"Kişisel Bakım ve Sağlık","nace":"86.90.17","desc":"Tıp Dışı Sağlık Danışmanlığı (Diyetisyen ve Beslenme Uzmanları)"},
-  'yeni-nesil-berber': {"name":"Yeni Nesil Berber ve Erkek Bakım Salonu","emoji":"💈","category":"Kişisel Bakım ve Sağlık","nace":"96.02.01","desc":"Erkek Berberliği ve Saç Kesim Faaliyetleri"},
-  'nalbur-yapi-market': {"name":"Nalbur ve Yapı Hırdavat Marketi","emoji":"🔨","category":"Perakende ve Zanaat","nace":"47.52.01","desc":"Hırdavat, Boya, Tesisat ve Cam Mallarının Perakende Ticareti"},
-  'kuyumcu-sarraf': {"name":"Kuyumcu ve Sarrafiye Mağazası","emoji":"💍","category":"Perakende ve Zanaat","nace":"47.77.01","desc":"Altın ve Mücevher Perakende Ticareti"},
-  'zuccaciye-ev-esyalari': {"name":"Züccaciye ve Ev Eşyaları Mağazası","emoji":"🍽️","category":"Perakende ve Zanaat","nace":"47.59.02","desc":"Çatal Bıçak Takımı, Mutfak Eşyası ve Porselen Perakende Ticareti"},
-  'dijital-baski-matbaa': {"name":"Dijital Baskı ve Matbaa Merkezi","emoji":"🖨️","category":"Perakende ve Zanaat","nace":"18.12.01","desc":"Diğer Matbaacılık Faaliyetleri (Dijital, ofset, tabela)","isAdvanced":true},
-  'dil-okulu-kurs': {"name":"Yabancı Dil Kursu ve Sınav Hazırlık","emoji":"📚","category":"Finans ve Hizmet","nace":"85.59.03","desc":"Dil ve Konuşma Becerileri Eğitimi Veren Özel Kurslar"},
-  'turizm-seyahat-acentesi': {"name":"Turizm ve Seyahat Acentesi (TÜRSAB)","emoji":"✈️","category":"Finans ve Hizmet","nace":"79.11.01","desc":"Seyahat Acentesi Faaliyetleri (Ulaşım, konaklama, tur)"},
-  'parti-cocuk-oyun-evi': {"name":"Çocuk Oyun Evi ve Doğum Günü Atölyesi","emoji":"🎈","category":"Finans ve Hizmet","nace":"93.29.02","desc":"Çocuk Oyun Alanları, Softplay ve Eğlence Parkı Faaliyetleri"},
-  'oto-kiralama-rentacar': {"name":"Oto Kiralama ve Rent A Car Ofisi","emoji":"🚘","category":"Finans ve Hizmet","nace":"77.11.01","desc":"Motorlu Kara Taşıtlarının Sürücüsüz Olarak Kiralanması"},
-  'oto-yedek-parca': {"name":"Oto Yedek Parça ve Akü Satış","emoji":"⚙️","category":"Perakende ve Zanaat","nace":"45.32.02","desc":"Motorlu Kara Taşıtlarının Parça ve Aksesuarlarının Perakende Ticareti"},
-  'dijital-pazarlama-ajansi': {"name":"Dijital Pazarlama ve Sosyal Medya Ajansı","emoji":"📢","category":"Finans ve Hizmet","nace":"73.11.01","desc":"Reklam Ajanslarının Faaliyetleri (Dijital medya, SEO)","isAdvanced":true},
-  'mobilya-dekorasyon': {"name":"Butik Mobilya ve Ev Dekorasyonu","emoji":"🛋️","category":"Perakende ve Zanaat","nace":"47.59.01","desc":"Ev Mobilyalarının Perakende Ticareti"},
-  'cilingir-anahtar': {"name":"Çilingir ve Güvenlik Kilit Atölyesi","emoji":"🔑","category":"Perakende ve Zanaat","nace":"95.29.03","desc":"Kilit ve Anahtar Tamiri, Çilingirlik Hizmetleri"},
-  'oto-tamir-mekanik': {"name":"Oto Tamir ve Mekanik Bakım Servisi","emoji":"🔧","category":"Otomotiv ve Sanayi","nace":"45.20.01","desc":"Motorlu Kara Taşıtlarının Genel Bakım ve Onarım Hizmetleri","isAdvanced":true},
+  'cicekci-botanik': { name: 'Çiçekçi', emoji: '💐', category: 'Perakende ve Zanaat', nace: '47.76.01', desc: 'Çiçek, Bitki ve Tohum Perakende Ticareti' },
+  'telefon-aksesuar': { name: 'Telefon ve Teknik Servis', emoji: '📱', category: 'Perakende ve Zanaat', nace: '47.42.01', desc: 'Telekomünikasyon Teçhizatı ve Telefon Aksesuarı Satışı' },
+  'oto-yikama': { name: 'Oto Yıkama', emoji: '🚗', category: 'Perakende ve Zanaat', nace: '45.20.06', desc: 'Otomobil Yıkama, Cilalama ve Benzeri Faaliyetler' },
+  'lastik-servisi': { name: 'Oto Lastik Servisi', emoji: '🛞', category: 'Perakende ve Zanaat', nace: '45.20.04', desc: 'Lastik Onarımı, Değişimi ve Balans Ayarı' },
+  'kuru-temizleme': { name: 'Kuru Temizleme', emoji: '👔', category: 'Perakende ve Zanaat', nace: '96.01.01', desc: 'Çamaşırhane ve Kuru Temizleme Hizmetleri' },
+  'kres-gunduz-bakimevi': { name: 'Kreş ve Anaokulu', emoji: '👶', category: 'Finans ve Hizmet', nace: '88.91.01', desc: 'Çocuk Gündüz Bakım ve Okul Öncesi Eğitim Faaliyetleri' },
+  'lojistik-kurye': { name: 'Kurye ve Lojistik', emoji: '🛵', category: 'Finans ve Hizmet', nace: '53.20.09', desc: 'Kurye ve Hızlı Paket Dağıtım Faaliyetleri' },
+  'mimarlik-muhendislik': { name: 'Mimarlık ve Mühendislik', emoji: '📐', category: 'Finans ve Hizmet', nace: '71.11.01', desc: 'Mimarlık, Statik Proje ve Bina Tasarım Hizmetleri' },
+  'tatlici-pastane': { name: 'Pastane ve Tatlıcı', emoji: '🍰', category: 'Yeme - İçme', nace: '10.71.02', desc: 'Pastane Ürünleri, Tatlı ve Pasta İmalatı ve Satışı' },
+  'psikolojik-danismanlik': { name: 'Psikolojik Danışmanlık', emoji: '🧠', category: 'Kişisel Bakım ve Sağlık', nace: '86.90.14', desc: 'Psikolog ve Aile Danışmanlığı Faaliyetleri' },
+  'surucu-kursu': { name: 'Sürücü Kursu', emoji: '🚗', category: 'Finans ve Hizmet', nace: '85.53.01', desc: 'Motorlu Taşıt Sürücüleri Kursu (MTSK) Faaliyetleri' },
+  'veteriner-klinigi': { name: 'Veteriner Kliniği', emoji: '🩺', category: 'Kişisel Bakım ve Sağlık', nace: '75.00.02', desc: 'Evcil Hayvan Sağlığı, Teşhis ve Veterinerlik Hizmetleri', isAdvanced: true },
+  'waffle-cikolata': { name: 'Waffle ve Tatlıcı', emoji: '🧇', category: 'Yeme - İçme', nace: '56.10.08', desc: 'Waffle, Krep, Çikolata ve Butik Tatlı Hazırlama ve Satışı' },
+  'bubble-tea-bar': {"name":"Bubble Tea","emoji":"🧋","category":"Yeme - İçme","nace":"56.30.02","desc":"Çay, Kahve, Meyve Suyu ve İçecek Sunan Mekanların Faaliyetleri"},
+  'butik-burger': {"name":"Burgerci","emoji":"🍔","category":"Yeme - İçme","nace":"56.10.08","desc":"Fast-Food, Burger ve Hızlı Yiyecek Hazırlama ve Satış Faaliyetleri"},
+  'dondurma-gelato': {"name":"Dondurmacı","emoji":"🍨","category":"Yeme - İçme","nace":"56.10.05","desc":"Dondurma ve Diğer Soğuk Tatlıların İmalatı ve Satışı"},
+  'kahvalti-borek-salonu': {"name":"Kahvaltı ve Börekçi","emoji":"🍳","category":"Yeme - İçme","nace":"56.10.01","desc":"Geleneksel Kahvaltı ve Sıcak Yemek Restoran Hizmetleri"},
+  'corbaci-paca': {"name":"Çorbacı","emoji":"🥣","category":"Yeme - İçme","nace":"56.10.01","desc":"Geleneksel Çorba, Paça ve Gece Lokantacılığı Faaliyetleri"},
+  'guzellik-lazer-merkezi': {"name":"Güzellik Merkezi","emoji":"💄","category":"Kişisel Bakım ve Sağlık","nace":"96.02.03","desc":"Güzellik Salonlarının Faaliyetleri (Cilt bakımı, epilasyon, masaj)"},
+  'nail-art-protez-tirnak': {"name":"Tırnak Bakım Stüdyosu","emoji":"💅","category":"Kişisel Bakım ve Sağlık","nace":"96.02.04","desc":"Manikür, Pedikür ve Tırnak Tasarım Hizmetleri"},
+  'diyetisyen-beslenme-klinigi': {"name":"Diyetisyen Kliniği","emoji":"🥗","category":"Kişisel Bakım ve Sağlık","nace":"86.90.17","desc":"Tıp Dışı Sağlık Danışmanlığı (Diyetisyen ve Beslenme Uzmanları)"},
+  'yeni-nesil-berber': {"name":"Berber","emoji":"💈","category":"Kişisel Bakım ve Sağlık","nace":"96.02.01","desc":"Erkek Berberliği ve Saç Kesim Faaliyetleri"},
+  'nalbur-yapi-market': {"name":"Nalbur ve Hırdavat","emoji":"🔨","category":"Perakende ve Zanaat","nace":"47.52.01","desc":"Hırdavat, Boya, Tesisat ve Cam Mallarının Perakende Ticareti"},
+  'kuyumcu-sarraf': {"name":"Kuyumcu","emoji":"💍","category":"Perakende ve Zanaat","nace":"47.77.01","desc":"Altın ve Mücevher Perakende Ticareti"},
+  'zuccaciye-ev-esyalari': {"name":"Züccaciye","emoji":"🍽️","category":"Perakende ve Zanaat","nace":"47.59.02","desc":"Çatal Bıçak Takımı, Mutfak Eşyası ve Porselen Perakende Ticareti"},
+  'dijital-baski-matbaa': {"name":"Dijital Baskı ve Matbaa","emoji":"🖨️","category":"Perakende ve Zanaat","nace":"18.12.01","desc":"Diğer Matbaacılık Faaliyetleri (Dijital, ofset, tabela)","isAdvanced":true},
+  'dil-okulu-kurs': {"name":"Dil Kursu","emoji":"📚","category":"Finans ve Hizmet","nace":"85.59.03","desc":"Dil ve Konuşma Becerileri Eğitimi Veren Özel Kurslar"},
+  'turizm-seyahat-acentesi': {"name":"Seyahat Acentesi","emoji":"✈️","category":"Finans ve Hizmet","nace":"79.11.01","desc":"Seyahat Acentesi Faaliyetleri (Ulaşım, konaklama, tur)"},
+  'parti-cocuk-oyun-evi': {"name":"Çocuk Oyun Evi","emoji":"🎈","category":"Finans ve Hizmet","nace":"93.29.02","desc":"Çocuk Oyun Alanları, Softplay ve Eğlence Parkı Faaliyetleri"},
+  'oto-kiralama-rentacar': {"name":"Oto Kiralama","emoji":"🚘","category":"Finans ve Hizmet","nace":"77.11.01","desc":"Motorlu Kara Taşıtlarının Sürücüsüz Olarak Kiralanması"},
+  'oto-yedek-parca': {"name":"Oto Yedek Parça","emoji":"⚙️","category":"Perakende ve Zanaat","nace":"45.32.02","desc":"Motorlu Kara Taşıtlarının Parça ve Aksesuarlarının Perakende Ticareti"},
+  'dijital-pazarlama-ajansi': {"name":"Dijital Pazarlama Ajansı","emoji":"📢","category":"Finans ve Hizmet","nace":"73.11.01","desc":"Reklam Ajanslarının Faaliyetleri (Dijital medya, SEO)","isAdvanced":true},
+  'mobilya-dekorasyon': {"name":"Mobilya ve Dekorasyon","emoji":"🛋️","category":"Perakende ve Zanaat","nace":"47.59.01","desc":"Ev Mobilyalarının Perakende Ticareti"},
+  'cilingir-anahtar': {"name":"Çilingir ve Anahtarcı","emoji":"🔑","category":"Perakende ve Zanaat","nace":"95.29.03","desc":"Kilit ve Anahtar Tamiri, Çilingirlik Hizmetleri"},
+  'oto-tamir-mekanik': {"name":"Oto Tamir ve Bakım","emoji":"🔧","category":"Otomotiv ve Sanayi","nace":"45.20.01","desc":"Motorlu Kara Taşıtlarının Genel Bakım ve Onarım Hizmetleri","isAdvanced":true},
 };
 
 for (const [id, def] of Object.entries(DEFAULT_NACE_MAPPING)) {
@@ -650,6 +650,6 @@ export const ALL_SECTOR_INCENTIVE_PROFILES: SectorIncentiveProfile[] = Object.va
 export function getSectorIncentiveProfile(sectorId: string): SectorIncentiveProfile {
   return (
     SECTOR_INCENTIVE_PROFILES[sectorId] ||
-    SECTOR_INCENTIVE_PROFILES['yazilim-ajans']
+    SECTOR_INCENTIVE_PROFILES['kafe-kahve']
   );
 }

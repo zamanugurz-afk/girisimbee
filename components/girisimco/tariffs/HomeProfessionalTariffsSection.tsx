@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import {
   Scale,
   Calculator,
@@ -13,6 +14,7 @@ import {
   Printer,
   Sparkles,
   Layers,
+  ChevronLeft,
   ChevronRight,
   ShieldCheck,
   Building2,
@@ -34,13 +36,13 @@ import {
 import { GC_PAGE_CONTAINER_CLASS, GC_COCKPIT_CARD_HEIGHT_CLASS } from '@/components/girisimco/home/layout-scale.config';
 import { TURKEY_CITY_RENTAL_RATES } from '@/features/business-setup/data/district-rental-rates';
 import { cn } from '@/lib/utils';
+import { AnimatedJobIcon } from './AnimatedJobIcon';
 import { useBodyScrollLock } from '@/features/common/hooks/use-body-scroll-lock';
 import { TURKEY_CITY_DISTRICTS } from '@/features/merchant-referral/data/merchant-referral-catalog';
 import {
   PROFESSION_TARIFFS_CATALOG,
   getProfessionTariffById,
   getProfessionsByCategoryGroup,
-  TARIFF_CATEGORY_GROUPS,
   LEGAL_BASES_REGISTRY,
   getRegionalTariffMultiplier,
   calculateSingleJobTariff,
@@ -158,16 +160,19 @@ export function HomeProfessionalTariffsSection({
     return filteredProfessions[0] || PROFESSION_TARIFFS_CATALOG[0];
   }, [selectedProfessionId, filteredProfessions]);
 
-  // 3. Orta Sütun Alt Kategori ve İş Arama
+  // 3. Orta Sütun Alt Kategori, İş Arama ve Sayfalama
   const [selectedSubCategory, setSelectedSubCategory] = useState<string>('Tümü');
   const [jobSearch, setJobSearch] = useState<string>('');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
+  const [jobPage, setJobPage] = useState<number>(1);
+  const JOBS_PER_PAGE = 6;
 
   // Meslek değiştiğinde alt kategoriyi 'Tümü'ne sıfırla
   const handleSelectProfession = (profId: string) => {
     setSelectedProfessionId(profId);
     setSelectedSubCategory('Tümü');
     setJobSearch('');
+    setJobPage(1);
     onProfessionChange?.(profId);
   };
 
@@ -189,6 +194,13 @@ export function HomeProfessionalTariffsSection({
     }
     return items;
   }, [activeProfession, selectedSubCategory, jobSearch]);
+
+  const totalJobPages = Math.max(1, Math.ceil(displayedJobs.length / JOBS_PER_PAGE));
+  const paginatedJobs = useMemo(() => {
+    const safePage = Math.min(jobPage, totalJobPages);
+    const start = (safePage - 1) * JOBS_PER_PAGE;
+    return displayedJobs.slice(start, start + JOBS_PER_PAGE);
+  }, [displayedJobs, jobPage, totalJobPages]);
 
   // 5. İnteraktif İş Seçimi ve Sepet Miktar Hesaplama
   const [selectedJobIds, setSelectedJobIds] = useState<string[]>(['avukat-agir-ceza']);
@@ -284,109 +296,86 @@ export function HomeProfessionalTariffsSection({
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch lg:h-full min-h-0">
           {/* ===================================================================== */}
-          {/* A. SOL SÜTUN: ÇERÇEVELİ LOKASYON VE MESLEK KATALOĞU (lg:col-span-3)    */}
+          {/* A. SOL SÜTUN: LOKASYON SEÇİMİ & MESLEK GRUPLARI (BENİM REFERANSIM İLE AYNI MİMARİ) */}
           {/* ===================================================================== */}
-          <div className="lg:col-span-3 flex flex-col gap-3 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-5 lg:pb-0 lg:pr-5 lg:h-full min-h-0 overflow-hidden">
-            {/* 1. Lokasyon Seçici Kartı (81 İl ve İlçe — Kokpit Standardı) */}
-            <div className="p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs space-y-2 shrink-0">
-              <div className="flex items-center justify-between gap-2">
-                <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block">
-                  Hizmet Lokasyonu (81 İl)
-                </label>
-                <span className="text-[10px] font-bold text-sky-700 dark:text-sky-300 bg-sky-500/10 px-2 py-0.5 rounded-full tabular-nums shrink-0">
-                  {regionalInfo.multiplier.toFixed(2)}x Çarpan
-                </span>
-              </div>
-
-              <div className="grid grid-cols-2 gap-1.5">
-                <select
-                  aria-label="İl Seçimi"
-                  value={selectedCity}
-                  onChange={(e) => handleCityChange(e.target.value)}
-                  className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-sky-500/40 cursor-pointer"
-                >
-                  {cityOptions.map((c) => (
-                    <option key={c} value={c}>
-                      {TURKEY_CITY_RENTAL_RATES[c]?.plate
-                        ? `${c} (${TURKEY_CITY_RENTAL_RATES[c].plate})`
-                        : c}
-                    </option>
-                  ))}
-                </select>
-
-                <select
-                  aria-label="İlçe Seçimi"
-                  value={selectedDistrict}
-                  onChange={(e) => handleDistrictChange(e.target.value)}
-                  className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-sky-500/40 cursor-pointer"
-                >
-                  {districtOptions.map((d) => (
-                    <option key={d} value={d}>
-                      {d}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            {/* 2. Seçili Meslek Başlıklı Tam Yükseklik Meslek Listesi Kartı */}
-            <div className="flex-1 min-h-0 flex flex-col p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs overflow-hidden">
-              {/* Seçili Meslek Başlığı */}
-              <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-100 dark:border-zinc-800 shrink-0">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="text-base shrink-0 p-1.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200/70 dark:border-zinc-700 leading-none">
-                    {activeProfession.iconEmoji}
+          <div className="lg:col-span-3 flex flex-col justify-between space-y-4 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-5 lg:pb-0 lg:pr-5 lg:h-full min-h-0">
+            <div className="flex flex-col flex-1 min-h-0">
+              {/* 1. Lokasyon Seçimi (81 İl ve İlçe — Kokpit Standardı) */}
+              <div className="mb-3 space-y-1.5 shrink-0">
+                <div className="flex items-center justify-between gap-2">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
+                    Lokasyon Seçimi (81 İl)
+                  </label>
+                  <span className="text-[10px] font-bold text-sky-700 dark:text-sky-300 bg-sky-500/10 px-2 py-0.5 rounded-full tabular-nums shrink-0">
+                    {regionalInfo.multiplier.toFixed(2)}x Çarpan
                   </span>
-                  <div className="min-w-0">
-                    <h4 className="text-xs font-bold text-slate-900 dark:text-zinc-100 truncate leading-tight">
-                      {activeProfession.shortTitle}
-                    </h4>
-                    <p className="text-[10.5px] text-sky-700 dark:text-sky-400 font-semibold truncate mt-0.5">
-                      {activeProfession.officialBadge}
-                    </p>
-                  </div>
                 </div>
-                <span className="text-[10.5px] font-bold text-sky-700 dark:text-sky-300 bg-sky-500/10 px-2 py-0.5 rounded-full tabular-nums shrink-0">
-                  {activeProfession.jobItems.length} Kalem
-                </span>
+
+                <div className="grid grid-cols-2 gap-1.5">
+                  <select
+                    aria-label="İl Seçimi"
+                    value={selectedCity}
+                    onChange={(e) => handleCityChange(e.target.value)}
+                    className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-sky-500/40 cursor-pointer"
+                  >
+                    {cityOptions.map((c) => (
+                      <option key={c} value={c}>
+                        {TURKEY_CITY_RENTAL_RATES[c]?.plate
+                          ? `${c} (${TURKEY_CITY_RENTAL_RATES[c].plate})`
+                          : c}
+                      </option>
+                    ))}
+                  </select>
+
+                  <select
+                    aria-label="İlçe Seçimi"
+                    value={selectedDistrict}
+                    onChange={(e) => handleDistrictChange(e.target.value)}
+                    className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 px-2 text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-sky-500/40 cursor-pointer"
+                  >
+                    {districtOptions.map((d) => (
+                      <option key={d} value={d}>
+                        {d}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
 
-              {/* Kategori Grubu Seçici */}
-              <div className="flex items-center gap-1 overflow-x-auto no-scrollbar pb-2 shrink-0">
-                {TARIFF_CATEGORY_GROUPS.map((grp) => {
-                  const isActive = selectedGroupId === grp.id;
-                  return (
+              {/* 2. Esnaf / Meslek Grubu Arama */}
+              <div className="mb-2.5 space-y-1.5 shrink-0">
+                <div className="flex items-center justify-between gap-2">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
+                    Esnaf / Meslek Grubu
+                  </label>
+                  <span className="text-[10.5px] font-bold text-sky-700 dark:text-sky-300 bg-sky-500/10 px-2 py-0.5 rounded-full tabular-nums shrink-0">
+                    {activeProfession.jobItems.length} Kalem
+                  </span>
+                </div>
+
+                <div className="relative flex items-center">
+                  <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+                  <input
+                    type="text"
+                    placeholder="Meslek ara (örn: Avukat, SMMM)..."
+                    value={professionSearch}
+                    onChange={(e) => setProfessionSearch(e.target.value)}
+                    className="h-10 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 pl-8 pr-8 text-xs font-semibold text-foreground placeholder:text-muted-foreground placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-sky-500/40"
+                  />
+                  {professionSearch && (
                     <button
-                      key={grp.id}
                       type="button"
-                      onClick={() => setSelectedGroupId(grp.id)}
-                      className={cn(
-                        'px-2 py-1 rounded-lg text-[10.5px] font-bold whitespace-nowrap transition-all shrink-0 cursor-pointer',
-                        isActive
-                          ? 'bg-sky-600 text-white shadow-2xs'
-                          : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white',
-                      )}
+                      onClick={() => setProfessionSearch('')}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                     >
-                      {grp.label}
+                      <X className="w-3.5 h-3.5" />
                     </button>
-                  );
-                })}
+                  )}
+                </div>
               </div>
 
-              {/* Meslek Arama Çubuğu */}
-              <div className="relative mb-2 shrink-0">
-                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-                <input
-                  type="text"
-                  placeholder="Meslek ara (örn: Avukat, SMMM, Mimar)..."
-                  value={professionSearch}
-                  onChange={(e) => setProfessionSearch(e.target.value)}
-                  className="h-8.5 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 pl-8 pr-3 text-xs font-semibold text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-sky-500/40"
-                />
-              </div>
-
-              {/* Meslekler Dikey Listesi (Kalan Tüm Alanı Doldurur) */}
-              <div className="flex-1 overflow-y-auto pr-1 space-y-1.5 tariffs-scroll-container min-h-0">
+              {/* 3. Dikey Meslek Listesi (Kalan Tüm Alanı Doldurur) */}
+              <div className="flex-1 min-h-0 h-[400px] lg:h-auto overflow-y-auto space-y-2 pr-1 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-zinc-800">
                 {filteredProfessions.map((prof) => {
                   const isSelected = activeProfession.id === prof.id;
                   return (
@@ -394,53 +383,48 @@ export function HomeProfessionalTariffsSection({
                       key={prof.id}
                       type="button"
                       onClick={() => handleSelectProfession(prof.id)}
+                      title={prof.shortTitle}
                       className={cn(
-                        'w-full text-left p-2 rounded-xl border transition-all duration-200 flex items-center justify-between gap-2 cursor-pointer group',
+                        'w-full flex items-center justify-between p-2.5 rounded-xl text-left transition-all duration-200 group border cursor-pointer',
                         isSelected
-                          ? 'bg-sky-50/90 dark:bg-sky-950/30 border-sky-500/70 shadow-2xs ring-1 ring-sky-500/20'
-                          : 'bg-white/80 dark:bg-zinc-800/60 border-slate-200/80 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800',
+                          ? 'bg-sky-500/15 border-sky-500/60 text-slate-900 dark:text-white shadow-xs font-bold ring-1 ring-sky-500/30'
+                          : 'bg-white/60 dark:bg-zinc-900/40 border-slate-200/60 dark:border-zinc-800/60 text-slate-700 dark:text-zinc-300 hover:border-slate-300 dark:hover:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800/40 font-medium',
                       )}
                     >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="text-lg select-none shrink-0 group-hover:scale-110 transition-transform">
-                          {prof.iconEmoji}
-                        </span>
-                        <div className="min-w-0">
-                          <h4
-                            className={cn(
-                              'text-xs font-bold truncate leading-tight',
-                              isSelected
-                                ? 'text-sky-900 dark:text-sky-200'
-                                : 'text-slate-800 dark:text-zinc-200',
-                            )}
-                          >
-                            {prof.shortTitle}
-                          </h4>
-                          <p className="text-[10px] text-muted-foreground truncate leading-tight mt-0.5">
-                            {prof.categoryGroupTitle}
-                          </p>
-                        </div>
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="text-base shrink-0">{prof.iconEmoji}</span>
+                        <span className="text-xs truncate font-medium">{prof.shortTitle}</span>
                       </div>
-
-                      <div className="flex flex-col items-end shrink-0">
-                        <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-700/60 text-slate-700 dark:text-zinc-300 tabular-nums">
-                          {prof.jobItems.length} Kalem
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <span
+                          className={cn(
+                            'text-[10px] px-2 py-0.5 rounded-full font-bold tabular-nums border',
+                            isSelected
+                              ? 'bg-sky-500/20 text-sky-900 dark:text-sky-200 border-sky-500/30'
+                              : 'bg-slate-100 dark:bg-zinc-800 text-muted-foreground border-transparent',
+                          )}
+                        >
+                          {prof.jobItems.length}
                         </span>
                       </div>
                     </button>
                   );
                 })}
-              </div>
 
-              {/* İnce Tek Satır Resmi Tebliğ Dipnotu (Alt kart kaldırıldı) */}
-              <div
-                className="pt-2 mt-2 border-t border-slate-100 dark:border-zinc-800 flex items-center gap-1.5 text-[10.5px] text-muted-foreground shrink-0"
-                title={`${activeProfession.officialBadge} — ${activeProfession.governingBody}`}
-              >
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <span className="truncate font-semibold text-slate-700 dark:text-zinc-300">
-                  {activeProfession.governingBody}
-                </span>
+                {filteredProfessions.length === 0 && (
+                  <div className="p-3 rounded-xl bg-slate-100/60 dark:bg-zinc-800/40 border border-slate-200/60 dark:border-zinc-800 text-center py-4">
+                    <p className="text-xs text-muted-foreground">
+                      &ldquo;{professionSearch}&rdquo; ile eşleşen meslek bulunamadı.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Sol Alt Bilgi Kartı (Benim Referansım & Lokasyon Radarı Standardı) */}
+            <div className="p-3 rounded-xl bg-slate-100/70 dark:bg-zinc-800/50 border border-slate-200/70 dark:border-zinc-700/60 text-[11px] text-muted-foreground leading-relaxed shrink-0">
+              <div>
+                ⚖️ <strong>{activeProfession.officialBadge}:</strong> {activeProfession.governingBody}
               </div>
             </div>
           </div>
@@ -449,45 +433,103 @@ export function HomeProfessionalTariffsSection({
           {/* B. ORTA SÜTUN: İŞ KALEMLERİ & TARİFE KARTLARI (lg:col-span-6)           */}
           {/* ===================================================================== */}
           <div className="lg:col-span-6 flex flex-col justify-between space-y-2 lg:h-full min-h-0 overflow-hidden">
-            {/* Üst Bilgi Barı & Alt Kategori Hapları (Kalabalığı Önleyen Sade & Nizamlı Düzen) */}
-            <div className="flex flex-col space-y-1.5 shrink-0">
-              {/* Alt Uzmanlık Alanı Hapları */}
-              <div className="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 w-full">
-                {activeProfession.subCategories.map((sub) => {
-                  const isSubActive = selectedSubCategory === sub;
-                  return (
-                    <button
-                      key={sub}
-                      type="button"
-                      onClick={() => setSelectedSubCategory(sub)}
-                      className={cn(
-                        'px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition-all shrink-0 cursor-pointer',
-                        isSubActive
-                          ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xs'
-                          : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white',
-                      )}
-                    >
-                      {sub}
-                    </button>
-                  );
-                })}
+            <div className={cn('flex-1 min-h-0 flex flex-col space-y-3.5', viewMode === 'cards' && 'justify-center')}>
+            {/* Üst Bilgi Barı: Arama + Tümü Butonu & Simetrik Alt Kategori Gridi */}
+            <div className="flex flex-col space-y-2.5 shrink-0">
+              {/* Üst Satır: Arama Çubuğu + Tümü Butonu (İlk açılışta Tümü seçili) */}
+              <div className="flex items-center gap-2">
+                <div className="relative flex-1">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+                  <input
+                    type="text"
+                    placeholder={getProfessionSearchPlaceholder(activeProfession)}
+                    value={jobSearch}
+                    onChange={(e) => {
+                      setJobSearch(e.target.value);
+                      setJobPage(1);
+                    }}
+                    className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 pl-8 pr-3 text-xs font-medium text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-sky-500/40"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedSubCategory('Tümü');
+                    setJobPage(1);
+                  }}
+                  className={cn(
+                    'h-9 px-3.5 rounded-xl font-bold whitespace-nowrap text-xs flex items-center gap-1.5 shrink-0 transition-all cursor-pointer',
+                    selectedSubCategory === 'Tümü'
+                      ? 'bg-sky-600 text-white shadow-xs shadow-sky-500/20'
+                      : 'bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700 hover:bg-sky-50 hover:text-sky-700',
+                  )}
+                >
+                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                  <span>Tümü ({activeProfession.jobItems.length})</span>
+                </button>
               </div>
 
-              {/* İş Kalemi Hızlı Arama */}
-              <div className="relative">
-                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-                <input
-                  type="text"
-                  placeholder={getProfessionSearchPlaceholder(activeProfession)}
-                  value={jobSearch}
-                  onChange={(e) => setJobSearch(e.target.value)}
-                  className="h-8 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 pl-8 pr-3 text-xs font-semibold text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/40"
-                />
-              </div>
+              {/* Simetrik Alt Kategori Grid'i */}
+              {(() => {
+                const subCats = activeProfession.subCategories.filter((s) => s !== 'Tümü');
+                if (subCats.length === 0) return null;
+                const isFourCols = subCats.length === 4;
+
+                return (
+                  <div
+                    key={`subcats-${activeProfession.id}`}
+                    className={cn(
+                      'grid gap-2 pb-1 border-b border-slate-100 dark:border-zinc-800',
+                      isFourCols ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-2 sm:grid-cols-3',
+                    )}
+                  >
+                    {subCats.map((sub, idx) => {
+                      const isSubActive = selectedSubCategory === sub;
+                      return (
+                        <motion.button
+                          key={sub}
+                          type="button"
+                          initial={{ opacity: 0, y: 10, scale: 0.92 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          whileHover={{ y: -2.5, scale: 1.03 }}
+                          whileTap={{ scale: 0.94 }}
+                          transition={{ duration: 0.32, delay: idx * 0.045, ease: 'easeOut' }}
+                          onClick={() => {
+                            setSelectedSubCategory(sub);
+                            setJobPage(1);
+                          }}
+                          title={sub}
+                          className={cn(
+                            'relative h-8 w-full px-2 rounded-xl font-semibold text-[11px] flex items-center justify-center gap-1.5 truncate transition-colors cursor-pointer border overflow-hidden',
+                            isSubActive
+                              ? 'bg-sky-500/15 border-sky-500 text-sky-800 dark:text-sky-300 font-bold shadow-sm ring-1 ring-sky-500/25'
+                              : 'bg-white dark:bg-zinc-900/60 border-slate-200/80 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 hover:border-sky-300 dark:hover:border-zinc-700 hover:bg-sky-50/40 dark:hover:bg-zinc-800/40',
+                          )}
+                        >
+                          {isSubActive && (
+                            <motion.span
+                              layoutId="tariff-subcat-active"
+                              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+                              className="absolute inset-0 bg-sky-500/15 pointer-events-none"
+                            />
+                          )}
+                          <span className="relative z-10 shrink-0 inline-flex items-center justify-center">
+                            <AnimatedJobIcon text={sub} size="sm" />
+                          </span>
+                          <span className="relative z-10 truncate">{sub}</span>
+                        </motion.button>
+                      );
+                    })}
+                  </div>
+                );
+              })()}
             </div>
 
-            {/* İş Kalemleri Listesi / Kartları (Scrollable) */}
-            <div className="flex-1 overflow-y-auto pr-1 space-y-2 tariffs-scroll-container min-h-0">
+            {/* İş Kalemleri Alanı: 3x2 Kompakt Grid (Sayfalı) veya Kompakt Liste */}
+            <div className={cn(
+              viewMode === 'table' ? 'flex-1 min-h-0 overflow-y-auto pr-1 space-y-2 tariffs-scroll-container' : '',
+            )}>
               {displayedJobs.length === 0 ? (
                 <div className="h-48 flex flex-col items-center justify-center text-center p-4 rounded-2xl bg-slate-50 dark:bg-zinc-800/40 border border-dashed border-slate-200 dark:border-zinc-800">
                   <Search className="w-8 h-8 text-muted-foreground mb-2 opacity-50" />
@@ -600,170 +642,96 @@ export function HomeProfessionalTariffsSection({
                   );
                 })
               ) : (
-                /* SADE ve GÖZÜ YORMAYAN DETAYLI KART GÖRÜNÜMÜ */
-                displayedJobs.map((job) => {
-                  const isSelected = selectedJobIds.includes(job.id);
-                  const calculated = calculateSingleJobTariff(
-                    job,
-                    activeProfession,
-                    selectedCity,
-                    selectedDistrict,
-                    1,
-                  );
+                /* 3x2 KOMPAKT KART GRİDİ (İŞ KURMA ASİSTANI STANDARDI + ANİMASYONLU) */
+                <div
+                  key={`${activeProfession.id}-${selectedSubCategory}-${jobPage}`}
+                  className="grid grid-cols-2 sm:grid-cols-3 gap-3 content-start min-h-[304px]"
+                >
+                  {paginatedJobs.map((job, idx) => {
+                    const isSelected = selectedJobIds.includes(job.id);
+                    const calculated = calculateSingleJobTariff(
+                      job,
+                      activeProfession,
+                      selectedCity,
+                      selectedDistrict,
+                      1,
+                    );
 
-                  return (
-                    <div
-                      key={job.id}
-                      className={cn(
-                        'group relative p-3 sm:p-3.5 rounded-2xl border transition-all duration-200 bg-white dark:bg-zinc-900 flex flex-col justify-between gap-2.5',
-                        isSelected
-                          ? 'border-amber-500/80 bg-amber-500/[0.02] dark:bg-amber-500/[0.03] shadow-xs ring-1 ring-amber-500/20'
-                          : 'border-slate-200/70 dark:border-zinc-800/80 hover:border-slate-300 dark:hover:border-zinc-700 hover:shadow-xs',
-                      )}
-                    >
-                      {/* 1. Üst Satır: Başlık & Aksiyon Butonu */}
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <h4 className="text-xs sm:text-[13.5px] font-bold text-slate-900 dark:text-white leading-snug">
+                    return (
+                      <motion.div
+                        key={job.id}
+                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        whileHover={{ y: -2 }}
+                        whileTap={{ scale: 0.98 }}
+                        transition={{ duration: 0.2, delay: idx * 0.03 }}
+                        onClick={() => toggleJobSelection(job.id)}
+                        title={job.shortDescription}
+                        className={cn(
+                          'p-3 sm:p-3.5 rounded-2xl border-2 transition-colors duration-200 cursor-pointer flex flex-col justify-between select-none relative min-h-[146px]',
+                          isSelected
+                            ? 'border-sky-500 bg-sky-50/50 dark:bg-sky-950/25 shadow-md ring-2 ring-sky-500/20'
+                            : 'border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-slate-300 dark:hover:border-zinc-700 hover:shadow-xs',
+                        )}
+                      >
+                        <div className="space-y-1.5">
+                          <div className="flex items-center justify-between gap-1.5">
+                            <AnimatedJobIcon text={`${job.title} ${job.subCategory}`} size="md" />
+                            <span className="px-1.5 py-0.5 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 text-[10px] font-mono font-bold truncate">
+                              {job.code}
+                            </span>
+                          </div>
+
+                          <div>
+                            <h4 className="text-[12.5px] font-bold text-slate-900 dark:text-zinc-100 leading-snug line-clamp-2">
                               {job.title}
                             </h4>
-                            {job.isPopular && (
-                              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-300 text-[10px] font-bold shrink-0">
-                                <Sparkles className="w-2.5 h-2.5 text-amber-500" />
-                                <span>Popüler</span>
-                              </span>
-                            )}
+                            <span className="text-[10.5px] text-muted-foreground block truncate mt-0.5">
+                              {job.estimatedDuration || job.subCategory} • {job.unit}
+                            </span>
                           </div>
-                          <p className="text-[11px] text-muted-foreground leading-relaxed mt-0.5 line-clamp-2">
-                            {job.shortDescription}
-                          </p>
                         </div>
 
-                        {/* Aksiyon Butonu: Ekle / Stepper */}
-                        <div className="shrink-0 pt-0.5">
-                          {isSelected ? (
-                            <div className="flex items-center gap-1 bg-amber-500 text-white rounded-xl px-2 py-1 shadow-xs">
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  updateJobQuantity(job.id, -1);
-                                }}
-                                className="w-5 h-5 rounded-lg hover:bg-amber-600 flex items-center justify-center font-bold text-xs cursor-pointer transition-colors"
-                                title="Azalt"
-                              >
-                                <Minus className="w-3 h-3" />
-                              </button>
-                              <span className="text-xs font-black px-1.5 select-none whitespace-nowrap min-w-[20px] text-center">
-                                {jobQuantities[job.id] || 1} {job.pricingModel === 'area_m2' ? 'm²' : 'Adet'}
-                              </span>
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  updateJobQuantity(job.id, 1);
-                                }}
-                                className="w-5 h-5 rounded-lg hover:bg-amber-600 flex items-center justify-center font-bold text-xs cursor-pointer transition-colors"
-                                title="Artır"
-                              >
-                                <Plus className="w-3 h-3" />
-                              </button>
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  toggleJobSelection(job.id);
-                                }}
-                                className="ml-1 p-0.5 text-amber-100 hover:text-white rounded-md cursor-pointer transition-colors"
-                                title="Hesaptan Kaldır"
-                              >
-                                <X className="w-3 h-3" />
-                              </button>
-                            </div>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => toggleJobSelection(job.id)}
-                              className="h-7 px-3 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-amber-500 hover:text-white dark:hover:bg-amber-500 dark:hover:text-white"
-                            >
-                              <Plus className="w-3 h-3" />
-                              <span>Hesaba Ekle</span>
-                            </button>
-                          )}
+                        <div className="pt-2 mt-2 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-2">
+                          <span
+                            className="text-[12px] text-amber-700 dark:text-amber-400 font-extrabold tabular-nums truncate"
+                            title={`${selectedDistrict} ortalama piyasa ücreti`}
+                          >
+                            Ort. {formatCurrencyTRY(calculated.calculatedMarketFee)}
+                          </span>
+                          <motion.span
+                            initial={false}
+                            animate={{ scale: isSelected ? [1, 1.18, 1] : 1 }}
+                            transition={{ duration: 0.22 }}
+                            className={cn(
+                              'w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold transition-colors shrink-0',
+                              isSelected
+                                ? 'bg-sky-500 text-white shadow-xs'
+                                : 'bg-slate-100 dark:bg-zinc-800 text-slate-400',
+                            )}
+                          >
+                            ✓
+                          </motion.span>
                         </div>
-                      </div>
-
-                      {/* 2. Tek Parça Yumuşak Tarife Şeridi (Kutu İçinde Kutu Yok — Sade ve Düzenli) */}
-                      <div className="rounded-xl bg-slate-50/90 dark:bg-zinc-800/40 border border-slate-200/60 dark:border-zinc-700/60 p-2 sm:p-2.5 grid grid-cols-3 divide-x divide-slate-200/80 dark:divide-zinc-700/60 text-center">
-                        {/* Yasal Taban */}
-                        <div className="px-1.5 sm:px-2">
-                          <span className="text-[9px] uppercase font-bold tracking-wider text-slate-400 dark:text-zinc-500 block truncate">
-                            Yasal Taban
-                          </span>
-                          <span className="text-xs sm:text-[13px] font-bold text-slate-700 dark:text-zinc-200 block mt-0.5 tabular-nums truncate">
-                            {formatCurrencyTRY(calculated.calculatedFloorFee)}
-                          </span>
-                          <span className="text-[8.5px] text-slate-400 dark:text-zinc-500 block truncate">
-                            Resmi Alt Sınır
-                          </span>
-                        </div>
-
-                        {/* Bölgesel Piyasa (Öne Çıkan, Sıcak) */}
-                        <div className="px-1.5 sm:px-2">
-                          <span className="text-[9px] uppercase font-bold tracking-wider text-amber-600 dark:text-amber-400 block truncate">
-                            Bölgesel Piyasa
-                          </span>
-                          <span className="text-xs sm:text-[14px] font-extrabold text-slate-900 dark:text-white block mt-0.5 tabular-nums truncate">
-                            {formatCurrencyTRY(calculated.calculatedMarketFee)}
-                          </span>
-                          <span className="text-[8.5px] text-amber-600/80 dark:text-amber-400/80 block truncate">
-                            {selectedDistrict} Rayici
-                          </span>
-                        </div>
-
-                        {/* Uzman / Tavan */}
-                        <div className="px-1.5 sm:px-2">
-                          <span className="text-[9px] uppercase font-bold tracking-wider text-slate-400 dark:text-zinc-500 block truncate">
-                            Uzman / Tavan
-                          </span>
-                          <span className="text-xs sm:text-[13px] font-bold text-slate-700 dark:text-zinc-200 block mt-0.5 tabular-nums truncate">
-                            {formatCurrencyTRY(calculated.calculatedCeilingFee)}
-                          </span>
-                          <span className="text-[8.5px] text-slate-400 dark:text-zinc-500 block truncate">
-                            Kıdemli Hizmet
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* 3. Alt Bilgi Dizisi (Zarif ve Tek Satır) */}
-                      <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-zinc-400 pt-0.5">
-                        <div className="flex items-center gap-2">
-                          <span className="flex items-center gap-1">
-                            <Clock className="w-3 h-3 text-slate-400 dark:text-zinc-500" />
-                            <span>{job.estimatedDuration || '1-2 Gün'}</span>
-                          </span>
-                          <span>•</span>
-                          <span>Birim: <strong className="text-slate-600 dark:text-zinc-300 font-semibold">{job.unit}</strong></span>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-mono text-[9px] text-slate-400 dark:text-zinc-500">{job.code}</span>
-                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 font-medium">
-                            {job.subCategory}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })
+                      </motion.div>
+                    );
+                  })}
+                </div>
               )}
             </div>
+            </div>
 
-            {/* Orta Alt: Görünüm Seçici (Kart / Liste), Mevzuat Rozeti ve Seçimleri Sıfırla */}
-            <div className="pt-2 border-t border-slate-200/70 dark:border-zinc-800/80 flex items-center justify-between text-xs shrink-0">
-              <div className="flex items-center gap-1.5 shrink-0">
+            {/* Orta Alt: Sayfalama, Görünüm Seçici (Kart / Liste) ve Seçimleri Sıfırla */}
+            <div className="pt-2 border-t border-slate-200/70 dark:border-zinc-800/80 flex items-center justify-between gap-2 text-xs shrink-0">
+              <div className="flex items-center gap-2 min-w-0">
+                {viewMode === 'cards' && (
+                  <span className="text-[11px] text-muted-foreground font-medium whitespace-nowrap">
+                    Sayfa {Math.min(jobPage, totalJobPages)} / {totalJobPages} ({displayedJobs.length} Hizmet)
+                  </span>
+                )}
+
                 {/* Görünüm Değiştirici (Kart vs Liste) */}
-                <div className="flex items-center rounded-lg bg-slate-100 dark:bg-zinc-800 p-0.5 border border-slate-200/80 dark:border-zinc-700">
+                <div className="flex items-center rounded-lg bg-slate-100 dark:bg-zinc-800 p-0.5 border border-slate-200/80 dark:border-zinc-700 shrink-0">
                   <button
                     type="button"
                     onClick={() => setViewMode('cards')}
@@ -773,7 +741,7 @@ export function HomeProfessionalTariffsSection({
                         ? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-xs'
                         : 'text-slate-500 hover:text-slate-900 dark:hover:text-white',
                     )}
-                    title="Detaylı Kart Görünümü"
+                    title="3x2 Kart Görünümü"
                   >
                     <LayoutGrid className="w-3 h-3" />
                     <span>Kart</span>
@@ -794,20 +762,38 @@ export function HomeProfessionalTariffsSection({
                   </button>
                 </div>
 
-                <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold border border-emerald-500/20">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>2026 Mevzuat</span>
-                </span>
+                {selectedJobIds.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedJobIds([])}
+                    className="text-amber-600 dark:text-amber-400 hover:underline text-[11px] font-bold cursor-pointer whitespace-nowrap"
+                  >
+                    Sıfırla
+                  </button>
+                )}
               </div>
 
-              {selectedJobIds.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setSelectedJobIds([])}
-                  className="text-amber-600 dark:text-amber-400 hover:underline text-[11px] font-bold cursor-pointer"
-                >
-                  Seçimleri Sıfırla
-                </button>
+              {viewMode === 'cards' && totalJobPages > 1 && (
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    disabled={jobPage <= 1}
+                    onClick={() => setJobPage((p) => Math.max(1, p - 1))}
+                    aria-label="Önceki Sayfa"
+                    className="h-7 w-7 rounded-full border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 flex items-center justify-center text-slate-600 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={jobPage >= totalJobPages}
+                    onClick={() => setJobPage((p) => Math.min(totalJobPages, p + 1))}
+                    aria-label="Sonraki Sayfa"
+                    className="h-7 w-7 rounded-full border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 flex items-center justify-center text-slate-600 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               )}
             </div>
           </div>
@@ -940,21 +926,26 @@ export function HomeProfessionalTariffsSection({
                     window.location.hash = '#teklif-al-section';
                   }
                 }}
-                className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-bold transition-all shadow-xs shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                className={cn(
+                  'w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-bold transition-all shadow-xs shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap',
+                  calculatedSelectedJobs.length > 0 && 'animate-pulse ring-4 ring-amber-400/75 shadow-lg shadow-amber-500/35',
+                )}
               >
                 <Zap className="w-4 h-4 shrink-0" />
                 <span>Bu Hesaplama İçin Teklif İste</span>
               </button>
 
-              <div className="grid grid-cols-2 gap-1.5">
-                <button
-                  type="button"
-                  onClick={handleDownloadReport}
-                  className="h-9 px-2 rounded-xl border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
-                >
-                  <FileText className="w-3.5 h-3.5 text-sky-600 shrink-0" />
-                  <span>PDF Rapor</span>
-                </button>
+              <div className={cn('grid gap-1.5', calculatedSelectedJobs.length > 0 ? 'grid-cols-2' : 'grid-cols-1')}>
+                {calculatedSelectedJobs.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleDownloadReport}
+                    className="h-9 px-2 rounded-xl border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  >
+                    <FileText className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                    <span>PDF Rapor</span>
+                  </button>
+                )}
 
                 <button
                   type="button"

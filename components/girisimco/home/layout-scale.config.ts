@@ -17,7 +17,7 @@ export const IS_WIDE_LAYOUT_MODE = true;
  * - Standart Mod (Orijinal dar): max-w-[1280px]
  */
 export const GC_PAGE_CONTAINER_CLASS = IS_WIDE_LAYOUT_MODE
-  ? 'max-w-[1400px]'
+  ? 'max-w-[1360px]'
   : 'max-w-[1280px]';
 
 /**
@@ -83,4 +83,4 @@ export const GC_BENTO_DESC_SIZE_CLASS = IS_WIDE_LAYOUT_MODE
  * 5. Benim Referansım, 6. Ortalama Mesleki Ücretler, 7. Teklif Al ve Karşılaştır.
  * Tüm sekmeler bu tek merkezî yükseklik sabitine bağlanır (asla farklı yükseklikte görünmez).
  */
-export const GC_COCKPIT_CARD_HEIGHT_CLASS = 'lg:h-[852px]';
+export const GC_COCKPIT_CARD_HEIGHT_CLASS = 'lg:h-[812px]';

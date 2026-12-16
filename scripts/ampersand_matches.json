@@ -1,0 +1,417 @@
+[
+  {
+    "file": "components\\girisimco\\home\\HomeInvestmentRadarSection.tsx",
+    "lineNum": 856,
+    "line": "<div>💡 <strong>Çift Sektör Analizi:</strong> En fazla 2 sektör seçerek haritada aynı anda (🔴 Kırmızı & 🔵 Mavi) karşılaştırabilirsiniz.</div>"
+  },
+  {
+    "file": "components\\radar\\InvestmentRadarClient.tsx",
+    "lineNum": 967,
+    "line": "<div>💡 <strong>Çift Sektör Analizi:</strong> En fazla 2 sektör seçerek haritada aynı anda (🔴 Kırmızı & 🔵 Mavi) karşılaştırabilirsiniz.</div>"
+  },
+  {
+    "file": "components\\ui\\alert.tsx",
+    "lineNum": 24,
+    "line": "React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof alertVariants>"
+  },
+  {
+    "file": "features\\account\\components\\AccountPhoneVerifyDialog.tsx",
+    "lineNum": 26,
+    "line": "onVerified: (next: Pick<AccountProfile, 'phone' | 'phoneVerified'> & Partial<AccountProfile>) => void;"
+  },
+  {
+    "file": "features\\authentication\\factories\\user.factory.ts",
+    "lineNum": 5,
+    "line": "export function createUser(overrides: Partial<User> & Pick<User, 'email' | 'passwordHash'>): User {"
+  },
+  {
+    "file": "features\\authentication\\factories\\verification.factory.ts",
+    "lineNum": 5,
+    "line": "export function createVerification(overrides: Partial<Verification> & Pick<Verification, 'userId' | 'type'>): Verification {"
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "lineNum": 454,
+    "line": "{ id: 'fire_ext', name: 'Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Kiti', category: 'mandatory', unitCost: 3500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Adet', scalesWithM2: true, m2Ratio: 100, regulatoryNote: 'Yangın Yönetmeliği Md. 99.' },"
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "lineNum": 1146,
+    "line": "{ id: 'paint_meter', name: 'Dijital Boya Kalınlık Ölçüm Cihazları (2 Adet) & OBD Arıza Tespit Cihazı', category: 'core_tech', unitCost: 26000, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set' },"
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "lineNum": 1488,
+    "line": "{ id: 'fire_ext', name: 'Yangın Söndürme Tüpü (6kg ABC) & Yangın Battaniyesi', category: 'mandatory', unitCost: 4500, defaultQty: 1, minQty: 1, isLocked: true, unitLabel: 'Set', scalesWithM2: true, m2Ratio: 75 },"
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "lineNum": 1491,
+    "line": "{ id: 'planetary_mixer', name: 'Planet Mikser (20 Litre) & Hamur Yoğurma Makinesi', category: 'machinery', unitCost: 38000, defaultQty: 1, minQty: 1, isLocked: false, unitLabel: 'Set' },"
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "lineNum": 1707,
+    "line": "\"name\": \"Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Seti\","
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "lineNum": 2114,
+    "line": "\"name\": \"Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Seti\","
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "lineNum": 2295,
+    "line": "\"name\": \"Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Kiti\","
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "lineNum": 2481,
+    "line": "\"name\": \"Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Kiti\","
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "lineNum": 2843,
+    "line": "\"name\": \"Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Seti\","
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "lineNum": 3193,
+    "line": "\"name\": \"Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Kiti\","
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "lineNum": 3292,
+    "line": "\"name\": \"Dönen Işıklı Orijinal Berber Direği (Barber Pole) & Dış Tabela\","
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "lineNum": 3556,
+    "line": "\"name\": \"Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Kiti\","
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "lineNum": 3727,
+    "line": "\"name\": \"Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Kiti\","
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "lineNum": 3887,
+    "line": "\"name\": \"Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Kiti\","
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "lineNum": 4378,
+    "line": "\"legalBasis\": \"Çocuk Oyun Alanları Güvenlik Standardı (TS EN 1176/1177) & Belediye Ruhsatı\","
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "lineNum": 4549,
+    "line": "\"legalBasis\": \"Kiralık Araç Bildirim Sistemi (KABİS) & Ticaret Bakanlığı Yetki Belgesi\","
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "lineNum": 4739,
+    "line": "\"name\": \"Yangın Söndürme Tüpü (6kg KKT) & İlk Yardım Seti\","
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "lineNum": 4773,
+    "line": "\"name\": \"Orijinal Şasi No (VIN) & TecDoc Parça Arama Bilgisayar İstasyonu\","
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "lineNum": 5067,
+    "line": "\"name\": \"Yangın Söndürme Tüpü (6kg ABC) & Yangın Dolabı\","
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "lineNum": 5207,
+    "line": "\"name\": \"Yangın Söndürme Tüpü (6kg ABC) & İlk Yardım Kiti\","
+  },
+  {
+    "file": "features\\categories\\factories\\category.factory.ts",
+    "lineNum": 20,
+    "line": "export function createCategory(overrides: Partial<Category> & Pick<Category, 'slug' | 'name' | 'accentColor'>): Category {"
+  },
+  {
+    "file": "features\\common\\master-sectors-registry.ts",
+    "lineNum": 126,
+    "line": "primaryAuthority: 'T.C. Ticaret Bakanlığı (TTBS) & Emlakçılar Odası',"
+  },
+  {
+    "file": "features\\common\\master-sectors-registry.ts",
+    "lineNum": 171,
+    "line": "primaryAuthority: 'Türkiye Barolar Birliği (TBB) & İlgili İl Barosu',"
+  },
+  {
+    "file": "features\\common\\master-sectors-registry.ts",
+    "lineNum": 321,
+    "line": "primaryAuthority: 'Türk Standardları Enstitüsü (TSE 13805) & Ticaret Bakanlığı',"
+  },
+  {
+    "file": "features\\companies\\factories\\company.factory.ts",
+    "lineNum": 5,
+    "line": "export function createCompany(overrides: Partial<Company> & Pick<Company, 'ownerId' | 'name'>): Company {"
+  },
+  {
+    "file": "features\\favorites\\factories\\favorite.factory.ts",
+    "lineNum": 5,
+    "line": "export function createFavorite(overrides: Partial<Favorite> & Pick<Favorite, 'userId' | 'listingId'>): Favorite {"
+  },
+  {
+    "file": "features\\legal\\lib\\cookie-prefs.ts",
+    "lineNum": 38,
+    "line": "prefs: Omit<CookiePrefs, 'necessary' | 'updatedAt'> & Partial<CookiePrefs>,"
+  },
+  {
+    "file": "features\\legal-assistant\\data\\legal-application-roadmap.ts",
+    "lineNum": 532,
+    "line": "step3Title: 'Hizmet İhracatçıları Birliği (HİB) & %80 Vergi İstisnası',"
+  },
+  {
+    "file": "features\\legal-assistant\\data\\legal-application-roadmap.ts",
+    "lineNum": 1102,
+    "line": "\"institution3\": \"İl Emniyet Müdürlüğü (KABİS) & Ticaret İl Müdürlüğü\","
+  },
+  {
+    "file": "features\\listings\\factories\\application.factory.ts",
+    "lineNum": 6,
+    "line": "overrides: Partial<Application> & Pick<Application, 'listingId' | 'applicantId'>,"
+  },
+  {
+    "file": "features\\listings\\factories\\attachment.factory.ts",
+    "lineNum": 6,
+    "line": "overrides: Partial<Attachment> & Pick<Attachment, 'listingId' | 'uploadedById' | 'name' | 'type' | 'mimeType' | 'url' | 'sizeBytes'>,"
+  },
+  {
+    "file": "features\\listings\\factories\\listing-type.factory.ts",
+    "lineNum": 6,
+    "line": "overrides: Partial<ListingType> & Pick<ListingType, 'categoryId' | 'slug' | 'name' | 'fieldSchema'>,"
+  },
+  {
+    "file": "features\\listings\\factories\\listing.factory.ts",
+    "lineNum": 7,
+    "line": "overrides: Partial<Listing> & Pick<Listing, 'ownerId' | 'categoryId' | 'listingTypeId' | 'title' | 'shortDescription'>,"
+  },
+  {
+    "file": "features\\listings\\factories\\tag.factory.ts",
+    "lineNum": 5,
+    "line": "export function createTag(overrides: Partial<Tag> & Pick<Tag, 'slug' | 'name'>): Tag {"
+  },
+  {
+    "file": "features\\listings\\lib\\listing-form-publish.mapper.ts",
+    "lineNum": 290,
+    "line": "return { ...listingFormValuesToFranchiseGivePayload(values) } as Record<string, unknown> & { flow: 'give' };"
+  },
+  {
+    "file": "features\\listings\\repository\\supabase\\listing.mapper.ts",
+    "lineNum": 122,
+    "line": "listing: Partial<Listing> & Pick<Listing, 'ownerId' | 'categoryId' | 'listingTypeId' | 'title' | 'shortDescription' | 'slug'>,"
+  },
+  {
+    "file": "features\\messaging\\factories\\messaging.factory.ts",
+    "lineNum": 7,
+    "line": "overrides: Partial<Conversation> & Pick<Conversation, 'participantIds'>,"
+  },
+  {
+    "file": "features\\messaging\\factories\\messaging.factory.ts",
+    "lineNum": 27,
+    "line": "overrides: Partial<Message> & Pick<Message, 'conversationId' | 'senderId' | 'body'>,"
+  },
+  {
+    "file": "features\\notifications\\factories\\notification.factory.ts",
+    "lineNum": 6,
+    "line": "overrides: Partial<Notification> & Pick<Notification, 'userId' | 'type' | 'title' | 'body'>,"
+  },
+  {
+    "file": "features\\profiles\\factories\\module-profile.factory.ts",
+    "lineNum": 28,
+    "line": "overrides: Partial<EntrepreneurProfile> & Pick<EntrepreneurProfile, 'profileId'>,"
+  },
+  {
+    "file": "features\\profiles\\factories\\module-profile.factory.ts",
+    "lineNum": 60,
+    "line": "overrides: Partial<InvestorProfile> & Pick<InvestorProfile, 'profileId'>,"
+  },
+  {
+    "file": "features\\profiles\\factories\\module-profile.factory.ts",
+    "lineNum": 92,
+    "line": "overrides: Partial<CandidateProfile> & Pick<CandidateProfile, 'profileId'>,"
+  },
+  {
+    "file": "features\\profiles\\factories\\module-profile.factory.ts",
+    "lineNum": 125,
+    "line": "overrides: Partial<EmployerProfile> & Pick<EmployerProfile, 'profileId'>,"
+  },
+  {
+    "file": "features\\profiles\\factories\\module-profile.factory.ts",
+    "lineNum": 150,
+    "line": "overrides: Partial<FounderProfile> & Pick<FounderProfile, 'profileId'>,"
+  },
+  {
+    "file": "features\\profiles\\factories\\module-profile.factory.ts",
+    "lineNum": 181,
+    "line": "overrides: Partial<FranchiseProfile> & Pick<FranchiseProfile, 'profileId'>,"
+  },
+  {
+    "file": "features\\profiles\\factories\\profile.factory.ts",
+    "lineNum": 5,
+    "line": "export function createProfile(overrides: Partial<Profile> & Pick<Profile, 'userId' | 'displayName'>): Profile {"
+  },
+  {
+    "file": "features\\radar\\lib\\spatial-calculator.ts",
+    "lineNum": 274,
+    "line": "title: 'Hızlı Al-Götür (Grab ve Go) & Kahve Aboneliği',"
+  },
+  {
+    "file": "features\\radar\\lib\\spatial-calculator.ts",
+    "lineNum": 394,
+    "line": "title: 'Sağlıklı Kase (Bowl) & Akdeniz Mutfağı Ekspres',"
+  },
+  {
+    "file": "features\\radar\\services\\overpass-poi.service.ts",
+    "lineNum": 1127,
+    "line": "tattoo_studio: { keyword: 'dövme stüdyosu OR dövmeci OR tattoo studio OR piercing', fallbackLabel: 'Dövme (Tattoo) & Piercing Stüdyosu' },"
+  },
+  {
+    "file": "features\\shared\\factories\\moderation.factory.ts",
+    "lineNum": 7,
+    "line": "export function createReport(overrides: Partial<Report> & Pick<Report, 'reporterId' | 'entityType' | 'entityId' | 'reason'>): Report {"
+  },
+  {
+    "file": "features\\shared\\factories\\moderation.factory.ts",
+    "lineNum": 25,
+    "line": "export function createActivity(overrides: Partial<Activity> & Pick<Activity, 'verb' | 'entityType' | 'entityId' | 'summary'>): Activity {"
+  },
+  {
+    "file": "features\\shared\\factories\\moderation.factory.ts",
+    "lineNum": 41,
+    "line": "export function createSubscription(overrides: Partial<Subscription> & Pick<Subscription, 'userId' | 'plan'>): Subscription {"
+  },
+  {
+    "file": "features\\shared\\factories\\report.factory.ts",
+    "lineNum": 6,
+    "line": "overrides: Partial<Report> & Pick<Report, 'reporterId' | 'entityType' | 'entityId' | 'reason'>,"
+  },
+  {
+    "file": "app\\api\\companies\\mine\\route.ts",
+    "lineNum": 63,
+    "line": "'Hizmet & Ticaret',"
+  },
+  {
+    "file": "app\\api\\cron\\monthly-sync\\route.ts",
+    "lineNum": 100,
+    "line": "'Resmi Mevzuat & Harç Konfigürasyonu',"
+  },
+  {
+    "file": "app\\api\\cron\\monthly-sync\\route.ts",
+    "lineNum": 101,
+    "line": "'İş Kurma Asistanı Finansal & Kira Rayiçleri',"
+  },
+  {
+    "file": "app\\api\\cron\\monthly-sync\\route.ts",
+    "lineNum": 102,
+    "line": "'Hukuk Asistanı Başvuru & MERSİS Harçları',"
+  },
+  {
+    "file": "app\\api\\cron\\monthly-sync\\route.ts",
+    "lineNum": 103,
+    "line": "'Hibe & Teşvik KOSGEB / SGK Parametreleri',"
+  },
+  {
+    "file": "app\\api\\cron\\monthly-sync\\route.ts",
+    "lineNum": 104,
+    "line": "'Ortalama Mesleki Ücretler & Oda Asgari Fiyat Tarifeleri (TBB, TÜRMOB, TMMOB, TESK, TDB, TVHB)',"
+  },
+  {
+    "file": "app\\api\\cron\\monthly-sync\\route.ts",
+    "lineNum": 105,
+    "line": "'Lokasyon Radarı Mekânsal & Demografik Önbellek Snapshot',"
+  },
+  {
+    "file": "app\\api\\employers\\listings\\route.ts",
+    "lineNum": 68,
+    "line": "industry: String((parsed as any).primarySector || (parsed as any).sector || 'Hizmet & Ticaret'),"
+  },
+  {
+    "file": "app\\api\\radar\\spatial-query\\route.ts",
+    "lineNum": 61,
+    "line": "? { key: 'all' as RadarCategoryKey, label: 'Tüm Sektörler & İşletmeler', emoji: '🌐', accent: 'amber', idealDensityPerKm2: 45 }"
+  },
+  {
+    "file": "app\\api\\radar\\spatial-query\\route.ts",
+    "lineNum": 95,
+    "line": "? 'Tüm Sektörler & İşletmeler'"
+  },
+  {
+    "file": "app\\api\\radar\\spatial-query\\route.ts",
+    "lineNum": 155,
+    "line": "categoryLabel: isAll ? 'Tüm Sektörler & İşletmeler' : primaryKey,"
+  },
+  {
+    "file": "app\\api\\radar\\spatial-query\\route.ts",
+    "lineNum": 201,
+    "line": "? { key: 'all' as RadarCategoryKey, label: 'Tüm Sektörler & İşletmeler', emoji: '🌐', accent: 'amber', idealDensityPerKm2: 45 }"
+  },
+  {
+    "file": "lib\\types\\venture-builder.ts",
+    "lineNum": 19,
+    "line": "| 'Evcil Hayvan & Yaşam'"
+  },
+  {
+    "file": "lib\\types\\venture-builder.ts",
+    "lineNum": 20,
+    "line": "| 'Deneyim & Etkinlik'"
+  },
+  {
+    "file": "lib\\types\\venture-builder.ts",
+    "lineNum": 21,
+    "line": "| 'Zanaat & Hatıra'"
+  },
+  {
+    "file": "lib\\types\\venture-builder.ts",
+    "lineNum": 22,
+    "line": "| 'Tasarım & Hediyelik'"
+  },
+  {
+    "file": "lib\\types\\venture-builder.ts",
+    "lineNum": 23,
+    "line": "| 'Kozmetik & Deneyim'"
+  },
+  {
+    "file": "lib\\types\\venture-builder.ts",
+    "lineNum": 24,
+    "line": "| 'Yayıncılık & Çocuk'"
+  },
+  {
+    "file": "lib\\types\\venture-builder.ts",
+    "lineNum": 25,
+    "line": "| 'Otomotiv & Mobil Enerji'"
+  },
+  {
+    "file": "lib\\types\\venture-builder.ts",
+    "lineNum": 26,
+    "line": "| 'Otomotiv & Yerinde Servis'"
+  },
+  {
+    "file": "lib\\types\\venture-builder.ts",
+    "lineNum": 27,
+    "line": "| 'Yiyecek & İçecek'"
+  },
+  {
+    "file": "lib\\types\\venture-builder.ts",
+    "lineNum": 28,
+    "line": "| 'Teknoloji & Dijital Servis'"
+  },
+  {
+    "file": "lib\\types\\venture-builder.ts",
+    "lineNum": 29,
+    "line": "| 'Hizmet & Temizlik'"
+  },
+  {
+    "file": "lib\\types\\venture-builder.ts",
+    "lineNum": 96,
+    "line": "category: 'Deneyim & Etkinlik',"
+  }
+]
