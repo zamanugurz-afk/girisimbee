@@ -172,7 +172,7 @@ export function LeaveCardToMerchantModal({
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-black transition-all shadow-md cursor-pointer disabled:opacity-50"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    <span>{isSubmitting ? 'İletiliyor...' : 'Kartvizitimi Bölge Esnafına Bırak'}</span>
+                    <span>{isSubmitting ? 'İletiliyor...' : 'Kartvizitimi Esnafa Bırak'}</span>
                   </button>
                 </div>
               </form>
