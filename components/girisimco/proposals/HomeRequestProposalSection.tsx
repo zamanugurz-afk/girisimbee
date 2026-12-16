@@ -948,9 +948,16 @@ export function HomeRequestProposalSection({
                                     >
                                       <Phone className="w-3 h-3" />
                                     </button>
-                                    <span className="font-black text-emerald-700 dark:text-emerald-400 tabular-nums text-[10.5px]">
-                                      ~{formatCurrencyTRY(item.estimatedQuoteTRY)}
-                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        setSelectedOfferModal(item);
+                                      }}
+                                      className="font-black text-emerald-700 dark:text-emerald-400 text-[10.5px] hover:underline"
+                                    >
+                                      Teklif Al
+                                    </button>
                                   </div>
                                 </div>
                               </div>
@@ -1093,11 +1100,8 @@ export function HomeRequestProposalSection({
                         </div>
 
                         <div className="text-right shrink-0">
-                          <span className="text-sm font-black text-emerald-700 dark:text-emerald-400 tabular-nums block">
-                            {formatCurrencyTRY(item.estimatedQuoteTRY)}
-                          </span>
-                          <span className="text-[9.5px] text-muted-foreground block leading-tight">
-                            KDV Dahil Tahmini
+                          <span className="text-sm font-black text-emerald-700 dark:text-emerald-400 block">
+                            Teklif Al
                           </span>
                         </div>
                       </div>
@@ -1425,8 +1429,8 @@ export function HomeRequestProposalSection({
                     {selectedOfferModal.card.ownerName} ({selectedOfferModal.card.ownerTitle})
                   </p>
                 </div>
-                <span className="text-base font-black text-emerald-600 dark:text-emerald-400 tabular-nums shrink-0">
-                  {formatCurrencyTRY(selectedOfferModal.estimatedQuoteTRY)}
+                <span className="text-base font-black text-emerald-600 dark:text-emerald-400 shrink-0">
+                  Teklif Al
                 </span>
               </div>
 
