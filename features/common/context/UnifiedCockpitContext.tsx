@@ -35,15 +35,18 @@ export interface UnifiedCockpitContextValue {
 
 const UnifiedCockpitContext = createContext<UnifiedCockpitContextValue | undefined>(undefined);
 
+const DEFAULT_SECTOR_ID = 'kafe-kahve';
+const DEFAULT_COMPANY_TYPE: CompanyEntityType = resolveSectorCompanyRules(DEFAULT_SECTOR_ID).recommended;
+
 export function UnifiedCockpitProvider({ children }: { children: ReactNode }) {
   const [selectedCity, setSelectedCityState] = useState<string>('İstanbul');
   const [selectedDistrict, setSelectedDistrictState] = useState<string>('Kadıköy');
-  const [selectedSectorId, setSelectedSectorIdState] = useState<string>('yazilim-ajans');
+  const [selectedSectorId, setSelectedSectorIdState] = useState<string>(DEFAULT_SECTOR_ID);
   const [sectorSelectionVersion, setSectorSelectionVersion] = useState<number>(0);
   const [locationSelectionVersion, setLocationSelectionVersion] = useState<number>(0);
   const [selectedCategoryGroup, setSelectedCategoryGroup] = useState<string>('Tümü');
   const [selectedProfessionId, setSelectedProfessionId] = useState<string>('tesisatci');
-  const [selectedCompanyType, setSelectedCompanyType] = useState<CompanyEntityType>('limited');
+  const [selectedCompanyType, setSelectedCompanyType] = useState<CompanyEntityType>(DEFAULT_COMPANY_TYPE);
 
   const setSelectedCity = useCallback((city: string) => {
     setSelectedCityState(city);
@@ -153,7 +156,7 @@ export function useUnifiedCockpit(): UnifiedCockpitContextValue {
       setSelectedCity: () => {},
       selectedDistrict: 'Kadıköy',
       setSelectedDistrict: () => {},
-      selectedSectorId: 'yazilim-ajans',
+      selectedSectorId: DEFAULT_SECTOR_ID,
       setSelectedSectorId: () => {},
       sectorSelectionVersion: 0,
       locationSelectionVersion: 0,
@@ -161,7 +164,7 @@ export function useUnifiedCockpit(): UnifiedCockpitContextValue {
       setSelectedCategoryGroup: () => {},
       selectedProfessionId: 'tesisatci',
       setSelectedProfessionId: () => {},
-      selectedCompanyType: 'limited',
+      selectedCompanyType: DEFAULT_COMPANY_TYPE,
       setSelectedCompanyType: () => {},
       isInsideProvider: false,
       setSynchronizedSelection: () => {},

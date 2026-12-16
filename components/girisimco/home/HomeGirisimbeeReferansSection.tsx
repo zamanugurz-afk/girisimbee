@@ -175,7 +175,7 @@ export function HomeGirisimbeeReferansSection({
           observer.disconnect();
         }
       },
-      { rootMargin: '500px 0px' },
+      { rootMargin: '1200px 0px' },
     );
     observer.observe(el);
     return () => observer.disconnect();

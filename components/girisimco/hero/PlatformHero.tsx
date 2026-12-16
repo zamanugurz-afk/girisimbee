@@ -24,6 +24,7 @@ import {
 import { HeroNetworkVisual } from '@/components/girisimco/hero/hero-network';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { dispatchHomeSceneNavigate } from '@/components/girisimco/home/HomeFullPageDeck';
 import {
   GC_PAGE_CONTAINER_CLASS,
   GC_HERO_SIDEBAR_WIDTH_CLASS,
@@ -283,6 +284,11 @@ export function PlatformHero({ className }: { className?: string }) {
     if (!target || !target.startsWith('#')) return;
 
     e.preventDefault();
+
+    // Masaüstü tam ekran sahne geçiş motoru aktifse sinematik geçişi doğrudan tetikle
+    if (dispatchHomeSceneNavigate(target)) {
+      return;
+    }
 
     // Kokpit içi sekme hedeflerinde üst sekme çubuğuyla birlikte tüm kokpiti tam kadraja al
     const COCKPIT_1_TARGETS = new Set([

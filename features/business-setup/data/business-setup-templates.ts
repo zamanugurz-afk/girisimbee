@@ -81,7 +81,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'emlak-gayrimenkul': {
     id: 'emlak-gayrimenkul',
-    name: 'Emlak ve Gayrimenkul Ofisi',
+    name: 'Emlak Ofisi',
     emoji: '🏢',
     categoryGroup: 'Finans ve Hizmet',
     defaultM2: 50,
@@ -132,7 +132,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'muhasebe-smmm': {
     id: 'muhasebe-smmm',
-    name: 'Mali Müşavirlik ve SMMM Bürosu',
+    name: 'Mali Müşavirlik (SMMM)',
     emoji: '📊',
     categoryGroup: 'Finans ve Hizmet',
     defaultM2: 50,
@@ -182,7 +182,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'hukuk-burosu': {
     id: 'hukuk-burosu',
-    name: 'Hukuk ve Avukatlık Bürosu',
+    name: 'Hukuk Bürosu',
     emoji: '⚖️',
     categoryGroup: 'Finans ve Hizmet',
     defaultM2: 60,
@@ -278,7 +278,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   // ================= 2. YEME - İÇME =================
   'kafe-kahve': {
     id: 'kafe-kahve',
-    name: 'Kafe ve 3. Nesil Kahveci',
+    name: 'Kafe',
     emoji: '☕',
     categoryGroup: 'Yeme - İçme',
     defaultM2: 70,
@@ -390,7 +390,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'donerci-kebapci': {
     id: 'donerci-kebapci',
-    name: 'Dönerci ve Fast-Food Kebap',
+    name: 'Dönerci ve Kebapçı',
     emoji: '🥙',
     categoryGroup: 'Yeme - İçme',
     defaultM2: 85,
@@ -441,7 +441,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'cigkofte-subesi': {
     id: 'cigkofte-subesi',
-    name: 'Çiğköfte ve Hızlı Dürüm Şubesi',
+    name: 'Çiğköfteci',
     emoji: '🌯',
     categoryGroup: 'Yeme - İçme',
     defaultM2: 35,
@@ -539,7 +539,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'waffle-cikolata': {
     id: 'waffle-cikolata',
-    name: 'Waffle ve Butik Tatlıcı',
+    name: 'Waffle ve Tatlıcı',
     emoji: '🧇',
     categoryGroup: 'Yeme - İçme',
     defaultM2: 45,
@@ -651,7 +651,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'kuafor-guzellik': {
     id: 'kuafor-guzellik',
-    name: 'Kuaför ve Güzellik Merkezi',
+    name: 'Kuaför ve Güzellik',
     emoji: '💇‍♀️',
     categoryGroup: 'Kişisel Bakım ve Sağlık',
     defaultM2: 80,
@@ -703,7 +703,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'dis-klinigi': {
     id: 'dis-klinigi',
-    name: 'Diş Kliniği ve Muayenehane',
+    name: 'Diş Kliniği',
     emoji: '🦷',
     categoryGroup: 'Kişisel Bakım ve Sağlık',
     defaultM2: 100,
@@ -753,7 +753,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'optik-magazasi': {
     id: 'optik-magazasi',
-    name: 'Optik ve Gözlük Mağazası',
+    name: 'Optik ve Gözlükçü',
     emoji: '👓',
     categoryGroup: 'Kişisel Bakım ve Sağlık',
     defaultM2: 60,
@@ -801,7 +801,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'pilates-yoga': {
     id: 'pilates-yoga',
-    name: 'Pilates, Yoga ve PT Stüdyosu',
+    name: 'Pilates ve Yoga Stüdyosu',
     emoji: '🧘‍♀️',
     categoryGroup: 'Kişisel Bakım ve Sağlık',
     defaultM2: 80,
@@ -847,7 +847,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   // ================= 4. PERAKENDE ve MAĞAZACILIK =================
   'market-bakkal': {
     id: 'market-bakkal',
-    name: 'Market ve Mini Süpermarket',
+    name: 'Market ve Bakkal',
     emoji: '🛒',
     categoryGroup: 'Perakende ve Mağazacılık',
     defaultM2: 100,
@@ -895,7 +895,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'butik-giyim': {
     id: 'butik-giyim',
-    name: 'Butik Giyim ve Moda Mağazası',
+    name: 'Giyim Mağazası',
     emoji: '👗',
     categoryGroup: 'Perakende ve Mağazacılık',
     defaultM2: 75,
@@ -943,7 +943,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'petshop-urunleri': {
     id: 'petshop-urunleri',
-    name: 'Petshop ve Evcil Hayvan Ürünleri',
+    name: 'Petshop',
     emoji: '🐾',
     categoryGroup: 'Perakende ve Mağazacılık',
     defaultM2: 60,
@@ -989,7 +989,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'kirtasiye-kitap': {
     id: 'kirtasiye-kitap',
-    name: 'Kırtasiye, Kitap ve Dijital Baskı',
+    name: 'Kırtasiye ve Kitabevi',
     emoji: '📚',
     categoryGroup: 'Perakende ve Mağazacılık',
     defaultM2: 70,
@@ -1035,7 +1035,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'cicekci-botanik': {
     id: 'cicekci-botanik',
-    name: 'Çiçekçi ve Botanik Tasarım',
+    name: 'Çiçekçi',
     emoji: '💐',
     categoryGroup: 'Perakende ve Mağazacılık',
     defaultM2: 50,
@@ -1081,7 +1081,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'telefon-aksesuar': {
     id: 'telefon-aksesuar',
-    name: 'Cep Telefonu, Aksesuar ve Teknik Servis',
+    name: 'Telefon ve Teknik Servis',
     emoji: '📱',
     categoryGroup: 'Perakende ve Mağazacılık',
     defaultM2: 40,
@@ -1128,7 +1128,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   // ================= 5. OTOMOTİV ve SANAYİ =================
   'oto-ekspertiz': {
     id: 'oto-ekspertiz',
-    name: 'Oto Ekspertiz İstasyonu',
+    name: 'Oto Ekspertiz',
     emoji: '🔍',
     categoryGroup: 'Otomotiv ve Sanayi',
     defaultM2: 180,
@@ -1177,7 +1177,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'oto-yikama': {
     id: 'oto-yikama',
-    name: 'Oto Yıkama ve Detailing (Kuaför)',
+    name: 'Oto Yıkama',
     emoji: '🚿',
     categoryGroup: 'Otomotiv ve Sanayi',
     defaultM2: 150,
@@ -1226,7 +1226,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'lastik-servisi': {
     id: 'lastik-servisi',
-    name: 'Lastik Tamir, Balans ve Satış Servisi',
+    name: 'Oto Lastik Servisi',
     emoji: '🛞',
     categoryGroup: 'Otomotiv ve Sanayi',
     defaultM2: 120,
@@ -1252,7 +1252,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     recommendedStaff: [
       { role: 'Lastik ve Balans Ustası', count: 2, avgSalary: 36000, isMandatory: true, allowOwnerFulfillment: true }
     ],
-    breakEvenMetric: { label: 'Günlük Lastik Değişim / Tamir Sayısı', unitPrice: 650, targetUnitsPerDay: 12, unitLabel: 'İşlem / Gün' },
+    breakEvenMetric: { label: 'Günlük Lastik Değişim / Tamir Sayısı', unitPrice: 1350, targetUnitsPerDay: 12, unitLabel: 'İşlem / Gün' },
     revenueModel: {
       periodType: 'daily',
       volumeLabel: 'Günlük Lastik ve Servis İşlemi',
@@ -1262,8 +1262,8 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
       minVolume: 5,
       maxVolume: 50,
       stepVolume: 1,
-      avgTicketPrice: 650,
-      grossMarginPercent: 42,
+      avgTicketPrice: 1350,
+      grossMarginPercent: 58,
       daysPerMonth: 26,
       description: 'Lastik sökme-takma, rot-balans ayarı, lastik oteli saklama ve sıfır/ikinci el lastik satışları.'
     },
@@ -1273,7 +1273,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'kuru-temizleme': {
     id: 'kuru-temizleme',
-    name: 'Kuru Temizleme ve Lostra / Terzi',
+    name: 'Kuru Temizleme',
     emoji: '👔',
     categoryGroup: 'Otomotiv ve Sanayi',
     defaultM2: 65,
@@ -1321,7 +1321,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   // ================= 26. KREŞ & GÜNDÜZ BAKIMEVİ =================
   'kres-gunduz-bakimevi': {
     id: 'kres-gunduz-bakimevi',
-    name: 'Kreş ve Gündüz Bakımevi / Anaokulu',
+    name: 'Kreş ve Anaokulu',
     emoji: '👶',
     categoryGroup: 'Finans ve Hizmet',
     defaultM2: 220,
@@ -1374,7 +1374,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   // ================= 27. KURYE ve LOJİSTİK =================
   'lojistik-kurye': {
     id: 'lojistik-kurye',
-    name: 'Kurye Dağıtım ve Şehir İçi Lojistik',
+    name: 'Kurye ve Lojistik',
     emoji: '🛵',
     categoryGroup: 'Finans ve Hizmet',
     defaultM2: 40,
@@ -1423,7 +1423,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   // ================= 28. MİMARLIK ve MÜHENDİSLİK =================
   'mimarlik-muhendislik': {
     id: 'mimarlik-muhendislik',
-    name: 'Mimarlık ve Mühendislik Proje Ofisi',
+    name: 'Mimarlık ve Mühendislik',
     emoji: '📐',
     categoryGroup: 'Finans ve Hizmet',
     defaultM2: 55,
@@ -1473,7 +1473,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   // ================= 29. PASTANE ve TATLICI =================
   'tatlici-pastane': {
     id: 'tatlici-pastane',
-    name: 'Pastane, Tatlıcı ve Butik Fırın',
+    name: 'Pastane ve Tatlıcı',
     emoji: '🍰',
     categoryGroup: 'Yeme - İçme',
     defaultM2: 75,
@@ -1525,7 +1525,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   // ================= 30. PSİKOLOJİK DANIŞMANLIK =================
   'psikolojik-danismanlik': {
     id: 'psikolojik-danismanlik',
-    name: 'Psikolojik Danışmanlık ve Terapi',
+    name: 'Psikolojik Danışmanlık',
     emoji: '🧠',
     categoryGroup: 'Kişisel Bakım ve Sağlık',
     defaultM2: 55,
@@ -1575,7 +1575,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   // ================= 31. SÜRÜCÜ KURSU =================
   'surucu-kursu': {
     id: 'surucu-kursu',
-    name: 'Sürücü Kursu ve MTSK Merkezi',
+    name: 'Sürücü Kursu',
     emoji: '🚗',
     categoryGroup: 'Finans ve Hizmet',
     defaultM2: 140,
@@ -1625,7 +1625,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   // ================= 32. VETERİNER KLİNİĞİ =================
   'veteriner-klinigi': {
     id: 'veteriner-klinigi',
-    name: 'Veteriner Kliniği ve Hayvan Hastanesi',
+    name: 'Veteriner Kliniği',
     emoji: '🩺',
     categoryGroup: 'Kişisel Bakım ve Sağlık',
     defaultM2: 85,
@@ -1678,7 +1678,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   // ================= YENİ EKLENEN 22 POPÜLER MESLEK ve SEKTÖR =================
   'bubble-tea-bar': {
   "id": "bubble-tea-bar",
-  "name": "Bubble Tea ve Özel İçecek Barı",
+  "name": "Bubble Tea",
   "emoji": "🧋",
   "categoryGroup": "Yeme - İçme",
   "defaultM2": 35,
@@ -1879,7 +1879,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'butik-burger': {
   "id": "butik-burger",
-  "name": "Butik Burger ve Sokak Lezzetleri",
+  "name": "Burgerci",
   "emoji": "🍔",
   "categoryGroup": "Yeme - İçme",
   "defaultM2": 65,
@@ -2085,7 +2085,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'dondurma-gelato': {
   "id": "dondurma-gelato",
-  "name": "Artisan Dondurmacı ve Gelato Barı",
+  "name": "Dondurmacı",
   "emoji": "🍨",
   "categoryGroup": "Yeme - İçme",
   "defaultM2": 40,
@@ -2266,7 +2266,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'kahvalti-borek-salonu': {
   "id": "kahvalti-borek-salonu",
-  "name": "Kahvaltı ve Serpme Börek Salonu",
+  "name": "Kahvaltı ve Börekçi",
   "emoji": "🍳",
   "categoryGroup": "Yeme - İçme",
   "defaultM2": 90,
@@ -2452,7 +2452,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'corbaci-paca': {
   "id": "corbaci-paca",
-  "name": "Tarihi Gece Çorbacısı ve Paça Salonu",
+  "name": "Çorbacı",
   "emoji": "🥣",
   "categoryGroup": "Yeme - İçme",
   "defaultM2": 80,
@@ -2638,7 +2638,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'guzellik-lazer-merkezi': {
   "id": "guzellik-lazer-merkezi",
-  "name": "Güzellik ve Lazer Epilasyon Merkezi",
+  "name": "Güzellik Merkezi",
   "emoji": "💄",
   "categoryGroup": "Kişisel Bakım ve Sağlık",
   "defaultM2": 85,
@@ -2814,7 +2814,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'nail-art-protez-tirnak': {
   "id": "nail-art-protez-tirnak",
-  "name": "Nail Art ve Protez Tırnak Stüdyosu",
+  "name": "Tırnak Bakım Stüdyosu",
   "emoji": "💅",
   "categoryGroup": "Kişisel Bakım ve Sağlık",
   "defaultM2": 40,
@@ -2995,7 +2995,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'diyetisyen-beslenme-klinigi': {
   "id": "diyetisyen-beslenme-klinigi",
-  "name": "Diyetisyen ve Beslenme Danışmanlığı",
+  "name": "Diyetisyen Kliniği",
   "emoji": "🥗",
   "categoryGroup": "Kişisel Bakım ve Sağlık",
   "defaultM2": 45,
@@ -3164,7 +3164,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'yeni-nesil-berber': {
   "id": "yeni-nesil-berber",
-  "name": "Yeni Nesil Berber ve Erkek Bakım Salonu",
+  "name": "Berber",
   "emoji": "💈",
   "categoryGroup": "Kişisel Bakım ve Sağlık",
   "defaultM2": 50,
@@ -3347,7 +3347,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'nalbur-yapi-market': {
   "id": "nalbur-yapi-market",
-  "name": "Nalbur ve Yapı Hırdavat Marketi",
+  "name": "Nalbur ve Hırdavat",
   "emoji": "🔨",
   "categoryGroup": "Perakende ve Zanaat",
   "defaultM2": 120,
@@ -3517,7 +3517,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'kuyumcu-sarraf': {
   "id": "kuyumcu-sarraf",
-  "name": "Kuyumcu ve Sarrafiye Mağazası",
+  "name": "Kuyumcu",
   "emoji": "💍",
   "categoryGroup": "Perakende ve Zanaat",
   "defaultM2": 35,
@@ -3698,7 +3698,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'zuccaciye-ev-esyalari': {
   "id": "zuccaciye-ev-esyalari",
-  "name": "Züccaciye ve Ev Eşyaları Mağazası",
+  "name": "Züccaciye",
   "emoji": "🍽️",
   "categoryGroup": "Perakende ve Zanaat",
   "defaultM2": 90,
@@ -3858,7 +3858,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'dijital-baski-matbaa': {
   "id": "dijital-baski-matbaa",
-  "name": "Dijital Baskı ve Matbaa Merkezi",
+  "name": "Dijital Baskı ve Matbaa",
   "emoji": "🖨️",
   "categoryGroup": "Perakende ve Zanaat",
   "defaultM2": 70,
@@ -4027,7 +4027,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'dil-okulu-kurs': {
   "id": "dil-okulu-kurs",
-  "name": "Yabancı Dil Kursu ve Sınav Hazırlık",
+  "name": "Dil Kursu",
   "emoji": "📚",
   "categoryGroup": "Finans ve Hizmet",
   "defaultM2": 160,
@@ -4175,7 +4175,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   ],
   "breakEvenMetric": {
     "label": "Aylık Kayıtlı Aktif Kursiyer Sayısı",
-    "unitPrice": 4500,
+    "unitPrice": 6500,
     "targetUnitsPerDay": 40,
     "unitLabel": "Öğrenci / Ay"
   },
@@ -4184,12 +4184,12 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     "volumeLabel": "Aylık Kayıtlı Aktif Öğrenci Sayısı",
     "unitLabel": "Öğrenci",
     "priceLabel": "Aylık Kurs ve Eğitim Ücreti",
-    "defaultVolume": 85,
+    "defaultVolume": 95,
     "minVolume": 25,
     "maxVolume": 250,
     "stepVolume": 5,
-    "avgTicketPrice": 4500,
-    "grossMarginPercent": 58,
+    "avgTicketPrice": 6500,
+    "grossMarginPercent": 64,
     "daysPerMonth": 30,
     "description": "Genel İngilizce kurları, IELTS/TOEFL sınav hazırlık, Almanca A1-B2 aile birleşimi ve kurumsal şirket eğitimleri."
   },
@@ -4199,7 +4199,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'turizm-seyahat-acentesi': {
   "id": "turizm-seyahat-acentesi",
-  "name": "Turizm ve Seyahat Acentesi (TÜRSAB)",
+  "name": "Seyahat Acentesi",
   "emoji": "✈️",
   "categoryGroup": "Finans ve Hizmet",
   "defaultM2": 50,
@@ -4371,7 +4371,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'parti-cocuk-oyun-evi': {
   "id": "parti-cocuk-oyun-evi",
-  "name": "Çocuk Oyun Evi ve Doğum Günü Atölyesi",
+  "name": "Çocuk Oyun Evi",
   "emoji": "🎈",
   "categoryGroup": "Finans ve Hizmet",
   "defaultM2": 120,
@@ -4518,7 +4518,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
   ],
   "breakEvenMetric": {
     "label": "Günlük Saatlik Oyun Girişi + Hafta Sonu Parti",
-    "unitPrice": 200,
+    "unitPrice": 420,
     "targetUnitsPerDay": 25,
     "unitLabel": "Çocuk / Gün"
   },
@@ -4531,10 +4531,10 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
     "minVolume": 10,
     "maxVolume": 100,
     "stepVolume": 5,
-    "avgTicketPrice": 200,
+    "avgTicketPrice": 420,
     "grossMarginPercent": 78,
     "daysPerMonth": 30,
-    "description": "Saatlik serbest oyun girişleri (200 TL/saat), hafta sonu özel kapatmalı doğum günü organizasyonları (10.000 - 25.000 TL) ve atölyeler."
+    "description": "Saatlik serbest oyun girişleri (250 TL/saat), hafta sonu özel kapatmalı doğum günü organizasyonları (15.000 - 25.000 TL) ve ebeveyn kafe harcamaları."
   },
   "monthlyUtilitiesEstimate": 14000,
   "monthlyAccountingFee": 3000
@@ -4542,7 +4542,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'oto-kiralama-rentacar': {
   "id": "oto-kiralama-rentacar",
-  "name": "Oto Kiralama ve Rent A Car Ofisi",
+  "name": "Oto Kiralama",
   "emoji": "🚘",
   "categoryGroup": "Finans ve Hizmet",
   "defaultM2": 45,
@@ -4710,7 +4710,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'oto-yedek-parca': {
   "id": "oto-yedek-parca",
-  "name": "Oto Yedek Parça ve Akü Satış",
+  "name": "Oto Yedek Parça",
   "emoji": "⚙️",
   "categoryGroup": "Perakende ve Zanaat",
   "defaultM2": 80,
@@ -4872,7 +4872,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'dijital-pazarlama-ajansi': {
   "id": "dijital-pazarlama-ajansi",
-  "name": "Dijital Pazarlama ve Sosyal Medya Ajansı",
+  "name": "Dijital Pazarlama Ajansı",
   "emoji": "📢",
   "categoryGroup": "Finans ve Hizmet",
   "defaultM2": 60,
@@ -5038,7 +5038,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'mobilya-dekorasyon': {
   "id": "mobilya-dekorasyon",
-  "name": "Butik Mobilya ve Ev Dekorasyonu",
+  "name": "Mobilya ve Dekorasyon",
   "emoji": "🛋️",
   "categoryGroup": "Perakende ve Zanaat",
   "defaultM2": 140,
@@ -5178,7 +5178,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'cilingir-anahtar': {
   "id": "cilingir-anahtar",
-  "name": "Çilingir ve Güvenlik Kilit Atölyesi",
+  "name": "Çilingir ve Anahtarcı",
   "emoji": "🔑",
   "categoryGroup": "Perakende ve Zanaat",
   "defaultM2": 30,
@@ -5335,7 +5335,7 @@ export const BUSINESS_TEMPLATES: Record<string, BusinessTemplate> = {
 
   'oto-tamir-mekanik': {
   "id": "oto-tamir-mekanik",
-  "name": "Oto Tamir ve Mekanik Bakım Servisi",
+  "name": "Oto Tamir ve Bakım",
   "emoji": "🔧",
   "categoryGroup": "Otomotiv ve Sanayi",
   "defaultM2": 110,

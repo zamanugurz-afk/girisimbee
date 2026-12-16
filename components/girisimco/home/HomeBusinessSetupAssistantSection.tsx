@@ -35,15 +35,22 @@ import {
   Rocket,
   Laptop,
   Coins,
-  ShoppingBag,
   Clock,
   DollarSign,
   PieChart,
   HelpCircle,
+  Pencil,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { GC_PAGE_CONTAINER_CLASS, GC_COCKPIT_CARD_HEIGHT_CLASS } from './layout-scale.config';
+import { SectorCategoryDock, matchesUnifiedSectorCategory } from './SectorCategoryDock';
+import { DynamicSpaceFloorPlan, type FitoutQualityTier } from './DynamicSpaceFloorPlan';
+import {
+  BUSINESS_AREA_STEPS,
+  BUSINESS_AREA_QUICK_PRESETS,
+  findNearestAreaStepIndex,
+} from '@/features/business-setup/data/space-floorplan-catalog';
 import {
   BUSINESS_SETUP_TEMPLATES,
   getBusinessTemplateById,
@@ -71,6 +78,7 @@ import {
   getCompanyEntityConfig,
 } from '@/features/common/company-entity-type';
 import { CompanyEntitySelector } from '@/components/girisimco/common/CompanyEntitySelector';
+import { setTitleIfTruncated } from '@/components/girisimco/common/truncated-title';
 import type {
   SetupEquipment,
   SetupStaffRole,
@@ -83,10 +91,8 @@ const STEPS = [
   { id: 1, label: 'Sektör ve Meslek', sub: 'İşletme türü ve konumu', icon: Building2 },
   { id: 2, label: 'Mekan ve Kira', sub: 'm², 2x kira peşinatı ve tadilat', icon: Store },
   { id: 3, label: 'Demirbaş ve Donanım', sub: 'Zorunlu ve konfor donanımları', icon: Wrench },
-  { id: 4, label: 'İlk Stok ve Emtia', sub: 'Açılış mal ve ürün bütçesi', icon: PackageCheck },
-  { id: 5, label: 'Ekip ve Ruhsat', sub: 'Bordro, harçlar ve lisans', icon: FileText },
-  { id: 6, label: 'Fizibilite ve Giderler', sub: 'İlk yatırım ve sabit giderler', icon: Calculator },
-  { id: 7, label: 'Gelir ve Ciro Modeli', sub: 'Ciro, net kar ve amortisman', icon: TrendingUp },
+  { id: 4, label: 'Stok, Ekip ve Giderler', sub: 'İlk stok, kadro, ruhsat ve giderler', icon: PackageCheck },
+  { id: 5, label: 'Gelir ve Ciro Modeli', sub: 'Ciro, net kar ve amortisman', icon: TrendingUp },
 ];
 
 export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedded?: boolean } = {}) {
@@ -109,6 +115,22 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
 
   // Active step (1 to 7)
   const [activeStep, setActiveStep] = useState<number>(1);
+  const [hasChosenSector, setHasChosenSector] = useState<boolean>(sectorSelectionVersion > 0);
+  const [sectorBlinkPhase, setSectorBlinkPhase] = useState<number>(0);
+  const triggerSectorBlink = () => {
+    setSectorBlinkPhase(1);
+    setTimeout(() => setSectorBlinkPhase(2), 240);
+    setTimeout(() => setSectorBlinkPhase(3), 480);
+    setTimeout(() => setSectorBlinkPhase(4), 720);
+    setTimeout(() => setSectorBlinkPhase(0), 1000);
+  };
+
+  // Başka sekmeden sektör seçilirse bu sekmede de seçili hâle getir
+  useEffect(() => {
+    if (sectorSelectionVersion > 0) {
+      setHasChosenSector(true);
+    }
+  }, [sectorSelectionVersion]);
 
   // Current Template from unified sector ID
   const activeTemplate = useMemo(() => {
@@ -123,11 +145,14 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
   const [includeBrokerFee, setIncludeBrokerFee] = useState<boolean>(false);
   const [includeFitout, setIncludeFitout] = useState<boolean>(true);
   const [customFitoutRate, setCustomFitoutRate] = useState<number>(activeTemplate.fitoutCostPerM2 || 3000);
+  const [fitoutTier, setFitoutTier] = useState<FitoutQualityTier>('standard');
 
   // 3. Demirbaş State
   const [equipmentList, setEquipmentList] = useState<
     (SetupEquipment & { selected: boolean; qty: number })[]
   >([]);
+  const [equipmentFilter, setEquipmentFilter] = useState<'all' | 'mandatory' | 'optional'>('all');
+  const [equipmentPage, setEquipmentPage] = useState<number>(1);
 
   // Akıllı Demirbaş Arama ve Ekleme State
   const [isAddingCustomEq, setIsAddingCustomEq] = useState<boolean>(false);
@@ -150,7 +175,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
   const [includeSoftwareLicense, setIncludeSoftwareLicense] = useState<boolean>(true);
 
   // 6. Güvence Fonu (İşletme Sermayesi Ayı)
-  const [workingCapitalMonths, setWorkingCapitalMonths] = useState<number>(3);
+  const [workingCapitalMonths, setWorkingCapitalMonths] = useState<number>(1);
 
   // 7. Gelir Modeli İnteraktif Değerleri (Adım 7 — İl/İlçe Ekonomik Endeks + 3 Senaryo)
   const [revenueScenario, setRevenueScenario] = useState<RevenueScenarioKey>('realistic');
@@ -195,6 +220,8 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
     setCustomDailyVolume(null);
     setCustomAvgTicketPrice(null);
     setRevenueScenario('realistic');
+    setFitoutTier('standard');
+    setEquipmentPage(1);
   }, [activeTemplate]);
 
   // İl veya ilçe değiştiğinde bölgesel ekonomik kalibrasyonun yeni ilçeye anında yansıması için manuel geçersiz kılmayı sıfırla
@@ -203,18 +230,24 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
     setCustomAvgTicketPrice(null);
   }, [selectedCity, selectedDistrict]);
 
+  // Zorunlu ekipman kontrolü (mevzuat veya güvenlik gereği kaldırılamaz)
+  const isEquipmentMandatory = (item: SetupEquipment) =>
+    Boolean(item.isLocked || item.category === 'mandatory' || item.category === 'safety');
+
   // m² değiştiğinde yangın tüpü, klima, çalışma ve müşteri masaları, raflar ve tüm demirbaşları m²'ye göre otomatik ölçekle
   useEffect(() => {
     setEquipmentList((prev) =>
       prev.map((item) => {
         if (!item.scalesWithM2 || !item.m2Ratio) return item;
         const dynamic = calculateDynamicEquipmentQty(item, m2);
+        const mandatory = isEquipmentMandatory(item);
+        const nextQty = mandatory ? Math.max(1, dynamic.defaultQty) : dynamic.defaultQty;
         return {
           ...item,
-          minQty: dynamic.minQty,
-          defaultQty: dynamic.defaultQty,
-          qty: dynamic.defaultQty,
-          selected: dynamic.defaultQty > 0 ? true : item.selected,
+          minQty: mandatory ? Math.max(1, dynamic.minQty) : dynamic.minQty,
+          defaultQty: nextQty,
+          qty: nextQty,
+          selected: mandatory ? true : nextQty > 0 ? true : item.selected,
         };
       })
     );
@@ -280,7 +313,12 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
   // Sektör Filtreleme
   const filteredTemplates = useMemo(() => {
     return BUSINESS_SETUP_TEMPLATES.filter((tpl) => {
-      const matchesGroup = selectedCategoryGroup === 'Tümü' || tpl.categoryGroup === selectedCategoryGroup;
+      const matchesGroup = matchesUnifiedSectorCategory(
+        tpl.categoryGroup,
+        tpl.id,
+        tpl.name,
+        selectedCategoryGroup,
+      );
       const matchesSearch =
         !sectorSearchQuery.trim() ||
         tpl.name.toLowerCase().includes(sectorSearchQuery.toLowerCase()) ||
@@ -289,7 +327,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
     });
   }, [selectedCategoryGroup, sectorSearchQuery]);
 
-  const itemsPerPage = 9;
+  const itemsPerPage = 6;
   const totalPages = Math.ceil(filteredTemplates.length / itemsPerPage) || 1;
   const prevSyncVersionRef = React.useRef<number>(0);
 
@@ -336,12 +374,13 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
     return new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY', maximumFractionDigits: 0 }).format(val);
   };
 
-  // Staff Count Handler
+  // Staff Count Handler (Zorunlu ve işletme sahibi tarafından ikame edilemeyen roller 0'a düşürülemez)
   const handleUpdateStaffCount = (index: number, delta: number) => {
     setStaffList((prev) =>
       prev.map((item, idx) => {
         if (idx !== index) return item;
-        const newCount = Math.max(0, item.count + delta);
+        const minCount = item.isMandatory && !item.allowOwnerFulfillment ? 1 : 0;
+        const newCount = Math.max(minCount, item.count + delta);
         return { ...item, count: newCount };
       })
     );
@@ -351,29 +390,30 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
   const handleToggleStaffOwner = (index: number) => {
     setStaffList((prev) =>
       prev.map((item, idx) => {
-        if (idx !== index) return item;
+        if (idx !== index || !item.allowOwnerFulfillment) return item;
         return { ...item, count: item.count > 0 ? 0 : 1 };
       })
     );
   };
 
-  // Equipment Qty Handler
+  // Equipment Qty Handler (Zorunlu ekipmanlar asla 0'a düşürülemez / kaldırılamaz)
   const handleUpdateEquipmentQty = (id: string, delta: number) => {
     setEquipmentList((prev) =>
       prev.map((item) => {
         if (item.id !== id) return item;
-        const min = item.isLocked ? item.minQty : 0;
+        const mandatory = isEquipmentMandatory(item);
+        const min = mandatory ? Math.max(1, item.minQty) : 0;
         const newQty = Math.max(min, item.qty + delta);
-        return { ...item, qty: newQty, selected: newQty > 0 };
+        return { ...item, qty: newQty, selected: mandatory ? true : newQty > 0 };
       })
     );
   };
 
-  // Equipment Toggle Handler
+  // Equipment Toggle Handler (Zorunlu ekipmanların işareti kaldırılamaz)
   const handleToggleEquipment = (id: string) => {
     setEquipmentList((prev) =>
       prev.map((item) => {
-        if (item.id !== id || item.isLocked) return item;
+        if (item.id !== id || isEquipmentMandatory(item)) return item;
         return { ...item, selected: !item.selected };
       })
     );
@@ -412,11 +452,11 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
     setIsAddingCustomEq(false);
   };
 
-  // Legal Fee Toggle Handler
+  // Legal Fee Toggle Handler (Zorunlu ruhsat ve harçların işareti kaldırılamaz)
   const handleToggleLegalFee = (index: number) => {
     setLegalFeesList((prev) =>
       prev.map((item, idx) => {
-        if (idx !== index) return item;
+        if (idx !== index || item.isMandatory !== false) return item;
         return { ...item, selected: !item.selected };
       })
     );
@@ -501,19 +541,21 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                 <div className="flex items-center justify-between gap-2 pb-2.5 mb-2 border-b border-slate-100 dark:border-zinc-800 shrink-0">
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="text-lg shrink-0 p-1.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200/70 dark:border-zinc-700 leading-none">
-                      {activeTemplate.emoji}
+                      {hasChosenSector ? activeTemplate.emoji : <Store className="w-4 h-4 text-slate-400" />}
                     </span>
                     <div className="min-w-0">
                       <h4 className="text-xs font-bold text-slate-900 dark:text-zinc-100 truncate leading-tight">
-                        {activeTemplate.name}
+                        {hasChosenSector ? activeTemplate.name : 'Sektör Seçilmedi'}
                       </h4>
                       <p className="text-[10.5px] text-amber-700 dark:text-amber-400 font-semibold truncate mt-0.5">
-                        {selectedCity} • {selectedDistrict} ({m2} m²)
+                        {hasChosenSector
+                          ? `${selectedCity} • ${selectedDistrict} (${m2} m²)`
+                          : 'Başlamak için sektör seçin'}
                       </p>
                     </div>
                   </div>
                   <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full tabular-nums shrink-0">
-                    {activeStep} / 7
+                    {activeStep} / {STEPS.length}
                   </span>
                 </div>
 
@@ -521,43 +563,64 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                   {STEPS.map((step) => {
                     const isActive = activeStep === step.id;
                     const isCompleted = activeStep > step.id;
+                    const isNextStep = hasChosenSector && step.id === activeStep + 1;
+                    const isStepLocked = !hasChosenSector && step.id > 1;
 
                     return (
                       <button
                         key={step.id}
                         type="button"
-                        onClick={() => setActiveStep(step.id)}
+                        onClick={() => {
+                          if (isStepLocked) {
+                            triggerSectorBlink();
+                          } else {
+                            setActiveStep(step.id);
+                          }
+                        }}
                         className={cn(
-                          'w-full flex-1 flex items-center gap-3 px-2.5 py-2 rounded-xl text-left transition-all text-xs font-medium border cursor-pointer',
+                          'relative w-full flex-1 flex items-center gap-3 px-2.5 py-2 rounded-xl text-left transition-all text-xs font-medium',
+                          isStepLocked ? 'cursor-not-allowed opacity-55' : 'cursor-pointer',
                           isActive
-                            ? 'bg-amber-500/12 border-amber-500/50 text-slate-900 dark:text-white shadow-2xs font-bold'
+                            ? 'bg-amber-50/90 dark:bg-amber-500/15 border-2 border-amber-500 text-slate-900 dark:text-white shadow-sm font-bold'
                             : isCompleted
-                            ? 'bg-slate-50/70 dark:bg-zinc-900/60 border-slate-200/70 dark:border-zinc-800/80 text-slate-700 dark:text-zinc-300 hover:bg-slate-100/70 dark:hover:bg-zinc-800/50'
-                            : 'bg-transparent border-transparent text-slate-500 dark:text-zinc-400 hover:bg-slate-50 dark:hover:bg-zinc-800/40'
+                            ? 'bg-slate-50/70 dark:bg-zinc-900/60 border border-slate-200/70 dark:border-zinc-800/80 text-slate-700 dark:text-zinc-300 hover:bg-slate-100/70 dark:hover:bg-zinc-800/50'
+                            : 'bg-transparent border border-transparent text-slate-500 dark:text-zinc-400 hover:bg-slate-50 dark:hover:bg-zinc-800/40'
                         )}
                       >
                         <div
                           className={cn(
-                            'w-7 h-7 rounded-lg flex items-center justify-center text-xs shrink-0 font-bold',
+                            'relative z-10 w-7 h-7 rounded-lg flex items-center justify-center text-xs shrink-0 font-bold',
                             isActive
                               ? 'bg-amber-500 text-white shadow-2xs shadow-amber-500/30'
                               : isCompleted
                               ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400'
+                              : isNextStep
+                              ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300 animate-pulse'
                               : 'bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400'
                           )}
                         >
                           {isCompleted ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : step.id}
                         </div>
 
-                        <div className="min-w-0 flex-1">
-                          <p className="truncate text-[13px] font-bold leading-tight">{step.label}</p>
-                          <p className="truncate text-[11px] text-muted-foreground leading-tight mt-0.5">{step.sub}</p>
+                        <div className="relative z-10 min-w-0 flex-1">
+                          <p
+                            onMouseEnter={(e) => setTitleIfTruncated(e, step.label)}
+                            className={cn(
+                              'truncate text-[13px] font-bold leading-tight',
+                              isActive
+                                ? 'text-amber-700 dark:text-amber-300'
+                                : '',
+                            )}
+                          >
+                            {step.label}
+                          </p>
+                          <p onMouseEnter={(e) => setTitleIfTruncated(e, step.sub)} className="truncate text-[11px] text-muted-foreground leading-tight mt-0.5">{step.sub}</p>
                         </div>
 
                         <ChevronRight
                           className={cn(
-                            'w-4 h-4 text-muted-foreground shrink-0 transition-transform',
-                            isActive && 'text-amber-600 translate-x-0.5'
+                            'relative z-10 w-4 h-4 text-muted-foreground shrink-0 transition-transform',
+                            isActive && 'text-amber-600 translate-x-0.5',
                           )}
                         />
                       </button>
@@ -577,61 +640,42 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
           {/* ===================================================================== */}
           {/* B. ORTA SÜTUN: İÇERİK KANVASI & ADIM KOKPİTİ (lg:col-span-6)         */}
           {/* ===================================================================== */}
-          <div className="lg:col-span-6 flex flex-col justify-between space-y-4">
+          <div className="lg:col-span-6 flex flex-col justify-between space-y-4 lg:h-full min-h-0">
             {/* ADIM 1: SEKTÖR & MESLEK SEÇİMİ (2x3 FERAH GRİD - SCROLLBARSIZ) */}
             {activeStep === 1 ? (
-              <div className="space-y-3.5">
-                  {/* Kategori Filtre Hapları */}
-                  <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] text-xs pb-2 border-b border-slate-100 dark:border-zinc-800">
-                    {['Tümü', 'Finans ve Hizmet', 'Yeme - İçme', 'Kişisel Bakım ve Sağlık', 'Perakende ve Zanaat'].map(
-                      (grp) => (
-                        <button
-                          key={grp}
-                          type="button"
-                          onClick={() => {
-                            setSelectedCategoryGroup(grp);
-                            setSectorPage(1);
-                          }}
-                          className={cn(
-                            'px-3 py-1.5 rounded-xl font-bold whitespace-nowrap text-xs transition-colors cursor-pointer',
-                            selectedCategoryGroup === grp
-                              ? 'bg-amber-500 text-white shadow-xs'
-                              : 'bg-slate-100 dark:bg-zinc-800 text-muted-foreground hover:text-slate-900 dark:hover:text-white',
-                          )}
-                        >
-                          {grp}
-                        </button>
-                      ),
-                    )}
-                  </div>
+              <div className="flex-1 flex flex-col gap-3.5">
+                  <SectorCategoryDock
+                    searchQuery={sectorSearchQuery}
+                    onSearchChange={(val) => {
+                      setSectorSearchQuery(val);
+                      setSectorPage(1);
+                    }}
+                    selectedCategoryGroup={selectedCategoryGroup}
+                    onCategoryChange={(cat) => {
+                      setSelectedCategoryGroup(cat);
+                      setSectorPage(1);
+                    }}
+                    totalCount={BUSINESS_SETUP_TEMPLATES.length}
+                    accent="amber"
+                  />
 
-                  {/* Arama Çubuğu */}
-                  <div className="relative">
-                    <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                    <input
-                      type="text"
-                      value={sectorSearchQuery}
-                      onChange={(e) => {
-                        setSectorSearchQuery(e.target.value);
-                        setSectorPage(1);
-                      }}
-                      placeholder="Sektör, NACE kodu veya meslek ara..."
-                      className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 pl-8 pr-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-amber-500/40"
-                    />
-                  </div>
-
-                  {/* 3x3 Meslek Kartları Grid'i */}
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                    {paginatedTemplates.map((tpl) => {
-                      const isSelected = tpl.id === selectedSectorId;
+                  {/* 2x3 Meslek Kartları Grid'i (Ortalanmış 2 satır yüksekliğinde üst satırdan başlar) */}
+                  <div className="my-auto grid grid-cols-2 sm:grid-cols-3 gap-3 content-start min-h-[264px]">
+                    {paginatedTemplates.map((tpl, idx) => {
+                      const isSelected = hasChosenSector && tpl.id === selectedSectorId;
                       const masterInfo = getMasterSectorById(tpl.id);
 
                       return (
                         <div
                           key={tpl.id}
-                          onClick={() => setSelectedSectorId(tpl.id)}
+                          onClick={() => {
+                            setHasChosenSector(true);
+                            setSelectedSectorId(tpl.id);
+                          }}
                           className={cn(
                             'p-3 sm:p-3.5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between select-none relative min-h-[122px]',
+                          (idx % 2 === 0 ? (sectorBlinkPhase === 1 || sectorBlinkPhase === 3) : (sectorBlinkPhase === 2 || sectorBlinkPhase === 4)) &&
+                            'ring-4 ring-amber-400/75 border-amber-500 scale-[1.02]',
                             isSelected
                               ? 'border-amber-500 bg-amber-50/40 dark:bg-amber-950/20 shadow-md ring-2 ring-amber-500/20'
                               : 'border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-slate-300 dark:hover:border-zinc-700',
@@ -705,112 +749,192 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                 </div>
               ) : (
                 /* ADIM 2..7: DETAYLI HESAPLAMA VE GİRDİ FORMLARI */
-                <div className="space-y-3.5 max-h-[480px] overflow-y-auto pr-1 scrollbar-thin">
+                <div className="flex flex-col space-y-3.5 flex-1 min-h-0 max-h-[620px] lg:max-h-none overflow-y-auto pr-1 scrollbar-thin">
                   {/* --------------------------------------------------------------- */}
                   {/* ADIM 2: MEKAN ALANI & KİRA PLANI                                */}
                   {/* --------------------------------------------------------------- */}
                   {activeStep === 2 && (
-                <div className="space-y-3">
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-200/70 dark:border-zinc-700/60 space-y-2.5">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 block">
-                          İşletme Alanı (Metrekare)
-                        </span>
-                        <span className="text-[10.5px] text-muted-foreground">
-                          {activeTemplate.name} için sektör standardı: {activeTemplate.defaultM2} m²
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <input
-                          type="number"
-                          min={15}
-                          max={800}
-                          value={m2}
-                          onChange={(e) => setM2(Math.max(10, Number(e.target.value) || 10))}
-                          className="w-20 h-9 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-2.5 text-center text-xs font-bold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40"
-                        />
-                        <span className="text-xs font-bold text-muted-foreground">m²</span>
-                      </div>
-                    </div>
+                <div className="my-auto space-y-2.5">
+                  {/* 1. Üst Kart: 3D Mimari Kat Planı */}
+                  <DynamicSpaceFloorPlan
+                    sectorId={activeTemplate.id}
+                    sectorName={activeTemplate.name}
+                    categoryGroup={activeTemplate.categoryGroup}
+                    m2={m2}
+                    qualityTier="standard"
+                  />
+
+                  {/* 2. Tek Satır Sade İşletme Alanı Çubuğu */}
+                  <div className="px-3.5 py-2.5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-slate-200/80 dark:border-zinc-800 shadow-2xs flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+                    <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 shrink-0">
+                      İşletme Alanı
+                    </span>
 
                     <input
                       type="range"
-                      min={20}
-                      max={400}
-                      step={5}
-                      value={m2}
-                      onChange={(e) => setM2(Number(e.target.value))}
-                      className="w-full h-2 bg-slate-200 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-amber-500"
+                      min={0}
+                      max={BUSINESS_AREA_STEPS.length - 1}
+                      step={1}
+                      value={findNearestAreaStepIndex(m2)}
+                      onChange={(e) => setM2(BUSINESS_AREA_STEPS[Number(e.target.value)] ?? 75)}
+                      aria-label="İşletme alanı metrekare seçimi"
+                      className="flex-1 min-w-[90px] h-1.5 bg-slate-200 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-amber-500"
                     />
-                  </div>
 
-                  {/* 3'lü Detay Kutuları */}
-                  <div className="grid grid-cols-3 gap-2">
-                    <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700 text-center">
-                      <span className="text-[10px] font-semibold text-muted-foreground block">Bölgesel Rayiç</span>
-                      <span className="text-xs font-black text-slate-900 dark:text-zinc-100 mt-0.5 block">
-                        {getDistrictRentalRate(selectedCity, selectedDistrict)} ₺ / m²
-                      </span>
+                    <div className="flex items-center gap-1 shrink-0">
+                      {BUSINESS_AREA_QUICK_PRESETS.map((area) => {
+                        const isPresetActive = m2 === area;
+                        return (
+                          <button
+                            key={area}
+                            type="button"
+                            onClick={() => setM2(area)}
+                            className={cn(
+                              'px-2 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer',
+                              isPresetActive
+                                ? 'border-amber-500 bg-amber-500/10 text-amber-700 dark:text-amber-300'
+                                : 'border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800/60 text-slate-600 dark:text-zinc-300 hover:border-slate-300',
+                            )}
+                          >
+                            {area} m²
+                          </button>
+                        );
+                      })}
                     </div>
 
-                    <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700 text-center">
-                      <span className="text-[10px] font-semibold text-muted-foreground block">Aylık Kira</span>
-                      <span className="text-xs font-black text-amber-600 dark:text-amber-400 mt-0.5 block">
-                        {formatCurrency(calculationResult.monthlyRent)}
-                      </span>
-                    </div>
-
-                    <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700 text-center">
-                      <span className="text-[10px] font-semibold text-muted-foreground block">Giriş Peşinatı (2x)</span>
-                      <span className="text-xs font-black text-slate-900 dark:text-zinc-100 mt-0.5 block">
-                        {formatCurrency(calculationResult.leaseInitialTotal)}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Manuel Kira Değiştirme & Güncellik Rozeti */}
-                  <div className="flex items-center justify-between px-1 flex-wrap gap-2">
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setIsCustomRent(!isCustomRent)}
-                        className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+                    <div className="flex items-center gap-1 pl-2 border-l border-slate-200/80 dark:border-zinc-700 shrink-0">
+                      <select
+                        aria-label="Hızlı metrekare durak seçici"
+                        value={BUSINESS_AREA_STEPS.includes(m2 as (typeof BUSINESS_AREA_STEPS)[number]) ? m2 : ''}
+                        onChange={(e) => {
+                          if (e.target.value) setM2(Number(e.target.value));
+                        }}
+                        className="h-7 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50/80 dark:bg-zinc-800 px-1.5 text-center text-xs font-extrabold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
                       >
-                        {isCustomRent ? '✓ Bölge Kira Endeksine Dön' : '✏️ Tuttuğunuz dükkanın özel kirasını girin'}
-                      </button>
-
-                      {isCustomRent && (
-                        <input
-                          type="number"
-                          placeholder="Örn: 45000"
-                          value={customMonthlyRent}
-                          onChange={(e) => setCustomMonthlyRent(e.target.value ? Number(e.target.value) : '')}
-                          className="w-28 h-7 rounded-lg border border-blue-300 dark:border-blue-700 bg-white dark:bg-zinc-800 px-2 text-xs font-bold text-foreground focus:outline-none"
-                        />
-                      )}
+                        {!BUSINESS_AREA_STEPS.includes(m2 as (typeof BUSINESS_AREA_STEPS)[number]) && (
+                          <option value="">{m2} m²</option>
+                        )}
+                        {BUSINESS_AREA_STEPS.map((stepArea) => (
+                          <option key={stepArea} value={stepArea}>
+                            {stepArea} m²
+                          </option>
+                        ))}
+                      </select>
                     </div>
-
-                    <span className="text-[10px] text-muted-foreground flex items-center gap-1 font-medium">
-                      📈 {RENTAL_RATES_METADATA.lastUpdatedMonth} Piyasa Rayici
-                    </span>
                   </div>
 
-                  {/* Tadilat & Dekorasyon Kartı */}
-                  <div className="p-3 rounded-2xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-200/70 dark:border-zinc-700/60 flex items-center justify-between gap-3">
-                    <label className="text-xs font-bold text-slate-900 dark:text-zinc-100 flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={includeFitout}
-                        onChange={(e) => setIncludeFitout(e.target.checked)}
-                        className="rounded border-slate-300 text-amber-500 focus:ring-amber-500 w-4 h-4"
-                      />
-                      <span>Tadilat ve İç Mimari Dekorasyon Dahil Edilsin ({m2} m²)</span>
-                    </label>
+                  {/* 3. Yan Yana 2 Sade Kart: Kira Planı & Tadilat Konsept */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+                    {/* Sol Kart: Kira Planı */}
+                    <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-slate-200/80 dark:border-zinc-800 shadow-2xs flex flex-col justify-between gap-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5 text-slate-700 dark:text-zinc-300">
+                          <Building2 className="w-3.5 h-3.5 text-slate-400" />
+                          <span className="text-xs font-bold text-slate-900 dark:text-zinc-100">Tahmini Kira</span>
+                        </div>
 
-                    <span className="text-xs font-extrabold text-slate-900 dark:text-zinc-100 shrink-0">
-                      {formatCurrency(calculationResult.fitoutTotal)}
-                    </span>
+                        <button
+                          type="button"
+                          onClick={() => setIsCustomRent(!isCustomRent)}
+                          className="inline-flex items-center gap-0.5 text-[11px] font-bold text-amber-600 dark:text-amber-400 hover:text-amber-700 cursor-pointer"
+                        >
+                          <span>{isCustomRent ? 'Endekse Dön' : 'Özel Kira'}</span>
+                          <ChevronRight className="w-3 h-3" />
+                        </button>
+                      </div>
+
+                      {isCustomRent ? (
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="number"
+                            placeholder="Örn: 45000"
+                            value={customMonthlyRent}
+                            onChange={(e) => setCustomMonthlyRent(e.target.value ? Number(e.target.value) : '')}
+                            className="w-full h-9 rounded-xl border border-amber-400 dark:border-amber-600 bg-amber-50/30 dark:bg-zinc-800 px-3 text-sm font-extrabold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/30"
+                          />
+                          <span className="text-xs font-semibold text-slate-500 shrink-0">₺/ay</span>
+                        </div>
+                      ) : (
+                        <div className="flex items-baseline gap-1.5">
+                          <span className="text-xl font-black text-slate-900 dark:text-zinc-100 tabular-nums tracking-tight">
+                            {formatCurrency(calculationResult.monthlyRent)}
+                          </span>
+                          <span className="text-xs font-medium text-slate-500">/ ay</span>
+                        </div>
+                      )}
+
+                      <div className="grid grid-cols-2 p-0.5 rounded-xl bg-slate-100 dark:bg-zinc-800 border border-slate-200/70 dark:border-zinc-700 text-[11px]">
+                        <div className="py-1 px-2 text-center truncate text-slate-500 dark:text-zinc-400 font-medium">
+                          {selectedDistrict}: <strong className="text-slate-700 dark:text-zinc-200 tabular-nums">{getDistrictRentalRate(selectedCity, selectedDistrict)} ₺/m²</strong>
+                        </div>
+                        <div className="py-1 px-2 rounded-lg bg-white dark:bg-zinc-900 shadow-2xs text-center truncate text-amber-700 dark:text-amber-300 font-bold">
+                          Peşinat: <span className="tabular-nums">{formatCurrency(calculationResult.leaseInitialTotal)}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Sağ Kart: Tadilat & Konsept */}
+                    <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-slate-200/80 dark:border-zinc-800 shadow-2xs flex flex-col justify-between gap-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5">
+                          <Wrench className="w-3.5 h-3.5 text-slate-400" />
+                          <span className="text-xs font-bold text-slate-900 dark:text-zinc-100">Tahmini Tadilat Gideri</span>
+                        </div>
+
+                        <button
+                          type="button"
+                          role="switch"
+                          aria-checked={includeFitout}
+                          aria-label="Tadilat ve Konsept Dahil Et"
+                          onClick={() => setIncludeFitout(!includeFitout)}
+                          className={cn(
+                            'relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors',
+                            includeFitout ? 'bg-amber-500' : 'bg-slate-200 dark:bg-zinc-700',
+                          )}
+                        >
+                          <span
+                            className={cn(
+                              'pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform',
+                              includeFitout ? 'translate-x-4' : 'translate-x-0',
+                            )}
+                          />
+                        </button>
+                      </div>
+
+                      <div className={cn('flex items-baseline gap-2 transition-opacity', !includeFitout && 'opacity-45')}>
+                        <span className="text-xl font-black text-slate-900 dark:text-zinc-100 tabular-nums tracking-tight">
+                          {formatCurrency(calculationResult.fitoutTotal)}
+                        </span>
+                        <span className="text-[11px] font-medium text-slate-500 truncate">
+                          {m2} m² × {formatCurrency(customFitoutRate)}
+                        </span>
+                      </div>
+
+                      <div className={cn('grid grid-cols-3 p-0.5 rounded-xl bg-slate-100 dark:bg-zinc-800 border border-slate-200/70 dark:border-zinc-700 text-[11px]', !includeFitout && 'opacity-50 pointer-events-none')}>
+                        {[
+                          { id: 'economic' as const, label: 'Ekonomik', mult: 0.75 },
+                          { id: 'standard' as const, label: 'Standart', mult: 1 },
+                          { id: 'premium' as const, label: 'Premium', mult: 1.35 },
+                        ].map((tier) => (
+                          <button
+                            key={tier.id}
+                            type="button"
+                            onClick={() => {
+                              setFitoutTier(tier.id);
+                              setCustomFitoutRate(Math.round((activeTemplate.fitoutCostPerM2 || 3000) * tier.mult));
+                            }}
+                            className={cn(
+                              'py-1 rounded-lg font-bold transition-all cursor-pointer text-center',
+                              fitoutTier === tier.id
+                                ? 'bg-white dark:bg-zinc-900 text-amber-700 dark:text-amber-300 shadow-2xs'
+                                : 'text-slate-500 hover:text-slate-900 dark:hover:text-zinc-200',
+                            )}
+                          >
+                            {tier.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
               )}
@@ -819,26 +943,53 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
               {/* ADIM 3: İLAN KARTI MİMARİSİNDE DEMİRBAŞ & DONANIM LİSTESİ       */}
               {/* --------------------------------------------------------------- */}
               {activeStep === 3 && (
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 block">
+                <div className="my-auto space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 block truncate">
                         Demirbaş ve Ekipman Parkuru
                       </span>
-                      <span className="text-[10.5px] text-muted-foreground">
-                        {m2} m² alana göre yangın tüpü ve klima adetleri mevzuata uygun hesaplanmıştır.
+                      <span className="text-[10.5px] text-muted-foreground block truncate">
+                        {m2} m² alana göre adetler otomatik hesaplanır.
                       </span>
                     </div>
 
-                    <Button
-                      type="button"
-                      size="sm"
-                      onClick={() => setIsAddingCustomEq(!isAddingCustomEq)}
-                      className="h-7 px-2.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-xs gap-1"
-                    >
-                      <Plus className="w-3.5 h-3.5" />
-                      <span>Akıllı Ekle</span>
-                    </Button>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <div className="inline-flex items-center rounded-xl bg-slate-100 dark:bg-zinc-800/80 p-0.5 border border-slate-200/80 dark:border-zinc-700 text-[10.5px]">
+                        {[
+                          { id: 'all' as const, label: 'Tümü' },
+                          { id: 'mandatory' as const, label: 'Zorunlu' },
+                          { id: 'optional' as const, label: 'Ekstra' },
+                        ].map((tab) => (
+                          <button
+                            key={tab.id}
+                            type="button"
+                            onClick={() => {
+                              setEquipmentFilter(tab.id);
+                              setEquipmentPage(1);
+                            }}
+                            className={cn(
+                              'px-2 py-1 rounded-lg font-bold transition-all cursor-pointer whitespace-nowrap',
+                              equipmentFilter === tab.id
+                                ? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-2xs'
+                                : 'text-muted-foreground hover:text-foreground',
+                            )}
+                          >
+                            {tab.label}
+                          </button>
+                        ))}
+                      </div>
+
+                      <Button
+                        type="button"
+                        size="sm"
+                        onClick={() => setIsAddingCustomEq(!isAddingCustomEq)}
+                        className="h-7 px-2.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-xs gap-1 cursor-pointer"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        <span>Ekle</span>
+                      </Button>
+                    </div>
                   </div>
 
                   {/* Akıllı Demirbaş Arama & Ekleme */}
@@ -907,332 +1058,500 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                     </div>
                   )}
 
-                  {/* İlan Kartı Formatında Demirbaşlar Izgarası */}
-                  <div className="space-y-2">
-                    {/* Zorunlular */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {mandatoryEquipments.map((eq) => (
-                        <div
-                          key={eq.id}
-                          className="p-3 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-500/30 flex flex-col justify-between gap-2 shadow-xs"
-                        >
-                          <div className="flex items-start gap-2">
-                            <span className="px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-800 dark:text-amber-300 text-[10px] font-bold flex items-center gap-1 shrink-0">
-                              <Lock className="w-2.5 h-2.5" /> Zorunlu
-                            </span>
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-1.5 flex-wrap">
-                                <h4 className="text-xs font-bold text-slate-900 dark:text-zinc-100 leading-snug">
-                                  {eq.name}
-                                </h4>
-                                {eq.scalesWithM2 && (
-                                  <span className="px-1.5 py-0.5 rounded-md bg-blue-500/10 text-blue-700 dark:text-blue-300 text-[9.5px] font-bold shrink-0">
-                                    📐 {m2} m² için {eq.qty} {eq.unitLabel}
-                                  </span>
+                  {/* 4x4 (16'lı) Kompakt Demirbaş Kart Gridi (Sadece Adım 3'e özgü) */}
+                  {(() => {
+                    const filteredEqs =
+                      equipmentFilter === 'mandatory'
+                        ? mandatoryEquipments
+                        : equipmentFilter === 'optional'
+                        ? comfortEquipments
+                        : [...mandatoryEquipments, ...comfortEquipments];
+                    const eqPerPage = 12;
+                    const totalEqPages = Math.max(1, Math.ceil(filteredEqs.length / eqPerPage));
+                    const safeEqPage = Math.min(equipmentPage, totalEqPages);
+                    const paginatedEqs = filteredEqs.slice((safeEqPage - 1) * eqPerPage, safeEqPage * eqPerPage);
+
+                    return (
+                      <div className="space-y-2.5 min-h-[428px] flex flex-col justify-between">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 content-start min-h-[388px]">
+                          {paginatedEqs.map((eq) => {
+                            const isMandatory = isEquipmentMandatory(eq);
+                            const isActive = isMandatory || eq.selected;
+
+                            return (
+                              <div
+                                key={eq.id}
+                                onClick={() => {
+                                  if (!isMandatory) handleToggleEquipment(eq.id);
+                                }}
+                                className={cn(
+                                  'p-2.5 rounded-xl border transition-all flex flex-col justify-between select-none min-h-[124px]',
+                                  !isMandatory && 'cursor-pointer',
+                                  isMandatory
+                                    ? 'border-amber-400/70 bg-amber-50/40 dark:bg-amber-950/20'
+                                    : eq.selected
+                                    ? 'border-amber-500 bg-amber-50/30 dark:bg-amber-950/15 shadow-2xs'
+                                    : 'border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 opacity-65 hover:opacity-100',
                                 )}
-                              </div>
-                              {eq.regulatoryNote && (
-                                <p className="text-[10px] text-amber-700 dark:text-amber-400 mt-0.5 font-medium leading-tight">
-                                  ⚖️ {eq.regulatoryNote}
-                                </p>
-                              )}
-                            </div>
-                          </div>
-
-                          <div className="pt-1.5 border-t border-amber-200/50 dark:border-amber-900/40 flex items-center justify-between text-xs">
-                            <span className="text-[10.5px] text-muted-foreground font-medium">
-                              {formatCurrency(eq.unitCost)} / {eq.unitLabel}
-                            </span>
-
-                            <div className="flex items-center gap-1.5">
-                              <button
-                                type="button"
-                                onClick={() => handleUpdateEquipmentQty(eq.id, -1)}
-                                disabled={eq.qty <= eq.minQty}
-                                className="w-5 h-5 rounded-md bg-white dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 flex items-center justify-center border disabled:opacity-30"
                               >
-                                <Minus className="w-3 h-3" />
-                              </button>
-                              <span className="w-4 text-center font-bold text-xs">{eq.qty}</span>
-                              <button
-                                type="button"
-                                onClick={() => handleUpdateEquipmentQty(eq.id, 1)}
-                                className="w-5 h-5 rounded-md bg-white dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 flex items-center justify-center border"
-                              >
-                                <Plus className="w-3 h-3" />
-                              </button>
+                                <div className="space-y-1">
+                                  <div className="flex items-center justify-between gap-1">
+                                    {isMandatory ? (
+                                      <span className="inline-flex items-center gap-0.5 px-1 py-0.5 rounded-md bg-amber-500/15 text-amber-800 dark:text-amber-300 text-[9px] font-bold shrink-0">
+                                        <Lock className="w-2.5 h-2.5" />
+                                        <span>Zorunlu</span>
+                                      </span>
+                                    ) : (
+                                      <span
+                                        className={cn(
+                                          'w-4 h-4 rounded-full flex items-center justify-center text-[9.5px] font-bold transition-colors shrink-0',
+                                          eq.selected
+                                            ? 'bg-amber-500 text-white'
+                                            : 'bg-slate-100 dark:bg-zinc-800 text-slate-400',
+                                        )}
+                                      >
+                                        ✓
+                                      </span>
+                                    )}
 
-                              <span className="w-16 text-right font-black text-xs text-slate-900 dark:text-zinc-100">
-                                {formatCurrency(eq.unitCost * eq.qty)}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                                    <span className="px-1 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 text-[9px] font-semibold truncate">
+                                      {eq.scalesWithM2 ? `${eq.qty} ${eq.unitLabel}` : eq.unitLabel}
+                                    </span>
+                                  </div>
 
-                    {/* Konfor ve Operasyonel Donanımlar */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                      {comfortEquipments.map((eq) => (
-                        <div
-                          key={eq.id}
-                          className={cn(
-                            'p-3 rounded-2xl border transition-all flex flex-col justify-between gap-2 shadow-xs',
-                            eq.selected
-                              ? 'bg-white dark:bg-zinc-800/80 border-slate-200 dark:border-zinc-700'
-                              : 'bg-slate-50/50 dark:bg-zinc-900/40 border-dashed border-slate-200 opacity-60'
-                          )}
-                        >
-                          <div className="flex items-start gap-2">
-                            <input
-                              type="checkbox"
-                              checked={eq.selected}
-                              onChange={() => handleToggleEquipment(eq.id)}
-                              className="rounded border-slate-300 text-amber-500 focus:ring-amber-500 w-3.5 h-3.5 mt-0.5 shrink-0"
-                            />
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-1.5 flex-wrap">
-                                <h4 className="text-xs font-bold text-slate-900 dark:text-zinc-100 leading-snug">
-                                  {eq.name}
-                                </h4>
-                                {eq.scalesWithM2 && (
-                                  <span className="px-1.5 py-0.5 rounded-md bg-blue-500/10 text-blue-700 dark:text-blue-300 text-[9.5px] font-bold shrink-0">
-                                    📐 {m2} m² için {eq.qty} {eq.unitLabel}
+                                  <div>
+                                    <h4 onMouseEnter={(e) => setTitleIfTruncated(e, eq.name)} className="text-[11px] font-bold text-slate-900 dark:text-zinc-100 leading-tight line-clamp-2">
+                                      {eq.name}
+                                    </h4>
+                                    <span className="text-[9.5px] text-muted-foreground block truncate mt-0.5">
+                                      {formatCurrency(eq.unitCost)} / {eq.unitLabel}
+                                    </span>
+                                  </div>
+                                </div>
+
+                                <div className="pt-1.5 mt-1.5 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-1">
+                                  <span className="text-[10.5px] font-extrabold text-amber-700 dark:text-amber-400 tabular-nums truncate">
+                                    {formatCurrency(isActive ? eq.unitCost * eq.qty : 0)}
                                   </span>
-                                )}
+
+                                  <div
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="inline-flex items-center rounded-md border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-0.5 shrink-0"
+                                  >
+                                    <button
+                                      type="button"
+                                      onClick={() => handleUpdateEquipmentQty(eq.id, -1)}
+                                      disabled={isMandatory ? eq.qty <= Math.max(1, eq.minQty) : eq.qty <= 0}
+                                      className="w-4 h-4 rounded text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center justify-center disabled:opacity-30 cursor-pointer"
+                                    >
+                                      <Minus className="w-2.5 h-2.5" />
+                                    </button>
+                                    <span className="w-4 text-center font-bold text-[10px] tabular-nums">{eq.qty}</span>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleUpdateEquipmentQty(eq.id, 1)}
+                                      className="w-4 h-4 rounded text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center justify-center cursor-pointer"
+                                    >
+                                      <Plus className="w-2.5 h-2.5" />
+                                    </button>
+                                  </div>
+                                </div>
                               </div>
-                              {eq.description && (
-                                <p className="text-[10px] text-muted-foreground mt-0.5 leading-tight">
-                                  {eq.description}
-                                </p>
-                              )}
-                            </div>
-                          </div>
-
-                          <div className="pt-1.5 border-t border-slate-100 dark:border-zinc-700/60 flex items-center justify-between text-xs">
-                            <span className="text-[10.5px] text-muted-foreground font-medium">
-                              {formatCurrency(eq.unitCost)} / {eq.unitLabel}
-                            </span>
-
-                            <div className="flex items-center gap-1.5">
-                              <button
-                                type="button"
-                                onClick={() => handleUpdateEquipmentQty(eq.id, -1)}
-                                className="w-5 h-5 rounded-md bg-slate-100 dark:bg-zinc-700 flex items-center justify-center"
-                              >
-                                <Minus className="w-3 h-3" />
-                              </button>
-                              <span className="w-4 text-center font-bold text-xs">{eq.qty}</span>
-                              <button
-                                type="button"
-                                onClick={() => handleUpdateEquipmentQty(eq.id, 1)}
-                                className="w-5 h-5 rounded-md bg-slate-100 dark:bg-zinc-700 flex items-center justify-center"
-                              >
-                                <Plus className="w-3 h-3" />
-                              </button>
-
-                              <span className="w-16 text-right font-black text-xs text-slate-900 dark:text-zinc-100">
-                                {formatCurrency(eq.selected ? eq.unitCost * eq.qty : 0)}
-                              </span>
-                            </div>
-                          </div>
+                            );
+                          })}
                         </div>
-                      ))}
-                    </div>
-                  </div>
+
+                        {totalEqPages > 1 && (
+                          <div className="flex items-center justify-between pt-1">
+                            <span className="text-[11px] text-muted-foreground font-medium">
+                              Sayfa {safeEqPage} / {totalEqPages} ({filteredEqs.length} Ekipman)
+                            </span>
+                            <div className="flex items-center gap-1.5">
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                disabled={safeEqPage <= 1}
+                                onClick={() => setEquipmentPage((p) => Math.max(1, p - 1))}
+                                className="h-7 px-2 text-xs cursor-pointer"
+                              >
+                                <ChevronLeft className="w-3.5 h-3.5" />
+                              </Button>
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                disabled={safeEqPage >= totalEqPages}
+                                onClick={() => setEquipmentPage((p) => Math.min(totalEqPages, p + 1))}
+                                className="h-7 px-2 text-xs cursor-pointer"
+                              >
+                                <ChevronRight className="w-3.5 h-3.5" />
+                              </Button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </div>
               )}
 
               {/* --------------------------------------------------------------- */}
-              {/* ADIM 4: İLK STOK & EMTİA ALIMI                                  */}
+              {/* ADIM 4: BİRLEŞİK STOK, EKİP, RUHSAT VE GİDERLER                 */}
               {/* --------------------------------------------------------------- */}
               {activeStep === 4 && (
-                <div className="space-y-3">
-                  <div className="p-4 rounded-2xl bg-gradient-to-br from-amber-500/5 via-slate-50 to-slate-100/50 dark:from-amber-500/10 dark:via-zinc-800/40 dark:to-zinc-800/20 border border-amber-500/20 space-y-3 shadow-xs">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2">
-                          <span className="text-2xl">{activeTemplate.emoji}</span>
-                          <h4 className="text-xs font-bold text-slate-900 dark:text-zinc-100">
-                            {activeTemplate.name} — İlk Mal / Emtia Tedarik Paketi
-                          </h4>
+                <div className="my-auto space-y-2.5">
+                  {/* 1. Üst Satır: İlk Stok & Emtia + İşletme Sermayesi Güvence Fonu */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {/* Sol Kart: İlk Stok & Emtia */}
+                    <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-slate-200/80 dark:border-zinc-800 shadow-2xs flex flex-col justify-between gap-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <PackageCheck className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                          <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 truncate">
+                            İlk Stok ve Emtia
+                          </span>
                         </div>
-                        <p className="text-xs text-muted-foreground leading-relaxed">
-                          {activeTemplate.initialInventoryDescription}
-                        </p>
-                      </div>
 
-                      <div className="text-right shrink-0">
-                        <span className="text-[10.5px] font-bold text-muted-foreground block">Önerilen Stok Bütçesi</span>
-                        <span className="text-lg font-black text-amber-600 dark:text-amber-400 block mt-0.5">
-                          {formatCurrency(calculationResult.initialInventoryTotal)}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="pt-2 border-t border-slate-200/60 dark:border-zinc-700/60 flex items-center justify-between gap-2">
-                      <label className="text-xs font-semibold text-slate-800 dark:text-zinc-200 flex items-center gap-2 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={includeInventory}
-                          onChange={(e) => setIncludeInventory(e.target.checked)}
-                          className="rounded border-slate-300 text-amber-500 focus:ring-amber-500 w-4 h-4"
-                        />
-                        <span>İlk Stok Alımı Bütçeye Dahil Edilsin</span>
-                      </label>
-
-                      {includeInventory && (
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 shrink-0">
+                          {includeInventory && (
+                            <button
+                              type="button"
+                              onClick={() => setIsCustomInventory(!isCustomInventory)}
+                              className="inline-flex items-center gap-0.5 text-[11px] font-bold text-amber-600 dark:text-amber-400 hover:text-amber-700 cursor-pointer"
+                            >
+                              <span>{isCustomInventory ? 'Önerilen' : 'Özel Tutar'}</span>
+                              <ChevronRight className="w-3 h-3" />
+                            </button>
+                          )}
                           <button
                             type="button"
-                            onClick={() => setIsCustomInventory(!isCustomInventory)}
-                            className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+                            role="switch"
+                            aria-checked={includeInventory}
+                            aria-label="İlk stok alımını bütçeye dahil et"
+                            onClick={() => setIncludeInventory(!includeInventory)}
+                            className={cn(
+                              'relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors',
+                              includeInventory ? 'bg-amber-500' : 'bg-slate-200 dark:bg-zinc-700',
+                            )}
                           >
-                            {isCustomInventory ? '✓ Önerilen Tutara Dön' : '✏️ Özel Tutar Gir'}
-                          </button>
-
-                          {isCustomInventory && (
-                            <input
-                              type="number"
-                              placeholder="Örn: 500000"
-                              value={customInventoryCost}
-                              onChange={(e) => setCustomInventoryCost(e.target.value ? Number(e.target.value) : '')}
-                              className="w-28 h-7 rounded-lg border border-blue-300 bg-white dark:bg-zinc-800 px-2 text-xs font-bold"
+                            <span
+                              className={cn(
+                                'pointer-events-none inline-block h-4 w-4 rounded-full bg-white shadow-xs transform transition-transform',
+                                includeInventory ? 'translate-x-4' : 'translate-x-0',
+                              )}
                             />
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* --------------------------------------------------------------- */}
-              {/* ADIM 5: EKİP, RUHSAT & ERP                                      */}
-              {/* --------------------------------------------------------------- */}
-              {activeStep === 5 && (
-                <div className="space-y-3">
-                  {/* ERP Lisansı */}
-                  {activeTemplate.softwareLicenseCost && (
-                    <div className="p-3 rounded-2xl bg-purple-50/60 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40 flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-2">
-                        <Laptop className="w-4 h-4 text-purple-600 shrink-0" />
-                        <div>
-                          <h4 className="text-xs font-bold text-purple-950 dark:text-purple-200">
-                            {activeTemplate.softwareLicenseCost.name}
-                          </h4>
-                          <span className="text-[10px] text-purple-700 dark:text-purple-300">
-                            Yıllık Lisans: {formatCurrency(activeTemplate.softwareLicenseCost.annual)} • Aylık Bakım: {formatCurrency(activeTemplate.softwareLicenseCost.monthlyMaintenance)}
-                          </span>
+                          </button>
                         </div>
                       </div>
 
-                      <label className="flex items-center gap-1.5 text-xs font-bold text-purple-900 cursor-pointer shrink-0">
-                        <input
-                          type="checkbox"
-                          checked={includeSoftwareLicense}
-                          onChange={(e) => setIncludeSoftwareLicense(e.target.checked)}
-                          className="rounded text-purple-600 focus:ring-purple-500 w-4 h-4"
-                        />
-                        <span>Dahil</span>
-                      </label>
-                    </div>
-                  )}
-
-                  {/* Personel ve Resmi Harçlar */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {/* Personel */}
-                    <div className="space-y-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
-                        Önerilen Personel Kadrosu
-                      </span>
-
-                      {staffList.map((st, idx) => {
-                        const isSelfOwner = st.count === 0 && st.allowOwnerFulfillment;
-                        return (
-                          <div
-                            key={st.role}
+                      {includeInventory && isCustomInventory ? (
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="number"
+                            placeholder="Örn: 150000"
+                            value={customInventoryCost}
+                            onChange={(e) => setCustomInventoryCost(e.target.value ? Number(e.target.value) : '')}
+                            className="w-full h-8 rounded-xl border border-amber-400 dark:border-amber-600 bg-amber-50/30 dark:bg-zinc-800 px-2.5 text-sm font-extrabold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/30"
+                          />
+                          <span className="text-xs font-semibold text-slate-500 shrink-0">₺</span>
+                        </div>
+                      ) : (
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span
                             className={cn(
-                              'p-2.5 rounded-xl border space-y-1.5 shadow-xs',
-                              isSelfOwner
-                                ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-300'
-                                : 'bg-white dark:bg-zinc-800/60 border-slate-200 dark:border-zinc-700'
+                              'text-xl font-black tabular-nums tracking-tight',
+                              includeInventory ? 'text-slate-900 dark:text-zinc-100' : 'text-slate-400 line-through',
                             )}
                           >
-                            <div className="flex items-start justify-between gap-1.5">
-                              <div>
-                                <h4 className="text-xs font-bold text-slate-900 dark:text-zinc-100 leading-tight">
-                                  {st.role}
-                                </h4>
-                                <span className="text-[10px] text-muted-foreground">
-                                  Net: {formatCurrency(st.avgSalary)} (İşveren: {formatCurrency(Math.round(st.avgSalary * 1.48))})
-                                </span>
-                              </div>
+                            {formatCurrency(calculationResult.initialInventoryTotal)}
+                          </span>
+                          <span className="text-[10.5px] font-semibold text-slate-400 truncate">
+                            Açılış mal paketi
+                          </span>
+                        </div>
+                      )}
 
-                              <div className="flex items-center gap-1 shrink-0">
-                                <button
-                                  type="button"
-                                  onClick={() => handleUpdateStaffCount(idx, -1)}
-                                  className="w-5 h-5 rounded-md bg-slate-100 dark:bg-zinc-700 flex items-center justify-center text-xs"
-                                >
-                                  <Minus className="w-2.5 h-2.5" />
-                                </button>
-                                <span className="w-4 text-center text-xs font-bold">{st.count}</span>
-                                <button
-                                  type="button"
-                                  onClick={() => handleUpdateStaffCount(idx, 1)}
-                                  className="w-5 h-5 rounded-md bg-slate-100 dark:bg-zinc-700 flex items-center justify-center text-xs"
-                                >
-                                  <Plus className="w-2.5 h-2.5" />
-                                </button>
-                              </div>
-                            </div>
-
-                            {st.allowOwnerFulfillment && (
-                              <button
-                                type="button"
-                                onClick={() => handleToggleStaffOwner(idx)}
-                                className={cn(
-                                  'w-full p-1 rounded-md text-[10px] font-bold text-left flex items-center gap-1',
-                                  isSelfOwner
-                                    ? 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300'
-                                    : 'bg-slate-100 dark:bg-zinc-700 text-slate-700 dark:text-zinc-300'
-                                )}
-                              >
-                                <CheckCircle2 className="w-3 h-3 shrink-0" />
-                                <span>{isSelfOwner ? '✓ Belge Sahibi Sizsiniz (₺0)' : 'Bu görevi kendim yürüteceğim'}</span>
-                              </button>
-                            )}
-                          </div>
-                        );
-                      })}
+                      {activeTemplate.softwareLicenseCost ? (
+                        <button
+                          type="button"
+                          onClick={() => setIncludeSoftwareLicense(!includeSoftwareLicense)}
+                          className={cn(
+                            'w-full px-2.5 py-1.5 rounded-xl border text-[11px] flex items-center justify-between gap-2 transition-colors cursor-pointer',
+                            includeSoftwareLicense
+                              ? 'bg-slate-50 dark:bg-zinc-800/80 border-slate-200 dark:border-zinc-700 text-slate-800 dark:text-zinc-200'
+                              : 'bg-white dark:bg-zinc-900 border-slate-200/70 dark:border-zinc-800 text-slate-400',
+                          )}
+                        >
+                          <span className="flex items-center gap-1.5 font-semibold truncate">
+                            <Laptop className="w-3 h-3 text-slate-400 shrink-0" />
+                            <span className="truncate">{activeTemplate.softwareLicenseCost.name}</span>
+                          </span>
+                          <span className="flex items-center gap-1.5 shrink-0 font-bold tabular-nums">
+                            <span>{formatCurrency(activeTemplate.softwareLicenseCost.annual)}</span>
+                            <span
+                              className={cn(
+                                'w-4 h-4 rounded-full flex items-center justify-center text-[9.5px] font-bold',
+                                includeSoftwareLicense
+                                  ? 'bg-amber-500 text-white'
+                                  : 'bg-slate-100 dark:bg-zinc-800 text-slate-400',
+                              )}
+                            >
+                              ✓
+                            </span>
+                          </span>
+                        </button>
+                      ) : (
+                        <p className="text-[10.5px] text-slate-500 dark:text-zinc-400 truncate">
+                          {activeTemplate.initialInventoryDescription}
+                        </p>
+                      )}
                     </div>
 
-                    {/* Harçlar */}
-                    <div className="space-y-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
-                        Resmi Ruhsat ve İzin Harçları
+                    {/* Sağ Kart: Aylık Gider Yedeği (Kira, Maaş & Fatura) */}
+                    <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-slate-200/80 dark:border-zinc-800 shadow-2xs flex flex-col justify-between gap-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5">
+                          <ShieldCheck className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                          <span className="text-xs font-bold text-slate-900 dark:text-zinc-100">
+                            Aylık Gider Yedeği
+                          </span>
+                        </div>
+                        <span className="text-[10.5px] font-semibold text-slate-400">
+                          Kira, maaş & fatura
+                        </span>
+                      </div>
+
+                      <div className="flex items-baseline gap-1.5">
+                        <span className="text-xl font-black text-slate-900 dark:text-zinc-100 tabular-nums tracking-tight">
+                          {formatCurrency(calculationResult.workingCapitalReserve)}
+                        </span>
+                        <span className="text-xs font-medium text-slate-500">/ {workingCapitalMonths} ay</span>
+                      </div>
+
+                      <div className="grid grid-cols-4 p-0.5 rounded-xl bg-slate-100 dark:bg-zinc-800 border border-slate-200/70 dark:border-zinc-700 text-[11px]">
+                        {[1, 2, 3, 6].map((m) => (
+                          <button
+                            key={m}
+                            type="button"
+                            onClick={() => setWorkingCapitalMonths(m)}
+                            className={cn(
+                              'py-1 rounded-lg font-bold transition-all cursor-pointer',
+                              workingCapitalMonths === m
+                                ? 'bg-white dark:bg-zinc-900 text-amber-700 dark:text-amber-300 shadow-2xs'
+                                : 'text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200',
+                            )}
+                          >
+                            {m} Ay
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 2. Orta Satır: Personel Kadrosu + Resmi Ruhsat & Harçlar */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {/* Sol Kart: Personel Kadrosu */}
+                    <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-slate-200/80 dark:border-zinc-800 shadow-2xs flex flex-col gap-2">
+                      <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100 dark:border-zinc-800">
+                        <div className="flex items-center gap-1.5">
+                          <Users className="w-3.5 h-3.5 text-slate-400" />
+                          <span className="text-xs font-bold text-slate-900 dark:text-zinc-100">
+                            Personel Kadrosu
+                          </span>
+                        </div>
+                        <span className="text-[11px] font-extrabold text-amber-700 dark:text-amber-400 tabular-nums">
+                          {formatCurrency(calculationResult.monthlyStaffCost)} / ay
+                        </span>
+                      </div>
+
+                      <div className="space-y-1.5 max-h-[184px] overflow-y-auto pr-0.5 scrollbar-thin">
+                        {staffList.map((st, idx) => {
+                          const isSelfOwner = st.count === 0 && st.allowOwnerFulfillment;
+                          const isHardLockedStaff = Boolean(st.isMandatory && !st.allowOwnerFulfillment);
+                          const minStaffCount = isHardLockedStaff ? 1 : 0;
+                          return (
+                            <div
+                              key={st.role}
+                              className={cn(
+                                'px-2.5 py-2 rounded-xl border transition-colors space-y-1.5',
+                                isSelfOwner
+                                  ? 'bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800/60'
+                                  : isHardLockedStaff
+                                  ? 'bg-amber-50/40 dark:bg-amber-950/20 border-amber-300/70 dark:border-amber-800/60'
+                                  : 'bg-slate-50/60 dark:bg-zinc-800/40 border-slate-200/70 dark:border-zinc-800',
+                              )}
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <div className="min-w-0">
+                                  <div className="flex items-center gap-1.5 min-w-0">
+                                    <h4 className="text-[11.5px] font-bold text-slate-900 dark:text-zinc-100 truncate leading-tight">
+                                      {st.role}
+                                    </h4>
+                                    {st.isMandatory && (
+                                      <span
+                                        title="Mevzuat gereği zorunlu kadro"
+                                        className="inline-flex items-center gap-0.5 px-1 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 text-[9px] font-bold shrink-0"
+                                      >
+                                        <Lock className="w-2.5 h-2.5" />
+                                        <span>Zorunlu</span>
+                                      </span>
+                                    )}
+                                  </div>
+                                  <span className="text-[10px] text-slate-500 dark:text-zinc-400 tabular-nums block">
+                                    İşveren: {formatCurrency(Math.round(st.avgSalary * 1.48))}
+                                  </span>
+                                </div>
+
+                                <div className="inline-flex items-center rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-0.5 shrink-0">
+                                  <button
+                                    type="button"
+                                    onClick={() => handleUpdateStaffCount(idx, -1)}
+                                    disabled={st.count <= minStaffCount}
+                                    className="w-5 h-5 rounded-md text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                                  >
+                                    <Minus className="w-2.5 h-2.5" />
+                                  </button>
+                                  <span className="w-5 text-center text-[11px] font-extrabold tabular-nums">
+                                    {st.count}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleUpdateStaffCount(idx, 1)}
+                                    className="w-5 h-5 rounded-md text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center justify-center cursor-pointer"
+                                  >
+                                    <Plus className="w-2.5 h-2.5" />
+                                  </button>
+                                </div>
+                              </div>
+
+                              {st.allowOwnerFulfillment && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleToggleStaffOwner(idx)}
+                                  className={cn(
+                                    'w-full px-2 py-1 rounded-lg text-[10px] font-bold text-left flex items-center gap-1.5 transition-colors cursor-pointer',
+                                    isSelfOwner
+                                      ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300'
+                                      : 'bg-white dark:bg-zinc-900/80 text-slate-500 dark:text-zinc-400 border border-slate-200/70 dark:border-zinc-700 hover:text-slate-800',
+                                  )}
+                                >
+                                  <CheckCircle2 className="w-3 h-3 shrink-0" />
+                                  <span className="truncate">
+                                    {isSelfOwner ? 'Kendim yürüteceğim (₺0)' : 'Bu görevi kendim yürüteceğim'}
+                                  </span>
+                                </button>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Sağ Kart: Resmi Ruhsat & Harçlar */}
+                    <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-slate-200/80 dark:border-zinc-800 shadow-2xs flex flex-col gap-2">
+                      <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100 dark:border-zinc-800">
+                        <div className="flex items-center gap-1.5">
+                          <FileText className="w-3.5 h-3.5 text-slate-400" />
+                          <span className="text-xs font-bold text-slate-900 dark:text-zinc-100">
+                            Ruhsat ve Harçlar
+                          </span>
+                        </div>
+                        <span className="text-[11px] font-extrabold text-slate-900 dark:text-zinc-100 tabular-nums">
+                          {formatCurrency(calculationResult.legalFeesTotal)}
+                        </span>
+                      </div>
+
+                      <div className="flex-1 flex flex-col justify-center space-y-1.5 max-h-[184px] overflow-y-auto pr-0.5 scrollbar-thin">
+                        {legalFeesList.map((fee, idx) => {
+                          const isFeeMandatory = fee.isMandatory !== false;
+                          const isFeeActive = isFeeMandatory || fee.selected;
+                          return (
+                            <div
+                              key={fee.name}
+                              role={isFeeMandatory ? undefined : 'button'}
+                              tabIndex={isFeeMandatory ? undefined : 0}
+                              onClick={() => {
+                                if (!isFeeMandatory) handleToggleLegalFee(idx);
+                              }}
+                              onKeyDown={(e) => {
+                                if (!isFeeMandatory && (e.key === 'Enter' || e.key === ' ')) {
+                                  e.preventDefault();
+                                  handleToggleLegalFee(idx);
+                                }
+                              }}
+                              className={cn(
+                                'w-full px-2.5 py-2 rounded-xl border flex items-center justify-between gap-2 text-left transition-all',
+                                isFeeMandatory
+                                  ? 'bg-amber-50/40 dark:bg-amber-950/15 border-amber-300/70 dark:border-amber-800/50 cursor-default'
+                                  : isFeeActive
+                                  ? 'bg-slate-50/70 dark:bg-zinc-800/50 border-slate-200 dark:border-zinc-700 cursor-pointer'
+                                  : 'bg-white dark:bg-zinc-900/40 border-slate-200/60 dark:border-zinc-800 opacity-60 hover:opacity-100 cursor-pointer',
+                              )}
+                            >
+                              <div className="flex items-center gap-2 min-w-0 flex-1">
+                                <span
+                                  className={cn(
+                                    'w-4 h-4 rounded-full flex items-center justify-center text-[9.5px] font-bold shrink-0 transition-colors',
+                                    isFeeActive
+                                      ? 'bg-amber-500 text-white'
+                                      : 'bg-slate-100 dark:bg-zinc-800 text-slate-400',
+                                  )}
+                                >
+                                  {isFeeMandatory ? <Lock className="w-2.5 h-2.5" /> : '✓'}
+                                </span>
+                                <span onMouseEnter={(e) => setTitleIfTruncated(e, fee.name)} className="text-[11.5px] font-bold truncate text-slate-800 dark:text-zinc-200">
+                                  {fee.name}
+                                </span>
+                              </div>
+                              <span className="text-[11.5px] font-extrabold text-slate-900 dark:text-zinc-100 tabular-nums shrink-0">
+                                {formatCurrency(fee.cost)}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 3. Alt Satır: İlk Kurulum Kalemleri Kompakt Özeti */}
+                  <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-slate-200/80 dark:border-zinc-800 shadow-2xs space-y-2.5">
+                    <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100 dark:border-zinc-800">
+                      <div className="flex items-center gap-1.5">
+                        <Calculator className="w-3.5 h-3.5 text-slate-400" />
+                        <span className="text-xs font-bold text-slate-900 dark:text-zinc-100">
+                          İlk Kurulum Kalemleri Özeti
+                        </span>
+                      </div>
+                      <span className="text-xs font-black text-amber-700 dark:text-amber-400 tabular-nums">
+                        Toplam: {formatCurrency(calculationResult.totalInitialInvestment)}
                       </span>
+                    </div>
 
-                      {legalFeesList.map((fee, idx) => (
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                      {[
+                        { label: 'Demirbaş & Donanım', value: calculationResult.equipmentTotal },
+                        { label: 'İlk Stok & Emtia', value: calculationResult.initialInventoryTotal },
+                        { label: 'Kira Peşinatı', value: calculationResult.leaseInitialTotal },
+                        { label: `Tadilat (${m2} m²)`, value: calculationResult.fitoutTotal },
+                        {
+                          label: 'Ruhsat & Yazılım',
+                          value: calculationResult.legalFeesTotal + calculationResult.softwareLicenseInitial,
+                        },
+                        {
+                          label: `Gider Yedeği (${workingCapitalMonths} Ay)`,
+                          value: calculationResult.workingCapitalReserve,
+                        },
+                      ].map((item) => (
                         <div
-                          key={fee.name}
-                          className="p-2 rounded-xl bg-white dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 flex items-center justify-between gap-2 shadow-xs"
+                          key={item.label}
+                          className="px-2.5 py-1.5 rounded-xl bg-slate-50/80 dark:bg-zinc-800/50 border border-slate-200/60 dark:border-zinc-800 flex items-center justify-between gap-1.5"
                         >
-                          <div className="flex items-center gap-2 min-w-0 flex-1">
-                            <input
-                              type="checkbox"
-                              checked={fee.selected}
-                              onChange={() => handleToggleLegalFee(idx)}
-                              className="rounded border-slate-300 text-amber-500 focus:ring-amber-500 w-3.5 h-3.5 shrink-0"
-                            />
-                            <span className="text-xs font-bold truncate text-slate-900 dark:text-zinc-100">
-                              {fee.name}
-                            </span>
-                          </div>
-
-                          <span className="text-xs font-black text-slate-900 dark:text-zinc-100 shrink-0">
-                            {formatCurrency(fee.cost)}
+                          <span className="text-[10.5px] font-medium text-slate-500 dark:text-zinc-400 truncate">
+                            {item.label}
+                          </span>
+                          <span className="text-[11px] font-extrabold text-slate-900 dark:text-zinc-100 tabular-nums shrink-0">
+                            {formatCurrency(item.value)}
                           </span>
                         </div>
                       ))}
@@ -1242,89 +1561,10 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
               )}
 
               {/* --------------------------------------------------------------- */}
-              {/* ADIM 6: FİZİBİLİTE & SABİT GİDERLER TABLOSU                     */}
+              {/* ADIM 5: GELİR & CİRO MODELİ & AMORTİSMAN SİMÜLASYONU            */}
               {/* --------------------------------------------------------------- */}
-              {activeStep === 6 && (
-                <div className="space-y-3">
-                  {/* Güvence Fonu Ayı Seçici */}
-                  <div className="p-3 rounded-2xl bg-slate-50 dark:bg-zinc-800/40 border border-slate-200/70 dark:border-zinc-700/60 flex items-center justify-between gap-2">
-                    <div>
-                      <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 block">
-                        İşletme Sermayesi Güvence Fonu
-                      </span>
-                      <span className="text-[10.5px] text-muted-foreground">
-                        {workingCapitalMonths} Ay Tampon: {formatCurrency(calculationResult.workingCapitalReserve)}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-1 shrink-0">
-                      {[1, 2, 3, 6].map((m) => (
-                        <button
-                          key={m}
-                          type="button"
-                          onClick={() => setWorkingCapitalMonths(m)}
-                          className={cn(
-                            'px-2 py-1 rounded-lg text-xs font-bold transition-all',
-                            workingCapitalMonths === m
-                              ? 'bg-amber-500 text-white'
-                              : 'bg-white dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border'
-                          )}
-                        >
-                          {m} Ay
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Kalem Kalem Bütçe Dökümü */}
-                  <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700 space-y-1.5 text-xs shadow-xs">
-                    <h4 className="font-bold text-[11px] uppercase tracking-wider text-muted-foreground mb-2">
-                      Kurulum ve İşletme Kalemleri Dökümü
-                    </h4>
-
-                    <div className="flex justify-between py-1 border-b border-slate-100 dark:border-zinc-700">
-                      <span className="text-muted-foreground flex items-center gap-1.5"><Wrench className="w-3.5 h-3.5 text-amber-500" /> Demirbaş ve Ekipmanlar:</span>
-                      <span className="font-bold">{formatCurrency(calculationResult.equipmentTotal)}</span>
-                    </div>
-
-                    <div className="flex justify-between py-1 border-b border-slate-100 dark:border-zinc-700">
-                      <span className="text-muted-foreground flex items-center gap-1.5"><PackageCheck className="w-3.5 h-3.5 text-emerald-600" /> İlk Stok ve Emtia:</span>
-                      <span className="font-bold text-emerald-600">{formatCurrency(calculationResult.initialInventoryTotal)}</span>
-                    </div>
-
-                    <div className="flex justify-between py-1 border-b border-slate-100 dark:border-zinc-700">
-                      <span className="text-muted-foreground flex items-center gap-1.5"><Laptop className="w-3.5 h-3.5 text-purple-600" /> ERP / Yazılım Lisansı:</span>
-                      <span className="font-bold text-purple-600">{formatCurrency(calculationResult.softwareLicenseInitial)}</span>
-                    </div>
-
-                    <div className="flex justify-between py-1 border-b border-slate-100 dark:border-zinc-700">
-                      <span className="text-muted-foreground flex items-center gap-1.5"><Store className="w-3.5 h-3.5 text-blue-500" /> Giriş Peşinatı (2x Kira):</span>
-                      <span className="font-bold">{formatCurrency(calculationResult.leaseInitialTotal)}</span>
-                    </div>
-
-                    <div className="flex justify-between py-1 border-b border-slate-100 dark:border-zinc-700">
-                      <span className="text-muted-foreground flex items-center gap-1.5"><Building2 className="w-3.5 h-3.5 text-indigo-500" /> Tadilat ve Dekorasyon ({m2} m²):</span>
-                      <span className="font-bold">{formatCurrency(calculationResult.fitoutTotal)}</span>
-                    </div>
-
-                    <div className="flex justify-between py-1 border-b border-slate-100 dark:border-zinc-700">
-                      <span className="text-muted-foreground flex items-center gap-1.5"><FileText className="w-3.5 h-3.5 text-rose-500" /> Resmi Ruhsat ve Harçlar:</span>
-                      <span className="font-bold">{formatCurrency(calculationResult.legalFeesTotal)}</span>
-                    </div>
-
-                    <div className="flex justify-between py-1">
-                      <span className="text-muted-foreground flex items-center gap-1.5"><TrendingUp className="w-3.5 h-3.5 text-amber-600" /> {workingCapitalMonths} Aylık Güvence Fonu:</span>
-                      <span className="font-bold text-amber-600">{formatCurrency(calculationResult.workingCapitalReserve)}</span>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* --------------------------------------------------------------- */}
-              {/* ADIM 7: GELİR & CİRO MODELİ & AMORTİSMAN SİMÜLASYONU            */}
-              {/* --------------------------------------------------------------- */}
-              {activeStep === 7 && (
-                <div className="space-y-3">
+              {activeStep === 5 && (
+                <div className="my-auto space-y-3">
                   {/* Gelir Modeli İnteraktif Kontrolleri */}
                   <div className="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-500/10 via-slate-50 to-slate-100/50 dark:from-emerald-950/30 dark:via-zinc-800/40 dark:to-zinc-800/20 border border-emerald-500/30 space-y-3 shadow-xs">
                     
@@ -1436,23 +1676,37 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                     </div>
                   </div>
 
-                  {/* 3'lü Gelir Göstergeleri */}
-                  <div className="grid grid-cols-3 gap-2">
+                  {/* 4'lü Gelir Göstergeleri */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 text-center">
+                      <span className="text-[10px] font-semibold text-muted-foreground block">Günlük Ciro</span>
+                      <span className="text-xs font-black text-slate-900 dark:text-zinc-100 mt-0.5 block tabular-nums">
+                        {formatCurrency(
+                          Math.round(
+                            calculationResult.revenueProjection.monthlyGrossRevenue /
+                              (activeTemplate.revenueModel?.periodType === 'monthly'
+                                ? 30
+                                : activeTemplate.revenueModel?.daysPerMonth || 26),
+                          ),
+                        )}
+                      </span>
+                    </div>
+
                     <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 text-center">
                       <span className="text-[10px] font-semibold text-muted-foreground block">Aylık Brüt Ciro</span>
-                      <span className="text-xs font-black text-slate-900 dark:text-zinc-100 mt-0.5 block">
+                      <span className="text-xs font-black text-slate-900 dark:text-zinc-100 mt-0.5 block tabular-nums">
                         {formatCurrency(calculationResult.revenueProjection.monthlyGrossRevenue)}
                       </span>
                     </div>
 
                     <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 text-center">
                       <span className="text-[10px] font-semibold text-muted-foreground block">Aylık Sabit Gider</span>
-                      <span className="text-xs font-black text-rose-600 dark:text-rose-400 mt-0.5 block">
+                      <span className="text-xs font-black text-rose-600 dark:text-rose-400 mt-0.5 block tabular-nums">
                         {formatCurrency(calculationResult.monthlyOperatingCost)}
                       </span>
                     </div>
 
-                    {/* 3. Aylık Net Kâr / Net Zarar Kartı */}
+                    {/* 4. Aylık Net Kâr / Net Zarar Kartı */}
                     {(() => {
                       const isPositive = calculationResult.revenueProjection.monthlyNetProfit >= 0;
                       return (
@@ -1474,7 +1728,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                           </span>
                           <span
                             className={cn(
-                              'text-xs font-black mt-0.5 block',
+                              'text-xs font-black mt-0.5 block tabular-nums',
                               isPositive ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-400'
                             )}
                           >
@@ -1542,44 +1796,46 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
               </Button>
 
               <div className="flex items-center gap-1">
-                {[1, 2, 3, 4, 5, 6, 7].map((i) => (
+                {STEPS.map((s) => (
                   <button
-                    key={i}
+                    key={s.id}
                     type="button"
-                    onClick={() => setActiveStep(i)}
+                    onClick={() => setActiveStep(s.id)}
                     className={cn(
                       'h-1.5 rounded-full transition-all cursor-pointer',
-                      activeStep === i
+                      activeStep === s.id
                         ? 'w-6 bg-amber-500'
-                        : activeStep > i
+                        : activeStep > s.id
                         ? 'w-3 bg-emerald-500'
                         : 'w-1.5 bg-slate-200 dark:bg-zinc-700'
                     )}
-                    aria-label={`Adım ${i}`}
+                    aria-label={`Adım ${s.id}`}
                   />
                 ))}
               </div>
 
-              {activeStep < 7 ? (
+              {activeStep < STEPS.length ? (
                 <Button
                   type="button"
                   size="sm"
-                  onClick={() => setActiveStep((prev) => Math.min(7, prev + 1))}
-                  className="h-8 px-4 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-xs gap-1 cursor-pointer"
+                  onClick={() => {
+                    if (hasChosenSector) {
+                      setActiveStep((prev) => Math.min(STEPS.length, prev + 1));
+                    } else {
+                      triggerSectorBlink();
+                    }
+                  }}
+                  className="h-8 px-4 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-xs gap-1 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                 >
-                  <span>{STEPS[activeStep]?.label || 'Sonraki'} Adımına Geç</span>
+                  <span>
+                    {!hasChosenSector
+                      ? 'Devam için Sektör Seçin'
+                      : `${STEPS[activeStep]?.label || 'Sonraki'} Adımına Geç`}
+                  </span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Button>
               ) : (
-                <Button
-                  type="button"
-                  size="sm"
-                  onClick={() => setIsPdfModalOpen(true)}
-                  className="h-8 px-4 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-xs gap-1 cursor-pointer"
-                >
-                  <FileDown className="w-3.5 h-3.5" />
-                  <span>Planı PDF İndir</span>
-                </Button>
+                <div className="w-[96px]" aria-hidden="true" />
               )}
             </div>
 
@@ -1591,11 +1847,11 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
           <div className="lg:col-span-3 flex flex-col justify-between space-y-3.5 border-t lg:border-t-0 lg:border-l border-slate-200/70 dark:border-zinc-800/80 pt-4 lg:pt-0 lg:pl-5">
             <div className="space-y-3 flex-1 flex flex-col justify-center">
               
-              {/* 1. YAPAY ZEKA FİZİBİLİTE PUANI (Adım 1–6: Aşamalı İlerleme · Adım 7: Gerçek Hesaplanan Skor) */}
+              {/* 1. YAPAY ZEKA FİZİBİLİTE PUANI (Adım 1–4: Aşamalı İlerleme · Adım 5: Gerçek Hesaplanan Skor) */}
               {(() => {
-                const isFinalStep = activeStep === 7;
+                const isFinalStep = activeStep === STEPS.length;
                 const rev = calculationResult.revenueProjection;
-                const stepCompletionPct = Math.round((activeStep / 7) * 100);
+                const stepCompletionPct = Math.round((activeStep / STEPS.length) * 100);
 
                 // Adım 7'de kullanıcının gerçek verilerine göre dinamik fizibilite skoru ve sermaye yeterliliği hesapla
                 let dynamicScore = 4.2;
@@ -1688,21 +1944,24 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                       <>
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-xs font-extrabold text-slate-800 dark:text-zinc-100">
-                            Adım {activeStep} / 7 Tamamlanıyor
+                            {hasChosenSector
+                              ? `Adım ${activeStep} / ${STEPS.length} Tamamlanıyor`
+                              : 'Sektör Seçimi Bekleniyor'}
                           </span>
                           <span className="text-[11px] font-bold text-amber-700 dark:text-amber-300">
-                            %{stepCompletionPct}
+                            %{hasChosenSector ? stepCompletionPct : 0}
                           </span>
                         </div>
                         <div className="h-1.5 w-full bg-slate-200/80 dark:bg-zinc-800 rounded-full overflow-hidden">
                           <div
                             className="h-full rounded-full bg-amber-500 transition-all duration-300"
-                            style={{ width: `${stepCompletionPct}%` }}
+                            style={{ width: `${hasChosenSector ? stepCompletionPct : 0}%` }}
                           />
                         </div>
                         <p className="text-[10.5px] font-medium text-muted-foreground leading-snug">
-                          7 adım tamamlandığında kira, ekipman, ekip ve gelir verilerinize göre gerçek fizibilite skoru
-                          hesaplanır.
+                          {hasChosenSector
+                            ? `${STEPS.length} adım tamamlandığında kira, ekipman, ekip ve gelir verilerinize göre gerçek fizibilite skoru hesaplanır.`
+                            : 'Başlamak için ortadaki listeden kurmak istediğiniz sektörü seçin.'}
                         </p>
                       </>
                     )}
@@ -1725,20 +1984,24 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                 </div>
 
                 <p className="text-[10.5px] text-muted-foreground leading-tight">
-                  {activeTemplate.legalBasis} · {getCompanyEntityConfig(selectedCompanyType).label}
+                  {hasChosenSector
+                    ? `${activeTemplate.legalBasis} · ${getCompanyEntityConfig(selectedCompanyType).label}`
+                    : 'Sektör seçildiğinde ilgili mevzuat dayanağı ve asgari sermaye bilgisi gösterilir.'}
                 </p>
 
                 <div className="pt-1.5 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-2 text-xs">
                   <span className="text-muted-foreground font-medium truncate">Asgari Sermaye:</span>
                   <span className="font-black text-blue-900 dark:text-blue-300 whitespace-nowrap tabular-nums text-right shrink-0">
-                    {calculationResult.statutoryCapital > 0
-                      ? formatCurrency(calculationResult.statutoryCapital)
-                      : 'Sermaye Şartı Yok'}
+                    {!hasChosenSector
+                      ? '—'
+                      : calculationResult.statutoryCapital > 0
+                        ? formatCurrency(calculationResult.statutoryCapital)
+                        : 'Sermaye Şartı Yok'}
                   </span>
                 </div>
               </div>
 
-              {/* 3. CANLI BÜTÇE ÖZETİ KARTI (Adım 1–6: Taslak · Adım 7: Final Özet) */}
+              {/* 3. CANLI BÜTÇE ÖZETİ KARTI (Adım 1–4: Taslak · Adım 5: Final Özet) */}
               <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 uppercase tracking-wider">
@@ -1747,53 +2010,57 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
                   <span
                     className={cn(
                       'text-[10px] font-bold px-2 py-0.5 rounded-md',
-                      activeStep === 7
+                      activeStep === STEPS.length
                         ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                         : 'bg-amber-500/10 text-amber-700 dark:text-amber-300',
                     )}
                   >
-                    {activeStep === 7 ? 'Final Özet' : 'Taslak'}
+                    {activeStep === STEPS.length ? 'Final Özet' : 'Taslak'}
                   </span>
                 </div>
 
                 <div className="space-y-1.5 text-xs">
                   <div className="flex items-center justify-between gap-2 py-1 border-b border-slate-100 dark:border-zinc-800">
                     <span className="text-muted-foreground truncate">
-                      {activeStep === 7 ? 'İlk Kurulum Yatırımı:' : 'Taslak Kurulum:'}
+                      {activeStep === STEPS.length ? 'İlk Kurulum Yatırımı:' : 'Taslak Kurulum:'}
                     </span>
                     <span className="font-black text-slate-900 dark:text-zinc-100 whitespace-nowrap tabular-nums text-right shrink-0">
-                      {formatCurrency(calculationResult.totalInitialInvestment)}
+                      {hasChosenSector ? formatCurrency(calculationResult.totalInitialInvestment) : '—'}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between gap-2 py-1 border-b border-slate-100 dark:border-zinc-800">
                     <span className="text-muted-foreground truncate">
-                      {activeStep === 7 ? 'Aylık Sabit Gider:' : 'Taslak Aylık Gider:'}
+                      {activeStep === STEPS.length ? 'Aylık Sabit Gider:' : 'Taslak Aylık Gider:'}
                     </span>
                     <span className="font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap tabular-nums text-right shrink-0">
-                      {formatCurrency(calculationResult.monthlyOperatingCost)} / Ay
+                      {hasChosenSector ? `${formatCurrency(calculationResult.monthlyOperatingCost)} / Ay` : '—'}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between gap-2 py-1">
                     <span className="text-muted-foreground truncate">
-                      {activeStep === 7 ? 'Tahmini Amortisman:' : 'Geri Dönüş:'}
+                      {activeStep === STEPS.length ? 'Tahmini Amortisman:' : 'Geri Dönüş:'}
                     </span>
                     <span
                       className={cn(
                         'font-bold whitespace-nowrap tabular-nums text-right shrink-0',
-                        activeStep === 7
-                          ? calculationResult.revenueProjection.isProfitable
-                            ? 'text-emerald-600 dark:text-emerald-400'
-                            : 'text-rose-600 dark:text-rose-400'
-                          : 'text-slate-500 dark:text-zinc-400 text-[11px]',
+                        !hasChosenSector
+                          ? 'text-slate-500 dark:text-zinc-400 text-[11px]'
+                          : activeStep === STEPS.length
+                            ? calculationResult.revenueProjection.isProfitable
+                              ? 'text-emerald-600 dark:text-emerald-400'
+                              : 'text-rose-600 dark:text-rose-400'
+                            : 'text-slate-500 dark:text-zinc-400 text-[11px]',
                       )}
                     >
-                      {activeStep === 7
-                        ? calculationResult.revenueProjection.isProfitable
-                          ? `${calculationResult.revenueProjection.paybackMonths} Ay`
-                          : 'Revizyon Gerekir'
-                        : 'Adım 7\'de'}
+                      {!hasChosenSector
+                        ? 'Sektör bekleniyor'
+                        : activeStep === STEPS.length
+                          ? calculationResult.revenueProjection.isProfitable
+                            ? `${calculationResult.revenueProjection.paybackMonths} Ay`
+                            : 'Revizyon Gerekir'
+                          : "Adım 5'te"}
                     </span>
                   </div>
                 </div>
@@ -1803,23 +2070,25 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
 
             {/* Aksiyon Butonları */}
             <div className="space-y-2 pt-1">
-              <Button
-                type="button"
-                onClick={() => setIsPdfModalOpen(true)}
-                className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-xs sm:text-sm font-bold text-slate-950 text-center flex items-center justify-center gap-2 shadow-xs shadow-amber-500/20"
-              >
-                <FileDown className="w-4 h-4" />
-                <span>Detaylı Fizibilite PDF İndir</span>
-              </Button>
+              {activeStep === STEPS.length && (
+                <Button
+                  type="button"
+                  onClick={() => setIsPdfModalOpen(true)}
+                  className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-xs sm:text-sm font-bold text-slate-950 text-center flex items-center justify-center gap-2 shadow-xs shadow-amber-500/20"
+                >
+                  <FileDown className="w-4 h-4" />
+                  <span>Detaylı Fizibilite PDF İndir</span>
+                </Button>
+              )}
 
               <Button
                 asChild
                 variant="outline"
                 className="w-full h-9 rounded-xl text-xs font-bold border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 gap-1.5"
               >
-                <Link href="/market" title="Pazarda Ekipman ve Usta Bul">
-                  <ShoppingBag className="w-3.5 h-3.5 text-amber-500" />
-                  <span>Pazarda Ekipman ve Usta Bul</span>
+                <Link href="/kategori/hizmetler" title="Kurulum için Usta Bul">
+                  <Wrench className="w-3.5 h-3.5 text-amber-500" />
+                  <span>Kurulum için Usta Bul</span>
                 </Link>
               </Button>
             </div>
@@ -1832,7 +2101,7 @@ export function HomeBusinessSetupAssistantSection({ embedded = false }: { embedd
       {/* ========================================================================= */}
       {/* 3. RESMİ FİZİBİLİTE & GELİR MODELİ RAPORU A4 PDF / PRINT MODALI          */}
       {/* ========================================================================= */}
-      {isPdfModalOpen && (
+      {isPdfModalOpen && activeStep === STEPS.length && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto print:max-w-none print:p-0 print:border-none print:shadow-none">
             

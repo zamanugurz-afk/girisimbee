@@ -17,6 +17,7 @@ import { HomeUnifiedCockpitSection } from '@/components/girisimco/home/HomeUnifi
 import { HomeGirisimbeeReferansSection } from '@/components/girisimco/home/HomeGirisimbeeReferansSection';
 import { UnifiedCockpitProvider } from '@/features/common/context/UnifiedCockpitContext';
 import { HomeTrendBusinessIdeasSection } from '@/components/girisimco/home/HomeTrendBusinessIdeasSection';
+import { HomeFullPageDeck, HomeSceneSlide } from '@/components/girisimco/home/HomeFullPageDeck';
 import {
   GC_PAGE_CONTAINER_CLASS,
   GC_BENTO_TITLE_SIZE_CLASS,
@@ -28,12 +29,13 @@ export function PlatformHome() {
   const { counts, isLoading } = useHeroStats();
 
   return (
-    <div className="gc-header-offset relative bg-slate-50/50 dark:bg-background">
+    <HomeFullPageDeck className="gc-header-offset relative bg-slate-50/50 dark:bg-background">
         
         {/* ========================================================================= */}
         {/* 1. EKRAN / HERO BÖLÜMÜ (STANDART 1280PX GRID İLE MÜKEMMEL HİZALANMIŞ)     */}
         {/* ========================================================================= */}
-        <div className="relative min-h-[calc(100vh-var(--gc-header-height,3.75rem))] flex flex-col justify-between overflow-hidden py-6 sm:py-8 lg:py-10">
+        <HomeSceneSlide index={0} sceneId="hero">
+        <div id="hero-section" className="relative min-h-[calc(100dvh-var(--gc-header-height,3.75rem))] flex flex-col justify-between overflow-hidden py-6 sm:py-8 lg:py-10">
           
           {/* ARKA PLAN RENK IŞIMALARI (GPU DOSTU RADIAL GRADIENT MESH — 60FPS KAYDIRMA) */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden z-0" aria-hidden>
@@ -184,11 +186,12 @@ export function PlatformHome() {
             </div>
           </div>
         </div>
+        </HomeSceneSlide>
 
         {/* ========================================================================= */}
-        {/* 2. EKRAN / DOĞAL GEÇİŞLİ MARKET & VİTRİNLER SAYFASI (TAMAMLAYICI PALET)   */}
+        {/* 2-5. EKRANLAR / TAM SAYFA GEÇİŞLİ KOKPİT & VİTRİN SAHNELERİ               */}
         {/* ========================================================================= */}
-        <div className="relative z-10 pt-4 pb-10 sm:pb-16 overflow-hidden">
+        <div className="relative z-10 pt-4 pb-10 sm:pb-16 lg:pt-0 lg:pb-0 overflow-hidden">
           
           {/* 2. SAYFA DOĞAL GEÇİŞLİ AMBİYANS IŞIMA KATMANI (GPU DOSTU RADIAL MESH) */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden z-0" aria-hidden>
@@ -213,15 +216,39 @@ export function PlatformHome() {
 
           {/* İÇERİK BİLEŞENLERİ (1. BİRLEŞİK KOKPİT, 2. BENİM REFERANSIM, 3. MARKET, 4. TREND & YENİ NESİL İŞ FİKİRLERİ) */}
           <UnifiedCockpitProvider>
-            <div className="relative z-10 space-y-10 sm:space-y-16">
-              <HomeUnifiedCockpitSection />
-              <HomeGirisimbeeReferansSection />
-              <HomeMarketSection />
-              <HomeTrendBusinessIdeasSection />
+            <div className="relative z-10 space-y-10 sm:space-y-16 lg:space-y-0">
+              <HomeSceneSlide
+                index={1}
+                sceneId="cockpit-1"
+                className="lg:min-h-[calc(100dvh-var(--gc-header-height,3.75rem))] lg:flex lg:flex-col lg:justify-center lg:py-0"
+              >
+                <HomeUnifiedCockpitSection />
+              </HomeSceneSlide>
+              <HomeSceneSlide
+                index={2}
+                sceneId="cockpit-2"
+                className="lg:min-h-[calc(100dvh-var(--gc-header-height,3.75rem))] lg:flex lg:flex-col lg:justify-center lg:py-0"
+              >
+                <HomeGirisimbeeReferansSection />
+              </HomeSceneSlide>
+              <HomeSceneSlide
+                index={3}
+                sceneId="market"
+                className="lg:min-h-[calc(100dvh-var(--gc-header-height,3.75rem))] lg:flex lg:flex-col lg:justify-center lg:py-4"
+              >
+                <HomeMarketSection />
+              </HomeSceneSlide>
+              <HomeSceneSlide
+                index={4}
+                sceneId="trend-ideas"
+                className="lg:min-h-[calc(100dvh-var(--gc-header-height,3.75rem))] lg:flex lg:flex-col lg:justify-center lg:py-4"
+              >
+                <HomeTrendBusinessIdeasSection />
+              </HomeSceneSlide>
             </div>
           </UnifiedCockpitProvider>
         </div>
-      </div>
+      </HomeFullPageDeck>
   );
 }
 

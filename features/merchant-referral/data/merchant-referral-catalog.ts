@@ -11,6 +11,7 @@ import {
   resolveTurkeyGeoCenter,
   type TurkeyGeoCenter,
 } from '@/features/shared/constants/turkey-geo-centers';
+import { PROFESSION_TARIFFS_CATALOG } from '@/features/professional-tariffs/data/profession-tariff-catalog';
 
 export const MERCHANT_SECTOR_TABS: MerchantSectorTab[] = [
   {
@@ -82,12 +83,12 @@ export const INITIAL_MERCHANT_CARDS: MerchantCard[] = [
   // 1. OTO ve SİGORTA KÜMESİ
   {
     id: 'card-sigorta-guven',
-    businessName: 'Kadıköy Güven Sigorta Acenteliği',
+    businessName: 'Kadıköy Güven Oto Lastik ve Servis',
     ownerName: 'Ahmet Yılmaz',
-    ownerTitle: 'Acente Müdürü ve Kurucu',
+    ownerTitle: 'İşletme Müdürü ve Usta',
     sectorCategory: 'automotive',
-    sectorTitle: 'Sigorta Acentesi',
-    profession: 'Kasko, Trafik ve DASK Uzmanı',
+    sectorTitle: 'Oto Lastik & Jant',
+    profession: 'Oto Lastik, Rot Balans, Jant Düzeltme ve Mevsimlik Değişim',
     city: 'İstanbul',
     district: 'Kadıköy',
     addressSummary: 'Moda Cad. No:44/A',
@@ -371,12 +372,12 @@ export const INITIAL_MERCHANT_CARDS: MerchantCard[] = [
   },
   {
     id: 'card-sanal-ofis',
-    businessName: 'Kolektif Hub Sanal Ofis ve Coworking',
+    businessName: 'Kolektif YMM ve Bağımsız Denetim',
     ownerName: 'Can Berk Tunç',
-    ownerTitle: 'Operasyon Yöneticisi',
+    ownerTitle: 'Yeminli Mali Müşavir (YMM)',
     sectorCategory: 'corporate-finance',
-    sectorTitle: 'Sanal Ofis',
-    profession: 'Prestijli Yasal Adres, Posta ve Toplantı Odası',
+    sectorTitle: 'Yeminli Mali Müşavir (YMM)',
+    profession: 'Tam Tasdik, KDV İadesi ve Kurumsal Vergi Denetimi',
     city: 'İstanbul',
     district: 'Kadıköy',
     addressSummary: 'Moda Bostan Sok. No:14',
@@ -400,15 +401,15 @@ export const INITIAL_MERCHANT_CARDS: MerchantCard[] = [
     specialNeighborOffer: 'Komşu esnaf yönlendirmelerinde yıllık abonelikte 3 ay ücretsiz adres kullanımı',
   },
 
-  // 4. YEME - İÇME ve KAFE KÜMESİ
+  // 4. SAĞLIK ve BESLENME KÜMESİ
   {
     id: 'card-firin-tatli',
-    businessName: 'Artisan Moda Ekmek ve Pastacılık',
-    ownerName: 'Burak Sezgin',
-    ownerTitle: 'Şef ve Fırıncı',
-    sectorCategory: 'food-hospitality',
-    sectorTitle: 'Fırın ve Butik Pastane',
-    profession: 'Ekşi Mayalı Ekmek, Kruvasan ve Toptan Pasta',
+    businessName: 'Moda Diyet ve Sağlıklı Beslenme Kliniği',
+    ownerName: 'Uzm. Dyt. Burak Sezgin',
+    ownerTitle: 'Beslenme ve Diyet Uzmanı',
+    sectorCategory: 'health-beauty',
+    sectorTitle: 'Diyetisyen',
+    profession: 'Kişiye Özel Beslenme, Metabolizma Analizi ve Kurumsal Diyet',
     city: 'İstanbul',
     district: 'Kadıköy',
     addressSummary: 'Caferağa Mah. Moda Cad. No:92',
@@ -1144,98 +1145,64 @@ export interface ProfessionItem {
   searchKeywords?: string[];
 }
 
-export const TURKEY_ALL_PROFESSIONS: ProfessionItem[] = [
-  // 1. Sigorta ve Finans ve Hukuk
-  { id: 'sigorta-acentesi', title: 'Sigorta Acentesi', emoji: '🛡️', category: 'automotive', searchKeywords: ['kasko', 'trafik', 'dask', 'sigortacı', 'poliçe'] },
-  { id: 'mali-musavir', title: 'Mali Müşavir (SMMM)', emoji: '📊', category: 'corporate-finance', searchKeywords: ['muhasebe', 'smmm', 'vergi', 'şirket kuruluşu', 'muhasebeci'] },
-  { id: 'avukat-hukuk', title: 'Avukat ve Hukuk Bürosu', emoji: '⚖️', category: 'corporate-finance', searchKeywords: ['hukuk', 'dava', 'avukat', 'arabulucu', 'sözleşme', 'arabuluculuk'] },
-  { id: 'ymm-denetim', title: 'Yeminli Mali Müşavir (YMM)', emoji: '📑', category: 'corporate-finance', searchKeywords: ['ymm', 'kdv iadesi', 'tam tasdik'] },
-  { id: 'sanal-ofis', title: 'Sanal Ofis ve Hazır Ofis', emoji: '🏢', category: 'corporate-finance', searchKeywords: ['yasal adres', 'coworking', 'toplantı odası'] },
-  { id: 'kosgeb-danisman', title: 'KOSGEB ve Hibe Danışmanı', emoji: '🏛️', category: 'corporate-finance', searchKeywords: ['teşvik', 'kalkınma ajansı', 'proje'] },
-  { id: 'marka-patent', title: 'Marka ve Patent Vekili', emoji: '®️', category: 'corporate-finance', searchKeywords: ['patent', 'tescil', 'marka tescil'] },
+const TARIFF_PROFESSION_META: Record<
+  string,
+  { category: MerchantSectorCategory; searchKeywords: string[] }
+> = {
+  avukat: { category: 'corporate-finance', searchKeywords: ['hukuk', 'dava', 'avukat', 'sözleşme', 'tahkim', 'icra', 'kira'] },
+  smmm: { category: 'corporate-finance', searchKeywords: ['muhasebe', 'smmm', 'vergi', 'şirket kuruluşu', 'bordro', 'mali müşavir'] },
+  mimar: { category: 'real-estate', searchKeywords: ['mimar', 'iç mimar', 'iç mimarlık', 'tadilat', 'renovasyon', 'dekorasyon', 'ruhsat'] },
+  'insaat-muhendisi': { category: 'real-estate', searchKeywords: ['inşaat', 'statik', 'deprem', 'güçlendirme', 'mühendis'] },
+  elektrikci: { category: 'craft-services', searchKeywords: ['elektrik', 'arıza', 'aydınlatma', 'sigorta panosu', 'led', 'priz'] },
+  tesisatci: { category: 'craft-services', searchKeywords: ['tesisat', 'sıhhi tesisat', 'su kaçağı', 'kombi', 'doğalgaz', 'tıkanıklık', 'petek'] },
+  cilingir: { category: 'craft-services', searchKeywords: ['çilingir', 'anahtar', 'kilit', 'kapı açma', 'barel'] },
+  'oto-servis': { category: 'automotive', searchKeywords: ['oto', 'bakım', 'mekanik', 'ekspertiz', 'galeri', 'dinamo', 'motor', 'fren', 'tamir'] },
+  'dis-hekimi': { category: 'health-beauty', searchKeywords: ['diş', 'implant', 'zirkonyum', 'dolgu', 'kanal'] },
+  veteriner: { category: 'pet-care', searchKeywords: ['veteriner', 'klinik', 'kedi', 'köpek', 'aşı', 'pet'] },
+  'gayrimenkul-eksper': { category: 'real-estate', searchKeywords: ['ekspertiz', 'değerleme', 'spk', 'gayrimenkul'] },
+  'yazilim-dijital': { category: 'dijital-ai', searchKeywords: ['yazılım', 'web', 'e-ticaret', 'seo', 'dijital', 'uygulama'] },
+  fotografci: { category: 'wedding-events', searchKeywords: ['fotoğraf', 'düğün', 'stüdyo', 'dış çekim', 'dron'] },
+  nakliyat: { category: 'real-estate', searchKeywords: ['nakliyat', 'taşıma', 'evden eve', 'depolama', 'lojistik'] },
+  'temizlik-ilaclama': { category: 'craft-services', searchKeywords: ['temizlik', 'ilaçlama', 'böcek', 'dezenfeksiyon'] },
+  noter: { category: 'corporate-finance', searchKeywords: ['noter', 'vekaletname', 'tasdik', 'imza sirküleri'] },
+  arabulucu: { category: 'corporate-finance', searchKeywords: ['arabulucu', 'arabuluculuk', 'uzlaşma', 'uyuşmazlık'] },
+  ymm: { category: 'corporate-finance', searchKeywords: ['ymm', 'yeminli mali müşavir', 'tam tasdik', 'kdv iadesi'] },
+  'makine-muhendisi': { category: 'real-estate', searchKeywords: ['makine', 'mekanik proje', 'asansör', 'kalorifer'] },
+  'harita-muhendisi': { category: 'real-estate', searchKeywords: ['harita', 'kadastro', 'aplikasyon', 'ifraz', 'tevhid'] },
+  boyaci: { category: 'craft-services', searchKeywords: ['boya', 'badana', 'alçı', 'duvar kağıdı', 'zımpara'] },
+  fayansci: { category: 'craft-services', searchKeywords: ['fayans', 'seramik', 'kalebodur', 'granit'] },
+  marangoz: { category: 'craft-services', searchKeywords: ['marangoz', 'mobilya', 'dolap', 'ahşap', 'mutfak'] },
+  'klima-beyazesya': { category: 'craft-services', searchKeywords: ['klima', 'beyaz eşya', 'servis'] },
+  'oto-boya-kaporta': { category: 'automotive', searchKeywords: ['kaporta', 'fırın boya', 'göçük', 'mini onarım', 'oto boya'] },
+  'oto-lastik': { category: 'automotive', searchKeywords: ['lastik', 'rot', 'balans', 'jant'] },
+  diyetisyen: { category: 'health-beauty', searchKeywords: ['diyetisyen', 'beslenme', 'diyet', 'metabolizma'] },
+  fizyoterapist: { category: 'health-beauty', searchKeywords: ['fizyoterapist', 'fizik tedavi', 'manuel terapi'] },
+  'grafik-tasarim': { category: 'dijital-ai', searchKeywords: ['grafik', 'logo', 'kurumsal kimlik', 'afiş'] },
+  'dijital-pazarlama': { category: 'dijital-ai', searchKeywords: ['dijital pazarlama', 'google ads', 'sosyal medya', 'reklam'] },
+  'emlak-danismani': { category: 'real-estate', searchKeywords: ['emlak', 'gayrimenkul', 'kiralık', 'satılık', 'danışman', 'devir'] },
+};
 
-  // 2. Otomotiv ve Sanayi
-  { id: 'oto-galeri', title: 'Oto Galeri ve 2. El Araç', emoji: '🚗', category: 'automotive', searchKeywords: ['araba', 'galerici', '2. el', 'vasıta'] },
-  { id: 'oto-ekspertiz', title: 'Oto Ekspertiz', emoji: '🔍', category: 'automotive', searchKeywords: ['eksper', 'dyno', 'kaporta kontrol'] },
-  { id: 'oto-mekanik', title: 'Oto Mekanik ve Bakım Servisi', emoji: '🔧', category: 'automotive', searchKeywords: ['tamirci', 'usta', 'motor', 'periyodik bakım', 'fren'] },
-  { id: 'oto-lastik', title: 'Oto Lastik ve Rot Balans', emoji: '🛞', category: 'automotive', searchKeywords: ['lastikçi', 'jant', 'balans'] },
-  { id: 'kaporta-boya', title: 'Kaporta ve Fırın Boya', emoji: '🎨', category: 'automotive', searchKeywords: ['kaportacı', 'mini onarım', 'göçük düzeltme'] },
-  { id: 'oto-elektrik', title: 'Oto Elektrik ve Akü', emoji: '⚡', category: 'automotive', searchKeywords: ['akücü', 'marş', 'şarj dinamosu'] },
-  { id: 'oto-yikama', title: 'Oto Yıkama ve Detailing', emoji: '🧼', category: 'automotive', searchKeywords: ['pasta cila', 'seramik kaplama', 'oto kuaför'] },
-  { id: 'oto-cekici', title: '7/24 Oto Çekici ve Kurtarıcı', emoji: '🚨', category: 'automotive', searchKeywords: ['yol yardım', 'çekici', 'kurtarıcı'] },
-  { id: 'oto-kiralama', title: 'Araç Kiralama (Rent a Car)', emoji: '🚙', category: 'automotive', searchKeywords: ['araba kiralama', 'filo', 'rentacar'] },
-  { id: 'oto-yedek-parca', title: 'Oto Yedek Parça ve Aksesuar', emoji: '🔩', category: 'automotive', searchKeywords: ['parçacı', 'filtre', 'balata'] },
-
-  // 3. Emlak, Gayrimenkul ve Nakliyat
-  { id: 'emlak-danismani', title: 'Emlak Danışmanı ve Broker', emoji: '🏠', category: 'real-estate', searchKeywords: ['emlakçı', 'gayrimenkul', 'kiralık', 'satılık', 'arsa'] },
-  { id: 'evden-eve-nakliyat', title: 'Evden Eve Nakliyat ve Depolama', emoji: '📦', category: 'real-estate', searchKeywords: ['nakliyeci', 'taşımacılık', 'asansörlü nakliyat'] },
-  { id: 'gayrimenkul-degerleme', title: 'Gayrimenkul Değerleme Uzmanı', emoji: '📐', category: 'real-estate', searchKeywords: ['rayiç', 'ekspertiz', 'konut değerleme'] },
-  { id: 'apartman-yonetimi', title: 'Profesyonel Bina ve Site Yönetimi', emoji: '🏢', category: 'real-estate', searchKeywords: ['apartman yöneticisi', 'aidat', 'site'] },
-
-  // 4. İnşaat, Tadilat ve Usta Zanaatkar
-  { id: 'ic-mimar-tadilat', title: 'İç Mimar ve Anahtar Teslim Tadilat', emoji: '🔨', category: 'real-estate', searchKeywords: ['dekorasyon', 'renovasyon', 'mimar', 'banyo mutfak', 'tadilat'] },
-  { id: 'cilingir-guvenlik', title: 'Çilingir ve Kilit Servisi', emoji: '🔑', category: 'craft-services', searchKeywords: ['anahtarcı', 'kapı açma', 'kale kilit'] },
-  { id: 'elektrik-tesisati', title: 'Elektrikçi ve Tesisat Ustası', emoji: '💡', category: 'craft-services', searchKeywords: ['elektrik arıza', 'aydınlatma', 'priz', 'elektrik'] },
-  { id: 'sihhi-tesisat', title: 'Sıhhi Tesisatçı ve Kombi Ustası', emoji: '🚿', category: 'craft-services', searchKeywords: ['su tesisatı', 'kombi', 'doğalgaz', 'petek', 'tesisat'] },
-  { id: 'boya-badana', title: 'Boya ve Badana Ustası', emoji: '🖌️', category: 'craft-services', searchKeywords: ['boyacı', 'alçı', 'kartonpiyer'] },
-  { id: 'marangoz-mobilya', title: 'Marangoz ve Özel Mobilya', emoji: '🪚', category: 'craft-services', searchKeywords: ['mobilyacı', 'dolap', 'ahşap'] },
-  { id: 'cam-balkon-pvc', title: 'Cam Balkon, PVC ve Alüminyum', emoji: '🪟', category: 'real-estate', searchKeywords: ['pimapen', 'doğrama', 'panjur'] },
-  { id: 'fayans-seramik', title: 'Fayans ve Seramik Ustası', emoji: '🧱', category: 'craft-services', searchKeywords: ['seramikçi', 'kalebodur'] },
-  { id: 'cati-yalitim', title: 'Çatı ve İzolasyon Ustası', emoji: '🏠', category: 'craft-services', searchKeywords: ['çatıcı', 'su yalıtımı', 'mantolama'] },
-
-  // 5. Yeme - İçme ve Gıda
-  { id: 'firin-pastane', title: 'Fırın ve Butik Pastane', emoji: '🥖', category: 'food-hospitality', searchKeywords: ['fırıncı', 'pasta', 'ekmek', 'kruvasan', 'börek'] },
-  { id: 'kafe-kahve', title: 'Kafe ve Kahve Dükkanı', emoji: '☕', category: 'food-hospitality', searchKeywords: ['cafe', 'kahve', 'çay', 'tatlı'] },
-  { id: 'restoran-lokanta', title: 'Restoran ve Lokanta', emoji: '🍽️', category: 'food-hospitality', searchKeywords: ['ev yemekleri', 'yemek', 'ızgara'] },
-  { id: 'kasap-sarkuteri', title: 'Kasap ve Şarküteri', emoji: '🥩', category: 'food-hospitality', searchKeywords: ['et', 'tavuk', 'şarküteri', 'peynir'] },
-  { id: 'doner-kebap', title: 'Döner, Kebap ve Pide', emoji: '🥙', category: 'food-hospitality', searchKeywords: ['dönerci', 'kebapçı', 'lahmacun', 'pide'] },
-  { id: 'tatlici-baklavaci', title: 'Tatlıcı ve Baklavacı', emoji: '🥮', category: 'food-hospitality', searchKeywords: ['baklava', 'künefe', 'kadayıf'] },
-  { id: 'catering-toplu-yemek', title: 'Catering ve Toplu Yemek', emoji: '🥘', category: 'food-hospitality', searchKeywords: ['tabldot', 'kurumsal yemek'] },
-
-  // 6. Düğün, Fotoğraf ve Etkinlik
-  { id: 'fotografci-studyo', title: 'Fotoğrafçı ve Düğün Stüdyosu', emoji: '📸', category: 'wedding-events', searchKeywords: ['düğün fotoğrafçısı', 'dış çekim', 'stüdyo', 'vesikalık'] },
-  { id: 'dugun-davet-salonu', title: 'Düğün ve Davet Salonu', emoji: '💍', category: 'wedding-events', searchKeywords: ['kına salonu', 'düğün salonu', 'balo'] },
-  { id: 'cicekci-botanik', title: 'Çiçekçi ve Botanik', emoji: '💐', category: 'wedding-events', searchKeywords: ['çiçek', 'buket', 'canlı çiçek', 'gelin çiçeği'] },
-  { id: 'organizasyon-kina', title: 'Organizasyon ve Kına Şirketi', emoji: '🎉', category: 'wedding-events', searchKeywords: ['etkinlik', 'kına gecesi', 'süsleme', 'ses ışık'] },
-  { id: 'gelinlik-moda-evi', title: 'Gelinlik ve Moda Evi', emoji: '👗', category: 'wedding-events', searchKeywords: ['gelinlikçi', 'damatlık', 'abiye'] },
-
-  // 7. Evcil Hayvan ve Veteriner
-  { id: 'veteriner-klinik', title: 'Veteriner Hekim ve Klinik', emoji: '🐾', category: 'pet-care', searchKeywords: ['veteriner', 'klinik', 'aşı', 'acil vet'] },
-  { id: 'pet-shop', title: 'Pet Shop ve Evcil Hayvan', emoji: '🐶', category: 'pet-care', searchKeywords: ['mama', 'kedi', 'köpek', 'akvaryum'] },
-  { id: 'pet-kuafor', title: 'Pet Kuaförü ve Pansiyon', emoji: '✂️', category: 'pet-care', searchKeywords: ['kedi kuaförü', 'köpek tıraşı', 'pet oteli'] },
-
-  // 8. Sağlık, Güzellik ve Bakım
-  { id: 'kadin-kuaforu', title: 'Kadın Kuaförü ve Saç Tasarım', emoji: '💇‍♀️', category: 'health-beauty', searchKeywords: ['kuaför', 'fön', 'boya', 'ombre', 'röfle', 'gelin başı'] },
-  { id: 'erkek-berberi', title: 'Erkek Berberi ve Stilisti', emoji: '💈', category: 'health-beauty', searchKeywords: ['berber', 'sakal tıraşı', 'saç kesimi'] },
-  { id: 'guzellik-cilt-bakimi', title: 'Güzellik ve Medikal Cilt Bakımı', emoji: '✨', category: 'health-beauty', searchKeywords: ['estetik', 'lazer epilasyon', 'cilt bakımı'] },
-  { id: 'tirnak-protez', title: 'Tırnak Tasarım ve Protez Tırnak', emoji: '💅', category: 'health-beauty', searchKeywords: ['manikür', 'pedikür', 'kalıcı oje'] },
-  { id: 'diyetisyen', title: 'Diyetisyen ve Beslenme Uzmanı', emoji: '🥗', category: 'health-beauty', searchKeywords: ['kilo verme', 'beslenme danışmanı'] },
-  { id: 'fizyoterapist', title: 'Fizyoterapist ve Manuel Terapi', emoji: '🩺', category: 'health-beauty', searchKeywords: ['fizik tedavi', 'bel boyun fıtığı', 'kayropraktik'] },
-  { id: 'dis-hekimi', title: 'Diş Hekimi ve Poliklinik', emoji: '🦷', category: 'health-beauty', searchKeywords: ['dişçi', 'implant', 'zirkonyum'] },
-  { id: 'eczane', title: 'Eczane ve Sağlık Ürünleri', emoji: '💊', category: 'health-beauty', searchKeywords: ['eczacı', 'ilaç', 'dermokozmetik'] },
-  { id: 'optisyen', title: 'Optisyen ve Gözlükçü', emoji: '👓', category: 'health-beauty', searchKeywords: ['gözlük', 'lens', 'çerçeve'] },
-  { id: 'pilates-yoga', title: 'Pilates ve Yoga Stüdyosu', emoji: '🧘', category: 'health-beauty', searchKeywords: ['reformer pilates', 'aletli pilates', 'yoga'] },
-  { id: 'spor-salonu', title: 'Fitness ve Spor Salonu', emoji: '🏋️', category: 'health-beauty', searchKeywords: ['fitness', 'gym', 'vücut geliştirme'] },
-  { id: 'psikolog', title: 'Psikolog ve Aile Danışmanı', emoji: '🧠', category: 'health-beauty', searchKeywords: ['terapist', 'çift terapisi', 'çocuk psikoloğu'] },
-
-  // 9. Dijital, Yazılım ve Yapay Zekâ
-  { id: 'web-tasarim-yazilim', title: 'Web Tasarım ve Yazılım Ajansı', emoji: '💻', category: 'dijital-ai', searchKeywords: ['yazılımcı', 'web sitesi', 'e-ticaret', 'wordpress'] },
-  { id: 'mobil-uygulama', title: 'Mobil Uygulama ve SaaS Geliştirici', emoji: '📱', category: 'dijital-ai', searchKeywords: ['app', 'ios', 'android', 'yazılım'] },
-  { id: 'yapay-zeka-otomasyon', title: 'Yapay Zekâ ve Otomasyon Uzmanı', emoji: '🤖', category: 'dijital-ai', searchKeywords: ['ai', 'chatbot', 'otomasyon', 'chatgpt'] },
-  { id: 'seo-google-ads', title: 'SEO ve Google Ads Uzmanı', emoji: '📈', category: 'dijital-ai', searchKeywords: ['harita seo', 'reklam', 'dijital pazarlama'] },
-  { id: 'sosyal-medya-ajansi', title: 'Sosyal Medya ve İçerik Ajansı', emoji: '📣', category: 'dijital-ai', searchKeywords: ['reels', 'instagram yönetimi', 'içerik üreticisi'] },
-  { id: 'grafik-tasarim-logo', title: 'Grafik Tasarım ve Marka Kimliği', emoji: '🎨', category: 'dijital-ai', searchKeywords: ['logo tasarımı', 'kurumsal kimlik', 'afiş'] },
-  { id: 'bilgisayar-tamir', title: 'Bilgisayar ve Laptop Teknik Servis', emoji: '🖥️', category: 'dijital-ai', searchKeywords: ['bilgisayarcı', 'format', 'donanım', 'anakart'] },
-
-  // 10. Hizmet ve Zanaat
-  { id: 'terzi-kuru-temizleme', title: 'Terzi ve Kuru Temizleme', emoji: '👔', category: 'craft-services', searchKeywords: ['ütü', 'tadilat', 'paça boyu', 'lostra'] },
-  { id: 'matbaa-dijital-baski', title: 'Matbaa ve Dijital Baskı', emoji: '🖨️', category: 'craft-services', searchKeywords: ['kartvizit baskı', 'tabela', 'ozalit', 'fotokopi'] },
-  { id: 'guvenlik-kamera', title: 'Güvenlik Sistemleri ve Kamera', emoji: '📹', category: 'craft-services', searchKeywords: ['alarm', 'kamera montajı', 'yangın alarmı'] },
-  { id: 'nalbur-hirdavat', title: 'Nalbur ve Hırdavatçı', emoji: '🧰', category: 'craft-services', searchKeywords: ['vida', 'boya', 'el aletleri', 'inşaat malzemesi'] },
-  { id: 'surucu-kursu', title: 'Sürücü Kursu', emoji: '🚦', category: 'corporate-finance', searchKeywords: ['ehliyet', 'direksiyon dersi'] },
-  { id: 'tercume-burosu', title: 'Tercüme Bürosu ve Yeminli Çevirmen', emoji: '🌐', category: 'corporate-finance', searchKeywords: ['çeviri', 'noter onaylı tercüme', 'ingilizce'] },
-  { id: 'peyzaj-bahce', title: 'Peyzaj ve Bahçe Düzenleme', emoji: '🌱', category: 'real-estate', searchKeywords: ['bahçıvan', 'çim biçme', 'otomatik sulama'] },
-];
+/**
+ * Benim Referansım, Ortalama Mesleki Ücretler ve Teklif Al & Karşılaştır
+ * sekmelerinin tamamı tek doğruluk kaynağı olarak PROFESSION_TARIFFS_CATALOG mesleklerini kullanır.
+ */
+export const TURKEY_ALL_PROFESSIONS: ProfessionItem[] = PROFESSION_TARIFFS_CATALOG.map((prof) => {
+  const meta = TARIFF_PROFESSION_META[prof.id];
+  return {
+    id: prof.id,
+    title: prof.shortTitle,
+    emoji: prof.iconEmoji,
+    category: meta?.category ?? 'corporate-finance',
+    searchKeywords: Array.from(
+      new Set([
+        prof.title,
+        prof.shortTitle,
+        ...(meta?.searchKeywords ?? []),
+        ...prof.subCategories,
+      ]),
+    ),
+  };
+});
 
 // =============================================================================
 // TÜM TÜRKİYE MESLEK VE UZMANLIK ALANLARI HAVUZU (ARANABİLİR ve SEÇİLEBİLİR)

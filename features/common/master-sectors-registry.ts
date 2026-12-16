@@ -25,7 +25,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 1. A
   {
     id: 'dis-klinigi',
-    name: 'Ağız ve Diş Sağlığı Polikliniği',
+    name: 'Diş Kliniği',
     emoji: '🦷',
     categoryGroup: 'Kişisel Bakım ve Sağlık',
     naceCode: '86.23.01',
@@ -40,7 +40,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 2. B
   {
     id: 'butik-giyim',
-    name: 'Butik ve Giyim Mağazası',
+    name: 'Giyim Mağazası',
     emoji: '👗',
     categoryGroup: 'Perakende ve Zanaat',
     naceCode: '47.71.01',
@@ -55,7 +55,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 3. Ç
   {
     id: 'cicekci-botanik',
-    name: 'Çiçekçi ve Botanik Tasarım Atölyesi',
+    name: 'Çiçekçi',
     emoji: '💐',
     categoryGroup: 'Perakende ve Zanaat',
     naceCode: '47.76.01',
@@ -70,7 +70,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 4. Ç
   {
     id: 'cigkofte-subesi',
-    name: 'Çiğköfteci ve Fast Food Şubesi',
+    name: 'Çiğköfteci',
     emoji: '🌯',
     categoryGroup: 'Yeme - İçme',
     naceCode: '56.10.08',
@@ -85,7 +85,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 5. D
   {
     id: 'donerci-kebapci',
-    name: 'Dönerci ve Kebapçı Lokantası',
+    name: 'Dönerci ve Kebapçı',
     emoji: '🥙',
     categoryGroup: 'Yeme - İçme',
     naceCode: '56.10.07',
@@ -100,7 +100,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 6. E
   {
     id: 'eczane-medikal',
-    name: 'Eczane ve Medikal Ürünler',
+    name: 'Eczane',
     emoji: '💊',
     categoryGroup: 'Kişisel Bakım ve Sağlık',
     naceCode: '47.73.01',
@@ -115,7 +115,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 7. E
   {
     id: 'emlak-gayrimenkul',
-    name: 'Emlak ve Gayrimenkul Danışmanlığı',
+    name: 'Emlak Ofisi',
     emoji: '🏢',
     categoryGroup: 'Finans ve Hizmet',
     naceCode: '68.31.01',
@@ -130,7 +130,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 8. F
   {
     id: 'firin-unlu-mamuller',
-    name: 'Fırın ve Unlu Mamüller İmalathanesi',
+    name: 'Fırın ve Unlu Mamüller',
     emoji: '🥖',
     categoryGroup: 'Yeme - İçme',
     naceCode: '10.71.01',
@@ -145,7 +145,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 9. G
   {
     id: 'kuafor-guzellik',
-    name: 'Güzellik Salonu, Kuaför ve Estetik',
+    name: 'Kuaför ve Güzellik',
     emoji: '💇‍♀️',
     categoryGroup: 'Kişisel Bakım ve Sağlık',
     naceCode: '96.02.01',
@@ -160,7 +160,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 10. H
   {
     id: 'hukuk-burosu',
-    name: 'Hukuk ve Avukatlık Bürosu',
+    name: 'Hukuk Bürosu',
     emoji: '⚖️',
     categoryGroup: 'Finans ve Hizmet',
     naceCode: '69.10.01',
@@ -175,7 +175,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 11. K
   {
     id: 'kafe-kahve',
-    name: 'Kafe ve Nitelikli Kahve Dükkanı',
+    name: 'Kafe',
     emoji: '☕',
     categoryGroup: 'Yeme - İçme',
     naceCode: '56.30.02',
@@ -190,7 +190,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 12. K
   {
     id: 'kirtasiye-kitap',
-    name: 'Kırtasiye, Kitap ve Ofis Malzemeleri',
+    name: 'Kırtasiye ve Kitabevi',
     emoji: '📚',
     categoryGroup: 'Perakende ve Zanaat',
     naceCode: '47.62.01',
@@ -205,7 +205,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 13. K (YENİ)
   {
     id: 'kres-gunduz-bakimevi',
-    name: 'Kreş ve Gündüz Bakımevi / Anaokulu',
+    name: 'Kreş ve Anaokulu',
     emoji: '👶',
     categoryGroup: 'Finans ve Hizmet',
     naceCode: '88.91.01',
@@ -220,7 +220,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 14. K
   {
     id: 'kuru-temizleme',
-    name: 'Kuru Temizleme ve Terzi Hizmetleri',
+    name: 'Kuru Temizleme',
     emoji: '👔',
     categoryGroup: 'Perakende ve Zanaat',
     naceCode: '96.01.01',
@@ -235,7 +235,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 15. K (YENİ)
   {
     id: 'lojistik-kurye',
-    name: 'Kurye Dağıtım ve Şehir İçi Lojistik',
+    name: 'Kurye ve Lojistik',
     emoji: '🛵',
     categoryGroup: 'Finans ve Hizmet',
     naceCode: '53.20.09',
@@ -250,7 +250,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 16. L
   {
     id: 'lastik-servisi',
-    name: 'Lastik, Jant ve Hızlı Araç Servisi',
+    name: 'Oto Lastik Servisi',
     emoji: '🛞',
     categoryGroup: 'Perakende ve Zanaat',
     naceCode: '45.20.04',
@@ -265,7 +265,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 17. M
   {
     id: 'muhasebe-smmm',
-    name: 'Mali Müşavirlik ve SMMM Bürosu',
+    name: 'Mali Müşavirlik (SMMM)',
     emoji: '📊',
     categoryGroup: 'Finans ve Hizmet',
     naceCode: '69.20.01',
@@ -280,7 +280,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 18. M (YENİ)
   {
     id: 'mimarlik-muhendislik',
-    name: 'Mimarlık ve Mühendislik Proje Ofisi',
+    name: 'Mimarlık ve Mühendislik',
     emoji: '📐',
     categoryGroup: 'Finans ve Hizmet',
     naceCode: '71.11.01',
@@ -295,7 +295,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 19. O
   {
     id: 'optik-magazasi',
-    name: 'Optik Mağazası ve Gözlükçü',
+    name: 'Optik ve Gözlükçü',
     emoji: '👓',
     categoryGroup: 'Kişisel Bakım ve Sağlık',
     naceCode: '47.78.02',
@@ -310,7 +310,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 20. O
   {
     id: 'oto-ekspertiz',
-    name: 'Oto Ekspertiz ve Muayene İstasyonu',
+    name: 'Oto Ekspertiz',
     emoji: '🔍',
     categoryGroup: 'Perakende ve Zanaat',
     naceCode: '71.20.08',
@@ -325,7 +325,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 21. O
   {
     id: 'oto-yikama',
-    name: 'Oto Yıkama ve Detailing Merkezi',
+    name: 'Oto Yıkama',
     emoji: '🚿',
     categoryGroup: 'Perakende ve Zanaat',
     naceCode: '45.20.06',
@@ -340,7 +340,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 22. P (YENİ)
   {
     id: 'tatlici-pastane',
-    name: 'Pastane, Tatlıcı ve Butik Fırın',
+    name: 'Pastane ve Tatlıcı',
     emoji: '🍰',
     categoryGroup: 'Yeme - İçme',
     naceCode: '10.71.02',
@@ -355,7 +355,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 23. P
   {
     id: 'petshop-urunleri',
-    name: 'Petshop ve Veteriner Ürünleri',
+    name: 'Petshop',
     emoji: '🐾',
     categoryGroup: 'Perakende ve Zanaat',
     naceCode: '47.76.02',
@@ -370,7 +370,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 24. P
   {
     id: 'pilates-yoga',
-    name: 'Pilates, Yoga ve Reformer Stüdyosu',
+    name: 'Pilates ve Yoga Stüdyosu',
     emoji: '🧘‍♀️',
     categoryGroup: 'Kişisel Bakım ve Sağlık',
     naceCode: '93.13.01',
@@ -385,7 +385,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 25. P (YENİ)
   {
     id: 'psikolojik-danismanlik',
-    name: 'Psikolojik Danışmanlık ve Terapi',
+    name: 'Psikolojik Danışmanlık',
     emoji: '🧠',
     categoryGroup: 'Kişisel Bakım ve Sağlık',
     naceCode: '86.90.14',
@@ -400,7 +400,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 26. R
   {
     id: 'restoran-lokanta',
-    name: 'Restoran, Lokanta ve Yemek Servisi',
+    name: 'Restoran ve Lokanta',
     emoji: '🍽️',
     categoryGroup: 'Yeme - İçme',
     naceCode: '56.10.08',
@@ -415,7 +415,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 27. S
   {
     id: 'sigorta-acentesi',
-    name: 'Sigorta Acentesi (SEDDK / Levha)',
+    name: 'Sigorta Acentesi',
     emoji: '🛡️',
     categoryGroup: 'Finans ve Hizmet',
     naceCode: '66.22.01',
@@ -430,7 +430,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 28. S (YENİ)
   {
     id: 'surucu-kursu',
-    name: 'Sürücü Kursu ve MTSK Merkezi',
+    name: 'Sürücü Kursu',
     emoji: '🚗',
     categoryGroup: 'Finans ve Hizmet',
     naceCode: '85.53.01',
@@ -445,7 +445,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 29. S
   {
     id: 'market-bakkal',
-    name: 'Süpermarket ve Bakkal',
+    name: 'Market ve Bakkal',
     emoji: '🛒',
     categoryGroup: 'Perakende ve Zanaat',
     naceCode: '47.11.01',
@@ -460,7 +460,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 30. T
   {
     id: 'telefon-aksesuar',
-    name: 'Telefon, Tablet ve Bilişim Aksesuarı',
+    name: 'Telefon ve Teknik Servis',
     emoji: '📱',
     categoryGroup: 'Perakende ve Zanaat',
     naceCode: '47.42.01',
@@ -475,7 +475,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 31. V (YENİ)
   {
     id: 'veteriner-klinigi',
-    name: 'Veteriner Kliniği ve Hayvan Hastanesi',
+    name: 'Veteriner Kliniği',
     emoji: '🩺',
     categoryGroup: 'Kişisel Bakım ve Sağlık',
     naceCode: '75.00.02',
@@ -490,7 +490,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 32. W (YENİ)
   {
     id: 'waffle-cikolata',
-    name: 'Waffle ve Butik Tatlıcı',
+    name: 'Waffle ve Tatlıcı',
     emoji: '🧇',
     categoryGroup: 'Yeme - İçme',
     naceCode: '56.10.08',
@@ -505,7 +505,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // 33. Y
   {
     id: 'yazilim-ajans',
-    name: 'Yazılım, SaaS ve Dijital Ajans',
+    name: 'Yazılım ve Dijital Ajans',
     emoji: '💻',
     categoryGroup: 'Finans ve Hizmet',
     naceCode: '62.01.01',
@@ -521,7 +521,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
   // --- YENİ EKLENEN 22 MASTER SEKTÖR ---
   {
   "id": "bubble-tea-bar",
-  "name": "Bubble Tea ve Özel İçecek Barı",
+  "name": "Bubble Tea",
   "emoji": "🧋",
   "categoryGroup": "Yeme - İçme",
   "naceCode": "56.30.02",
@@ -535,7 +535,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "butik-burger",
-  "name": "Butik Burger ve Sokak Lezzetleri",
+  "name": "Burgerci",
   "emoji": "🍔",
   "categoryGroup": "Yeme - İçme",
   "naceCode": "56.10.08",
@@ -549,7 +549,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "dondurma-gelato",
-  "name": "Artisan Dondurmacı ve Gelato Barı",
+  "name": "Dondurmacı",
   "emoji": "🍨",
   "categoryGroup": "Yeme - İçme",
   "naceCode": "56.10.05",
@@ -563,7 +563,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "kahvalti-borek-salonu",
-  "name": "Kahvaltı ve Serpme Börek Salonu",
+  "name": "Kahvaltı ve Börekçi",
   "emoji": "🍳",
   "categoryGroup": "Yeme - İçme",
   "naceCode": "56.10.01",
@@ -577,7 +577,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "corbaci-paca",
-  "name": "Tarihi Gece Çorbacısı ve Paça Salonu",
+  "name": "Çorbacı",
   "emoji": "🥣",
   "categoryGroup": "Yeme - İçme",
   "naceCode": "56.10.01",
@@ -591,7 +591,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "guzellik-lazer-merkezi",
-  "name": "Güzellik ve Lazer Epilasyon Merkezi",
+  "name": "Güzellik Merkezi",
   "emoji": "💄",
   "categoryGroup": "Kişisel Bakım ve Sağlık",
   "naceCode": "96.02.03",
@@ -605,7 +605,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "nail-art-protez-tirnak",
-  "name": "Nail Art ve Protez Tırnak Stüdyosu",
+  "name": "Tırnak Bakım Stüdyosu",
   "emoji": "💅",
   "categoryGroup": "Kişisel Bakım ve Sağlık",
   "naceCode": "96.02.04",
@@ -619,7 +619,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "diyetisyen-beslenme-klinigi",
-  "name": "Diyetisyen ve Beslenme Danışmanlığı",
+  "name": "Diyetisyen Kliniği",
   "emoji": "🥗",
   "categoryGroup": "Kişisel Bakım ve Sağlık",
   "naceCode": "86.90.17",
@@ -633,7 +633,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "yeni-nesil-berber",
-  "name": "Yeni Nesil Berber ve Erkek Bakım Salonu",
+  "name": "Berber",
   "emoji": "💈",
   "categoryGroup": "Kişisel Bakım ve Sağlık",
   "naceCode": "96.02.01",
@@ -647,7 +647,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "nalbur-yapi-market",
-  "name": "Nalbur ve Yapı Hırdavat Marketi",
+  "name": "Nalbur ve Hırdavat",
   "emoji": "🔨",
   "categoryGroup": "Perakende ve Zanaat",
   "naceCode": "47.52.01",
@@ -661,7 +661,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "kuyumcu-sarraf",
-  "name": "Kuyumcu ve Sarrafiye Mağazası",
+  "name": "Kuyumcu",
   "emoji": "💍",
   "categoryGroup": "Perakende ve Zanaat",
   "naceCode": "47.77.01",
@@ -675,7 +675,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "zuccaciye-ev-esyalari",
-  "name": "Züccaciye ve Ev Eşyaları Mağazası",
+  "name": "Züccaciye",
   "emoji": "🍽️",
   "categoryGroup": "Perakende ve Zanaat",
   "naceCode": "47.59.02",
@@ -689,7 +689,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "dijital-baski-matbaa",
-  "name": "Dijital Baskı ve Matbaa Merkezi",
+  "name": "Dijital Baskı ve Matbaa",
   "emoji": "🖨️",
   "categoryGroup": "Perakende ve Zanaat",
   "naceCode": "18.12.01",
@@ -703,7 +703,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "dil-okulu-kurs",
-  "name": "Yabancı Dil Kursu ve Sınav Hazırlık",
+  "name": "Dil Kursu",
   "emoji": "📚",
   "categoryGroup": "Finans ve Hizmet",
   "naceCode": "85.59.03",
@@ -717,7 +717,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "turizm-seyahat-acentesi",
-  "name": "Turizm ve Seyahat Acentesi (TÜRSAB)",
+  "name": "Seyahat Acentesi",
   "emoji": "✈️",
   "categoryGroup": "Finans ve Hizmet",
   "naceCode": "79.11.01",
@@ -731,7 +731,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "parti-cocuk-oyun-evi",
-  "name": "Çocuk Oyun Evi ve Doğum Günü Atölyesi",
+  "name": "Çocuk Oyun Evi",
   "emoji": "🎈",
   "categoryGroup": "Finans ve Hizmet",
   "naceCode": "93.29.02",
@@ -745,7 +745,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "oto-kiralama-rentacar",
-  "name": "Oto Kiralama ve Rent A Car Ofisi",
+  "name": "Oto Kiralama",
   "emoji": "🚘",
   "categoryGroup": "Finans ve Hizmet",
   "naceCode": "77.11.01",
@@ -759,7 +759,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "oto-yedek-parca",
-  "name": "Oto Yedek Parça ve Akü Satış",
+  "name": "Oto Yedek Parça",
   "emoji": "⚙️",
   "categoryGroup": "Perakende ve Zanaat",
   "naceCode": "45.32.02",
@@ -773,7 +773,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "dijital-pazarlama-ajansi",
-  "name": "Dijital Pazarlama ve Sosyal Medya Ajansı",
+  "name": "Dijital Pazarlama Ajansı",
   "emoji": "📢",
   "categoryGroup": "Finans ve Hizmet",
   "naceCode": "73.11.01",
@@ -787,7 +787,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "mobilya-dekorasyon",
-  "name": "Butik Mobilya ve Ev Dekorasyonu",
+  "name": "Mobilya ve Dekorasyon",
   "emoji": "🛋️",
   "categoryGroup": "Perakende ve Zanaat",
   "naceCode": "47.59.01",
@@ -801,7 +801,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "cilingir-anahtar",
-  "name": "Çilingir ve Güvenlik Kilit Atölyesi",
+  "name": "Çilingir ve Anahtarcı",
   "emoji": "🔑",
   "categoryGroup": "Perakende ve Zanaat",
   "naceCode": "95.29.03",
@@ -815,7 +815,7 @@ export const MASTER_SECTORS_LIST: MasterSectorDefinition[] = [
 },
   {
   "id": "oto-tamir-mekanik",
-  "name": "Oto Tamir ve Mekanik Bakım Servisi",
+  "name": "Oto Tamir ve Bakım",
   "emoji": "🔧",
   "categoryGroup": "Otomotiv ve Sanayi",
   "naceCode": "45.20.01",

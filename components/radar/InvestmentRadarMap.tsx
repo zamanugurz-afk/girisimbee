@@ -87,7 +87,20 @@ export default function InvestmentRadarMap({
         center: [centerLat, centerLng],
         zoom,
         zoomControl: false,
+        scrollWheelZoom: false,
       });
+
+      container.dataset.mapWheelActive = 'false';
+      const enableMapWheelZoom = () => {
+        map.scrollWheelZoom.enable();
+        container.dataset.mapWheelActive = 'true';
+      };
+      const disableMapWheelZoom = () => {
+        map.scrollWheelZoom.disable();
+        container.dataset.mapWheelActive = 'false';
+      };
+      map.on('click', enableMapWheelZoom);
+      container.addEventListener('mouseleave', disableMapWheelZoom);
 
       mapRef.current = map;
       isInitializedRef.current = true;

@@ -483,6 +483,10 @@ export function CategoryListingForm({
 
   const storageKey = buildListingDraftStorageKey(categoryId, listingType.id, listingId);
 
+// Disable autosave for new listings (no listingId) to prevent draft persistence
+const isNewListing = !listingId;
+const autosaveEnabled = !isNewListing; // enabled: true only for editing existing listings
+
   const [stepIndex, setStepIndex] = useState(0);
   const [core, setCore] = useState<CoreListingFieldsInput>(defaults.core);
   const [customFields, setCustomFields] = useState<Record<string, unknown>>(defaults.customFields);
@@ -1707,11 +1711,24 @@ export function CategoryListingForm({
   const { clearDraft, restoreDraft, peekDraftMeta } = useListingFormAutosave({
     storageKey,
     values: formValues,
-    enabled: !disabled,
+    enabled: autosaveEnabled,
     onSaved: setLastAutoSaved,
   });
 
   useEffect(() => {
+    // For new listings, always start fresh - clear any saved draft
+    if (isNewListing) {
+      try {
+        localStorage.removeItem(storageKey);
+        setRestoredDraft(true);
+        setCore(defaults.core);
+        setCustomFields(defaults.customFields);
+      } catch {
+        // ignore
+      }
+      return;
+    }
+
     if (restoredDraft || initialValues) return;
 
     const meta = peekDraftMeta();
@@ -1777,12 +1794,10 @@ export function CategoryListingForm({
     listingType.fieldSchema,
     restoreDraft,
     peekDraftMeta,
-    clearDraft,
     restoredDraft,
     defaults.core,
     categoryId,
     isCvApplied,
-    customFields,
     mutateCustomFields,
   ]);
 
@@ -2320,6 +2335,14 @@ export function CategoryListingForm({
 
   function goToStep(index: number, reason: string) {
     const currentStepIndex = stepIndex;
+    const isNewListing = !listingId;
+    
+    // For new listings, reset form state when changing steps to keep templates clean
+    if (isNewListing && currentStepIndex !== index) {
+      setCore(defaults.core);
+      setCustomFields(defaults.customFields);
+    }
+    
     const fromDef = steps[currentStepIndex];
     const clamped = Math.max(0, Math.min(index, steps.length - 1));
 
@@ -3655,21 +3678,49 @@ export function CategoryListingForm({
 
           {isFormStep && (
             <>
-              {leadCustomKeys.map((key) => {
-                const field = fieldByKey.get(key);
-                if (!field) return null;
+              {(() => {
+                const booleanKeys = leadCustomKeys.filter((key) => fieldByKey.get(key)?.type === 'boolean');
+                const otherKeys = leadCustomKeys.filter((key) => fieldByKey.get(key)?.type !== 'boolean');
+
                 return (
-                  <DynamicField
-                    key={key}
-                    field={field}
-                    value={mergedCustomFields[key]}
-                    onChange={(val) => handleCustomFieldChange(key, val)}
-                    error={resolveFieldError(fieldErrors, key)}
-                    disabled={disabled || isBusy}
-                    context={dynamicFieldContext}
-                  />
+                  <>
+                    {booleanKeys.length > 0 && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {booleanKeys.map((key) => {
+                          const field = fieldByKey.get(key);
+                          if (!field) return null;
+                          return (
+                            <DynamicField
+                              key={key}
+                              field={field}
+                              value={mergedCustomFields[key]}
+                              onChange={(val) => handleCustomFieldChange(key, val)}
+                              error={resolveFieldError(fieldErrors, key)}
+                              disabled={disabled || isBusy}
+                              context={dynamicFieldContext}
+                            />
+                          );
+                        })}
+                      </div>
+                    )}
+                    {otherKeys.map((key) => {
+                      const field = fieldByKey.get(key);
+                      if (!field) return null;
+                      return (
+                        <DynamicField
+                          key={key}
+                          field={field}
+                          value={mergedCustomFields[key]}
+                          onChange={(val) => handleCustomFieldChange(key, val)}
+                          error={resolveFieldError(fieldErrors, key)}
+                          disabled={disabled || isBusy}
+                          context={dynamicFieldContext}
+                        />
+                      );
+                    })}
+                  </>
                 );
-              })}
+              })()}
 
               {isCareerSummaryStep || isInvestorSummaryStep || isFounderSummaryStep || isBusinessTransferSummaryStep || isServiceSummaryStep ? (
                 <div className="space-y-3">

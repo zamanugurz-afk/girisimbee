@@ -148,10 +148,19 @@ function UnifiedCockpitInner({ defaultTab = 'radar' }: HomeUnifiedCockpitSection
           observer.disconnect();
         }
       },
-      { rootMargin: '40px 0px' },
+      { rootMargin: '900px 0px' },
     );
     observer.observe(el);
-    return () => observer.disconnect();
+
+    // Hero ilk boyama sonrası boşta ön-ısınma (kaydırma anında React mount takılmasını önler)
+    const idleTimer = window.setTimeout(() => {
+      setIsVisible(true);
+    }, 700);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(idleTimer);
+    };
   }, [isVisible]);
 
   // Hash / Link dinleyici: #radar-section, #assistant-section, #legal-section veya #grants-section

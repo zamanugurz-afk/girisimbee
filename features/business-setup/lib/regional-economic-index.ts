@@ -13,7 +13,7 @@ export interface RevenueScenarioDef {
 }
 
 export const REVENUE_SCENARIOS: readonly RevenueScenarioDef[] = [
-  { key: 'conservative', label: 'Muhafazakâr (Ara Sokak)', shortLabel: 'Muhafazakâr', multiplier: 0.7 },
+  { key: 'conservative', label: 'Sakin Konum (Ara Sokak)', shortLabel: 'Ara Sokak', multiplier: 0.7 },
   { key: 'realistic', label: 'Bölge Ortalaması', shortLabel: 'Bölge Ort.', multiplier: 1.0 },
   { key: 'high_traffic', label: 'Yoğun Konum (Ana Cadde)', shortLabel: 'İşlek Cadde', multiplier: 1.35 },
 ] as const;

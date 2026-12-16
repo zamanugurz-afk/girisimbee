@@ -19,19 +19,23 @@ import {
   Sparkles,
   Info,
   Layers,
-  FileCheck2,
   Printer,
   Copy,
   Check,
   X,
   PartyPopper,
   FileBadge,
+  Lock,
+  Compass,
+  Lightbulb,
+  Globe,
 } from 'lucide-react';
 import {
   ALL_LEGAL_ROADMAPS,
   LEGAL_APPLICATION_ROADMAPS,
   getSectorLegalRoadmap,
 } from '@/features/legal-assistant/data/legal-application-roadmap';
+import { getDocumentApplicationSteps } from '@/features/legal-assistant/lib/document-application-steps';
 import { getMasterSectorById } from '@/features/common/master-sectors-registry';
 import {
   getCompanyEntityConfig,
@@ -51,6 +55,8 @@ import { getRegulatoryBadgeText } from '@/features/common/config/market-version.
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { GC_PAGE_CONTAINER_CLASS, GC_COCKPIT_CARD_HEIGHT_CLASS } from '@/components/girisimco/home/layout-scale.config';
+import { SectorCategoryDock, matchesUnifiedSectorCategory } from '@/components/girisimco/home/SectorCategoryDock';
+import { setTitleIfTruncated } from '@/components/girisimco/common/truncated-title';
 
 interface LegalStepDef {
   id: number;
@@ -80,48 +86,6 @@ function downloadTextFile(filename: string, text: string) {
   URL.revokeObjectURL(url);
 }
 
-function buildDetailedTemplate(
-  doc: RequiredDocumentItem,
-  roadmap: SectorLegalRoadmap,
-  city: string,
-  district: string,
-): DocumentTemplateContent {
-  if (doc.templateContent) {
-    return doc.templateContent;
-  }
-
-  const docName = doc.name;
-  return {
-    title: `T.C. RESMİ ${docName.toUpperCase()} TASLAĞI`,
-    authority: `${city.toUpperCase()} / ${district.toUpperCase()} YETKİLİ RESMİ MERCİİ`,
-    docType: docName,
-    summary: `${roadmap.sectorName} faaliyeti kapsamında 2026 mevzuatı gereği sunulması zorunlu resmi "${docName}" format örneği ve başvuru metnidir.`,
-    sections: [
-      {
-        heading: 'Madde 1 - Başvuru Sahibi ve İşletme Bilgileri',
-        body: `İşletme Unvanı: [İŞLETME UNVANI] | Sektör: ${roadmap.sectorName} | Lokasyon: ${district} / ${city} | NACE Kodu: İlgili Mesleki Faaliyet`,
-      },
-      {
-        heading: 'Madde 2 - Yasal Dayanak ve İlgili Mevzuat',
-        body: `İşbu belge, 6102 sayılı Türk Ticaret Kanunu, 5362 sayılı Esnaf Kanunu ve ${roadmap.statutoryCapitalRequirement.legalRef || 'ilgili mesleki mevzuat'} hükümlerine istinaden düzenlenmiştir.`,
-      },
-      {
-        heading: 'Madde 3 - Standartlar ve Yasal Taahhütler',
-        body: `İşletme bünyesinde 2026 yılı resmi yangın güvenliği, hijyen şartları, çevre/atıksu izinleri ve mesleki yeterlilik kriterlerinin eksiksiz sağlandığı, yapılacak denetimlerde aksi tespit edilmediği sürece sorumluluğun işletme yetkilisine ait olduğu taahhüt olunur.`,
-      },
-      {
-        heading: 'Madde 4 - Hüküm ve İbraz',
-        body: `İşbu evrak ${city} ili yetkili kurum ve kuruluşları nezdinde yürütülecek resmi işlemlerde geçerli olmak üzere tanzim ve imza edilmiştir.`,
-      },
-    ],
-    signers: [
-      'İşletme Yetkilisi / Şirket Müdürü (İmza - Kaşe)',
-      `${district} Ruhsat ve Sicil Onay Yetkilisi (Mühür)`,
-    ],
-    legalDisclaimer: 'İşbu belge Girişimbee 2026 Mevzuat Kılavuzu tarafından üretilmiş resmi örnek taslaktır. İlgili kuruma sunulmadan önce fiili işletme ve kimlik bilgileri doldurulmalıdır.',
-  };
-}
-
 export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boolean } = {}) {
   const {
     selectedCity,
@@ -139,15 +103,28 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
   const companyEntityConfig = getCompanyEntityConfig(selectedCompanyType);
 
   const [activeStep, setActiveStep] = useState<number>(1);
+  const [hasChosenSector, setHasChosenSector] = useState<boolean>(sectorSelectionVersion > 0);
+  const [sectorBlinkPhase, setSectorBlinkPhase] = useState<number>(0);
+  const triggerSectorBlink = () => {
+    setSectorBlinkPhase(1);
+    setTimeout(() => setSectorBlinkPhase(2), 240);
+    setTimeout(() => setSectorBlinkPhase(3), 480);
+    setTimeout(() => setSectorBlinkPhase(4), 720);
+    setTimeout(() => setSectorBlinkPhase(0), 1000);
+  };
   const [searchQuery, setSearchQuery] = useState<string>('');
+
+  useEffect(() => {
+    if (sectorSelectionVersion > 0) {
+      setHasChosenSector(true);
+    }
+  }, [sectorSelectionVersion]);
   const [sectorPage, setSectorPage] = useState<number>(1);
   const [completedDocs, setCompletedDocs] = useState<Record<string, boolean>>({});
   const [focusedDocId, setFocusedDocId] = useState<string | null>(null);
 
   // Modallar
-  const [activeTemplateDoc, setActiveTemplateDoc] = useState<RequiredDocumentItem | null>(null);
   const [showRoadmapPrintModal, setShowRoadmapPrintModal] = useState<boolean>(false);
-  const [isCopied, setIsCopied] = useState<boolean>(false);
 
   const cityOptions = useMemo(() => Object.keys(TURKEY_CITY_RENTAL_RATES), []);
   const districtOptions = useMemo(() => getAllDistrictsForCity(selectedCity), [selectedCity]);
@@ -157,10 +134,9 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
   }, []);
 
   const filteredSectors = useMemo(() => {
-    let list = availableRoadmaps;
-    if (selectedCategoryGroup !== 'Tümü') {
-      list = list.filter((item) => item.categoryGroup === selectedCategoryGroup);
-    }
+    let list = availableRoadmaps.filter((item) =>
+      matchesUnifiedSectorCategory(item.categoryGroup, item.sectorId, item.sectorName, selectedCategoryGroup),
+    );
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase().trim();
       list = list.filter(
@@ -173,7 +149,7 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
     return list;
   }, [availableRoadmaps, selectedCategoryGroup, searchQuery]);
 
-  const itemsPerPage = 9;
+  const itemsPerPage = 6;
   const totalPages = Math.ceil(filteredSectors.length / itemsPerPage) || 1;
   const prevSyncVersionRef = React.useRef<number>(0);
 
@@ -262,42 +238,6 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
         [doc.name]: nextState,
       };
     });
-  };
-
-  const handleOpenTemplateModal = (doc: RequiredDocumentItem) => {
-    const templ = buildDetailedTemplate(doc, currentRoadmap, selectedCity, selectedDistrict);
-    setActiveTemplateDoc({
-      ...doc,
-      templateContent: templ,
-    });
-  };
-
-  const handleCopyTemplateText = (content: DocumentTemplateContent) => {
-    const fullText = `${content.title}\n${content.authority}\n\n${content.summary}\n\n` +
-      content.sections.map((s) => `${s.heading}\n${s.body}`).join('\n\n') +
-      `\n\nİmzalayanlar: ${content.signers.join(', ')}\n\n${content.legalDisclaimer}`;
-
-    navigator.clipboard.writeText(fullText);
-    setIsCopied(true);
-    setTimeout(() => setIsCopied(false), 2000);
-  };
-
-  const handleDownloadDocFile = (doc: RequiredDocumentItem) => {
-    const content = doc.templateContent || buildDetailedTemplate(doc, currentRoadmap, selectedCity, selectedDistrict);
-    const fullText = `========================================================================\n` +
-      `${content.authority}\n` +
-      `${content.title}\n` +
-      `RESMI ORNEK TASLAK - 2026 GIRISIMBEE\n` +
-      `========================================================================\n\n` +
-      `OZET:\n${content.summary}\n\n` +
-      `MADDELER VE HUKUKI DETAYLAR:\n` +
-      content.sections.map((s) => `[${s.heading}]\n${s.body}`).join('\n\n') +
-      `\n\nIMZA VE TASDIK YETKILILERI:\n` +
-      content.signers.map((sig) => `* ${sig}`).join('\n') +
-      `\n\nYASAL UYARI:\n${content.legalDisclaimer}\n`;
-
-    const sanitizedName = doc.name.replace(/[^a-zA-Z0-9_\-]/g, '_').toLowerCase();
-    downloadTextFile(`${sanitizedName}_resmi_taslak.doc`, fullText);
   };
 
   const handleDownloadRoadmapReport = () => {
@@ -394,14 +334,14 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
                 <div className="flex items-center justify-between gap-2 pb-2.5 mb-2 border-b border-slate-100 dark:border-zinc-800/80 shrink-0">
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="text-lg shrink-0 p-1.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200/70 dark:border-zinc-700 leading-none">
-                      {currentRoadmap.emoji}
+                      {hasChosenSector ? currentRoadmap.emoji : <Scale className="w-4 h-4 text-slate-400" />}
                     </span>
                     <div className="min-w-0">
                       <h4 className="text-xs font-bold text-slate-900 dark:text-zinc-100 truncate leading-tight">
-                        {currentRoadmap.sectorName}
+                        {hasChosenSector ? currentRoadmap.sectorName : 'Sektör Seçilmedi'}
                       </h4>
                       <p className="text-[10.5px] text-indigo-700 dark:text-indigo-400 font-semibold truncate mt-0.5">
-                        {selectedCity} • {selectedDistrict}
+                        {hasChosenSector ? `${selectedCity} • ${selectedDistrict}` : 'Başlamak için sektör seçin'}
                       </p>
                     </div>
                   </div>
@@ -414,44 +354,58 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
                   {LEGAL_STEPS.map((step) => {
                     const isActive = activeStep === step.id;
                     const isCompleted = activeStep > step.id;
+                    const isNextStep = hasChosenSector && step.id === activeStep + 1;
+                    const isStepLocked = !hasChosenSector && step.id > 1;
 
                     return (
                       <button
                         key={step.id}
                         type="button"
-                        onClick={() => setActiveStep(step.id)}
+                        onClick={() => {
+                          if (isStepLocked) {
+                            triggerSectorBlink();
+                          } else {
+                            setActiveStep(step.id);
+                          }
+                        }}
                         className={cn(
-                          'w-full flex-1 text-left px-2.5 py-2 rounded-xl transition-all duration-200 flex items-center justify-between gap-2.5 cursor-pointer',
+                          'relative w-full flex-1 text-left px-2.5 py-2 rounded-xl transition-all duration-200 flex items-center justify-between gap-2.5',
+                          isStepLocked ? 'cursor-not-allowed opacity-55' : 'cursor-pointer',
                           isActive
-                            ? 'bg-indigo-500/10 dark:bg-indigo-500/15 border border-indigo-500/40 shadow-2xs'
-                            : 'hover:bg-slate-50 dark:hover:bg-zinc-800/50 border border-transparent',
+                            ? 'bg-indigo-50/90 dark:bg-indigo-500/15 border-2 border-indigo-600 shadow-sm font-bold'
+                            : isCompleted
+                              ? 'bg-slate-50/70 dark:bg-zinc-900/60 border border-slate-200/70 dark:border-zinc-800/80 hover:bg-slate-100/70 dark:hover:bg-zinc-800/50'
+                              : 'hover:bg-slate-50 dark:hover:bg-zinc-800/50 border border-transparent',
                         )}
                       >
-                        <div className="flex items-center gap-3 min-w-0">
+                        <div className="relative z-10 flex items-center gap-3 min-w-0">
                           <span
                             className={cn(
-                              'w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 transition-colors',
+                              'relative w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 transition-colors',
                               isActive
-                                ? 'bg-indigo-600 text-white shadow-xs'
+                                ? 'bg-indigo-600 text-white shadow-2xs shadow-indigo-600/30'
                                 : isCompleted
-                                  ? 'bg-emerald-500/20 text-emerald-600 font-black'
-                                  : 'bg-slate-100 dark:bg-zinc-800 text-muted-foreground',
+                                  ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400'
+                                  : isNextStep
+                                    ? 'bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 animate-pulse'
+                                    : 'bg-slate-100 dark:bg-zinc-800 text-muted-foreground',
                             )}
                           >
-                            {isCompleted ? '✓' : step.id}
+                            {isCompleted ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : step.id}
                           </span>
                           <div className="min-w-0">
                             <h4
+                              onMouseEnter={(e) => setTitleIfTruncated(e, step.title)}
                               className={cn(
                                 'text-[13px] font-bold truncate leading-tight',
                                 isActive
-                                  ? 'text-indigo-600 dark:text-indigo-400'
+                                  ? 'text-indigo-700 dark:text-indigo-300'
                                   : 'text-slate-800 dark:text-zinc-200',
                               )}
                             >
                               {step.title}
                             </h4>
-                            <p className="text-[11px] text-muted-foreground truncate mt-0.5">
+                            <p onMouseEnter={(e) => setTitleIfTruncated(e, step.subtitle)} className="text-[11px] text-muted-foreground truncate mt-0.5">
                               {step.subtitle}
                             </p>
                           </div>
@@ -459,7 +413,7 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
 
                         <ChevronRight
                           className={cn(
-                            'w-4 h-4 shrink-0 transition-transform',
+                            'relative z-10 w-4 h-4 shrink-0 transition-transform',
                             isActive ? 'text-indigo-600 translate-x-0.5' : 'text-slate-300 dark:text-zinc-700',
                           )}
                         />
@@ -481,58 +435,39 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
           <div className="lg:col-span-6 flex flex-col justify-between space-y-4">
             {/* ADIM 1: SEKTÖR & MESLEK SEÇİM IZGARASI (2x3 FERAH GRİD) */}
             {activeStep === 1 ? (
-              <div className="space-y-3.5">
-                {/* Kategori Filtre Hapları */}
-                <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] text-xs pb-2 border-b border-slate-100 dark:border-zinc-800">
-                  {['Tümü', 'Finans ve Hizmet', 'Yeme - İçme', 'Kişisel Bakım ve Sağlık', 'Perakende ve Zanaat'].map(
-                    (cat) => (
-                      <button
-                        key={cat}
-                        type="button"
-                        onClick={() => {
-                          setSelectedCategoryGroup(cat);
-                          setSectorPage(1);
-                        }}
-                        className={cn(
-                          'px-3 py-1.5 rounded-xl font-bold whitespace-nowrap text-xs transition-colors cursor-pointer',
-                          selectedCategoryGroup === cat
-                            ? 'bg-indigo-600 text-white shadow-xs'
-                            : 'bg-slate-100 dark:bg-zinc-800 text-muted-foreground hover:text-slate-900 dark:hover:text-white',
-                        )}
-                      >
-                        {cat}
-                      </button>
-                    ),
-                  )}
-                </div>
+              <div className="flex-1 flex flex-col gap-3.5">
+                <SectorCategoryDock
+                  searchQuery={searchQuery}
+                  onSearchChange={(val) => {
+                    setSearchQuery(val);
+                    setSectorPage(1);
+                  }}
+                  selectedCategoryGroup={selectedCategoryGroup}
+                  onCategoryChange={(cat) => {
+                    setSelectedCategoryGroup(cat);
+                    setSectorPage(1);
+                  }}
+                  totalCount={availableRoadmaps.length}
+                  accent="indigo"
+                />
 
-                {/* Arama Çubuğu */}
-                <div className="relative">
-                  <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => {
-                      setSearchQuery(e.target.value);
-                      setSectorPage(1);
-                    }}
-                    placeholder="Sektör, NACE kodu veya meslek ara..."
-                    className="h-9 w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-800/60 pl-8 pr-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
-                  />
-                </div>
-
-                {/* 3x3 Meslek Kartları Grid'i */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                  {paginatedSectors.map((sector) => {
-                    const isSelected = sector.sectorId === selectedSectorId;
+                {/* 2x3 Meslek Kartları Grid'i (Ortalanmış 2 satır yüksekliğinde üst satırdan başlar) */}
+                <div className="my-auto grid grid-cols-2 sm:grid-cols-3 gap-3 content-start min-h-[264px]">
+                  {paginatedSectors.map((sector, idx) => {
+                    const isSelected = hasChosenSector && sector.sectorId === selectedSectorId;
                     const masterInfo = getMasterSectorById(sector.sectorId);
 
                     return (
                       <div
                         key={sector.sectorId}
-                        onClick={() => setSelectedSectorId(sector.sectorId)}
+                        onClick={() => {
+                          setHasChosenSector(true);
+                          setSelectedSectorId(sector.sectorId);
+                        }}
                         className={cn(
                           'p-3 sm:p-3.5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between select-none relative min-h-[122px]',
+                          (idx % 2 === 0 ? (sectorBlinkPhase === 1 || sectorBlinkPhase === 3) : (sectorBlinkPhase === 2 || sectorBlinkPhase === 4)) &&
+                            'ring-4 ring-indigo-400/75 border-indigo-500 scale-[1.02]',
                           isSelected
                             ? 'border-indigo-500 bg-indigo-50/40 dark:bg-indigo-950/20 shadow-md ring-2 ring-indigo-500/20'
                             : 'border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-slate-300 dark:hover:border-zinc-700',
@@ -605,14 +540,19 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
                 )}
               </div>
             ) : (
-              /* ADIM 2..6: SEÇİLİ BÜROKRASİ ADIMI DETAY KARTI (DİNAMİK PRO-TIP VE AKTİF ŞABLONLAR) */
-              <div className="space-y-3.5">
-                <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-slate-100 dark:border-zinc-800">
-                  <div>
-                    <span className="text-[11px] font-bold text-indigo-600 uppercase tracking-wider block">
-                      Aşama {activeStep - 1} / {currentRoadmap.steps.length}
-                    </span>
-                    <h3 className="text-base font-black text-slate-900 dark:text-zinc-100 mt-0.5">
+              /* ADIM 2..6: SEÇİLİ BÜROKRASİ ADIMI — 3 SÜTUNLU MİNİMALİST KART GRİDİ */
+              <div className="flex-1 flex flex-col justify-between min-h-0">
+                <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-slate-100 dark:border-zinc-800 shrink-0">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="px-2 py-0.5 rounded-md bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 text-[10px] font-bold uppercase tracking-wider shrink-0">
+                        Aşama {activeStep - 1} / {currentRoadmap.steps.length}
+                      </span>
+                      <span className="text-[10.5px] text-muted-foreground truncate">
+                        {currentStep.institution} · {currentStep.applicationChannel} · {currentStep.durationDays}
+                      </span>
+                    </div>
+                    <h3 className="text-base font-black text-slate-900 dark:text-zinc-100 mt-1 truncate">
                       {currentStep.title}
                     </h3>
                   </div>
@@ -624,138 +564,196 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors shadow-xs shrink-0"
                     >
-                      <span>Resmi Portala Git</span>
+                      <span>Resmi Portal</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   )}
                 </div>
 
-                {/* 3'lü Özet Hapları */}
-                <div className="grid grid-cols-3 gap-2">
-                  <div className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200/80 dark:border-zinc-700">
-                    <span className="text-[10px] text-muted-foreground block font-medium">Yetkili Kurum</span>
-                    <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 truncate block mt-0.5">
-                      {currentStep.institution}
-                    </span>
-                  </div>
+                {(() => {
+                  const stepCost = Math.round(
+                    currentStep.estimatedCost * companyEntityConfig.legalFeeMultiplier,
+                  );
+                  const docSteps = activeFocusedDoc
+                    ? getDocumentApplicationSteps(
+                        activeFocusedDoc,
+                        currentStep,
+                        currentRoadmap.sectorName,
+                        companyEntityConfig.shortLabel,
+                      )
+                    : [];
 
-                  <div className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200/80 dark:border-zinc-700">
-                    <span className="text-[10px] text-muted-foreground block font-medium">Başvuru Kanalı</span>
-                    <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300 truncate block mt-0.5">
-                      ⚡ {currentStep.applicationChannel}
-                    </span>
-                  </div>
+                  return (
+                    <div className="my-auto space-y-2.5 py-1.5">
+                      {/* 1. Satır: 3 Sütunlu Zorunlu Başvuru Evrakları Kart Gridi */}
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between text-[11px]">
+                          <span className="font-bold text-slate-800 dark:text-zinc-200 flex items-center gap-1.5">
+                            <FileText className="w-3.5 h-3.5 text-indigo-600" />
+                            <span>Zorunlu Başvuru Evrakları</span>
+                          </span>
+                          <span className="text-[10.5px] text-muted-foreground">
+                            Adımlarını görmek için evraka tıklayın
+                          </span>
+                        </div>
 
-                  <div className="p-2 rounded-xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200/80 dark:border-zinc-700">
-                    <span className="text-[10px] text-muted-foreground block font-medium">Tahmini Süre</span>
-                    <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 truncate block mt-0.5">
-                      ⏳ {currentStep.durationDays}
-                    </span>
-                  </div>
-                </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                          {currentStep.requiredDocuments.map((doc) => {
+                            const isFocused = activeFocusedDoc?.id === doc.id;
 
-                {/* Nereye & Nasıl Başvurulur Süreç Kılavuzu */}
-                {currentStep.processGuide && currentStep.processGuide.length > 0 && (
-                  <div className="p-2.5 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40 text-xs space-y-1">
-                    <div className="flex items-center gap-1.5 font-bold text-indigo-900 dark:text-indigo-300">
-                      <span>🧭</span>
-                      <span>Nereye ve Nasıl Başvurulur?</span>
-                    </div>
-                    <ul className="space-y-0.5 text-[11px] text-slate-700 dark:text-zinc-300 pl-4 list-disc">
-                      {currentStep.processGuide.map((guide, idx) => (
-                        <li key={idx} className="leading-snug">
-                          {guide}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+                            return (
+                              <div
+                                key={doc.id}
+                                role="button"
+                                tabIndex={0}
+                                onClick={() => setFocusedDocId(doc.id)}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault();
+                                    setFocusedDocId(doc.id);
+                                  }
+                                }}
+                                className={cn(
+                                  'p-3 rounded-xl transition-all flex flex-col justify-between select-none min-h-[152px] cursor-pointer',
+                                  isFocused
+                                    ? 'border-2 border-indigo-600 bg-indigo-50/55 dark:bg-indigo-950/30 shadow-sm'
+                                    : 'border border-indigo-300/70 dark:border-indigo-900/60 bg-white dark:bg-zinc-900/60 hover:border-indigo-400 hover:bg-indigo-50/25',
+                                )}
+                              >
+                                <div className="space-y-2">
+                                  <div className="flex items-center justify-between gap-1.5">
+                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-indigo-500/15 text-indigo-800 dark:text-indigo-300 text-[9.5px] font-bold shrink-0">
+                                      <Lock className="w-2.5 h-2.5" />
+                                      <span>Zorunlu</span>
+                                    </span>
+                                    <span onMouseEnter={(e) => setTitleIfTruncated(e, doc.format)} className="px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-800 border border-slate-200/80 dark:border-zinc-700 text-slate-600 dark:text-zinc-300 text-[9.5px] font-semibold truncate">
+                                      {doc.format}
+                                    </span>
+                                  </div>
 
-                {/* Gerekli Evraklar (Checklist) */}
-                <div className="space-y-1.5">
-                  <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 flex items-center justify-between">
-                    <span>📋 Gerekli Başvuru Evrakları</span>
-                    <span className="text-[10px] text-muted-foreground">İşaretledikçe alt detay güncellenir</span>
-                  </span>
+                                  <div>
+                                    <h4 onMouseEnter={(e) => setTitleIfTruncated(e, doc.name)} className="text-[12px] font-bold text-slate-900 dark:text-zinc-100 leading-snug line-clamp-2">
+                                      {doc.name}
+                                    </h4>
+                                    <p onMouseEnter={(e) => setTitleIfTruncated(e, currentStep.institution)} className="text-[10.5px] text-muted-foreground leading-snug line-clamp-2 mt-1">
+                                      {currentStep.institution}
+                                    </p>
+                                  </div>
+                                </div>
 
-                  <div className="space-y-1.5">
-                    {currentStep.requiredDocuments.map((doc) => {
-                      const isDone = !!(completedDocs[doc.id] || completedDocs[doc.name]);
-                      const isFocused = activeFocusedDoc?.id === doc.id;
+                                <div className="pt-2 mt-2 border-t border-indigo-200/50 dark:border-indigo-900/40 flex items-center justify-between gap-1.5">
+                                  <span className="text-[10px] font-extrabold text-indigo-700 dark:text-indigo-400 truncate">
+                                    Resmi Evrak
+                                  </span>
+                                  <span
+                                    className={cn(
+                                      'text-[10px] font-bold shrink-0 inline-flex items-center gap-0.5',
+                                      isFocused
+                                        ? 'text-indigo-700 dark:text-indigo-300'
+                                        : 'text-muted-foreground',
+                                    )}
+                                  >
+                                    <span>{isFocused ? 'Seçili' : 'Adımları Gör'}</span>
+                                    {!isFocused && <ChevronRight className="w-3 h-3" />}
+                                  </span>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
 
-                      return (
-                        <div
-                          key={doc.id}
-                          onClick={() => toggleDoc(doc)}
-                          className={cn(
-                            'p-2.5 rounded-xl border flex items-center justify-between gap-3 text-xs transition-all cursor-pointer select-none',
-                            isDone
-                              ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-500/40 shadow-xs'
-                              : isFocused
-                                ? 'bg-indigo-50/60 dark:bg-indigo-950/30 border-indigo-400'
-                                : 'bg-white dark:bg-zinc-800/90 border-slate-200/80 dark:border-zinc-700 hover:border-slate-300',
-                          )}
-                        >
-                          <div className="flex items-center gap-2 min-w-0">
+                      {/* 2. Satır: Seçili Evraka Özel 3 Adımlı Başvuru Rehberi (Soft Gri İç Ton) */}
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between gap-2 text-[11px]">
+                          <span className="font-bold text-slate-800 dark:text-zinc-200 flex items-center gap-1.5 min-w-0">
+                            <Compass className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
                             <span
-                              className={cn(
-                                'w-4 h-4 rounded-md border flex items-center justify-center shrink-0 transition-colors',
-                                isDone
-                                  ? 'bg-emerald-500 border-emerald-600 text-white'
-                                  : 'border-slate-300 dark:border-zinc-600 bg-slate-50 dark:bg-zinc-900',
-                              )}
+                              onMouseEnter={(e) =>
+                                setTitleIfTruncated(
+                                  e,
+                                  activeFocusedDoc ? `${activeFocusedDoc.name} — Başvuru Adımları` : 'Başvuru Adımları',
+                                )
+                              }
+                              className="truncate"
                             >
-                              {isDone && <CheckCircle2 className="w-3.5 h-3.5" />}
+                              {activeFocusedDoc
+                                ? `${activeFocusedDoc.name} — Başvuru Adımları`
+                                : 'Başvuru Adımları'}
                             </span>
-                            <span
-                              className={cn(
-                                'font-medium truncate',
-                                isDone ? 'text-emerald-900 dark:text-emerald-200' : 'text-slate-900 dark:text-zinc-100',
-                              )}
-                            >
-                              {doc.name}
-                            </span>
-                          </div>
+                          </span>
+                          <span className="px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-[10px] font-bold shrink-0">
+                            3 Adım
+                          </span>
+                        </div>
 
-                          <div className="flex items-center gap-2 shrink-0">
-                            <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-700 text-slate-600 dark:text-zinc-300 text-[10px] font-bold">
-                              {doc.format}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleOpenTemplateModal(doc);
-                              }}
-                              className="px-2 py-0.5 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white transition-colors text-[10px] font-bold flex items-center gap-1 shadow-xs cursor-pointer"
-                              title="Resmi Örnek Şablon / Taslak İncele ve İndir"
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                          {docSteps.map((stepCard) => (
+                            <div
+                              key={`${activeFocusedDoc?.id}-${stepCard.stepNumber}`}
+                              className="p-3 rounded-xl border border-slate-200/85 dark:border-zinc-800 bg-slate-50/90 dark:bg-zinc-800/50 flex flex-col justify-between min-h-[144px]"
                             >
-                              <FileText className="w-3 h-3" />
-                              <span>Şablon</span>
-                            </button>
+                              <div className="space-y-2">
+                                <div className="flex items-center justify-between gap-1.5">
+                                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 text-[9.5px] font-bold shrink-0">
+                                    Adım {stepCard.stepNumber}
+                                  </span>
+                                  <span onMouseEnter={(e) => setTitleIfTruncated(e, stepCard.tag)} className="px-1.5 py-0.5 rounded-md bg-white/90 dark:bg-zinc-900/70 border border-slate-200/70 dark:border-zinc-700 text-slate-600 dark:text-zinc-400 text-[9.5px] font-semibold truncate">
+                                    {stepCard.tag}
+                                  </span>
+                                </div>
+
+                                <div>
+                                  <h4 onMouseEnter={(e) => setTitleIfTruncated(e, stepCard.title)} className="text-[12px] font-bold text-slate-900 dark:text-zinc-100 leading-snug line-clamp-1">
+                                    {stepCard.title}
+                                  </h4>
+                                  <p onMouseEnter={(e) => setTitleIfTruncated(e, stepCard.description)} className="text-[10.5px] text-slate-600 dark:text-zinc-300 leading-snug line-clamp-3 mt-1">
+                                    {stepCard.description}
+                                  </p>
+                                </div>
+                              </div>
+
+                              <div className="pt-2 mt-2 border-t border-slate-200/70 dark:border-zinc-700/70 flex items-center justify-between gap-1.5">
+                                <span onMouseEnter={(e) => setTitleIfTruncated(e, stepCard.authority)} className="text-[10px] font-bold text-slate-600 dark:text-zinc-400 truncate">
+                                  {stepCard.authority}
+                                </span>
+                                <span className="text-[10px] font-extrabold text-indigo-700 dark:text-indigo-400 shrink-0 tabular-nums">
+                                  {stepCard.stepNumber} / 3
+                                </span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* 3. Satır: İlgili Aşamanın Tahmini Harç Masrafı Özeti */}
+                      <div className="px-3.5 py-2.5 rounded-xl bg-white dark:bg-zinc-900/60 border border-indigo-200/80 dark:border-indigo-900/50 shadow-2xs flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span className="w-7 h-7 rounded-lg bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 flex items-center justify-center shrink-0">
+                            <Coins className="w-4 h-4" />
+                          </span>
+                          <div className="min-w-0">
+                            <span onMouseEnter={(e) => setTitleIfTruncated(e)} className="text-xs font-bold text-slate-900 dark:text-zinc-100 block truncate">
+                              {currentStep.title} — Tahmini Harç Masrafı
+                            </span>
+                            <span onMouseEnter={(e) => setTitleIfTruncated(e)} className="text-[10.5px] text-muted-foreground block truncate">
+                              {currentStep.institution} · {companyEntityConfig.shortLabel} ({currentStep.durationDays})
+                            </span>
                           </div>
                         </div>
-                      );
-                    })}
-                  </div>
-                </div>
 
-                {/* DİNAMİK PÜF NOKTASI VE DENETİM DETAYI (SEÇİLEN EVRAKA GÖRE DEĞİŞİR) */}
-                <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-950 dark:text-amber-200 transition-all">
-                  <div className="flex items-start gap-2">
-                    <span className="text-base shrink-0 mt-0.5">💡</span>
-                    <div className="space-y-0.5 min-w-0">
-                      <strong className="block font-bold text-amber-900 dark:text-amber-300">
-                        {activeFocusedDoc
-                          ? `${activeFocusedDoc.name} İçin Püf Noktası:`
-                          : 'Kritik Püf Noktası:'}
-                      </strong>
-                      <p className="leading-relaxed text-[11.5px]">
-                        {activeFocusedDoc?.proTip || currentStep.proTips}
-                      </p>
+                        <div className="text-right shrink-0">
+                          <span className="text-[10px] font-semibold text-muted-foreground block">
+                            Tahmini Harç
+                          </span>
+                          <span className="text-base font-black text-indigo-700 dark:text-indigo-300 tabular-nums">
+                            {formatCurrency(stepCost)}
+                          </span>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
+                  );
+                })()}
               </div>
             )}
 
@@ -777,7 +775,7 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
                   <button
                     key={step.id}
                     type="button"
-                    onClick={() => setActiveStep(step.id)}
+                    onClick={() => { if (!hasChosenSector && step.id > 1) { triggerSectorBlink(); } else { setActiveStep(step.id); } }}
                     className={cn(
                       'h-1.5 rounded-full transition-all cursor-pointer',
                       activeStep === step.id
@@ -791,26 +789,28 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
                 ))}
               </div>
 
-              {activeStep === 6 ? (
+              {activeStep < LEGAL_STEPS.length ? (
                 <Button
                   type="button"
                   size="sm"
-                  onClick={() => setShowRoadmapPrintModal(true)}
-                  className="h-8 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs gap-1 cursor-pointer"
+                  onClick={() => {
+                    if (hasChosenSector) {
+                      setActiveStep((prev) => Math.min(LEGAL_STEPS.length, prev + 1));
+                    } else {
+                      triggerSectorBlink();
+                    }
+                  }}
+                  className="h-8 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs gap-1 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                 >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Raporu PDF İndir</span>
-                </Button>
-              ) : (
-                <Button
-                  type="button"
-                  size="sm"
-                  onClick={() => setActiveStep((prev) => Math.min(6, prev + 1))}
-                  className="h-8 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs gap-1 cursor-pointer"
-                >
-                  <span>{LEGAL_STEPS[activeStep]?.title || 'Sonraki'} Adımına Geç</span>
+                  <span>
+                    {!hasChosenSector
+                      ? 'Devam için Sektör Seçin'
+                      : `${LEGAL_STEPS[activeStep]?.title || 'Sonraki'} Adımına Geç`}
+                  </span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Button>
+              ) : (
+                <div className="w-[96px]" aria-hidden="true" />
               )}
             </div>
           </div>
@@ -832,25 +832,27 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
                 <div className="flex items-center justify-between gap-1.5 min-w-0">
                   <div className="flex items-baseline gap-1 shrink-0">
                     <span className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                      9.4
+                      {hasChosenSector ? '9.4' : '—'}
                     </span>
                     <span className="text-xs text-muted-foreground font-semibold">/ 10</span>
                   </div>
                   <span className="text-[10.5px] font-bold px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-900 dark:text-indigo-200 text-center leading-tight whitespace-nowrap">
-                    Resmi Uyumlu
+                    {hasChosenSector ? 'Resmi Uyumlu' : 'Bekleniyor'}
                   </span>
                 </div>
 
                 <div className="space-y-1 pt-1.5 border-t border-indigo-500/20 text-xs">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-slate-700 dark:text-zinc-300">Bürokrasi Karmaşıklığı</span>
-                    <span className="font-bold text-slate-900 dark:text-white">%35</span>
+                    <span className="font-bold text-slate-900 dark:text-white">{hasChosenSector ? '%35' : '—'}</span>
                   </div>
                   <div className="h-1.5 w-full bg-slate-200/80 dark:bg-zinc-800 rounded-full overflow-hidden">
-                    <div className="h-full rounded-full bg-indigo-500 w-[35%]" />
+                    <div className={cn('h-full rounded-full bg-indigo-500 transition-all duration-300', hasChosenSector ? 'w-[35%]' : 'w-0')} />
                   </div>
                   <p className="text-[10.5px] font-medium text-muted-foreground leading-snug pt-0.5">
-                    Orta seviye başvuru adımı ve standart resmi onay süreci.
+                    {hasChosenSector
+                      ? 'Orta seviye başvuru adımı ve standart resmi onay süreci.'
+                      : 'Başlamak için ortadaki listeden kurmak istediğiniz sektörü seçin.'}
                   </p>
                 </div>
               </div>
@@ -870,19 +872,23 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
                 </div>
 
                 <p className="text-[10.5px] text-muted-foreground leading-tight">
-                  {companyEntityConfig.legalRef}
+                  {hasChosenSector
+                    ? companyEntityConfig.legalRef
+                    : 'Sektör seçildiğinde ilgili mevzuat ve asgari sermaye şartı gösterilir.'}
                 </p>
 
                 <div className="pt-1.5 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-2 text-xs">
                   <span className="text-muted-foreground font-medium truncate">Asgari Sermaye:</span>
                   <span className="font-black text-indigo-900 dark:text-indigo-300 whitespace-nowrap tabular-nums text-right shrink-0">
-                    {(() => {
-                      const effectiveCap = resolveEffectiveStatutoryCapital(
-                        currentRoadmap.statutoryCapitalRequirement.amount,
-                        selectedCompanyType,
-                      );
-                      return effectiveCap > 0 ? formatCurrency(effectiveCap) : 'Sermaye Şartı Yok';
-                    })()}
+                    {!hasChosenSector
+                      ? '—'
+                      : (() => {
+                          const effectiveCap = resolveEffectiveStatutoryCapital(
+                            currentRoadmap.statutoryCapitalRequirement.amount,
+                            selectedCompanyType,
+                          );
+                          return effectiveCap > 0 ? formatCurrency(effectiveCap) : 'Sermaye Şartı Yok';
+                        })()}
                   </span>
                 </div>
               </div>
@@ -902,21 +908,23 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
                   <div className="flex items-center justify-between gap-2 py-1 border-b border-slate-100 dark:border-zinc-800">
                     <span className="text-muted-foreground truncate">Tahmini Harç:</span>
                     <span className="font-black text-slate-900 dark:text-zinc-100 whitespace-nowrap tabular-nums text-right shrink-0">
-                      {formatCurrency(Math.round(currentRoadmap.totalEstimatedLegalCost * companyEntityConfig.legalFeeMultiplier))}
+                      {hasChosenSector
+                        ? formatCurrency(Math.round(currentRoadmap.totalEstimatedLegalCost * companyEntityConfig.legalFeeMultiplier))
+                        : '—'}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between gap-2 py-1 border-b border-slate-100 dark:border-zinc-800">
                     <span className="text-muted-foreground truncate">Tahmini Süre:</span>
                     <span className="font-bold text-slate-900 dark:text-zinc-100 whitespace-nowrap text-right shrink-0">
-                      {currentRoadmap.estimatedTotalDays}
+                      {hasChosenSector ? currentRoadmap.estimatedTotalDays : '—'}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between gap-2 py-1">
                     <span className="text-muted-foreground truncate">Aktif Aşama:</span>
                     <span className="font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap tabular-nums text-right shrink-0">
-                      {activeStep} / 6 Adım
+                      {hasChosenSector ? `${activeStep} / 6 Adım` : 'Sektör bekleniyor'}
                     </span>
                   </div>
                 </div>
@@ -924,177 +932,21 @@ export function HomeLegalAssistantSection({ embedded = false }: { embedded?: boo
             </div>
 
             {/* Sağ Alt Aksiyon Butonları */}
-            <div className="space-y-2 pt-1">
-              <Button
-                type="button"
-                onClick={() => setShowRoadmapPrintModal(true)}
-                className="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Download className="w-4 h-4 shrink-0" />
-                <span>Yol Haritasını PDF İndir</span>
-              </Button>
-
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => {
-                  const firstTemplateDoc = currentRoadmap.steps
-                    .flatMap((s) => s.requiredDocuments)
-                    .find((d) => d.isDownloadableTemplate);
-                  if (firstTemplateDoc) {
-                    setActiveTemplateDoc(firstTemplateDoc);
-                  } else {
-                    setShowRoadmapPrintModal(true);
-                  }
-                }}
-                className="w-full h-9 rounded-xl border-slate-200 dark:border-zinc-700 text-xs font-bold text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <FileCheck2 className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
-                <span>Hazır Sözleşme Paketini Al</span>
-              </Button>
-            </div>
+            {activeStep === 6 && (
+              <div className="space-y-2 pt-1">
+                <Button
+                  type="button"
+                  onClick={() => setShowRoadmapPrintModal(true)}
+                  className="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <Download className="w-4 h-4 shrink-0" />
+                  <span>Yol Haritasını PDF İndir</span>
+                </Button>
+              </div>
+            )}
           </div>
         </div>
       </div>
-
-      {/* ========================================================================= */}
-      {/* 3. RESMİ ÖRNEK BELGE & ŞABLON MODALI                                       */}
-      {/* ========================================================================= */}
-      {activeTemplateDoc && activeTemplateDoc.templateContent && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-200">
-          <div
-            id="printable-document-modal"
-            className="relative w-full max-w-2xl rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
-          >
-            {/* Modal Header */}
-            <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between bg-slate-50/80 dark:bg-zinc-800/80">
-              <div className="flex items-center gap-2.5">
-                <span className="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-600 flex items-center justify-center">
-                  <FileBadge className="w-5 h-5" />
-                </span>
-                <div>
-                  <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-                    {activeTemplateDoc.name}
-                  </h3>
-                  <span className="text-[11px] text-muted-foreground">
-                    2026 Resmi Mevzuat Örnek Şablonu
-                  </span>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setActiveTemplateDoc(null)}
-                className="p-1.5 rounded-xl hover:bg-slate-200 dark:hover:bg-zinc-700 text-muted-foreground transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Modal Body: Resmi Belge Görünümü */}
-            <div className="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs font-mono leading-relaxed bg-slate-50/40 dark:bg-zinc-950/40">
-              {/* Belge Başlığı & Filigran */}
-              <div className="text-center pb-3 border-b-2 border-slate-300 dark:border-zinc-700 space-y-1">
-                <span className="text-[10px] tracking-widest text-indigo-600 dark:text-indigo-400 font-bold block">
-                  ★ {activeTemplateDoc.templateContent.authority} ★
-                </span>
-                <h2 className="text-sm font-black text-slate-900 dark:text-white uppercase">
-                  {activeTemplateDoc.templateContent.title}
-                </h2>
-                <div className="inline-block px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 text-[10px] font-bold font-sans">
-                  RESMİ ÖRNEK TASLAK - 2026 GİRİŞİMBEE
-                </div>
-              </div>
-
-              {/* Özet */}
-              <p className="text-slate-600 dark:text-zinc-400 font-sans italic bg-white dark:bg-zinc-900 p-3 rounded-xl border border-slate-200 dark:border-zinc-800 text-[11.5px]">
-                {activeTemplateDoc.templateContent.summary}
-              </p>
-
-              {/* Maddeler */}
-              <div className="space-y-3 font-sans">
-                {activeTemplateDoc.templateContent.sections.map((sec, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-1">
-                    <h4 className="text-xs font-bold text-indigo-700 dark:text-indigo-300">
-                      {sec.heading}
-                    </h4>
-                    <p className="text-xs text-slate-700 dark:text-zinc-300 leading-normal">
-                      {sec.body}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* İmza Alanı */}
-              <div className="pt-4 border-t border-slate-200 dark:border-zinc-800 font-sans">
-                <span className="text-[10.5px] font-bold text-muted-foreground block mb-2">
-                  İmza ve Tasdik Yetkilileri:
-                </span>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {activeTemplateDoc.templateContent.signers.map((sig, idx) => (
-                    <div key={idx} className="p-2 rounded-lg border border-dashed border-slate-300 dark:border-zinc-700 text-center text-[10.5px] text-slate-600 dark:text-zinc-400">
-                      {sig}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Yasal Not */}
-              <p className="text-[10px] text-muted-foreground font-sans border-t border-slate-200 dark:border-zinc-800 pt-2">
-                ⚖️ {activeTemplateDoc.templateContent.legalDisclaimer}
-              </p>
-            </div>
-
-            {/* Modal Footer */}
-            <div className="p-4 border-t border-slate-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-zinc-900 no-print">
-              <div className="flex items-center gap-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => handleCopyTemplateText(activeTemplateDoc.templateContent!)}
-                  className="h-9 text-xs font-bold gap-1.5"
-                >
-                  {isCopied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{isCopied ? 'Kopyalandı!' : 'Metni Kopyala'}</span>
-                </Button>
-
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => handleDownloadDocFile(activeTemplateDoc)}
-                  className="h-9 text-xs font-bold gap-1.5 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-900"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Taslağı İndir (.doc)</span>
-                </Button>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setActiveTemplateDoc(null)}
-                  className="h-9 text-xs font-bold"
-                >
-                  Kapat
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  onClick={() => window.print()}
-                  className="h-9 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white gap-1.5 shadow-sm"
-                >
-                  <Printer className="w-3.5 h-3.5" />
-                  <span>Yazdır / PDF Kaydet</span>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* ========================================================================= */}
       {/* 4. YOL HARİTASI TAM RAPOR YAZDIRMA / PDF MODALI                             */}

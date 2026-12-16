@@ -1,0 +1,1594 @@
+[
+  {
+    "file": "components\\girisimco\\admin\\admin-companies-view.tsx",
+    "count": 1
+  },
+  {
+    "file": "components\\girisimco\\admin\\admin-listings-view.tsx",
+    "count": 1
+  },
+  {
+    "file": "components\\girisimco\\cockpit\\DashboardPageCockpitShell.tsx",
+    "count": 1
+  },
+  {
+    "file": "components\\girisimco\\company\\company-dashboard-view.tsx",
+    "count": 4
+  },
+  {
+    "file": "components\\girisimco\\content-card.tsx",
+    "count": 1
+  },
+  {
+    "file": "components\\girisimco\\footer.tsx",
+    "count": 1
+  },
+  {
+    "file": "components\\girisimco\\grants-incentives\\HomeGrantsIncentivesSection.tsx",
+    "count": 21
+  },
+  {
+    "file": "components\\girisimco\\header-search.test.ts",
+    "count": 1
+  },
+  {
+    "file": "components\\girisimco\\header.tsx",
+    "count": 24
+  },
+  {
+    "file": "components\\girisimco\\hero\\hero-network.tsx",
+    "count": 10
+  },
+  {
+    "file": "components\\girisimco\\hero\\HeroSuperListingsWidget.tsx",
+    "count": 6
+  },
+  {
+    "file": "components\\girisimco\\hero\\PlatformHero.tsx",
+    "count": 12
+  },
+  {
+    "file": "components\\girisimco\\home\\franchise-flow-dialog.tsx",
+    "count": 1
+  },
+  {
+    "file": "components\\girisimco\\home\\home-marketplace.data.ts",
+    "count": 1
+  },
+  {
+    "file": "components\\girisimco\\home\\HomeBusinessSetupAssistantSection.tsx",
+    "count": 54
+  },
+  {
+    "file": "components\\girisimco\\home\\HomeFeaturedBento.tsx",
+    "count": 1
+  },
+  {
+    "file": "components\\girisimco\\home\\HomeGirisimbeeReferansSection.tsx",
+    "count": 2
+  },
+  {
+    "file": "components\\girisimco\\home\\HomeInvestmentRadarSection.tsx",
+    "count": 5
+  },
+  {
+    "file": "components\\girisimco\\home\\HomeMarketSection.tsx",
+    "count": 2
+  },
+  {
+    "file": "components\\girisimco\\home\\HomeReferansimRadarSection.tsx",
+    "count": 42
+  },
+  {
+    "file": "components\\girisimco\\home\\HomeTrendBusinessIdeasSection.tsx",
+    "count": 2
+  },
+  {
+    "file": "components\\girisimco\\home\\HomeUnifiedCockpitSection.tsx",
+    "count": 1
+  },
+  {
+    "file": "components\\girisimco\\home\\layout-scale.config.ts",
+    "count": 1
+  },
+  {
+    "file": "components\\girisimco\\legal-assistant\\HomeLegalAssistantSection.tsx",
+    "count": 15
+  },
+  {
+    "file": "components\\girisimco\\listing\\create-listing-auth-gate.tsx",
+    "count": 15
+  },
+  {
+    "file": "components\\girisimco\\listing\\create-listing-career.data.ts",
+    "count": 2
+  },
+  {
+    "file": "components\\girisimco\\listing\\investment-seeking-profile-preview.tsx",
+    "count": 9
+  },
+  {
+    "file": "components\\girisimco\\listing\\listing-breadcrumb.test.ts",
+    "count": 1
+  },
+  {
+    "file": "components\\girisimco\\market\\MarketAdDetailView.tsx",
+    "count": 11
+  },
+  {
+    "file": "components\\girisimco\\marketplace\\listing-filters.tsx",
+    "count": 2
+  },
+  {
+    "file": "components\\girisimco\\marketplace\\marketplace-browse-view.tsx",
+    "count": 2
+  },
+  {
+    "file": "components\\girisimco\\platform-home.tsx",
+    "count": 5
+  },
+  {
+    "file": "components\\girisimco\\profile\\public-profile-view.tsx",
+    "count": 4
+  },
+  {
+    "file": "components\\girisimco\\proposals\\HomeRequestProposalSection.tsx",
+    "count": 4
+  },
+  {
+    "file": "components\\girisimco\\tariffs\\HomeProfessionalTariffsSection.tsx",
+    "count": 5
+  },
+  {
+    "file": "components\\girisimco\\trend-ideas\\TrendIdeaCard.tsx",
+    "count": 1
+  },
+  {
+    "file": "components\\girisimco\\trend-ideas\\TrendIdeaCatalogView.tsx",
+    "count": 1
+  },
+  {
+    "file": "components\\girisimco\\trend-ideas\\TrendIdeaDetailView.tsx",
+    "count": 6
+  },
+  {
+    "file": "components\\girisimco\\venture-builder\\venture-builder.test.ts",
+    "count": 5
+  },
+  {
+    "file": "components\\girisimco\\venture-builder\\VentureBuilderWizard.tsx",
+    "count": 36
+  },
+  {
+    "file": "components\\girisimco\\venture-builder\\VentureIdeaPreviewCard.tsx",
+    "count": 2
+  },
+  {
+    "file": "components\\radar\\InvestmentRadarClient.tsx",
+    "count": 10
+  },
+  {
+    "file": "components\\radar\\InvestmentRadarMap.tsx",
+    "count": 1
+  },
+  {
+    "file": "components\\ui\\alert.tsx",
+    "count": 1
+  },
+  {
+    "file": "components\\ui\\breadcrumb.tsx",
+    "count": 2
+  },
+  {
+    "file": "components\\ui\\carousel.tsx",
+    "count": 2
+  },
+  {
+    "file": "components\\ui\\chart.tsx",
+    "count": 5
+  },
+  {
+    "file": "components\\ui\\command.tsx",
+    "count": 2
+  },
+  {
+    "file": "components\\ui\\context-menu.tsx",
+    "count": 3
+  },
+  {
+    "file": "components\\ui\\dropdown-menu.tsx",
+    "count": 3
+  },
+  {
+    "file": "components\\ui\\input-otp.tsx",
+    "count": 1
+  },
+  {
+    "file": "components\\ui\\label.tsx",
+    "count": 1
+  },
+  {
+    "file": "components\\ui\\menubar.tsx",
+    "count": 3
+  },
+  {
+    "file": "components\\ui\\pagination.tsx",
+    "count": 2
+  },
+  {
+    "file": "components\\ui\\resizable.tsx",
+    "count": 1
+  },
+  {
+    "file": "components\\ui\\select.tsx",
+    "count": 2
+  },
+  {
+    "file": "components\\ui\\toast.tsx",
+    "count": 1
+  },
+  {
+    "file": "components\\ui\\toggle-group.tsx",
+    "count": 2
+  },
+  {
+    "file": "components\\ui\\toggle.tsx",
+    "count": 1
+  },
+  {
+    "file": "app\\admin\\hesaplamalar\\page.tsx",
+    "count": 1
+  },
+  {
+    "file": "app\\admin\\izin-saklama\\page.tsx",
+    "count": 1
+  },
+  {
+    "file": "app\\admin\\radar\\page.tsx",
+    "count": 1
+  },
+  {
+    "file": "app\\admin\\reklam\\page.tsx",
+    "count": 1
+  },
+  {
+    "file": "app\\api\\auth\\forgot-password\\route.ts",
+    "count": 1
+  },
+  {
+    "file": "app\\api\\clean-and-seed\\route.ts",
+    "count": 1
+  },
+  {
+    "file": "app\\api\\cron\\monthly-sync\\route.ts",
+    "count": 2
+  },
+  {
+    "file": "app\\api\\employers\\listings\\route.ts",
+    "count": 1
+  },
+  {
+    "file": "app\\api\\radar\\spatial-query\\route.ts",
+    "count": 4
+  },
+  {
+    "file": "app\\bakim\\page.tsx",
+    "count": 1
+  },
+  {
+    "file": "app\\dashboard\\guvenlik\\page.tsx",
+    "count": 2
+  },
+  {
+    "file": "app\\dashboard\\islerim\\page.tsx",
+    "count": 2
+  },
+  {
+    "file": "app\\hibe-tesvik\\page.tsx",
+    "count": 5
+  },
+  {
+    "file": "app\\ilan\\olustur\\page.tsx",
+    "count": 4
+  },
+  {
+    "file": "app\\is-kurma-asistani\\page.tsx",
+    "count": 2
+  },
+  {
+    "file": "app\\mesleki-ucretler\\page.tsx",
+    "count": 3
+  },
+  {
+    "file": "app\\reklam\\page.tsx",
+    "count": 1
+  },
+  {
+    "file": "app\\resmi-basvuru\\page.tsx",
+    "count": 3
+  },
+  {
+    "file": "app\\trend-fikirler\\page.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\account\\components\\AccountCockpitShortcuts.tsx",
+    "count": 4
+  },
+  {
+    "file": "features\\account\\components\\AccountDashboard.tsx",
+    "count": 6
+  },
+  {
+    "file": "features\\account\\components\\AccountFavorites.tsx",
+    "count": 4
+  },
+  {
+    "file": "features\\account\\components\\AccountFollowersCard.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\account\\components\\AccountListingStatsModal.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\account\\components\\AccountNotifications.tsx",
+    "count": 4
+  },
+  {
+    "file": "features\\account\\components\\AccountNotificationSettings.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\account\\components\\AccountPhoneVerifyDialog.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\account\\components\\AccountProfile.tsx",
+    "count": 4
+  },
+  {
+    "file": "features\\account\\components\\AccountSessionsCard.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\account\\components\\AccountShowcase.tsx",
+    "count": 4
+  },
+  {
+    "file": "features\\account\\types\\account-listings.constants.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\admin\\calculations\\data\\calculations-registry.ts",
+    "count": 65
+  },
+  {
+    "file": "features\\admin\\consent-procedures\\components\\AdminConsentProceduresView.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\admin\\market\\mock\\market.mock.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\admin\\market\\presentation\\market-presentation.test.ts",
+    "count": 5
+  },
+  {
+    "file": "features\\admin\\panel\\constants\\admin-listings.constants.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\admin\\panel\\constants\\admin-nav.constants.ts",
+    "count": 10
+  },
+  {
+    "file": "features\\admin\\panel\\mock\\admin-overview.mock.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\admin\\panel\\views\\AdminCalculationsView.tsx",
+    "count": 12
+  },
+  {
+    "file": "features\\admin\\panel\\views\\AdminRadarView.tsx",
+    "count": 11
+  },
+  {
+    "file": "features\\admin\\panel\\views\\AdminSettingsView.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\admin\\panel\\views\\AdminTrendIdeasView.tsx",
+    "count": 4
+  },
+  {
+    "file": "features\\ads\\components\\AdminAdInquiriesView.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\ads\\components\\ReklamPageView.tsx",
+    "count": 2
+  },
+  {
+    "file": "features\\authentication\\components\\auth-menu.tsx",
+    "count": 3
+  },
+  {
+    "file": "features\\authentication\\components\\mobile-auth-links.tsx",
+    "count": 2
+  },
+  {
+    "file": "features\\authentication\\components\\register-form.tsx",
+    "count": 34
+  },
+  {
+    "file": "features\\authentication\\factories\\user.factory.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\authentication\\factories\\verification.factory.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\authentication\\providers\\auth-provider.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\authentication\\types\\user.types.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\authentication\\types\\verification.types.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\business-setup\\components\\EquipmentMultiSelectModal.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\business-setup\\components\\StaffMultiSelectModal.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\business-setup\\data\\available-equipment-pool.ts",
+    "count": 55
+  },
+  {
+    "file": "features\\business-setup\\data\\available-staff-pool.ts",
+    "count": 47
+  },
+  {
+    "file": "features\\business-setup\\data\\business-setup-templates.ts",
+    "count": 306
+  },
+  {
+    "file": "features\\business-setup\\data\\district-rental-rates.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\business-setup\\services\\business-setup-calculator.service.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\business-setup\\types\\business-setup.types.ts",
+    "count": 5
+  },
+  {
+    "file": "features\\business-transfer-matching\\business-transfer-conditional-taxonomy.test.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\business-transfer-matching\\business-transfer-e2e-scenarios.test.ts",
+    "count": 5
+  },
+  {
+    "file": "features\\business-transfer-matching\\business-transfer-flow.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\business-transfer-matching\\business-transfer-match.test.ts",
+    "count": 4
+  },
+  {
+    "file": "features\\business-transfer-matching\\scoring.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\candidates\\ai\\match-taxonomy.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\candidates\\components\\career-manual-option-matching.test.ts",
+    "count": 5
+  },
+  {
+    "file": "features\\candidates\\components\\career-profile-preview.structure.test.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\candidates\\components\\CareerAiAnalyzePanel.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\components\\CareerMultiSelect.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\components\\CareerProfilePreview.tsx",
+    "count": 8
+  },
+  {
+    "file": "features\\candidates\\components\\job-application-flow.test.ts",
+    "count": 20
+  },
+  {
+    "file": "features\\candidates\\components\\JobApplicationModal.tsx",
+    "count": 2
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-benchmark-corpus-100.test.ts",
+    "count": 13
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-browser-e2e-hydration.test.ts",
+    "count": 4
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-candidate-scorer.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-comprehensive-audit.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-comprehensive-formats.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-contradiction-engine.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-deterministic-extractor.ts",
+    "count": 7
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-deterministic-first.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-10.0-ai-boundary.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-10.0-cross-contamination.test.ts",
+    "count": 38
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-10.0-data-loss.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-10.0-prompt-injection.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-10.0-unknown-corpus-500.test.ts",
+    "count": 283
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-11.0-false-positive.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-11.0-field-provenance.test.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-11.0-metamorphic.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-11.0-real-world-replay.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-12.0-blind-holdout.test.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-12.0-dom-integrity.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-12.0-golden-contamination.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-12.0-metamorphic.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-12.0-performance.test.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-12.0-provenance.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-12.0-zero-false-positive.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-13.0-dom-forensic.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-13.0-evidence-contract.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-13.0-experience-education.test.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-13.0-metamorphic.test.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-13.0-name-role-sector.test.ts",
+    "count": 4
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-13.0-real-world-replay.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-13.0-skill-purity.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-13.0-unknown-holdout.test.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-6.0-adversarial-and-property.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-7.0-fuzz-and-malformed.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-7.0-red-team-200.test.ts",
+    "count": 30
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-8.0-dom-projection.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-8.0-ultimate-forensic.test.ts",
+    "count": 9
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-9.0-adversarial-500.test.ts",
+    "count": 100
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-9.0-cross-contamination-200.test.ts",
+    "count": 60
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-9.0-malformed-and-ocr-100.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-9.0-multi-column-spatial-100.test.ts",
+    "count": 51
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-engine-9.0-multilingual-100.test.ts",
+    "count": 51
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-entity-classifier.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-evidence-graph-corpus-100.test.ts",
+    "count": 81
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-evidence-graph.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-extraction-engine-4.0-adversarial.test.ts",
+    "count": 4
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-extraction-engine-5.0-corpus-100.test.ts",
+    "count": 14
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-extraction-engine-5.0-matrix-30.test.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-final-acceptance-scorecard.test.ts",
+    "count": 9
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-golden-corpus-50.test.ts",
+    "count": 21
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-high-accuracy-regression.test.ts",
+    "count": 4
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-manual-fallback-legacy.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-meryem-eksi-acceptance.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-multi-format.test.ts",
+    "count": 15
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-name-extraction-and-normalization.test.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-name-extractor.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-name-regression-suite.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-negative-disambiguation.test.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-personal-information-acceptance.test.ts",
+    "count": 6
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-pii-masker.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-privacy-authorization.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-production-round2-regression.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-profile-e2e.test.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-quality-score.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-real-file-verification.test.ts",
+    "count": 11
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-real-pdf-desktop-red-team.test.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-real-pdf-forensic-probe.test.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-real-user-flow-verification.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-real-world-50-industry.test.ts",
+    "count": 13
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-reupload-lifecycle.regression.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-spatial-layout-engine.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-spatial-layout.test.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-taxonomy-mapper.ts",
+    "count": 11
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-taxonomy-mapping.test.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-text-extractor.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-to-profile-mapping-trace.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-turkish-encoding.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-turkish-encoding.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-unified-taxonomy.ts",
+    "count": 4
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-universal-dictionary.ts",
+    "count": 7
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-universal-normalizer.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-universal-scenarios.test.ts",
+    "count": 10
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-unseen-stress-corpus.test.ts",
+    "count": 21
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-unstructured-corpus-100.test.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-unstructured-engine.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-user-reported-regression.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\cv\\cv-zero-hallucination.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\services\\candidate-application.service.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\taxonomy\\career-position-catalog.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\taxonomy\\career-taxonomy.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\candidates\\taxonomy\\career-tools.ts",
+    "count": 12
+  },
+  {
+    "file": "features\\candidates\\taxonomy\\education-inference.test.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\candidates\\taxonomy\\occupational-context.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\career-profile\\canonical-career-contract.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\career-profile\\canonical-invariants.test.ts",
+    "count": 4
+  },
+  {
+    "file": "features\\career-profile\\canonical-job-matching.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\career-profile\\career-profile-real-journey.test.ts",
+    "count": 11
+  },
+  {
+    "file": "features\\career-profile\\components\\career-profile-form.tsx",
+    "count": 31
+  },
+  {
+    "file": "features\\career-profile\\components\\career-profile-page.tsx",
+    "count": 3
+  },
+  {
+    "file": "features\\career-profile\\production-hardening-gate.test.ts",
+    "count": 5
+  },
+  {
+    "file": "features\\categories\\factories\\category.factory.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\categories\\mock\\intents.data.ts",
+    "count": 7
+  },
+  {
+    "file": "features\\categories\\types\\category.entity.types.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\common\\config\\market-version.config.ts",
+    "count": 5
+  },
+  {
+    "file": "features\\common\\master-sectors-registry.ts",
+    "count": 152
+  },
+  {
+    "file": "features\\companies\\components\\company-settings-form.tsx",
+    "count": 3
+  },
+  {
+    "file": "features\\companies\\components\\CompanySidebar.tsx",
+    "count": 5
+  },
+  {
+    "file": "features\\companies\\factories\\company.factory.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\companies\\types\\company.types.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\contact-requests\\components\\company-required-dialog.tsx",
+    "count": 11
+  },
+  {
+    "file": "features\\contact-requests\\config\\contact-cta-copy.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\contact-requests\\contact-request-system-acceptance.test.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\dashboard\\panel\\dashboard-nav.constants.ts",
+    "count": 5
+  },
+  {
+    "file": "features\\dashboard\\panel\\DashboardSidebar.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\digital-solution-matching\\digital-solution-match.service.test.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\digital-solution-matching\\digital-solution-match.test.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\digital-solution-matching\\digital-solution-matching-stress.test.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\digital-solution-matching\\normalize.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\digital-solution-matching\\scoring.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\digital-solution-matching\\service.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\documents\\types\\document.types.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\entrepreneurs\\services\\entrepreneur.service.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\favorites\\factories\\favorite.factory.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\favorites\\types\\favorite.types.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\founders\\components\\PartnershipProfilePreview.tsx",
+    "count": 11
+  },
+  {
+    "file": "features\\founders\\lib\\founder-suggestions.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\franchise\\components\\FranchiseProfilePreview.tsx",
+    "count": 8
+  },
+  {
+    "file": "features\\franchise\\lib\\franchise-api-client.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\franchise\\lib\\franchise-listing.mapper.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\franchise\\presentation\\franchise-presentation.test.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\franchise-matching\\franchise-conditional-taxonomy.test.ts",
+    "count": 10
+  },
+  {
+    "file": "features\\franchise-matching\\franchise-match.service.test.ts",
+    "count": 6
+  },
+  {
+    "file": "features\\franchise-matching\\franchise-match.test.ts",
+    "count": 11
+  },
+  {
+    "file": "features\\franchise-matching\\franchise-matching-isolation.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\franchise-matching\\franchise-matching-stress.test.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\grants-incentives\\data\\grants-incentives-data.ts",
+    "count": 117
+  },
+  {
+    "file": "features\\grants-incentives\\types\\grants-incentives.types.ts",
+    "count": 4
+  },
+  {
+    "file": "features\\investments\\components\\InvestmentAiAnalyzePanel.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\investors\\components\\InvestorAiAnalyzePanel.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\investors\\services\\investor.service.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\kvkk\\repository\\supabase\\kvkk-consent.mapper.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\legal\\components\\CookieConsentBanner.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\legal\\lib\\cookie-prefs.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\legal-assistant\\data\\legal-application-roadmap.ts",
+    "count": 183
+  },
+  {
+    "file": "features\\legal-assistant\\types\\legal-assistant.types.ts",
+    "count": 4
+  },
+  {
+    "file": "features\\listings\\config\\digital-ai-capabilities.ts",
+    "count": 5
+  },
+  {
+    "file": "features\\listings\\config\\franchise-model-sector-map.ts",
+    "count": 78
+  },
+  {
+    "file": "features\\listings\\config\\listing-field-options.ts",
+    "count": 16
+  },
+  {
+    "file": "features\\listings\\config\\listing-form-theme.config.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\listings\\config\\listing-type-config.ts",
+    "count": 8
+  },
+  {
+    "file": "features\\listings\\factories\\application.factory.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\listings\\factories\\attachment.factory.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\listings\\factories\\listing-type.factory.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\listings\\factories\\listing.factory.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\listings\\factories\\tag.factory.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\listings\\form\\all-wizard-flows.regression.test.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\listings\\form\\build-dynamic-schema.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\listings\\form\\category-listing-form.tsx",
+    "count": 4
+  },
+  {
+    "file": "features\\listings\\form\\cv-import-state-overwrite.regression.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\listings\\form\\fields\\cv-upload-card.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\listings\\form\\fields\\listing-quality-checklist.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\listings\\form\\fields\\publish-consent-fields.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\listings\\form\\listing-field-metadata.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\listings\\form\\sample-listing-values.ts",
+    "count": 7
+  },
+  {
+    "file": "features\\listings\\lib\\business-transfer-summary.test.ts",
+    "count": 4
+  },
+  {
+    "file": "features\\listings\\lib\\listing-form-publish.mapper.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\listings\\lib\\smart-field-matcher.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\listings\\mappers\\listing-detail.mapper.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\listings\\mappers\\listing-detail.mapper.unified-cards.test.ts",
+    "count": 9
+  },
+  {
+    "file": "features\\listings\\mock\\curated-seed-listings.ts",
+    "count": 67
+  },
+  {
+    "file": "features\\listings\\mock\\listing-detail.mock.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\listings\\presentation\\digital-ai-copy.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\listings\\presentation\\digital-ai-presentation.test.ts",
+    "count": 6
+  },
+  {
+    "file": "features\\listings\\presentation\\investment-seeking-removed.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\listings\\presentation\\listing-detail-view.render.test.tsx",
+    "count": 3
+  },
+  {
+    "file": "features\\listings\\repository\\supabase\\listing.mapper.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\listings\\types\\application.types.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\listings\\types\\attachment.types.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\listings\\types\\listing-type.types.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\listings\\types\\listing.entity.types.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\listings\\utils\\listing-card-display.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\matching\\types\\application.types.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\matching\\types\\match.types.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\matching-engine\\career-matching-stress.test.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\matching-engine\\cross-category-matching-stress.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\matching-engine\\cross-ecosystem-negative.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\matching-engine\\scoring.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\merchant-proposals\\components\\ProposalCrmCockpitView.tsx",
+    "count": 6
+  },
+  {
+    "file": "features\\merchant-proposals\\services\\dynamic-proposal-form.config.ts",
+    "count": 28
+  },
+  {
+    "file": "features\\merchant-proposals\\services\\proposal-crm.service.ts",
+    "count": 11
+  },
+  {
+    "file": "features\\merchant-referral\\components\\AccountMerchantCardsView.tsx",
+    "count": 5
+  },
+  {
+    "file": "features\\merchant-referral\\components\\DirectContactModal.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\merchant-referral\\components\\LeaveCardModal.tsx",
+    "count": 5
+  },
+  {
+    "file": "features\\merchant-referral\\components\\LeaveCardToMerchantModal.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\merchant-referral\\components\\MerchantAuthRequiredModal.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\merchant-referral\\components\\MerchantCardView.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\merchant-referral\\components\\MerchantReferansBrowseView.tsx",
+    "count": 2
+  },
+  {
+    "file": "features\\merchant-referral\\components\\MerchantWalletDrawer.tsx",
+    "count": 3
+  },
+  {
+    "file": "features\\merchant-referral\\components\\ReferansimRadarMap.tsx",
+    "count": 4
+  },
+  {
+    "file": "features\\merchant-referral\\components\\ReferWorkModal.tsx",
+    "count": 7
+  },
+  {
+    "file": "features\\merchant-referral\\data\\merchant-referral-catalog.ts",
+    "count": 421
+  },
+  {
+    "file": "features\\merchant-referral\\services\\profession-merchant-matcher.service.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\merchant-referral\\utils\\merchant-matching.ts",
+    "count": 20
+  },
+  {
+    "file": "features\\messaging\\conversations-batch-hydration.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\messaging\\factories\\messaging.factory.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\messaging\\repository\\supabase\\conversation.repository.supabase.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\messaging\\types\\message.types.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\monetization\\types\\listing-placement.types.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\monetization\\types\\payment.types.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\notifications\\factories\\notification.factory.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\notifications\\types\\notification.types.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\partnership-matching\\partnership-matching-stress.test.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\professional-tariffs\\data\\profession-tariff-catalog.ts",
+    "count": 287
+  },
+  {
+    "file": "features\\professional-tariffs\\data\\tariff-legal-bases.ts",
+    "count": 15
+  },
+  {
+    "file": "features\\professional-tariffs\\types\\professional-tariffs.types.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\profiles\\components\\profile-settings-form.tsx",
+    "count": 1
+  },
+  {
+    "file": "features\\profiles\\factories\\module-profile.factory.ts",
+    "count": 7
+  },
+  {
+    "file": "features\\profiles\\factories\\profile.factory.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\profiles\\repository\\supabase\\module-profile.mapper.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\profiles\\repository\\supabase\\module-profile.repository.supabase.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\profiles\\types\\franchise-profile.types.ts",
+    "count": 2
+  },
+  {
+    "file": "features\\profiles\\types\\profile-module.types.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\profiles\\types\\profile.types.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\radar\\config\\radar.config.ts",
+    "count": 87
+  },
+  {
+    "file": "features\\radar\\lib\\spatial-calculator.ts",
+    "count": 211
+  },
+  {
+    "file": "features\\radar\\services\\overpass-poi.service.ts",
+    "count": 445
+  },
+  {
+    "file": "features\\shared\\components\\set-matching-picker.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\shared\\components\\smart-custom-selector.test.ts",
+    "count": 4
+  },
+  {
+    "file": "features\\shared\\e2e-four-matching-systems.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\shared\\eight-flow-acceptance-audit.test.ts",
+    "count": 17
+  },
+  {
+    "file": "features\\shared\\factories\\moderation.factory.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\shared\\factories\\report.factory.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\shared\\lib\\external-contact.ts",
+    "count": 3
+  },
+  {
+    "file": "features\\shared\\matching-experience.integration.test.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\shared\\matching-real-data-qa.test.ts",
+    "count": 10
+  },
+  {
+    "file": "features\\shared\\services\\global-form-standardization.test.ts",
+    "count": 5
+  },
+  {
+    "file": "features\\shared\\services\\set-matching.service.test.ts",
+    "count": 5
+  },
+  {
+    "file": "features\\shared\\types\\activity.types.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\shared\\types\\report.types.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\shared\\types\\subscription.types.ts",
+    "count": 1
+  },
+  {
+    "file": "features\\trend-ideas\\services\\trend-ideas.service.ts",
+    "count": 8
+  },
+  {
+    "file": "lib\\api\\module-services.ts",
+    "count": 1
+  },
+  {
+    "file": "lib\\api\\validation\\franchise-listings.test.ts",
+    "count": 1
+  },
+  {
+    "file": "lib\\data\\monthly-trend-ideas.ts",
+    "count": 33
+  },
+  {
+    "file": "lib\\domain\\ids.ts",
+    "count": 1
+  },
+  {
+    "file": "lib\\types\\venture-builder.ts",
+    "count": 12
+  },
+  {
+    "file": "data\\tariffs\\monthly-tariffs-sync-log.json",
+    "count": 17
+  },
+  {
+    "file": "data\\trend-ideas\\drafts.json",
+    "count": 15
+  },
+  {
+    "file": "tests\\account-favorites-passive.test.ts",
+    "count": 1
+  },
+  {
+    "file": "tests\\account-listing-card.test.ts",
+    "count": 1
+  },
+  {
+    "file": "tests\\admin-panel-ecosystem-integration.test.ts",
+    "count": 5
+  },
+  {
+    "file": "tests\\ai-engines-audit.test.ts",
+    "count": 2
+  },
+  {
+    "file": "tests\\business-setup-expanded-catalog.test.ts",
+    "count": 1
+  },
+  {
+    "file": "tests\\company-dashboard-architecture.test.ts",
+    "count": 2
+  },
+  {
+    "file": "tests\\company-deletion-and-settings.test.ts",
+    "count": 2
+  },
+  {
+    "file": "tests\\contextual-post-listing-href.test.ts",
+    "count": 4
+  },
+  {
+    "file": "tests\\dark-mode-logo.test.ts",
+    "count": 1
+  },
+  {
+    "file": "tests\\footer-links.test.ts",
+    "count": 1
+  },
+  {
+    "file": "tests\\header-dropdown-integrity.test.ts",
+    "count": 6
+  },
+  {
+    "file": "tests\\night-manual-category-verification.test.ts",
+    "count": 28
+  },
+  {
+    "file": "tests\\profession-merchant-matcher.test.ts",
+    "count": 1
+  },
+  {
+    "file": "tests\\professional-tariffs.test.ts",
+    "count": 1
+  },
+  {
+    "file": "tests\\proposal-crm.test.ts",
+    "count": 7
+  },
+  {
+    "file": "tests\\radar-sector-census-consistency.test.ts",
+    "count": 1
+  },
+  {
+    "file": "tests\\sector-calculations-audit.test.ts",
+    "count": 1
+  },
+  {
+    "file": "tests\\ustalar-marketplace-listings.test.ts",
+    "count": 1
+  }
+]

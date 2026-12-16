@@ -282,6 +282,7 @@ export const LEGAL_APPLICATION_ROADMAPS: Record<string, SectorLegalRoadmap> = {
       docs: [
         { name: 'İşe Başlama Bildirimi', format: 'E-İmza', proTip: 'NACE Kodu: 66.22.01 seçilir.' },
         { name: 'Damga Vergisi Tahakkuk Fişi', format: 'PDF', proTip: 'Kira damga vergisi ödendi makbuzu dosyaya eklenir.' },
+        { name: 'Vergi Levhası ve e-Yoklama Tutanağı', format: 'E-İmza', proTip: 'Fiili yoklama sonrası dijital vergi levhası onaylanır.' },
       ],
     },
     step3: {
@@ -296,6 +297,8 @@ export const LEGAL_APPLICATION_ROADMAPS: Record<string, SectorLegalRoadmap> = {
       processGuide: ['Sigorta şirketinden mesleki teminat poliçesi düzenletilerek lehdar TOBB gösterilir.'],
       docs: [
         { name: 'Yıllık Mesleki Sorumluluk Poliçesi', format: 'PDF', proTip: 'Poliçede TOBB / SAİK lehdar gösterilir.' },
+        { name: 'Poliçe Prim Ödeme Dekontu', format: 'PDF', proTip: 'Şirket hesabından yapılan poliçe prim ödeme makbuzu eklenir.' },
+        { name: 'TOBB / SAİK Lehdar Teminat Onayı', format: 'E-İmza', proTip: 'Asgari teminat limitini doğrulayan poliçe zeyilnamesi sunulur.' },
       ],
     },
     step4: {
@@ -311,6 +314,7 @@ export const LEGAL_APPLICATION_ROADMAPS: Record<string, SectorLegalRoadmap> = {
       docs: [
         { name: '4.149.275 TL Sermaye Banka Blokaj Mektubu', format: 'Asıl Belge', proTip: 'Bankadan veya YMM raporuyla sunulur.' },
         { name: 'Acente Müdürü SEGEM ve Lisans Diploması', format: 'Noter Onaylı', proTip: 'SEGEM teknik personel belgesi eklenir.' },
+        { name: 'Acente Levha Kayıt ve Uygunluk Belgesi', format: 'E-İmza', proTip: 'TOBB / SAİK Levha tescil ve uygunluk onayı alınır.' },
       ],
     },
     step5: {
@@ -342,6 +346,7 @@ export const LEGAL_APPLICATION_ROADMAPS: Record<string, SectorLegalRoadmap> = {
           },
         },
         { name: 'İtfaiye Yangın Güvenlik Raporu', format: 'Asıl Belge', proTip: 'Yangın tüpü dolum faturası ibraz edilir.' },
+        { name: 'Bina İskan Belgesi ve Numarataj', format: 'PDF', proTip: 'Yapı kullanım izin belgesi ve kapı numaratajı sunulur.' },
       ],
     },
   }),
@@ -349,7 +354,7 @@ export const LEGAL_APPLICATION_ROADMAPS: Record<string, SectorLegalRoadmap> = {
   // 2. Güzellik Salonu ve Kuaför
   'kuafor-guzellik': buildSectorRoadmap({
     id: 'kuafor-guzellik',
-    name: 'Güzellik Salonu ve Kuaför',
+    name: 'Kuaför ve Güzellik',
     emoji: '💇‍♀️',
     categoryGroup: 'Kişisel Bakım ve Sağlık',
     statutoryCapital: 100000,
@@ -368,6 +373,7 @@ export const LEGAL_APPLICATION_ROADMAPS: Record<string, SectorLegalRoadmap> = {
       processGuide: ['Esnaf siciline veya MERSİS üzerinden ticaret siciline kuruluş kaydı yapılır.'],
       docs: [
         { name: 'Kuruluş Beyannamesi ve İmza Beyanı', format: 'E-İmza', proTip: 'Güzellik ve kuaförlük NACE kodu seçilir.' },
+        { name: 'Kurucu Ortak Noter İmza Beyannamesi', format: 'Noter Onaylı', proTip: 'Noterden tatbiki imza beyanı alınır.' },
         { name: 'Kira Sözleşmesi', format: 'PDF', isTemplate: true, proTip: 'Kira kontratında kullanım amacı güzellik salonu olarak belirtilmelidir.' },
       ],
     },
@@ -380,7 +386,11 @@ export const LEGAL_APPLICATION_ROADMAPS: Record<string, SectorLegalRoadmap> = {
       legalBasis: '213 sayılı VUK',
       proTips: 'Yoklama memuru çalışma koltuklarını ve sterilizasyon dolaplarını yerinde kontrol eder.',
       processGuide: ['İşe başlama bildirimi gönderilir ve yoklama tamamlanır.'],
-      docs: [{ name: 'Vergi İşe Başlama Bildirimi', format: 'E-İmza', proTip: 'Vergi levhası onaylatılır.' }],
+      docs: [
+        { name: 'Vergi İşe Başlama Bildirimi', format: 'E-İmza', proTip: 'Vergi levhası onaylatılır.' },
+        { name: 'Kira Sözleşmesi ve Damga Vergisi Makbuzu', format: 'PDF', proTip: 'Kira damga vergisi tahakkuk fişi ödenir.' },
+        { name: 'Vergi Levhası ve Yeni Nesil ÖKC Kaydı', format: 'E-İmza', proTip: 'Yoklama sonrası dijital vergi levhası ve yazar kasa POS aktivasyonu yapılır.' },
+      ],
     },
     step3: {
       title: 'MEB Ustalık Belgesi ve Cihaz CE/TSE Tip Onayları',
@@ -411,6 +421,7 @@ export const LEGAL_APPLICATION_ROADMAPS: Record<string, SectorLegalRoadmap> = {
           },
         },
         { name: 'Lazer ve Cilt Cihazı CE/TSE Tip Onay Sertifikaları', format: 'PDF', proTip: 'Cihaz fatura ve teknik kılavuzları sunulur.' },
+        { name: 'İşyeri Hijyen ve Sterilizasyon Uygunluk Belgesi', format: 'Asıl Belge', proTip: 'Otoklav, UV sterilizasyon ve personel hijyen sertifikası sunulur.' },
       ],
     },
     step4: {
@@ -422,7 +433,11 @@ export const LEGAL_APPLICATION_ROADMAPS: Record<string, SectorLegalRoadmap> = {
       legalBasis: '5362 sayılı Kanun',
       proTips: 'Oda kayıt belgesi ve resmi tarife panosu teslim alınır.',
       processGuide: ['Odaya kayıt yapılarak faaliyet belgesi alınır.'],
-      docs: [{ name: 'Oda Kayıt Beyannamesi', format: 'Asıl Belge', proTip: 'Oda sicil kaydı tamamlanır.' }],
+      docs: [
+        { name: 'Oda Kayıt Beyannamesi', format: 'Asıl Belge', proTip: 'Oda sicil kaydı tamamlanır.' },
+        { name: 'Oda Faaliyet Belgesi', format: 'PDF', proTip: 'Belediyeye sunulacak güncel faaliyet belgesi alınır.' },
+        { name: 'Oda Sicil Tasdiknamesi ve Tarife Panosu', format: 'Asıl Belge', proTip: 'Resmi fiyat tarife panosu ve üye sicil tasdiknamesi teslim alınır.' },
+      ],
     },
     step5: {
       title: 'Belediye Sıhhi Müessese İşyeri Ruhsatı',
@@ -483,7 +498,7 @@ interface SectorMeta {
 
 const SECTOR_METAS: Record<string, SectorMeta> = {
   'emlak-gayrimenkul': {
-    name: 'Emlak ve Gayrimenkul Ofisi',
+    name: 'Emlak Ofisi',
     emoji: '🏢',
     category: 'Finans ve Hizmet',
     capital: 100000,
@@ -496,7 +511,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'İlçe belediyesine TTBS belgesi, vitrin LED tabela beyanı ve yangın tüpüyle başvurulur.',
   },
   'muhasebe-smmm': {
-    name: 'Mali Müşavirlik ve SMMM Bürosu',
+    name: 'Mali Müşavirlik (SMMM)',
     emoji: '📊',
     category: 'Finans ve Hizmet',
     capital: 0,
@@ -509,7 +524,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'Belediyeye harçtan muaf büro bildirim dilekçesi verilir.',
   },
   'hukuk-burosu': {
-    name: 'Hukuk ve Avukatlık Bürosu',
+    name: 'Hukuk Bürosu',
     emoji: '⚖️',
     category: 'Finans ve Hizmet',
     capital: 0,
@@ -535,7 +550,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'İlçe belediyesine bilişim/yazılım sıhhi işyeri beyannamesi verilir.',
   },
   'kafe-kahve': {
-    name: 'Kafe ve Kahve Dükkanı',
+    name: 'Kafe',
     emoji: '☕',
     category: 'Yeme - İçme',
     capital: 100000,
@@ -574,7 +589,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'İlçe belediyesi yangın nozullarını ve yağ tutucu kanal bağlantısını denetler.',
   },
   'cigkofte-subesi': {
-    name: 'Çiğköfteci ve Fast Food',
+    name: 'Çiğköfteci',
     emoji: '🌯',
     category: 'Yeme - İçme',
     capital: 50000,
@@ -600,7 +615,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'İskan projesinde "Fırın" ibaresi olan müstakil veya ticari alana GSM 2. Sınıf ruhsatı verilir.',
   },
   'eczane-medikal': {
-    name: 'Eczane ve Medikal Ürünler',
+    name: 'Eczane',
     emoji: '💊',
     category: 'Kişisel Bakım ve Sağlık',
     capital: 400000,
@@ -613,7 +628,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'İl Sağlık ve Eczacı Odası ortak heyet denetimi sonrası resmi açılış onaylanır.',
   },
   'dis-klinigi': {
-    name: 'Diş Polikliniği / Ağız Diş',
+    name: 'Diş Kliniği',
     emoji: '🦷',
     category: 'Kişisel Bakım ve Sağlık',
     capital: 500000,
@@ -626,7 +641,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'Tıbbi Atık Sözleşmesi ve Diş Hekimi Mesul Müdür kaydıyla poliklinik ruhsatnamesi alınır.',
   },
   'optik-magazasi': {
-    name: 'Optik Mağazası ve Gözlükçü',
+    name: 'Optik ve Gözlükçü',
     emoji: '👓',
     category: 'Kişisel Bakım ve Sağlık',
     capital: 150000,
@@ -639,7 +654,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'İlçe Sağlık ve Belediye atölye denetimi sonrası mağaza ruhsatı düzenlenir.',
   },
   'pilates-yoga': {
-    name: 'Pilates ve Reformer Stüdyosu',
+    name: 'Pilates ve Yoga Stüdyosu',
     emoji: '🧘‍♀️',
     category: 'Kişisel Bakım ve Sağlık',
     capital: 100000,
@@ -652,7 +667,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'Spor İl Müdürlüğü izin belgesi ve itfaiye raporuyla belediye ruhsatı teslim alınır.',
   },
   'market-bakkal': {
-    name: 'Süpermarket ve Bakkal',
+    name: 'Market ve Bakkal',
     emoji: '🛒',
     category: 'Perakende ve Zanaat',
     capital: 150000,
@@ -665,7 +680,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'İlçe belediyesi zabıta servisi reyon düzeni ve yangın tüpünü inceleyerek ruhsat verir.',
   },
   'butik-giyim': {
-    name: 'Butik ve Giyim Mağazası',
+    name: 'Giyim Mağazası',
     emoji: '👗',
     category: 'Perakende ve Zanaat',
     capital: 80000,
@@ -678,7 +693,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'Deneme kabinleri, yangın tüpü ve tabela beyanıyla belediyeden sıhhi ruhsat alınır.',
   },
   'petshop-urunleri': {
-    name: 'Petshop ve Veteriner Ürünleri',
+    name: 'Petshop',
     emoji: '🐾',
     category: 'Perakende ve Zanaat',
     capital: 100000,
@@ -704,7 +719,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'Belediyeye sıhhi müessese beyannamesi verilir.',
   },
   'cicekci-botanik': {
-    name: 'Çiçekçi ve Botanik Tasarım',
+    name: 'Çiçekçi',
     emoji: '💐',
     category: 'Perakende ve Zanaat',
     capital: 50000,
@@ -717,7 +732,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'İlçe belediyesine başvuru yapılarak sıhhi ruhsat alınır.',
   },
   'telefon-aksesuar': {
-    name: 'Telefon ve Aksesuar Mağazası',
+    name: 'Telefon ve Teknik Servis',
     emoji: '📱',
     category: 'Perakende ve Zanaat',
     capital: 75000,
@@ -730,7 +745,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'Güvenlik kamerası ve yangın tüpü kontrolü sonrası belediye ruhsatı verilir.',
   },
   'oto-ekspertiz': {
-    name: 'Oto Ekspertiz İstasyonu',
+    name: 'Oto Ekspertiz',
     emoji: '🔍',
     category: 'Perakende ve Zanaat',
     capital: 300000,
@@ -743,7 +758,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'Rampa genişliği ve tavan yüksekliği denetlenerek belediyeden GSM 2. Sınıf ruhsat alınır.',
   },
   'oto-yikama': {
-    name: 'Oto Yıkama ve Detailing',
+    name: 'Oto Yıkama',
     emoji: '🚗',
     category: 'Perakende ve Zanaat',
     capital: 150000,
@@ -756,7 +771,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'İSKİ deşarj belgesi ve kat malikleri muvafakatnamesiyle belediyeden GSM 3. Sınıf ruhsat alınır.',
   },
   'lastik-servisi': {
-    name: 'Lastik ve Jant Servis Merkezi',
+    name: 'Oto Lastik Servisi',
     emoji: '🛞',
     category: 'Perakende ve Zanaat',
     capital: 150000,
@@ -769,7 +784,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'Basınçlı hava kompresör tankı hidrostatik test raporuyla belediye GSM ruhsatı verilir.',
   },
   'kuru-temizleme': {
-    name: 'Kuru Temizleme ve Terzi',
+    name: 'Kuru Temizleme',
     emoji: '👔',
     category: 'Perakende ve Zanaat',
     capital: 180000,
@@ -782,7 +797,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'Müstakil baca ve yangın güvenliği kontrolü sonrası belediye GSM 3. Sınıf ruhsatı düzenlenir.',
   },
   'kres-gunduz-bakimevi': {
-    name: 'Kreş ve Gündüz Bakımevi / Anaokulu',
+    name: 'Kreş ve Anaokulu',
     emoji: '👶',
     category: 'Finans ve Hizmet',
     capital: 300000,
@@ -795,7 +810,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'Aile Bakanlığı onayından sonra belediye ve itfaiye ortak ruhsatı düzenler.',
   },
   'lojistik-kurye': {
-    name: 'Kurye Dağıtım ve Şehir İçi Lojistik',
+    name: 'Kurye ve Lojistik',
     emoji: '🛵',
     category: 'Finans ve Hizmet',
     capital: 100000,
@@ -808,7 +823,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'Yetki belgesi ile birlikte belediyeye lojistik büro ruhsatı başvurusu yapılır.',
   },
   'mimarlik-muhendislik': {
-    name: 'Mimarlık ve Mühendislik Proje Ofisi',
+    name: 'Mimarlık ve Mühendislik',
     emoji: '📐',
     category: 'Finans ve Hizmet',
     capital: 50000,
@@ -821,7 +836,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'Belediyeye mimarlık bürosu ruhsat dosyası verilir.',
   },
   'tatlici-pastane': {
-    name: 'Pastane, Tatlıcı ve Butik Fırın',
+    name: 'Pastane ve Tatlıcı',
     emoji: '🍰',
     category: 'Yeme - İçme',
     capital: 100000,
@@ -834,7 +849,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'İtfaiye baca raporu ve gıda kayıt belgesiyle belediye sıhhi ruhsatı verir.',
   },
   'psikolojik-danismanlik': {
-    name: 'Psikolojik Danışmanlık ve Terapi',
+    name: 'Psikolojik Danışmanlık',
     emoji: '🧠',
     category: 'Kişisel Bakım ve Sağlık',
     capital: 50000,
@@ -847,7 +862,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'Belediyeye danışmanlık merkezi açılış beyannamesi verilir.',
   },
   'surucu-kursu': {
-    name: 'Sürücü Kursu ve MTSK Merkezi',
+    name: 'Sürücü Kursu',
     emoji: '🚗',
     category: 'Finans ve Hizmet',
     capital: 250000,
@@ -860,7 +875,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'MEB müfettiş raporu sonrası kurum açılış ruhsatı valilikçe onaylanır.',
   },
   'veteriner-klinigi': {
-    name: 'Veteriner Kliniği ve Hayvan Hastanesi',
+    name: 'Veteriner Kliniği',
     emoji: '🩺',
     category: 'Kişisel Bakım ve Sağlık',
     capital: 200000,
@@ -873,7 +888,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'İl Tarım Müdürlüğü denetimi sonrası klinik ruhsatı verilir.',
   },
   'waffle-cikolata': {
-    name: 'Waffle ve Butik Tatlıcı',
+    name: 'Waffle ve Tatlıcı',
     emoji: '🧇',
     category: 'Yeme - İçme',
     capital: 50000,
@@ -886,7 +901,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     step5ProTip: 'İtfaiye yangın ve baca raporu ile gıda kayıt belgesiyle belediye sıhhi işyeri açma ruhsatı verir.',
   },
   'bubble-tea-bar': {
-    "name": "Bubble Tea ve Özel İçecek Barı",
+    "name": "Bubble Tea",
     "emoji": "🧋",
     "category": "Yeme - İçme",
     "capital": 50000,
@@ -899,7 +914,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "İlçe belediyesinden sıhhi müessese açılış ruhsatı alınır."
 },
   'butik-burger': {
-    "name": "Butik Burger ve Sokak Lezzetleri",
+    "name": "Burgerci",
     "emoji": "🍔",
     "category": "Yeme - İçme",
     "capital": 50000,
@@ -912,7 +927,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "Belediyeden 1. sınıf lokanta çalışma ruhsatı teslim alınır."
 },
   'dondurma-gelato': {
-    "name": "Artisan Dondurmacı ve Gelato Barı",
+    "name": "Dondurmacı",
     "emoji": "🍨",
     "category": "Yeme - İçme",
     "capital": 50000,
@@ -925,7 +940,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "Belediye sıhhi işyeri açılış ruhsatı verilir."
 },
   'kahvalti-borek-salonu': {
-    "name": "Kahvaltı ve Serpme Börek Salonu",
+    "name": "Kahvaltı ve Börekçi",
     "emoji": "🍳",
     "category": "Yeme - İçme",
     "capital": 50000,
@@ -938,7 +953,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "Belediye lokanta ruhsatı teslim edilir."
 },
   'corbaci-paca': {
-    "name": "Tarihi Gece Çorbacısı ve Paça Salonu",
+    "name": "Çorbacı",
     "emoji": "🥣",
     "category": "Yeme - İçme",
     "capital": 50000,
@@ -951,7 +966,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "24 saat açık lokanta çalışma ruhsatı verilir."
 },
   'guzellik-lazer-merkezi': {
-    "name": "Güzellik ve Lazer Epilasyon Merkezi",
+    "name": "Güzellik Merkezi",
     "emoji": "💄",
     "category": "Kişisel Bakım ve Sağlık",
     "capital": 100000,
@@ -964,7 +979,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "Belediye ve sağlık müdürlüğü ortak komisyonu sonrası ruhsat düzenlenir."
 },
   'nail-art-protez-tirnak': {
-    "name": "Nail Art ve Protez Tırnak Stüdyosu",
+    "name": "Tırnak Bakım Stüdyosu",
     "emoji": "💅",
     "category": "Kişisel Bakım ve Sağlık",
     "capital": 50000,
@@ -977,7 +992,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "Belediye güzellik hizmeti açılış ruhsatı alınır."
 },
   'diyetisyen-beslenme-klinigi': {
-    "name": "Diyetisyen ve Beslenme Danışmanlığı",
+    "name": "Diyetisyen Kliniği",
     "emoji": "🥗",
     "category": "Kişisel Bakım ve Sağlık",
     "capital": 50000,
@@ -990,7 +1005,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "İl Sağlık uygunluk belgesi ile belediye ofis ruhsatı verir."
 },
   'yeni-nesil-berber': {
-    "name": "Yeni Nesil Berber ve Erkek Bakım Salonu",
+    "name": "Berber",
     "emoji": "💈",
     "category": "Kişisel Bakım ve Sağlık",
     "capital": 50000,
@@ -1003,7 +1018,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "Belediye sıhhi işyeri ruhsatı teslim alınır."
 },
   'nalbur-yapi-market': {
-    "name": "Nalbur ve Yapı Hırdavat Marketi",
+    "name": "Nalbur ve Hırdavat",
     "emoji": "🔨",
     "category": "Perakende ve Zanaat",
     "capital": 50000,
@@ -1016,7 +1031,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "Belediye hırdavat perakende ruhsatı verir."
 },
   'kuyumcu-sarraf': {
-    "name": "Kuyumcu ve Sarrafiye Mağazası",
+    "name": "Kuyumcu",
     "emoji": "💍",
     "category": "Perakende ve Zanaat",
     "capital": 1000000,
@@ -1029,7 +1044,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "1. Sınıf yüksek güvenlikli kuyumcu belediye ruhsatı düzenlenir."
 },
   'zuccaciye-ev-esyalari': {
-    "name": "Züccaciye ve Ev Eşyaları Mağazası",
+    "name": "Züccaciye",
     "emoji": "🍽️",
     "category": "Perakende ve Zanaat",
     "capital": 50000,
@@ -1042,7 +1057,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "Belediye gayrisıhhi olmayan perakende ruhsatı teslim eder."
 },
   'dijital-baski-matbaa': {
-    "name": "Dijital Baskı ve Matbaa Merkezi",
+    "name": "Dijital Baskı ve Matbaa",
     "emoji": "🖨️",
     "category": "Perakende ve Zanaat",
     "capital": 50000,
@@ -1055,7 +1070,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "Belediye matbaacılık ve reklam üretim ruhsatı verir."
 },
   'dil-okulu-kurs': {
-    "name": "Yabancı Dil Kursu ve Sınav Hazırlık",
+    "name": "Dil Kursu",
     "emoji": "📚",
     "category": "Finans ve Hizmet",
     "capital": 100000,
@@ -1068,7 +1083,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "MEB onaylı özel öğretim kurumu çalışma ruhsatı verilir."
 },
   'turizm-seyahat-acentesi': {
-    "name": "Turizm ve Seyahat Acentesi (TÜRSAB)",
+    "name": "Seyahat Acentesi",
     "emoji": "✈️",
     "category": "Finans ve Hizmet",
     "capital": 350000,
@@ -1081,7 +1096,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "Turizm Bakanlığı onaylı seyahat acentesi çalışma ruhsatı verilir."
 },
   'parti-cocuk-oyun-evi': {
-    "name": "Çocuk Oyun Evi ve Doğum Günü Atölyesi",
+    "name": "Çocuk Oyun Evi",
     "emoji": "🎈",
     "category": "Finans ve Hizmet",
     "capital": 50000,
@@ -1094,7 +1109,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "Eğlence ve oyun alanı belediye ruhsatı düzenlenir."
 },
   'oto-kiralama-rentacar': {
-    "name": "Oto Kiralama ve Rent A Car Ofisi",
+    "name": "Oto Kiralama",
     "emoji": "🚘",
     "category": "Finans ve Hizmet",
     "capital": 250000,
@@ -1107,7 +1122,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "Belediye oto kiralama ofis ruhsatı verir."
 },
   'oto-yedek-parca': {
-    "name": "Oto Yedek Parça ve Akü Satış",
+    "name": "Oto Yedek Parça",
     "emoji": "⚙️",
     "category": "Perakende ve Zanaat",
     "capital": 50000,
@@ -1120,7 +1135,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "Belediye yedek parça satış ruhsatı teslim eder."
 },
   'dijital-pazarlama-ajansi': {
-    "name": "Dijital Pazarlama ve Sosyal Medya Ajansı",
+    "name": "Dijital Pazarlama Ajansı",
     "emoji": "📢",
     "category": "Finans ve Hizmet",
     "capital": 50000,
@@ -1133,7 +1148,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "Belediye büro ve ofis çalışma ruhsatı verilir."
 },
   'mobilya-dekorasyon': {
-    "name": "Butik Mobilya ve Ev Dekorasyonu",
+    "name": "Mobilya ve Dekorasyon",
     "emoji": "🛋️",
     "category": "Perakende ve Zanaat",
     "capital": 50000,
@@ -1146,7 +1161,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "Belediye mobilya mağazası çalışma ruhsatı verir."
 },
   'cilingir-anahtar': {
-    "name": "Çilingir ve Güvenlik Kilit Atölyesi",
+    "name": "Çilingir ve Anahtarcı",
     "emoji": "🔑",
     "category": "Perakende ve Zanaat",
     "capital": 50000,
@@ -1159,7 +1174,7 @@ const SECTOR_METAS: Record<string, SectorMeta> = {
     "step5ProTip": "Belediye güvenlik kilit ve çilingir ruhsatı verir."
 },
   'oto-tamir-mekanik': {
-    "name": "Oto Tamir ve Mekanik Bakım Servisi",
+    "name": "Oto Tamir ve Bakım",
     "emoji": "🔧",
     "category": "Otomotiv ve Sanayi",
     "capital": 50000,
@@ -1238,6 +1253,7 @@ for (const [key, meta] of Object.entries(SECTOR_METAS)) {
         docs: [
           { name: 'İşe Başlama Bildirimi Formu', format: 'E-İmza', proTip: 'İlgili NACE kodu seçilerek başvuru yapılır.' },
           { name: 'Kira Sözleşmesi ve Damga Vergisi Makbuzu', format: 'PDF', proTip: 'Damga vergisi tahakkuku dosyalanır.' },
+          { name: 'Vergi Levhası ve Yeni Nesil ÖKC Kaydı', format: 'E-İmza', proTip: 'Yoklama sonrası dijital vergi levhası ve yazar kasa POS aktivasyonu yapılır.' },
         ],
       },
       step3: {
@@ -1254,22 +1270,43 @@ for (const [key, meta] of Object.entries(SECTOR_METAS)) {
         ],
         docs: [
           {
-            name: `${meta.name} Mesleki Yeterlilik ve İzin Başvuru Belgesi`,
+            name: `${meta.name} Mesleki İzin ve Başvuru Formu`,
             format: 'PDF',
-            isTemplate: true,
             proTip: meta.step3ProTip,
-            template: {
-              title: `T.C. İLGİLİ BAKANLIK / KURUM - ${meta.name.toUpperCase()} İZİN BELGESİ`,
-              authority: meta.institution3,
-              docType: 'Mesleki İzin ve Yeterlilik Belgesi',
-              summary: `${meta.name} faaliyeti için zorunlu mesleki yeterlilik onay belgesidir.`,
-              sections: [
-                { heading: 'İşletme ve Meslek Sahibi Bilgisi', body: `Meslek: ${meta.name} | Adres: Kadıköy/İstanbul` },
-                { heading: 'Teknik Standartlar', body: 'İlgili kanun ve yönetmeliklerdeki teknik şartlar sağlanmıştır.' },
-              ],
-              signers: ['İşletmeci', 'Denetim Yetkilisi'],
-              legalDisclaimer: 'Ruhsat dosyasına eklenir.',
-            },
+          },
+          meta.category === 'Yeme - İçme'
+            ? {
+                name: 'Gıda Hijyen ve Personel Eğitim Sertifikası',
+                format: 'PDF',
+                proTip: 'Tüm gıda çalışanlarının MEB onaylı hijyen eğitim belgesi sunulur.',
+              }
+            : meta.category === 'Kişisel Bakım ve Sağlık'
+              ? {
+                  name: 'Mesul Müdür / Diploma ve Ustalık Yeterlilik Belgesi',
+                  format: 'Noter Onaylı',
+                  proTip: 'İlgili meslek dalında diploma, uzmanlık veya MEB ustalık belgesi ibraz edilir.',
+                }
+              : meta.category === 'Otomotiv ve Sanayi'
+                ? {
+                    name: 'Teknik Ekipman Kalibrasyon ve Çevre Atık Belgesi',
+                    format: 'PDF',
+                    proTip: 'TSE hizmet yeterlilik, atık yağ/su bertaraf ve cihaz kalibrasyon belgeleri sunulur.',
+                  }
+                : meta.category === 'Finans ve Hizmet'
+                  ? {
+                      name: 'Mesleki Yeterlilik ve Yetki Belgesi',
+                      format: 'E-İmza',
+                      proTip: 'İlgili bakanlık veya meslek birliği yetki belgesi sisteme yüklenir.',
+                    }
+                  : {
+                      name: 'İşyeri Teknik Uygunluk ve Satış İzin Belgesi',
+                      format: 'PDF',
+                      proTip: 'Faaliyet alanına uygun teknik donanım ve satış uygunluk beyanı verilir.',
+                    },
+          {
+            name: 'Yerinde Denetim ve Kurum Uygunluk Raporu',
+            format: 'Asıl Belge',
+            proTip: `${meta.institution3} denetim ekibinin yerinde inceleme sonrası düzenlediği onay raporudur.`,
           },
         ],
       },
@@ -1285,6 +1322,7 @@ for (const [key, meta] of Object.entries(SECTOR_METAS)) {
         docs: [
           { name: 'Oda Sicil Kayıt Beyannamesi', format: 'Asıl Belge', proTip: 'Oda sicil kaydı tamamlanır.' },
           { name: 'Oda Faaliyet Belgesi', format: 'PDF', proTip: 'Belediyeye sunulacak güncel faaliyet belgesidir.' },
+          { name: 'Oda Sicil Tasdiknamesi ve Kayıt Makbuzu', format: 'Asıl Belge', proTip: 'Oda kayıt harcı dekontu ve sicil tasdiknamesi teslim alınır.' },
         ],
       },
       step5: {
