@@ -8,9 +8,10 @@ interface GuidedTourHintProps {
   tour: GuidedTour;
   step: string;
   className?: string;
+  showCount?: boolean;
 }
 
-export function GuidedTourHint({ tour, step, className }: GuidedTourHintProps) {
+export function GuidedTourHint({ tour, step, className, showCount = true }: GuidedTourHintProps) {
   if (tour.step !== step || !tour.hint) return null;
   return (
     <span
@@ -20,7 +21,8 @@ export function GuidedTourHint({ tour, step, className }: GuidedTourHintProps) {
         className,
       )}
     >
-      {tour.stepNumber}/{tour.total} · {tour.hint}
+      {showCount ? `${tour.stepNumber}/${tour.total} · ` : ''}
+      {tour.hint}
       <button
         type="button"
         aria-label="Rehberi kapat"

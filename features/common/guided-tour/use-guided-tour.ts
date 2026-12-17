@@ -50,9 +50,17 @@ interface UseGuidedTourOptions {
   containerRef: RefObject<HTMLElement>;
   enabled: boolean;
   steps: GuidedTourStep[];
+  /** false: tüm adımlar bitince kalıcı kaydetme (adımları dinamik değişen ekranlar için). × her zaman kalıcıdır. */
+  persistOnComplete?: boolean;
 }
 
-export function useGuidedTour({ tourId, containerRef, enabled, steps }: UseGuidedTourOptions): GuidedTour {
+export function useGuidedTour({
+  tourId,
+  containerRef,
+  enabled,
+  steps,
+  persistOnComplete = true,
+}: UseGuidedTourOptions): GuidedTour {
   const [finished, setFinished] = useState(true);
   const [visible, setVisible] = useState(false);
   const [active, setActive] = useState(false);
@@ -147,11 +155,11 @@ export function useGuidedTour({ tourId, containerRef, enabled, steps }: UseGuide
   }, [completedCount, currentId, clearTimer]);
 
   useEffect(() => {
-    if (!finished && steps.length > 0 && !currentId) {
+    if (persistOnComplete && !finished && steps.length > 0 && !currentId) {
       writeFinished(tourId);
       setFinished(true);
     }
-  }, [finished, currentId, steps.length, tourId]);
+  }, [persistOnComplete, finished, currentId, steps.length, tourId]);
 
   useEffect(() => {
     setIndex(0);
