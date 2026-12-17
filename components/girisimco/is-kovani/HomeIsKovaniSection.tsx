@@ -3,7 +3,17 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname, useRouter } from 'next/navigation';
-import { ArrowLeft, Hexagon, Loader2, Lock, MapPin, Search, Trash2, X } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, Clock, Hexagon, Loader2, Lock, MapPin, Pencil, Search, StickyNote, Trash2, Wrench, X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { PROFESSION_TARIFFS_CATALOG } from '@/features/professional-tariffs/data/profession-tariff-catalog';
 import {
@@ -129,6 +139,9 @@ export function HomeIsKovaniSection({
   const [pickedPoint, setPickedPoint] = useState<{ lat: number; lng: number } | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [removing, setRemoving] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [confirmGenuine, setConfirmGenuine] = useState(false);
+  const [confirmAccurate, setConfirmAccurate] = useState(false);
 
   const availableDistricts = useMemo(() => TURKEY_CITY_DISTRICTS[city] ?? [], [city]);
   const center = useMemo(
@@ -289,7 +302,7 @@ export function HomeIsKovaniSection({
     );
   };
 
-  const handleSubmit = async () => {
+  const handleReview = () => {
     if (!user) {
       router.push(loginUrl(pathname || '/'));
       return;
@@ -306,6 +319,14 @@ export function HomeIsKovaniSection({
       toast.error('Lütfen ilçe seçin.');
       return;
     }
+    setConfirmGenuine(false);
+    setConfirmAccurate(false);
+    setConfirmOpen(true);
+  };
+
+  const handleSubmit = async () => {
+    if (!user || !formProfession || formJobIds.length === 0 || district === 'all') return;
+    if (!confirmGenuine || !confirmAccurate) return;
     setSubmitting(true);
     try {
       const point =
@@ -332,6 +353,7 @@ export function HomeIsKovaniSection({
       });
       const json = (await res.json().catch(() => ({}))) as { error?: string; data?: { id?: string } };
       if (!res.ok) throw new Error(json.error ?? 'İş kovana bırakılamadı.');
+      setConfirmOpen(false);
       toast.success('İşin kovana bırakıldı.', {
         description: 'Bölgendeki ustalar iletişim talebi gönderdiğinde Panel → İletişim Talepleri’nde göreceksin.',
       });
@@ -716,7 +738,7 @@ export function HomeIsKovaniSection({
                   <div className="mt-auto space-y-1.5">
                     <button
                       type="button"
-                      onClick={handleSubmit}
+                      onClick={handleReview}
                       disabled={submitting || authLoading}
                       className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-amber-500 text-sm font-black text-slate-950 hover:bg-amber-600 disabled:opacity-60"
                     >
@@ -730,6 +752,94 @@ export function HomeIsKovaniSection({
           </div>
         </div>
       </div>
+      <Dialog open={confirmOpen} onOpenChange={(open) => !submitting && setConfirmOpen(open)}>
+        <DialogContent className="sm:max-w-[480px] max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <div className="mx-auto mb-1 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-600 [clip-path:polygon(25%_5%,75%_5%,100%_50%,75%_95%,25%_95%,0_50%)]">
+              <Hexagon className="h-6 w-6" />
+            </div>
+            <DialogTitle className="text-center text-lg font-black">Bu işi kovana bırakmaya emin misin?</DialogTitle>
+            <DialogDescription className="text-center text-xs">
+              İş yayına girince bölgendeki ustalar görür ve sana iletişim talebi gönderir. Lütfen bilgileri son kez kontrol et.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-900/60 divide-y divide-slate-200 dark:divide-zinc-800 text-[12.5px]">
+            <div className="flex gap-2.5 p-3">
+              <Wrench className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
+              <div className="min-w-0">
+                <p className="font-extrabold text-slate-900 dark:text-white">{formProfession?.shortTitle || formProfession?.title}</p>
+                <ul className="mt-1 space-y-0.5 text-slate-700 dark:text-zinc-300">
+                  {formProfession?.jobItems
+                    .filter((item) => formJobIds.includes(item.id))
+                    .map((item) => (
+                      <li key={item.id}>• {item.title}</li>
+                    ))}
+                </ul>
+              </div>
+            </div>
+            <div className="flex gap-2.5 p-3">
+              <MapPin className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
+              <p className="text-slate-700 dark:text-zinc-300">
+                <span className="font-bold text-slate-900 dark:text-white">{district === 'all' ? '-' : district}, {city}</span>
+                <span className="block text-[11px] text-muted-foreground">
+                  {pickedPoint ? 'Haritada işaretlediğin nokta' : 'İlçe merkezine yakın yaklaşık konum'}
+                </span>
+              </p>
+            </div>
+            <div className="flex gap-2.5 p-3 items-center">
+              <Clock className="h-4 w-4 shrink-0 text-amber-600" />
+              <span className={cn('rounded-full px-2 py-0.5 text-[11px] font-black', urgency === 'urgent' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800')}>
+                {IS_KOVANI_URGENCY_LABELS[urgency]}
+              </span>
+              <span className="text-[11px] text-muted-foreground">· {IS_KOVANI_CONFIG.openDays} gün yayında kalır</span>
+            </div>
+            <div className="flex gap-2.5 p-3">
+              <StickyNote className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
+              <p className={cn('whitespace-pre-line', note.trim() ? 'text-slate-700 dark:text-zinc-300' : 'italic text-muted-foreground')}>
+                {note.trim() || 'Not eklenmedi. Kısa bir not, ustaların doğru teklif vermesini kolaylaştırır.'}
+              </p>
+            </div>
+          </div>
+
+          {urgency === 'urgent' && (
+            <div className="flex gap-2 rounded-xl border border-red-200 bg-red-50 dark:bg-red-950/30 dark:border-red-900 p-2.5 text-[11.5px] text-red-700 dark:text-red-300">
+              <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+              <span><strong>Acil</strong> seçtin: ustalar bugün dönüş yapmanı bekler. Acil değilse &quot;Bu Hafta&quot;yı seç.</span>
+            </div>
+          )}
+
+          <div className="space-y-2.5">
+            <label className="flex items-start gap-2.5 cursor-pointer text-[12px] text-slate-700 dark:text-zinc-300">
+              <Checkbox checked={confirmGenuine} onCheckedChange={(v) => setConfirmGenuine(v === true)} className="mt-0.5" aria-label="Gerçek talep onayı" />
+              <span>Bu iş için gerçekten usta arıyorum; deneme ya da sahte bir talep değil.</span>
+            </label>
+            <label className="flex items-start gap-2.5 cursor-pointer text-[12px] text-slate-700 dark:text-zinc-300">
+              <Checkbox checked={confirmAccurate} onCheckedChange={(v) => setConfirmAccurate(v === true)} className="mt-0.5" aria-label="Bilgi doğruluğu onayı" />
+              <span>Meslek, iş kalemleri ve konum doğru. Gelen talepleri Panel → İletişim Talepleri&apos;nden takip edeceğim.</span>
+            </label>
+          </div>
+
+          <p className="flex items-center gap-1.5 text-[10.5px] text-muted-foreground">
+            <Lock className="h-3 w-3" /> Adın ve telefonun gizli kalır; sadece kabul ettiğin ustalar görür.
+          </p>
+
+          <DialogFooter className="gap-2 sm:gap-2">
+            <Button type="button" variant="outline" onClick={() => setConfirmOpen(false)} disabled={submitting} className="rounded-xl">
+              <Pencil className="h-4 w-4 mr-1.5" /> Düzenle
+            </Button>
+            <Button
+              type="button"
+              onClick={handleSubmit}
+              disabled={submitting || !confirmGenuine || !confirmAccurate}
+              className="rounded-xl bg-amber-500 text-slate-950 font-black hover:bg-amber-600"
+            >
+              {submitting ? <Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> : <Hexagon className="h-4 w-4 mr-1.5" />}
+              Evet, Kovana Bırak
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }
