@@ -1,6 +1,8 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useRef, useState, useMemo, useEffect } from 'react';
+import { useGuidedTour } from '@/features/common/guided-tour/use-guided-tour';
+import { GuidedTourHint } from '@/features/common/guided-tour/GuidedTourHint';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ExternalLink,
@@ -555,9 +557,23 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
     return grantPrograms.find((p) => p.id === selectedProgramId) || grantPrograms[0];
   }, [grantPrograms, selectedProgramId]);
 
+  const [locationTouched, setLocationTouched] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const tour = useGuidedTour({
+    tourId: 'hibe-tesvik',
+    containerRef: sectionRef,
+    enabled: !showReportModal && !showConsultantModal && !activeGrantDetail,
+    steps: [
+      { id: 'location', hint: 'Kurulum il ve ilçesini seç', done: locationTouched, autoAdvanceMs: 4500 },
+      { id: 'sector', hint: 'Sektörünü seç', done: hasChosenSector, sequenceLength: Math.min(6, paginatedSectors.length) },
+      { id: 'next', hint: 'Sonraki adıma geç', done: currentStepId > 1 },
+      { id: 'stepper', hint: 'Adımlar arasında buradan gezebilirsin', autoAdvanceMs: 6000 },
+    ],
+  });
+
   return (
     <section
-      id="grants-section"
+      ref={sectionRef} id="grants-section"
       className={cn("relative mx-auto w-full px-5 lg:px-8", embedded ? "pt-3 pb-0" : "py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}
     >
       {/* 3 SÜTUNLU UYUMLANDIRILMIŞ FERAH KOKPİT */}
@@ -571,9 +587,10 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
           {/* ========================================================================= */}
           <div className="lg:col-span-3 flex flex-col gap-3 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-5 lg:pb-0 lg:pr-5 min-h-0">
               {/* 1. Kurulum Lokasyonu ve Şirket Türü Kartı */}
-              <div className="p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs space-y-2 shrink-0">
-                <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block">
+              <div onChangeCapture={() => setLocationTouched(true)} className={cn("p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs space-y-2 shrink-0", tour.hl('location'))}>
+                <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground flex items-center justify-between gap-2">
                   Kurulum Lokasyonu (81 İl)
+                  <GuidedTourHint tour={tour} step="location" />
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
                   <select
@@ -613,7 +630,8 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
               </div>
 
               {/* 2. Seçili Sektör Başlıklı 5 Adımlı Teşvik Stepper */}
-              <div className="flex-1 min-h-0 flex flex-col p-3.5 rounded-2xl border border-slate-200/85 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/90 shadow-2xs">
+              <div className={cn("flex-1 min-h-0 flex flex-col p-3.5 rounded-2xl border border-slate-200/85 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/90 shadow-2xs", tour.hl('stepper'))}>
+                <GuidedTourHint tour={tour} step="stepper" className="absolute -top-3 left-3 z-20" />
                 <div className="flex items-center justify-between gap-2 pb-2.5 mb-2 border-b border-slate-100 dark:border-zinc-800/80 shrink-0">
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="text-lg shrink-0 p-1.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200/70 dark:border-zinc-700 leading-none">
@@ -735,7 +753,10 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
                 />
 
                 {/* 2x3 Meslek Kartları Grid'i (Ortalanmış 2 satır yüksekliğinde üst satırdan başlar) */}
-                <div className="my-auto grid grid-cols-2 sm:grid-cols-3 gap-3 content-start min-h-[264px]">
+                {tour.step === 'sector' && (
+                    <div className="flex justify-center -mb-2"><GuidedTourHint tour={tour} step="sector" /></div>
+                  )}
+                  <div className="my-auto grid grid-cols-2 sm:grid-cols-3 gap-3 content-start min-h-[264px]">
                   {paginatedSectors.map((sec, idx) => {
                     const isSelected = hasChosenSector && selectedSectorId === sec.sectorId;
                     const maxHibe = sec.availableGrants.reduce(
@@ -752,6 +773,7 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
                         }}
                         className={cn(
                           'p-3 sm:p-3.5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between select-none relative min-h-[122px]',
+                          tour.hl('sector', idx),
                           (idx % 2 === 0 ? (sectorBlinkPhase === 1 || sectorBlinkPhase === 3) : (sectorBlinkPhase === 2 || sectorBlinkPhase === 4)) &&
                             'ring-4 ring-emerald-400/75 border-emerald-500 scale-[1.02]',
                           isSelected
@@ -1895,6 +1917,8 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
               </div>
 
               {currentStepId < GRANT_STEPS.length ? (
+                <div className={cn('relative rounded-xl', tour.hl('next'))}>
+                <GuidedTourHint tour={tour} step="next" className="absolute -top-7 right-0 z-20" />
                 <Button
                   type="button"
                   size="sm"
@@ -1918,6 +1942,7 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
                   </span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Button>
+                </div>
               ) : (
                 <div className="w-[96px]" aria-hidden="true" />
               )}
