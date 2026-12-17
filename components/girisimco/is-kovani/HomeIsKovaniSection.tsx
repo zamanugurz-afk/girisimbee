@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname, useRouter } from 'next/navigation';
 import { AlertTriangle, ArrowLeft, Clock, Hexagon, Loader2, Lock, MapPin, Pencil, Search, StickyNote, Trash2, Wrench, X } from 'lucide-react';
@@ -33,6 +33,7 @@ import {
   type IsKovaniUrgency,
 } from '@/features/is-kovani/config/is-kovani.config';
 import type { IsKovaniMapPin } from '@/features/is-kovani/components/IsKovaniMap';
+import { IS_KOVANI_GUIDE_HINTS, useIsKovaniGuide, type IsKovaniGuideStep } from '@/features/is-kovani/hooks/use-is-kovani-guide';
 import { GC_PAGE_CONTAINER_CLASS, GC_COCKPIT_CARD_HEIGHT_CLASS } from '@/components/girisimco/home/layout-scale.config';
 import { cn } from '@/lib/utils';
 
@@ -92,6 +93,27 @@ function timeAgo(iso: string): string {
   return `${Math.floor(h / 24)} gün önce`;
 }
 
+const GUIDE_HL_CLASS = 'kovan-guide-hl';
+
+const GUIDE_STYLES = `
+@keyframes kovanGuidePulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); } 50% { box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.55); } }
+@keyframes kovanGuideBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.kovan-guide-hl { animation: kovanGuidePulse 0.75s ease-in-out infinite; border-color: #f59e0b !important; position: relative; z-index: 1; }
+.kovan-guide-hint { animation: kovanGuideBlink 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .kovan-guide-hl, .kovan-guide-hint { animation: none; } }
+`;
+
+function GuideHint({ step, number, total }: { step: IsKovaniGuideStep; number: number; total: number }) {
+  return (
+    <span
+      role="status"
+      className="kovan-guide-hint inline-flex items-center gap-1 rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-black text-white shadow-sm whitespace-nowrap"
+    >
+      {number}/{total} · {IS_KOVANI_GUIDE_HINTS[step]}
+    </span>
+  );
+}
+
 export interface HomeIsKovaniSectionProps {
   initialCity?: string;
   initialDistrict?: string;
@@ -142,6 +164,11 @@ export function HomeIsKovaniSection({
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [confirmGenuine, setConfirmGenuine] = useState(false);
   const [confirmAccurate, setConfirmAccurate] = useState(false);
+  const [professionTouched, setProfessionTouched] = useState(false);
+  const [urgencyTouched, setUrgencyTouched] = useState(false);
+  const [locationTouched, setLocationTouched] = useState(false);
+  const [noteTouched, setNoteTouched] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
 
   const availableDistricts = useMemo(() => TURKEY_CITY_DISTRICTS[city] ?? [], [city]);
   const center = useMemo(
@@ -259,8 +286,37 @@ export function HomeIsKovaniSection({
     [formProfessionId],
   );
 
+  const guideProfessionIds = useMemo(() => {
+    const cut = displayedProfessions.findIndex((p) => p.id === 'cilingir');
+    return displayedProfessions.slice(0, cut >= 0 ? Math.min(cut + 1, 10) : 7).map((p) => p.id);
+  }, [displayedProfessions]);
+
+  const guideJobIds = useMemo(() => (formProfession?.jobItems ?? []).slice(0, 6).map((j) => j.id), [formProfession]);
+
+  const guide = useIsKovaniGuide({
+    containerRef: sectionRef,
+    enabled: !selectedJobId && !confirmOpen && !submitting && !pickMode,
+    done: {
+      profession: professionTouched || formJobIds.length > 0,
+      jobs: formJobIds.length > 0,
+      urgency: urgencyTouched,
+      location: locationTouched,
+      note: noteTouched,
+      submit: false,
+    },
+    sequenceLengths: {
+      profession: guideProfessionIds.length,
+      jobs: guideJobIds.length,
+      urgency: URGENCY_ORDER.length,
+    },
+  });
+
+  const guideHint = (step: IsKovaniGuideStep) =>
+    guide.step === step ? <GuideHint step={step} number={guide.stepNumber} total={guide.total} /> : null;
+
   const handleCityChange = (value: string) => {
     setCity(value);
+    setLocationTouched(true);
     const first = TURKEY_CITY_DISTRICTS[value]?.[0] ?? 'all';
     setDistrict(first);
     setPickedPoint(null);
@@ -271,6 +327,7 @@ export function HomeIsKovaniSection({
 
   const handleDistrictChange = (value: string) => {
     setDistrict(value);
+    setLocationTouched(true);
     setPickedPoint(null);
     setSelectedJobId(null);
     if (value !== 'all') onDistrictChange?.(value);
@@ -281,6 +338,7 @@ export function HomeIsKovaniSection({
     setJobItemFilter('all');
     setSelectedJobId(null);
     if (id !== 'all') {
+      setProfessionTouched(true);
       setFormProfessionId(id);
       setFormJobIds([]);
       onProfessionChange?.(id);
@@ -354,6 +412,11 @@ export function HomeIsKovaniSection({
       const json = (await res.json().catch(() => ({}))) as { error?: string; data?: { id?: string } };
       if (!res.ok) throw new Error(json.error ?? 'İş kovana bırakılamadı.');
       setConfirmOpen(false);
+      setProfessionTouched(false);
+      setUrgencyTouched(false);
+      setLocationTouched(false);
+      setNoteTouched(false);
+      guide.reset();
       toast.success('İşin kovana bırakıldı.', {
         description: 'Bölgendeki ustalar iletişim talebi gönderdiğinde Panel → İletişim Talepleri’nde göreceksin.',
       });
@@ -396,7 +459,8 @@ export function HomeIsKovaniSection({
   const labelClass = 'text-[11px] font-bold uppercase tracking-wider text-muted-foreground block';
 
   return (
-    <section className="relative w-full" aria-labelledby="home-is-kovani-heading">
+    <section ref={sectionRef} className="relative w-full" aria-labelledby="home-is-kovani-heading">
+      <style>{GUIDE_STYLES}</style>
       <div className={cn('mx-auto w-full px-5 lg:px-8 pt-3 pb-0', GC_PAGE_CONTAINER_CLASS)}>
         <div
           className={cn(
@@ -435,9 +499,9 @@ export function HomeIsKovaniSection({
                 <div className="mb-2.5 space-y-1.5 shrink-0">
                   <div className="flex items-center justify-between gap-2">
                     <label className={labelClass}>Meslek Grubu</label>
-                    <span className="text-[10.5px] font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-full tabular-nums shrink-0">
+                    {guideHint('profession') ?? (<span className="text-[10.5px] font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-full tabular-nums shrink-0">
                       {areaJobs.length} Açık İş
-                    </span>
+                    </span>)}
                   </div>
                   <div className="relative flex items-center">
                     <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
@@ -459,6 +523,7 @@ export function HomeIsKovaniSection({
                 <div className="flex-1 min-h-0 h-[400px] lg:h-auto overflow-y-auto space-y-2 pr-1">
                   {[{ id: 'all', title: 'Tüm Meslekler', emoji: '🌐', count: areaJobs.length }, ...displayedProfessions.map((p) => ({ id: p.id, title: p.shortTitle || p.title, emoji: p.iconEmoji, count: professionCounts[p.id] ?? 0 }))].map((item) => {
                     const isSelected = professionId === item.id;
+                    const isGuided = guide.step === 'profession' && guideProfessionIds[guide.index] === item.id;
                     return (
                       <button
                         key={item.id}
@@ -467,6 +532,7 @@ export function HomeIsKovaniSection({
                         title={item.title}
                         className={cn(
                           'w-full h-[56px] shrink-0 flex items-center justify-between px-3 py-2 rounded-xl text-left transition-all duration-200 border cursor-pointer',
+                          isGuided && GUIDE_HL_CLASS,
                           isSelected
                             ? 'bg-amber-500/15 border-amber-500/60 text-slate-900 dark:text-white shadow-xs font-bold ring-1 ring-amber-500/30'
                             : 'bg-white/60 dark:bg-zinc-900/40 border-slate-200/60 dark:border-zinc-800/60 text-slate-700 dark:text-zinc-300 hover:border-slate-300 dark:hover:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800/40 font-medium',
@@ -520,6 +586,7 @@ export function HomeIsKovaniSection({
                   pickedPoint={selectedJobId ? null : pickedPoint}
                   onPick={(lat, lng) => {
                     setPickedPoint({ lat, lng });
+                  setLocationTouched(true);
                     setPickMode(false);
                   }}
                 />
@@ -669,6 +736,7 @@ export function HomeIsKovaniSection({
                       value={formProfessionId}
                       onChange={(e) => {
                         setFormProfessionId(e.target.value);
+                        setProfessionTouched(true);
                         setFormJobIds([]);
                       }}
                       className={selectClass}
@@ -681,7 +749,10 @@ export function HomeIsKovaniSection({
                     </select>
                   </div>
                   <div className="space-y-1">
-                    <label className={labelClass}>İş Kalemi</label>
+                    <div className="flex items-center justify-between gap-2">
+                      <label className={labelClass}>İş Kalemi</label>
+                      {guideHint('jobs')}
+                    </div>
                     <div className="flex flex-wrap gap-1.5 max-h-[150px] overflow-y-auto">
                       {formProfession?.jobItems.map((item) => {
                         const active = formJobIds.includes(item.id);
@@ -691,7 +762,7 @@ export function HomeIsKovaniSection({
                             type="button"
                             onClick={() => toggleFormJob(item.id)}
                             title={item.title}
-                            className={cn('max-w-full truncate px-2.5 py-1 rounded-full text-[11px] font-bold border transition-colors', active ? 'bg-amber-100 border-amber-500 text-amber-900' : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:border-amber-400')}
+                            className={cn('max-w-full truncate px-2.5 py-1 rounded-full text-[11px] font-bold border transition-colors', guide.step === 'jobs' && guideJobIds[guide.index] === item.id && GUIDE_HL_CLASS, active ? 'bg-amber-100 border-amber-500 text-amber-900' : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:border-amber-400')}
                           >
                             {active ? '✓ ' : ''}
                             {item.title}
@@ -701,14 +772,20 @@ export function HomeIsKovaniSection({
                     </div>
                   </div>
                   <div className="space-y-1">
-                    <label className={labelClass}>Ne Zaman?</label>
+                    <div className="flex items-center justify-between gap-2">
+                      <label className={labelClass}>Ne Zaman?</label>
+                      {guideHint('urgency')}
+                    </div>
                     <div className="grid grid-cols-3 gap-1 rounded-xl bg-slate-100 dark:bg-zinc-800 p-0.5">
                       {URGENCY_ORDER.map((u) => (
                         <button
                           key={u}
                           type="button"
-                          onClick={() => setUrgency(u)}
-                          className={cn('rounded-lg py-1.5 text-[11px] font-bold', urgency === u ? (u === 'urgent' ? 'bg-red-500 text-white' : 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-sm') : 'text-slate-600 dark:text-zinc-400')}
+                          onClick={() => {
+                            setUrgency(u);
+                            setUrgencyTouched(true);
+                          }}
+                          className={cn('rounded-lg py-1.5 text-[11px] font-bold border border-transparent', guide.step === 'urgency' && URGENCY_ORDER[guide.index] === u && GUIDE_HL_CLASS, urgency === u ? (u === 'urgent' ? 'bg-red-500 text-white' : 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-sm') : 'text-slate-600 dark:text-zinc-400')}
                         >
                           {IS_KOVANI_URGENCY_LABELS[u]}
                         </button>
@@ -716,31 +793,44 @@ export function HomeIsKovaniSection({
                     </div>
                   </div>
                   <div className="space-y-1">
-                    <label className={labelClass}>Konum</label>
-                    <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-2.5 h-9">
+                    <div className="flex items-center justify-between gap-2">
+                      <label className={labelClass}>Konum</label>
+                      {guideHint('location')}
+                    </div>
+                    <div className={cn('flex items-center justify-between gap-2 rounded-xl border', guide.step === 'location' && GUIDE_HL_CLASS, ' border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-2.5 h-9')}>
                       <span className="text-xs font-bold truncate">📍 {district === 'all' ? 'İlçe seçin' : district}, {city}{pickedPoint ? ' · pin' : ''}</span>
-                      <button type="button" onClick={() => setPickMode((v) => !v)} className="text-[11px] font-bold text-amber-600 hover:underline shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPickMode((v) => !v);
+                          setLocationTouched(true);
+                        }} className="text-[11px] font-bold text-amber-600 hover:underline shrink-0">
                         {pickMode ? 'Vazgeç' : 'Haritadan seç'}
                       </button>
                     </div>
                   </div>
                   <div className="space-y-1">
-                    <label className={labelClass}>Kısa Not (İsteğe Bağlı)</label>
+                    <div className="flex items-center justify-between gap-2">
+                      <label className={labelClass}>Kısa Not (İsteğe Bağlı)</label>
+                      {guideHint('note')}
+                    </div>
                     <textarea
                       value={note}
                       onChange={(e) => setNote(e.target.value)}
+                      onBlur={() => note.trim() && setNoteTouched(true)}
                       maxLength={IS_KOVANI_CONFIG.noteMaxLength}
                       rows={3}
                       placeholder="Örn: Eski kombi sökülüp yenisi takılacak, 3+1 daire."
-                      className="w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-2.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/40 resize-none"
+                      className={cn('w-full rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-2.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/40 resize-none', guide.step === 'note' && GUIDE_HL_CLASS)}
                     />
                   </div>
                   <div className="mt-auto space-y-1.5">
+                    {guide.step === 'submit' && <div className="flex justify-center">{guideHint('submit')}</div>}
                     <button
                       type="button"
                       onClick={handleReview}
                       disabled={submitting || authLoading}
-                      className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-amber-500 text-sm font-black text-slate-950 hover:bg-amber-600 disabled:opacity-60"
+                      className={cn(guide.step === 'submit' && GUIDE_HL_CLASS, 'inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-amber-500 text-sm font-black text-slate-950 hover:bg-amber-600 disabled:opacity-60')}
                     >
                       {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : '🐝'} {user ? 'İşimi Kovana Bırak' : 'Giriş Yap ve Kovana Bırak'}
                     </button>
