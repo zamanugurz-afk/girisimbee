@@ -37,6 +37,7 @@ export function CareerFlowChoiceCards({
   columns = 2,
   compact = false,
   splitEnds = false,
+  itemClassName,
 }: {
   onSelect?: (id: string) => void;
   options?: readonly ChoiceCardOption[];
@@ -44,6 +45,7 @@ export function CareerFlowChoiceCards({
   columns?: 2 | 3 | 4 | 5;
   compact?: boolean;
   splitEnds?: boolean;
+  itemClassName?: (index: number) => string;
 }) {
   const visualMap: Record<string, ChoiceCardVisual> = visuals ?? FLOW_VISUAL;
 
@@ -68,7 +70,7 @@ export function CareerFlowChoiceCards({
             visual={visual}
             compact={compact}
             onSelect={onSelect}
-            className={splitColClass}
+            className={[splitColClass, itemClassName?.(index)].filter(Boolean).join(' ')}
           />
         );
       })}

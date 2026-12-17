@@ -115,7 +115,7 @@ export function useGuidedTour({
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [containerRef]);
+  }, [containerRef, enabled]);
 
   useEffect(() => {
     if (!runnable) {
@@ -142,7 +142,7 @@ export function useGuidedTour({
       el.removeEventListener('pointerdown', onActivity);
       el.removeEventListener('keydown', onActivity);
     };
-  }, [containerRef, schedule]);
+  }, [containerRef, schedule, enabled]);
 
   const prevCompletedRef = useRef(completedCount);
   useEffect(() => {

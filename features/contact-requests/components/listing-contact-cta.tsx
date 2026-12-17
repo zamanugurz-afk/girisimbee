@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { MessageSquare, Phone, Loader2, Shield, Building2 } from 'lucide-react';
@@ -36,6 +36,8 @@ import {
 import { isCandidateContactListing } from '@/features/contact-requests/lib/contact-disclosure';
 import type { ContactRequestPublicView } from '@/features/contact-requests/types/contact-request.types';
 import { cn } from '@/lib/utils';
+import { useGuidedTour } from '@/features/common/guided-tour/use-guided-tour';
+import { GuidedTourHint } from '@/features/common/guided-tour/GuidedTourHint';
 
 type CtaVariant = 'card' | 'compact';
 
@@ -87,9 +89,20 @@ export function ListingContactCta({
   const [message, setMessage] = useState('');
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   const open = controlledOpen ?? internalOpen;
   const setOpen = onOpenChange ?? setInternalOpen;
+  const tour = useGuidedTour({
+    tourId: 'iletisim-talebi',
+    containerRef: dialogRef,
+    enabled: open && !submitting,
+    steps: [
+      { id: 'message', hint: `Kendini en az ${CONTACT_REQUEST_CONFIG.messageMinLength} karakterle tanıt`, done: message.trim().length >= CONTACT_REQUEST_CONFIG.messageMinLength },
+      { id: 'terms', hint: 'Kullanım koşullarını onayla', done: acceptTerms },
+      { id: 'submit', hint: 'Son adım: talebi gönder', autoAdvanceMs: 8000 },
+    ],
+  });
   const careerCandidate = identityGated && isCareerContactCategory(categoryId);
   const isCandidate = careerCandidate || isCareerContactCategory(categoryId) || isCandidateContactListing({ categoryId });
 
@@ -284,7 +297,7 @@ export function ListingContactCta({
 
   const modal = (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent ref={dialogRef} className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{buttonLabel ?? resolveContactCtaLabel(categoryId)}</DialogTitle>
           <DialogDescription>
@@ -304,6 +317,7 @@ export function ListingContactCta({
             </div>
           ) : null}
           <div className="space-y-1.5">
+            <GuidedTourHint tour={tour} step="message" />
             <Label htmlFor="contact-request-message">
               {careerCandidate
                 ? 'Adayla neden iletişime geçmek istediğinizi kısaca belirtin.'
@@ -311,6 +325,7 @@ export function ListingContactCta({
             </Label>
             <Textarea
               id="contact-request-message"
+              className={tour.hl('message')}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               maxLength={CONTACT_REQUEST_CONFIG.messageMaxLength}
@@ -322,7 +337,8 @@ export function ListingContactCta({
               {message.trim().length}/{CONTACT_REQUEST_CONFIG.messageMinLength} minimum karakter
             </p>
           </div>
-          <label className="flex items-start gap-2.5 text-sm leading-snug">
+          <GuidedTourHint tour={tour} step="terms" />
+          <label className={cn('flex items-start gap-2.5 text-sm leading-snug rounded-lg', tour.hl('terms'))}>
             <Checkbox
               checked={acceptTerms}
               onCheckedChange={(v) => setAcceptTerms(v === true)}
@@ -348,8 +364,10 @@ export function ListingContactCta({
           <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={submitting}>
             Vazgeç
           </Button>
+          <GuidedTourHint tour={tour} step="submit" className="self-center" />
           <Button
             type="button"
+            className={tour.hl('submit')}
             onClick={() => void handleSubmit()}
             disabled={
               submitting

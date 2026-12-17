@@ -12,6 +12,9 @@ import {
   Wrench,
   type LucideIcon,
 } from 'lucide-react';
+import { useRef } from 'react';
+import { useGuidedTour } from '@/features/common/guided-tour/use-guided-tour';
+import { GuidedTourHint } from '@/features/common/guided-tour/GuidedTourHint';
 import type { PartnershipIntent } from '@/features/founders/partnership-intent';
 import { CATEGORY_IDS } from '@/features/listings/config/listing-type-config';
 import type { CategoryId } from '@/lib/domain/ids';
@@ -97,6 +100,14 @@ export function CreateListingCategoryPicker({
   hubStep: CreateListingHubStep;
   onHubStepChange: (step: CreateListingHubStep) => void;
 }) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const tour = useGuidedTour({
+    tourId: 'ilan-kategori-secimi',
+    containerRef: sectionRef,
+    enabled: hubStep === null,
+    steps: [{ id: 'category', hint: 'Vereceğin ilanın türünü seç', sequenceLength: 5 }],
+  });
+
   if (hubStep === 'career') {
     return (
       <section className="mb-10">
@@ -120,7 +131,7 @@ export function CreateListingCategoryPicker({
   }
 
   return (
-    <section className="mb-10">
+    <section ref={sectionRef} className="mb-10">
       <header className="mx-auto max-w-2xl text-center">
         <Badge variant="outline" className="rounded-full px-3 py-1 text-[13px] font-semibold">
           Kategori Seçimi
@@ -131,12 +142,16 @@ export function CreateListingCategoryPicker({
         <p className="mt-3 text-sm leading-relaxed text-[#64748B] sm:text-[15px]">
           Girişiminiz için yatırımcı bulun; kariyer profili veya iş ilanı yayınlayın; ortaklık, franchise ya da usta ve hizmet ilanı oluşturun.
         </p>
+        <div className="mt-3 flex justify-center min-h-[20px]">
+          <GuidedTourHint tour={tour} step="category" showCount={false} />
+        </div>
       </header>
 
       <div className="mt-6 lg:mt-7">
         <CareerFlowChoiceCards
           columns={5}
           compact
+          itemClassName={(index) => tour.hl('category', index)}
           options={[
             {
               id: 'investment',
@@ -197,6 +212,7 @@ export function CreateListingCategoryPicker({
             },
           }}
           onSelect={(id) => {
+            tour.complete('category');
             if (id === 'investment') onSelect(CATEGORY_IDS.yatirimBul);
             if (id === 'career') onHubStepChange('career');
             if (id === 'venture') onHubStepChange('venture');
