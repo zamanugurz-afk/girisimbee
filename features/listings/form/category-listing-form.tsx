@@ -1721,8 +1721,6 @@ const autosaveEnabled = !isNewListing; // enabled: true only for editing existin
       try {
         localStorage.removeItem(storageKey);
         setRestoredDraft(true);
-        setCore(defaults.core);
-        setCustomFields(defaults.customFields);
       } catch {
         // ignore
       }
@@ -2335,14 +2333,6 @@ const autosaveEnabled = !isNewListing; // enabled: true only for editing existin
 
   function goToStep(index: number, reason: string) {
     const currentStepIndex = stepIndex;
-    const isNewListing = !listingId;
-    
-    // For new listings, reset form state when changing steps to keep templates clean
-    if (isNewListing && currentStepIndex !== index) {
-      setCore(defaults.core);
-      setCustomFields(defaults.customFields);
-    }
-    
     const fromDef = steps[currentStepIndex];
     const clamped = Math.max(0, Math.min(index, steps.length - 1));
 
@@ -4889,13 +4879,8 @@ const autosaveEnabled = !isNewListing; // enabled: true only for editing existin
 
                           {bp.customKeys.length > 0 && (
                             <div
-                              className={cn(
-                                'gap-3.5 items-start',
-                                bp.customKeys.length >= 2 &&
-                                  !bp.customKeys.some((k) => fieldByKey.get(k)?.type === 'textarea')
-                                  ? 'grid grid-cols-1 sm:grid-cols-2'
-                                  : 'space-y-3.5',
-                              )}
+                              className="space-y-3.5"
+
                             >
                               {bp.customKeys.map((key) => {
                                 const field = fieldByKey.get(key);
@@ -5723,7 +5708,8 @@ const autosaveEnabled = !isNewListing; // enabled: true only for editing existin
               )}
             >
               <div className="flex items-center gap-2.5">
-                {!isFirstStep && (
+                {/* Slaytlı akışta Geri/Devam Et gereksiz: otomatik ilerleme + yan oklar + üst adım çubuğu yeterli */}
+                {!usesConversationalLayout && !isFirstStep && (
                   <Button
                     type="button"
                     variant="outline"
@@ -5735,7 +5721,7 @@ const autosaveEnabled = !isNewListing; // enabled: true only for editing existin
                     Geri
                   </Button>
                 )}
-                {!isLastStep && (
+                {!usesConversationalLayout && !isLastStep && (
                   <Button
                     type="button"
                     onClick={goNext}

@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import { useGuidedTour } from '@/features/common/guided-tour/use-guided-tour';
+import { GuidedTourHint } from '@/features/common/guided-tour/GuidedTourHint';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { 
@@ -139,6 +141,10 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
   const [error, setError] = useState<string | null>(null);
   const [isLocatingUser, setIsLocatingUser] = useState(false);
   const [isReportBtnPulsing, setIsReportBtnPulsing] = useState(false);
+  const [locationTouched, setLocationTouched] = useState(false);
+  const [categoryTouched, setCategoryTouched] = useState(false);
+  const [radiusTouched, setRadiusTouched] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
 
   const isInitialMount = useRef(true);
   const hasTriggeredFirstPulse = useRef(false);
@@ -551,6 +557,7 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
 
   // Handle Category Toggle (Max 2 sectors selection)
   const handleCategoryToggle = (catKey: RadarCategoryKey) => {
+    setCategoryTouched(true);
     setSelectedPoi(null);
     if (catKey === 'all') {
       setSelectedCategories([]);
@@ -744,8 +751,21 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
     return resolveDemographicProfile(centerLat, centerLng, radiusMeters, activeLocationTitle);
   }, [radiusMeters, activeLocationTitle, centerLat, centerLng]);
 
+  const tour = useGuidedTour({
+    tourId: 'lokasyon-radari',
+    containerRef: sectionRef,
+    enabled: true,
+    steps: [
+      { id: 'location', hint: 'İl/ilçe seç', done: locationTouched, autoAdvanceMs: 4500 },
+      { id: 'sector', hint: 'Sektör seç', done: categoryTouched, sequenceLength: Math.min(6, displayedCategories.length) },
+      { id: 'radius', hint: 'Yarıçapı ayarla', done: radiusTouched, sequenceLength: RADIUS_OPTIONS.length, autoAdvanceMs: 4500 },
+      { id: 'score', hint: 'Bölgenin fırsat puanı burada', autoAdvanceMs: 5000 },
+      { id: 'report', hint: 'Maliyeti hesapla', autoAdvanceMs: 8000 },
+    ],
+  });
+
   return (
-    <section id="radar-section" className={cn("relative mx-auto w-full px-5 lg:px-8", embedded ? "pt-3 pb-0" : "py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}>
+    <section ref={sectionRef} id="radar-section" className={cn("relative mx-auto w-full px-5 lg:px-8", embedded ? "pt-3 pb-0" : "py-4 sm:py-6", GC_PAGE_CONTAINER_CLASS)}>
       {/* 2. ANA RADAR KOKPİTİ (3 ENTEGRE SÜTUN) */}
       <div className={cn("relative rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 lg:p-6 shadow-xl backdrop-blur-md overflow-hidden ring-1 ring-slate-100 dark:ring-white/5 flex flex-col", GC_COCKPIT_CARD_HEIGHT_CLASS)}>
         {/* Yumuşak Köşe Ambiyans Renk Geçişleri (Amber Sekme Rengi) */}
@@ -763,9 +783,10 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
           <div className="lg:col-span-3 lg:min-h-0 flex flex-col justify-between gap-2.5 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-5 lg:pb-0 lg:pr-5">
             <div className="lg:flex-1 lg:min-h-0 flex flex-col">
               {/* Lokasyon Seçimi: 81 İl / İlçe ve Canlı Adres Arama */}
-              <div ref={locationDropdownRef} className="mb-3 space-y-1.5 relative">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
+              <div ref={locationDropdownRef} onChangeCapture={() => setLocationTouched(true)} className={cn("mb-3 space-y-1.5 relative rounded-xl", tour.hl('location'))}>
+                <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex flex-wrap items-center justify-between gap-x-2 gap-y-1 whitespace-nowrap">
                   Kurulum Lokasyonu (81 İl)
+                  <GuidedTourHint tour={tour} step="location" />
                 </label>
 
                 <div className="grid grid-cols-2 gap-1.5">
@@ -890,8 +911,9 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
 
               {/* Hedef İş Kolu & Sektör Arama */}
               <div className="mb-2.5 space-y-1.5">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
+                <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex flex-wrap items-center justify-between gap-x-2 gap-y-1 whitespace-nowrap">
                   Hedef İş Kolu / Sektör
+                  <GuidedTourHint tour={tour} step="sector" />
                 </label>
                 
                 <div className="relative flex items-center">
@@ -1044,6 +1066,7 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
                       onClick={() => handleCategoryToggle(cat.key)}
                       className={cn(
                         'w-full h-[68px] shrink-0 snap-start flex items-center justify-between px-3 py-2.5 rounded-xl text-left transition-all duration-200 group border',
+                        tour.hl('sector', displayedCategories.indexOf(cat)),
                         isCat1
                           ? 'bg-red-500/10 dark:bg-red-500/20 border-red-500/60 ring-1 ring-red-500/40 text-slate-900 dark:text-white font-bold shadow-xs'
                           : isCat2
@@ -1173,14 +1196,19 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
             {/* Harita Alt Barı: Yarıçap Seçici & Lejant */}
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1 shrink-0">
               {/* Yarıçap Seçici Buton Grubu (Haritanın Altında) */}
-              <div className="inline-flex items-center rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-slate-100/90 dark:bg-zinc-800/80 p-0.5 shadow-2xs shrink-0">
+              <div className="relative inline-flex items-center rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-slate-100/90 dark:bg-zinc-800/80 p-0.5 shadow-2xs shrink-0">
+                <GuidedTourHint tour={tour} step="radius" className="absolute -top-7 left-0 z-20" />
                 {RADIUS_OPTIONS.map((opt) => (
                   <button
                     key={opt.value}
                     type="button"
-                    onClick={() => setRadiusMeters(opt.value)}
+                    onClick={() => {
+                      setRadiusMeters(opt.value);
+                      setRadiusTouched(true);
+                    }}
                     className={cn(
                       'px-2.5 sm:px-3 py-1 sm:py-1.5 text-xs font-bold rounded-lg transition-all whitespace-nowrap leading-none',
+                      tour.hl('radius', RADIUS_OPTIONS.indexOf(opt)),
                       radiusMeters === opt.value
                         ? 'bg-white dark:bg-zinc-700 text-slate-900 dark:text-white shadow-2xs'
                         : 'text-muted-foreground hover:text-foreground',
@@ -1237,12 +1265,13 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
             <div className="space-y-2 flex-1 min-h-0 flex flex-col justify-center">
               
               {/* 1. YAPAY ZEKA YATIRIM PUANI (İş Kurma Asistanı ile Birebir Uyumlu) */}
-              <div className="p-2.5 rounded-2xl bg-gradient-to-br from-amber-500/15 via-amber-500/5 to-slate-50 dark:to-zinc-900 border border-amber-500/30 space-y-1.5 overflow-hidden">
+              <div className={cn("p-2.5 rounded-2xl bg-gradient-to-br from-amber-500/15 via-amber-500/5 to-slate-50 dark:to-zinc-900 border border-amber-500/30 space-y-1.5 overflow-hidden", tour.hl('score'))}>
                 <div className="flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                   <span className="text-xs font-bold text-amber-900 dark:text-amber-300">
                     AI Yatırım Puanı
                   </span>
+                  <GuidedTourHint tour={tour} step="score" className="ml-auto" />
                 </div>
 
                 <div className="flex items-center justify-between gap-1.5 min-w-0">
@@ -1378,15 +1407,19 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
 
             {/* Aksiyon Butonları */}
             <div className="space-y-1.5 shrink-0">
+              {tour.step === 'report' && (
+                <div className="flex justify-center"><GuidedTourHint tour={tour} step="report" /></div>
+              )}
               <Button
                 asChild
                 variant="outline"
                 className={cn(
                   "w-full h-9 rounded-xl text-xs font-bold border-amber-400/80 bg-amber-50/70 dark:bg-amber-950/30 dark:border-amber-500/50 text-amber-950 dark:text-amber-200 hover:bg-amber-100/80 dark:hover:bg-amber-900/40 gap-1.5 animate-pulse ring-2 ring-amber-400/35 shadow-xs",
-                  isReportBtnPulsing && "ring-4 ring-amber-400/80 shadow-lg shadow-amber-500/40 scale-[1.02]"
+                  isReportBtnPulsing && "ring-4 ring-amber-400/80 shadow-lg shadow-amber-500/40 scale-[1.02]",
+                  tour.hl('report'),
                 )}
               >
-                <a href="#assistant-section" title="İş Kurma Maliyetini Hesapla">
+                <a href="#assistant-section" title="İş Kurma Maliyetini Hesapla" onClick={() => tour.complete('report')}>
                   <Compass className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                   <span>İş Kurma Maliyetini Hesapla</span>
                 </a>

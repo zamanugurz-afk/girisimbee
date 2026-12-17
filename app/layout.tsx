@@ -1,4 +1,5 @@
 import './globals.css';
+import '@/lib/zod-tr';
 import type { Metadata } from 'next';
 import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import { AppProviders } from '@/components/providers/app-providers';

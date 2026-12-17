@@ -51,26 +51,52 @@ export function ImagesInput({
 }: ImagesInputProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
+  const [aiResolving, setAiResolving] = useState(false);
   const [dragIndex, setDragIndex] = useState<number | null>(null);
 
   const sorted = [...value].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
   const hasAiCover = sorted.some((img) => img.alt === 'Yapay Zeka Kapak Görseli');
 
-  function handleLeaveToAi() {
-    if (disabled || uploading) return;
-    const resolvedUrl = resolveContextualListingImage({
-      title: aiImageContext?.title,
-      description: aiImageContext?.description,
-      sector: aiImageContext?.sector,
-      categorySlug: aiImageContext?.categorySlug,
-      customFields: aiImageContext?.customFields,
-    });
+  async function handleLeaveToAi() {
+    if (disabled || uploading || aiResolving) return;
+    setAiResolving(true);
+    let resolvedUrl: string | null = null;
+    try {
+      const res = await fetch('/api/listings/ai-cover', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: aiImageContext?.title,
+          description: aiImageContext?.description,
+          sector: aiImageContext?.sector,
+          categorySlug: aiImageContext?.categorySlug,
+          customFields: aiImageContext?.customFields,
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { url?: string };
+        if (typeof data.url === 'string' && data.url) resolvedUrl = data.url;
+      }
+    } catch {
+      // server unavailable — fall back to local rule engine below
+    }
+    if (!resolvedUrl) {
+      resolvedUrl = resolveContextualListingImage({
+        title: aiImageContext?.title,
+        description: aiImageContext?.description,
+        sector: aiImageContext?.sector,
+        categorySlug: aiImageContext?.categorySlug,
+        customFields: aiImageContext?.customFields,
+      });
+    }
     const withoutOldAi = sorted.filter((img) => img.alt !== 'Yapay Zeka Kapak Görseli');
     const next: ListingImageInput[] = [
       { url: resolvedUrl, alt: 'Yapay Zeka Kapak Görseli', sortOrder: 0 },
       ...withoutOldAi,
     ].slice(0, max);
     onChange(normalizeSortOrder(next));
+    setAiResolving(false);
     toast.success('İlanınıza uygun kapak görseli yapay zeka ile seçildi.');
   }
 
@@ -192,11 +218,15 @@ export function ImagesInput({
               ? 'border-blue-400/90 bg-blue-500/10 text-blue-700 hover:bg-blue-500/15 dark:border-blue-600 dark:bg-blue-500/20 dark:text-blue-200'
               : 'border-slate-300/90 bg-slate-50/70 text-slate-700 hover:border-blue-400/80 hover:bg-blue-50/50 hover:text-blue-700 dark:border-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-300',
           )}
-          disabled={disabled || uploading}
-          onClick={handleLeaveToAi}
+          disabled={disabled || uploading || aiResolving}
+          onClick={() => void handleLeaveToAi()}
         >
-          <Sparkles className="mr-2 h-4 w-4" />
-          {hasAiCover ? '✓ Yapay Zekaya Bırakıldı' : 'Yapay Zekaya Bırak'}
+          <Sparkles className={cn('mr-2 h-4 w-4', aiResolving && 'animate-spin')} />
+          {aiResolving
+            ? 'Yapay zeka içeriği analiz ediyor…'
+            : hasAiCover
+              ? '✓ Yapay Zekaya Bırakıldı'
+              : 'Yapay Zekaya Bırak'}
         </Button>
       </div>
 

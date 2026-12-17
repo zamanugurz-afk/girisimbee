@@ -77,7 +77,6 @@ export const NEW_STRUCTURE_ECOSYSTEM_8_NODES: HeroNetworkNode[] = [
     id: 'craftsmen-services',
     label: 'Ustalar',
     href: '/kategori/hizmetler',
-    targetScrollId: '#referans-section',
     Icon: Wrench,
     style: { left: '77%', top: '77%', transform: 'translate(-50%, -50%)' },
     className: 'left-[77%] top-[77%] -translate-x-1/2 -translate-y-1/2',

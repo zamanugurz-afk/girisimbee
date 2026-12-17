@@ -18,9 +18,9 @@ const IMAGE_CATALOG = {
     'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=800&q=80', // Data Metrics Graph
   ],
   ai_ml_llm: [
-    'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80', // AI Neural Interface
-    'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80', // Abstract AI Visualization
-    'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80', // Code Algorithm Screen
+    'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80', // AI Letters Neural Network
+    'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80', // Machine Learning Matrix Code
+    'https://images.unsplash.com/photo-1555255707-c07966088b7b?auto=format&fit=crop&w=800&q=80', // Humanoid Robot Control Room
   ],
   developer_tools_coding: [
     'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80', // Modern IDE Setup
@@ -49,7 +49,7 @@ const IMAGE_CATALOG = {
     'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80', // Contactless Smart Payment
   ],
   cybersecurity: [
-    'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80', // Cyber Security Shield
+    'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=800&q=80', // Cybersecurity Padlock
     'https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=800&q=80', // Code Security Stream
   ],
 
@@ -76,7 +76,8 @@ const IMAGE_CATALOG = {
     'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=800&q=80', // Artisan Butcher & Culinary Display
   ],
   renovation_craftsman: [
-    'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80', // Home Renovation & Craftsman Service
+    'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=800&q=80', // Plumber Repairing Sink
+    'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80', // Electrician at Work
     'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80', // Skilled Trade Tools & Workshop
   ],
   hospitality_hotel: [
@@ -112,7 +113,7 @@ const IMAGE_CATALOG = {
   // --- LEGAL ve CONSULTING ---
   legal_corporate: [
     'https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=800&q=80', // Modern Legal Office & Contract
-    'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80', // Corporate Glass Tower
+    'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80', // Contract Handshake
     'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80', // Business Advisory Session
   ],
   accounting_finance: [
@@ -122,8 +123,8 @@ const IMAGE_CATALOG = {
 
   // --- MARKETING, SALES ve MEDIA ---
   growth_marketing: [
-    'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80', // Growth Analytics Funnel
     'https://images.unsplash.com/photo-1533750516457-a7f992034fec?auto=format&fit=crop&w=800&q=80', // Marketing Strategy Board
+    'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?auto=format&fit=crop&w=800&q=80', // Digital Growth Presentation
   ],
   video_content_social: [
     'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80', // Video Production Studio
@@ -152,7 +153,7 @@ const IMAGE_CATALOG = {
   ],
   gourmet_food_burger: [
     'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80', // Gourmet Burger
-    'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80', // Restaurant Ambience
+    'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80', // Fine Dining Restaurant
   ],
 
   // --- FITNESS ve SPORTS ---
@@ -175,15 +176,21 @@ const IMAGE_CATALOG = {
 
   // --- VENTURE CAPITAL ve ANGEL INVESTING ---
   venture_capital: [
-    'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80', // Startup Pitch Room
-    'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=800&q=80', // Venture Investment Growth
+    'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80', // Startup Team Pitch Session
+    'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80', // Investment Handshake Deal
     'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80', // Business Executive
+  ],
+
+  // --- PET CARE ve VETERINARY ---
+  pet_veterinary: [
+    'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80', // Vet Examining Dog
+    'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80', // Happy Running Dogs
   ],
 
   // --- GENERAL FALLBACK ---
   default_corporate: [
     'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80', // Collaborative Open Office
   ],
 };
 
@@ -207,15 +214,472 @@ export interface ListingContentContext {
   customFields?: Record<string, unknown> | null;
   coverUrl?: string | null;
   imageUrl?: string | null;
+  /** Server-side (Gemini) seçimi zorunlu kılmak için */
+  forcedPool?: string | null;
+}
+
+type PoolKey = keyof typeof IMAGE_CATALOG;
+
+interface WeightedTerm {
+  term: string;
+  weight: number;
+  wholeWord?: boolean;
+}
+
+const w = (term: string, weight = 2, wholeWord = false): WeightedTerm => ({ term, weight, wholeWord });
+const W = (term: string, weight = 2): WeightedTerm => ({ term, weight, wholeWord: true });
+
+
+/** Turkish semantic description of each curated image pool (used by the AI cover picker). */
+export const LISTING_IMAGE_POOL_LABELS: Record<string, string> = {
+  b2b_saas: 'kurumsal yazilim, SaaS paneli, analitik dashboard',
+  ai_ml_llm: 'yapay zeka, makine ogrenmesi, dil modeli, sinir agi',
+  developer_tools_coding: 'yazilim gelistirme, kod editörü, programlama',
+  cloud_devops: 'bulut altyapi, sunucu, devops, veri merkezi',
+  mobile_app: 'mobil uygulama, telefon arayuzu',
+  ui_ux_design: 'arayuz tasarimi, UX, grafik tasarim, marka',
+  fintech_payments: 'odeme sistemleri, fintech, POS, bankacilik',
+  cybersecurity: 'siber guvenlik, veri koruma, sifreleme',
+  mushroom_farming: 'mantar yetistiriciligi, istiridye mantari',
+  livestock_farm: 'hayvancilik, ciftlik hayvanlari, koyun, sigir, tavuk',
+  agriculture_greenhouse: 'tarim, sera, ciftlik, urun hasadi',
+  realestate_proptech: 'gayrimenkul, emlak, konut, insaat projesi',
+  butcher_market_food: 'kasap, sarkuteri, market, gida perakende',
+  renovation_craftsman: 'tadilat, tesisat, ustalik hizmetleri, el isi',
+  hospitality_hotel: 'otel, konaklama, turizm tesisi',
+  solar_cleantech: 'gunes enerjisi, yenilenebilir enerji, iklim teknolojisi',
+  industrial_3d_hardware: 'uretim, fabrika, endustriyel makine, 3D baski',
+  logistics_cargo: 'lojistik, nakliyat, kargo, depo',
+  medical_healthtech: 'saglik, klinik, medikal teknoloji, hastane',
+  legal_corporate: 'hukuk, avukatlik, sozlesme, danismanlik',
+  accounting_finance: 'muhasebe, mali musavirlik, vergi, finans',
+  growth_marketing: 'dijital pazarlama, reklam, buyume stratejisi',
+  video_content_social: 'video produksiyon, sosyal medya icerigi',
+  b2b_sales_executive: 'kurumsal satis, is ortakligi, toplanti',
+  ecommerce_cosmetics: 'kozmetik, cilt bakimi, e-ticaret urunu',
+  beauty_aesthetic_wellness: 'guzellik merkezi, estetik, spa, kuafor',
+  artisan_cafe: 'kahve dukkani, kafe, barista, pastane',
+  gourmet_food_burger: 'restoran, yemek, gida isletmesi',
+  fitness_ems: 'spor salonu, fitness, antrenman',
+  automotive_expert: 'otomotiv servisi, oto ekspertiz, arac bakim',
+  education_kindergarten: 'egitim, anaokulu, kres, kurs',
+  pet_veterinary: 'veteriner, evcil hayvan bakimi, pet hizmetleri',
+  venture_capital: 'yatirim, girisim sermayesi, startup sunumu',
+  default_corporate: 'genel kurumsal, ofis, is dunyasi',
+};
+
+/**
+ * Weighted semantic rule table. Multi-word phrases carry the highest confidence;
+ * every pool is scored against the full listing content and the highest score wins,
+ * instead of an order-dependent first-match chain.
+ */
+const POOL_RULES: Array<{ pool: PoolKey; terms: WeightedTerm[] }> = [
+  {
+    pool: 'mushroom_farming',
+    terms: [w('istiridye mantar', 6), w('mantar', 5), w('istiridye', 4), w('mushroom', 3)],
+  },
+  {
+    pool: 'livestock_farm',
+    terms: [
+      w('buyukbas', 4), w('kucukbas', 4), w('hayvancilik', 4), w('koyun', 4), w('kuzu', 4),
+      w('keci', 4), w('sigir', 4), w('inek', 3), w('besici', 3), w('mandira', 4),
+      w('tavuk', 4), w('kumes', 4), w('aricilik', 4), w('ciftlik hayvan', 3), w('sut uretimi', 3),
+    ],
+  },
+  {
+    pool: 'agriculture_greenhouse',
+    terms: [
+      w('sera', 4, true), w('tarim', 4), w('ciftlik', 4), w('agritech', 4), w('zeytin', 4),
+      w('fide', 3), w('hasat', 3), w('bahce', 2), w('yetistirici', 3), w('topraksiz tarim', 5),
+      w('dikey tarim', 5), w('organik tarim', 5), w('sulama', 2), w('seracilik', 4),
+    ],
+  },
+  {
+    pool: 'realestate_proptech',
+    terms: [
+      w('gayrimenkul', 5), w('proptech', 5), w('emlak', 5), w('konut projesi', 4),
+      w('arsa', 3), w('villa', 3), w('rezidans', 3), w('kentsel donusum', 4), w('insaat', 3),
+    ],
+  },
+  {
+    pool: 'butcher_market_food',
+    terms: [
+      w('kasap', 6), w('sarkuteri', 5), w('manav', 5), w('bakkal', 5), w('supermarket', 4),
+      W('market', 3), w('kasap dukkani', 6),
+    ],
+  },
+  {
+    pool: 'renovation_craftsman',
+    terms: [
+      w('tadilat', 5), w('boya badana', 5), w('su tesisat', 6), w('elektrik tesisat', 5),
+      w('kombi tamir', 5), w('kombi bakim', 5), w('klima montaj', 5), w('fayans', 5),
+      w('parke', 4), w('dekorasyon', 3), w('ustalik', 2), w('tesisatci', 4), w('elektrikci', 3),
+      w('marangoz', 4), w('cam balkon', 4), w('celik kapi', 3), w('mutfak dolabi', 4),
+      w('su kacag', 6), w('kacak tespit', 6), w('kacak bulma', 6), w('petek temizlik', 5),
+      w('dogalgaz', 4), w('kalorifer', 4), w('sihhi tesisat', 6), w('musluk', 4),
+      w('klima servis', 5), w('klima tamir', 5), w('buzdolabi tamir', 4), w('camasir makine', 3),
+      w('beyaz esya', 4), w('kombi servis', 5), w('soba', 3), w('baca', 3),
+      w('cati aktarma', 4), w('izolasyon', 3), w('alcipan', 4), w('seramik', 3),
+    ],
+  },
+  {
+    pool: 'hospitality_hotel',
+    terms: [
+      w('otel', 5), w('pansiyon', 5), w('butik otel', 6), w('konaklama', 4), w('turizm', 3),
+      w('apart otel', 5), w('hostel', 4), w('tatil koyu', 4), w('glamping', 4), w('bungalov', 4),
+    ],
+  },
+  {
+    pool: 'solar_cleantech',
+    terms: [
+      w('gunes enerji', 6), w('gunes panel', 6), W('ges', 5), W('res', 4), w('ruzgar enerji', 5),
+      w('ruzgar turbin', 5), w('temiz enerji', 5), w('yenilenebilir', 4), w('karbon', 3),
+      w('iklim', 3), w('surdurulebilirlik', 3), W('solar', 4), w('elektrikli sarj', 3),
+      w('enerji depolama', 4), w('batarya', 2),
+    ],
+  },
+  {
+    pool: 'cybersecurity',
+    terms: [
+      w('siber guvenlik', 6), w('siber', 3), w('pentest', 5), w('sizma testi', 5),
+      w('biyometrik', 5), w('yuz tanima', 4), w('kimlik dogrulama', 4), w('guvenlik yazilimi', 4),
+      w('veri guvenligi', 3), w('ransomware', 4), w('firewall', 3),
+    ],
+  },
+  {
+    pool: 'fintech_payments',
+    terms: [
+      w('odeme sistemi', 6), w('odeme gecidi', 6), w('fintech', 5), W('pos', 5),
+      w('acik bankacilik', 5), w('dijital cuzdan', 5), w('e-fatura', 5), w('efatura', 4),
+      w('kredi', 2), w('bankacilik', 4), w('temassiz odeme', 5), w('para transferi', 4),
+    ],
+  },
+  {
+    pool: 'medical_healthtech',
+    terms: [
+      w('saglik', 3), w('medikal', 4), w('radyoloji', 6), w('klinik', 4), w('hastane', 4),
+      w('healthtech', 5), w('tibbi', 3), w('telehekim', 5), w('dis hekimi', 5), w('eczane', 5),
+      w('fizyoterapi', 5), w('tup bebek', 5), w('ameliyathane', 4), w('doktor', 2),
+    ],
+  },
+  {
+    pool: 'legal_corporate',
+    terms: [
+      w('hukuk', 5), w('avukat', 5), w('hukuk burosu', 6), w('sozlesme', 3), w('kvkk', 4),
+      W('legal', 3), w('dava', 2), w('arabulucu', 4), w('noter', 3), w('fikri mulkiyet', 4),
+      w('patent', 3), w('ticaret hukuku', 5),
+    ],
+  },
+  {
+    pool: 'accounting_finance',
+    terms: [
+      w('mali musavir', 6), w('muhasebe', 5), w('vergi', 4), w('bordro', 5), w('defter', 4),
+      w('finansal raporlama', 4), w('denetim', 2), w('yeminli mali', 5), w('smmm', 5),
+      w('on muhasebe', 5),
+    ],
+  },
+  {
+    pool: 'artisan_cafe',
+    terms: [
+      w('kahve', 5), w('kahveci', 5), w('nitelikli kahve', 6), W('kafe', 4), w('barista', 5),
+      w('espresso', 4), w('kruvasan', 4), w('pastane', 5), w('firin', 3), w('tatlici', 5),
+      w('cikolata', 3), w('kahvalti', 3),
+    ],
+  },
+  {
+    pool: 'gourmet_food_burger',
+    terms: [
+      w('burger', 6), w('restoran', 5), w('restaurant', 4), w('lokanta', 5), w('yemek', 2),
+      w('gida uretimi', 4), w('doner', 5), w('kebap', 5), w('pide', 5), w('ev yemekleri', 5),
+      w('catering', 4), w('food truck', 5), w('kokorec', 6), w('tantuni', 6), w('pizza', 5),
+    ],
+  },
+  {
+    pool: 'ai_ml_llm',
+    terms: [
+      w('yapay zeka', 6), W('ai', 4), W('llm', 5), W('nlp', 5), w('machine learning', 5),
+      w('deep learning', 5), w('makine ogrenmesi', 5), w('derin ogrenme', 5), w('chatbot', 4),
+      w('gpt', 4, true), w('sinir agi', 4), w('buyuk dil modeli', 6), w('computer vision', 4),
+      w('goruntu isleme', 4), w('yapay sinir', 4),
+    ],
+  },
+  {
+    pool: 'cloud_devops',
+    terms: [
+      w('cloud', 3), w('devops', 5), w('kubernetes', 5), W('aws', 5), w('terraform', 5),
+      w('docker', 4), w('bulut', 4), w('sunucu altyapi', 4), w('sre', 3, true),
+    ],
+  },
+  {
+    pool: 'mobile_app',
+    terms: [
+      w('mobil uygulama', 6), w('flutter', 5), W('ios', 4), w('swift', 4), w('android', 4),
+      w('react native', 5), w('mobil', 2), w('uygulama marketi', 3),
+    ],
+  },
+  {
+    pool: 'ui_ux_design',
+    terms: [
+      W('ux', 4), w('ui/ux', 5), w('figma', 5), w('arayuz tasarimi', 5), w('grafik tasarim', 5),
+      w('tasarim', 2), W('logo', 4), w('marka kimligi', 4), w('kullanici deneyimi', 5),
+    ],
+  },
+  {
+    pool: 'growth_marketing',
+    terms: [
+      w('pazarlama', 4), w('growth', 3), w('meta ads', 5), w('reklam', 3), W('roas', 5),
+      W('seo', 4), w('dijital pazarlama', 5), w('google ads', 5), w('sosyal medya yonetimi', 4),
+      w('influencer', 3), w('performans pazarlama', 5),
+    ],
+  },
+  {
+    pool: 'video_content_social',
+    terms: [
+      w('video produksiyon', 6), w('reels', 4), w('tiktok', 5), w('youtube', 5),
+      w('icerik uretimi', 4), w('podcast', 5), w('video cekimi', 5), w('medya produksiyon', 5),
+    ],
+  },
+  {
+    pool: 'developer_tools_coding',
+    terms: [
+      w('full-stack', 4), w('fullstack', 4), w('frontend', 4), w('backend', 4),
+      w('yazilim gelistirme', 5), W('react', 4), W('node', 3), w('developer', 3),
+      w('web gelistirme', 4), w('api gelistirme', 4),
+    ],
+  },
+  {
+    pool: 'b2b_saas',
+    terms: [
+      w('saas', 5), W('erp', 5), W('crm', 5), w('abonelik yazilimi', 4), w('yazilim platformu', 4),
+      w('b2b yazilim', 5), w('is yazilimi', 4), w('yonetim paneli', 3), w('dashboard', 3),
+    ],
+  },
+  {
+    pool: 'automotive_expert',
+    terms: [
+      w('oto ekspertiz', 6), w('ekspertiz', 4), w('oto servis', 6), w('oto tamir', 6),
+      w('otomotiv', 4), w('arac bakim', 5), w('oto yikama', 5), w('lastik', 3),
+      w('boya koruma', 4), w('arac kiralama', 4), w('otopark', 3),
+    ],
+  },
+  {
+    pool: 'fitness_ems',
+    terms: [
+      W('ems', 5), w('fitness', 5), w('spor salonu', 6), W('spor', 3), w('antrenor', 4),
+      W('gym', 4), w('pilates', 5), w('yoga', 5), w('personal trainer', 5), w('crossfit', 5),
+    ],
+  },
+  {
+    pool: 'education_kindergarten',
+    terms: [
+      w('anaokul', 6), w('kres', 5), w('montessori', 6), w('cocuk gelisimi', 5),
+      w('robotik kodlama', 5), w('egitim', 3), w('okul oncesi', 5), w('etut', 4),
+      w('kurs merkezi', 4), w('yabanci dil kursu', 5), w('e-learning', 4), w('akademi', 2),
+    ],
+  },
+  {
+    pool: 'ecommerce_cosmetics',
+    terms: [
+      w('kozmetik', 5), w('cilt bakimi', 5), w('organik urun', 3), w('serum', 5), w('krem', 4),
+      w('sampuan', 4), w('makyaj', 4), w('e-ticaret', 4), w('eticaret', 3), w('parfum', 4),
+    ],
+  },
+  {
+    pool: 'beauty_aesthetic_wellness',
+    terms: [
+      w('guzellik merkezi', 6), w('estetik', 5), w('lazer epilasyon', 6), w('guzellik salonu', 6),
+      w('wellness', 4), W('spa', 5), w('kuafor', 5), w('berber', 5), w('protez tirnak', 5),
+      w('cilt bakim merkezi', 5), w('masaj salonu', 5),
+    ],
+  },
+  {
+    pool: 'logistics_cargo',
+    terms: [
+      w('lojistik', 5), w('kargo', 5), w('nakliyat', 6), w('evden eve', 6), w('tasimacilik', 5),
+      w('depo yonetimi', 4), w('ihracat', 3), w('ithalat', 3), w('gumrukleme', 4),
+      w('sofor', 2), w('kamyon', 3), w('dagitim', 3), w('tedarik zinciri', 4),
+    ],
+  },
+  {
+    pool: 'industrial_3d_hardware',
+    terms: [
+      W('3d', 3), w('3d yazici', 6), w('imalat', 4), w('prototip', 4), w('uretim tesisi', 5),
+      w('fabrika', 5), w('sanayi', 3), w('cnc', 5, true), w('enjeksiyon', 4), w('makine uretimi', 4),
+      w('endustriyel', 3), w('tekstil uretim', 4), w('mobilya uretim', 4),
+    ],
+  },
+  {
+    pool: 'pet_veterinary',
+    terms: [
+      w('veteriner', 6), w('evcil hayvan', 6), w('pet shop', 5), w('petshop', 5),
+      w('kedi', 3), w('kopek', 3), w('hayvan bakimi', 5), w('pet otel', 5), w('pet kuaför', 5),
+      w('hayvan mamasi', 5), w('evde muayene', 4),
+    ],
+  },
+  {
+    pool: 'venture_capital',
+    terms: [
+      w('melek yatirim', 5), w('yatirimci agi', 4), w('venture capital', 5), w('fon yonetimi', 4),
+      w('startup yatirim', 4),
+    ],
+  },
+];
+
+/** Category-level fallback when no textual signal is found. */
+const CATEGORY_FALLBACK: Record<string, PoolKey> = {
+  'yatirim-ara': 'venture_capital',
+  'yatirimci-ol': 'venture_capital',
+  ortaklik: 'b2b_sales_executive',
+  'isletme-devret': 'b2b_sales_executive',
+  'bayilik-ver': 'gourmet_food_burger',
+  'dijital-ai': 'ai_ml_llm',
+  hizmetler: 'renovation_craftsman',
+};
+
+const STOREFRONT_SLUGS = new Set(['isletme-devret', 'isletme-devri', 'isletmeDevri']);
+
+
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function normalizeTrText(raw: string): string {
+  return raw
+    .toLocaleLowerCase('tr-TR')
+    .replace(/\u0307/g, '')
+    .replace(/ğ/g, 'g')
+    .replace(/ü/g, 'u')
+    .replace(/ş/g, 's')
+    .replace(/ı/g, 'i')
+    .replace(/ö/g, 'o')
+    .replace(/ç/g, 'c');
+}
+
+function termHits(text: string, term: WeightedTerm): boolean {
+  if (!text) return false;
+  if (term.wholeWord) {
+    return new RegExp(`\\b${escapeRegExp(term.term)}\\b`, 'i').test(text);
+  }
+  return text.includes(term.term);
+}
+
+function collectStringsDeep(value: unknown, depth = 0): string {
+  if (value === null || value === undefined || depth > 3) return '';
+  if (typeof value === 'string' || typeof value === 'number') return String(value);
+  if (Array.isArray(value)) {
+    return value.map((item) => collectStringsDeep(item, depth + 1)).filter(Boolean).join(' ');
+  }
+  if (typeof value === 'object') {
+    return Object.values(value as Record<string, unknown>)
+      .map((item) => collectStringsDeep(item, depth + 1))
+      .filter(Boolean)
+      .join(' ');
+  }
+  return '';
+}
+
+export interface ScoredPoolMatch {
+  pool: PoolKey;
+  score: number;
+}
+
+/**
+ * Scores every image pool against the listing content. Title hits weigh most,
+ * then description/custom-field text, then explicit sector/industry selections.
+ */
+export function scoreListingImagePools(context: ListingContentContext): ScoredPoolMatch[] {
+  const cf = context.customFields || {};
+  const customFieldText = normalizeTrText(collectStringsDeep(cf));
+
+  const titleText = normalizeTrText(
+    [
+      context.title || '',
+      cf.productName || '',
+      cf.businessName || '',
+      cf.brandName || '',
+      cf.positionTitle || '',
+      cf.craftsmanTitle || '',
+      cf.desiredRole || '',
+    ]
+      .filter((v) => typeof v === 'string' && v)
+      .join(' '),
+  );
+
+  const bodyText = normalizeTrText(
+    [context.description || '', customFieldText].join(' '),
+  );
+
+  const sectorText = normalizeTrText(
+    [
+      context.sector || '',
+      context.industry || '',
+      context.categoryName || '',
+      collectStringsDeep((cf as Record<string, unknown>).sector),
+      collectStringsDeep((cf as Record<string, unknown>).sectors),
+      collectStringsDeep((cf as Record<string, unknown>).primarySector),
+      collectStringsDeep((cf as Record<string, unknown>).preferredSectors),
+      collectStringsDeep((cf as Record<string, unknown>).serviceCategory),
+      collectStringsDeep((cf as Record<string, unknown>).businessType),
+      collectStringsDeep((cf as Record<string, unknown>).preferredBusinessTypes),
+      collectStringsDeep((cf as Record<string, unknown>).franchiseModel),
+      collectStringsDeep((cf as Record<string, unknown>).businessCategory),
+      collectStringsDeep((cf as Record<string, unknown>).solutionType),
+    ].join(' '),
+  );
+
+  return POOL_RULES.map(({ pool, terms }) => {
+    let score = 0;
+    for (const term of terms) {
+      if (termHits(titleText, term)) score += term.weight * 3;
+      if (termHits(bodyText, term)) score += term.weight * 2;
+      if (termHits(sectorText, term)) score += term.weight * 2;
+    }
+    return { pool, score };
+  }).sort((a, b) => b.score - a.score);
+}
+
+export function resolveListingImagePool(context: ListingContentContext): PoolKey {
+  if (context.forcedPool && context.forcedPool in IMAGE_CATALOG) {
+    return context.forcedPool as PoolKey;
+  }
+  const cf = context.customFields || {};
+  const combinedText = normalizeTrText(
+    [
+      context.title || '',
+      context.description || '',
+      context.sector || '',
+      context.industry || '',
+      collectStringsDeep(cf),
+    ].join(' '),
+  );
+
+  const slug = context.categorySlug || '';
+  const mentionsStorefront =
+    combinedText.includes('devren') ||
+    combinedText.includes('fiziki dukkan') ||
+    combinedText.includes('dukkan') ||
+    combinedText.includes('magaza');
+
+  const [best] = scoreListingImagePools(context);
+  // İçerik analizi net bir tema bulursa (kreş, kahve, spor salonu...) her zaman o kazanır;
+  // vitrin/devir görseli yalnızca hiçbir konu sinyali yokken devreye girer.
+  if (best && best.score > 0) return best.pool;
+
+  if (STOREFRONT_SLUGS.has(slug) || mentionsStorefront) {
+    return 'physical_storefront' as PoolKey;
+  }
+
+  const fallback = CATEGORY_FALLBACK[slug];
+  return fallback || 'default_corporate';
 }
 
 /**
  * Resolves the ideal, context-tailored high-resolution image for any listing.
  * If the user provided an image, it is returned immediately.
- * Otherwise, the content text is evaluated to select the most fitting unique visual.
+ * Otherwise the full content is scored semantically and the best-matching
+ * curated visual is picked deterministically per listing.
  */
 export function resolveContextualListingImage(context: ListingContentContext): string {
-  // 1. User Uploaded Photo or AI-chosen explicit cover takes precedence
   const explicit = (context.imageUrl || context.coverUrl || '').trim();
   if (
     explicit &&
@@ -226,349 +690,13 @@ export function resolveContextualListingImage(context: ListingContentContext): s
     return explicit;
   }
 
-  // 2. Aggregate all textual tokens (Turkish-safe normalization without combining dot artifacts)
-  const normalizeTr = (raw: string) =>
-    raw
-      .toLocaleLowerCase('tr-TR')
-      .replace(/\u0307/g, '')
-      .replace(/ğ/g, 'g')
-      .replace(/ü/g, 'u')
-      .replace(/ş/g, 's')
-      .replace(/ı/g, 'i')
-      .replace(/ö/g, 'o')
-      .replace(/ç/g, 'c');
-
-  const cf = context.customFields || {};
-  const extractCfText = (keys: string[]) =>
-    keys
-      .map((k) => {
-        const val = cf[k];
-        if (Array.isArray(val)) return val.join(' ');
-        if (typeof val === 'string' || typeof val === 'number') return String(val);
-        return '';
-      })
-      .filter(Boolean)
-      .join(' ');
-
-  const sectorText = normalizeTr(
-    [
-      context.sector || '',
-      context.industry || '',
-      extractCfText([
-        'sector',
-        'sectors',
-        'primarySector',
-        'preferredSectors',
-        'serviceCategory',
-        'businessType',
-        'preferredBusinessTypes',
-        'franchiseModel',
-        'businessCategory',
-        'solutionType',
-        'desiredRole',
-        'positionTitle',
-        'craftsmanTitle',
-      ]),
-    ].join(' '),
-  );
-
-  const titleAndCoreText = normalizeTr(
-    [
-      context.title || '',
-      extractCfText([
-        'productName',
-        'businessName',
-        'brandName',
-        'companyName',
-        'problem',
-        'solution',
-        'differentiation',
-        'servicesList',
-        'expertise',
-        'offeredSkills',
-      ]),
-      context.description || '',
-    ].join(' '),
-  );
-
-  const fullText = `${titleAndCoreText} ${sectorText}`.trim();
-  const hasWord = (text: string, word: string) => new RegExp(`\\b${word}\\b`, 'i').test(text);
-
   const seedKey = `${context.title || ''}-${context.categorySlug || ''}`;
   const hash = simpleHash(seedKey || 'girisimbee-default');
-
   const pick = (pool: string[]): string => pool[hash % pool.length];
 
-  // Fiziki Dükkan / İşletme Devri kuralı: Yapay zeka fantezi görseli yerine temiz standart dükkan vitrini / kapak gösterilir
-  const isPhysicalStorefrontCategory =
-    context.categorySlug === 'isletme-devret' ||
-    context.categorySlug === 'isletme-devri' ||
-    context.categorySlug === 'isletmeDevri' ||
-    fullText.includes('devren') ||
-    fullText.includes('devir') ||
-    fullText.includes('fiziki dukkan') ||
-    fullText.includes('dukkan') ||
-    fullText.includes('magaza');
-
-  if (isPhysicalStorefrontCategory) {
+  const poolKey = resolveListingImagePool(context);
+  if ((poolKey as string) === 'physical_storefront') {
     return '/images/listing-slides/business-model.jpg';
   }
-
-  // 3. PRIORITY 1: Hyper-specific subject keywords in title / brand / description (always most accurate!)
-  if (fullText.includes('mantar') || fullText.includes('istiridye')) {
-    return pick(IMAGE_CATALOG.mushroom_farming);
-  }
-  if (
-    fullText.includes('koyun') ||
-    fullText.includes('kuzu') ||
-    fullText.includes('keci') ||
-    fullText.includes('inek') ||
-    fullText.includes('sigir') ||
-    fullText.includes('buyukbas') ||
-    fullText.includes('kucukbas') ||
-    fullText.includes('hayvancilik') ||
-    fullText.includes('besici') ||
-    fullText.includes('mandira') ||
-    fullText.includes('tavuk') ||
-    fullText.includes('kumes')
-  ) {
-    return pick(IMAGE_CATALOG.livestock_farm);
-  }
-  if (
-    fullText.includes('tarim') ||
-    fullText.includes('sera') ||
-    fullText.includes('ciftlik') ||
-    fullText.includes('ciftli') ||
-    fullText.includes('yetistirici') ||
-    fullText.includes('zeytin') ||
-    fullText.includes('aricilik') ||
-    fullText.includes('fide') ||
-    fullText.includes('bahce') ||
-    fullText.includes('hasat') ||
-    fullText.includes('agritech')
-  ) {
-    return pick(IMAGE_CATALOG.agriculture_greenhouse);
-  }
-  if (fullText.includes('emlak') || fullText.includes('gayrimenkul') || fullText.includes('proptech') || fullText.includes('konut') || fullText.includes('villa')) {
-    return pick(IMAGE_CATALOG.realestate_proptech);
-  }
-  if (
-    fullText.includes('kasap') ||
-    fullText.includes('sarkuteri') ||
-    fullText.includes('manav') ||
-    fullText.includes('supermarket') ||
-    hasWord(fullText, 'market') ||
-    fullText.includes('bakkal')
-  ) {
-    return pick(IMAGE_CATALOG.butcher_market_food);
-  }
-  if (
-    fullText.includes('tadilat') ||
-    fullText.includes('boya badana') ||
-    fullText.includes('su tesisat') ||
-    fullText.includes('elektrik tesisat') ||
-    fullText.includes('kombi tamir') ||
-    fullText.includes('kombi bakim') ||
-    fullText.includes('klima montaj') ||
-    fullText.includes('fayans') ||
-    fullText.includes('parke')
-  ) {
-    return pick(IMAGE_CATALOG.renovation_craftsman);
-  }
-  if (fullText.includes('otel') || fullText.includes('pansiyon') || fullText.includes('konaklama') || fullText.includes('turizm')) {
-    return pick(IMAGE_CATALOG.hospitality_hotel);
-  }
-
-  // 4. PRIORITY 2: Explicit user-selected sector / industry
-  if (sectorText.includes('tarim') || sectorText.includes('hayvancilik')) {
-    return pick(IMAGE_CATALOG.agriculture_greenhouse);
-  }
-  if (sectorText.includes('proptech') || sectorText.includes('gayrimenkul')) {
-    return pick(IMAGE_CATALOG.realestate_proptech);
-  }
-  if (sectorText.includes('yapay zeka') || hasWord(sectorText, 'ai')) {
-    return pick(IMAGE_CATALOG.ai_ml_llm);
-  }
-  if (sectorText.includes('siber') || sectorText.includes('guvenlik')) {
-    return pick(IMAGE_CATALOG.cybersecurity);
-  }
-  if (sectorText.includes('fintech') || sectorText.includes('finans') || sectorText.includes('bankacilik')) {
-    return pick(IMAGE_CATALOG.fintech_payments);
-  }
-  if (sectorText.includes('saas') || sectorText.includes('yazilim') || sectorText.includes('bilisim')) {
-    return pick(IMAGE_CATALOG.b2b_saas);
-  }
-  if (sectorText.includes('mobil')) {
-    return pick(IMAGE_CATALOG.mobile_app);
-  }
-  if (sectorText.includes('temiz enerji') || sectorText.includes('iklim') || sectorText.includes('enerji')) {
-    return pick(IMAGE_CATALOG.solar_cleantech);
-  }
-  if (sectorText.includes('saglik') || sectorText.includes('medikal')) {
-    return pick(IMAGE_CATALOG.medical_healthtech);
-  }
-  if (sectorText.includes('egitim')) {
-    return pick(IMAGE_CATALOG.education_kindergarten);
-  }
-  if (sectorText.includes('lojistik') || sectorText.includes('kargo')) {
-    return pick(IMAGE_CATALOG.logistics_cargo);
-  }
-  if (sectorText.includes('gida') || sectorText.includes('yeme') || sectorText.includes('restoran') || sectorText.includes('kafe')) {
-    return pick(IMAGE_CATALOG.artisan_cafe);
-  }
-  if (sectorText.includes('uretim') || sectorText.includes('sanayi')) {
-    return pick(IMAGE_CATALOG.industrial_3d_hardware);
-  }
-  if (sectorText.includes('medya') || sectorText.includes('icerik')) {
-    return pick(IMAGE_CATALOG.video_content_social);
-  }
-
-  // 4. PRIORITY 2: High-precision semantic keyword rules (word-bounded for short tokens!)
-  if (
-    fullText.includes('gunes enerji') ||
-    fullText.includes('gunes panel') ||
-    hasWord(fullText, 'ges') ||
-    hasWord(fullText, 'solar') ||
-    fullText.includes('karbon') ||
-    fullText.includes('ruzgar enerji') ||
-    fullText.includes('temiz enerji') ||
-    fullText.includes('iklim')
-  ) {
-    return pick(IMAGE_CATALOG.solar_cleantech);
-  }
-
-  if (fullText.includes('biyometrik') || fullText.includes('siber') || fullText.includes('pentest') || fullText.includes('siber guvenlik')) {
-    return pick(IMAGE_CATALOG.cybersecurity);
-  }
-
-  if (
-    fullText.includes('odeme') ||
-    hasWord(fullText, 'pos') ||
-    fullText.includes('fintech') ||
-    fullText.includes('bankacilik') ||
-    fullText.includes('kredi') ||
-    fullText.includes('e-fatura') ||
-    fullText.includes('efatura') ||
-    fullText.includes('muhasebe')
-  ) {
-    return pick(IMAGE_CATALOG.fintech_payments);
-  }
-
-  if (fullText.includes('radyoloji') || fullText.includes('medikal') || fullText.includes('saglik') || fullText.includes('klinik') || fullText.includes('hastane')) {
-    return pick(IMAGE_CATALOG.medical_healthtech);
-  }
-
-  if (fullText.includes('hukuk') || fullText.includes('avukat') || fullText.includes('sozlesme') || hasWord(fullText, 'legal') || hasWord(fullText, 'kvkk')) {
-    return pick(IMAGE_CATALOG.legal_corporate);
-  }
-
-  if (fullText.includes('mali musavir') || fullText.includes('vergi') || fullText.includes('bordro') || fullText.includes('defter')) {
-    return pick(IMAGE_CATALOG.accounting_finance);
-  }
-
-  if (fullText.includes('kahve') || fullText.includes('kruvasan') || hasWord(fullText, 'kafe') || fullText.includes('barista') || hasWord(fullText, 'roast')) {
-    return pick(IMAGE_CATALOG.artisan_cafe);
-  }
-
-  if (fullText.includes('burger') || fullText.includes('restoran') || fullText.includes('gida') || fullText.includes('yemek')) {
-    return pick(IMAGE_CATALOG.gourmet_food_burger);
-  }
-
-  if (
-    fullText.includes('yapay zeka') ||
-    hasWord(fullText, 'ai') ||
-    hasWord(fullText, 'llm') ||
-    hasWord(fullText, 'nlp') ||
-    fullText.includes('machine learning') ||
-    fullText.includes('deep learning')
-  ) {
-    return pick(IMAGE_CATALOG.ai_ml_llm);
-  }
-
-  if (
-    fullText.includes('saas') ||
-    hasWord(fullText, 'erp') ||
-    hasWord(fullText, 'crm') ||
-    fullText.includes('programlama')
-  ) {
-    return pick(IMAGE_CATALOG.b2b_saas);
-  }
-
-  if (
-    fullText.includes('ekspertiz') ||
-    hasWord(fullText, 'oto') ||
-    fullText.includes('oto servis') ||
-    fullText.includes('oto tamir') ||
-    fullText.includes('otomotiv') ||
-    fullText.includes('arac bakim')
-  ) {
-    return pick(IMAGE_CATALOG.automotive_expert);
-  }
-
-  if (hasWord(fullText, 'ems') || fullText.includes('fitness') || hasWord(fullText, 'spor') || fullText.includes('antrenor') || hasWord(fullText, 'gym')) {
-    return pick(IMAGE_CATALOG.fitness_ems);
-  }
-
-  if (fullText.includes('anaokul') || fullText.includes('kres') || fullText.includes('cocuk') || fullText.includes('robotik') || fullText.includes('kodlama') || fullText.includes('egitim')) {
-    return pick(IMAGE_CATALOG.education_kindergarten);
-  }
-
-  if (fullText.includes('kozmetik') || fullText.includes('cilt') || fullText.includes('organik') || fullText.includes('serum') || fullText.includes('krem')) {
-    return pick(IMAGE_CATALOG.ecommerce_cosmetics);
-  }
-
-  if (fullText.includes('estetik') || fullText.includes('guzellik') || fullText.includes('lazer') || fullText.includes('wellness') || hasWord(fullText, 'spa')) {
-    return pick(IMAGE_CATALOG.beauty_aesthetic_wellness);
-  }
-
-  if (
-    fullText.includes('lojistik') ||
-    fullText.includes('kargo') ||
-    fullText.includes('nakliyat') ||
-    fullText.includes('evden eve') ||
-    fullText.includes('rota optimizasyon') ||
-    hasWord(fullText, 'depo') ||
-    fullText.includes('tasimacilik') ||
-    fullText.includes('ihracat')
-  ) {
-    return pick(IMAGE_CATALOG.logistics_cargo);
-  }
-
-  if (hasWord(fullText, '3d') || fullText.includes('imalat') || fullText.includes('prototip') || fullText.includes('uretim') || fullText.includes('sanayi')) {
-    return pick(IMAGE_CATALOG.industrial_3d_hardware);
-  }
-
-  if (fullText.includes('cloud') || fullText.includes('devops') || fullText.includes('kubernetes') || hasWord(fullText, 'aws') || fullText.includes('terraform') || fullText.includes('docker')) {
-    return pick(IMAGE_CATALOG.cloud_devops);
-  }
-
-  if (fullText.includes('mobil') || fullText.includes('flutter') || hasWord(fullText, 'ios') || fullText.includes('swift') || fullText.includes('android')) {
-    return pick(IMAGE_CATALOG.mobile_app);
-  }
-
-  if (hasWord(fullText, 'ui') || hasWord(fullText, 'ux') || fullText.includes('figma') || fullText.includes('tasarim') || fullText.includes('designer') || hasWord(fullText, 'logo')) {
-    return pick(IMAGE_CATALOG.ui_ux_design);
-  }
-
-  if (fullText.includes('pazarlama') || fullText.includes('growth') || fullText.includes('meta ads') || fullText.includes('reklam') || hasWord(fullText, 'roas') || hasWord(fullText, 'seo')) {
-    return pick(IMAGE_CATALOG.growth_marketing);
-  }
-
-  if (fullText.includes('video') || fullText.includes('reels') || fullText.includes('tiktok') || fullText.includes('medya') || fullText.includes('youtube') || fullText.includes('icerik')) {
-    return pick(IMAGE_CATALOG.video_content_social);
-  }
-
-  if (fullText.includes('developer') || fullText.includes('full-stack') || fullText.includes('frontend') || fullText.includes('backend') || fullText.includes('yazilim') || hasWord(fullText, 'react') || hasWord(fullText, 'node')) {
-    return pick(IMAGE_CATALOG.developer_tools_coding);
-  }
-
-  if (fullText.includes('yatirim') || fullText.includes('melek') || fullText.includes('venture') || hasWord(fullText, 'seed') || hasWord(fullText, 'fon')) {
-    return pick(IMAGE_CATALOG.venture_capital);
-  }
-
-  if (hasWord(fullText, 'b2b') || fullText.includes('platform')) {
-    return pick(IMAGE_CATALOG.b2b_saas);
-  }
-
-  return pick(IMAGE_CATALOG.default_corporate);
+  return pick(IMAGE_CATALOG[poolKey as Exclude<PoolKey, 'physical_storefront'>]);
 }

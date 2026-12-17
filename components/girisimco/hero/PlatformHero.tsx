@@ -181,16 +181,6 @@ const HERO_SIDEBAR_MODULES: {
     hoverBorderClass: 'hover:border-amber-500/60 dark:hover:border-amber-500/60',
   },
   {
-    id: 'trend-ideas',
-    title: 'Trend İş Fikirleri',
-    href: '#trend-ideas-section',
-    targetScrollId: '#trend-ideas-section',
-    Icon: Flame,
-    iconClass: 'text-amber-600 dark:text-amber-400',
-    boxClass: 'bg-amber-50 dark:bg-amber-950/50 text-amber-600',
-    hoverBorderClass: 'hover:border-amber-500/60 dark:hover:border-amber-500/60',
-  },
-  {
     id: 'market-solutions',
     title: 'Girişimbee Market',
     href: '/market',
@@ -199,6 +189,16 @@ const HERO_SIDEBAR_MODULES: {
     iconClass: 'text-indigo-600 dark:text-indigo-400',
     boxClass: 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600',
     hoverBorderClass: 'hover:border-indigo-500/60 dark:hover:border-indigo-500/60',
+  },
+  {
+    id: 'trend-ideas',
+    title: 'Trend İş Fikirleri',
+    href: '#trend-ideas-section',
+    targetScrollId: '#trend-ideas-section',
+    Icon: Flame,
+    iconClass: 'text-amber-600 dark:text-amber-400',
+    boxClass: 'bg-amber-50 dark:bg-amber-950/50 text-amber-600',
+    hoverBorderClass: 'hover:border-amber-500/60 dark:hover:border-amber-500/60',
   },
 ];
 

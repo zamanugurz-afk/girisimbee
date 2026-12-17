@@ -297,15 +297,12 @@ export function buildGenericStepSlides(params: {
   for (let i = 0; i < validCustomKeys.length; i += Math.max(1, chunkSize)) {
     const chunk = validCustomKeys.slice(i, i + Math.max(1, chunkSize));
     const firstField = fieldByKey.get(chunk[0]);
-    const secondField = chunk[1] ? fieldByKey.get(chunk[1]) : undefined;
     const eyebrow = firstField?.label
       ? firstField.label.length > 22
         ? `${firstField.label.slice(0, 20)}…`
         : firstField.label
       : `${stepTitle} ${groups.length + 1}`;
-    const question = secondField
-      ? `${firstField?.label ?? stepTitle} ve ${secondField.label.toLowerCase()} bilgilerini girin`
-      : `${firstField?.label ?? stepTitle} bilgisini girin`;
+    const question = firstField?.label ?? stepTitle;
     const hasText = chunk.some((k) => isTextFieldType(fieldByKey.get(k)));
 
     groups.push({

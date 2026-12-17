@@ -11,6 +11,7 @@ import { INVESTOR_PUBLISH_CUSTOM_KEYS } from '@/features/investors/lib/investor-
 import { ALL_STARTUP_STAGES_OPTION } from '@/features/listings/config/listing-field-options';
 import { resolveInvestorTicket } from '@/features/investors/lib/investor-ticket';
 import { resolvePartnershipIntent } from '@/features/founders/partnership-intent';
+import { CATEGORY_SLUG_TO_ID } from '@/features/listings/config/listing-type-config';
 
 function readString(value: unknown): string | null {
   if (value === null || value === undefined) return null;
@@ -30,7 +31,11 @@ function readStringArray(value: unknown): string[] | undefined {
 
 import { resolveContextualListingImage } from '@/features/listings/services/contextual-listing-image-resolver';
 
-function basePayload(values: ListingFormValues) {
+const CATEGORY_ID_TO_SLUG: Record<string, string> = Object.fromEntries(
+  Object.entries(CATEGORY_SLUG_TO_ID).map(([slug, id]) => [id as string, slug]),
+);
+
+function basePayload(values: ListingFormValues, categoryId?: CategoryId) {
   const { core, customFields = {} } = values;
   const resolvedPhone =
     readString(customFields.contactPhone)
@@ -47,9 +52,14 @@ function basePayload(values: ListingFormValues) {
 
   const autoCoverUrl = resolveContextualListingImage({
     title: core.title,
-    description: core.shortDescription,
-    sector: readString(customFields.sector) || undefined,
+    description: core.longDescription || core.shortDescription,
+    sector: readString(customFields.sector)
+      || readString(customFields.primarySector)
+      || readString(customFields.serviceCategory)
+      || undefined,
     industry: readString(customFields.industry) || undefined,
+    categorySlug: (categoryId && CATEGORY_ID_TO_SLUG[categoryId as string]) || undefined,
+    customFields,
     coverUrl: readString(customFields.coverUrl) || readString((values as any).coverUrl) || null,
   });
 
@@ -80,7 +90,7 @@ export function listingFormValuesToModulePayload(
   }
 
   const { customFields } = values;
-  const base = basePayload(values);
+  const base = basePayload(values, categoryId);
 
   switch (config.moduleKey) {
     case 'entrepreneurs': {

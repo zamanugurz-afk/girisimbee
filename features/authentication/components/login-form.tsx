@@ -31,6 +31,7 @@ export function LoginForm() {
   const searchParams = useSearchParams();
   const { login, resendVerification } = useAuth();
   const [submitting, setSubmitting] = useState(false);
+  const [loginStage, setLoginStage] = useState<string | null>(null);
   const [unconfirmedEmail, setUnconfirmedEmail] = useState<string | null>(null);
   const [resending, setResending] = useState(false);
   const [resendCooldown, setResendCooldown] = useState(0);
@@ -93,11 +94,34 @@ export function LoginForm() {
   async function onSubmit(values: LoginSchema) {
     setSubmitting(true);
     setUnconfirmedEmail(null);
+    setLoginStage(null);
     try {
       clearPasswordRecoveryCookie();
 
       // 1) Browser client writes sb-* via document.cookie (primary persistence).
-      const { error } = await login(values);
+      // Bozuk oturum deposu auth kuyruğunu tıkayıp girişi sonsuza asabilir — 12 sn sonra depoyu sıfırla.
+      setLoginStage('1/3 — Supabase giriş çağrısı gönderildi, yanıt bekleniyor…');
+      const TIMEOUT = Symbol('login-timeout');
+      const result = await Promise.race([
+        login(values),
+        new Promise<typeof TIMEOUT>((resolve) => setTimeout(() => resolve(TIMEOUT), 12000)),
+      ]);
+      if (result === TIMEOUT) {
+        setLoginStage('TAKILDI: Supabase giriş çağrısı 12 saniyede yanıt vermedi (ağ/eklenti/oturum deposu)');
+        try {
+          Object.keys(localStorage)
+            .filter((k) => k.startsWith('sb-'))
+            .forEach((k) => localStorage.removeItem(k));
+        } catch {
+          // storage erişilemezse yoksay
+        }
+        toast.error(
+          'Bağlantı zaman aşımına uğradı. Tarayıcıdaki eski oturum verileri temizlendi — şimdi tekrar giriş yapın.',
+        );
+        return;
+      }
+      const { error } = result;
+      setLoginStage(error ? null : '2/3 — Giriş onaylandı, oturum doğrulanıyor…');
       if (error) {
         if (/doğrulanmamış|not confirmed/i.test(error)) {
           setUnconfirmedEmail(values.email.trim().toLowerCase());
@@ -107,8 +131,13 @@ export function LoginForm() {
       }
 
       const supabase = createClient();
-      const { data: sessionData } = await supabase.auth.getSession();
-      if (!sessionData.session) {
+      // Kilitli oturum deposu getSession'u askıda bırakabilir — 4 sn sonra kontrolü atla, giriş zaten başarılı.
+      const sessionResult = await Promise.race([
+        supabase.auth.getSession(),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), 4000)),
+      ]);
+      const sessionData = sessionResult?.data ?? null;
+      if (sessionResult && sessionData && !sessionData.session) {
         toast.error(
           'Giriş doğrulandı ama oturum çerezi yazılamadı. Tarayıcı çerezlerini açıp tekrar deneyin.',
         );
@@ -126,6 +155,7 @@ export function LoginForm() {
         credentials: 'same-origin',
       }).catch(() => undefined);
 
+      setLoginStage('3/3 — Oturum yazıldı, yönlendiriliyor…');
       toast.success('Giriş başarılı');
       const rawNext = searchParams.get('next') || searchParams.get('redirect');
       const targetUrl = getSafeRedirectUrl(rawNext, AUTH_ROUTES.home);
@@ -231,6 +261,9 @@ export function LoginForm() {
         >
           {submitting ? 'Giriş yapılıyor…' : 'Giriş Yap'}
         </Button>
+        {loginStage ? (
+          <p className="text-center text-[11px] text-muted-foreground" data-testid="login-stage">{loginStage}</p>
+        ) : null}
       </form>
     </Form>
   );

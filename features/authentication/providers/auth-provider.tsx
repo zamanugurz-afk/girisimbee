@@ -124,6 +124,17 @@ export function AuthProvider({
     });
   }, [initialUser]);
 
+  // Oturum çözümü takılırsa sayfa sonsuza dek iskelette kalmasın:
+  // supabase-js'in navigator.locks kilidi çok sekme açıkken kilitlenebiliyor.
+  useEffect(() => {
+    if (!isLoading) return;
+    const watchdog = setTimeout(() => {
+      console.warn('[auth] oturum çözümü 8 saniyeyi aştı — yükleme durumu zorla kapatıldı');
+      setIsLoading(false);
+    }, 8000);
+    return () => clearTimeout(watchdog);
+  }, [isLoading]);
+
   useEffect(() => {
     roleTrace('AuthProvider:userState', {
       role: user?.role ?? null,

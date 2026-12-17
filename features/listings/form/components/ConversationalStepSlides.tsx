@@ -4,6 +4,8 @@ import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useGuidedTour } from '@/features/common/guided-tour/use-guided-tour';
+import { GuidedTourHint } from '@/features/common/guided-tour/GuidedTourHint';
 import type { ListingCategoryTheme } from '@/features/listings/config/listing-form-theme.config';
 
 export interface ConversationalSlideItem {
@@ -277,6 +279,27 @@ export function ConversationalStepSlides({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [currentIsComplete, disabled]);
 
+  const tour = useGuidedTour({
+    tourId: 'ilan-sihirbazi',
+    containerRef: stageRef,
+    enabled: !disabled && !hasOpenDropdown && !isAutoAdvancePending,
+    persistOnComplete: false,
+    steps: currentSlide
+      ? [
+          {
+            id: `field:${currentSlideId}`,
+            hint: 'Bu alanı doldur',
+            done: currentIsComplete,
+          },
+          {
+            id: `next:${currentSlideId}`,
+            hint: isLast ? 'Bittiyse oka bas, sonraki adıma geç' : 'Bittiyse oka bas, sonraki soruya geç',
+            done: (!currentDisableAutoAdvance && !isTextInputFocused) || Boolean(currentSlide.hideNextArrow),
+          },
+        ]
+      : [],
+  });
+
   if (!currentSlide) return null;
 
   const shouldPulseNextArrow = currentDisableAutoAdvance && currentIsComplete && !disabled;
@@ -462,6 +485,7 @@ export function ConversationalStepSlides({
                 >
                   {/* Üst Başlık ve İpucu */}
                   <div className="space-y-1.5">
+                    {tour.step ? <GuidedTourHint tour={tour} step={tour.step} showCount={false} /> : null}
                     <h3
                       className={cn(
                         'font-display text-lg sm:text-[21px] font-semibold tracking-[-0.02em] leading-[1.28] transition-colors',
@@ -479,8 +503,8 @@ export function ConversationalStepSlides({
                     )}
                   </div>
 
-                  {/* Form Alanları */}
-                  <div className="space-y-3">
+                  {/* Form Alanları — uzun seçici listeleri slaytı taşımasın diye içeride kaydır */}
+                  <div className={cn('space-y-3 max-h-[56vh] overflow-y-auto rounded-xl p-1.5 -m-1.5', tour.hl(`field:${currentSlideId}`))}>
                     {currentSlide.render()}
                     {slideNotice && !currentIsComplete ? (
                       <div
@@ -515,6 +539,7 @@ export function ConversationalStepSlides({
             }
             className={cn(
               'h-11 w-11 rounded-full border flex items-center justify-center shrink-0 transition-all duration-200',
+              tour.hl(`next:${currentSlideId}`),
               disabled || !currentIsComplete || isAutoAdvancePending
                 ? 'bg-slate-50 dark:bg-zinc-900 border-slate-200/70 dark:border-zinc-800 text-slate-300 dark:text-zinc-700 cursor-not-allowed'
                 : shouldPulseNextArrow

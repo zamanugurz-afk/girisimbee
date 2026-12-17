@@ -2,6 +2,7 @@
  * Supabase listing repository — PostgreSQL persistence via marketplace_listings.
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { IS_KOVANI_CATEGORY_ID } from '@/features/is-kovani/config/is-kovani.config';
 import { now, slugify } from '@/lib/domain/factory';
 import { canTransition } from '@/lib/domain/base';
 import { NotFoundError, InvalidTransitionError } from '@/lib/domain/errors';
@@ -505,6 +506,9 @@ export class SupabaseListingRepository implements ListingRepository {
     } else if (filter.categoryId) {
       q = q.in('category_id', ['00000000-0000-0000-0000-000000000000']);
       supabaseFilterParts.push('category_id.eq.00000000-0000-0000-0000-000000000000');
+    }
+    if (!filter.categoryId) {
+      q = q.neq('category_id', IS_KOVANI_CATEGORY_ID);
     }
     if (queryableListingTypeIds.length === 1) {
       q = q.eq('listing_type_id', queryableListingTypeIds[0]);

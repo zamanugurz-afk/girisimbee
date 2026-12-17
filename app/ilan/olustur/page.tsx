@@ -144,6 +144,43 @@ function CreateListingContent() {
     }
   }, [authLoading, isAuthenticated, user, searchParams]);
 
+  // NOT: Aşağıdaki hook'lar erken return'lerden ÖNCE çalışmalıdır.
+  // authLoading/auth state değişiminde hook sayısı değişirse React
+  // "Rendered more hooks than during the previous render" hatası verir.
+  // Üst menüdeki "+ İlan Ver" butonuna basıldığında her zaman İlan Ver ana ekranına dön
+  useEffect(() => {
+    const handleResetHome = () => {
+      setOverrideCategory(null);
+      setOverrideIntent(null);
+      setCareerHubOpen(false);
+      setGuestBrowseCategories(false);
+      router.push('/ilan/olustur');
+    };
+    window.addEventListener('gc:create-listing-home', handleResetHome);
+    return () => window.removeEventListener('gc:create-listing-home', handleResetHome);
+  }, [router]);
+
+  // URL /ilan/olustur (parametresiz) olduğunda yerel kategori seçimini sıfırla
+  const searchKey = searchParams.toString();
+  useEffect(() => {
+    if (!searchKey) {
+      setOverrideCategory(null);
+      setOverrideIntent(null);
+      setCareerHubOpen(false);
+    }
+  }, [searchKey]);
+
+  const formListingType = useMemo(() => {
+    if (!listingType) return null;
+    if (categoryId === CATEGORY_IDS.ortakBul) {
+      return {
+        ...listingType,
+        fieldSchema: getPartnerFormSchema(partnershipIntent ?? 'seeking'),
+      };
+    }
+    return listingType;
+  }, [listingType, categoryId, partnershipIntent]);
+
   if (authLoading) {
     return (
       <main className="mx-auto max-w-[1280px] px-5 pb-16 pt-20 lg:px-8">
@@ -294,29 +331,6 @@ function CreateListingContent() {
     setCareerHubOpen(false);
     router.push('/ilan/olustur');
   }
-
-  // Üst menüdeki "+ İlan Ver" butonuna basıldığında her zaman İlan Ver ana ekranına dön
-  useEffect(() => {
-    const handleResetHome = () => {
-      setOverrideCategory(null);
-      setOverrideIntent(null);
-      setCareerHubOpen(false);
-      setGuestBrowseCategories(false);
-      router.push('/ilan/olustur');
-    };
-    window.addEventListener('gc:create-listing-home', handleResetHome);
-    return () => window.removeEventListener('gc:create-listing-home', handleResetHome);
-  }, [router]);
-
-  // URL /ilan/olustur (parametresiz) olduğunda yerel kategori seçimini sıfırla
-  const searchKey = searchParams.toString();
-  useEffect(() => {
-    if (!searchKey) {
-      setOverrideCategory(null);
-      setOverrideIntent(null);
-      setCareerHubOpen(false);
-    }
-  }, [searchKey]);
 
   async function handlePublish(values: ListingFormValues) {
     let currentUser = user;
@@ -680,17 +694,6 @@ function CreateListingContent() {
     createCopy?.title
     ?? CREATE_LISTING_TYPE_CONFIGS.find((c) => c.categoryId === categoryId)?.name
     ?? '';
-  const formListingType = useMemo(() => {
-    if (!listingType) return null;
-    if (categoryId === CATEGORY_IDS.ortakBul) {
-      return {
-        ...listingType,
-        fieldSchema: getPartnerFormSchema(partnershipIntent ?? 'seeking'),
-      };
-    }
-    return listingType;
-  }, [listingType, categoryId, partnershipIntent]);
-
   return (
     <main
       className={cn(

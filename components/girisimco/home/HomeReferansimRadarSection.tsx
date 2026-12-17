@@ -1,6 +1,8 @@
 'use client';
 
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
+import { useGuidedTour } from '@/features/common/guided-tour/use-guided-tour';
+import { GuidedTourHint } from '@/features/common/guided-tour/GuidedTourHint';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import {
@@ -304,6 +306,11 @@ export function HomeReferansimRadarSection({
 
   // Toast Bildirimi
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [locationTouched, setLocationTouched] = useState(false);
+  const [professionTouched, setProfessionTouched] = useState(false);
+  const [radiusTouched, setRadiusTouched] = useState(false);
+  const [cardTouched, setCardTouched] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3000);
@@ -590,8 +597,23 @@ export function HomeReferansimRadarSection({
     showToast('🤝 İş yönlendirmesi başarıyla iletildi! +1 Referans puanı kazandınız.');
   };
 
+  const tour = useGuidedTour({
+    tourId: 'referansim',
+    containerRef: sectionRef,
+    enabled: !isAuthModalOpen && !isLeaveModalOpen && !isLeaveToMerchantModalOpen && !isReferModalOpen && !isContactModalOpen,
+    steps: [
+      { id: 'location', hint: 'İl/ilçe seç', done: locationTouched, autoAdvanceMs: 4500 },
+      { id: 'profession', hint: 'Meslek seç', done: professionTouched, sequenceLength: Math.min(5, displayedProfessions.length) },
+      { id: 'radius', hint: 'Mesafeyi ayarla', done: radiusTouched, sequenceLength: RADIUS_OPTIONS.length, autoAdvanceMs: 4500 },
+      { id: 'map', hint: 'Haritada bir kartvizite tıkla', done: cardTouched, autoAdvanceMs: 6000 },
+      { id: 'contact', hint: 'İletişime geç ya da kartvizit bırak', sequenceLength: 2, autoAdvanceMs: 6000 },
+      { id: 'ownCard', hint: 'Kendi kartvizitini haritaya ekle', autoAdvanceMs: 8000 },
+    ],
+  });
+
   return (
     <section
+      ref={sectionRef}
       id="referans-section"
       className={cn(
         'relative z-[1] min-w-0 overflow-x-hidden bg-transparent dark:bg-transparent',
@@ -632,12 +654,15 @@ export function HomeReferansimRadarSection({
               <div className="flex flex-col flex-1 min-h-0">
                 {/* 1. Lokasyon Seçimi (81 İl ve İlçe — Kokpit Standardı) */}
                 <div className="mb-3 space-y-1.5 shrink-0">
-                  <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
-                    Lokasyon Seçimi (81 İl)
-                  </label>
+                  <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block whitespace-nowrap">
+                      Lokasyon Seçimi (81 İl)
+                    </label>
+                    <GuidedTourHint tour={tour} step="location" />
+                  </div>
 
                   {/* İl ve İlçe İkili Seçici Izgarası */}
-                  <div className="grid grid-cols-2 gap-1.5">
+                  <div className={cn('grid grid-cols-2 gap-1.5 rounded-xl', tour.hl('location'))} onChangeCapture={() => setLocationTouched(true)}>
                     <select
                       aria-label="İl Seçimi"
                       value={selectedCity}
@@ -672,12 +697,16 @@ export function HomeReferansimRadarSection({
                 {/* 2. Esnaf / Meslek Grubu Arama */}
                 <div className="mb-2.5 space-y-1.5 shrink-0">
                   <div className="flex items-center justify-between gap-2">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block whitespace-nowrap">
                       Esnaf / Meslek Grubu
                     </label>
-                    <span className="text-[10.5px] font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-full tabular-nums shrink-0">
-                      {filteredCards.length} Kart
-                    </span>
+                    {tour.step === 'profession' ? (
+                      <GuidedTourHint tour={tour} step="profession" />
+                    ) : (
+                      <span className="text-[10.5px] font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-full tabular-nums shrink-0">
+                        {filteredCards.length} Kart
+                      </span>
+                    )}
                   </div>
 
                   <div className="relative flex items-center">
@@ -734,9 +763,13 @@ export function HomeReferansimRadarSection({
                       <button
                         key={prof.id}
                         type="button"
-                        onClick={() => handleSelectProfession(prof.id)}
+                        onClick={() => {
+                          setProfessionTouched(true);
+                          handleSelectProfession(prof.id);
+                        }}
                         title={prof.title}
                         className={cn(
+                          tour.hl('profession', displayedProfessions.indexOf(prof)),
                           'w-full h-[72px] shrink-0 snap-start flex items-center justify-between px-3 py-2.5 rounded-xl text-left transition-all duration-200 group border cursor-pointer',
                           isSelected
                             ? 'bg-amber-500/15 border-amber-500/60 text-slate-900 dark:text-white shadow-xs font-bold ring-1 ring-amber-500/30'
@@ -804,7 +837,12 @@ export function HomeReferansimRadarSection({
               </div>
 
               {/* İnteraktif Harita Tuvali */}
-              <div className="relative w-full flex-1 min-h-[300px] lg:min-h-0 rounded-2xl overflow-hidden shadow-inner border border-slate-200/80 dark:border-zinc-800">
+              <div className={cn('relative w-full flex-1 min-h-[300px] lg:min-h-0 rounded-2xl overflow-hidden shadow-inner border border-slate-200/80 dark:border-zinc-800', tour.hl('map'))}>
+                {tour.step === 'map' && (
+                  <div className="absolute left-1/2 top-2 z-[500] -translate-x-1/2">
+                    <GuidedTourHint tour={tour} step="map" />
+                  </div>
+                )}
                 <ReferansimRadarMap
                   centerLat={centerCoords.lat}
                   centerLng={centerCoords.lng}
@@ -812,7 +850,10 @@ export function HomeReferansimRadarSection({
                   radiusMeters={radiusMeters}
                   cards={filteredCards}
                   selectedCard={activeCard}
-                  onSelectCard={handleSelectCard}
+                  onSelectCard={(card) => {
+                    if (card) setCardTouched(true);
+                    handleSelectCard(card);
+                  }}
                   onCircleChanged={handleCircleChanged}
                   mapClassName="min-h-[320px] lg:min-h-0"
                 />
@@ -826,8 +867,12 @@ export function HomeReferansimRadarSection({
                     <button
                       key={opt.value}
                       type="button"
-                      onClick={() => setRadiusMeters(opt.value)}
+                      onClick={() => {
+                        setRadiusMeters(opt.value);
+                        setRadiusTouched(true);
+                      }}
                       className={cn(
+                        tour.hl('radius', RADIUS_OPTIONS.indexOf(opt)),
                         'px-2.5 sm:px-3 py-1 sm:py-1.5 text-xs font-bold rounded-lg transition-all whitespace-nowrap leading-none',
                         radiusMeters === opt.value
                           ? 'bg-white dark:bg-zinc-700 text-slate-900 dark:text-white shadow-2xs'
@@ -838,6 +883,7 @@ export function HomeReferansimRadarSection({
                     </button>
                   ))}
                 </div>
+                <GuidedTourHint tour={tour} step="radius" />
               </div>
             </div>
 
@@ -1021,16 +1067,26 @@ export function HomeReferansimRadarSection({
                 </div>
               )}
 
+              {(tour.step === 'contact' || tour.step === 'ownCard') && (
+                <div className="flex justify-center shrink-0">
+                  <GuidedTourHint tour={tour} step="contact" />
+                  <GuidedTourHint tour={tour} step="ownCard" />
+                </div>
+              )}
               {/* 3. AKSİYON BUTONLARI (İLETİŞİME GEÇ, KARTVİZİT EKLE) */}
               <div className="p-2 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-1.5 shrink-0">
                 {/* 2 Ana Buton: İletişime Geç ve Kartvizit Bırak */}
                 <div className="grid grid-cols-2 gap-1.5">
                   <button
                     type="button"
-                    onClick={handleOpenContactModal}
+                    onClick={() => {
+                      tour.complete('contact');
+                      handleOpenContactModal();
+                    }}
                     disabled={!activeCard}
                     title={activeCard ? 'İşletme ile iletişime geç' : 'Lütfen önce haritadan bir işletme seçin'}
                     className={cn(
+                      tour.hl('contact', 0),
                       'h-8.5 sm:h-9 flex items-center justify-center gap-1.5 py-1 px-2 rounded-xl font-bold text-[11px] shadow-xs transition-all whitespace-nowrap',
                       activeCard
                         ? 'bg-slate-900 dark:bg-zinc-100 hover:bg-slate-800 dark:hover:bg-white text-white dark:text-slate-900 active:scale-98 cursor-pointer'
@@ -1043,10 +1099,14 @@ export function HomeReferansimRadarSection({
 
                   <button
                     type="button"
-                    onClick={handleOpenLeaveToMerchantModal}
+                    onClick={() => {
+                      tour.complete('contact');
+                      handleOpenLeaveToMerchantModal();
+                    }}
                     disabled={!activeCard}
                     title={activeCard ? `${activeCard.businessName} işletmesine kartvizit bırak` : 'Lütfen önce haritadan bir işletme seçin'}
                     className={cn(
+                      tour.hl('contact', 1),
                       'h-8.5 sm:h-9 flex items-center justify-center gap-1.5 py-1 px-2 rounded-xl font-bold text-[11px] shadow-xs transition-all whitespace-nowrap',
                       activeCard
                         ? 'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white active:scale-98 cursor-pointer'
@@ -1061,8 +1121,11 @@ export function HomeReferansimRadarSection({
                 {/* Kendi Kartvizitimi Haritaya Ekle (Yanıp Sönen / Dikkat Çekici CTA Butonu) */}
                 <button
                   type="button"
-                  onClick={handleOpenLeaveModal}
-                  className="w-full h-8 sm:h-8.5 flex items-center justify-center gap-1.5 py-1 px-2.5 rounded-xl border border-dashed border-amber-500 hover:border-amber-600 bg-amber-50/70 dark:bg-amber-950/30 hover:bg-amber-500/15 text-amber-900 dark:text-amber-300 font-bold text-[11px] transition-all whitespace-nowrap animate-pulse shadow-xs"
+                  onClick={() => {
+                    tour.complete('ownCard');
+                    handleOpenLeaveModal();
+                  }}
+                  className={cn('w-full h-8 sm:h-8.5 flex items-center justify-center gap-1.5 py-1 px-2.5 rounded-xl border border-dashed border-amber-500 hover:border-amber-600 bg-amber-50/70 dark:bg-amber-950/30 hover:bg-amber-500/15 text-amber-900 dark:text-amber-300 font-bold text-[11px] transition-all whitespace-nowrap animate-pulse shadow-xs', tour.hl('ownCard'))}
                 >
                   <Plus className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                   <span className="truncate">Kendi Kartvizitimi Haritaya Ekle</span>

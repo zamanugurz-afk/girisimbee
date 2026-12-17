@@ -1218,7 +1218,7 @@ export function LeaveCardModal({
                     type="submit"
                     className="w-1/2 sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs sm:text-sm shadow-md shadow-amber-500/20 hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer whitespace-nowrap"
                   >
-                    <span>{isEditMode ? 'Değişiklikleri Kaydet' : 'Kartvizitimi Bölge Esnafına Bırak'}</span>
+                    <span>{isEditMode ? 'Değişiklikleri Kaydet' : 'Kartvizitimi Esnafa Bırak'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>

@@ -303,7 +303,7 @@ export function DynamicField({
 
   return (
     <div className="space-y-1.5 sm:space-y-2">
-      <div className="flex items-center justify-between gap-2 min-h-[22px] sm:min-h-[24px]">
+      <div className="flex items-start justify-between gap-2 min-h-[36px]">
         <div className="flex items-center gap-2 min-w-0">
           <Label htmlFor={id} className="text-xs sm:text-[13px] font-semibold text-foreground leading-snug">
             {field.label}

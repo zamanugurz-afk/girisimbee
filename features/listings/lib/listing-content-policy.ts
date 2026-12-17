@@ -40,6 +40,9 @@ export function toTurkishTitleCase(input: string): string {
       };
       if (whitelist[lower]) return whitelist[lower];
       if (index > 0 && small.has(lower)) return lower;
+      // Marka/ürün adlarında bilinçli iç büyük harfleri koru: FaturaAI, iPhone gibi.
+      const hasInternalUpper = /[\p{Lu}]/u.test(word.slice(1));
+      if (hasInternalUpper && word !== word.toLocaleUpperCase('tr-TR')) return word;
       return lower.charAt(0).toLocaleUpperCase('tr-TR') + lower.slice(1);
     })
     .join(' ');
@@ -171,7 +174,8 @@ export function hasExcessiveCaps(text: string): boolean {
 }
 
 export function hasSpamRepetition(text: string): boolean {
-  if (/(.)\1{4,}/u.test(text)) return true;
+  // Rakamlar hariç: 100000 gibi meşru tutarlar spam sayılmasın.
+  if (/([^\d])\1{4,}/u.test(text)) return true;
   if (/([!?.]){4,}/.test(text)) return true;
   // Case-insensitive word spam: "Yatırım yatırım yatırım yatırım"
   if (/(\b[\p{L}\p{N}]+\b)(?:\s+\1){3,}/iu.test(text)) return true;

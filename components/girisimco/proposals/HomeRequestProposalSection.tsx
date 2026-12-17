@@ -1,6 +1,8 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { useGuidedTour } from '@/features/common/guided-tour/use-guided-tour';
+import { GuidedTourHint } from '@/features/common/guided-tour/GuidedTourHint';
 import {
   Search,
   MapPin,
@@ -334,6 +336,11 @@ export function HomeRequestProposalSection({
   const [contactName, setContactName] = useState<string>('');
   const [contactPhone, setContactPhone] = useState<string>('');
   const [selectedOfferModal, setSelectedOfferModal] = useState<MatchedMerchant | null>(null);
+  const [locationTouched, setLocationTouched] = useState(false);
+  const [modeTouched, setModeTouched] = useState(false);
+  const [professionTouched, setProfessionTouched] = useState(false);
+  const [submitTouched, setSubmitTouched] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
 
   useBodyScrollLock(Boolean(selectedOfferModal) || showProposalBriefModal);
 
@@ -342,6 +349,7 @@ export function HomeRequestProposalSection({
 
   const handleSubmitProposal = (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitTouched(true);
     setShowProposalBriefModal(true);
   };
 
@@ -377,8 +385,29 @@ export function HomeRequestProposalSection({
     selectedJobIds.length > 0 &&
     (proposalMode === 'broadcast' || selectedMerchantIds.length > 0);
 
+  const tour = useGuidedTour({
+    tourId: 'teklif-al',
+    containerRef: sectionRef,
+    enabled: !isSubmitted && !showProposalBriefModal && !selectedOfferModal,
+    steps: [
+      { id: 'location', hint: 'İl/ilçe seç', done: locationTouched, autoAdvanceMs: 4500 },
+      { id: 'mode', hint: 'Kime gitsin?', done: modeTouched, sequenceLength: 2, autoAdvanceMs: 5000 },
+      { id: 'profession', hint: 'Mesleği seç', done: professionTouched, sequenceLength: Math.min(4, filteredProfessions.length) },
+      { id: 'jobs', hint: 'Yapılacak işi seç', done: selectedJobIds.length > 0, sequenceLength: Math.min(6, visibleServiceItems.length) },
+      {
+        id: 'merchants',
+        hint: proposalMode === 'selected' ? 'Teklif isteyeceğin kartvizitleri seç' : 'Bölgendeki ustalar burada',
+        done: selectedMerchantIds.length > 0 || visibleMerchants.length === 0,
+        sequenceLength: Math.min(6, visibleMerchants.length),
+        autoAdvanceMs: proposalMode === 'selected' ? 0 : 5000,
+      },
+      { id: 'submit', hint: 'Son adım: talebi gönder', done: submitTouched || isSubmitted, autoAdvanceMs: 8000 },
+    ],
+  });
+
   return (
     <section
+      ref={sectionRef}
       id="teklif-al-section"
       className={cn(
         'w-full mx-auto px-5 lg:px-8 pt-3 pb-0 transition-colors',
@@ -444,10 +473,13 @@ export function HomeRequestProposalSection({
             {/* 1. Lokasyon ve Teklif Dağıtım Modu Kartı */}
             <div className="p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs space-y-2.5 shrink-0">
               <div className="space-y-1.5">
-                <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block">
-                  Hizmet Lokasyonu (81 İl)
-                </label>
-                <div className="grid grid-cols-2 gap-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                  <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block whitespace-nowrap">
+                    Hizmet Lokasyonu (81 İl)
+                  </label>
+                  <GuidedTourHint tour={tour} step="location" />
+                </div>
+                <div className={cn('grid grid-cols-2 gap-1.5 rounded-xl', tour.hl('location'))} onChangeCapture={() => setLocationTouched(true)}>
                   <select
                     aria-label="İl Seçimi"
                     value={selectedCity}
@@ -480,14 +512,21 @@ export function HomeRequestProposalSection({
 
               {/* Teklif Dağıtım Modu */}
               <div className="pt-2 border-t border-slate-100 dark:border-zinc-800 space-y-1.5">
-                <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block">
-                  Teklif Dağıtım Modu
-                </label>
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                  <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block whitespace-nowrap">
+                    Teklif Dağıtım Modu
+                  </label>
+                  <GuidedTourHint tour={tour} step="mode" />
+                </div>
                 <div className="grid grid-cols-2 gap-1 p-0.5 rounded-xl bg-slate-100 dark:bg-zinc-800/90 border border-slate-200 dark:border-zinc-700 text-xs">
                   <button
                     type="button"
-                    onClick={() => setProposalMode('broadcast')}
+                    onClick={() => {
+                      setProposalMode('broadcast');
+                      setModeTouched(true);
+                    }}
                     className={cn(
+                      tour.hl('mode', 0),
                       'py-1.5 px-2 rounded-lg text-[11px] font-bold text-center transition-all cursor-pointer truncate',
                       proposalMode === 'broadcast'
                         ? 'bg-emerald-600 text-white shadow-2xs'
@@ -498,8 +537,12 @@ export function HomeRequestProposalSection({
                   </button>
                   <button
                     type="button"
-                    onClick={() => setProposalMode('selected')}
+                    onClick={() => {
+                      setProposalMode('selected');
+                      setModeTouched(true);
+                    }}
                     className={cn(
+                      tour.hl('mode', 1),
                       'py-1.5 px-2 rounded-lg text-[11px] font-bold text-center transition-all cursor-pointer truncate',
                       proposalMode === 'selected'
                         ? 'bg-emerald-600 text-white shadow-2xs'
@@ -540,6 +583,7 @@ export function HomeRequestProposalSection({
               </div>
 
               <div className="relative mb-2 shrink-0">
+                <GuidedTourHint tour={tour} step="profession" className="absolute -top-3 left-1/2 z-10 -translate-x-1/2" />
                 <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
                 <input
                   type="text"
@@ -559,8 +603,12 @@ export function HomeRequestProposalSection({
                     <button
                       key={prof.id}
                       type="button"
-                      onClick={() => handleSelectProfession(prof.id)}
+                      onClick={() => {
+                        setProfessionTouched(true);
+                        handleSelectProfession(prof.id);
+                      }}
                       className={cn(
+                        tour.hl('profession', filteredProfessions.indexOf(prof)),
                         'w-full text-left p-2 rounded-xl border text-xs transition-all flex items-center justify-between gap-2 cursor-pointer',
                         isSelected
                           ? 'bg-emerald-500/10 border-emerald-500/70 text-emerald-950 dark:text-emerald-200 ring-1 ring-emerald-500/20'
@@ -626,6 +674,7 @@ export function HomeRequestProposalSection({
                       <span className="px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold shrink-0 tabular-nums">
                         {selectedJobIds.length} / {activeProfession.jobItems.length} Seçili
                       </span>
+                      <GuidedTourHint tour={tour} step="jobs" />
                     </span>
 
                     <div className="flex items-center gap-2 shrink-0">
@@ -685,6 +734,7 @@ export function HomeRequestProposalSection({
                             }
                           }}
                           className={cn(
+                            tour.hl('jobs', visibleServiceItems.indexOf(job)),
                             'p-2.5 rounded-xl border transition-all flex flex-col justify-between select-none min-h-[130px] min-w-0 cursor-pointer',
                             isSelected
                               ? 'border-2 border-emerald-500 bg-emerald-50/35 dark:bg-emerald-950/20 shadow-2xs'
@@ -723,14 +773,14 @@ export function HomeRequestProposalSection({
                                 onMouseEnter={(e) => setTitleIfTruncated(e)}
                                 className="text-[9.5px] font-semibold text-slate-600 dark:text-zinc-400 block truncate mt-0.5 tabular-nums"
                               >
-                                {formatCurrencyTRY(regionalFee)} / {unitLabel}
+                                Fiyat teklifle belirlenir
                               </span>
                             </div>
                           </div>
 
                           <div className="pt-1.5 mt-1.5 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-1">
                             <span className="text-[10.5px] font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums truncate">
-                              {formatCurrencyTRY(isSelected ? regionalFee * qty : 0)}
+                              Teklif Al
                             </span>
 
                             <div
@@ -825,6 +875,7 @@ export function HomeRequestProposalSection({
                       <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold tabular-nums">
                         {selectedMerchantIds.length} / {matchingResult.all.length} Aktif
                       </span>
+                      <GuidedTourHint tour={tour} step="merchants" />
                     </div>
                   </div>
 
@@ -851,6 +902,7 @@ export function HomeRequestProposalSection({
                                 }
                               }}
                               className={cn(
+                                tour.hl('merchants', visibleMerchants.indexOf(item)),
                                 'group relative rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 p-3 flex flex-col justify-between min-h-[132px] select-none transition-all duration-200 cursor-pointer',
                                 isChecked
                                   ? 'border-2 border-emerald-500/85 shadow-[0_6px_18px_rgba(16,185,129,0.10)] dark:shadow-[0_6px_18px_rgba(0,0,0,0.35)]'
@@ -948,9 +1000,16 @@ export function HomeRequestProposalSection({
                                     >
                                       <Phone className="w-3 h-3" />
                                     </button>
-                                    <span className="font-black text-emerald-700 dark:text-emerald-400 tabular-nums text-[10.5px]">
-                                      ~{formatCurrencyTRY(item.estimatedQuoteTRY)}
-                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        setSelectedOfferModal(item);
+                                      }}
+                                      className="font-black text-emerald-700 dark:text-emerald-400 text-[10.5px] hover:underline"
+                                    >
+                                      Teklif Al
+                                    </button>
                                   </div>
                                 </div>
                               </div>
@@ -966,11 +1025,16 @@ export function HomeRequestProposalSection({
                   </div>
                 </div>
 
+                {tour.step === 'submit' && (
+                  <div className="flex justify-center shrink-0">
+                    <GuidedTourHint tour={tour} step="submit" />
+                  </div>
+                )}
                 {/* 4. BÖLÜM: ALT SABİT ANA AKSİYON BUTONU */}
                 <button
                   type="submit"
                   disabled={!canSubmit}
-                  className="w-full h-10 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shrink-0"
+                  className={cn('w-full h-10 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shrink-0', tour.hl('submit'))}
                 >
                   <Send className="w-3.5 h-3.5 shrink-0" />
                   <span className="truncate">
@@ -1093,11 +1157,8 @@ export function HomeRequestProposalSection({
                         </div>
 
                         <div className="text-right shrink-0">
-                          <span className="text-sm font-black text-emerald-700 dark:text-emerald-400 tabular-nums block">
-                            {formatCurrencyTRY(item.estimatedQuoteTRY)}
-                          </span>
-                          <span className="text-[9.5px] text-muted-foreground block leading-tight">
-                            KDV Dahil Tahmini
+                          <span className="text-sm font-black text-emerald-700 dark:text-emerald-400 block">
+                            Teklif Al
                           </span>
                         </div>
                       </div>
@@ -1425,8 +1486,8 @@ export function HomeRequestProposalSection({
                     {selectedOfferModal.card.ownerName} ({selectedOfferModal.card.ownerTitle})
                   </p>
                 </div>
-                <span className="text-base font-black text-emerald-600 dark:text-emerald-400 tabular-nums shrink-0">
-                  {formatCurrencyTRY(selectedOfferModal.estimatedQuoteTRY)}
+                <span className="text-base font-black text-emerald-600 dark:text-emerald-400 shrink-0">
+                  Teklif Al
                 </span>
               </div>
 
