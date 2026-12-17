@@ -1,5 +1,6 @@
 'use client';
 
+import { useRef } from 'react';
 import Link from 'next/link';
 import {
   BadgeCheck,
@@ -33,6 +34,8 @@ import { useDashboardPanelPath } from '@/features/dashboard/panel/use-dashboard-
 import { useUnreadMessageCount } from '@/features/messaging/hooks/use-unread-message-count';
 import { usePendingContactRequestCount } from '@/features/contact-requests/hooks/use-pending-contact-request-count';
 import { useActiveCompany } from '@/features/companies/context/active-company-context';
+import { useGuidedTour } from '@/features/common/guided-tour/use-guided-tour';
+import { GuidedTourHint } from '@/features/common/guided-tour/GuidedTourHint';
 
 const ICONS: Record<DashboardNavIcon, LucideIcon> = {
   LayoutDashboard,
@@ -63,6 +66,18 @@ export function DashboardSidebar() {
   const { activeCompany, userCompanies } = useActiveCompany();
 
   const currentCompany = activeCompany || userCompanies[0];
+  const navRef = useRef<HTMLElement>(null);
+  const tour = useGuidedTour({
+    tourId: 'panel',
+    containerRef: navRef,
+    enabled: true,
+    steps: [
+      { id: 'ilanlarim', hint: 'Verdiğin ilanlar burada', autoAdvanceMs: 4500 },
+      { id: 'iletisimTalepleri', hint: 'Gelen iletişim taleplerini buradan kabul et veya reddet', autoAdvanceMs: 4500 },
+      { id: 'mesajlarim', hint: 'Kabul ettiğin taleplerin mesajları burada', autoAdvanceMs: 4500 },
+      { id: 'profil', hint: 'Profil bilgilerini tamamla, güven kazan', autoAdvanceMs: 4500 },
+    ],
+  });
 
   return (
     <aside className="flex h-full w-full flex-col border-r border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/95">
@@ -86,7 +101,8 @@ export function DashboardSidebar() {
       </div>
 
       {/* Navigation Sections */}
-      <nav className="flex-1 space-y-4 overflow-y-auto p-3" aria-label="Kullanıcı paneli menüsü">
+      <nav ref={navRef} className="flex-1 space-y-4 overflow-y-auto p-3" aria-label="Kullanıcı paneli menüsü">
+        {tour.step ? <GuidedTourHint tour={tour} step={tour.step} /> : null}
         {/* Şirket & İş Yönetimi Bloğu */}
         <div className="space-y-1 pb-1">
           <h2 className="px-3 text-[10px] font-bold tracking-wider text-emerald-700 dark:text-emerald-400 uppercase flex items-center gap-1.5">
@@ -137,6 +153,7 @@ export function DashboardSidebar() {
                     item={item}
                     isActive={isActive}
                     badge={badge}
+                    className={tour.hl(item.id)}
                   />
                 );
               })}
@@ -152,10 +169,12 @@ function NavBlock({
   item,
   isActive,
   badge = 0,
+  className,
 }: {
   item: DashboardNavItem;
   isActive: (href: string) => boolean;
   badge?: number;
+  className?: string;
 }) {
   const Icon = ICONS[item.icon];
   const active = isActive(item.href);
@@ -169,6 +188,7 @@ function NavBlock({
         active
           ? 'bg-amber-500/15 text-amber-950 dark:text-amber-300 font-bold border-l-3 border-amber-500 shadow-2xs'
           : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-white',
+        className,
       )}
     >
       <span className="relative shrink-0">
