@@ -33,7 +33,8 @@ import {
   type IsKovaniUrgency,
 } from '@/features/is-kovani/config/is-kovani.config';
 import type { IsKovaniMapPin } from '@/features/is-kovani/components/IsKovaniMap';
-import { IS_KOVANI_GUIDE_HINTS, useIsKovaniGuide, type IsKovaniGuideStep } from '@/features/is-kovani/hooks/use-is-kovani-guide';
+import { GUIDED_TOUR_HL_CLASS, useGuidedTour } from '@/features/common/guided-tour/use-guided-tour';
+import { GuidedTourHint } from '@/features/common/guided-tour/GuidedTourHint';
 import { GC_PAGE_CONTAINER_CLASS, GC_COCKPIT_CARD_HEIGHT_CLASS } from '@/components/girisimco/home/layout-scale.config';
 import { cn } from '@/lib/utils';
 
@@ -93,26 +94,7 @@ function timeAgo(iso: string): string {
   return `${Math.floor(h / 24)} gün önce`;
 }
 
-const GUIDE_HL_CLASS = 'kovan-guide-hl';
-
-const GUIDE_STYLES = `
-@keyframes kovanGuidePulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); } 50% { box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.55); } }
-@keyframes kovanGuideBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-.kovan-guide-hl { animation: kovanGuidePulse 0.75s ease-in-out infinite; border-color: #f59e0b !important; position: relative; z-index: 1; }
-.kovan-guide-hint { animation: kovanGuideBlink 1s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .kovan-guide-hl, .kovan-guide-hint { animation: none; } }
-`;
-
-function GuideHint({ step, number, total }: { step: IsKovaniGuideStep; number: number; total: number }) {
-  return (
-    <span
-      role="status"
-      className="kovan-guide-hint inline-flex items-center gap-1 rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-black text-white shadow-sm whitespace-nowrap"
-    >
-      {number}/{total} · {IS_KOVANI_GUIDE_HINTS[step]}
-    </span>
-  );
-}
+const GUIDE_HL_CLASS = GUIDED_TOUR_HL_CLASS;
 
 export interface HomeIsKovaniSectionProps {
   initialCity?: string;
@@ -293,26 +275,21 @@ export function HomeIsKovaniSection({
 
   const guideJobIds = useMemo(() => (formProfession?.jobItems ?? []).slice(0, 6).map((j) => j.id), [formProfession]);
 
-  const guide = useIsKovaniGuide({
+  const guide = useGuidedTour({
+    tourId: 'is-kovani',
     containerRef: sectionRef,
     enabled: !selectedJobId && !confirmOpen && !submitting && !pickMode,
-    done: {
-      profession: professionTouched || formJobIds.length > 0,
-      jobs: formJobIds.length > 0,
-      urgency: urgencyTouched,
-      location: locationTouched,
-      note: noteTouched,
-      submit: false,
-    },
-    sequenceLengths: {
-      profession: guideProfessionIds.length,
-      jobs: guideJobIds.length,
-      urgency: URGENCY_ORDER.length,
-    },
+    steps: [
+      { id: 'profession', hint: 'Önce mesleği seç', done: professionTouched || formJobIds.length > 0, sequenceLength: guideProfessionIds.length },
+      { id: 'jobs', hint: 'Yapılacak işi seç', done: formJobIds.length > 0, sequenceLength: guideJobIds.length },
+      { id: 'urgency', hint: 'Ne zaman lazım?', done: urgencyTouched, sequenceLength: URGENCY_ORDER.length },
+      { id: 'location', hint: 'Konum doğru mu?', done: locationTouched, autoAdvanceMs: 4500 },
+      { id: 'note', hint: 'İstersen kısa not ekle', done: noteTouched, autoAdvanceMs: 4500 },
+      { id: 'submit', hint: 'Son adım: kovana bırak!', autoAdvanceMs: 8000 },
+    ],
   });
 
-  const guideHint = (step: IsKovaniGuideStep) =>
-    guide.step === step ? <GuideHint step={step} number={guide.stepNumber} total={guide.total} /> : null;
+  const guideHint = (step: string) => <GuidedTourHint tour={guide} step={step} />;
 
   const handleCityChange = (value: string) => {
     setCity(value);
@@ -361,6 +338,7 @@ export function HomeIsKovaniSection({
   };
 
   const handleReview = () => {
+    guide.complete('submit');
     if (!user) {
       router.push(loginUrl(pathname || '/'));
       return;
@@ -460,7 +438,6 @@ export function HomeIsKovaniSection({
 
   return (
     <section ref={sectionRef} className="relative w-full" aria-labelledby="home-is-kovani-heading">
-      <style>{GUIDE_STYLES}</style>
       <div className={cn('mx-auto w-full px-5 lg:px-8 pt-3 pb-0', GC_PAGE_CONTAINER_CLASS)}>
         <div
           className={cn(
@@ -499,7 +476,7 @@ export function HomeIsKovaniSection({
                 <div className="mb-2.5 space-y-1.5 shrink-0">
                   <div className="flex items-center justify-between gap-2">
                     <label className={labelClass}>Meslek Grubu</label>
-                    {guideHint('profession') ?? (<span className="text-[10.5px] font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-full tabular-nums shrink-0">
+                    {guide.step === 'profession' ? guideHint('profession') : (<span className="text-[10.5px] font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-full tabular-nums shrink-0">
                       {areaJobs.length} Açık İş
                     </span>)}
                   </div>

@@ -1,6 +1,8 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { useGuidedTour } from '@/features/common/guided-tour/use-guided-tour';
+import { GuidedTourHint } from '@/features/common/guided-tour/GuidedTourHint';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
@@ -162,6 +164,10 @@ export function HomeProfessionalTariffsSection({
 
   // 3. Orta Sütun Alt Kategori, İş Arama ve Sayfalama
   const [selectedSubCategory, setSelectedSubCategory] = useState<string>('Tümü');
+  const [professionTouched, setProfessionTouched] = useState(false);
+  const [subTouched, setSubTouched] = useState(false);
+  const [jobsTouched, setJobsTouched] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const [jobSearch, setJobSearch] = useState<string>('');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
   const [jobPage, setJobPage] = useState<number>(1);
@@ -209,6 +215,7 @@ export function HomeProfessionalTariffsSection({
   });
 
   const toggleJobSelection = (jobId: string) => {
+    setJobsTouched(true);
     setSelectedJobIds((prev) => {
       if (prev.includes(jobId)) {
         return prev.filter((id) => id !== jobId);
@@ -284,8 +291,22 @@ export function HomeProfessionalTariffsSection({
     setIsPdfModalOpen(true);
   };
 
+  const tourSubCount = activeProfession.subCategories.filter((s) => s !== 'Tümü').length;
+  const tour = useGuidedTour({
+    tourId: 'mesleki-ucretler',
+    containerRef: sectionRef,
+    enabled: !isPdfModalOpen,
+    steps: [
+      { id: 'profession', hint: 'Önce mesleği seç', done: professionTouched, sequenceLength: Math.min(7, filteredProfessions.length) },
+      { id: 'subcat', hint: 'Alt kategoriye göz at', done: subTouched || tourSubCount === 0, sequenceLength: Math.min(6, tourSubCount), autoAdvanceMs: 4500 },
+      { id: 'jobs', hint: 'Fiyatını görmek istediğin işi seç', done: jobsTouched || viewMode !== 'cards', sequenceLength: Math.min(6, paginatedJobs.length) },
+      { id: 'summary', hint: 'Toplam maliyet burada hesaplanır', autoAdvanceMs: 5000 },
+      { id: 'proposal', hint: 'Bu hesaplama için teklif iste', autoAdvanceMs: 8000 },
+    ],
+  });
+
   return (
-    <section id="mesleki-ucretler-section" className={cn("relative mx-auto w-full px-5 lg:px-8 pt-3 pb-0", GC_PAGE_CONTAINER_CLASS)}>
+    <section ref={sectionRef} id="mesleki-ucretler-section" className={cn("relative mx-auto w-full px-5 lg:px-8 pt-3 pb-0", GC_PAGE_CONTAINER_CLASS)}>
       {/* ========================================================================= */}
       {/* ANA KOKPİT ÇERÇEVESİ (3 SÜTUN - TAM 704PX EMSAL BOYUTU)                    */}
       {/* ========================================================================= */}
@@ -348,9 +369,13 @@ export function HomeProfessionalTariffsSection({
                   <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
                     Esnaf / Meslek Grubu
                   </label>
-                  <span className="text-[10.5px] font-bold text-sky-700 dark:text-sky-300 bg-sky-500/10 px-2 py-0.5 rounded-full tabular-nums shrink-0">
-                    {activeProfession.jobItems.length} Kalem
-                  </span>
+                  {tour.step === 'profession' ? (
+                    <GuidedTourHint tour={tour} step="profession" />
+                  ) : (
+                    <span className="text-[10.5px] font-bold text-sky-700 dark:text-sky-300 bg-sky-500/10 px-2 py-0.5 rounded-full tabular-nums shrink-0">
+                      {activeProfession.jobItems.length} Kalem
+                    </span>
+                  )}
                 </div>
 
                 <div className="relative flex items-center">
@@ -382,9 +407,13 @@ export function HomeProfessionalTariffsSection({
                     <button
                       key={prof.id}
                       type="button"
-                      onClick={() => handleSelectProfession(prof.id)}
+                      onClick={() => {
+                        setProfessionTouched(true);
+                        handleSelectProfession(prof.id);
+                      }}
                       title={prof.shortTitle}
                       className={cn(
+                        tour.hl('profession', filteredProfessions.indexOf(prof)),
                         'w-full flex items-center justify-between p-2.5 rounded-xl text-left transition-all duration-200 group border cursor-pointer',
                         isSelected
                           ? 'bg-sky-500/15 border-sky-500/60 text-slate-900 dark:text-white shadow-xs font-bold ring-1 ring-sky-500/30'
@@ -432,7 +461,13 @@ export function HomeProfessionalTariffsSection({
           {/* ===================================================================== */}
           {/* B. ORTA SÜTUN: İŞ KALEMLERİ & TARİFE KARTLARI (lg:col-span-6)           */}
           {/* ===================================================================== */}
-          <div className="lg:col-span-6 flex flex-col justify-between space-y-2 lg:h-full min-h-0 overflow-hidden">
+          <div className="relative lg:col-span-6 flex flex-col justify-between space-y-2 lg:h-full min-h-0 overflow-hidden">
+            {(tour.step === 'subcat' || tour.step === 'jobs') && (
+              <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex justify-center">
+                <GuidedTourHint tour={tour} step="subcat" className="pointer-events-auto" />
+                <GuidedTourHint tour={tour} step="jobs" className="pointer-events-auto" />
+              </div>
+            )}
             <div className={cn('flex-1 min-h-0 flex flex-col space-y-3.5', viewMode === 'cards' && 'justify-center')}>
             {/* Üst Bilgi Barı: Arama + Tümü Butonu & Simetrik Alt Kategori Gridi */}
             <div className="flex flex-col space-y-2.5 shrink-0">
@@ -498,9 +533,11 @@ export function HomeProfessionalTariffsSection({
                           onClick={() => {
                             setSelectedSubCategory(sub);
                             setJobPage(1);
+                            setSubTouched(true);
                           }}
                           title={sub}
                           className={cn(
+                            tour.hl('subcat', idx),
                             'relative h-8 w-full px-2 rounded-xl font-semibold text-[11px] flex items-center justify-center gap-1.5 truncate transition-colors cursor-pointer border overflow-hidden',
                             isSubActive
                               ? 'bg-sky-500/15 border-sky-500 text-sky-800 dark:text-sky-300 font-bold shadow-sm ring-1 ring-sky-500/25'
@@ -669,6 +706,7 @@ export function HomeProfessionalTariffsSection({
                         title={job.shortDescription}
                         className={cn(
                           'p-3 sm:p-3.5 rounded-2xl border-2 transition-colors duration-200 cursor-pointer flex flex-col justify-between select-none relative min-h-[146px]',
+                          tour.hl('jobs', idx),
                           isSelected
                             ? 'border-sky-500 bg-sky-50/50 dark:bg-sky-950/25 shadow-md ring-2 ring-sky-500/20'
                             : 'border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-slate-300 dark:hover:border-zinc-700 hover:shadow-xs',
@@ -875,7 +913,8 @@ export function HomeProfessionalTariffsSection({
               </div>
 
               {/* 3. ALT-ORTA: Maliyet Hesabı Özeti Kartı */}
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-1.5">
+              <div className={cn('relative p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-1.5', tour.hl('summary'))}>
+                <GuidedTourHint tour={tour} step="summary" className="absolute -top-2.5 left-1/2 z-10 -translate-x-1/2" />
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-900 dark:text-zinc-100 uppercase tracking-wider">
                     Maliyet Hesabı
@@ -912,9 +951,15 @@ export function HomeProfessionalTariffsSection({
 
             {/* 4. ALT: Aksiyon Butonları (Birleşik Kokpit Standardı) */}
             <div className="space-y-1.5 pt-1">
+              {tour.step === 'proposal' && (
+                <div className="flex justify-center">
+                  <GuidedTourHint tour={tour} step="proposal" />
+                </div>
+              )}
               <button
                 type="button"
                 onClick={() => {
+                  tour.complete('proposal');
                   if (onNavigateToProposals) {
                     onNavigateToProposals(
                       activeProfession.id,
@@ -929,6 +974,7 @@ export function HomeProfessionalTariffsSection({
                 className={cn(
                   'w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-bold transition-all shadow-xs shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap',
                   calculatedSelectedJobs.length > 0 && 'animate-pulse ring-4 ring-amber-400/75 shadow-lg shadow-amber-500/35',
+                  tour.hl('proposal'),
                 )}
               >
                 <Zap className="w-4 h-4 shrink-0" />
