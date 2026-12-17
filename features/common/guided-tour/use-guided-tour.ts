@@ -29,6 +29,19 @@ export const GUIDED_TOUR_RESUME_DELAY_MS = 10000;
 const TICK_MS = 750;
 const STORAGE_PREFIX = 'gb:guided-tour:';
 
+/** Aynı anda ekranda tek bir rehber çalışsın. */
+let activeOwner: string | null = null;
+function claimOwner(tourId: string) {
+  if (activeOwner === null || activeOwner === tourId) {
+    activeOwner = tourId;
+    return true;
+  }
+  return false;
+}
+function releaseOwner(tourId: string) {
+  if (activeOwner === tourId) activeOwner = null;
+}
+
 function readFinished(tourId: string): boolean {
   try {
     return window.localStorage.getItem(STORAGE_PREFIX + tourId) === '1';
@@ -84,6 +97,8 @@ export function useGuidedTour({
   const completedCount = steps.filter(isStepDone).length;
   const sequenceLength = Math.max(1, current?.sequenceLength ?? 1);
   const autoAdvanceMs = current?.autoAdvanceMs ?? 0;
+  const currentIdRef = useRef<string | null>(currentId);
+  currentIdRef.current = currentId;
 
   const clearTimer = useCallback(() => {
     if (timerRef.current !== null) {
@@ -97,21 +112,28 @@ export function useGuidedTour({
       clearTimer();
       timerRef.current = window.setTimeout(() => {
         timerRef.current = null;
-        if (runnableRef.current) {
-          startedRef.current = true;
-          setActive(true);
+        if (!runnableRef.current || !currentIdRef.current) return;
+        if (!claimOwner(tourId)) {
+          schedule(3000);
+          return;
         }
+        startedRef.current = true;
+        setActive(true);
       }, ms);
     },
-    [clearTimer],
+    [clearTimer, tourId],
   );
 
   useEffect(() => {
     const el = containerRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
     const io = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting && entry.intersectionRatio >= 0.3),
-      { threshold: [0, 0.3, 0.6] },
+      ([entry]) =>
+        setVisible(
+          entry.isIntersecting &&
+            (entry.intersectionRatio >= 0.5 || entry.intersectionRect.height >= window.innerHeight * 0.6),
+        ),
+      { threshold: [0, 0.1, 0.2, 0.3, 0.45, 0.6, 0.8, 1] },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -146,13 +168,13 @@ export function useGuidedTour({
 
   const prevCompletedRef = useRef(completedCount);
   useEffect(() => {
-    if (completedCount > prevCompletedRef.current && runnableRef.current && currentId) {
+    if (completedCount > prevCompletedRef.current && runnableRef.current && currentId && claimOwner(tourId)) {
       clearTimer();
       startedRef.current = true;
       setActive(true);
     }
     prevCompletedRef.current = completedCount;
-  }, [completedCount, currentId, clearTimer]);
+  }, [completedCount, currentId, clearTimer, tourId]);
 
   useEffect(() => {
     if (persistOnComplete && !finished && steps.length > 0 && !currentId) {
@@ -165,15 +187,22 @@ export function useGuidedTour({
     setIndex(0);
     if (!active || !currentId) return;
     const tick = window.setInterval(() => setIndex((i) => (i + 1) % sequenceLength), TICK_MS);
-    const autoTimer =
-      autoAdvanceMs > 0
-        ? window.setTimeout(() => setManualDone((prev) => new Set(prev).add(currentId)), autoAdvanceMs)
-        : null;
+    let autoTimer: number | null = null;
+    const armAuto = (ms: number) => {
+      autoTimer = window.setTimeout(() => {
+        const hl = containerRef.current?.querySelector(`.${GUIDED_TOUR_HL_CLASS}`);
+        const rect = hl?.getBoundingClientRect();
+        const onScreen = !rect || (rect.bottom > 0 && rect.top < window.innerHeight);
+        if (onScreen) setManualDone((prev) => new Set(prev).add(currentId));
+        else armAuto(1500);
+      }, ms);
+    };
+    if (autoAdvanceMs > 0) armAuto(autoAdvanceMs);
     return () => {
       window.clearInterval(tick);
       if (autoTimer !== null) window.clearTimeout(autoTimer);
     };
-  }, [active, currentId, sequenceLength, autoAdvanceMs]);
+  }, [active, currentId, sequenceLength, autoAdvanceMs, containerRef]);
 
   const complete = useCallback((stepId: string) => {
     setManualDone((prev) => (prev.has(stepId) ? prev : new Set(prev).add(stepId)));
@@ -189,6 +218,12 @@ export function useGuidedTour({
   const reset = useCallback(() => setManualDone(new Set()), []);
 
   const shownStep = active && runnable ? currentId : null;
+
+  useEffect(() => {
+    if (!shownStep) releaseOwner(tourId);
+  }, [shownStep, active, runnable, tourId]);
+
+  useEffect(() => () => releaseOwner(tourId), [tourId]);
 
   return useMemo<GuidedTour>(
     () => ({

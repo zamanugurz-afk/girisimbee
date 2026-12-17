@@ -756,11 +756,11 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
     containerRef: sectionRef,
     enabled: true,
     steps: [
-      { id: 'location', hint: 'Kurulum il ve ilçesini seç', done: locationTouched, autoAdvanceMs: 4500 },
-      { id: 'sector', hint: 'Hedef sektörü seç', done: categoryTouched, sequenceLength: Math.min(6, displayedCategories.length) },
-      { id: 'radius', hint: 'Analiz yarıçapını ayarla', done: radiusTouched, sequenceLength: RADIUS_OPTIONS.length, autoAdvanceMs: 4500 },
+      { id: 'location', hint: 'İl/ilçe seç', done: locationTouched, autoAdvanceMs: 4500 },
+      { id: 'sector', hint: 'Sektör seç', done: categoryTouched, sequenceLength: Math.min(6, displayedCategories.length) },
+      { id: 'radius', hint: 'Yarıçapı ayarla', done: radiusTouched, sequenceLength: RADIUS_OPTIONS.length, autoAdvanceMs: 4500 },
       { id: 'score', hint: 'Bölgenin fırsat puanı burada', autoAdvanceMs: 5000 },
-      { id: 'report', hint: 'Sonra iş kurma maliyetini hesapla', autoAdvanceMs: 8000 },
+      { id: 'report', hint: 'Maliyeti hesapla', autoAdvanceMs: 8000 },
     ],
   });
 
@@ -784,7 +784,7 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
             <div className="lg:flex-1 lg:min-h-0 flex flex-col">
               {/* Lokasyon Seçimi: 81 İl / İlçe ve Canlı Adres Arama */}
               <div ref={locationDropdownRef} onChangeCapture={() => setLocationTouched(true)} className={cn("mb-3 space-y-1.5 relative rounded-xl", tour.hl('location'))}>
-                <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex items-center justify-between gap-2">
+                <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex flex-wrap items-center justify-between gap-x-2 gap-y-1 whitespace-nowrap">
                   Kurulum Lokasyonu (81 İl)
                   <GuidedTourHint tour={tour} step="location" />
                 </label>
@@ -911,7 +911,7 @@ export function HomeInvestmentRadarSection({ embedded = false }: { embedded?: bo
 
               {/* Hedef İş Kolu & Sektör Arama */}
               <div className="mb-2.5 space-y-1.5">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex items-center justify-between gap-2">
+                <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex flex-wrap items-center justify-between gap-x-2 gap-y-1 whitespace-nowrap">
                   Hedef İş Kolu / Sektör
                   <GuidedTourHint tour={tour} step="sector" />
                 </label>

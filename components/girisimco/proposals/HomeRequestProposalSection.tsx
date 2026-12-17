@@ -390,9 +390,9 @@ export function HomeRequestProposalSection({
     containerRef: sectionRef,
     enabled: !isSubmitted && !showProposalBriefModal && !selectedOfferModal,
     steps: [
-      { id: 'location', hint: 'Hizmet alacağın il ve ilçeyi seç', done: locationTouched, autoAdvanceMs: 4500 },
-      { id: 'mode', hint: 'Teklif herkese mi, seçtiklerine mi?', done: modeTouched, sequenceLength: 2, autoAdvanceMs: 5000 },
-      { id: 'profession', hint: 'Mesleği seç', done: professionTouched, sequenceLength: Math.min(7, filteredProfessions.length) },
+      { id: 'location', hint: 'İl/ilçe seç', done: locationTouched, autoAdvanceMs: 4500 },
+      { id: 'mode', hint: 'Kime gitsin?', done: modeTouched, sequenceLength: 2, autoAdvanceMs: 5000 },
+      { id: 'profession', hint: 'Mesleği seç', done: professionTouched, sequenceLength: Math.min(4, filteredProfessions.length) },
       { id: 'jobs', hint: 'Yapılacak işi seç', done: selectedJobIds.length > 0, sequenceLength: Math.min(6, visibleServiceItems.length) },
       {
         id: 'merchants',
@@ -401,7 +401,7 @@ export function HomeRequestProposalSection({
         sequenceLength: Math.min(6, visibleMerchants.length),
         autoAdvanceMs: proposalMode === 'selected' ? 0 : 5000,
       },
-      { id: 'submit', hint: 'Son adım: teklif talebini gönder', done: submitTouched || isSubmitted, autoAdvanceMs: 8000 },
+      { id: 'submit', hint: 'Son adım: talebi gönder', done: submitTouched || isSubmitted, autoAdvanceMs: 8000 },
     ],
   });
 
@@ -473,8 +473,8 @@ export function HomeRequestProposalSection({
             {/* 1. Lokasyon ve Teklif Dağıtım Modu Kartı */}
             <div className="p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs space-y-2.5 shrink-0">
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                  <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block whitespace-nowrap">
                     Hizmet Lokasyonu (81 İl)
                   </label>
                   <GuidedTourHint tour={tour} step="location" />
@@ -512,8 +512,8 @@ export function HomeRequestProposalSection({
 
               {/* Teklif Dağıtım Modu */}
               <div className="pt-2 border-t border-slate-100 dark:border-zinc-800 space-y-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                  <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground block whitespace-nowrap">
                     Teklif Dağıtım Modu
                   </label>
                   <GuidedTourHint tour={tour} step="mode" />

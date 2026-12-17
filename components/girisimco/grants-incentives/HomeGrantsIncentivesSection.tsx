@@ -564,7 +564,7 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
     containerRef: sectionRef,
     enabled: !showReportModal && !showConsultantModal && !activeGrantDetail,
     steps: [
-      { id: 'location', hint: 'Kurulum il ve ilçesini seç', done: locationTouched, autoAdvanceMs: 4500 },
+      { id: 'location', hint: 'İl/ilçe seç', done: locationTouched, autoAdvanceMs: 4500 },
       { id: 'sector', hint: 'Sektörünü seç', done: hasChosenSector, sequenceLength: Math.min(6, paginatedSectors.length) },
       { id: 'next', hint: 'Sonraki adıma geç', done: currentStepId > 1 },
       { id: 'stepper', hint: 'Adımlar arasında buradan gezebilirsin', autoAdvanceMs: 6000 },
@@ -588,7 +588,7 @@ export function HomeGrantsIncentivesSection({ embedded = false }: { embedded?: b
           <div className="lg:col-span-3 flex flex-col gap-3 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-zinc-800/80 pb-5 lg:pb-0 lg:pr-5 min-h-0">
               {/* 1. Kurulum Lokasyonu ve Şirket Türü Kartı */}
               <div onChangeCapture={() => setLocationTouched(true)} className={cn("p-3 rounded-2xl bg-white/95 dark:bg-zinc-900/90 border border-slate-200/85 dark:border-zinc-800 shadow-2xs space-y-2 shrink-0", tour.hl('location'))}>
-                <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground flex items-center justify-between gap-2">
+                <label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground flex flex-wrap items-center justify-between gap-x-2 gap-y-1 whitespace-nowrap">
                   Kurulum Lokasyonu (81 İl)
                   <GuidedTourHint tour={tour} step="location" />
                 </label>

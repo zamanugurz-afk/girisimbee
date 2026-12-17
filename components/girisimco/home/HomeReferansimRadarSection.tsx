@@ -602,8 +602,8 @@ export function HomeReferansimRadarSection({
     containerRef: sectionRef,
     enabled: !isAuthModalOpen && !isLeaveModalOpen && !isLeaveToMerchantModalOpen && !isReferModalOpen && !isContactModalOpen,
     steps: [
-      { id: 'location', hint: 'İl ve ilçeni seç', done: locationTouched, autoAdvanceMs: 4500 },
-      { id: 'profession', hint: 'Aradığın mesleği seç', done: professionTouched, sequenceLength: Math.min(7, displayedProfessions.length) },
+      { id: 'location', hint: 'İl/ilçe seç', done: locationTouched, autoAdvanceMs: 4500 },
+      { id: 'profession', hint: 'Meslek seç', done: professionTouched, sequenceLength: Math.min(5, displayedProfessions.length) },
       { id: 'radius', hint: 'Mesafeyi ayarla', done: radiusTouched, sequenceLength: RADIUS_OPTIONS.length, autoAdvanceMs: 4500 },
       { id: 'map', hint: 'Haritada bir kartvizite tıkla', done: cardTouched, autoAdvanceMs: 6000 },
       { id: 'contact', hint: 'İletişime geç ya da kartvizit bırak', sequenceLength: 2, autoAdvanceMs: 6000 },
@@ -654,8 +654,8 @@ export function HomeReferansimRadarSection({
               <div className="flex flex-col flex-1 min-h-0">
                 {/* 1. Lokasyon Seçimi (81 İl ve İlçe — Kokpit Standardı) */}
                 <div className="mb-3 space-y-1.5 shrink-0">
-                  <div className="flex items-center justify-between gap-2">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
+                  <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block whitespace-nowrap">
                       Lokasyon Seçimi (81 İl)
                     </label>
                     <GuidedTourHint tour={tour} step="location" />
@@ -697,7 +697,7 @@ export function HomeReferansimRadarSection({
                 {/* 2. Esnaf / Meslek Grubu Arama */}
                 <div className="mb-2.5 space-y-1.5 shrink-0">
                   <div className="flex items-center justify-between gap-2">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block whitespace-nowrap">
                       Esnaf / Meslek Grubu
                     </label>
                     {tour.step === 'profession' ? (

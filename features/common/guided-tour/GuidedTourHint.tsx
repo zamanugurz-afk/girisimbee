@@ -17,7 +17,7 @@ export function GuidedTourHint({ tour, step, className, showCount = true }: Guid
     <span
       role="status"
       className={cn(
-        'gb-guide-hint inline-flex items-center gap-1 rounded-full bg-amber-500 py-0.5 pl-2 pr-1 text-[10px] font-black text-white shadow-sm whitespace-nowrap',
+        'gb-guide-hint inline-flex max-w-full shrink-0 items-center gap-1 rounded-full bg-amber-500 py-0.5 pl-2 pr-1 text-[10px] font-black text-white shadow-sm whitespace-nowrap',
         className,
       )}
     >

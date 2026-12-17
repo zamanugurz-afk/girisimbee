@@ -73,9 +73,9 @@ export function DashboardSidebar() {
     enabled: true,
     steps: [
       { id: 'ilanlarim', hint: 'Verdiğin ilanlar burada', autoAdvanceMs: 4500 },
-      { id: 'iletisimTalepleri', hint: 'Gelen iletişim taleplerini buradan kabul et veya reddet', autoAdvanceMs: 4500 },
-      { id: 'mesajlarim', hint: 'Kabul ettiğin taleplerin mesajları burada', autoAdvanceMs: 4500 },
-      { id: 'profil', hint: 'Profil bilgilerini tamamla, güven kazan', autoAdvanceMs: 4500 },
+      { id: 'iletisimTalepleri', hint: 'Gelen talepleri onayla/reddet', autoAdvanceMs: 4500 },
+      { id: 'mesajlarim', hint: 'Onayladığın yazışmalar burada', autoAdvanceMs: 4500 },
+      { id: 'profil', hint: 'Profilini tamamla', autoAdvanceMs: 4500 },
     ],
   });
 
@@ -102,7 +102,6 @@ export function DashboardSidebar() {
 
       {/* Navigation Sections */}
       <nav ref={navRef} className="flex-1 space-y-4 overflow-y-auto p-3" aria-label="Kullanıcı paneli menüsü">
-        {tour.step ? <GuidedTourHint tour={tour} step={tour.step} /> : null}
         {/* Şirket & İş Yönetimi Bloğu */}
         <div className="space-y-1 pb-1">
           <h2 className="px-3 text-[10px] font-bold tracking-wider text-emerald-700 dark:text-emerald-400 uppercase flex items-center gap-1.5">
@@ -148,13 +147,12 @@ export function DashboardSidebar() {
                 if (item.id === 'iletisimTalepleri') badge = pendingContactCount;
 
                 return (
-                  <NavBlock
-                    key={item.id}
-                    item={item}
-                    isActive={isActive}
-                    badge={badge}
-                    className={tour.hl(item.id)}
-                  />
+                  <div key={item.id}>
+                    {tour.step === item.id ? (
+                      <GuidedTourHint tour={tour} step={item.id} className="mb-1 ml-2" />
+                    ) : null}
+                    <NavBlock item={item} isActive={isActive} badge={badge} className={tour.hl(item.id)} />
+                  </div>
                 );
               })}
             </div>

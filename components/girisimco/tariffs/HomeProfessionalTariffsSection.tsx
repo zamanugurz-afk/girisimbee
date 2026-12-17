@@ -297,9 +297,9 @@ export function HomeProfessionalTariffsSection({
     containerRef: sectionRef,
     enabled: !isPdfModalOpen,
     steps: [
-      { id: 'profession', hint: 'Önce mesleği seç', done: professionTouched, sequenceLength: Math.min(7, filteredProfessions.length) },
+      { id: 'profession', hint: 'Meslek seç', done: professionTouched, sequenceLength: Math.min(5, filteredProfessions.length) },
       { id: 'subcat', hint: 'Alt kategoriye göz at', done: subTouched || tourSubCount === 0, sequenceLength: Math.min(6, tourSubCount), autoAdvanceMs: 4500 },
-      { id: 'jobs', hint: 'Fiyatını görmek istediğin işi seç', done: jobsTouched || viewMode !== 'cards', sequenceLength: Math.min(6, paginatedJobs.length) },
+      { id: 'jobs', hint: 'Fiyatı görmek için işi seç', done: jobsTouched || viewMode !== 'cards', sequenceLength: Math.min(6, paginatedJobs.length) },
       { id: 'summary', hint: 'Toplam maliyet burada hesaplanır', autoAdvanceMs: 5000 },
       { id: 'proposal', hint: 'Bu hesaplama için teklif iste', autoAdvanceMs: 8000 },
     ],

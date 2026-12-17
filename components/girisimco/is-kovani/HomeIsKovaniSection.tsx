@@ -280,7 +280,7 @@ export function HomeIsKovaniSection({
     containerRef: sectionRef,
     enabled: !selectedJobId && !confirmOpen && !submitting && !pickMode,
     steps: [
-      { id: 'profession', hint: 'Önce mesleği seç', done: professionTouched || formJobIds.length > 0, sequenceLength: guideProfessionIds.length },
+      { id: 'profession', hint: 'Meslek seç', done: professionTouched || formJobIds.length > 0, sequenceLength: guideProfessionIds.length },
       { id: 'jobs', hint: 'Yapılacak işi seç', done: formJobIds.length > 0, sequenceLength: guideJobIds.length },
       { id: 'urgency', hint: 'Ne zaman lazım?', done: urgencyTouched, sequenceLength: URGENCY_ORDER.length },
       { id: 'location', hint: 'Konum doğru mu?', done: locationTouched, autoAdvanceMs: 4500 },

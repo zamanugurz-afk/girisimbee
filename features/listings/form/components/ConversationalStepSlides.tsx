@@ -288,13 +288,13 @@ export function ConversationalStepSlides({
       ? [
           {
             id: `field:${currentSlideId}`,
-            hint: currentDisableAutoAdvance || currentSlide.hideNextArrow ? 'Bu alanı doldur' : 'Bu alanı doldur, sonra kendiliğinden ilerler',
+            hint: 'Bu alanı doldur',
             done: currentIsComplete,
           },
           {
             id: `next:${currentSlideId}`,
-            hint: isLast ? 'Sonraki adıma geçmek için oka bas' : 'Sonraki soruya geçmek için oka bas',
-            done: !currentDisableAutoAdvance || Boolean(currentSlide.hideNextArrow),
+            hint: isLast ? 'Bittiyse oka bas, sonraki adıma geç' : 'Bittiyse oka bas, sonraki soruya geç',
+            done: (!currentDisableAutoAdvance && !isTextInputFocused) || Boolean(currentSlide.hideNextArrow),
           },
         ]
       : [],
@@ -504,7 +504,7 @@ export function ConversationalStepSlides({
                   </div>
 
                   {/* Form Alanları — uzun seçici listeleri slaytı taşımasın diye içeride kaydır */}
-                  <div className={cn('space-y-3 max-h-[56vh] overflow-y-auto pr-1 rounded-xl', tour.hl(`field:${currentSlideId}`))}>
+                  <div className={cn('space-y-3 max-h-[56vh] overflow-y-auto rounded-xl p-1.5 -m-1.5', tour.hl(`field:${currentSlideId}`))}>
                     {currentSlide.render()}
                     {slideNotice && !currentIsComplete ? (
                       <div
